@@ -2,6 +2,8 @@
 
 Architectural quality is the degree to which a system’s structural decisions enable its required behaviour, constrain undesirable behaviour, and preserve understandable, economical paths for operation and change.
 
+See the [architectural quality model](qualities/architectural-quality-model.md) for the detailed criteria, split into focused quality groups for lazy reading.
+
 These qualities can be reduced to a smaller set of fundamental questions:
 
 - Can we understand it?

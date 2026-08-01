@@ -15,6 +15,8 @@ Thus, an architectural decision can be represented approximately as:
 
 d=⟨subject,chosen alternative,rationale,affected qualities,assumptions,scope,commitment⟩
 
+For the full decision taxonomy, see [Types of architectural decisions](decisions/types-of-architectural-decisions.md).
+
 The collection of decisions transforms the problem context into the architectural embodiment:
 
 Embodiment = Realize(Features, Constraints, Decisions)

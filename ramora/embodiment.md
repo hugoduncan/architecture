@@ -1,5 +1,7 @@
 # Architectural Embodiment
 
+For a detailed inventory, see [Elements of architectural embodiment](embodiment/elements.md).
+
 The architecture is embodied by:
 
 A set of elements with responsibilities and state, connected through interfaces and interactions, organized by abstractions and boundaries, and governed by constraints.

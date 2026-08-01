@@ -2,6 +2,11 @@
 
 Architectural principles are general rules for making decisions. Architectural patterns are recurring structural arrangements that embody several principles and produce characteristic quality trade-offs.
 
+## Detailed catalogs
+
+- [Architectural principles](principles_and_patterns/architectural-principles/INDEX.md) — 28 general rules for architectural decisions.
+- [Architectural patterns](principles_and_patterns/architectural-patterns/INDEX.md) — 60 recurring structural arrangements and tactics.
+
 ## Relationship Between Principles, Patterns, and Qualities
 
 The relationship can be represented as:

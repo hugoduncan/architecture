@@ -25,23 +25,9 @@ K=⟨resources,technology,operations,performance,data,security,law,organization,
 The architecture can then be evaluated as a decision structure intended to realize P, within K, while operating among H and S.
 
 
-## Human Environment
+## Detailed documents
 
-- Team skills
-- Team preferences
-- Stakeholders
-- Human processes
-- Expectations
-- Organisational structure
-- Roles and responsibilties
-- Uncertainties
-
-
-## Systems
-
-- Consumed systems and their capabilities
-- Consuming systems and their constraints
-- External state
-
-
-## Constraints
+- [Human environment](context/human-environment.md) — stakeholders, roles, capabilities, activities, organizations, expectations, and risks.
+- [Interacting systems](context/interacting-systems.md) — external systems, interfaces, semantics, dependencies, environment, and failures.
+- [Project purpose](context/project-purpose.md) — mission, outcomes, capabilities, scope, value, success, lifecycle, and evolution.
+- [Project constraints](context/project-constraints.md) — resource, technical, operational, data, security, legal, organizational, temporal, quality, and risk limits.
