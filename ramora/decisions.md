@@ -7,7 +7,7 @@ These decision types can be compressed into six fundamental questions:
 - What exists? Components, abstractions, data, interfaces, resources.
 - Who is responsible? Responsibility, authority, ownership, lifecycle.
 - How is it separated? Decomposition, boundaries, dependency rules, trust zones.
-- How does it interact?Communication, coordination, control flow, consistency.
+- How does it interact? Communication, coordination, control flow, consistency.
 - Where and through what does it operate? Deployment, allocation, technology, infrastructure.
 - How does it remain fit over time? Quality tactics, failure handling, evolution, verification, governance.
 
