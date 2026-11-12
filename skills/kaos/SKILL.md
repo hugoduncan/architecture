@@ -5,11 +5,15 @@ description: Apply KAOS goal-oriented requirements engineering to a new or exist
 
 # Apply KAOS to a system
 
+Read [shared terminology](../terminology.md) for ISO-aligned vocabulary and
+[method mappings](terminology.md) for terms specific to this skill.
+
 ## Purpose
 
 Build a requirements model that connects stakeholder goals to responsibilities,
-operations, and verification evidence. Treat the system as software plus its
-human, device, and organizational environment. Do not start with a feature list.
+operations, and verification evidence. State the system-of-interest boundary,
+including relevant human, device, and organizational elements; distinguish it
+from the software boundary. Do not start with a feature list.
 
 Read [method.md](method.md) for model semantics and analysis checks. Use
 [templates.md](templates.md) for output records and a small example. Consult
@@ -18,7 +22,7 @@ These files define a practical workflow, not a new formal KAOS notation.
 
 ## Inputs and scope
 
-1. Identify the target system, purpose, stakeholders, boundary, and lifecycle.
+1. Identify the system-of-interest, purpose, stakeholders, boundary, and life cycle.
    State what is inside the software boundary and what belongs to its environment.
 2. Read the available request, domain documents, requirements, incidents, tests,
    and relevant code. Record paths or source links. Do not treat current code as
@@ -60,9 +64,10 @@ consistent together, and not redundant. Do not represent an AND group as several
 independent alternatives.
 
 Refine until each leaf can be assigned to one responsible agent with suitable
-capabilities. A software-agent leaf is a requirement; an environment-agent leaf
-is an expectation. Split joint responsibilities rather than assigning an
-indivisible leaf to “everyone.” Record unresolved assignments as gaps.
+capabilities. In KAOS, a software-agent leaf is a KAOS requirement; an
+environment-agent leaf is a KAOS expectation. These are method classifications,
+not universal requirement levels. Split joint responsibilities rather than
+assigning an indivisible leaf to “everyone.” Record unresolved assignments as gaps.
 
 ### 4. Analyze obstacles and conflicts
 
@@ -88,9 +93,11 @@ Link each requirement to acceptance scenarios or analysis obligations, including
 normal behavior, boundaries, and relevant failures. Tests provide evidence;
 they do not prove all temporal or environmental properties.
 
-### 6. Validate and report
+### 6. Verify requirements, validate intent, and report
 
-Walk through representative success and failure scenarios with the model.
+Check requirements for well-formedness and consistency (requirements verification).
+Check them against stakeholder intent (requirements validation), recording evidence
+and missing stakeholder input. Walk through success and failure scenarios.
 Review coverage in both directions: every operation must serve a goal, and every
 selected leaf requirement must have an owner and a verification method. Review
 environmental expectations with their owners; assignment alone is not agreement.

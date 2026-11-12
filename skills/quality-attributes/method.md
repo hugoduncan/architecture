@@ -41,7 +41,7 @@ not a claim that each attribute needs equal priority.
 | Deployability | Which release or configuration change occurs? What interruption, rollback, and recovery limits apply? |
 | Safety | Which hazards and operating conditions matter? Which specialist review and assurance obligations remain? |
 
-Check interactions across lifecycle stages and system boundaries. A fast isolated
+Check interactions across life cycle stages and system boundaries. A fast isolated
 component does not establish acceptable end-to-end latency. A passing attack test
 does not establish security against every attack. Scenario analysis does not
 replace a required safety or regulatory assessment.
@@ -83,10 +83,12 @@ has a significant effect on a quality response. A **trade-off point** affects
 more than one quality attribute. Explain each effect; do not label every decision
 a trade-off without identifying the affected scenarios.
 
-## Verification and evidence
+## Verification, validation, and evidence
 
-Match the check to the claim: analysis, simulation, prototype, benchmark,
-fault injection, security assessment, usability study, or controlled change
+Name the object and reference: scenario well-formedness, stakeholder intent,
+specified system criteria, or intended use. Do not treat verification against a
+latency target as validation of user needs. Match the check to the claim: analysis,
+simulation, prototype, benchmark, fault injection, security assessment, usability study, or controlled change
 exercise. Record prerequisites and limits. Do not run disruptive tests against
 production without explicit authorization.
 

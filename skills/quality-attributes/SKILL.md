@@ -5,6 +5,9 @@ description: Apply quality attribute analysis to a new or existing system using 
 
 # Apply quality attribute analysis to a system
 
+Read [shared terminology](../terminology.md) for ISO-aligned vocabulary and
+[method mappings](terminology.md) for terms specific to this skill.
+
 ## Purpose
 
 Turn quality goals into concrete scenarios that guide architecture decisions and
@@ -19,8 +22,8 @@ Workshop (QAW). Read [method.md](method.md) for concepts and checks,
 
 ## Establish scope
 
-1. Identify the system, its boundary, lifecycle stage, business or mission goals,
-   and analysis question. Include relevant people and external dependencies.
+1. Identify the system-of-interest, its boundary, life cycle stage, business or
+   mission goals, and analysis question. Include relevant people and external dependencies.
 2. Separate required behavior, current behavior, and candidate designs. Record
    constraints, available architecture information, and sources. Code and tests
    show implementation evidence; they do not establish stakeholder priorities.
@@ -28,7 +31,7 @@ Workshop (QAW). Read [method.md](method.md) for concepts and checks,
    system. Record missing perspectives and decision owners.
 4. Choose a mode:
    - **Facilitated QAW:** stakeholders discover, prioritize, and refine scenarios.
-     A detailed architecture is not required.
+     A detailed architecture description is not required.
    - **AI-assisted preparation:** derive candidate scenarios from available
      evidence. Label the result an unvalidated draft, not a completed workshop.
    - **Architecture follow-through:** use agreed scenarios to compare an existing
@@ -59,7 +62,8 @@ Do not silently convert a business preference into a mandatory threshold.
 
 Describe the known system context, technical constraints, existing systems,
 and any proposed architecture. Separate committed constraints from design options.
-If no architecture exists, record that fact; do not invent one to proceed.
+If architecture-design information or a description is unavailable, record the gap;
+do not infer that the entity has no architecture.
 
 ### 4. Identify architectural drivers
 
@@ -105,8 +109,10 @@ For the selected scenarios, when requested:
    other scenarios. Do not choose a pattern solely from an attribute label.
 3. Identify risks, sensitivity points, and trade-off points as defined in
    [method.md](method.md). Separate hypotheses from measured results.
-4. Define a verification method, workload or change case, environment, metric,
-   acceptance rule, evidence location, and owner for each selected scenario.
+4. Check scenario well-formedness (requirements verification) and fit to stakeholder
+   intent (requirements validation). Plan system verification against specified
+   scenario criteria: method, workload or change case, conditions, metric, acceptance
+   rule, evidence location, and owner. Keep intended-use validation evidence separate.
 5. Ask decision owners to accept priorities, targets, and trade-offs. Record
    actual decisions; unanswered proposals remain proposals.
 

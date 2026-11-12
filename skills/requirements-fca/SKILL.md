@@ -9,17 +9,20 @@ Use this skill to discover the conceptual structure of a set of requirements, th
 
 **Core distinction:** FCA computes a *lattice of overlapping closed extent–intent pairs*. It does **not** directly solve the separate optimization problem of partitioning requirements into disjoint groups. Never present an invented hierarchy or intuitive clustering as an FCA result.
 
+Read [shared terminology](../terminology.md) for ISO-aligned vocabulary and
+[method mappings](terminology.md) for terms specific to this skill.
+
 ## Workflow
 
-1. **Inventory requirements.** Preserve original IDs, exact wording, source and type (goal, scenario, event, quality attribute, rule, constraint, etc.). Where a statement contains independent obligations, optionally create traceable atomic subrequirements, without losing the original.
+1. **Inventory requirements.** Preserve original IDs, exact wording, source, approval status, and requirement scope. Distinguish requirements from source goals, scenarios, events, quality concerns, and rules; record any proposed requirement derived from them. Where a statement contains independent obligations, optionally create traceable atomic subrequirements, without losing the original.
 2. **Extract domain concepts.** Identify domain entities, events, states, processes, relationships, rules, invariants and constraints needed to understand or satisfy each requirement. Prefer semantic dependencies over incidental keyword occurrences. Normalize synonyms, disambiguate homonyms, and flag uncertain mappings.
 3. **Construct formal context.** Define `K=(G,M,I)`, where objects `G` are requirements, attributes `M` are canonical concepts, and `(g,m) in I` exactly when the requirement depends on that concept. Output glossary, incidence table, and a machine-readable representation such as CSV or EDN.
 4. **Compute formal concepts.** Derive closed pairs `(A,B)` with `A'=B` and `B'=A`; identify order by extent inclusion (equivalently reverse intent inclusion). For small contexts enumerate all formal concepts; for large contexts run an FCA algorithm if a computation tool is available, or explicitly state that only selected verified concepts are shown. Verify closure; never infer lattice edges by intuition alone.
 5. **Analyze the lattice.** Identify shared conceptual foundations, meaningful overlaps, cross-cutting concepts, groups that mix several domains, and requirements that do not fit cleanly. Keep *shared intent* separate from the *union of all concepts* needed by requirements in an extent.
 6. **Propose candidate groups.** Derive overlapping candidate groups from the formal concepts. If a **disjoint partition** is requested, assign each requirement to exactly one group as a separate heuristic/optimization step. Evaluate conceptual footprint, duplicate concepts across groups, dependency crossings, behavioural coherence, and fragmentation. Explain choices and conflicts.
 7. **Propose a hierarchy if useful.** Distinguish the concept lattice (a partial order, often not a tree), an optional tree of requirement groups, and architectural decomposition. Describe parent abstractions only when semantically justified; do not automatically subtract concepts merely because they occur in multiple children.
-8. **Interpret architecturally.** Suggest possible responsibilities, bounded contexts, interfaces, invariants and tensions, while labeling these as hypotheses rather than FCA theorems. Preserve requirement-level traceability.
-9. **Validate and report.** Apply the checks below and render findings in the structure in `references/report-template.md`.
+8. **Interpret architecturally.** Suggest possible responsibilities, bounded contexts, interfaces, invariants and tensions, while labeling these as hypotheses rather than FCA theorems. Preserve requirements derivation/allocation links separately from concept/group mappings.
+9. **Check the analysis and report.** Apply the checks below and render findings in the structure in `references/report-template.md`.
 
 Read `references/method.md` for definitions, algorithms, scoring and edge cases. Read `references/report-template.md` for the reporting format.
 

@@ -6,7 +6,7 @@ Omit empty tables in small models, but report missing information explicitly.
 
 ## Model header
 
-- System and purpose:
+- System-of-interest and purpose:
 - Software boundary and environment:
 - Stakeholders and decision owners:
 - Current or desired system:
@@ -49,7 +49,7 @@ An unselected alternative is not an active requirement.
 
 | Leaf goal | Classification | Responsible agent | Feasibility / agreement |
 | --- | --- | --- | --- |
-| G2 | Requirement / expectation | AG1 | Capability evidence and owner confirmation |
+| G2 | KAOS requirement / KAOS expectation | AG1 | Capability evidence and owner confirmation |
 
 | ID | Operation / agent | Goals | Domain pre/post | Required pre/post/trigger |
 | --- | --- | --- | --- | --- |
@@ -65,11 +65,11 @@ An unselected alternative is not an active requirement.
 | --- | --- | --- | --- | --- |
 | CF1 | G2, G3 | Feasible condition | Trade-offs | Proposed or accepted resolution |
 
-## Verification and traceability
+## Evidence and trace links
 
-| Goal | Refinement / domain dependencies | Agent | Operation | Verification | Result / evidence |
+| Goal | Refinement / domain dependencies | Agent | Operation | Check: object / reference / method | Result / evidence |
 | --- | --- | --- | --- | --- | --- |
-| G2 | RF1 / D1 | AG1 | OP1 | Scenario, test, review, or proof obligation | Unchecked or actual evidence |
+| G2 | RF1 / D1 | AG1 | OP1 | Requirements verification / validation or implementation verification | Unchecked or actual evidence |
 
 Include tests for triggering conditions, deadlines, forbidden states, and relevant
 obstacles. For expectations, include how the dependency is checked or monitored
@@ -77,7 +77,7 @@ and what happens when it fails. End with unresolved decisions and their effects.
 
 ## Small example: durable request intake
 
-This is an illustrative draft, not a validated design.
+Illustrative draft; no validation evidence.
 
 **Boundary:** the intake service is software under design. Its storage provider
 is an environment agent. A request is identified by a unique ID. Time is measured

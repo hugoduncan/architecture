@@ -2,18 +2,18 @@
 
 ## 1. Scope and input
 
-State the number of requirements, source methods, any splitting or exclusion, and exact assumptions.
+State the system-of-interest and boundary, number of requirements, source kinds and methods, any splitting or exclusion, approval status, and assumptions. Preserve conditions, imposed constraints, and derivation/allocation links separately from group mappings.
 
 ## 2. Concept glossary and hypergraph
 
-| Concept ID | Definition | Requirement IDs | Weight | Evidence / uncertainty |
+| Concept ID / aliases | Working meaning / scope / method mapping | Requirement IDs | Weight | Evidence / uncertainty |
 |---|---|---|---:|---|
 
 Include an incidence table or machine-readable equivalent if feasible. Note isolated requirements and broad edges.
 
 ## 3. Optimization formulation
 
-Give partition count range, hard rules, group balance constraints, formulas, weights, and any dependency edges. Explicitly note that connectivity and total concept footprint differ only by a constant for a fixed concept set.
+Distinguish analytical partition constraints from externally imposed system constraints. Give partition count range, hard rules, group balance constraints, formulas, weights, and any dependency edges. Explicitly note that connectivity and total concept footprint differ only by a constant for a fixed concept set.
 
 ## 4. Candidate partitions and trade-offs
 
@@ -32,7 +32,7 @@ Display a nested tree with requirements at leaves; for each internal split repor
 
 ## 7. Architectural hypotheses and stability
 
-Identify candidate module or bounded-context boundaries, cross-group invariants, uncertainty, and sensitivity analyses. Keep assumptions distinct from the requirement evidence.
+Identify candidate module or bounded-context boundaries, cross-group invariants, uncertainty, and sensitivity analyses. Keep assumptions distinct from the requirement evidence. Report mathematical checks separately from requirements verification, requirements validation, and evaluation of architecture hypotheses.
 
 ## 8. Machine-readable output
 

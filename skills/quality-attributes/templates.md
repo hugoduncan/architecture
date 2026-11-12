@@ -5,7 +5,7 @@ stable IDs and links. Omit empty tables, but retain material unknowns.
 
 ## Scope and drivers
 
-- System, boundary, exclusions, and lifecycle stage:
+- System-of-interest, boundary, exclusions, and life cycle stage:
 - Analysis question and mode: facilitated QAW / AI preparation / architecture work
 - Current behavior versus required behavior:
 - Participants, roles, missing perspectives, and decision owners:
@@ -23,16 +23,16 @@ stable IDs and links. Omit empty tables, but retain material unknowns.
 - Contributor or source; requirement decision owner:
 - Source of stimulus:
 - Stimulus:
-- Environment:
-- Artifact:
+- Environment (scenario conditions):
+- Artifact (affected entity or work product):
 - Response:
 - Response measure, units, bounds, and measurement conditions:
 - Business rationale:
 - Assumptions and dependencies:
 - Unresolved questions and owners:
 - Requirement status: draft / accepted / disputed
-- Refinement and review status; actual reviewers:
-- Verification status: untested / checked, with evidence and limits
+- Requirements verification / validation: object, reference, evidence, reviewers, gaps
+- System verification / intended-use validation: separate evidence and limits
 
 ## Consolidation and priorities
 
@@ -57,7 +57,7 @@ populate vote counts for AI-only preparation.
 | --- | --- | --- | --- | --- |
 | R1 | S1 / A1 | Specific affected response and mechanism | Observed or hypothesized | Evidence needed |
 
-| Check ID | Scenario version / decision | Method and configuration | Acceptance rule | Owner | Evidence / result / limits |
+| Check ID | Object / scenario version | Method and configuration | Reference / acceptance rule | Owner | Evidence / result / limits |
 | --- | --- | --- | --- | --- | --- |
 | V1 | S1 / A1 | Workload or change case, tools, environment | Metric, bound, aggregation | Responsible role | Planned or actual result |
 

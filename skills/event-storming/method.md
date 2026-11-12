@@ -57,7 +57,7 @@ initiate reactions. Record both where needed.
   rather than only the existing organization chart?
 
 Do not require commands, aggregates, or complete exception detail at this scale.
-Pivotal events can reveal a change in phase, responsibility, or business meaning.
+Pivotal events can reveal a change in process segment, responsibility, or business meaning.
 They suggest questions about boundaries; they do not prove boundaries.
 
 ### Process Modelling

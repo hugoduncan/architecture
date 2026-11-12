@@ -12,9 +12,9 @@ A **problem diagram** adds a requirement and its references and constraints.
 A **problem frame** describes a recurring problem structure and the concerns
 that must be addressed to solve it. It is not a solution pattern.
 
-A requirement is a desired condition in the world. A specification describes
-machine behavior at its interfaces. Domain properties explain how the world
-behaves independently of the requirement. Do not confuse these three statements.
+In Problem Frames, a **world requirement** states a desired condition in the world.
+A **machine specification** describes machine behavior at its interfaces. Domain
+properties explain how the world behaves independently of the requirement. Do not confuse these three statements.
 
 A useful correctness obligation is:
 
@@ -52,7 +52,7 @@ claims about private phenomena need a justified connection to observations and
 controls at the interface. Record sensor delays, data transformations, physical
 limits, and other dependencies in that connection.
 
-Requirement links have two roles:
+Problem Frames requirement links have two roles (not ISO constraint categories):
 
 - **Reference:** the requirement mentions phenomena of a domain.
 - **Constraint:** the requirement restricts domain behavior or properties.
@@ -103,7 +103,7 @@ Use the applicable checks, not a fixed demand for every system:
   outcomes remain required, and which need an explicit scope decision?
 - **Human action:** Does the argument depend on commands, consent, understanding,
   or compliance that the machine cannot guarantee?
-- **Lifecycle:** Are initial states, termination, recovery, and mode changes
+- **Life cycle:** Are initial states, termination, recovery, and mode changes
   covered by the argument?
 - **Composition:** Can subproblem specifications coexist without conflicting
   controls or assumptions? Does one subproblem invalidate another's reasoning?

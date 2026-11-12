@@ -8,7 +8,7 @@ For large outputs, split logical sections into linked files before a file exceed
 
 ## Session record
 
-- System and business question:
+- System-of-interest and business question:
 - Format: Big Picture / Process Modelling / Software Design
 - Behavior: current / proposed, with separate views if both
 - Start, end, boundary, and exclusions:
@@ -16,7 +16,7 @@ For large outputs, split logical sections into linked files before a file exceed
 - Missing perspectives:
 - Evidence sources and limits:
 - Legend and board location:
-- Stories checked:
+- Model checks: object, reference, stories, and evidence:
 - Review status: draft / reviewed, with reviewer and scope
 
 ## Event timeline
@@ -72,7 +72,7 @@ Events:
 Candidate interactions:
 
 - Customer uses basket and price information to issue **Submit order**. Accepted
-  submission produces E1. Validation rejection is a separate path still to explore.
+  submission produces E1. Input-check rejection is a separate path still to explore.
 - P1: whenever E1 occurs for an unpaid order, the order process issues **Request
   payment**. An accepted request produces E2; it does not establish authorization.
 - The external provider can report E3 or E4. No response is also possible.

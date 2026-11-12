@@ -2,13 +2,14 @@
 
 ## 1. Scope and input
 
-- Objective and intended use of analysis
+- System-of-interest, boundary, objective, and intended use of analysis
 - Requirements source and provenance; coverage count
-- Requirement splitting decisions and traceability
+- Requirement splitting decisions; derivation/allocation links, separately from group mappings
+- Source kinds, proposed requirements, and approval status; retained conditions and constraints
 
 ## 2. Concept glossary and normalization
 
-| Concept ID | Canonical term | Definition | Synonyms | Evidence / uncertainty |
+| Concept ID | Canonical term | Working meaning / scope | Aliases / method mapping | Evidence / uncertainty |
 |---|---|---|---|---|
 
 ## 3. Formal context
@@ -63,4 +64,5 @@ State which constraints and heuristics determined group membership. Record any d
 - Attribute-assignment uncertainties and sensitivity analysis.
 - Calculation tool or algorithm, parameters and data location.
 - Unverified results, incompleteness and alternatives.
+- Mathematical checks performed versus requirements verification/validation still needed.
 - Original requirement IDs traced to every derived group.

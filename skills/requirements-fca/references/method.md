@@ -20,7 +20,7 @@ The top concept has extent `G` and intent `G'`. The bottom concept has intent `M
 
 Use concepts necessary for interpretation or satisfaction of each requirement, not every noun mentioned. Normalize same-meaning terms, split different-meaning terms, avoid masking important distinctions with overly broad abstractions. Retain the evidence for each incidence decision; flag uncertain edges and test alternative assignments. Concepts shared by all requirements contribute no partition discrimination but might be semantically important.
 
-Quality attributes and constraints may be represented as concepts when domain-specific; otherwise retain them as requirement metadata or typed dependencies so the analysis does not confuse, for example, performance requirements with a business entity.
+Quality concerns and imposed constraints may be represented as concepts when relevant to requirement meaning; otherwise retain them explicitly in requirement statements and linked records or typed dependencies. Do not demote obligations to administrative metadata or confuse performance requirements with business entities.
 
 ## Computation and verification
 
@@ -40,7 +40,7 @@ If a **disjoint** partition `P={G1,...,Gk}` is needed, this is a separate decisi
 - `Kmax(P)=max_i K(Gi)`.
 - `X(P)` as an explicitly defined crossing-dependency measure, if information on behavioural or causal dependencies exists.
 
-Minimizing total footprint or duplication without balance/size constraints tends to prefer one undivided group; minimizing maximum footprint without fragmentation constraints tends to prefer singletons. Compare sensible candidate group counts and constraints and ideally report a Pareto comparison of complexity, duplication, and coherence. A heuristic cannot establish mathematical optimality.
+Minimizing total footprint or duplication without analytical balance/size constraints tends to prefer one undivided group; minimizing maximum footprint without fragmentation constraints tends to prefer singletons. Compare sensible candidate group counts and constraints and ideally report a Pareto comparison of complexity, duplication, and coherence. A heuristic cannot establish mathematical optimality.
 
 ## Hierarchies and boundaries
 

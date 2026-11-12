@@ -7,7 +7,7 @@ explicitly; do not rely on color or an unexplained arrow style.
 
 ## Scope
 
-- System, purpose, and analysis question:
+- System-of-interest, purpose, and analysis question:
 - Current or desired behavior:
 - Machine under development:
 - World boundary and exclusions:
@@ -32,7 +32,7 @@ explicitly; do not rely on color or an unexplained arrow style.
 
 ## Requirements and subproblems
 
-| ID | Required world condition | References | Constrains | Source / status |
+| ID | Required world condition | PF references | PF constrains | Source / status |
 | --- | --- | --- | --- | --- |
 | R1 | Outcome, limits, and failure scope | Domain and phenomenon IDs | Domain and phenomenon IDs | Stakeholder source; proposed / accepted |
 
@@ -46,7 +46,7 @@ For each subproblem record:
 - Domain properties and assumptions used:
 - Argument from specification and domain properties to requirement:
 - Counterexample sought or found:
-- Required checks and actual evidence:
+- Checks: object, reference (model rules, requirements, or stakeholder intent), and evidence:
 
 ## Concerns and composition
 

@@ -8,8 +8,8 @@
   Give its source and applicability limits. Do not hide desired behavior here.
 - **Agent:** an active software, human, device, or external-system component with
   responsibility and capabilities. Distinguish responsibility from participation.
-- **Requirement:** a leaf goal assigned to an agent in the software under design.
-- **Expectation:** a leaf goal assigned to an environment agent. Its satisfaction
+- **KAOS requirement:** a leaf goal assigned to an agent in the software under design.
+- **KAOS expectation:** a leaf goal assigned to an environment agent. Its satisfaction
   is an explicit dependency, not a software guarantee.
 - **Object:** an entity, relationship, or event used in goal and operation
   statements. Define attributes, states, identity, and constraints as needed.

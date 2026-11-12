@@ -36,8 +36,8 @@ A concept is *shared* if it occurs in multiple children. A concept is *abstracte
 
 - A concept used by many requirements may represent foundational vocabulary, an undifferentiated concept, or true coupling. Inspect the domain before reweighting or decomposing it.
 - Singleton hyperedges do not add to cut cost, but do add to group footprints.
-- Requirements with no concepts require review; they may be quality constraints, underspecified, or missing concept extraction.
-- Global nonfunctional requirements may constrain many groups without implying co-location. Preserve their cross-cutting nature.
+- Requirements with no concepts require review; they may express quality-related requirements, be underspecified, or lack concept extraction.
+- Cross-cutting requirements may affect many groups without implying co-location. If a source uses “non-functional,” identify its concrete behavior, performance, quality concern, or imposed restriction; preserve each obligation.
 - Mandatory behavioural/invariant relationships can override numerical scores.
 - Uncertainty: rerun partitions under alternate concept assignments rather than silently forcing a single interpretation.
 - Hierarchical partition tree, conceptual specialization hierarchy, and implementation hierarchy are distinct constructs.

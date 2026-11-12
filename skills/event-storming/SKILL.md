@@ -5,11 +5,14 @@ description: Apply EventStorming to a new or existing system. Use to explore a b
 
 # Apply EventStorming to a system
 
+Read [shared terminology](../terminology.md) for ISO-aligned vocabulary and
+[method mappings](terminology.md) for terms specific to this skill.
+
 ## Purpose
 
 Build shared understanding through a visible model of domain events. Treat the
 system as people, rules, software, and external systems. The main result is
-collective learning, not a finished diagram or an architecture specification.
+collective learning, not a finished diagram or a complete architecture description.
 
 Read [method.md](method.md) for notation and modeling checks. Use
 [templates.md](templates.md) for records and an example. Read
@@ -17,7 +20,7 @@ Read [method.md](method.md) for notation and modeling checks. Use
 
 ## Start with scope
 
-1. Identify the system, business question, start and end points, and exclusions.
+1. Identify the system-of-interest, business question, start and end points, and exclusions.
    Separate current behavior from proposed behavior. Do not mix them on one
    timeline without explicit labels.
 2. Identify people who perform, own, support, or depend on the work. Include

@@ -5,6 +5,9 @@ description: Apply Michael Jackson's Problem Frames to a new or existing system.
 
 # Apply Problem Frames to a system
 
+Read [shared terminology](../terminology.md) for ISO-aligned vocabulary and
+[method mappings](terminology.md) for terms specific to this skill.
+
 ## Purpose
 
 Identify the structure of a software problem before choosing its solution. Start
@@ -19,7 +22,8 @@ The records and workflow are practical adaptations, not official book notation.
 
 ## Inputs and scope
 
-1. Identify the system, stakeholder purpose, lifecycle stage, and analysis question.
+1. Identify the system-of-interest, stakeholder purpose, life cycle stage, and
+   analysis question.
    State whether the analysis describes current or desired behavior.
 2. Read the request and relevant domain documents, contracts, incidents, tests,
    and code. Record sources. Code shows implementation behavior, not necessarily
@@ -98,17 +102,18 @@ requirements. Record unresolved conflicts and any required coordination as
 obligations. A set of plausible frame matches is not a complete system argument.
 Do not infer one service per frame.
 
-### 6. Validate and report
+### 6. Check the model, validate requirements, and report
 
-Walk through normal, boundary, and failure scenarios. Check the model with domain
-experts when available. Record who reviewed what; an AI-only analysis is a draft,
+Walk through normal, boundary, and failure scenarios. Check requirements against
+stakeholder intent (requirements validation), and model claims against domain
+evidence with experts when available. Record who reviewed what; an AI-only analysis is a draft,
 not stakeholder agreement.
 
 Return:
 
 - Scope, machine boundary, sources, glossary, and evidence limits.
 - Context model, domain properties, and shared-phenomena records.
-- Requirements with reference and constraint links.
+- World requirements with Problem Frames reference and constraint links.
 - Subproblems, frame matches, mismatches, and interface specifications.
 - Correctness arguments, counterexamples, and composition concerns.
 - Checks performed, checks still needed, and prioritized questions with owners.
