@@ -2,6 +2,28 @@
 
 Project constraints are the conditions that restrict which architectures are feasible or acceptable.
 
+## Project Maturity
+
+Spend on architecture in proportion to how long the code will live and how sure you are of the requirements.
+Early stages buy learning, so architecture work there is mostly waste.
+Later stages buy durability, so skipping that work becomes expensive.
+
+- exploratory
+- spike
+- prototype
+- pilot
+- production
+- legacy / retiring
+
+## Project criticality
+
+- disposable
+- low
+- business supporting
+- business critical
+- mission critical
+- safety critical
+
 ## Resource Constraints
 
 - Budget

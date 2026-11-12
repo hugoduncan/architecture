@@ -15,6 +15,7 @@ Purpose + Context → Architecture → Embodiment → Observed qualities
 
 - [Project purpose](project-purpose.md) — the project mission, outcomes, capabilities, scope, behaviour, value, success criteria, priorities, lifecycle, and expected evolution.
 - [Context](context.md) — the human environment, interacting systems, and constraints.
+- [Architecture assertion metamodel](meta-model.md) - entity, relation, assertion, and derivation structure for making claims from the ontology.
 - [Architectural principles and patterns](principles_and_patterns.md) — general decision rules and recurring structural arrangements.
 - [Architectural decisions](decisions.md) — choices that transform context into structure and behaviour.
 - [Architectural embodiment](embodiment.md) — the project facts and artifacts that realize those choices.
