@@ -63,8 +63,8 @@
     });
     return value;
   }
-  function matches(note, query, type) {
-    return (!type || note.type === type) &&
+  function matches(note, query, type, status = '') {
+    return (!type || note.type === type) && (!status || note.status === status) &&
       [note.id, note.title, note.description, note.owner, note.evidence, note.status, types[note.type]]
         .filter(Boolean).join(' ').toLowerCase().includes(query.trim().toLowerCase());
   }
@@ -106,7 +106,7 @@
     return JSON.stringify(board, null, 2) + '\n';
   }
   /* View state: selection, filters, viewport and history. Pure transitions; boards are never mutated. */
-  const emptyFilters = Object.freeze({query: '', type: ''});
+  const emptyFilters = Object.freeze({query: '', type: '', status: ''});
   const initialView = () => Object.freeze({selected: null, filters: emptyFilters, zoom: 1,
     allLinks: false, back: Object.freeze([]), forward: Object.freeze([])});
   function transition(view, action) {
@@ -125,22 +125,42 @@
           back: Object.freeze([...view.back, view.selected])});
       case 'filter': return next({filters: Object.freeze({...view.filters, ...action.filters})});
       case 'clear-filters': return next({filters: emptyFilters});
+      case 'clear-filter': return next({filters: Object.freeze({...view.filters, [action.key]: ''})});
       case 'zoom': return next({zoom: action.zoom});
       case 'all-links': return next({allLinks: action.value});
       case 'reset-viewport': return next({zoom: 1});
       default: throw new Error(`Unknown view action: ${action.type}`);
     }
   }
-  const noteMatches = (view, note) => matches(note, view.filters.query, view.filters.type);
+  const noteMatches = (view, note) => matches(note, view.filters.query, view.filters.type, view.filters.status || '');
   function visibleNotes(board, view) {
     return board.notes.filter(note => noteMatches(view, note));
+  }
+  /* Reading order: column (time) order, then lane order, then file order. */
+  function orderedNotes(board, index) {
+    const pos = list => new Map(list.map((item, i) => [item.id, i]));
+    const col = pos(board.columns), lane = pos(board.lanes), file = pos(board.notes);
+    return [...board.notes].sort((a, b) => col.get(a.column) - col.get(b.column) ||
+      lane.get(a.lane) - lane.get(b.lane) || file.get(a.id) - file.get(b.id));
+  }
+  function results(board, index, view) {
+    return orderedNotes(board, index).filter(note => noteMatches(view, note));
+  }
+  /* Active filters as removable chips, in a stable order. */
+  function filterChips(view) {
+    const f = view.filters, chips = [];
+    if (f.query.trim()) chips.push({key: 'query', label: `Text: “${f.query.trim()}”`});
+    if (f.type) chips.push({key: 'type', label: `Type: ${types[f.type]}`});
+    if (f.status) chips.push({key: 'status', label: `Evidence: ${f.status}`});
+    return chips;
   }
   function selectionOutsideFilters(board, index, view) {
     const note = view.selected && index.notes.get(view.selected);
     return Boolean(note) && !noteMatches(view, note);
   }
   const api = {types, statuses, maxBytes, validate, matches, connections, deepFreeze, indexBoard,
-    admit, admitValue, serialize, initialView, transition, visibleNotes, selectionOutsideFilters};
+    admit, admitValue, serialize, initialView, transition, visibleNotes, selectionOutsideFilters,
+    orderedNotes, results, filterChips};
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.EventStormingModel = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

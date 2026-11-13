@@ -145,3 +145,15 @@ and trade-offs here without rewriting earlier entries.
 - Round trip holds for custom fields on root/session/columns/lanes/notes/links;
   `serialize(admit(serialize(b)).board)` is byte-stable (key order preserved).
 - Data-only rendering/file:// startup/offline still need a browser run.
+
+## 2026-11-12 — Slice 5: ordered results, evidence filter, chips
+
+- Filters now `{query, type, status}`; `matches(note, q, type, status='')`.
+  "Evidence" filter = note `status` (observed/reported/…).
+- `M.orderedNotes(board)` = column order → lane order → file order;
+  `M.results(board, index, view)` = ordered ∩ filters. `M.filterChips(view)` →
+  `[{key,label}]` in query/type/status order; `{type:'clear-filter', key}` clears one.
+- viewer: `#results` `<ol>` (third grid column) mirrors board selection via
+  `aria-current`; `#filter-chips` with per-chip remove + "Clear all filters";
+  selected-outside-filter notice has a Clear filters button. Zero results keep
+  selection. Not browser-run (no playwright).

@@ -29,11 +29,13 @@
     <section class="toolbar" aria-label="Board controls">
       <label>Search notes<input id="search" type="search" placeholder="Title, owner, evidence…"></label>
       <label>Note type<select id="type"><option value="">All types</option></select></label>
+      <label>Evidence<select id="status"><option value="">Any evidence</option></select></label>
       <label>Zoom<select id="zoom"><option value="0.7">70%</option><option value="0.85">85%</option><option value="1" selected>100%</option><option value="1.2">120%</option></select></label>
       <label class="checkbox"><input id="all-links" type="checkbox"> All matching links</label>
       <button id="reset" type="button">Reset view</button>
       <output id="count" aria-live="polite"></output>
     </section>
+    <div id="filter-chips" class="chips" aria-label="Active filters"></div>
     <p id="message" role="status" aria-live="polite"></p>
     <div class="workspace">
       <section class="board-panel" aria-label="EventStorming timeline">
@@ -42,6 +44,7 @@
           <div id="board-wrap"><div id="board"><svg id="links" aria-hidden="true"></svg></div></div>
         </div>
       </section>
+      <section class="results" aria-labelledby="results-title"><h2 id="results-title">Results</h2><ol id="results"></ol></section>
       <aside id="details" aria-labelledby="detail-title"><h2 id="detail-title">Inspect a note</h2><p>Select any note to see its evidence, ownership, and relationships.</p></aside>
     </div>
     <section class="legend" aria-label="Note legend" id="legend"></section>

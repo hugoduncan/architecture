@@ -147,7 +147,7 @@ test('filter and viewport resets are independent; selection survives filtering',
 test('partial filter updates merge; all-links toggles independently of selection', () => {
   let v = M.transition(M.initialView(), {type: 'filter', filters: {query: 'refund'}});
   v = M.transition(v, {type: 'filter', filters: {type: 'event'}});
-  assert.deepEqual(v.filters, {query: 'refund', type: 'event'});
+  assert.deepEqual(v.filters, {query: 'refund', type: 'event', status: ''});
   v = M.transition(v, {type: 'all-links', value: true});
   assert.equal(v.allLinks, true);
   assert.equal(v.selected, null);
@@ -177,4 +177,46 @@ test('export includes every note regardless of view filters or selection', () =>
   v = M.transition(v, {type: 'select', id: 'E2'});
   assert.equal(M.visibleNotes(board, v).length, 1);
   assert.equal(JSON.parse(M.serialize(board)).notes.length, sample.notes.length);
+});
+
+test('results are in column, lane, then file order and respect all filters', () => {
+  const input = copy();
+  input.notes = [...input.notes].reverse();
+  const {board, index} = M.admitValue(input);
+  const col = new Map(board.columns.map((c, i) => [c.id, i]));
+  const lane = new Map(board.lanes.map((l, i) => [l.id, i]));
+  const ordered = M.orderedNotes(board, index);
+  assert.equal(ordered.length, board.notes.length);
+  for (let i = 1; i < ordered.length; i++) {
+    const [a, b] = [ordered[i - 1], ordered[i]];
+    const d = col.get(a.column) - col.get(b.column) || lane.get(a.lane) - lane.get(b.lane);
+    assert.ok(d <= 0, `${a.id} before ${b.id}`);
+  }
+  const status = board.notes[0].status;
+  const v = M.transition(M.initialView(), {type: 'filter', filters: {status}});
+  const hits = M.results(board, index, v);
+  assert.ok(hits.length > 0);
+  assert.ok(hits.every(n => n.status === status));
+  assert.equal(hits.length, board.notes.filter(n => n.status === status).length);
+});
+
+test('filter chips describe active filters and can be cleared one at a time', () => {
+  let v = M.initialView();
+  assert.deepEqual(M.filterChips(v), []);
+  v = M.transition(v, {type: 'filter', filters: {query: '  terms ', type: 'event', status: 'inferred'}});
+  assert.deepEqual(M.filterChips(v).map(c => c.key), ['query', 'type', 'status']);
+  assert.equal(M.filterChips(v)[0].label, 'Text: “terms”');
+  v = M.transition(v, {type: 'clear-filter', key: 'type'});
+  assert.deepEqual(M.filterChips(v).map(c => c.key), ['query', 'status']);
+  v = M.transition(v, {type: 'clear-filters'});
+  assert.deepEqual(M.filterChips(v), []);
+});
+
+test('zero results keep the selection and report it as outside filters', () => {
+  const {board, index} = M.admitValue(sample);
+  let v = M.transition(M.initialView(), {type: 'select', id: board.notes[0].id});
+  v = M.transition(v, {type: 'filter', filters: {query: 'zzz-no-such-text'}});
+  assert.equal(M.results(board, index, v).length, 0);
+  assert.equal(v.selected, board.notes[0].id);
+  assert.equal(M.selectionOutsideFilters(board, index, v), true);
 });

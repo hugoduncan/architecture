@@ -51,8 +51,12 @@ and annotate completed items with test results, evidence paths, or commits.
 
 - [ ] Implement deliberate Open board / Explore example start states, loading,
       empty/error recovery, board information, and separate source-review labels.
-- [ ] Add ordered result/list views, search/type/evidence filters, counts, filter
+- [x] Add ordered result/list views, search/type/evidence filters, counts, filter
       chips, clear action, and selected-outside-filter/zero-result handling.
+      `M.orderedNotes/results/filterChips`, `clear-filter` action, status filter;
+      viewer Results list + chips + Clear filters. Model tests 17/17; viewer
+      `node --check` only.
+  - [ ] Browser-verify results list/chips/zero-result behaviour (needs playwright).
 - [ ] Synchronize board, list, and inspector without duplicating authoritative
       state or mutating snapshot data; assert consistency in tests.
 - [ ] Expose full titles, descriptions, evidence/ownership, relationship directions,

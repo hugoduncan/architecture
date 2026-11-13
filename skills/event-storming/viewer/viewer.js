@@ -16,7 +16,7 @@
     $('message').textContent = text;
     $('message').classList.toggle('error', error);
   };
-  const match = note => M.matches(note, view.filters.query, view.filters.type);
+  const match = note => M.matches(note, view.filters.query, view.filters.type, view.filters.status);
   const noteById = id => index.notes.get(id);
 
   Object.entries(M.types).forEach(([type, label]) => {
@@ -30,9 +30,16 @@
     $('legend').append(item);
   });
 
+  M.statuses.forEach(status => {
+    const option = make('option', status);
+    option.value = status;
+    $('status').append(option);
+  });
+
   function select(id, focus = false) {
     view = M.transition(view, {type: 'select', id});
     buttons.forEach((button, key) => button.setAttribute('aria-pressed', String(key === id)));
+    renderResults();
     renderDetails();
     renderLinks();
     if (focus) {
@@ -56,7 +63,14 @@
     panel.append(make('div', `${note.id} · ${M.types[note.type]}`, 'eyebrow'));
     title.textContent = note.title;
     panel.append(title);
-    if (!match(note)) panel.append(make('p', 'This selected note is outside the current filters.', 'review'));
+    if (!match(note)) {
+      const outside = make('p', 'This selected note is outside the current filters. ', 'review');
+      const clear = make('button', 'Clear filters');
+      clear.type = 'button';
+      clear.addEventListener('click', clearFilters);
+      outside.append(clear);
+      panel.append(outside);
+    }
     const dl = make('dl');
     const fields = {
       Status: note.status,
@@ -196,13 +210,60 @@
       buttons.get(note.id).classList.toggle('dimmed', !visible);
     });
     $('count').textContent = `${count} / ${model.notes.length} notes match`;
+    renderChips();
+    renderResults();
     renderDetails();
     renderLinks();
+  }
+  function renderChips() {
+    const box = $('filter-chips');
+    box.replaceChildren();
+    const chips = M.filterChips(view);
+    chips.forEach(chip => {
+      const button = make('button', `${chip.label} ×`, 'chip');
+      button.type = 'button';
+      button.setAttribute('aria-label', `Remove filter ${chip.label}`);
+      button.addEventListener('click', () => { view = M.transition(view, {type: 'clear-filter', key: chip.key}); syncControls(); applyFilters(); });
+      box.append(button);
+    });
+    if (chips.length) {
+      const all = make('button', 'Clear all filters');
+      all.type = 'button';
+      all.addEventListener('click', clearFilters);
+      box.append(all);
+    }
+  }
+  function clearFilters() {
+    view = M.transition(view, {type: 'clear-filters'});
+    syncControls();
+    if (model) applyFilters();
+  }
+  /* Ordered list equivalent of the board; selection is shared via view state. */
+  function renderResults() {
+    const list = $('results');
+    list.replaceChildren();
+    const hits = M.results(model, index, view);
+    if (!hits.length) {
+      list.append(make('li', model.notes.length ? 'No notes match the current filters.' : 'This board has no notes.', 'empty'));
+      return;
+    }
+    hits.forEach(note => {
+      const item = make('li');
+      const button = make('button', note.title);
+      button.type = 'button';
+      button.dataset.type = note.type;
+      button.setAttribute('aria-current', String(note.id === view.selected));
+      button.title = `${note.id} · ${M.types[note.type]} · ${note.status}`;
+      button.addEventListener('click', () => select(note.id, true));
+      item.append(button);
+      list.append(item);
+    });
   }
   /* Reflect view state into form controls; controls are inputs, never the source of truth. */
   function syncControls() {
     $('search').value = view.filters.query;
     $('type').value = view.filters.type;
+    $('status').value = view.filters.status;
     $('zoom').value = String(view.zoom);
     $('all-links').checked = view.allLinks;
   }
@@ -247,6 +308,8 @@
         $('board').replaceChildren(svg);
         buttons = new Map();
         $('details').replaceChildren();
+        $('results').replaceChildren();
+        $('filter-chips').replaceChildren();
         fault.unrecoverable = true;
       }
       throw fault;
@@ -260,6 +323,7 @@
   const update = (action, render) => { view = M.transition(view, action); if (model) render(); };
   $('search').addEventListener('input', e => update({type: 'filter', filters: {query: e.target.value}}, applyFilters));
   $('type').addEventListener('change', e => update({type: 'filter', filters: {type: e.target.value}}, applyFilters));
+  $('status').addEventListener('change', e => update({type: 'filter', filters: {status: e.target.value}}, applyFilters));
   $('zoom').addEventListener('change', e => update({type: 'zoom', zoom: Number(e.target.value)}, applyZoom));
   $('all-links').addEventListener('change', e => update({type: 'all-links', value: e.target.checked}, renderLinks));
   $('reset').addEventListener('click', reset);
