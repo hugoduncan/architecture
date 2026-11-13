@@ -19,8 +19,15 @@ open skills/event-storming/viewer/index.html
   incoming/outgoing relationships. Select a connected note in the detail panel
   to navigate to it. Relationship conditions appear in that panel.
 - Search titles, IDs, descriptions, evidence, owners, statuses, and type names.
-  Combine search with a type filter. Nonmatching notes are dimmed to preserve
-  context; links are drawn only when both endpoints match.
+  Combine search with the type and evidence filters. Nonmatching notes are dimmed to preserve
+  context; links are drawn only when both endpoints match. The **Results** list
+  shows matching notes in reading order with a matching/total count; active
+  filters appear as chips (each removable) with **Clear filters**. A selection
+  hidden by filters stays inspectable and is flagged. In the list, Arrow keys,
+  Home and End step through results; Escape in search clears the query.
+- Relationship endpoints in the detail panel are marked "(outside current
+  filters)" or "(outside current view)" when hidden or scrolled away.
+- Skip links jump to Board, Results list, and Details (useful on narrow screens).
 - **Back / Forward** step through selection history; **Reveal selected** scrolls
   the selected note into view without changing filters or zoom.
 - Use zoom or **Fit board** for a wider overview; zooming keeps the board point
@@ -44,8 +51,10 @@ editing, collaboration, or persistence across reloads. Export a copy when needed
 See the [architectural design](../../../ramora/event-storming-viewer.md)
 for purpose, constraints, decisions, state ownership, trust boundaries, trade-offs,
 and verification limits, using the repository's system-design model.
-The [proposed usability redesign](../../../ramora/event-storming-viewer/design.md)
-covers improved inspection and approval flows; it is not implemented behavior.
+The [usability redesign](../../../ramora/event-storming-viewer/design.md)
+covers inspection and approval flows. The inspection workspace described above is
+implemented; approval/review records, review export, and unsaved-review guards are
+proposals only (blocked on policy decisions) and are not implemented behavior.
 
 ## Create a board
 
@@ -95,7 +104,8 @@ PLAYWRIGHT_MODULE=/absolute/path/to/playwright \
 
 `browser-inspection.cjs` covers the inspection workspace: start-panel open,
 results list/filter chips/zero results, board–list–inspector agreement,
-back/forward/reveal, fit/reset viewport, keyboard stepping, skip links, and
+back/forward/reveal, fit/reset viewport, centre-preserving zoom, inspector
+relationships and outside-view markers, keyboard stepping, skip links, and
 render-fault recovery (prior board restored, or return to start).
 
 Set `SCREENSHOT_PATH` to optionally save a desktop screenshot. Neither Playwright

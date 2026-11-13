@@ -119,6 +119,9 @@ and annotate completed items with test results, evidence paths, or commits.
 
 - [ ] Run model and browser regressions on actual file:// assets; record versions,
       fixtures, script/network errors, and supported/untested environments.
+  - [x] Inspection-only run 2026-11-12 (Slice 16): Node v26.12.0, playwright 1.65.0,
+        Chrome 157.0.8103.51, macOS; model 34/34, smoke + inspection pass, no
+        script/network errors. Untested: Firefox, Safari, assistive tech. Rerun after approval work.
 - [ ] After G5 agreement, reassess provisional U1–U6 evidence against the agreed
       criteria and coverage: reuse only demonstrably applicable results, rerun
       affected checks, and collect missing evidence before claiming acceptance.
@@ -126,6 +129,9 @@ and annotate completed items with test results, evidence paths, or commits.
       successful interactions. Explain unmet targets and remaining risks.
 - [ ] Update viewer usage, JSON/review contracts, architecture overview, requirements,
       tests, and working state; distinguish implemented behavior from proposals.
+  - [x] Viewer README: results list/chips/evidence filter, outside-filter/view markers,
+        list keyboard, skip links; inspection marked implemented, approval marked proposal.
+  - [ ] Review contract, architecture overview, requirements (after G1–G4).
 - [ ] Review purpose→decision→responsibility→test traceability and all AC1–AC7;
       record unresolved obligations rather than checking them off as passed.
 - [ ] Obtain human review of delivered behavior/evidence; close only when acceptance

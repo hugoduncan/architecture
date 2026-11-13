@@ -276,3 +276,11 @@ and trade-offs here without rewriting earlier entries.
   (applyZoom can run before the listener block).
 - The browser test sets the viewport to 700×600 at 120% zoom, then checks at both scroll extremes that each marker matches
   the getBoundingClientRect intersection. Zoom options max out at 120%, so 2 is not available.
+
+## 2026-11-12 — Slice 16: inspection integration run + README sync
+
+- Environment recorded in steps.md (Chrome 157.0.8103.51, playwright 1.65.0, Node 26.12.0); all suites pass.
+- README no longer calls the whole redesign "not implemented": inspection is implemented, approval is a proposal.
+- Remaining open items are all gated: G1–G4 (approval policy), G5 (operating envelope/U1–U6),
+  user studies (failed tasks, U1–U5), U6 measurement, view-state persistence decision, human review.
+  No further autonomous inspection work identified.
