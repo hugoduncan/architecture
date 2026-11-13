@@ -603,3 +603,24 @@ verification. G5 was resolved by scoped user acceptance; see Slice 7.
       as `browser-orientation.cjs` does.
       - Done: precondition asserts `#count` non-empty; both restore cases
         check `#board-info` includes `16 notes`.
+
+## Test review follow-up (8)
+
+- [ ] Make the `browser-boundary.cjs` "not displayed" check cover attributes
+      too. It only checks `body.innerText` for `-MARK`. The viewer also puts
+      note fields into the DOM outside rendered text: the board note
+      `aria-label` and `title` tooltip (`viewer.js` `renderBoard`), the results
+      tooltip, and `document.title`. An approval-like value that leaked into an
+      accessible name or tooltip would show to screen-reader and hover users,
+      and this test would still pass. Assert that
+      `document.documentElement.outerHTML` contains no `-MARK`. That covers
+      text, attributes, and the `<title>` in one check. Keep the controls check
+      as it is.
+- [ ] Stop pinning results-list title length in `browser-synchronized.cjs`.
+      The long-text loop asserts that the results button text includes
+      `note.title.slice(0, 200)`. AC2 needs full text to be reachable, and the
+      inspector asserts just above it already prove that (full title,
+      description, owner, evidence). The design doesn't say how much of a title
+      the list entry shows. A list that legitimately shortened long titles
+      (with the inspector keeping the full text) would fail. Remove the assert.
+      If list identity matters, check that the entry is found by `result(note.id)`.

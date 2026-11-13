@@ -526,3 +526,7 @@ Closed as accepted for current use, not abandoned. Tasks 001–003 are unchanged
   markers; lifecycle unsafe/non-JSON duplicates of smoke removed (header,
   summary, README updated); lifecycle count/board-info wording unpinned.
 - 35 model+fixture tests pass; all 7 browser suites pass on Chrome 157 (file://).
+
+## 2026-11-13 — test review (8)
+
+- Added 2 follow-up steps. 35 model tests pass, and the boundary and synchronized suites pass on Chrome 157.
