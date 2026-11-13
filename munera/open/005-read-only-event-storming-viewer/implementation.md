@@ -34,3 +34,7 @@ notes/checklist were preserved rather than reorganized. Staged and unstaged
   `ramora/event-storming-viewer.md` and the linked read-only design, ownership,
   inspection, requirements, and validation documents. The viewer overview describes
   the task 001 baseline, not current implementation evidence.
+
+## 2026-11-12 — design-review: ambiguity turn
+
+- Ambiguity review added 1 new design step; frozen scope unchanged.
