@@ -645,3 +645,25 @@ verification. G5 was resolved by scoped user acceptance; see Slice 7.
       content"), and point both to `browser-export.cjs`.
       - Done: synchronized export checks and `exportedJson` binding removed;
         header, summary line, and README paragraph point to browser-export.cjs.
+
+## Test review follow-up (10)
+
+- [ ] Drop the per-fixture rejection loop in `browser-lifecycle.cjs`.
+      "Accepted board survives every malformed candidate" uploads all five
+      `malformed-*` fixtures in turn. The viewer has one rejection path
+      (`admit` error → message, board unchanged), so the five uploads exercise
+      it five times. They only differ in which admission rule fails, and
+      `fixtures.test.cjs` "malformed fixtures are rejected with a specific
+      error" already covers those rules. `browser-smoke.cjs` also uploads a
+      dangling-link board (`dangling.json`), which is the same case as
+      `malformed-dangling-link`. Keep one malformed replacement that checks
+      the title and note count stay unchanged, and drop the loop. This is the
+      same one-authoritative-test rule test review (7) applied to the
+      lifecycle duplicates of smoke.
+- [ ] Make the `browser-orientation.cjs` keyboard comment match what the test
+      checks. The comment says "Tab from the board viewport reaches board
+      notes, then results, without a pointer", but the test presses Tab once
+      and only asserts that focus lands on a note. Either drop "then results"
+      or add the assertion. The results list is already reachable by keyboard
+      through the "Results list" skip link (`browser-inspection.cjs`) and the
+      Home/ArrowDown/End checks.

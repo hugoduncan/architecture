@@ -547,3 +547,7 @@ Closed as accepted for current use, not abandoned. Tasks 001–003 are unchanged
 - addressed 1 review step: synchronized-suite export checks removed;
   header, summary, and README point to `browser-export.cjs`.
 - 35 model+fixture tests pass; synchronized suite passes on Chrome 157 (file://).
+
+## 2026-11-13 — test review (10)
+
+- Added 2 follow-up steps. 35 model tests pass; browser suites not run.
