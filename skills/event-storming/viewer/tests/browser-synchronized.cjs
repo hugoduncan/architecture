@@ -64,7 +64,6 @@ const sample = require('../sample.js');
       assert.equal(await page.locator('#details', {hasText: 'outside the current filters'}).count(),
         inList ? 0 : 1, `outside-filter notice ${label}`);
     }
-    assert.ok(cases.some(c => !c.anchor), 'unanchored cases exercised');
     // Filters/search are presentation only: exported content is unchanged (AC2, AC4).
     assert.deepEqual(await exported(), before, 'filtered export equals unfiltered accepted board');
     await page.locator('#reset-filters').click();

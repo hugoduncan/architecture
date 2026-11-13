@@ -1,7 +1,8 @@
 /* Optional: PLAYWRIGHT_MODULE=/absolute/path/to/playwright node tests/browser-lifecycle.cjs
    Browser regressions for the load lifecycle (AC1, AC5, AC6): start/loading/empty/error
    states, admission rejection keeps the accepted board, stale reads never win,
-   the renderer-failure outcome table (including export identity), and inert unsafe text. */
+   the renderer-failure outcome table (including its export identity), and inert unsafe text.
+   Pending-read and rejected-candidate export identity: browser-export.cjs. */
 'use strict';
 const {launch, openViewer, fixture} = require('./browser-launch.cjs');
 const assert = require('node:assert/strict');
@@ -47,7 +48,6 @@ const sampleText = JSON.stringify(sample, null, 2) + '\n';
     }
     await upload('#file', 'garbage.json', '{not json');
     assert.match(await text('message'), /Could not load board/);
-    assert.equal(await exported(), sampleText, 'export after rejections is the accepted board');
 
     // Loading state, and a stale read never replaces a later accepted board.
     const later = structuredClone(sample); later.session.title = 'Later board';
@@ -55,7 +55,6 @@ const sampleText = JSON.stringify(sample, null, 2) + '\n';
     await pendingRead('slow-older.json');
     assert.match(await text('message'), /Reading slow-older\.json/);
     assert.equal(await page.evaluate(() => document.body.getAttribute('aria-busy')), 'true');
-    assert.equal(await exported(), sampleText, 'export during a pending read uses the accepted board');
     await upload('#file', 'later.json', JSON.stringify(later));
     assert.equal(await text('title'), 'Later board');
     await releaseRead('slow-older.json');
@@ -143,6 +142,6 @@ const sampleText = JSON.stringify(sample, null, 2) + '\n';
     assert.ok((await text('board')).includes('<img src=x onerror=alert(1)>'));
 
     assertClean();
-    console.log('Browser lifecycle checks passed: start/error/empty states, rejection keeps accepted board, loading + stale reads, pending-read export, render-fault outcome table (file and example replacement) with export identity, inert unsafe text, offline.');
+    console.log('Browser lifecycle checks passed: start/error/empty states, rejection keeps accepted board, loading + stale reads, render-fault outcome table (file and example replacement) with export identity, inert unsafe text, offline.');
   } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });

@@ -443,13 +443,14 @@ verification. G5 was resolved by scoped user acceptance; see Slice 7.
 
 ## Test review follow-up (3)
 
-- [ ] Drop the self-check on the test's own case table in
+- [x] Drop the self-check on the test's own case table in
       `browser-synchronized.cjs`. `assert.ok(cases.some(c => !c.anchor),
       'unanchored cases exercised')` checks the literal `cases` array, not the
       viewer. It can only fail if someone edits the test, so it is a test of
       the test. Remove it. The anchored cases already stop agreement from
       passing vacuously.
-- [ ] Keep one authoritative browser test for each export-identity case.
+      - Done: assertion removed.
+- [x] Keep one authoritative browser test for each export-identity case.
       Both `browser-lifecycle.cjs` and `browser-export.cjs` check that export
       returns the accepted board while a read is pending, and again after a
       rejected candidate. The lifecycle checks are single inline asserts
@@ -459,3 +460,6 @@ verification. G5 was resolved by scoped user acceptance; see Slice 7.
       candidate → previous board). Remove the two lifecycle asserts. Keep the
       lifecycle export checks that belong to the renderer-failure outcome table,
       and update the lifecycle header/summary text to match.
+      - Done: both lifecycle asserts removed; renderer-failure export checks
+        kept; header points to browser-export.cjs, summary drops
+        "pending-read export".

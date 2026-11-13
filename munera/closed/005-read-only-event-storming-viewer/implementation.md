@@ -473,3 +473,10 @@ Closed as accepted for current use, not abandoned. Tasks 001–003 are unchanged
 ## 2026-11-13 — test review (3)
 
 - Added 2 follow-up steps. Model tests (36) and the lifecycle, export, and synchronized suites pass on Chrome 157.
+
+## 2026-11-13 — test review (3) follow-up
+
+- addressed 2 review steps: removed the synchronized suite's case-table
+  self-check; dropped lifecycle's duplicate pending-read/rejected-candidate
+  export asserts (browser-export.cjs is authoritative).
+- 36 model+fixture tests pass; lifecycle, synchronized, export suites pass on Chrome 157 (file://).
