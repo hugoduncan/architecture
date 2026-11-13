@@ -39,6 +39,8 @@ Sources:
   SP1–SP4, candidate interface obligations, counterexamples, and composition.
 - [Approval requirements](requirements/approval.md) — R9–R13 and SP5 extend the
   model with D7, P9–P11, and A6; detailed semantics remain proposed.
+- [KAOS analysis](requirements/kaos.md) — traced goal refinements, agent
+  responsibilities, operations, obstacles, and verification obligations for R1–R13.
 
 A **record** is an authored symbolic assertion, not the business fact it reports.
 An **occurrence** is a distinct note identity; repeated business-event types can

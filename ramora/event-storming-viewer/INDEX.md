@@ -13,6 +13,8 @@ world outcomes, domains, shared phenomena, candidate interface specifications,
 and correctness/composition concerns. The user confirmed inspection plus approval,
 excluding board editing. [Approval requirements](requirements/approval.md) are
 proposed details, not implemented capability or an approved baseline.
+[KAOS analysis](requirements/kaos.md) adds goal refinement, responsibilities,
+operations, obstacles, and evidence obligations.
 
 ## Purpose and success
 

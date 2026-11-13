@@ -82,3 +82,19 @@ non-repudiation is promised. Other detailed policies remain proposals: approval
 scope/meaning, withdrawal, conflicting records, and retention need agreement.
 Requirements, context, frame analysis, and design index reflect the confirmed
 scope. This is documentation work only; no runtime tests or code changes.
+
+## KAOS analysis
+
+[KAOS model](../ramora/event-storming-viewer/requirements/kaos.md) refines R1–R13
+without replacing the Problem Frames records. Linked documents cover domain/agent
+models, operations/evidence, and obstacles/decisions. KG4–KG12 are software leaves
+assigned to the viewer; KE1–KE4 explicitly assign browser, reviewer, and policy
+expectations. Authority without identity checks remains confirmed; no authentication
+alternative is reintroduced. Approval remains unimplemented.
+
+First unresolved decision: whole-board versus explicit partial approval scope and
+its meaning. Both are unselected alternatives. Withdrawal/conflict rules, retention,
+and operating-envelope targets also need agreement. Checks found all requirement
+traces and software-leaf operation/check links; all documents are below 1,000 words
+and relative links resolve. No runtime tests, formal proof, or stakeholder
+validation performed. No tasks/code changed.
