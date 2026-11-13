@@ -626,3 +626,20 @@ verification. G5 was resolved by scoped user acceptance; see Slice 7.
       (with the inspector keeping the full text) would fail. Remove the assert.
       If list identity matters, check that the entry is found by `result(note.id)`.
       - Done: length assert replaced by `result(note.id)` count 1.
+
+## Test review follow-up (9)
+
+- [ ] Keep `browser-export.cjs` as the only browser test for "filters don't
+      change export", as test review (3) did for export identity.
+      `browser-synchronized.cjs` exports twice more: the sample board before
+      and after the filter grid ("filtered export equals unfiltered accepted
+      board") and the dense board before and after search plus inspector
+      navigation ("dense export unchanged by filters/navigation").
+      `browser-export.cjs` already covers both more strongly. It compares
+      against the input board, not an earlier export: "export ignores search
+      and selection" on a custom-field board, and "dense export with nothing
+      matching". Remove the synchronized export checks (`before`,
+      `denseBefore`, and the `exportedJson` binding). Update the
+      synchronized header ("filters that never change board content") and
+      the README synchronized paragraph ("filtering never changes exported
+      content"), and point both to `browser-export.cjs`.

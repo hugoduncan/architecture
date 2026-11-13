@@ -537,3 +537,7 @@ Closed as accepted for current use, not abandoned. Tasks 001–003 are unchanged
   `outerHTML` (text, attributes, title); synchronized long-text list
   check asserts entry presence by id, not title length.
 - 35 model+fixture tests pass; boundary and synchronized suites pass on Chrome 157 (file://).
+
+## 2026-11-13 — test review (9)
+
+- Added 1 follow-up step. Tests not run: the sandbox blocked `node --test`.
