@@ -78,7 +78,7 @@ browser checks were run in Chrome; other browsers have not been verified.
 From the repository root, run dependency-free model tests:
 
 ```sh
-node --test skills/event-storming/viewer/tests/model.test.cjs
+node --test skills/event-storming/viewer/tests/*.test.cjs
 ```
 
 An optional browser smoke test requires an existing Playwright installation and
@@ -89,7 +89,14 @@ and absence of network requests/browser script errors:
 ```sh
 PLAYWRIGHT_MODULE=/absolute/path/to/playwright \
   node skills/event-storming/viewer/tests/browser-smoke.cjs
+PLAYWRIGHT_MODULE=/absolute/path/to/playwright \
+  node skills/event-storming/viewer/tests/browser-inspection.cjs
 ```
+
+`browser-inspection.cjs` covers the inspection workspace: start-panel open,
+results list/filter chips/zero results, board–list–inspector agreement,
+back/forward/reveal, fit/reset viewport, keyboard stepping, skip links, and
+render-fault recovery (prior board restored, or return to start).
 
 Set `SCREENSHOT_PATH` to optionally save a desktop screenshot. Neither Playwright
 nor Node is required to use the viewer itself.

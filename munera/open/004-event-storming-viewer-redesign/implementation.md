@@ -237,3 +237,21 @@ and trade-offs here without rewriting earlier entries.
   `match` helper. Links rule unchanged: allLinks or touching selection, both endpoints visible.
 - `indexBoard` now also returns `links: Map(id → link)`.
 - Not browser-run (no playwright).
+
+## 2026-11-12 — Slice 13: browser verification unblocked
+
+- Playwright is not vendored; install it outside the repo and point at it:
+  `mkdir -p /tmp/pw && cd /tmp/pw && npm i playwright@1.65.0`, then
+  `PLAYWRIGHT_MODULE=/tmp/pw/node_modules/playwright node tests/browser-{smoke,inspection}.cjs`
+  (from `viewer/`). Uses `channel: 'chrome'` (system Google Chrome).
+- Earlier "needs playwright" slices now browser-verified: both suites pass with no
+  console errors or network requests. Earlier slices introduced no regressions.
+- New `tests/browser-inspection.cjs`. Render faults are forced by replacing
+  `window.EventStormingModel.boardSummary` in the page. The api object isn't frozen,
+  and viewer.js calls `M.boardSummary` through the shared reference, so this works
+  without a test hook in production code.
+- Fault message wording differs by entry point: a file load says "…previous board is
+  unchanged." (openFile catch), while the sample/renderFault path says "…shown unchanged".
+  Both are accurate, so the test accepts either.
+- Model tests: run `node --test tests/*.test.cjs`. A plain `node --test tests/` also
+  passes (33/33).

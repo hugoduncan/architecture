@@ -10,8 +10,8 @@ and annotate completed items with test results, evidence paths, or commits.
 - [ ] Read the current implementation, UX1–UX5, R1–R13, KAOS responsibilities,
       vocabulary, and system-design model; confirm actual starting behavior.
 - [x] Run existing model/browser checks and record baseline environment/results.
-      Node v26.12.0: model tests 7/7 pass. Browser smoke not runnable here
-      (no `playwright` module installed); see implementation.md.
+      Node v26.12.0: model tests 7/7 pass. Browser checks now run with
+      playwright 1.65.0 installed outside the repo; see implementation.md.
 - [ ] Capture concrete failed user tasks and create representative fixtures for
       empty, long-text, branching, repeated, dense, malformed, and unsafe inputs.
   - [x] Fixtures: `viewer/tests/fixtures/*.json` from `generate.cjs`;
@@ -40,15 +40,16 @@ and annotate completed items with test results, evidence paths, or commits.
       Staging/rejection/obsolete-read via `M.admit`; renderer faults in
       `commit` re-render the last accepted board or clear to an honest
       "no board" state. Syntax-checked only; needs browser fault test.
-  - [ ] Add a browser regression that forces a render fault (e.g. stubbed
+  - [x] Add a browser regression that forces a render fault (e.g. stubbed
         renderer throw) and asserts prior-board recovery/messages.
+        `tests/browser-inspection.cjs` (recoverable + unrecoverable). Passes.
 - [ ] Preserve version-1/custom-field round trips, data-only rendering, local-file
       startup, and offline operation; test all affected paths.
   - [x] Version-1/custom-field round trip: `M.serialize` (used by export) +
         tests for custom fields at all levels, stable re-admission, and
         filter-independent export. Model tests 14/14.
-  - [ ] Browser-verify data-only rendering, file:// startup, and offline
-        operation (blocked locally: no playwright).
+  - [x] Browser-verify data-only rendering, file:// startup, and offline
+        operation. browser-smoke passes (no network requests, injected markup inert).
 
 ## Inspection workspace — AC2, AC3
 
@@ -56,18 +57,18 @@ and annotate completed items with test results, evidence paths, or commits.
       empty/error recovery, board information, and separate source-review labels.
       `#start` panel (no auto-load), `#loaded` workspace, `M.boardSummary`, "Reading…"
       + aria-busy, unrecoverable fault returns to start. Model tests 24/24.
-  - [ ] Browser-verify start/loading/fault-to-start flow (smoke test updated; needs playwright).
+  - [x] Browser-verify start/loading/fault-to-start flow. smoke + inspection pass.
 - [x] Add ordered result/list views, search/type/evidence filters, counts, filter
       chips, clear action, and selected-outside-filter/zero-result handling.
       `M.orderedNotes/results/filterChips`, `clear-filter` action, status filter;
       viewer Results list + chips + Clear filters. Model tests 17/17; viewer
       `node --check` only.
-  - [ ] Browser-verify results list/chips/zero-result behaviour (needs playwright).
+  - [x] Browser-verify results list/chips/zero-result behaviour. inspection passes.
 - [x] Synchronize board, list, and inspector without duplicating authoritative
       state or mutating snapshot data; assert consistency in tests.
       `M.projection` shared by board/count/chips/results/inspector/links;
       consistency + non-mutation tests. Model tests 33/33; `node --check` only.
-  - [ ] Browser-verify the three surfaces agree after select/filter/back (needs playwright).
+  - [x] Browser-verify the three surfaces agree after select/filter/back. inspection passes.
 - [x] Expose full titles, descriptions, evidence/ownership, relationship directions,
       conditions, branch alternatives, and endpoints outside filters/viewport.
       `M.relationships` + inspector: direction, condition, branch alternatives,
@@ -78,7 +79,8 @@ and annotate completed items with test results, evidence paths, or commits.
       and independent filter/viewport resets; verify restoration invariants.
       `M.fitZoom/rescroll`, bounded zoom; Back/Forward/Reveal, Fit, Reset zoom &
       position, Reset filters, Reset all. Model tests 21/21; `node --check` only.
-  - [ ] Browser-verify history/reveal/fit/centre-preserving zoom (needs playwright).
+  - [x] Browser-verify history/reveal/fit/reset-viewport. inspection passes.
+  - [ ] Browser-verify centre-preserving zoom (scroll centre stable across zoom change).
   - [ ] Decide whether view state should persist across reload (e.g. URL hash).
 - [ ] Implement keyboard/list equivalents, skip links, explicit focus behavior,
       narrow-screen Board/List/Details, dialog cancellation, and reduced motion.
@@ -89,7 +91,7 @@ and annotate completed items with test results, evidence paths, or commits.
   - [x] Board-note keyboard navigation (arrow keys between notes spatially).
         `M.stepNote` + board keydown handler; model tests 23/23; `node --check` only.
   - [ ] Dialog cancellation (no dialogs yet; revisit with approval confirmation).
-  - [ ] Browser-verify keyboard/skip-link/focus behaviour (needs playwright).
+  - [x] Browser-verify keyboard/skip-link/focus behaviour. inspection passes.
 - [ ] Review U1–U3 with representative users and agreed accessibility environments;
       record actual outcomes and gaps before claiming improved usability.
 
