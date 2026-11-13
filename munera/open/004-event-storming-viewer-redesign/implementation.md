@@ -67,3 +67,8 @@ and trade-offs here without rewriting earlier entries.
 
 - No new ambiguity review feedback after the completed design follow-ups; frozen
   scope unchanged.
+
+## 2026-11-12 — Inconsistency re-review
+
+- No new inconsistency review feedback after the completed design follow-ups;
+  frozen scope unchanged.
