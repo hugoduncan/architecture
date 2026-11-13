@@ -523,3 +523,42 @@ verification. G5 was resolved by scoped user acceptance; see Slice 7.
       - Done: `validate`, `matches`, `minZoom`, `maxZoom` dropped from `api`;
         validation via `admitValue(…).ok/.error`, search via `projection().visible`,
         zoom bounds via clamped `transition` results (fitZoom lower bound too).
+
+## Test review follow-up (6)
+
+- [ ] Drop the projection test's remaining copies of `projection`'s own
+      formulas. In `model.test.cjs` "projection keeps board, results list and
+      inspector consistent…", three asserts restate the implementation line by
+      line, as the `visible` and `chips` copies that reviews (5)/(9) removed
+      did:
+      - `p.selected == (index.notes.has(view.selected) ? view.selected : null)`
+      - `p.selectedOutsideFilters == Boolean(p.selected) && !p.results.includes(p.selected)`
+      - `p.count.matching == p.visible.size` (`count.matching` *is* `visible.size`)
+      Replace them with checks between surfaces and fixed cases. Compare
+      `p.count.matching` with `p.results.length`, which is the list the count
+      describes. Assert `p.selected === null` for the `{select: 'missing'}` view.
+      The fixed `selectedOutsideFilters` cases are already pinned in "zero
+      results keep the selection…" and "filter and viewport resets are
+      independent…".
+- [ ] Make the model approval-like test's non-interpretation check use
+      distinctive markers. "approval-like custom fields round trip unchanged
+      and are not interpreted" only checks that the summary doesn't contain
+      `'approved'`. Its `reviewStatus: 'accepted'`, `approvalStatus:
+      'rejected'`, and `by: 'someone'` values go unchecked, and those common
+      words could also show up in ordinary session text. Use unique marker
+      values, as `browser-boundary.cjs` does (`APPROVER-MARK`/`APPROVAL-MARK`),
+      and assert that none appear in `boardSummary`. The round-trip assert
+      repeats "version-1 custom fields at every level survive…". Keep it only
+      if it adds something beyond the approval-like field names.
+- [ ] Stop pinning formats the design doesn't fix in the browser suites,
+      following test reviews (2)/(4):
+      - `browser-synchronized.cjs` compares `#count` to the full string
+        `` `${n} / ${total} notes match` `` twice, in the filter grid and the
+        dense case. The behaviour is that the count agrees with the list and the
+        total. Parse the two numbers from `#count` and compare them with
+        `listMatching.length` and the note total.
+      - `browser-launch.cjs` `exported()` asserts `suggestedFilename() ===
+        'event-storming-board.json'` on every export in every suite. The design
+        requires a complete, unchanged export, not this filename. Drop the
+        assert, or keep just one check in `browser-export.cjs` that the
+        download is named as a `.json` file.
