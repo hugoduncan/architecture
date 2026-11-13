@@ -55,11 +55,21 @@ read-only boundary avoids authored-state and approval lifecycle complexity. Thes
 trade-offs; prototype tests may reject them. Do not use faster completion to excuse
 semantic mistakes, inaccessible controls, or source claims misrepresented as viewer validation.
 
-## Evidence and next checks
+## Acceptance scope
 
-Source inspection supports the friction facts in the main design; no new browser
-measurement or user study was run. Historical Chrome smoke tests demonstrate some
-functionality, not these usability outcomes.
+On 2026-11-12 the user accepted task 005's implementation as “good enough for me.”
+G5 is resolved for current use; further studies are not closure prerequisites.
+This is human acceptance, not evidence that U1–U6 candidate measures were met.
+Task 005 records 36 model tests and seven browser suites passing on Chrome,
+Chromium, Firefox, and Playwright WebKit. Actual Safari, assistive technologies,
+representative-user comprehension, and quantitative performance remain unverified.
+See the [implementation record](../../../munera/closed/005-read-only-event-storming-viewer/implementation.md).
+
+## Proposed future checks (not closure prerequisites)
+
+Source inspection supports the baseline friction facts in the main design.
+Task 005's automated regressions demonstrate scoped functionality, not the proposed
+usability outcomes. No representative-user study or timing benchmark was run.
 
 Compare current viewer and prototype using equivalent fixtures and counterbalanced
 task order. Record versions, viewport, hardware, browser/assistive technology,
@@ -67,10 +77,8 @@ completion/error definitions, assistance, timings, and recordings with participa
 consent. Save results beside fixture references; inspect every failure, not only
 averages. Repeat after interaction changes.
 
-Checks so far: scenario fields, requirement links, and design-boundary consistency
-reviewed in prose. Proposed targets and intended-use suitability remain unvalidated.
-Obtain concrete failed-task examples, review inspection flows, and agree supported
-environments and acceptance targets. Approval policy and approval studies are
-out of scope. Existing task 004 automated results may be reused only where their
-fixtures and assertions support this read-only scope; no new measurements ran
-during this design revision.
+For broader claims, obtain concrete failed-task examples and agree supported
+environments and targets before running these studies. Task 005 records fresh
+read-only regression evidence; task 004 results remain historical. Approval policy
+and approval studies are out of scope. User acceptance does not convert candidate
+scenario measures into verified outcomes.

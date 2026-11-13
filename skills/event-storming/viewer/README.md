@@ -53,7 +53,8 @@ for purpose, constraints, decisions, state ownership, trust boundaries, trade-of
 and verification limits, using the repository's system-design model.
 The [usability redesign](../../../ramora/event-storming-viewer/design.md)
 covers read-only inspection. The inspection workspace described above is
-implemented; usability acceptance remains unverified. Approval actions, review
+implemented and accepted by the user for current use. Representative-user and
+assistive-technology studies and quantitative performance targets remain unverified. Approval actions, review
 records, computed approval status, and review packages are excluded from the design,
 not pending policy decisions. Source review text is an author claim, not a viewer
 endorsement. Export preserves the complete board without changing its values.
@@ -82,7 +83,9 @@ reduce clutter. Aggregates are candidate notes, not nested consistency container
 bounded-context overlays are not implemented. No architecture boundary is inferred.
 
 The viewer requires a modern browser with local JavaScript enabled. Automated
-browser checks were run in Chrome; other browsers have not been verified.
+browser checks passed in Chrome 157, Chromium 158, Firefox 159, and Playwright
+WebKit 27.2. Actual Safari and screen readers have not been verified; these checks
+are not accessibility certification or measured usability improvement.
 
 ## Tests
 

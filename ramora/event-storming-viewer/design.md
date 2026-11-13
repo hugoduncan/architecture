@@ -5,7 +5,7 @@ The inspection workspace is partly evidenced by
 [task 004](../../munera/closed/004-event-storming-viewer-redesign/implementation.md).
 This document describes intended behavior, not a claim that every interaction or
 usability outcome has been verified. See the [architecture](../event-storming-viewer.md)
-and [task 005](../../munera/open/005-read-only-event-storming-viewer/design.md).
+and [task 005](../../munera/closed/005-read-only-event-storming-viewer/design.md).
 
 ## Purpose and boundary
 
@@ -35,8 +35,9 @@ approval proposal is outside scope, not deferred behind policy decisions.
 ## Friction and intended responses
 
 These are baseline observations and design hypotheses, not measured user outcomes.
-Several responses now exist in the inspection implementation; acceptance remains
-subject to the [validation plan](design/validation.md).
+The inspection implementation is accepted by the user for current use (2026-11-12).
+The [validation plan](design/validation.md) retains unmeasured candidate outcomes;
+acceptance does not establish measured usability improvement.
 
 | Baseline friction | Intended response |
 | --- | --- |
@@ -85,6 +86,7 @@ No new framework or runtime dependency is required.
 - [Validation](design/validation.md): candidate targets and evidence limits.
 
 Preserve version-1 board compatibility and complete custom-field round trips.
-Approval gates G1–G4 are removed. Agree usability targets and supported environments
-before claiming acceptance; this does not block inspection engineering or
-exploratory checks. Existing smoke tests do not establish improved usability.
+Approval gates G1–G4 are removed. The user resolved G5 by accepting the current
+implementation for their use, waiving further studies as task-closure prerequisites.
+Broader support criteria and usability/accessibility/performance targets remain
+unestablished. Automated checks do not establish improved usability.

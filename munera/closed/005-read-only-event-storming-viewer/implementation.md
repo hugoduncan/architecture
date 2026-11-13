@@ -264,7 +264,33 @@ notes/checklist were preserved rather than reorganized. Staged and unstaged
 - Slice 7 is gated on the user: G5 criteria, representative-user and
   accessibility trials, and human acceptance.
 
-<!-- IMPLEMENTATION_BLOCKER: START -->
-- blocker: Slice 7 (AC7) needs G5 acceptance criteria and representative-user/accessibility trial evidence that only the user can supply or agree to.
-- required-human-action: Agree on G5 criteria (supported browsers/AT, workloads, study coverage, usability/performance targets), share any failed user tasks, and arrange the U1–U6 user trials.
-<!-- IMPLEMENTATION_BLOCKER: END -->
+## 2026-11-12 — User acceptance and closure
+
+The user confirmed: “so it has an implementation, but just want's to know if it
+is good enough? It is good enough for me.” This resolves the recorded Slice 7
+blocker by accepting the implementation for current use. G5/AC7 are explicitly
+renegotiated: no additional studies are prerequisites for this task's closure.
+This does not establish broader usability, accessibility, or performance claims.
+
+Acceptance trace (existing recorded runs, not rerun for this documentation change):
+
+| Criterion | Evidence |
+| --- | --- |
+| AC1 | Slice 2 lifecycle/admission/stale-read/recovery checks |
+| AC2 | Slice 3 shared projections, full details, relationship and filter checks |
+| AC3 | Slice 4 orientation, selection history, independent resets, keyboard and narrow-screen checks; no representative-user or screen-reader study |
+| AC4 | Slice 1 boundary audit, immutable/unknown-field round trips, qualified source review; Slice 3 filter invariance |
+| AC5 | Slices 2/5 recovery and pending-read export, complete custom-field export, honest notices and reload checks |
+| AC6 | Slice 6: 36 model tests; seven file:// browser suites on Chrome 157.0.8103.51, Chromium 158.0.8127.18, Firefox 159.0, Playwright WebKit 27.2 |
+| AC7 | Scoped user acceptance, recorded environments/outcomes, synchronized documentation, explicit evidence limits |
+
+Unperformed: representative-user/comprehension trials, assistive-technology trials,
+actual Safari verification, quantitative dense-workload performance measurements,
+and agreed general support/target criteria. U1–U6 candidate targets are not claimed
+as achieved, including U2's prior-viewport restoration target beyond recorded
+selection-history checks. No runtime change or new runtime-test result is claimed.
+
+Updated task acceptance/steps, viewer README, architecture overview, redesign and
+validation status, and working state. Reviewed data-format and state-boundaries:
+existing format, immutability, export, and recovery contracts remain unchanged.
+Closed as accepted for current use, not abandoned. Tasks 001–003 are unchanged.

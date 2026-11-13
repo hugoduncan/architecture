@@ -48,9 +48,8 @@ Key decisions:
   qualification labels (AC4).
 - Downloads cannot establish durable storage; export wording must stay honest
   (AC5).
-- G5 criteria (browsers, accessibility environments, workloads, targets) are
-  not yet agreed; AC7 is blocked on that agreement, though engineering and
-  exploratory checks can proceed.
+- G5 is resolved by the user's acceptance for current use. Broader environment,
+  accessibility, workload, and performance claims remain unsupported.
 - Representative-user and accessibility trial availability is uncertain;
   missing evidence must stay visible rather than be papered over.
 
@@ -74,5 +73,7 @@ Key decisions:
    honest download/reload notices, recovery export availability (AC5).
 6. **Regression and environment evidence** — model and real-browser `file://`
    regressions, recorded environments and failures (AC6, AC7 input).
-7. **Acceptance evidence and handoff** — agree G5 criteria, run U1–U6 checks,
-   synchronize documentation, request human review (AC7).
+7. **Acceptance evidence and handoff** — record user acceptance for current use,
+   distinguish recorded checks from unperformed U1–U6 studies, and synchronize
+   documentation (AC7). The user waived further studies as closure prerequisites;
+   no broader usability/accessibility claim is made.

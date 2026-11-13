@@ -17,7 +17,7 @@ Checks: all 43 skill Markdown files below 1,000 words; 53 relative Markdown link
 resolve; skill frontmatter fields present; `git diff --check` clean.
 No normative standards verification was performed.
 
-## EventStorming browser viewer
+## EventStorming browser viewer — initial baseline
 
 A dependency-free local viewer now lives at
 [skills/event-storming/viewer/index.html](../skills/event-storming/viewer/index.html).
@@ -30,9 +30,10 @@ producing compatible artifacts. It is read-only, not a collaborative editor;
 current/proposed behavior belongs in separate boards. No automatic persistence.
 
 Model tests: `node --test skills/event-storming/viewer/tests/model.test.cjs`.
-Seven tests pass; optional Playwright/Chrome smoke tests passed on file://,
+Task 001 recorded seven passing tests; optional Playwright/Chrome smoke tests passed on file://,
 including import safety, export round trip, keyboard interaction, mobile width,
-and no network requests. Other browsers/assistive technologies are unverified.
+and no network requests. At that baseline, other browsers/assistive technologies were unverified.
+See task 005 below for current evidence.
 Task [001](../munera/open/001-event-storming-viewer/design.md) is implemented,
 open for human review. No new dependencies were installed.
 
@@ -69,40 +70,26 @@ local import and complete unchanged-board/custom-field export remain supported.
 No persistence across reloads. Approval gates G1–G4 are removed, not pending.
 The prior approval and mixed KAOS analyses are explicitly historical/superseded.
 
-## Read-only redesign task
+## Read-only redesign accepted
 
-[Task 005](../munera/open/005-read-only-event-storming-viewer/design.md) is the
-current task; all four artifacts exist and it heads munera/plan.md. Task 004 was
-[closed as superseded](../munera/closed/004-event-storming-viewer-redesign/design.md),
-not completed, because the scope changed. Its implementation/checklist preserve
-historical evidence by reference, not merged task contents.
+[Task 005](../munera/closed/005-read-only-event-storming-viewer/design.md) is closed:
+the user accepted the implementation as “good enough for me” on 2026-11-12.
+G5 is resolved for current use, explicitly waiving additional studies as closure
+prerequisites, not claiming their results. Tasks 001–003 remain open for review.
+Task 004 remains closed as superseded, not completed.
 
-Task 004 delivered substantial inspection changes: deliberate start state,
-immutable admission/indexes, shared view/projection state, results/filter chips,
-relationship details, viewport/history controls, keyboard navigation, and renderer
-recovery. Its last recorded checks were 34 model tests plus two Chrome browser
-suites passing (Node 26.12.0, Playwright 1.65.0, Chrome 157.0.8103.51). These are
-historical results, not rerun or treated as usability acceptance in this revision.
-Task 005 starts with assessment against the read-only AC1–AC7, not a rebuild.
+The viewer now includes deliberate startup, immutable admission/indexes, shared
+board/list/inspector projections, results/filter chips, full relationship details,
+viewport and selection-history controls, keyboard/narrow-screen access, renderer
+recovery, unchanged export, and honest download/reload notices. Restored previous
+boards remain exportable; unavailable/start fallback clears acceptance and disables
+export. Unknown fields are preserved, not generically displayed or interpreted.
 
-G5 still gates formal acceptance: agree supported environments, workloads, study
-coverage, and targets; gather representative-user/accessibility/performance evidence.
-It does not block independent inspection engineering. No approval policy, review
-contract, approval-study, or view-persistence decision is required. The implemented
-architecture overview still describes much of the task 001 baseline and is marked
-as needing synchronization during task 005 verification.
-
-This scope revision changes documentation/task organization only; no runtime code
-changes, tests, or full acceptance claims. Tasks 001–003 remain open for review.
-
-Task 005's renderer-recovery design follow-up is resolved: successful restoration
-keeps the previous accepted board exportable; unavailable/start fallback has no
-accepted board and disables export. Task design and linked state/inspection
-contracts agree. See its implementation handoff for code/test entry points and
-remaining recovery-export verification gaps; this was documentation-only.
-
-Task 005's custom-field plan-review ambiguity is resolved in plan.md/steps.md:
-unknown fields require unchanged preservation and noninterpretation, not a generic
-field inspector. Known `session.review` still requires qualified display. Follow-up
-completion is tracked in steps.md; design/review artifacts are unchanged. Runtime
-AC4 checks remain pending; this clarification adds no test or acceptance evidence.
+Recorded task 005 evidence: 36/36 model tests; all seven browser suites passing
+on Chrome 157.0.8103.51, Chromium 158.0.8127.18, Firefox 159.0, and Playwright
+WebKit 27.2 (file://; Playwright 1.65.0, Node 26.12.0). Actual Safari,
+assistive technologies, representative-user comprehension, and quantitative
+performance remain unverified. U1–U6 are candidate targets, not achieved results.
+See the [implementation record](../munera/closed/005-read-only-event-storming-viewer/implementation.md).
+The architecture overview and README now reflect task 005; no runtime change or
+new runtime-test claim accompanies acceptance closure.

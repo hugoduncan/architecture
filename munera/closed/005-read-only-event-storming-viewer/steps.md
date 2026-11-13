@@ -2,7 +2,7 @@
 
 This is a new-scope assessment, not a copy of task 004's completed steps.
 Existing implementation and historical tests may satisfy items after
-verification. G5 gates formal acceptance (AC7) only, not engineering work.
+verification. G5 was resolved by scoped user acceptance; see Slice 7.
 
 ## Plan-review follow-up
 
@@ -113,18 +113,17 @@ verification. G5 gates formal acceptance (AC7) only, not engineering work.
 
 ## Slice 7: Acceptance evidence and handoff
 
-- [ ] Gather concrete failed user tasks and agree G5 criteria with the user:
-      supported browsers/accessibility environments, representative workloads,
-      study coverage, and usability/performance targets.
-- [ ] Reassess task 004 evidence against the new scope and agreed criteria;
-      reuse only applicable results and rerun affected checks.
-- [ ] Collect missing U1–U6 evidence, including representative-user and
-      accessibility trials and dense-workload measurements; report failures,
-      assistance, and limitations without claiming comprehension from DOM
-      assertions (AC7).
-- [ ] Synchronize viewer README, data-format, architecture/contract docs, and
-      mementum working state with verified behavior, distinguishing intended
-      from verified behavior (AC7).
-- [ ] Review AC1–AC7 traceability, annotate steps with evidence, and request
-      human acceptance; close only after obligations are met or explicitly
-      renegotiated.
+- [x] Record user acceptance for current use: “It is good enough for me.” G5
+      resolved by explicit renegotiation, not by claiming agreed numerical targets
+      or completed user studies (2026-11-12).
+- [x] Use task 005's recorded model and cross-engine browser results for AC1–AC6;
+      task 004 results remain historical, not additional acceptance evidence.
+- [x] Record U1–U6 limitations: representative-user trials, screen-reader trials,
+      actual Safari checks, and quantitative dense-workload measurements remain
+      unperformed. Further studies are waived as prerequisites for this task,
+      not marked as passed.
+- [x] Synchronize viewer README, architecture/design/validation documentation,
+      and mementum state. Reviewed data-format and state-boundaries contracts;
+      no format or recovery-contract changes required.
+- [x] Record AC1–AC7 evidence and scoped human acceptance in implementation.md;
+      close the task under the explicitly renegotiated acceptance obligations.

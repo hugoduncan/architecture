@@ -1,11 +1,5 @@
 # Plan
 
-## Next implementation
-
-- [005 — Read-only EventStorming viewer redesign](open/005-read-only-event-storming-viewer/design.md)
-  — inspection-only scope; no approval capabilities. Assess existing implementation
-  and complete verification. G5 gates usability acceptance, not engineering.
-
 ## Awaiting review
 
 - [001 — Browser-based EventStorming viewer](open/001-event-storming-viewer/design.md)

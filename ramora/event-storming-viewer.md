@@ -1,11 +1,10 @@
 # EventStorming viewer design
 
 This describes the implemented viewer using the [system-design model](system-design/INDEX.md).
-Facts are source-observed; benefits are intended unless tested, not stakeholder approval.
-Embodiment below describes task 001, predating task 004 inspection changes.
-Task 005 includes synchronization after verification.
-See the [read-only usability redesign](event-storming-viewer/design.md) for desired changes, separate from
-this implementation description.
+Facts are source-observed; benefits are intended unless tested. The user accepted
+the current implementation for their use on 2026-11-12; this is not a general
+usability/accessibility claim. See the [read-only redesign](event-storming-viewer/design.md)
+and [task 005 evidence](../munera/closed/005-read-only-event-storming-viewer/implementation.md).
 
 ## Requirements analysis
 
@@ -48,7 +47,8 @@ User learning, adoption, and workshop effectiveness have not been measured.
   There is no application server, database, account, or external whiteboard API.
 - **Operating constraints:** assets remain together, JavaScript is enabled, and
   the browser supports the APIs used. Modern-browser portability is intended;
-  only Chrome has recorded browser verification.
+  Chrome, Chromium, Firefox, and Playwright WebKit have recorded verification;
+  actual Safari and assistive technologies remain unverified.
 - **Risks:** imported files are untrusted; missing evidence may be mistaken for
   validation; dense graphs obscure relationships; reloads discard the loaded view.
 
@@ -56,7 +56,8 @@ User learning, adoption, and workshop effectiveness have not been measured.
 
 These choices are implemented commitments for the current viewer, not immutable
 constraints on future designs. Rationale derives from the
-[implementation record](../munera/open/001-event-storming-viewer/implementation.md).
+[initial implementation record](../munera/open/001-event-storming-viewer/implementation.md)
+and task 005 evidence linked above.
 
 | Decision | Purpose/context → choice | Consequence and trade-off |
 | --- | --- | --- |
@@ -75,29 +76,32 @@ outcomes. No distributed architectural pattern is required.
 | Artifact | Responsibility and dependency |
 | --- | --- |
 | [index.html](../skills/event-storming/viewer/index.html) | Entry point, controls, and deferred script ordering |
-| [model.js](../skills/event-storming/viewer/model.js) | Validation, type vocabulary, matching, and explicit connection lookup; no DOM dependency |
+| [model.js](../skills/event-storming/viewer/model.js) | Admission/freezing, indexes, immutable view transitions, shared projections, validation and explicit connection lookup; no DOM dependency |
 | [sample.js](../skills/event-storming/viewer/sample.js) | Hypothetical, unvalidated demonstration data |
 | [viewer.js](../skills/event-storming/viewer/viewer.js) | Browser orchestration; depends on model helpers, sample, and browser APIs |
 | [style.css](../skills/event-storming/viewer/style.css) | Type colors, responsive presentation, focus visibility, and geometry styling |
 
-One page executes in one browser tab. `viewer.js` owns the loaded model reference,
-selected ID, derived position/button maps, dimensions, and import-generation
-counter. Controls hold filter, zoom, and link-display values. There is no editing
-path: filtering and selection change presentation, not model data. Script and CSS
-geometry are coupled and must change together.
+One page executes in one browser tab. `viewer.js` owns the accepted board/index,
+ephemeral view state, derived position/button maps, dimensions, and import-generation
+counter. Model transitions update selection, filters, zoom, and selection history;
+shared projections synchronize board, results list, inspector, and counts. Browser
+scroll position remains presentation state. There is no editing or approval path.
+Script and CSS geometry are coupled and must change together.
 
 ```text
 Local file → size check → asynchronous read → generation check
-           → JSON parse → model validation → replace model → render/reset view
-Selection/filter/zoom → derived presentation
-Loaded model → JSON serialization → Blob → browser download
+           → parse/validate/clone/freeze/index → render/reset → accept
+Selection/filter/zoom → shared view projections
+Accepted board → JSON serialization → Blob → download request (not verified saving)
 ```
 
 The [version-1 contract](../skills/event-storming/viewer/data-format.md) is the
 external interface. `model.js` enforces collection/text limits, valid enumerations,
 unique IDs, and references. The file handler enforces 2 MiB. Parse/validation
 failure retains the previous model; a generation guard ignores stale reads.
-This is not transactional recovery from arbitrary rendering failures.
+Renderer failure attempts to restore the prior accepted board and its export;
+failed restoration clears acceptance and disables export. Recovery may reset view
+state and does not promise resilience to arbitrary browser failures or crashes.
 
 Imported text crosses into DOM/SVG only as text, not HTML; evidence is not
 auto-linked. Unknown JSON fields survive export but are not interpreted.
@@ -106,16 +110,17 @@ board, not semantic consistency of its contents.
 
 ## Qualities, evidence, and evolution
 
-[Model tests](../skills/event-storming/viewer/tests/model.test.cjs) cover schema
-rejection, supported types, matching, explicit connections, and round trips.
-[Browser checks](../skills/event-storming/viewer/tests/browser-smoke.cjs) cover
-local loading, keyboard selection, navigation, filters, zoom, import failures,
-text safety, export, and mobile width. Task 001 records seven passing model tests
-and Chrome smoke checks with no network requests or script errors.
+Task 005 records 36 passing [model tests](../skills/event-storming/viewer/tests/model.test.cjs)
+and seven [browser suites](../skills/event-storming/viewer/README.md#tests) covering
+inspection, boundaries, lifecycle/recovery, synchronized projections, orientation,
+and unchanged export. All passed on Chrome 157.0.8103.51, Chromium 158.0.8127.18,
+Firefox 159.0, and Playwright WebKit 27.2 under `file://`.
 
-This evidence is scoped to those cases. It is not accessibility certification,
-cross-browser assurance, maximum-size performance evidence, or a security audit.
-Dense-link readability and workshop usability remain unverified.
+This evidence is scoped to those cases, not accessibility certification, universal
+browser assurance, maximum-size performance evidence, or a security audit. Actual
+Safari, screen readers, representative-user comprehension, and quantitative
+performance remain unverified. The user accepted these limits for current use;
+U1–U6 candidate targets are not claimed as achieved.
 
 Preserve explicit semantic links, plain-text rendering, validation-before-replacement,
 and complete-model export when evolving the viewer. New schema versions need

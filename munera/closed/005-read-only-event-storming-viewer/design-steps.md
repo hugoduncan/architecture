@@ -9,7 +9,7 @@
   export is available and which complete unchanged board it exports. Keep the
   existing best-effort recovery boundary; do not add crash-recovery guarantees.
 
-- [ ] Clarify Slice 1's instruction to confirm approval-like custom fields
+- [x] Clarify Slice 1's instruction to confirm approval-like custom fields
   “render as uninterpreted source data” (AC4). Does verification require displaying
   arbitrary custom fields, or only preserving them through admission/export
   without deriving approval UI or status? The version-1 format contract promises
@@ -19,3 +19,6 @@
   check in the plan. Keep qualified display of known `session.review` distinct
   from unknown-field handling. These readings imply different implementation and
   browser-test obligations; do not assume a generic custom-field inspector.
+
+  Resolved by plan/steps clarification `118f2ac` and subsequent plan re-review;
+  this checkbox is synchronized at closure, not a new design change.

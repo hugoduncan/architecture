@@ -70,14 +70,15 @@ failures.
 S7 removes former approval gates G1–G4 and approval-specific user studies. No
 approval policy or technical review contract is required to proceed.
 
-**G5 remains an acceptance gate only:** agree supported browsers/accessibility
-environments, representative workloads, study coverage, and usability/performance
-targets before claiming AC7. Inspection engineering and exploratory checks can
-proceed. [U1–U6](../../../ramora/event-storming-viewer/design/validation.md) are
-candidate targets; U4/U5 now address read-only behavior and safe board handoff.
-Reassess previous evidence against the new scope and agreed criteria; reuse only
-applicable results, rerun affected checks, and collect missing evidence. Automated
-smoke tests alone do not establish usability improvement.
+**G5 resolved by user acceptance (2026-11-12):** the user confirmed the
+implementation is “good enough for me.” Acceptance is scoped to the user's current
+use and the recorded engineering evidence. Representative-user/accessibility trials,
+a broader support matrix, and quantitative usability/performance targets are no
+longer prerequisites for closing this task. They were not performed or established.
+[U1–U6](../../../ramora/event-storming-viewer/design/validation.md) remain candidate
+validation scenarios, not achieved results. Automated checks do not establish
+measured usability improvement or accessibility conformance. AC7 requires an honest
+record of this scoped acceptance, actual checks, and remaining evidence limits.
 
 ## Acceptance criteria
 
