@@ -491,3 +491,7 @@ Closed as accepted for current use, not abandoned. Tasks 001–003 are unchanged
   pending-read export; boundary and lifecycle asserts match qualifying phrase /
   restored board title instead of full copy strings.
 - 36 model+fixture tests pass; boundary and lifecycle suites pass on Chrome 157 (file://).
+
+## 2026-11-13 — test review (5)
+
+- Added 4 follow-up steps. 36 model tests pass, and the lifecycle suite passes on Chrome 157.
