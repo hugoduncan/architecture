@@ -81,3 +81,11 @@ notes/checklist were preserved rather than reorganized. Staged and unstaged
 
 - No new inconsistency review feedback after recovery clarification `3543ee9`;
   task and linked recovery contracts agree with CO1/CO2. Frozen scope unchanged.
+
+## 2026-11-12 — Re-review handoff
+
+- `ramora/event-storming-viewer/requirements/frames-and-concerns.md` C4 still
+  calls for agreement on recovery scope. This is an older candidate concern, not
+  a competing recovery policy: use `ramora/event-storming-viewer/design/state-boundaries.md`
+  for the settled contract. C4's verification concern remains relevant; agreement
+  on behavior does not discharge its evidence obligation.
