@@ -71,3 +71,8 @@ notes/checklist were preserved rather than reorganized. Staged and unstaged
 
 - No new architectural review feedback after recovery clarification `3543ee9`;
   frozen scope unchanged. Prior architecture context remains applicable.
+
+## 2026-11-12 — design-review: ambiguity re-review
+
+- No new ambiguity review feedback after recovery clarification `3543ee9`;
+  the prior recovery finding is resolved. Frozen scope unchanged.
