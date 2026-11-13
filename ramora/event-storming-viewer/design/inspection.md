@@ -15,8 +15,9 @@ Unknown or unrecorded values stay visibly qualified; no implied stakeholder revi
 
 Validate before replacing the active snapshot. While loading, keep the previous
 board available with “Opening …”. Errors identify the failing field/reference
-when available, retain the selected file name as text, and offer retry. Import
-failure must not dismiss the old inspector or discard the accepted board. Empty valid
+when available, retain the selected file name as text, and offer retry. Read or admission
+failure must not dismiss the old inspector or discard the accepted board; renderer
+failures follow the recovery outcomes below. Empty valid
 boards get “No notes recorded,” not a broken canvas or fabricated workflow.
 
 ## 2. Find a note
@@ -93,7 +94,12 @@ contrast, text reflow, and 200% browser zoom before claiming accessibility.
 **Clear filters** changes only filters. **Reset viewport** changes only pan/zoom.
 **Back** changes navigation history. **Open example** replaces the loaded board
 through the same staged admission path as opening another file. No unsaved-review
-guard is needed because no content or review records can be changed. An unexpected renderer
-failure keeps the last usable snapshot if possible and offers the accessible list
-or retry; it must not report a successful replacement. Crash recovery guarantees
-remain outside the current agreed scope.
+guard is needed because no content or review records can be changed. If rendering
+a replacement fails, report the failure and try to restore the previous accepted
+board. When restored, all inspection surfaces refer to that board and export
+remains available for its complete unchanged values; navigation state may reset.
+If restoration fails or no previous board exists, no board remains accepted:
+show an unavailable/start state with no active board details or counts, disable
+export, and offer Open board/Explore example to retry. The failed candidate is
+never exportable. See [state boundaries](state-boundaries.md) for the shared
+recovery contract. Crash recovery guarantees remain outside the agreed scope.

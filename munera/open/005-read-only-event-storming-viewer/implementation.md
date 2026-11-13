@@ -53,3 +53,16 @@ notes/checklist were preserved rather than reorganized. Staged and unstaged
   in `ramora/event-storming-viewer/design/inspection.md`. The review selected no
   fallback policy and inspected no runtime code; existing behavior is not a
   decided design contract.
+
+## 2026-11-12 — Recovery follow-up handoff
+
+- Code inspection: `viewer.js` sets `accepted` only after `show` returns;
+  `commit` restores through `show(accepted)` (resetting view state), or clears
+  `model`/`index`/`accepted` and disables export. Export serializes `model`, not
+  `accepted`; verify these remain aligned after recovery.
+- `tests/browser-inspection.cjs` injects `boardSummary` failure for replacement
+  restoration and for initial loading without a prior board. It does not check
+  export after restoration or failure of both replacement and prior-board
+  restoration. These remain verification cases, not newly passing evidence.
+- Documentation-only clarification; no runtime tests run. No `SCOPE_QUESTION:`
+  items were present.

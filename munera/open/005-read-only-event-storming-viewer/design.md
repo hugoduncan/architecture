@@ -47,6 +47,24 @@ Structurally accepted is not factually validated. Board and view state remain
 tab-local with no persistence across reloads; persistence enhancements are outside
 this task. Do not promise browser download completion or crash recovery.
 
+## Renderer-failure outcome (AC1/AC5)
+
+Structural admission alone does not make a replacement candidate the accepted
+board. For file and example replacement, a renderer failure reports unsuccessful
+loading and attempts to restore the previous accepted board:
+
+| Settled recovery outcome | Accepted board and observable presentation | Export |
+| --- | --- | --- |
+| Previous board restored | The previous board remains accepted; board/list/inspector/counts refer to it. Report the failed replacement; navigation state may reset. | Available; exports the complete unchanged previous board, including custom fields and filtered-out notes. |
+| Restoration fails or no previous board exists | No board remains accepted, including the failed candidate. Show an unavailable/start state, no active board details or counts, and Open board/Explore example retry paths. | Disabled; no board is exported until a subsequent load succeeds. |
+
+A failed replacement candidate is never the export source. Export uses the accepted
+board at command handling, including while a file read is pending. Read/admission
+rejection and stale reads still leave the previous accepted board intact; they are
+not renderer-failure fallback. These outcomes specify best-effort recovery in a
+responsive browser, not crash recovery or guarantees against arbitrary browser
+failures.
+
 ## Decisions and acceptance gate
 
 S7 removes former approval gates G1–G4 and approval-specific user studies. No
@@ -65,11 +83,11 @@ smoke tests alone do not establish usability improvement.
 
 | ID | Observable completion condition | Trace / evidence |
 | --- | --- | --- |
-| AC1 | Distinct start/example/loading/empty/error states; rejected or stale imports do not replace accepted content; renderer failures are reported honestly. | R4/R8; U5; race/recovery checks |
+| AC1 | Distinct start/example/loading/empty/error states; rejected or stale imports do not replace accepted content; renderer failures follow the accepted-board and export outcomes above. | R4/R8; U5; race/recovery checks |
 | AC2 | Board/list/inspector/counts agree; full text, conditions, alternatives, evidence, and hidden endpoints remain reachable without content mutation or causal inference. | R1–R3; U1/U2; fixtures and walkthrough |
 | AC3 | Orientation, history, fit/zoom/reveal, and independent resets preserve unrelated context; keyboard/narrow-screen paths reach equivalent detail. | R3; U2/U3; focus/reflow/history checks |
 | AC4 | No approval actions, records, computed status, or review-package path; source review/evidence stays qualified and unchanged, including approval-like custom fields. | S7; U4; boundary and immutability checks |
-| AC5 | Complete version-1 board/custom-field round trips are independent of filters; export does not imply verified saving; reload nonpersistence is explicit. | R5/R8; U5; readback/lifecycle checks |
+| AC5 | Complete version-1 board/custom-field round trips are independent of filters; export does not imply verified saving; reload nonpersistence is explicit; recovery export availability and identity follow the outcomes above. | R5/R8; U5; readback/lifecycle checks |
 | AC6 | Local/offline/data-only behavior and existing format admission remain intact. | R4/R6/R7; network, injection, compatibility checks |
 | AC7 | Evidence records environments, agreed targets, actual outcomes and gaps; documentation distinguishes intended from verified behavior. | U1–U6; intended-use review and scoped regression evidence |
 

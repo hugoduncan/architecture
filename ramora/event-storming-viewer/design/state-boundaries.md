@@ -25,15 +25,28 @@ content. Reject invalid inputs without losing the current board. Ignore obsolete
 read completions, including reads superseded by selecting the example. Reset stale
 selection/history on successful replacement, not on filtering.
 
-A renderer fault must not falsely report success. Restore the last usable board
-if possible; otherwise show an honest unavailable/start state and retry path.
-Do not promise unchanged presentation when recovery resets view state. Crash
-recovery and arbitrary browser failures are not guaranteed.
+Structural admission alone does not accept a replacement candidate. If rendering
+that candidate fails (file or example), report the failed replacement and attempt
+to restore the previous accepted board. On successful restoration, that previous
+board remains accepted: board/list/inspector/counts refer to it, and export remains
+available for its complete unchanged values, including custom fields and notes
+outside filters. Navigation state may reset; unchanged presentation is not promised.
+
+If restoration fails or there is no previous board, no board remains accepted.
+The failed candidate is not retained as an accepted or exportable board. Show an
+honest unavailable/start state with no active board details or counts and offer
+Open board/Explore example to retry. Disable export until a subsequent load
+succeeds. Neither recovery outcome reports successful replacement. These are
+best-effort outcomes in a responsive browser; crash recovery and arbitrary browser
+failures are not guaranteed.
 
 ## Export and lifecycle
 
 Export the complete accepted version-1 board, including custom fields and notes
-outside current filters. Preserve parsed JSON values, not original formatting.
+outside current filters. Use the accepted snapshot at export command handling,
+including during a pending file read; a failed replacement candidate is never the
+export source. With no accepted board, export is disabled and emits no board.
+Preserve parsed JSON values, not original formatting.
 The exported copy contains no viewer-created approval or review metadata.
 
 A download request is not evidence that a file was saved. No save acknowledgment,
@@ -50,6 +63,9 @@ dependency remain constraints.
 
 Test immutable values through navigation, shared projections, full-value export,
 invalid/overlapping imports, renderer recovery, input safety, offline local startup,
-and honest lifecycle labels. Check that source review text and custom approval-like
+and honest lifecycle labels. Inject replacement renderer faults with successful
+restoration, failed restoration of an existing board, and no previous board; check
+accepted identity, coherent presentation, export payload/availability, and retry.
+Check that source review text and custom approval-like
 fields cannot create approval actions or computed authoritative status. No snapshot
 digest, confirmation binding, review history, or conflict-resolution tests are needed.

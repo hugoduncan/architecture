@@ -94,3 +94,9 @@ as needing synchronization during task 005 verification.
 
 This scope revision changes documentation/task organization only; no runtime code
 changes, tests, or full acceptance claims. Tasks 001–003 remain open for review.
+
+Task 005's renderer-recovery design follow-up is resolved: successful restoration
+keeps the previous accepted board exportable; unavailable/start fallback has no
+accepted board and disables export. Task design and linked state/inspection
+contracts agree. See its implementation handoff for code/test entry points and
+remaining recovery-export verification gaps; this was documentation-only.
