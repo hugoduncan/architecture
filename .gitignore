@@ -1,2 +1,3 @@
 /.psi/project.local.edn
 /.psi/metrics.edn
+__pycache__
