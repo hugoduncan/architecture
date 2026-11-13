@@ -3,8 +3,9 @@
 These requirements identify remaining gaps in the implemented mechanisms.
 Document authority and Git-retained versions are adopted; follow the
 [version procedure](versioning.md) for requirement changes and Unknown resolution.
-The structural checker does not establish dependency currency, assessment storage
-is not standardized, and title/path maintenance remains manual. The prototype
+The structural checker alone does not establish currency. Separate
+[revision tooling](revision-tooling.md) now resolves versions, stores assessments,
+and reports currency; title/path maintenance remains manual. The prototype
 ledger and graph authority are not adopted.
 
 ## Detect outdated information
@@ -78,12 +79,12 @@ representations where applicable.
   Incorrect runs are failures, not low-cost successes. Design estimates are not
   measured savings; no numeric time target or achieved improvement is claimed.
 
-## Authority and version obligations selected; assessment machinery open
+## Authority, versions, and assessment tooling
 
 Maintain document authority for proposition content and declared relationships;
 graphs and navigation views remain derived, not separately authored authorities.
 [Version rules](versioning.md) now require a new Git-retained version for every
 requirement-definition content change and every Unknown resolution, preserving the
-logical ID of a continuing proposition. Assessment storage and automatic review
-tracking remain open. Relationship syntax is unchanged. These choices do not by
+logical ID of a continuing proposition. The revision commands supply immutable
+assessment records and dependency review reports. Relationship syntax is unchanged. These choices do not by
 themselves satisfy the currency and maintenance requirements on this page.

@@ -24,6 +24,13 @@ D12	affects	Q2
 D12	depends-on	D10
 D12	depends-on	D6
 D12	replaces	D11
+D13	addresses	R6
+D13	addresses	R7
+D13	addresses	R8
+D13	affects	Q1
+D13	affects	Q2
+D13	depends-on	D10
+D13	depends-on	D12
 D2	addresses	R2
 D2	affects	Q1
 D2	affects	Q2

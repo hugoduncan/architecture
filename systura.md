@@ -20,8 +20,9 @@ synchronization or let generated views silently change proposition meaning.
 
 Retain historical definition states in Git using the version procedure below.
 Explicit assessment outcomes are separate authored records, not reconstructible
-from current definitions or generated views. Their storage format remains open;
-document authority does not make retained history or review outcomes disposable.
+from current definitions or generated views. Store assessment events using the
+[revision tooling](systura-protocol/revision-tooling.md); history and review outcomes
+are retained records, not disposable caches.
 
 This selects the authority model, not the prototype's metadata syntax, ledger,
 revision IDs, or checkpoint mechanism. The version policy below now governs
@@ -138,8 +139,10 @@ navigation-link duplication remains a tooling gap, not a satisfied requirement.
 [Currency and mechanical-maintenance requirements](systura-protocol/evolution-requirements.md)
 require detectable dependency reassessment needs, including after Unknown resolution,
 and tooling or derivation for repeated bookkeeping. The current rules do not yet
-satisfy them. Version-change obligations are now specified; automatic revision
-tracking and assessment storage remain unimplemented. No graph authority is adopted.
+fully satisfy them. [Revision and assessment commands](systura-protocol/revision-tooling.md)
+now resolve compact references, identify pending/current versions, retain review
+events, and report dependency currency. Navigation-link automation and semantic
+validation remain gaps. No graph authority is adopted.
 
 [Prototype background](systura-protocol/revision-prototype.md) is informative, not
 a source of additional authoring rules. Use the adopted version procedure above,

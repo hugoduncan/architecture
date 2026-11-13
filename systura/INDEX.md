@@ -46,7 +46,7 @@ The [revision prototype results](systura/revision-prototype.md) distinguish curr
 navigation from revision-pinned assessment references and compare both authority
 forms. [D10](systura/decisions/D10-maintain-document-authority.md) now selects
 maintaining document authority, with derived graphs and navigation views. Production
-assessment machinery remains open. D12 preserves the obligation for Git-retained versions for
+assessment machinery is supplied by D13. D12 preserves the obligation for Git-retained versions for
 requirement changes and Unknown resolution while preserving continuing logical IDs.
 
 Follow the [Git version procedure](systura/working-with-versions.md) to classify
@@ -57,4 +57,9 @@ currency validation.
 [R8](systura/requirements/R8-keep-references-compact.md) requires compact references
 without redundant metadata. D12 selects `<ID>@<commit-prefix>`, resolved to a full
 SHA internally, with paths derived from indexes at that commit. Missing or ambiguous
-references fail explicitly; full SHAs remain permitted. Resolver tooling is pending.
+references fail explicitly; full SHAs remain permitted. D13 supplies resolver and assessment tooling.
+
+[D13](systura/decisions/D13-provide-git-backed-assessment-tooling.md) selects the
+[revision/assessment commands](systura/revision-tooling.md), immutable review events,
+and first-parent version provenance. This does not automate navigation repairs or
+establish semantic truth.

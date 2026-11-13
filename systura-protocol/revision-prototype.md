@@ -4,7 +4,8 @@ This page is informative evidence, not an authoring procedure. Follow the adopte
 [Git version procedure](versioning.md) for requirement changes, Unknown resolution,
 and historical assessment references. The production policy uses document authority
 and Git-retained states; it does not use this experiment's JSON fences, sequential
-revision numbers, or ledger. Automatic dependency review remains unimplemented.
+revision numbers, or ledger. The separate [production commands](revision-tooling.md)
+now implement Git-backed dependency currency checks and assessment storage.
 
 ## Distinguish navigation, dependency, and evidence
 

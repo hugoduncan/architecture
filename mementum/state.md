@@ -15,7 +15,7 @@ retired D11's reference encoding: author `<ID>@<commit-prefix>`, split at the fi
 derive paths from all active/archived indexes at that commit. Full SHAs remain
 permitted. Reject ambiguity, missing/non-commit objects, and inconsistent historical
 indexes; do not use today's path or peel tags. Abbreviations can become ambiguous;
-lengthen only using verified original-commit evidence. No production resolver added.
+lengthen only using verified original-commit evidence. D13 supplies the resolver.
 
 D12 restates the unchanged version/lifecycle obligations: every requirement content
 change and every Unknown resolution requires a new recorded version; continuing
@@ -23,29 +23,39 @@ requirements retain logical IDs. Material established decision/quality changes s
 require replacements. Git retains prior states; uncommitted changes are pending.
 D8's fields remain unchanged. Document authority remains selected by D10.
 
-The protocol's [version procedure](../systura-protocol/versioning.md) and independent
-[development procedure](../systura/systura/working-with-versions.md) now use compact
-references. Relationship grammar remains unchanged; assessment references belong
-outside Relationships. Navigation title/path duplication, assessment storage, and
-automatic currency detection remain gaps. No prototype ledger was adopted.
+[D13](../systura/systura/decisions/D13-provide-git-backed-assessment-tooling.md) now
+supplies production tooling in `scripts/systura_review.py` plus version/assessment
+modules. Read [usage](../systura-protocol/revision-tooling.md) or its independently
+complete [development copy](../systura/systura/revision-tooling.md). Commands:
+`current ID`, `resolve ID@prefix [--content]`, `assess SOURCE@prefix TARGET@prefix
+--outcome valid|invalid --note ...`, `history`, and `check`; optional `--root` precedes
+subcommand. JSON output; check exits 0 clean, 1 outstanding/pending, 2 errors.
+
+Current versions use first-parent state transitions, including paths/lifecycle;
+merges differing from their first parent create versions. Pending staged/worktree
+changes block assessments. Shallow/grafted history is rejected. Assessment events
+are immutable JSON under `systura/assessments/`, with compact refs, internal full
+identities, outcome/note and explicit predecessor IDs. Multiple tips are conflicts,
+not timestamp winners. Publication is atomic with a cooperating-writer lock.
+Historical event rewrites/deletions across all HEAD ancestors/merge parents fail;
+ignored untracked evidence remains pending. Commit review events to make them durable.
+No project assessments were invented. Stable-worktree and retained-history limits apply.
+
+Task [008](../munera/open/008-systura-revision-assessment-tooling/design.md) is implemented
+and reviewed, awaiting human acceptance. Initial independent review found four defects;
+all were fixed with regressions and follow-up review passed. Final validation: 62 tests
+(32 new real-Git tests, 30 existing), 72 relationships, independent docs agree. Live
+check reports 11 declared dependencies, zero assessments, and pending D10/D12/D13
+changes; it correctly does not report clean. Navigation repairs, semantic truth,
+authentication, external supporting-file tracking, and discarded-history auditing
+remain outside scope. No automatic commits/hooks or measured Q1/Q2 improvements.
 
 Task [007](../munera/open/007-systura-revision-prototype/design.md) remains open for
-review. Its isolated [prototype](../experiments/systura_revisions/USAGE.md) compares
-document/graph authority: ten paired scenarios produced identical ledgers. See
-[results](../systura/systura/revision-prototype.md). Both avoid incoming-link edits;
-there is no measured human-maintenance or retrieval saving. The prototype ledger is
-retained history, not a cache. Single-writer checkpoints and arbitrary prose links
-remain limitations. The attempted delegated review was interrupted.
-
-Latest compact-reference validation: 30/30 tests, 65 relationships, 35 Systura
-Markdown files below 1,000 words, 114 resolving relative links, matching independent
-procedure/relationship copies, clean diff whitespace. Read-only Git checks resolved
-D7 at pre/post-retirement commits using historical indexes, without an authored path.
-These checks do not implement or prove full resolver behavior. Run
-`python3 scripts/systura_relationships.py build`, then `check`; no automatic hook.
-Task [006](../munera/open/006-systura-relationship-discovery/design.md) remains open;
-these changes do not replace its implementation evidence. Q1/Q2 still have no full
-measurement results or numeric targets.
+review; its sequential ledger is historical prototype evidence, not production.
+Task [006](../munera/open/006-systura-relationship-discovery/design.md) remains open.
+Run `python3 scripts/systura_relationships.py build`, then `check`, for derived edges;
+use the separate revision checker for assessment currency. Full R6/R7/R8 satisfaction
+is not claimed beyond the implemented declared-dependency behavior.
 
 ## Skill vocabulary
 

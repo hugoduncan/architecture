@@ -108,9 +108,9 @@ Check endpoint active/retired status before claiming current support.
 
 An assessment must identify the dependency, both endpoint versions, and an explicit
 outcome. Keep that record outside the Relationships assertion section and outside
-the definitions it assesses, avoiding review-only version churn. Storage is not yet
-standardized; record the evidence location with the review, do not invent an
-implicit assessment. Missing evidence is unassessed. Changed bases need review;
+the definitions it assesses, avoiding review-only version churn. Storage is
+provided by immutable JSON events through the [assessment commands](revision-tooling.md);
+do not invent an implicit assessment. Missing evidence is unassessed. Changed bases need review;
 invalid outcomes are not current support. An old assessment stays historical.
 
 Reassess against committed states; retain previous bases and outcomes. Reviewing
@@ -121,8 +121,9 @@ without itself choosing a replacement.
 
 ## Implementation boundary
 
-Document authority and this Git procedure are adopted. The experimental ledger,
-sequential revisions, and checkpoints are not. Automatic review detection, assessment
-storage, and mechanical link maintenance remain gaps. Structural checks neither
-enforce commits nor validate version citations. Git history alone does not establish
-full satisfaction of the currency and maintenance requirements.
+Document authority and this Git procedure are adopted. Use the
+[revision and assessment commands](revision-tooling.md) for compact resolution,
+current-version lookup, pending-state checks, durable evidence, and currency reports.
+The experimental ledger is not adopted. Mechanical navigation-link maintenance,
+semantic validation, and external supporting-file tracking remain gaps. Structural
+relationship checks alone do not validate assessment currency.

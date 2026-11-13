@@ -8,3 +8,4 @@ D8	systura	Require Minimum Proposition Fields	systura/systura/decisions/D8-requi
 D9	systura	Keep Protocol and Development Description Independent	systura/systura/decisions/D9-keep-protocol-and-development-description-independent.md
 D10	systura	Maintain Document Authority	systura/systura/decisions/D10-maintain-document-authority.md
 D12	systura	Use Compact Git Version References	systura/systura/decisions/D12-use-compact-git-version-references.md
+D13	systura	Provide Git-backed Assessment Tooling	systura/systura/decisions/D13-provide-git-backed-assessment-tooling.md

@@ -53,7 +53,8 @@ content rather than maintain competing copies.
 At selection, revision identity and persistence were open.
 [D12](D12-use-compact-git-version-references.md) now specifies
 Git-retained versions for requirement changes and Unknown resolution. Assessment
-storage, automated review detection, and migration tooling remain open. Current
+storage and automated review detection are now specified by D13; navigation
+migration tooling remains open. Current
 manual path/title/index coupling is not removed by selecting authority. Assess
 maintenance and retrieval performance before claiming improvements. Revisit this
 choice only with evidence that another authority model warrants its migration and

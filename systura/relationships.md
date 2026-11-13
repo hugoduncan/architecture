@@ -51,8 +51,9 @@ outcome is not current support. Ordinary links still follow logical identity.
 Do not redirect version references on retirement, restoration, or renaming. If an
 abbreviation becomes ambiguous, lengthen it only from verified original-commit
 evidence. No fixed prefix length is guaranteed unique forever.
-There is no standardized assessment storage or automatic currency checker yet;
-passing structural validation does not establish that these reviews occurred.
+Separate revision/assessment tooling records immutable review events and checks
+currency from Git versions. Passing this structural relationship checker alone does
+not establish that reviews occurred or that their judgments are sound.
 
 ## Derived index
 

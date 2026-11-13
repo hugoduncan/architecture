@@ -16,3 +16,6 @@
 
 - [007 — Revision-aware Systura prototype](open/007-systura-revision-prototype/design.md)
   — implemented and compared; awaiting review, no production migration adopted.
+
+- [008 — Git-backed revision and assessment tooling](open/008-systura-revision-assessment-tooling/design.md)
+  — implemented and reviewed; awaiting human acceptance.
