@@ -255,3 +255,13 @@ and trade-offs here without rewriting earlier entries.
   Both are accurate, so the test accepts either.
 - Model tests: run `node --test tests/*.test.cjs`. A plain `node --test tests/` also
   passes (33/33).
+
+## 2026-11-12 — Slice 14: browser-verify inspector relationships and centre-preserving zoom
+
+- `browser-inspection.cjs` now loads `tests/fixtures/branching.json` through `#file` and checks
+  direction, conditions, alternatives, the "(outside current filters)" marker, and navigation to endpoints.
+  It then reloads the sample before the render-fault section.
+- Zoom-centre check: `rescroll` clamps scroll to the board extent, so the centre only stays fixed
+  when it can be reached at every zoom level. At 1440×1000 the sample viewport is 830×670 and the board
+  is 1192×1272, so the test centres on (600,600) and tries 120%/85%/100%. A centre near an edge moves
+  because of clamping. That is correct behaviour, not a bug. Do not "fix" it.

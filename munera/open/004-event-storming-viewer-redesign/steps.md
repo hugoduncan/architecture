@@ -73,14 +73,16 @@ and annotate completed items with test results, evidence paths, or commits.
       conditions, branch alternatives, and endpoints outside filters/viewport.
       `M.relationships` + inspector: direction, condition, branch alternatives,
       "(outside current filters)" endpoint marker. Model tests 18/18.
-  - [ ] Browser-verify inspector relationships; mark endpoints outside the
-        viewport (needs layout/scroll info, not yet modelled).
+  - [x] Browser-verify inspector relationships (branching fixture: direction,
+        condition, alternatives, outside-filter endpoints, endpoint navigation). Passes.
+  - [ ] Mark relationship endpoints outside the viewport (needs layout/scroll
+        info, not yet modelled).
 - [x] Add selection/reveal, back/forward, fit/zoom/recenter, persistent coordinates,
       and independent filter/viewport resets; verify restoration invariants.
       `M.fitZoom/rescroll`, bounded zoom; Back/Forward/Reveal, Fit, Reset zoom &
       position, Reset filters, Reset all. Model tests 21/21; `node --check` only.
   - [x] Browser-verify history/reveal/fit/reset-viewport. inspection passes.
-  - [ ] Browser-verify centre-preserving zoom (scroll centre stable across zoom change).
+  - [x] Browser-verify centre-preserving zoom (scroll centre stable across zoom change). Passes.
   - [ ] Decide whether view state should persist across reload (e.g. URL hash).
 - [ ] Implement keyboard/list equivalents, skip links, explicit focus behavior,
       narrow-screen Board/List/Details, dialog cancellation, and reduced motion.

@@ -119,7 +119,38 @@ const sample = require('../sample.js');
       assert.equal(await page.evaluate(() => document.activeElement.id), id, `skip link ${label}`);
     }
 
+    // Zoom keeps the board coordinate at the viewport centre fixed.
+    // Centre (600,600) is reachable without scroll clamping at 85–120% for the sample board.
+    await page.locator('#viewport').evaluate(vp => vp.scrollTo(600 - vp.clientWidth / 2, 600 - vp.clientHeight / 2));
+    const centre = () => page.evaluate(() => {
+      const vp = document.getElementById('viewport'), z = Number(document.getElementById('zoom').value);
+      return {x: (vp.scrollLeft + vp.clientWidth / 2) / z, y: (vp.scrollTop + vp.clientHeight / 2) / z};
+    });
+    const before = await centre();
+    for (const z of ['1.2', '0.85', '1']) {
+      await page.locator('#zoom').selectOption(z);
+      const after = await centre();
+      assert.ok(Math.abs(after.x - before.x) < 2 && Math.abs(after.y - before.y) < 2,
+        `zoom ${z} preserves centre (${JSON.stringify(before)} → ${JSON.stringify(after)})`);
+    }
+
+    // Inspector relationships: direction, condition, alternatives, outside-filter endpoints.
+    await upload('#file', 'branching.json', require('node:fs').readFileSync(path.join(__dirname, 'fixtures/branching.json')));
+    await page.locator('[data-note-id="D"]').click();
+    const details = await text('details');
+    assert.match(details, /Branches: 3 outgoing alternatives/);
+    assert.match(details, /L1 · Outgoing → leads to/);
+    assert.match(details, /Condition: no response in 30s/);
+    assert.match(details, /Alternatives: O2 when declined; O3 when no response in 30s/);
+    await page.locator('#search').fill('Approved');
+    assert.equal(await page.locator('#details small', {hasText: 'outside current filters'}).count(), 2);
+    await page.locator('#details li button', {hasText: 'O2 · Declined'}).click();
+    assert.equal(await text('detail-title'), 'Declined');
+    assert.match(await text('details'), /L2 · Incoming ← leads to/);
+    await page.locator('#search').fill('');
+
     // Render fault: prior board is restored and the failure reported.
+    await upload('#file', 'sample.json', JSON.stringify(sample));
     await page.locator('[data-note-id="E2"]').click();
     await page.evaluate(() => {
       const M = window.EventStormingModel, original = M.boardSummary;
@@ -144,6 +175,6 @@ const sample = require('../sample.js');
 
     assert.deepEqual(errors, []);
     assert.deepEqual(network, []);
-    console.log('Browser inspection checks passed: start/open, results & chips, surface agreement, history/reveal, fit/reset, keyboard, skip links, render-fault recovery.');
+    console.log('Browser inspection checks passed: start/open, results & chips, surface agreement, history/reveal, fit/reset, centre-preserving zoom, inspector relationships, keyboard, skip links, render-fault recovery.');
   } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });
