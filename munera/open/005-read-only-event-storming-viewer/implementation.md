@@ -101,3 +101,13 @@ notes/checklist were preserved rather than reorganized. Staged and unstaged
 - No new inconsistency review feedback; plan/steps unchanged since the ambiguity
   turn (`3244680`). The custom-field ambiguity remains covered by its existing
   design step.
+
+## 2026-11-12 — Plan-review handoff
+
+- Custom-field follow-up entry points: `skills/event-storming/viewer/viewer.js`
+  (`show`, `renderDetails`) and `model.js` (`boardSummary`) project known fields;
+  `tests/model.test.cjs` already checks custom-field round trips at every board
+  level, but does not establish UI display or approval-like-field behavior.
+  Preserve that distinction when selecting verification evidence. If display is
+  required, retain the data-only rendering boundary (`make` uses `textContent`);
+  do not turn arbitrary field names or values into controls or executable markup.
