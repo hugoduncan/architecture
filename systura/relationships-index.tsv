@@ -1,0 +1,12 @@
+D1	addresses	R1
+D2	addresses	R2
+D4	addresses	R3
+D4	addresses	R4
+D5	addresses	R3
+D5	addresses	R4
+D5	affects	Q1
+D5	depends-on	D4
+R2	affects	Q1
+R3	affects	Q1
+R3	related-to	R1
+R4	related-to	R3

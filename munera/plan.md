@@ -10,3 +10,6 @@
 
 - [003 — EventStorming viewer design](open/003-event-storming-viewer-design/design.md)
   — documented and checked; awaiting human review.
+
+- [006 — Systura relationship discovery](open/006-systura-relationship-discovery/design.md)
+  — implemented and tested; awaiting human review.

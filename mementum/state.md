@@ -1,5 +1,31 @@
 # Working state
 
+## Systura relationships and index contract
+
+[systura.md](../systura.md) defines headerless `id/entity/title/path` proposition
+indexes and minimum fields for requirements, decisions, and qualities. R0–R4 and
+new D4/D5 use those fields; old D1–D3 and Q1 still need field migration. The repo
+now contains 11 indexed propositions and 12 explicit relationship assertions.
+
+[Relationship rules](../systura/relationships.md) specify typed Markdown links
+in source definitions and a generated `source-id/relation/target-id` TSV index.
+Use `python3 scripts/systura_relationships.py build` then `check`; no automatic
+hook exists. Tests: `python3 -m unittest discover -s tests -p
+ 'test_systura_relationships.py'` (one command). Task
+[006](../munera/open/006-systura-relationship-discovery/design.md) is implemented,
+open for review: 14/14 tests passed on Python 3.14.6; live build/check passed.
+
+Status is location-based (no `active?` field); IDs are unique across the Git repo,
+including archives. Replacements use typed Replaces assertions. Retirement and
+restoration require reference/index-path updates and regeneration; restoration
+preserves the original ID. Archived edges remain indexed: consumers must consult
+proposition status before treating them as current support. Temp-repository tests
+exercise lifecycle transitions; no live propositions were retired.
+
+The boundary between in-place decision edits and superseding changes remains
+ambiguous; quantitative quality targets remain unspecified. The user authorized
+committing the protocol, records, tooling, tests, and task documentation together.
+
 ## Skill vocabulary
 
 The six non-ISO skills now apply the local ISO 29148:2018 and DIS 42024
