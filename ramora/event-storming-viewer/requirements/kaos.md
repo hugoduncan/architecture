@@ -13,7 +13,7 @@ this is a confirmed constraint, not an alternative to reconsider.
 [Problem Frames context](context.md) remain authoritative input records. This model
 refines them rather than replacing their IDs. S5 confirms inspection plus approval;
 S6 confirms authority without identity checks. Neither approves every refinement.
-Existing [design](../INDEX.md), [model code](../../../skills/event-storming/viewer/model.js),
+Existing [design](../../event-storming-viewer.md), [model code](../../../skills/event-storming/viewer/model.js),
 and [interaction code](../../../skills/event-storming/viewer/viewer.js) describe
 current behavior, not stakeholder intent. Approval is not implemented.
 

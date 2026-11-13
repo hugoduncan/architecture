@@ -48,7 +48,7 @@ is implemented and verified, open for human review.
 
 ## EventStorming viewer architecture
 
-[Design](../ramora/event-storming-viewer/INDEX.md) applies the system-design model
+[Design](../ramora/event-storming-viewer.md) applies the system-design model
 to the current viewer: purpose/context, decisions, embodiment, ownership, trust
 boundaries, evidence-scoped qualities, and evolution. It is linked from the root
 Ramora index and viewer README. Read before changing the viewer architecture;
@@ -109,3 +109,27 @@ source review from approval status, event type from occurrence, and approval sco
 from filtering. It preserves authoritative approval without identity checks and
 leaves scope, withdrawal/conflict policy, binding algorithm, and retention open.
 Documentation only; no implementation changes or runtime tests.
+
+## Proposed usability redesign
+
+[Redesign](../ramora/event-storming-viewer/design.md) is separate from the current
+implementation description in the viewer index. It responds to the user's usability
+concern with synchronized board/list/inspector views, explicit search results,
+orientation and navigation history, readable detail, keyboard/narrow-screen flows,
+and deliberate authoritative approval. Linked inspection, approval/state, and
+validation documents detail the proposal. Source-observed UI limits are distinct
+from hypothesized user effects; no new browser measurements or user study ran.
+
+Approval scope/meaning remains open; whole-board-first and a versioned review
+package are recommendations, not accepted policies. Authentication remains excluded.
+Candidate six-part usability scenarios include unaccepted targets and proposed
+checks. Implement inspection improvements before approval policy-dependent work.
+No code or task changes; this is a documentation-only proposal.
+
+## Viewer overview location
+
+The viewer overview now lives at
+[ramora/event-storming-viewer.md](../ramora/event-storming-viewer.md), with supporting
+documents remaining in `ramora/event-storming-viewer/`. Incoming and outgoing
+relative links were updated. Earlier task implementation notes retain their
+historical creation paths.

@@ -1,21 +1,20 @@
 # EventStorming viewer design
 
-This describes the implemented local viewer, following
-[Purpose + Context → Architecture → Embodiment → Observed qualities](../system-design/INDEX.md).
-Implementation statements are **observed** in linked artifacts; benefits are
-**intended** unless supported by stated test evidence. This is not stakeholder
-approval or a claim that the example domain model is correct.
+This describes the implemented viewer using the [system-design model](system-design/INDEX.md).
+Facts are source-observed; benefits are intended unless tested, not stakeholder approval.
+See the [proposed usability redesign](event-storming-viewer/design.md) for desired changes, separate from
+this implementation description.
 
 ## Requirements analysis
 
-[Domain vocabulary](domain-vocabulary.md) consolidates terms and requirement traces.
+[Domain vocabulary](event-storming-viewer/domain-vocabulary.md) consolidates terms and requirement traces.
 
-[Draft requirements](requirements.md) applies Problem Frames to the viewer's
+[Draft requirements](event-storming-viewer/requirements.md) applies Problem Frames to the viewer's
 world outcomes, domains, shared phenomena, candidate interface specifications,
 and correctness/composition concerns. The user confirmed inspection plus approval,
-excluding board editing. [Approval requirements](requirements/approval.md) are
+excluding board editing. [Approval requirements](event-storming-viewer/requirements/approval.md) are
 proposed details, not implemented capability or an approved baseline.
-[KAOS analysis](requirements/kaos.md) adds goal refinement, responsibilities,
+[KAOS analysis](event-storming-viewer/requirements/kaos.md) adds goal refinement, responsibilities,
 operations, obstacles, and evidence obligations.
 
 ## Purpose and success
@@ -31,7 +30,7 @@ zoom, and import/export JSON. Success means opening from disk, inspecting
 relationships without inventing causality, and rejecting invalid imports without
 losing the displayed board.
 
-Current implementation is a read-only companion to the [skill](../../skills/event-storming/SKILL.md).
+Current implementation is a read-only companion to the [skill](../skills/event-storming/SKILL.md).
 Editing, collaboration, Markdown parsing, event execution, automatic domain
 validation, and nested architecture-boundary visualization are excluded.
 Semantic fidelity and low operating cost take priority over layout sophistication.
@@ -55,7 +54,7 @@ User learning, adoption, and workshop effectiveness have not been measured.
 
 These choices are implemented commitments for the current viewer, not immutable
 constraints on future designs. Rationale derives from the
-[implementation record](../../munera/open/001-event-storming-viewer/implementation.md).
+[implementation record](../munera/open/001-event-storming-viewer/implementation.md).
 
 | Decision | Purpose/context → choice | Consequence and trade-off |
 | --- | --- | --- |
@@ -73,11 +72,11 @@ outcomes. No distributed architectural pattern is required.
 
 | Artifact | Responsibility and dependency |
 | --- | --- |
-| [index.html](../../skills/event-storming/viewer/index.html) | Entry point, controls, and deferred script ordering |
-| [model.js](../../skills/event-storming/viewer/model.js) | Validation, type vocabulary, matching, and explicit connection lookup; no DOM dependency |
-| [sample.js](../../skills/event-storming/viewer/sample.js) | Hypothetical, unvalidated demonstration data |
-| [viewer.js](../../skills/event-storming/viewer/viewer.js) | Browser orchestration; depends on model helpers, sample, and browser APIs |
-| [style.css](../../skills/event-storming/viewer/style.css) | Type colors, responsive presentation, focus visibility, and geometry styling |
+| [index.html](../skills/event-storming/viewer/index.html) | Entry point, controls, and deferred script ordering |
+| [model.js](../skills/event-storming/viewer/model.js) | Validation, type vocabulary, matching, and explicit connection lookup; no DOM dependency |
+| [sample.js](../skills/event-storming/viewer/sample.js) | Hypothetical, unvalidated demonstration data |
+| [viewer.js](../skills/event-storming/viewer/viewer.js) | Browser orchestration; depends on model helpers, sample, and browser APIs |
+| [style.css](../skills/event-storming/viewer/style.css) | Type colors, responsive presentation, focus visibility, and geometry styling |
 
 One page executes in one browser tab. `viewer.js` owns the loaded model reference,
 selected ID, derived position/button maps, dimensions, and import-generation
@@ -92,7 +91,7 @@ Selection/filter/zoom → derived presentation
 Loaded model → JSON serialization → Blob → browser download
 ```
 
-The [version-1 contract](../../skills/event-storming/viewer/data-format.md) is the
+The [version-1 contract](../skills/event-storming/viewer/data-format.md) is the
 external interface. `model.js` enforces collection/text limits, valid enumerations,
 unique IDs, and references. The file handler enforces 2 MiB. Parse/validation
 failure retains the previous model; a generation guard ignores stale reads.
@@ -105,9 +104,9 @@ board, not semantic consistency of its contents.
 
 ## Qualities, evidence, and evolution
 
-[Model tests](../../skills/event-storming/viewer/tests/model.test.cjs) cover schema
+[Model tests](../skills/event-storming/viewer/tests/model.test.cjs) cover schema
 rejection, supported types, matching, explicit connections, and round trips.
-[Browser checks](../../skills/event-storming/viewer/tests/browser-smoke.cjs) cover
+[Browser checks](../skills/event-storming/viewer/tests/browser-smoke.cjs) cover
 local loading, keyboard selection, navigation, filters, zoom, import failures,
 text safety, export, and mobile width. Task 001 records seven passing model tests
 and Chrome smoke checks with no network requests or script errors.

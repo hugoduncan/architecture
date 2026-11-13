@@ -34,9 +34,11 @@ editing, collaboration, or persistence across reloads. Export a copy when needed
 
 ## Design
 
-See the [architectural design](../../../ramora/event-storming-viewer/INDEX.md)
+See the [architectural design](../../../ramora/event-storming-viewer.md)
 for purpose, constraints, decisions, state ownership, trust boundaries, trade-offs,
 and verification limits, using the repository's system-design model.
+The [proposed usability redesign](../../../ramora/event-storming-viewer/design.md)
+covers improved inspection and approval flows; it is not implemented behavior.
 
 ## Create a board
 

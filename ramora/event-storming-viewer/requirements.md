@@ -27,7 +27,7 @@ Sources:
 - **S3:** [viewer acceptance proposal](../../munera/open/001-event-storming-viewer/design.md):
   local operation, inspection, import/export, failure handling, keyboard use.
   This is an AI-authored design source, not evidence of stakeholder approval.
-- **S4:** [implemented design](INDEX.md) and
+- **S4:** [implemented design](../event-storming-viewer.md) and
   [JSON contract](../../skills/event-storming/viewer/data-format.md): feasibility
   and current behavior evidence, not independent sources of user need.
 
