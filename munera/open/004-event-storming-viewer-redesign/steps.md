@@ -1,0 +1,78 @@
+# Implementation checklist
+
+Planning artifacts are prepared; all execution steps below remain open. Scope,
+gates, and acceptance IDs are defined in [design.md](design.md); execution approach
+is in [plan.md](plan.md). Append dated decisions/discoveries to implementation.md
+and annotate completed items with test results, evidence paths, or commits.
+
+## Preparation and policy gates
+
+- [ ] Read the current implementation, UX1–UX5, R1–R13, KAOS responsibilities,
+      vocabulary, and system-design model; confirm actual starting behavior.
+- [ ] Run existing model/browser checks and record baseline environment/results.
+- [ ] Capture concrete failed user tasks and create representative fixtures for
+      empty, long-text, branching, repeated, dense, malformed, and unsafe inputs.
+- [ ] Review inspection prototype and settle operating-envelope/test targets G5.
+      Do not treat proposed U1–U6 numbers as accepted by task creation.
+- [ ] Obtain G1: approval scope/granularity and the meaning of authoritative sign-off.
+- [ ] Obtain G2: trusted-process withdrawal/replacement and conflict-resolution rules.
+- [ ] Obtain G3: retention, save acknowledgment, and review package expectations.
+- [ ] Specify/review G4: snapshot identity, numeric/canonicalization rules, schema
+      versions, command identity, binding, and malformed/conflicting-record handling.
+      G1–G4 block approval implementation, not independent inspection work.
+
+## State boundaries and admission — AC1, AC6
+
+- [ ] Separate immutable board values/indexes, view state, projection rendering,
+      and file-admission responsibilities; add pure selector/transition tests.
+- [ ] Stage imports, preserve prior accepted state on rejection, ignore obsolete
+      read results, and define honest renderer-fault recovery/fallback behavior.
+- [ ] Preserve version-1/custom-field round trips, data-only rendering, local-file
+      startup, and offline operation; test all affected paths.
+
+## Inspection workspace — AC2, AC3
+
+- [ ] Implement deliberate Open board / Explore example start states, loading,
+      empty/error recovery, board information, and separate source-review labels.
+- [ ] Add ordered result/list views, search/type/evidence filters, counts, filter
+      chips, clear action, and selected-outside-filter/zero-result handling.
+- [ ] Synchronize board, list, and inspector without duplicating authoritative
+      state or mutating snapshot data; assert consistency in tests.
+- [ ] Expose full titles, descriptions, evidence/ownership, relationship directions,
+      conditions, branch alternatives, and endpoints outside filters/viewport.
+- [ ] Add selection/reveal, back/forward, fit/zoom/recenter, persistent coordinates,
+      and independent filter/viewport resets; verify restoration invariants.
+- [ ] Implement keyboard/list equivalents, skip links, explicit focus behavior,
+      narrow-screen Board/List/Details, dialog cancellation, and reduced motion.
+- [ ] Review U1–U3 with representative users and agreed accessibility environments;
+      record actual outcomes and gaps before claiming improved usability.
+
+## Approval and handoff — AC4, AC5; requires G1–G4
+
+- [ ] Add separate review model and tests for applicability, authoritative status,
+      immutable board values, invalid bindings, and unverified declared attribution.
+- [ ] Implement explicit review summary/confirmation with visible scope/meaning,
+      snapshot recheck, cancellation, duplicate-command protection, and no login.
+- [ ] Implement agreed withdrawal/replacement/history and conflict presentation;
+      preserve original decisions rather than silently overwriting or merging.
+- [ ] Add versioned review artifact import/export/readback per agreed contract;
+      keep board-only export complete and backward compatible.
+- [ ] Track unsaved review changes independently of download requests; implement
+      export/discard/cancel replacement guard and best-effort close warning.
+- [ ] Exercise wrong-snapshot, filter/confirmation, overlapping-import, invalid
+      package, forged metadata, conflicting history, cancelled-save, and reload cases.
+      Do not claim forged identity detection or non-repudiation.
+- [ ] Review U4/U5 with users; verify scope comprehension and honest save-state labels.
+
+## Integration, evidence, and handoff — AC1–AC7
+
+- [ ] Run model and browser regressions on actual file:// assets; record versions,
+      fixtures, script/network errors, and supported/untested environments.
+- [ ] Measure U6 on agreed workload/hardware; record failures and timings, not only
+      successful interactions. Explain unmet targets and remaining risks.
+- [ ] Update viewer usage, JSON/review contracts, architecture overview, requirements,
+      tests, and working state; distinguish implemented behavior from proposals.
+- [ ] Review purpose→decision→responsibility→test traceability and all AC1–AC7;
+      record unresolved obligations rather than checking them off as passed.
+- [ ] Obtain human review of delivered behavior/evidence; close only when acceptance
+      is met or explicitly renegotiated. Inspection-only delivery is partial completion.

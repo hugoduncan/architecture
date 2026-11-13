@@ -133,3 +133,18 @@ The viewer overview now lives at
 documents remaining in `ramora/event-storming-viewer/`. Incoming and outgoing
 relative links were updated. Earlier task implementation notes retain their
 historical creation paths.
+
+## Redesign implementation task
+
+[Task 004](../munera/open/004-event-storming-viewer-redesign/design.md) plans the
+inspection/usability redesign and authoritative approval implementation, guided by
+system-design purpose/context → decisions → responsibilities → quality evidence.
+All four Munera artifacts exist; execution checklist is entirely open. It is first
+in munera/plan.md; tasks 001–003 remain unchanged, awaiting review.
+
+Inspection work can proceed first. G1–G3 require approval scope/meaning,
+withdrawal/conflicts, and retention/package policy; G4 requires a reviewed snapshot
+identity and versioned review contract. These gate approval implementation. G5
+requires agreement on usability targets and supported environments. Neither task
+creation nor the recommended whole-board-first design settles those decisions.
+No implementation or runtime tests performed during task creation.
