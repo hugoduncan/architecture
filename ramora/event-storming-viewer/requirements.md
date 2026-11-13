@@ -33,6 +33,9 @@ Sources:
 
 ## Analysis records
 
+- [Domain vocabulary](domain-vocabulary.md) — consolidated concepts, distinctions,
+  sources, and requirement traces; unresolved policies remain explicit.
+
 - [Context, phenomena, and assumptions](requirements/context.md) — authoritative
   M1, D1–D6, P1–P8, and A1–A5 definitions.
 - [Frames, specifications, and concerns](requirements/frames-and-concerns.md) —

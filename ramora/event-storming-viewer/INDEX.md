@@ -8,6 +8,8 @@ approval or a claim that the example domain model is correct.
 
 ## Requirements analysis
 
+[Domain vocabulary](domain-vocabulary.md) consolidates terms and requirement traces.
+
 [Draft requirements](requirements.md) applies Problem Frames to the viewer's
 world outcomes, domains, shared phenomena, candidate interface specifications,
 and correctness/composition concerns. The user confirmed inspection plus approval,

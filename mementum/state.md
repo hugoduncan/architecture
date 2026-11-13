@@ -98,3 +98,14 @@ and operating-envelope targets also need agreement. Checks found all requirement
 traces and software-leaf operation/check links; all documents are below 1,000 words
 and relative links resolve. No runtime tests, formal proof, or stakeholder
 validation performed. No tasks/code changed.
+
+## Viewer domain vocabulary
+
+[Domain vocabulary](../ramora/event-storming-viewer/domain-vocabulary.md) consolidates
+board/inspection concepts, EventStorming constructs, evidence/review distinctions,
+and approval/handoff terms with source codes and requirement traces. It links from
+the viewer index and requirements. Use it to distinguish accepted from approved,
+source review from approval status, event type from occurrence, and approval scope
+from filtering. It preserves authoritative approval without identity checks and
+leaves scope, withdrawal/conflict policy, binding algorithm, and retention open.
+Documentation only; no implementation changes or runtime tests.
