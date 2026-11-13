@@ -48,3 +48,8 @@ forms. [D10](systura/decisions/D10-maintain-document-authority.md) now selects
 maintaining document authority, with derived graphs and navigation views. Production
 assessment machinery remains open. D11 now requires Git-retained versions for
 requirement changes and Unknown resolution while preserving continuing logical IDs.
+
+Follow the [Git version procedure](systura/working-with-versions.md) to classify
+changes, record reviewable states, retrieve historical content, and inspect affected
+dependencies. The procedure does not adopt the prototype ledger or imply automatic
+currency validation.

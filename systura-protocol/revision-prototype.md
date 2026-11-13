@@ -1,11 +1,10 @@
-# Experimental revision and link semantics
+# Informative prototype background
 
-This page records the isolated prototype direction, not an adopted replacement for
-current identity or relationship rules. The protocol still lacks a production
-mechanism satisfying the evolution requirements. Existing Markdown assertions do
-not acquire a new version syntax from this experiment. The separately adopted
-[version rules](versioning.md) now require Git-retained versions for requirement
-changes and Unknown resolution; the experimental ledger is not adopted.
+This page is informative evidence, not an authoring procedure. Follow the adopted
+[Git version procedure](versioning.md) for requirement changes, Unknown resolution,
+and historical assessment references. The production policy uses document authority
+and Git-retained states; it does not use this experiment's JSON fences, sequential
+revision numbers, or ledger. Automatic dependency review remains unimplemented.
 
 ## Distinguish navigation, dependency, and evidence
 
@@ -48,7 +47,8 @@ reported without automatically declaring dependents false.
 Ten paired scripted scenarios produced equivalent histories and review results in
 both forms. Generated links avoided manual edits to unchanged incoming sources.
 Graph storage did not reduce logical edits relative to the document form; combining
-records in one file reduced some file counts only. Document authority has now been selected: proposition content and relationships
+records in one file reduced some file counts only. Document authority is selected:
+proposition content and relationships
 remain authored in definitions, with graph and navigation views derived. This
 selects authority, not the prototype's revision or assessment persistence formats.
 

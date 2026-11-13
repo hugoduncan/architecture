@@ -79,7 +79,10 @@ rewrites must not destroy cited states.
 This replaces D7's lifecycle choice and preserves its remaining archive rules.
 D8's minimum fields remain applicable: retaining an ID never means retaining a
 version. Existing assessments are not grandfathered into currency. R6/R7 are not
-fully implemented, and no measured cost reduction is claimed.
+fully implemented, and no measured cost reduction is claimed. The self-description's
+[Git version procedure](../working-with-versions.md) supplies operational steps.
+Keep assessment evidence separate from the definitions assessed, so recording a
+review does not itself create another endpoint version; its storage remains open.
 
 ## Relationships
 

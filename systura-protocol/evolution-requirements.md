@@ -1,9 +1,11 @@
 # Evolution requirements: currency and maintenance
 
-These requirements identify gaps in the current protocol. They do not yet replace
-its identity, storage, or relationship rules. The current structural checker does
-not establish dependency currency, and title/path maintenance remains manual.
-No revision or graph mechanism has been adopted to close these gaps.
+These requirements identify remaining gaps in the implemented mechanisms.
+Document authority and Git-retained versions are adopted; follow the
+[version procedure](versioning.md) for requirement changes and Unknown resolution.
+The structural checker does not establish dependency currency, assessment storage
+is not standardized, and title/path maintenance remains manual. The prototype
+ledger and graph authority are not adopted.
 
 ## Detect outdated information
 

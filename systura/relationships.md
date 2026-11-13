@@ -14,7 +14,8 @@ contains blank lines and one assertion per line, using this exact form:
 Use a literal em dash between the target ID and its current title. Paths are
 relative to the source definition; use plain file paths without spaces,
 parentheses, query strings, or fragments. The link must resolve to the indexed
-definition of that ID and its title must match. Put explanations outside this
+definition of that ID and its title must match. These are logical-target navigation
+links, not citations of assessed versions. Do not add commit SHAs to this grammar. Put explanations outside this
 section, for example under `## Rationale`. The section ends at the next level-one
 or level-two heading. Only one Relationships section is allowed per definition.
 Code-fenced examples outside the section do not assert relationships.
@@ -32,6 +33,21 @@ proposition. Do not add inverse assertions merely to supply backlinks. `Related
 to` is discoverable from either endpoint without storing a reverse edge. Repeating
 the same source/relation/target triple is an error; distinct relations between
 the same endpoints are allowed. No inverse or transitive edges are inferred.
+
+## Versioned assessment references
+
+A Depends on assertion identifies a dependency, not a successful assessment.
+Keep exact-version citations and review outcomes outside the Relationships section.
+Identify each assessed endpoint by logical ID, full commit SHA containing its
+recorded change, and definition path at that commit; record an explicit outcome.
+Resolve historical content through Git, not through the current index path.
+
+When either endpoint changes, retain the old basis and review against the new
+versions. Missing assessment is unassessed; changed bases need review; an invalid
+outcome is not current support. Ordinary links still follow logical identity.
+Do not rewrite historical SHA/path citations on retirement, restoration, or renaming.
+There is no standardized assessment storage or automatic currency checker yet;
+passing structural validation does not establish that these reviews occurred.
 
 ## Derived index
 
@@ -57,8 +73,8 @@ it is not automatically retired, invalid, or redirected to a replacement. Check
 both endpoints before using an assertion as current support. Structural validation
 does not establish that the governing propositions are mutually consistent.
 
-Renaming or moving a target requires updating incoming links, including those in
-archived definitions. Stable IDs preserve identity but do not eliminate this
+Renaming or moving a target requires updating incoming navigation links, including
+those in archived definitions; exact-version citations keep their historical paths. Stable IDs preserve identity but do not eliminate this
 maintenance cost. Archives are not frozen snapshots; Git retains earlier text.
 
 ## Commands

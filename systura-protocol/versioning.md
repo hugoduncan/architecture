@@ -3,63 +3,111 @@
 A logical proposition ID names a continuing requirement, decision, or quality.
 A version identifies one retained state, not merely the logical ID.
 
-## Required version changes
+## Choose revision or replacement
 
-Every requirement-definition content change requires a new recorded version.
-This includes subject, obligation, scope, applicability, satisfaction criteria,
-rationale, relationships, and wording corrections. Every resolution of an Unknown
-also requires a new version, for any proposition type and field, including choices,
-obligations, assessment methods, and evidence. An unchanged read or reassessment
-recorded separately does not itself change a proposition version.
+| Change | Logical identity | Required action |
+|---|---|---|
+| Any continuing requirement-definition content change, including wording, rationale, relationships, or satisfaction criteria | Retain ID | Record new version |
+| Resolve any Unknown in any proposition type or field | Retain ID | Record new version |
+| Material change to an established decision choice, scope, or applicability | New ID | Retire predecessor; record Replaces |
+| Material change to a quality characteristic or assessment meaning | New ID | Retire predecessor; record Replaces |
+| Introduce a different requirement as a replacement | New ID | Retire predecessor; record Replaces |
+| Retire or restore the same proposition | Retain ID | Record distinct lifecycle version |
+| Unchanged read or separately recorded reassessment | Retain ID | No definition version change |
 
-Revising a continuing requirement or completing an Unknown retains the logical ID
-but never its version. Introducing a different proposition as a replacement requires
-a new logical ID and a Replaces assertion. Do not repurpose IDs for unrelated subjects.
+Unknown resolution combined with a material decision/quality change still requires
+replacement. Do not repurpose IDs for unrelated subjects. Meaning-preserving
+corrections to decisions or qualities may retain logical IDs.
 
-Material changes to an established decision's choice, scope, or applicability, or a
-quality's characteristic/assessment meaning still require retirement and a new-ID
-replacement. Resolving an Unknown alongside such a change does not exempt it.
-Meaning-preserving corrections to those types may retain their logical IDs.
-A changed obligation in a continuing requirement now requires a new version rather
-than automatic retirement and a new logical ID.
+## Version identity
 
-## Baseline version mechanism
+Use Git-retained states. A version reference contains logical ID, full commit SHA,
+and repository-relative definition path **at that commit**. The commit must contain
+that definition change; unrelated commits do not revise unchanged propositions.
+No new TSV column, mandatory version field, or sequential counter is introduced.
+Do not write a commit's own SHA into the file being committed.
 
-Use Git-retained states. Identify a version by logical ID, full commit SHA, and
-repository-relative definition path at that commit. The commit must contain that
-definition change; unrelated commits do not change versions of untouched records.
-No additional TSV column or mandatory definition field is introduced.
+Preserve cited states in reachable Git history. Uncommitted edits are pending
+versions, not durable assessment bases. Record each distinct state intended for
+review before relying on it; a commit of only the final state cannot preserve an
+intermediate Unknown resolution. History rewrites must not destroy cited states.
 
-Preserve old states in reachable Git history. Uncommitted edits are pending versions,
-not durable reviewed states. Record each distinct state intended for review before
-relying on it. Committing only a final state does not preserve an intermediate
-Unknown resolution. History rewrites must not destroy cited states.
+## Record a change
 
-Retirement and restoration must be recorded as distinguishable lifecycle transitions,
-even when restoration returns identical text. The definition and its index entry
-still move to or from archive locations as specified by the lifecycle rules. Only
-one current definition and index entry exists per logical ID. Historical versions
-are Git states, not duplicate current definitions.
+1. Locate the ID in the active or archived indexes. Inspect its current definition
+   and prior version. Classify the change using the table; do not equate new version
+   with new logical ID.
+2. Edit the authoritative Markdown. Update its index entry only where metadata or
+   location changed. For replacement, allocate an unused repository-wide ID, archive
+   the predecessor and its index entry, and author Replaces in the new definition.
+3. Repair ordinary navigation links when paths/titles change. Preserve historical
+   citations unchanged. Review each reference before redirecting it to a replacement.
+   Commit retirement and restoration separately even when restored text is identical.
+4. Run `python3 scripts/systura_relationships.py build`, then `check`. Review required
+   fields and meaning separately: this checker does not validate versions or currency.
+5. Inspect and stage the intended definitions, indexes, link repairs, and generated
+   output. Commit that coherent state. Respect repository commit authorization;
+   without authorization, leave the change explicitly pending rather than claiming
+   a recorded version.
+6. Capture the version after committing. From the repository root, substituting the
+   actual path and ID:
 
-## Navigation and assessment
+```sh
+path='systura/example/requirements/R-example.md'
+sha=$(git log -1 --format=%H -- "$path")
+git cat-file -e "${sha}^{commit}"
+git show "${sha}:${path}"
+```
 
-Ordinary definition links navigate to logical propositions. On moves, update those
-links while preserving their intended targets. Historical citations identify exact
-versions and retain the SHA and path at that commit; do not rewrite them to point
-to current files or replacements.
+Confirm the first line identifies the expected ID and title, and inspect the change
+with `git show --format=fuller --name-status "$sha"`. The command locates a candidate
+last-touch commit, not semantic approval. For merged or unusual histories, inspect
+the parents and changes; do not choose an unrelated repository HEAD as the version.
+If the working definition differs from the committed state, it remains pending.
 
-A dependency assessment must identify both source and target versions and an
-explicit outcome. A changed endpoint, including Unknown completion, requires
-reassessment. Prior assessments remain historical and cannot establish current
-validity. Review affected dependencies rather than automatically invalidating their
-content or redirecting their targets. New evidence may require review without
-itself selecting a replacement.
+## Retrieve historical versions
+
+For a retained reference, use its recorded SHA and historical path, not today's path:
+
+```sh
+git show "${recorded_sha}:${historical_path}"
+```
+
+Verify the referenced ID in the retrieved definition. For discovery across moves,
+use `git log --follow --format=fuller -- "$path"` and inspect historical index/path
+changes. Current indexes locate current active/retired definitions, not old versions.
+Retired files remain editable records; Git supplies exact historical states.
+
+## Review affected dependencies
+
+After regeneration, query incoming edges, substituting the changed ID:
+
+```sh
+awk -F '\t' '$3 == "R-example"' systura/relationships-index.tsv
+```
+
+Review Depends on sources and their downstream dependency paths; inspect the old
+committed graph when dependencies were removed or retargeted. Other relation types
+may need human review but do not automatically assert validity dependencies.
+Check source and target active/retired status before claiming current support.
+
+An assessment must identify the dependency, both endpoint versions, and an explicit
+outcome. Keep that record outside the Relationships assertion section and outside
+the definitions it assesses, avoiding review-only version churn. Storage is not yet
+standardized; record the evidence location with the review, do not invent an
+implicit assessment. Missing evidence is unassessed. Changed bases need review;
+invalid outcomes are not current support. An old assessment stays historical.
+
+Reassess against committed states; retain previous bases and outcomes. Reviewing
+an unchanged source against a new target does not itself revise the source, clear
+other reviews, redirect targets, or prove the downstream chain valid. Expose affected
+paths without declaring every dependent false. New evidence may require review
+without itself choosing a replacement.
 
 ## Implementation boundary
 
-These are adopted version obligations, not adoption of the experimental ledger,
-sequential revision numbers, or checkpoint mechanism. Document authority remains.
-Assessment storage and automatic review detection remain unresolved. The structural
-relationship checker does not validate version citations, enforce commits, or establish
-currency. Git-backed history alone does not fully implement dependency review or
-eliminate manual maintenance; the evolution requirements remain unmet in those respects.
+Document authority and this Git procedure are adopted. The experimental ledger,
+sequential revisions, and checkpoints are not. Automatic review detection, assessment
+storage, and mechanical link maintenance remain gaps. Structural checks neither
+enforce commits nor validate version citations. Git history alone does not establish
+full satisfaction of the currency and maintenance requirements.

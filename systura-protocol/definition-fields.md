@@ -17,7 +17,10 @@ field whose value is unresolved must say `Unknown` and identify the open
 question rather than be omitted. An unknown value records incompleteness;
 it does not establish satisfaction, assessment results, or a settled choice.
 Resolving an unknown value retains its logical ID but requires a new version.
-Every requirement-definition content change also requires a new version. Optional fields may be omitted.
+Every requirement-definition content change also requires a new version.
+Optional fields may be omitted. Follow the [version procedure](versioning.md) after
+such changes; do not add a self-referential commit SHA or version counter to the
+mandatory identity fields.
 
 ## Requirements
 

@@ -18,15 +18,16 @@ relationship indexes, and generated navigation views are derived from documents,
 not separately authored competing authorities. Do not introduce bidirectional
 synchronization or let generated views silently change proposition meaning.
 
-Continue revision-aware dependency development on this basis. Retained historical
-states and explicit assessment outcomes are distinct records, not reconstructible
-from current definitions alone; document authority does not make their storage a
-disposable cache. Their production representation remains undecided.
+Retain historical definition states in Git using the version procedure below.
+Explicit assessment outcomes are separate authored records, not reconstructible
+from current definitions or generated views. Their storage format remains open;
+document authority does not make retained history or review outcomes disposable.
 
 This selects the authority model, not the prototype's metadata syntax, ledger,
 revision IDs, or checkpoint mechanism. The version policy below now governs
-identity; relationship syntax and proposition-index maintenance remain unchanged. It does not establish satisfaction
-of the unmet evolution requirements or measured maintenance savings.
+identity; relationship syntax and proposition-index maintenance remain unchanged.
+These rules do not establish satisfaction of all evolution requirements or measured
+maintenance savings.
 
 ## Record all Propositions
 
@@ -79,8 +80,9 @@ definition and one index entry, either active or archived, not both.
 A replacement must identify the propositions it replaces using **Replaces**
 relationships. Replacement does not reuse their IDs.
 
-When archiving a definition, update references in repository documents and
-indexes to its new path. References intended to identify the retired proposition
+When archiving a definition, update ordinary navigation references in repository
+documents and indexes to its new path. Exact-version citations retain their commit
+SHA and path at that commit; never rewrite them to current locations. References intended to identify the retired proposition
 must keep identifying it, not silently switch to its replacement. References that
 need the current governing proposition must be reviewed and explicitly changed
 to the replacement where appropriate.
@@ -89,7 +91,8 @@ A retired proposition may be restored under its original ID by moving its
 definition and index entry back to their active locations and updating paths and
 references. Restoration does not automatically retire any replacement; review
 those relationships, applicability conditions, and any conflicting active
-propositions explicitly.
+propositions explicitly. Commit retirement and restoration as separate transitions;
+otherwise identical restored text would hide the intervening lifecycle change.
 
 ## Relationships
 
@@ -113,12 +116,14 @@ Require a new recorded version for every requirement-definition content change
 and every resolution of an Unknown in any proposition type. A continuing
 requirement or completed Unknown retains its logical ID, not its version.
 
-Use [version rules and historical references](systura-protocol/versioning.md) for
-Git-retained versions, review bases, and the boundary between revision and replacement.
+Follow [version rules and the change procedure](systura-protocol/versioning.md):
+classify the change, update authoritative definitions and indexes, validate, commit
+the reviewable state, retrieve its full SHA and historical path, then review affected
+dependencies. Do not insert a commit's own SHA into the definition being committed.
 Material changes to established decision choices or quality assessment meanings
 still require new-ID replacements. A changed continuing requirement does not.
 
-## Unmet Evolution Requirements
+## Remaining Implementation Gaps
 
 [Currency and mechanical-maintenance requirements](systura-protocol/evolution-requirements.md)
 require detectable dependency reassessment needs, including after Unknown resolution,
@@ -126,7 +131,6 @@ and tooling or derivation for repeated bookkeeping. The current rules do not yet
 satisfy them. Version-change obligations are now specified; automatic revision
 tracking and assessment storage remain unimplemented. No graph authority is adopted.
 
-[Experimental revision/link semantics](systura-protocol/revision-prototype.md)
-separate current navigation from pinned assessment bases. The isolated prototype
-does not supply the production version format. Existing relationship syntax is
-unchanged; the version rules above now govern identity and historical references.
+[Prototype background](systura-protocol/revision-prototype.md) is informative, not
+a source of additional authoring rules. Use the adopted version procedure above,
+not the experimental ledger, sequential numbers, or JSON metadata fences.

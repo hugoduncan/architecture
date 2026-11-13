@@ -14,7 +14,12 @@ Unknowns retain logical IDs, not versions. Baseline version reference: logical I
 full Git commit SHA containing the change, and definition path at that commit.
 Unrelated commits do not revise unchanged records. Uncommitted edits are pending
 versions, not durable assessment bases. Preserve cited Git states. The protocol's
-[versioning rules](../systura-protocol/versioning.md) state this independently.
+[versioning rules](../systura-protocol/versioning.md) now provide an operational
+classify/edit/validate/commit/retrieve/review procedure, independently mirrored in
+[working with versions](../systura/systura/working-with-versions.md). Current navigation
+repairs explicitly exclude historical SHA/path citations. Relationship specifications
+separate logical assertions from assessment bases; the prototype page is informative.
+No automatic tooling or standardized assessment store was added.
 
 Material changes to established decisions or quality assessment meanings still need
 new-ID replacements. Different requirements introduced as replacements also get new
@@ -32,10 +37,13 @@ there is no measured human-maintenance or retrieval saving. The prototype ledger
 retained history, not a cache. Single-writer checkpoints and arbitrary prose links
 remain limitations. The attempted delegated review was interrupted.
 
-Latest policy-change validation: 30/30 tests (16 prototype, 14 structural), 53
-relationships, 32 Systura Markdown files below 1,000 words, 95 resolving relative
-links, D11 mandatory fields, clean diff whitespace. Tests verify prototype revision
-behavior, not automatic enforcement of Git version obligations. Run
+Latest protocol-procedure validation: 30/30 tests (16 prototype, 14 structural),
+53 relationships, 33 Systura Markdown files below 1,000 words, 99 resolving relative
+links, matching independent procedure/relationship copies, clean diff whitespace.
+A disposable Git repository verified Unknown resolution, unrelated commits,
+historical lookup across retirement, and identical-text restoration using the
+documented commands. Tests do not establish automatic enforcement of version
+obligations. No production code changed. Run
 `python3 scripts/systura_relationships.py build`, then `check`; no automatic hook.
 Task [006](../munera/open/006-systura-relationship-discovery/design.md) remains open;
 these changes do not replace its implementation evidence. Q1/Q2 still have no full
