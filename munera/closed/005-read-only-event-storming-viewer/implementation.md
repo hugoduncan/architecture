@@ -452,3 +452,7 @@ Closed as accepted for current use, not abandoned. Tasks 001–003 are unchanged
   for the previous/next same-column id; vertical sort/reduce removed.
   Old-vs-new probe over valid fixtures: 4,984 cases, no differences.
 - 36 model+fixture tests pass; all 7 browser suites pass on Chrome (file://).
+
+## 2026-11-13 — implementation-review (15)
+
+- No new follow-up steps.
