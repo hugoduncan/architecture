@@ -259,3 +259,15 @@ verification. G5 was resolved by scoped user acceptance; see Slice 7.
       through.
       - Done: `renderDetails` uses `index.lanes`/`index.columns`; `index`
         dropped from `orderedNotes` and `results` (callers/tests updated).
+
+## Implementation-review follow-up (8)
+
+- [ ] Remove the unused `board` parameter of `M.relationships`. In `model.js`,
+      `relationships(board, index, view, id)` reads only `index` and `view`;
+      `board` is never used. This is the same kind of unused parameter as the
+      `index` that review (7) removed from `orderedNotes`/`results`. Drop it, and
+      update the caller in `viewer.js` `renderDetails` and the callers in
+      `model.test.cjs`/`fixtures.test.cjs`. Also drop the `index` bindings that
+      review (7) left unused in tests: `model.test.cjs` "results are in column,
+      lane, then file order…" and `fixtures.test.cjs` "empty fixture yields no
+      results…".

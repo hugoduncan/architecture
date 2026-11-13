@@ -374,3 +374,7 @@ Closed as accepted for current use, not abandoned. Tasks 001–003 are unchanged
   (`renderBoard` DOM-only, `reset()` applies view); lane/column lookup via board
   index, unused `index` param removed from `orderedNotes`/`results`.
 - 36 model+fixture tests pass; all 7 browser suites pass on Chrome (file://).
+
+## 2026-11-13 — implementation-review (8)
+
+- Added 1 follow-up step. 36 model tests pass; lifecycle, orientation, and inspection browser suites pass on Chrome 157.
