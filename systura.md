@@ -10,6 +10,24 @@ They are complete without the independent development description in `systura/`.
 Neither representation incorporates the other by reference or takes precedence
 over it; discrepancies require explicit reconciliation.
 
+## Document Authority
+
+Maintain individually authored Markdown proposition definitions as the authority
+for proposition content and declared relationships. Graph representations,
+relationship indexes, and generated navigation views are derived from documents,
+not separately authored competing authorities. Do not introduce bidirectional
+synchronization or let generated views silently change proposition meaning.
+
+Continue revision-aware dependency development on this basis. Retained historical
+states and explicit assessment outcomes are distinct records, not reconstructible
+from current definitions alone; document authority does not make their storage a
+disposable cache. Their production representation remains undecided.
+
+This selects the authority model, not the prototype's metadata syntax, ledger,
+revision IDs, or checkpoint mechanism. Existing identity rules, relationship syntax,
+and proposition-index maintenance remain unchanged. It does not establish satisfaction
+of the unmet evolution requirements or measured maintenance savings.
+
 ## Record all Propositions
 
 Keep a `systura/<proposition-type>-index.tsv` with four columns in this order:
@@ -108,3 +126,15 @@ Record explicit Replaces links for replacements. Review incoming relationships:
 links to the old proposition remain historical references, not automatic support
 for its replacement. New evidence that undermines a choice requires applicability
 review; it does not itself select or activate a replacement.
+
+## Unmet Evolution Requirements
+
+[Currency and mechanical-maintenance requirements](systura-protocol/evolution-requirements.md)
+require detectable dependency reassessment needs, including after Unknown resolution,
+and tooling or derivation for repeated bookkeeping. The current rules do not yet
+satisfy them. Identity and storage rules above remain operative pending an explicit
+replacement decision; no revision-tracking or graph architecture is adopted here.
+
+[Experimental revision/link semantics](systura-protocol/revision-prototype.md)
+separate current navigation from pinned assessment bases. The isolated prototype
+does not change existing link syntax or adopt a new identity policy.

@@ -1,0 +1,692 @@
+{
+  "equivalent_ledgers": true,
+  "results": [
+    {
+      "authored_paths_changed": [
+        "documents/A.md"
+      ],
+      "generated_files_changed": 4,
+      "issues": [
+        {
+          "affected_paths": [
+            [
+              "B",
+              "A"
+            ],
+            [
+              "C",
+              "B",
+              "A"
+            ]
+          ],
+          "source": "B",
+          "status": "needs-review",
+          "target": "A"
+        },
+        {
+          "affected_paths": [
+            [
+              "H",
+              "A"
+            ]
+          ],
+          "source": "H",
+          "status": "needs-review",
+          "target": "A"
+        }
+      ],
+      "ledger_changed": true,
+      "mode": "documents",
+      "new_revisions": {
+        "A": 2
+      },
+      "replacement_redirected_B": false,
+      "scenario": "rename"
+    },
+    {
+      "authored_paths_changed": [
+        "graph.json"
+      ],
+      "generated_files_changed": 4,
+      "issues": [
+        {
+          "affected_paths": [
+            [
+              "B",
+              "A"
+            ],
+            [
+              "C",
+              "B",
+              "A"
+            ]
+          ],
+          "source": "B",
+          "status": "needs-review",
+          "target": "A"
+        },
+        {
+          "affected_paths": [
+            [
+              "H",
+              "A"
+            ]
+          ],
+          "source": "H",
+          "status": "needs-review",
+          "target": "A"
+        }
+      ],
+      "ledger_changed": true,
+      "mode": "graph",
+      "new_revisions": {
+        "A": 2
+      },
+      "replacement_redirected_B": false,
+      "scenario": "rename"
+    },
+    {
+      "authored_paths_changed": [
+        "documents/A.md",
+        "documents/moved/A.md"
+      ],
+      "generated_files_changed": 0,
+      "issues": [],
+      "ledger_changed": false,
+      "mode": "documents",
+      "new_revisions": {},
+      "replacement_redirected_B": false,
+      "scenario": "move"
+    },
+    {
+      "authored_paths_changed": [],
+      "generated_files_changed": 0,
+      "issues": [],
+      "ledger_changed": false,
+      "mode": "graph",
+      "new_revisions": {},
+      "replacement_redirected_B": false,
+      "scenario": "move"
+    },
+    {
+      "authored_paths_changed": [
+        "documents/A.md"
+      ],
+      "generated_files_changed": 2,
+      "issues": [
+        {
+          "affected_paths": [
+            [
+              "B",
+              "A"
+            ],
+            [
+              "C",
+              "B",
+              "A"
+            ]
+          ],
+          "source": "B",
+          "status": "needs-review",
+          "target": "A"
+        },
+        {
+          "affected_paths": [
+            [
+              "H",
+              "A"
+            ]
+          ],
+          "source": "H",
+          "status": "needs-review",
+          "target": "A"
+        }
+      ],
+      "ledger_changed": true,
+      "mode": "documents",
+      "new_revisions": {
+        "A": 2
+      },
+      "replacement_redirected_B": false,
+      "scenario": "unknown"
+    },
+    {
+      "authored_paths_changed": [
+        "graph.json"
+      ],
+      "generated_files_changed": 2,
+      "issues": [
+        {
+          "affected_paths": [
+            [
+              "B",
+              "A"
+            ],
+            [
+              "C",
+              "B",
+              "A"
+            ]
+          ],
+          "source": "B",
+          "status": "needs-review",
+          "target": "A"
+        },
+        {
+          "affected_paths": [
+            [
+              "H",
+              "A"
+            ]
+          ],
+          "source": "H",
+          "status": "needs-review",
+          "target": "A"
+        }
+      ],
+      "ledger_changed": true,
+      "mode": "graph",
+      "new_revisions": {
+        "A": 2
+      },
+      "replacement_redirected_B": false,
+      "scenario": "unknown"
+    },
+    {
+      "authored_paths_changed": [
+        "documents/A.md"
+      ],
+      "generated_files_changed": 2,
+      "issues": [
+        {
+          "affected_paths": [
+            [
+              "B",
+              "A"
+            ],
+            [
+              "C",
+              "B",
+              "A"
+            ]
+          ],
+          "source": "B",
+          "status": "needs-review",
+          "target": "A"
+        },
+        {
+          "affected_paths": [
+            [
+              "H",
+              "A"
+            ]
+          ],
+          "source": "H",
+          "status": "needs-review",
+          "target": "A"
+        }
+      ],
+      "ledger_changed": true,
+      "mode": "documents",
+      "new_revisions": {
+        "A": 3
+      },
+      "replacement_redirected_B": false,
+      "scenario": "obligation"
+    },
+    {
+      "authored_paths_changed": [
+        "graph.json"
+      ],
+      "generated_files_changed": 2,
+      "issues": [
+        {
+          "affected_paths": [
+            [
+              "B",
+              "A"
+            ],
+            [
+              "C",
+              "B",
+              "A"
+            ]
+          ],
+          "source": "B",
+          "status": "needs-review",
+          "target": "A"
+        },
+        {
+          "affected_paths": [
+            [
+              "H",
+              "A"
+            ]
+          ],
+          "source": "H",
+          "status": "needs-review",
+          "target": "A"
+        }
+      ],
+      "ledger_changed": true,
+      "mode": "graph",
+      "new_revisions": {
+        "A": 3
+      },
+      "replacement_redirected_B": false,
+      "scenario": "obligation"
+    },
+    {
+      "authored_paths_changed": [
+        "documents/A.md"
+      ],
+      "generated_files_changed": 2,
+      "issues": [
+        {
+          "affected_paths": [
+            [
+              "B",
+              "A"
+            ],
+            [
+              "C",
+              "B",
+              "A"
+            ]
+          ],
+          "source": "B",
+          "status": "needs-review",
+          "target": "A"
+        },
+        {
+          "affected_paths": [
+            [
+              "H",
+              "A"
+            ]
+          ],
+          "source": "H",
+          "status": "needs-review",
+          "target": "A"
+        }
+      ],
+      "ledger_changed": true,
+      "mode": "documents",
+      "new_revisions": {
+        "A": 2
+      },
+      "replacement_redirected_B": false,
+      "scenario": "retire"
+    },
+    {
+      "authored_paths_changed": [
+        "graph.json"
+      ],
+      "generated_files_changed": 2,
+      "issues": [
+        {
+          "affected_paths": [
+            [
+              "B",
+              "A"
+            ],
+            [
+              "C",
+              "B",
+              "A"
+            ]
+          ],
+          "source": "B",
+          "status": "needs-review",
+          "target": "A"
+        },
+        {
+          "affected_paths": [
+            [
+              "H",
+              "A"
+            ]
+          ],
+          "source": "H",
+          "status": "needs-review",
+          "target": "A"
+        }
+      ],
+      "ledger_changed": true,
+      "mode": "graph",
+      "new_revisions": {
+        "A": 2
+      },
+      "replacement_redirected_B": false,
+      "scenario": "retire"
+    },
+    {
+      "authored_paths_changed": [
+        "documents/A.md",
+        "documents/N.md"
+      ],
+      "generated_files_changed": 4,
+      "issues": [
+        {
+          "affected_paths": [
+            [
+              "B",
+              "A"
+            ],
+            [
+              "C",
+              "B",
+              "A"
+            ]
+          ],
+          "source": "B",
+          "status": "needs-review",
+          "target": "A"
+        },
+        {
+          "affected_paths": [
+            [
+              "H",
+              "A"
+            ]
+          ],
+          "source": "H",
+          "status": "needs-review",
+          "target": "A"
+        }
+      ],
+      "ledger_changed": true,
+      "mode": "documents",
+      "new_revisions": {
+        "A": 2,
+        "N": 1
+      },
+      "replacement_redirected_B": false,
+      "scenario": "replace"
+    },
+    {
+      "authored_paths_changed": [
+        "graph.json"
+      ],
+      "generated_files_changed": 4,
+      "issues": [
+        {
+          "affected_paths": [
+            [
+              "B",
+              "A"
+            ],
+            [
+              "C",
+              "B",
+              "A"
+            ]
+          ],
+          "source": "B",
+          "status": "needs-review",
+          "target": "A"
+        },
+        {
+          "affected_paths": [
+            [
+              "H",
+              "A"
+            ]
+          ],
+          "source": "H",
+          "status": "needs-review",
+          "target": "A"
+        }
+      ],
+      "ledger_changed": true,
+      "mode": "graph",
+      "new_revisions": {
+        "A": 2,
+        "N": 1
+      },
+      "replacement_redirected_B": false,
+      "scenario": "replace"
+    },
+    {
+      "authored_paths_changed": [
+        "documents/A.md"
+      ],
+      "generated_files_changed": 2,
+      "issues": [
+        {
+          "affected_paths": [
+            [
+              "B",
+              "A"
+            ],
+            [
+              "C",
+              "B",
+              "A"
+            ]
+          ],
+          "source": "B",
+          "status": "needs-review",
+          "target": "A"
+        },
+        {
+          "affected_paths": [
+            [
+              "H",
+              "A"
+            ]
+          ],
+          "source": "H",
+          "status": "needs-review",
+          "target": "A"
+        }
+      ],
+      "ledger_changed": true,
+      "mode": "documents",
+      "new_revisions": {
+        "A": 3
+      },
+      "replacement_redirected_B": false,
+      "scenario": "restore"
+    },
+    {
+      "authored_paths_changed": [
+        "graph.json"
+      ],
+      "generated_files_changed": 2,
+      "issues": [
+        {
+          "affected_paths": [
+            [
+              "B",
+              "A"
+            ],
+            [
+              "C",
+              "B",
+              "A"
+            ]
+          ],
+          "source": "B",
+          "status": "needs-review",
+          "target": "A"
+        },
+        {
+          "affected_paths": [
+            [
+              "H",
+              "A"
+            ]
+          ],
+          "source": "H",
+          "status": "needs-review",
+          "target": "A"
+        }
+      ],
+      "ledger_changed": true,
+      "mode": "graph",
+      "new_revisions": {
+        "A": 3
+      },
+      "replacement_redirected_B": false,
+      "scenario": "restore"
+    },
+    {
+      "authored_paths_changed": [],
+      "generated_files_changed": 1,
+      "issues": [
+        {
+          "affected_paths": [
+            [
+              "H",
+              "A"
+            ]
+          ],
+          "source": "H",
+          "status": "needs-review",
+          "target": "A"
+        }
+      ],
+      "ledger_changed": true,
+      "mode": "documents",
+      "new_revisions": {},
+      "replacement_redirected_B": false,
+      "scenario": "reassess"
+    },
+    {
+      "authored_paths_changed": [],
+      "generated_files_changed": 1,
+      "issues": [
+        {
+          "affected_paths": [
+            [
+              "H",
+              "A"
+            ]
+          ],
+          "source": "H",
+          "status": "needs-review",
+          "target": "A"
+        }
+      ],
+      "ledger_changed": true,
+      "mode": "graph",
+      "new_revisions": {},
+      "replacement_redirected_B": false,
+      "scenario": "reassess"
+    },
+    {
+      "authored_paths_changed": [
+        "documents/U.md"
+      ],
+      "generated_files_changed": 2,
+      "issues": [],
+      "ledger_changed": true,
+      "mode": "documents",
+      "new_revisions": {
+        "U": 2
+      },
+      "replacement_redirected_B": false,
+      "scenario": "unrelated"
+    },
+    {
+      "authored_paths_changed": [
+        "graph.json"
+      ],
+      "generated_files_changed": 2,
+      "issues": [],
+      "ledger_changed": true,
+      "mode": "graph",
+      "new_revisions": {
+        "U": 2
+      },
+      "replacement_redirected_B": false,
+      "scenario": "unrelated"
+    },
+    {
+      "authored_paths_changed": [
+        "support.txt"
+      ],
+      "generated_files_changed": 2,
+      "issues": [
+        {
+          "affected_paths": [
+            [
+              "B",
+              "A"
+            ],
+            [
+              "C",
+              "B",
+              "A"
+            ]
+          ],
+          "source": "B",
+          "status": "needs-review",
+          "target": "A"
+        },
+        {
+          "affected_paths": [
+            [
+              "H",
+              "A"
+            ]
+          ],
+          "source": "H",
+          "status": "needs-review",
+          "target": "A"
+        }
+      ],
+      "ledger_changed": true,
+      "mode": "documents",
+      "new_revisions": {
+        "A": 2
+      },
+      "replacement_redirected_B": false,
+      "scenario": "support"
+    },
+    {
+      "authored_paths_changed": [
+        "support.txt"
+      ],
+      "generated_files_changed": 2,
+      "issues": [
+        {
+          "affected_paths": [
+            [
+              "B",
+              "A"
+            ],
+            [
+              "C",
+              "B",
+              "A"
+            ]
+          ],
+          "source": "B",
+          "status": "needs-review",
+          "target": "A"
+        },
+        {
+          "affected_paths": [
+            [
+              "H",
+              "A"
+            ]
+          ],
+          "source": "H",
+          "status": "needs-review",
+          "target": "A"
+        }
+      ],
+      "ledger_changed": true,
+      "mode": "graph",
+      "new_revisions": {
+        "A": 2
+      },
+      "replacement_redirected_B": false,
+      "scenario": "support"
+    }
+  ],
+  "scope": "scripted file-diff counts; no operator time measurements"
+}

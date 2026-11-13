@@ -3,3 +3,6 @@ R1	systura	Relevant Propositions are Discoverable	systura/systura/requirements/R
 R2	systura	Sip Decision and Requirement Details	systura/systura/requirements/R2-sip-proposition-details.md
 R3	systura	Discover Incoming and Outgoing Relationships	systura/systura/requirements/R3-discover-incoming-and-outgoing-relationships.md
 R4	systura	Preserve Relationship Integrity	systura/systura/requirements/R4-preserve-relationship-integrity.md
+R5	systura	Preserve Independent Completeness	systura/systura/requirements/R5-preserve-independent-completeness.md
+R6	systura	Detect Outdated Information	systura/systura/requirements/R6-detect-outdated-information.md
+R7	systura	Minimize Mechanical Maintenance	systura/systura/requirements/R7-minimize-mechanical-maintenance.md

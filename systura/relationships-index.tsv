@@ -1,6 +1,12 @@
 D1	addresses	R1
 D1	affects	Q1
 D1	affects	Q2
+D10	addresses	R7
+D10	affects	Q1
+D10	affects	Q2
+D10	depends-on	D2
+D10	depends-on	D3
+D10	depends-on	D4
 D2	addresses	R2
 D2	affects	Q1
 D2	affects	Q2
@@ -26,9 +32,14 @@ D8	addresses	R0
 D8	affects	Q1
 D8	affects	Q2
 D9	addresses	R0
+D9	addresses	R5
 D9	affects	Q1
 D9	affects	Q2
 R2	affects	Q1
 R3	affects	Q1
 R3	related-to	R1
 R4	related-to	R3
+R6	related-to	R4
+R7	affects	Q2
+R7	related-to	R5
+R7	related-to	R6

@@ -12,8 +12,10 @@ records to specify its rules. Neither representation takes precedence over the
 other or incorporates missing content from it. Changes should be reviewed in both;
 disagreement requires explicit reconciliation, not silent inheritance.
 
+[R5](systura/requirements/R5-preserve-independent-completeness.md) requires this
+independent completeness.
 [D9](systura/decisions/D9-keep-protocol-and-development-description-independent.md)
-records this independence choice and its trade-offs.
+records the choice and its trade-offs.
 
 The [relationship specification](relationships.md) is part of this description;
 its protocol counterpart is maintained separately. The
@@ -28,3 +30,19 @@ fields. See the [glossary](systura/glossary.md) for core terms.
 This describes recorded development information, not guaranteed capture of every
 concern, semantic relevance, or consistent decisions across sessions. Assessment
 methods are defined; benefits remain unmeasured unless evidence states otherwise.
+
+## Evolution under evaluation
+
+[R6](systura/requirements/R6-detect-outdated-information.md) requires detectable
+outdated information and dependency reassessment needs.
+[R7](systura/requirements/R7-minimize-mechanical-maintenance.md) requires eliminating
+manual repeated bookkeeping. The current design does not yet meet these requirements.
+The [evaluation](systura/evolution-evaluation.md) compares current rules, new IDs,
+revision-aware documents, and an authoritative data graph. It recommends a
+revision-aware prototype, not an adopted replacement of D6–D8.
+
+The [revision prototype results](systura/revision-prototype.md) distinguish current
+navigation from revision-pinned assessment references and compare both authority
+forms. [D10](systura/decisions/D10-maintain-document-authority.md) now selects
+maintaining document authority, with derived graphs and navigation views. Production
+revision machinery and identity-rule changes remain undecided.

@@ -13,3 +13,6 @@
 
 - [006 — Systura relationship discovery](open/006-systura-relationship-discovery/design.md)
   — implemented and tested; awaiting human review.
+
+- [007 — Revision-aware Systura prototype](open/007-systura-revision-prototype/design.md)
+  — implemented and compared; awaiting review, no production migration adopted.

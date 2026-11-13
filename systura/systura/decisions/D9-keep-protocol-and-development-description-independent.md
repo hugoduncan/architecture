@@ -24,7 +24,7 @@ incompatible versions of Systura without explanation.
 
 ## Rationale
 
-The user requested that each representation be complete independently. The
+R5 records the user requirement that each representation be complete independently. The
 protocol specifies use of Systura; the development description records its
 requirements, choices, rationale, consequences, and qualities. Referencing an
 external current specification as a substitute for a recorded choice would make
@@ -40,5 +40,6 @@ loading the other. No automated equivalence check or precedence rule is introduc
 ## Relationships
 
 - Addresses: [R0 — Record System Develepmont as First Class Entities](../requirements/R0-record-system-develepmont-as-first-class-entities.md)
+- Addresses: [R5 — Preserve Independent Completeness](../requirements/R5-preserve-independent-completeness.md)
 - Affects: [Q1 — LLM Context Usage](../qualities/Q1-llm-context-usage.md)
 - Affects: [Q2 — Maintenance Cost](../qualities/Q2-maintenance-cost.md)

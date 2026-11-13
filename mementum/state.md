@@ -6,7 +6,43 @@ The protocol is [systura.md](../systura.md) plus supporting field and relationsh
 specifications under `systura-protocol/`. The independent development description
 starts at [systura/INDEX.md](../systura/INDEX.md). Neither representation depends on
 the other for completeness or takes precedence; reconcile discrepancies explicitly.
-D9 records this choice. D1, D2, D7, and D8 now spell out storage, lifecycle, and
+[R5](../systura/systura/requirements/R5-preserve-independent-completeness.md)
+now requires independent completeness; D9 addresses it without changing its choice.
+[R6](../systura/systura/requirements/R6-detect-outdated-information.md) now requires
+outdated-information/dependency-review detection, including Unknown resolution.
+[R7](../systura/systura/requirements/R7-minimize-mechanical-maintenance.md) requires
+avoiding repeated manual bookkeeping. Both are independently stated in the protocol's
+[evolution requirements](../systura-protocol/evolution-requirements.md); current
+rules explicitly do not yet meet them.
+The [evaluation](../systura/systura/evolution-evaluation.md) recommends stable logical
+IDs with distinguishable revisions and dependency assessments, prototyping document
+and graph-authoritative variants before adoption. A temporary fixture confirmed
+Unknown completion passes the unchanged structural checker without changing edges;
+a title change requires incoming-label repair. This is not a Q2 benchmark or a
+measured savings claim. No replacement identity policy or graph architecture has
+been adopted. Validation: 39 relationships, 14/14 tests, 64 resolving relative links,
+27 Markdown files below 1,000 words, R0–R7 required headings, clean diff whitespace.
+Task [007](../munera/open/007-systura-revision-prototype/design.md) now implements an
+isolated [revision prototype](../experiments/systura_revisions/USAGE.md). Read its
+[results](../systura/systura/revision-prototype.md): ten paired scenarios produced
+identical ledgers for document and graph authority. Navigation links follow logical
+IDs; assessment links pin both source and target revisions. Review outcomes live
+outside proposition revisions. Document authority avoided incoming-link edits too;
+[D10](../systura/systura/decisions/D10-maintain-document-authority.md) now records the
+user's decision to maintain document authority. Proposition content and declared
+relationships stay authoritative in Markdown definitions; graphs and navigation
+views remain derived. The protocol independently states this choice. Production
+revision formats, assessment persistence, and identity changes remain undecided;
+this does not adopt the prototype ledger or establish R6/R7 satisfaction.
+Authority-decision validation: 45 relationships, 28/28 tests, 30 Systura Markdown
+files under 1,000 words, 79 resolving relative links, D10 mandatory fields, clean
+`git diff --check`. The ledger is retained history, not a rebuildable cache. Checkpoint gaps, single-writer persistence,
+arbitrary prose links, and conservative title invalidation remain limitations.
+Validation: 28/28 tests (14 new), CLI smoke, reproducible comparison JSON, 39 production
+relationships; 34 reviewed Markdown files below 1,000 words and 70 resolving links.
+A delegated review attempt was interrupted; no independent review claim. Task 007
+is open for review. Production identity rules remain unchanged.
+D1, D2, D7, and D8 now spell out storage, lifecycle, and
 fields rather than relying on the protocol for missing content. Relationship
 specifications are intentionally separate copies; review both when rules change.
 
