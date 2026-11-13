@@ -540,6 +540,8 @@ verification. G5 was resolved by scoped user acceptance; see Slice 7.
       The fixed `selectedOutsideFilters` cases are already pinned in "zero
       results keep the selection…" and "filter and viewport resets are
       independent…".
+      - Done: three formula copies removed; asserts `count.matching ===
+        results.length` and `selected === null` for the `missing` view.
 - [x] Make the model approval-like test's non-interpretation check use
       distinctive markers. "approval-like custom fields round trip unchanged
       and are not interpreted" only checks that the summary doesn't contain
