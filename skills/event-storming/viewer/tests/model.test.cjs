@@ -190,7 +190,7 @@ test('results are in column, lane, then file order and respect all filters', () 
   const {board, index} = M.admitValue(input);
   const col = new Map(board.columns.map((c, i) => [c.id, i]));
   const lane = new Map(board.lanes.map((l, i) => [l.id, i]));
-  const ordered = M.orderedNotes(board, index);
+  const ordered = M.orderedNotes(board);
   assert.equal(ordered.length, board.notes.length);
   for (let i = 1; i < ordered.length; i++) {
     const [a, b] = [ordered[i - 1], ordered[i]];
@@ -199,7 +199,7 @@ test('results are in column, lane, then file order and respect all filters', () 
   }
   const status = board.notes[0].status;
   const v = M.transition(M.initialView(), {type: 'filter', filters: {status}});
-  const hits = M.results(board, index, v);
+  const hits = M.results(board, v);
   assert.ok(hits.length > 0);
   assert.ok(hits.every(n => n.status === status));
   assert.equal(hits.length, board.notes.filter(n => n.status === status).length);
@@ -221,7 +221,7 @@ test('zero results keep the selection and report it as outside filters', () => {
   const {board, index} = M.admitValue(sample);
   let v = M.transition(M.initialView(), {type: 'select', id: board.notes[0].id});
   v = M.transition(v, {type: 'filter', filters: {query: 'zzz-no-such-text'}});
-  assert.equal(M.results(board, index, v).length, 0);
+  assert.equal(M.results(board, v).length, 0);
   assert.equal(v.selected, board.notes[0].id);
   assert.equal(M.projection(board, index, v).selectedOutsideFilters, true);
 });

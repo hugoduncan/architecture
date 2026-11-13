@@ -88,8 +88,8 @@
     const dl = make('dl');
     const fields = {
       Status: note.status,
-      Lane: model.lanes.find(lane => lane.id === note.lane).label,
-      Position: model.columns.find(column => column.id === note.column).label,
+      Lane: index.lanes.get(note.lane).label,
+      Position: index.columns.get(note.column).label,
       Description: note.description || 'Not recorded',
       'Owner / responsible party': note.owner || 'Not recorded',
       'Evidence / source': note.evidence || 'Not recorded — do not infer validation'
@@ -133,6 +133,7 @@
     });
   }
 
+  /* Build the board DOM only; `reset()` applies view state (zoom, filters). */
   function renderBoard() {
     const board = $('board');
     const svg = $('links');
@@ -179,8 +180,6 @@
     Object.assign(board.style, {width: `${width}px`, height: `${height}px`});
     svg.setAttribute('width', width);
     svg.setAttribute('height', height);
-    applyZoom();
-    applyFilters();
   }
 
   function renderLinks(p) {
@@ -333,7 +332,6 @@
   function show(admitted) {
     model = admitted.board;
     index = admitted.index;
-    view = M.initialView();
     const info = M.boardSummary(model), c = info.counts;
     $('title').textContent = info.title;
     document.title = `${info.title} · EventStorming`;
@@ -408,7 +406,7 @@
   /* Arrow/Home/End in the results list move the shared selection and keep focus in the list. */
   $('results').addEventListener('keydown', event => {
     if (!model || !['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) return;
-    const ids = M.results(model, index, view).map(note => note.id);
+    const ids = M.results(model, view).map(note => note.id);
     const next = M.stepResult(ids, view.selected, event.key);
     if (next === undefined) return;
     event.preventDefault();
@@ -419,7 +417,7 @@
   $('board').addEventListener('keydown', event => {
     const from = event.target.closest?.('button.note');
     if (!model || !from || !['ArrowDown', 'ArrowUp', 'ArrowLeft', 'ArrowRight'].includes(event.key)) return;
-    const ids = M.results(model, index, view).map(note => note.id);
+    const ids = M.results(model, view).map(note => note.id);
     const next = M.stepNote(model, ids, from.dataset.noteId, event.key);
     if (next === undefined) return;
     event.preventDefault();

@@ -162,14 +162,14 @@
     return board.notes.filter(note => noteMatches(view, note));
   }
   /* Reading order: column (time) order, then lane order, then file order. */
-  function orderedNotes(board, index) {
+  function orderedNotes(board) {
     const pos = list => new Map(list.map((item, i) => [item.id, i]));
     const col = pos(board.columns), lane = pos(board.lanes), file = pos(board.notes);
     return [...board.notes].sort((a, b) => col.get(a.column) - col.get(b.column) ||
       lane.get(a.lane) - lane.get(b.lane) || file.get(a.id) - file.get(b.id));
   }
-  function results(board, index, view) {
-    return orderedNotes(board, index).filter(note => noteMatches(view, note));
+  function results(board, view) {
+    return orderedNotes(board).filter(note => noteMatches(view, note));
   }
   /* Active filters as removable chips, in a stable order. */
   function filterChips(view) {
@@ -261,7 +261,7 @@
     const selected = view.selected && index.notes.has(view.selected) ? view.selected : null;
     return Object.freeze({
       visible,
-      results: results(board, index, view).map(note => note.id),
+      results: results(board, view).map(note => note.id),
       count: {matching: visible.size, total: board.notes.length},
       chips: filterChips(view), selected,
       selectedOutsideFilters: Boolean(selected) && !visible.has(selected),

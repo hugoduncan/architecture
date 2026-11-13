@@ -238,7 +238,7 @@ verification. G5 was resolved by scoped user acceptance; see Slice 7.
 
 ## Implementation-review follow-up (7)
 
-- [ ] Render each load once. `show` calls `renderBoard`, which ends with
+- [x] Render each load once. `show` calls `renderBoard`, which ends with
       `applyZoom()` and `applyFilters()`, then calls `reset()`, which applies
       zoom and filters again. Every file/example load and restore therefore
       computes the projection and rebuilds the results list, inspector, and
@@ -248,10 +248,14 @@ verification. G5 was resolved by scoped user acceptance; see Slice 7.
       DOM only, and let `reset()` be the single path that applies view state.
       Drop the duplicate `view` reset from `show`. Existing lifecycle and
       orientation suites cover the result.
-- [ ] Use the board index for lane/column lookup, or stop building those maps.
+      - Done: `renderBoard` builds DOM only; `reset()` alone applies zoom and
+        filters; `show` no longer resets `view`.
+- [x] Use the board index for lane/column lookup, or stop building those maps.
       `indexBoard` builds `lanes` and `columns` maps that nothing reads.
       Meanwhile `renderDetails` does a linear `model.lanes.find` /
       `model.columns.find` on every selection. Use `index.lanes.get` /
       `index.columns.get` there, like `noteById` does for notes. Also remove the
       unused `index` parameter of `orderedNotes`, which `results` threads
       through.
+      - Done: `renderDetails` uses `index.lanes`/`index.columns`; `index`
+        dropped from `orderedNotes` and `results` (callers/tests updated).
