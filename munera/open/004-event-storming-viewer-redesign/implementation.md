@@ -72,3 +72,11 @@ and trade-offs here without rewriting earlier entries.
 
 - No new inconsistency review feedback after the completed design follow-ups;
   frozen scope unchanged.
+
+## 2026-11-12 — Re-review handoff
+
+- Cross-artifact checks included `ramora/event-storming-viewer/requirements/approval.md`
+  (R9–R13, full-value snapshot binding) and
+  `ramora/event-storming-viewer/requirements/kaos.md` (KG4–KG12 and environmental
+  dependencies). Preserve those traces in any subsequent design follow-up;
+  this review established document agreement, not implementation compliance.
