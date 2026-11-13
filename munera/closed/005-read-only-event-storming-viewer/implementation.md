@@ -421,3 +421,7 @@ Closed as accepted for current use, not abandoned. Tasks 001–003 are unchanged
   `ids[0]`/`ids.at(-1)` (ids are in reading order). Model test now passes
   reading-order ids from `projection`.
 - 36 model+fixture tests pass; all 7 browser suites pass on Chrome (file://).
+
+## 2026-11-13 — implementation-review (12)
+
+- Added 1 follow-up step. 36 model tests pass; orientation browser suite passes on Chrome 157.

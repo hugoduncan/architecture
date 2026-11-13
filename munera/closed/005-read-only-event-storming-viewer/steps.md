@@ -332,3 +332,17 @@ verification. G5 was resolved by scoped user acceptance; see Slice 7.
         `stepNote(index, ids, …)` reads them and falls back to
         `ids[0]`/`ids.at(-1)`; `renderBoard` uses `index.cells`;
         `orderedNotes` now only called by `indexBoard`; tests updated.
+
+## Implementation-review follow-up (12)
+
+- [ ] Derive reading order from the indexed cells and drop `orderedNotes`.
+      Review (11) left `orderedNotes` with one caller, `indexBoard`. It
+      rebuilds the column and lane position maps that `indexBoard` has just
+      built with `at` (its `pos` helper is the same as `at`). It then sorts the
+      notes by column, lane, then file order. `index.cells` already holds that
+      order: lane → per-column note stacks in file order. So `order` is
+      columns × lanes × cell stack, e.g.
+      `board.columns.flatMap((_, c) => board.lanes.flatMap(l => cells.get(l.id)[c])).map(n => n.id)`.
+      Build `order` that way, so reading order, board stacking, and keyboard
+      stepping come from one layout derivation, then remove `orderedNotes`.
+      The model reading-order test already checks the column/lane/file order.
