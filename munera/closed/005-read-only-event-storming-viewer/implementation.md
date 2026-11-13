@@ -558,3 +558,7 @@ Closed as accepted for current use, not abandoned. Tasks 001–003 are unchanged
   rejected replacement (README/header updated); orientation Tab comment
   matches its assertion.
 - lifecycle and orientation suites pass on Chrome 157 (file://).
+
+## 2026-11-13 — test review (11)
+
+- Added 2 follow-up steps. Browser suites not run; one Chrome 157 layout probe.

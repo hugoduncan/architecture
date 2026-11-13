@@ -671,3 +671,28 @@ verification. G5 was resolved by scoped user acceptance; see Slice 7.
       through the "Results list" skip link (`browser-inspection.cjs`) and the
       Home/ArrowDown/End checks.
       - Done: comment now reads "reaches a board note without a pointer".
+
+## Test review follow-up (11)
+
+- [ ] Check the evidence (status) filter in `browser-synchronized.cjs`. In
+      the filter grid, type cases check that every non-dimmed board note has
+      the selected `data-type`, but status cases only check that the surfaces
+      agree with each other. If the `#status` select stopped filtering (for
+      example, its `change` handler broke), every note would match on the
+      board, list, and count alike, and the suite would still pass. No other
+      browser suite uses `#status`. Board notes render their status in
+      `.note .status`, so assert that every non-dimmed note in a status case
+      shows the selected status. Also require a non-empty match set for each
+      type and status case (every option comes from the sample's own notes),
+      so neither check passes on an empty set.
+- [ ] Guard the `browser-orientation.cjs` Fit and Reveal checks with
+      preconditions. "fit makes the whole board visible" never checks that the
+      board overflowed the viewport before Fit. "reveal changes only scroll"
+      and "reveal scrolls the selected note into the viewport" never check that
+      the selected note was outside the viewport before Reveal. Both
+      preconditions hold today: a probe on Chrome 157 measured the board at
+      1192×1272 inside an 830×670 viewport at zoom 1, and E1 outside the
+      viewport at maximum scroll at 1.2. A layout or fixture change could make
+      them false, and the assertions would then pass without testing anything.
+      Assert the overflow before `#fit` and the note being outside the viewport
+      before `#reveal`.
