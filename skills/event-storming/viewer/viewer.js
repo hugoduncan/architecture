@@ -472,8 +472,9 @@
   $('file').addEventListener('change', openFile);
   $('start-file').addEventListener('change', openFile);
   $('export').addEventListener('click', () => {
-    if (!model) { message('No board is loaded; nothing to export.', true); return; }
-    const url = URL.createObjectURL(new Blob([M.serialize(model)], {type: 'application/json'}));
+    /* Export reads the accepted snapshot itself, never the render-time `model`. */
+    if (!accepted) { message('No board is loaded; nothing to export.', true); return; }
+    const url = URL.createObjectURL(new Blob([M.serialize(accepted.board)], {type: 'application/json'}));
     const anchor = make('a');
     anchor.href = url;
     anchor.download = 'event-storming-board.json';

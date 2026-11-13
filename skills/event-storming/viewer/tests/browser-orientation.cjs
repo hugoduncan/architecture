@@ -3,21 +3,14 @@
    history, fit/zoom/reveal, independent resets that preserve unrelated context,
    keyboard-only paths to equivalent detail, and narrow-screen reflow without loss. */
 'use strict';
-const {launch} = require('./browser-launch.cjs');
+const {launch, openViewer} = require('./browser-launch.cjs');
 const assert = require('node:assert/strict');
-const path = require('node:path');
-const {pathToFileURL} = require('node:url');
 const sample = require('../sample.js');
 
 (async () => {
   const browser = await launch();
   try {
-    const page = await browser.newPage({viewport: {width: 1440, height: 1000}});
-    const errors = [], network = [];
-    page.on('pageerror', error => errors.push(error.message));
-    page.on('request', request => { if (!/^(file|blob):/.test(request.url())) network.push(request.url()); });
-    await page.goto(pathToFileURL(path.resolve(__dirname, '../index.html')).href);
-    const text = id => page.locator(`#${id}`).textContent();
+    const {page, text, assertClean} = await openViewer(browser);
     // Snapshot of the independent pieces of view context.
     const context = () => page.evaluate(() => {
       const vp = document.getElementById('viewport');
@@ -162,10 +155,9 @@ const sample = require('../sample.js');
     await page.keyboard.press('Home');
     assert.equal((await context()).selected, listed.length && await page.locator('#results button').first().getAttribute('data-result-id'));
 
-    assert.deepEqual(errors, []);
-    assert.deepEqual(network, []);
+    assertClean();
     console.log('Browser orientation checks passed: orientation cues, history across filters/zoom, independent resets, fit/reveal, keyboard-only detail and relationships, narrow-screen reflow.');
   } finally {
     await browser.close();
   }
-})().catch(error => { console.error(error); process.exit(1); });
+})().catch(error => { console.error(error); process.exitCode = 1; });

@@ -298,3 +298,11 @@ Closed as accepted for current use, not abandoned. Tasks 001–003 are unchanged
 ## 2026-11-12 — implementation-review
 
 - Added 3 follow-up steps (task closed; address here or in a new task).
+
+## 2026-11-12 — implementation-review follow-up
+
+- addressed 3 review steps: shared browser harness (`openViewer`) with one
+  network rule, deterministic stale-read/scroll settles instead of fixed waits,
+  export from `accepted.board`.
+- 36 model tests pass; all 7 browser suites pass on Chrome 157.0.8103.51,
+  Chromium 158.0.8127.18, Firefox 159.0, WebKit 27.2 (file://).

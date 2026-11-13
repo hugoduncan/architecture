@@ -2,27 +2,16 @@
    Browser regressions for the inspection workspace: results/chips, surface agreement,
    history/reveal/fit, keyboard + skip links, start/loading, and render-fault recovery. */
 'use strict';
-const {launch} = require('./browser-launch.cjs');
+const {launch, openViewer, fixture} = require('./browser-launch.cjs');
 const assert = require('node:assert/strict');
-const path = require('node:path');
-const {pathToFileURL} = require('node:url');
 const sample = require('../sample.js');
 (async () => {
   const browser = await launch();
   try {
-    const page = await browser.newPage({viewport: {width: 1440, height: 1000}});
-    const errors = [], network = [];
-    page.on('pageerror', error => errors.push(error.message));
-    page.on('request', request => { if (/^https?:/.test(request.url())) network.push(request.url()); });
-    await page.goto(pathToFileURL(path.resolve(__dirname, '../index.html')).href);
-    const text = id => page.locator(`#${id}`).textContent();
+    const {page, text, upload, assertClean} = await openViewer(browser);
     const pressed = () => page.locator('.note[aria-pressed="true"]').evaluateAll(els => els.map(e => e.dataset.noteId));
     const current = () => page.locator('#results button[aria-current="true"]').allTextContents();
     const focusedNote = () => page.evaluate(() => document.activeElement?.dataset?.noteId);
-    const upload = async (selector, name, data) => {
-      await page.locator(selector).setInputFiles({name, mimeType: 'application/json', buffer: Buffer.from(data)});
-      await page.waitForFunction(s => document.querySelector(s).value === '', selector);
-    };
 
     // Start state → open via the start panel file input.
     assert.ok(await page.locator('#loaded').isHidden());
@@ -135,7 +124,7 @@ const sample = require('../sample.js');
     }
 
     // Inspector relationships: direction, condition, alternatives, outside-filter endpoints.
-    await upload('#file', 'branching.json', require('node:fs').readFileSync(path.join(__dirname, 'fixtures/branching.json')));
+    await upload('#file', 'branching.json', fixture('branching'));
     await page.locator('[data-note-id="D"]').click();
     const details = await text('details');
     assert.match(details, /Branches: 3 outgoing alternatives/);
@@ -162,9 +151,16 @@ const sample = require('../sample.js');
         return {id: el.dataset.endpoint, labelled: el.textContent.includes('outside current view'), visible};
       });
     });
+    // Deterministic settle: wait for the scroll event (if the position changed), then two
+    // animation frames so the viewer's rAF-scheduled marker update has run.
     const scrollTo = async (x, y) => {
-      await page.evaluate(([x, y]) => { const vp = document.getElementById('viewport'); vp.scrollLeft = x; vp.scrollTop = y; }, [x, y]);
-      await page.waitForTimeout(100);
+      await page.evaluate(([x, y]) => new Promise(resolve => {
+        const vp = document.getElementById('viewport'), before = [vp.scrollLeft, vp.scrollTop];
+        const frames = () => requestAnimationFrame(() => requestAnimationFrame(resolve));
+        vp.scrollLeft = x; vp.scrollTop = y;
+        if (vp.scrollLeft === before[0] && vp.scrollTop === before[1]) frames();
+        else vp.addEventListener('scroll', frames, {once: true});
+      }), [x, y]);
       return agreement();
     };
     const states = [await scrollTo(0, 0), await scrollTo(1e6, 1e6)];
@@ -197,8 +193,7 @@ const sample = require('../sample.js');
     assert.ok(await page.locator('#loaded').isHidden());
     assert.ok(await page.locator('#export').isDisabled());
 
-    assert.deepEqual(errors, []);
-    assert.deepEqual(network, []);
+    assertClean();
     console.log('Browser inspection checks passed: start/open, results & chips, surface agreement, history/reveal, fit/reset, centre-preserving zoom, inspector relationships, keyboard, skip links, render-fault recovery.');
   } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });

@@ -4,13 +4,9 @@
    it uses the accepted board at command time (pending read, failed candidate); notices say
    saving is not verified and board/view state does not survive reload. */
 'use strict';
-const {launch} = require('./browser-launch.cjs');
+const {launch, openViewer, fixture} = require('./browser-launch.cjs');
 const assert = require('node:assert/strict');
-const fs = require('node:fs');
-const path = require('node:path');
-const {pathToFileURL} = require('node:url');
 const sample = require('../sample.js');
-const fixture = name => fs.readFileSync(path.join(__dirname, 'fixtures', `${name}.json`), 'utf8');
 
 // Custom fields at every level, including approval-like ones, must survive export unchanged.
 const custom = structuredClone(sample);
@@ -24,32 +20,7 @@ const customText = JSON.stringify(custom);
 (async () => {
   const browser = await launch();
   try {
-    const context = await browser.newContext({acceptDownloads: true, viewport: {width: 1440, height: 1000}});
-    const page = await context.newPage();
-    const errors = [], network = [];
-    page.on('pageerror', error => errors.push(error.message));
-    page.on('request', request => { if (!/^(file|blob):/.test(request.url())) network.push(request.url()); });
-    await page.addInitScript(() => {
-      const original = File.prototype.text;
-      window.releaseRead = {};
-      File.prototype.text = function () {
-        if (!this.name.startsWith('slow-')) return original.call(this);
-        return new Promise(resolve => { window.releaseRead[this.name] = () => original.call(this).then(resolve); });
-      };
-    });
-    const url = pathToFileURL(path.resolve(__dirname, '../index.html')).href;
-    await page.goto(url);
-    const text = id => page.locator(`#${id}`).textContent();
-    const set = (selector, name, data) => page.locator(selector).setInputFiles({name, mimeType: 'application/json', buffer: Buffer.from(data)});
-    const upload = async (selector, name, data) => {
-      await set(selector, name, data);
-      await page.waitForFunction(s => document.querySelector(s).value === '', selector);
-    };
-    const exported = async () => {
-      const [download] = await Promise.all([page.waitForEvent('download'), page.locator('#export').click()]);
-      assert.equal(download.suggestedFilename(), 'event-storming-board.json');
-      return JSON.parse(fs.readFileSync(await download.path(), 'utf8'));
-    };
+    const {page, text, set, upload, exportedJson: exported, pendingRead, releaseRead, assertClean} = await openViewer(browser);
 
     // Complete unchanged parsed board, independent of filters and selection.
     await upload('#start-file', 'custom.json', customText);
@@ -72,9 +43,9 @@ const customText = JSON.stringify(custom);
     // Pending read: export is the accepted board at command time.
     await upload('#file', 'custom.json', customText);
     await set('#file', 'slow-dense.json', fixture('dense'));
-    await page.waitForFunction(() => window.releaseRead['slow-dense.json']);
+    await pendingRead('slow-dense.json');
     assert.deepEqual(await exported(), custom, 'export while read pending');
-    await page.evaluate(() => window.releaseRead['slow-dense.json']());
+    await releaseRead('slow-dense.json');
     await page.waitForFunction(() => document.querySelector('#file').value === '');
     assert.deepEqual(await exported(), JSON.parse(fixture('dense')), 'export after read completes is the new board');
 
@@ -92,8 +63,7 @@ const customText = JSON.stringify(custom);
     assert.equal(await page.locator('#search').inputValue(), '', 'filters not restored');
     assert.deepEqual(await page.evaluate(() => [localStorage.length, sessionStorage.length]), [0, 0], 'no web storage used');
 
-    assert.deepEqual(errors, []);
-    assert.deepEqual(network, []);
+    assertClean();
     console.log('Browser export checks passed: complete unchanged export with custom fields and filtered-out notes, pending-read and rejected-candidate export identity, not-verified-saving and reload notices, no persistence.');
   } finally {
     await browser.close();

@@ -1,18 +1,12 @@
 /* Optional: PLAYWRIGHT_MODULE=/absolute/path/to/playwright node tests/browser-smoke.cjs */
 'use strict';
-const {launch} = require('./browser-launch.cjs');
+const {launch, openViewer} = require('./browser-launch.cjs');
 const assert = require('node:assert/strict');
-const path = require('node:path');
-const {pathToFileURL} = require('node:url');
 const sample = require('../sample.js');
 (async () => {
   const browser = await launch();
   try {
-    const page = await browser.newPage({viewport: {width: 1440, height: 1000}});
-    const errors = [], network = [];
-    page.on('pageerror', error => errors.push(error.message));
-    page.on('request', request => { if (/^https?:/.test(request.url())) network.push(request.url()); });
-    await page.goto(pathToFileURL(path.resolve(__dirname, '../index.html')).href);
+    const {page, upload: uploadTo, exportedJson, assertClean} = await openViewer(browser);
     assert.equal(await page.locator('.note').count(), 0, 'deliberate start: no board auto-loaded');
     assert.ok(await page.locator('#start').isVisible());
     assert.ok(await page.locator('#export').isDisabled());
@@ -41,10 +35,7 @@ const sample = require('../sample.js');
     assert.equal(await page.locator('#detail-title').textContent(), 'Payment declined');
     assert.equal(await page.locator('[data-note-id="E4"]').getAttribute('aria-pressed'), 'true');
 
-    const upload = async (name, data) => {
-      await page.locator('#file').setInputFiles({name, mimeType: 'application/json', buffer: Buffer.from(data)});
-      await page.waitForFunction(() => document.getElementById('file').value === '');
-    };
+    const upload = (name, data) => uploadTo('#file', name, data);
     await upload('invalid.json', '{broken');
     assert.match(await page.locator('#message').textContent(), /previous board is unchanged/);
     assert.equal(await page.locator('.note').count(), 16);
@@ -65,13 +56,7 @@ const sample = require('../sample.js');
     assert.equal(await page.evaluate(() => window.injected), undefined);
     await page.locator('[data-note-id="A1"]').click();
     assert.equal(await page.locator('#detail-title').textContent(), custom.notes[0].title);
-    const downloadPromise = page.waitForEvent('download');
-    await page.locator('#export').click();
-    const download = await downloadPromise;
-    const stream = await download.createReadStream();
-    const chunks = [];
-    for await (const chunk of stream) chunks.push(chunk);
-    assert.deepEqual(JSON.parse(Buffer.concat(chunks).toString()), custom);
+    assert.deepEqual(await exportedJson(), custom);
 
     custom.notes = []; custom.links = [];
     await upload('empty.json', JSON.stringify(custom));
@@ -85,8 +70,7 @@ const sample = require('../sample.js');
     await page.setViewportSize({width: 1440, height: 1000});
     await page.locator('#reset').click();
     if (process.env.SCREENSHOT_PATH) await page.screenshot({path: process.env.SCREENSHOT_PATH, fullPage: true});
-    assert.deepEqual(errors, []);
-    assert.deepEqual(network, []);
+    assertClean();
     console.log('Browser smoke checks passed: file://, selection, links, keyboard, filters, zoom, import errors, safe text, export round trip, empty board, mobile width, no network or console errors.');
   } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });

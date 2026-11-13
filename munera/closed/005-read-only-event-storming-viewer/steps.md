@@ -130,18 +130,24 @@ verification. G5 was resolved by scoped user acceptance; see Slice 7.
 
 ## Implementation-review follow-up
 
-- [ ] Consolidate duplicated browser-suite harness code (context/page setup,
+- [x] Consolidate duplicated browser-suite harness code (context/page setup,
       `pageerror`/`request` capture, `upload`/`set`/`exported` helpers, the
       `slow-*` `File.prototype.text` hook in lifecycle/export) into the
       existing shared `tests/browser-launch.cjs` (or a sibling helper), and
       use one network rule everywhere: smoke/inspection/boundary only flag
       `^https?:`, while the newer suites flag any non-`file:`/`blob:` request.
-- [ ] Replace fixed `page.waitForTimeout(100)` stale-read checks
+      - Done: `openViewer`/`fixture` in tests/browser-launch.cjs; all suites
+        flag non-`file:`/`blob:` requests, page errors, and dialogs.
+- [x] Replace fixed `page.waitForTimeout(100)` stale-read checks
       (browser-lifecycle.cjs ×2, browser-inspection.cjs) with a deterministic
       settle, e.g. have `releaseRead[name]()` return the read promise and
       await it plus the handler continuation, so "stale read ignored" cannot
       pass vacuously on a slow engine.
-- [ ] Make export read the accepted snapshot directly (`accepted.board`)
+      - Done: `releaseRead` resolves after the read and one macrotask; the
+        inspection scroll check awaits the scroll event and two frames.
+        Mutation check: removing the generation guard fails "stale read ignored".
+- [x] Make export read the accepted snapshot directly (`accepted.board`)
       instead of the parallel `model` variable in viewer.js, so the AC5
       "export uses the accepted board" contract is structural rather than
       relying on `show`/`commit` keeping `model` and `accepted` aligned.
+      - Done: export checks and serializes `accepted.board`.

@@ -122,6 +122,11 @@ Google Chrome), or the Playwright-bundled `chromium`, `firefox`, `webkit`
 (install them with `npx playwright install` for the matching Playwright
 version). The engine name and version are printed to stderr.
 
+All suites share `tests/browser-launch.cjs`: engine launch, page setup at
+`file://`, upload/export helpers, and a `slow-*` file-read hook whose release
+waits until the viewer has handled the read. Every suite fails on page script
+errors, dialogs, or any request that is not `file:` or `blob:`.
+
 `browser-export.cjs` checks that export is the complete unchanged parsed board
 (custom fields, filtered-out notes) regardless of filters and selection, uses the
 accepted board while a read is pending or after a rejected candidate, and that

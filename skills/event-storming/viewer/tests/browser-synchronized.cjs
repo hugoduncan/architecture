@@ -3,32 +3,15 @@
    agreement across every filter combination, full-text and relationship reachability on
    long-text/repeated/dense fixtures, and filters that never change board content. */
 'use strict';
-const {launch} = require('./browser-launch.cjs');
+const {launch, openViewer, fixture} = require('./browser-launch.cjs');
 const assert = require('node:assert/strict');
-const fs = require('node:fs');
-const path = require('node:path');
-const {pathToFileURL} = require('node:url');
 const sample = require('../sample.js');
-const fixture = name => fs.readFileSync(path.join(__dirname, 'fixtures', `${name}.json`), 'utf8');
 
 (async () => {
   const browser = await launch();
   try {
-    const context = await browser.newContext({acceptDownloads: true, viewport: {width: 1440, height: 1000}});
-    const page = await context.newPage();
-    const errors = [], network = [];
-    page.on('pageerror', error => errors.push(error.message));
-    page.on('request', request => { if (!/^(file|blob):/.test(request.url())) network.push(request.url()); });
-    await page.goto(pathToFileURL(path.resolve(__dirname, '../index.html')).href);
-    const text = id => page.locator(`#${id}`).textContent();
-    const upload = async (name, data) => {
-      await page.locator('#file').setInputFiles({name, mimeType: 'application/json', buffer: Buffer.from(data)});
-      await page.waitForFunction(() => document.querySelector('#file').value === '');
-    };
-    const exported = async () => {
-      const [download] = await Promise.all([page.waitForEvent('download'), page.locator('#export').click()]);
-      return JSON.parse(fs.readFileSync(await download.path(), 'utf8'));
-    };
+    const {page, text, upload: uploadTo, exportedJson: exported, assertClean} = await openViewer(browser);
+    const upload = (name, data) => uploadTo('#file', name, data);
     // One snapshot of every surface that reports matches or selection.
     const surfaces = () => page.evaluate(() => {
       const board = [...document.querySelectorAll('.note')];
@@ -135,8 +118,7 @@ const fixture = name => fs.readFileSync(path.join(__dirname, 'fixtures', `${name
     assert.equal(await text('detail-title'), dense.notes.find(n => n.id === hidden).title, 'hidden endpoint reachable');
     assert.deepEqual(await exported(), denseBefore, 'dense export unchanged by filters/navigation');
 
-    assert.deepEqual(errors, []);
-    assert.deepEqual(network, []);
+    assertClean();
     console.log('Browser synchronized-inspection checks passed: surface/count agreement across filter combinations, long-text/repeated/dense reachability, presentation-only filters.');
   } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });
