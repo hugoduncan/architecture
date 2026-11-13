@@ -440,3 +440,22 @@ verification. G5 was resolved by scoped user acceptance; see Slice 7.
         skip links, zoom centre, branching, offscreen markers. Moved the
         unique fit-whole-board and reveal-in-viewport assertions and results
         ArrowDown/End stepping into browser-orientation.cjs.
+
+## Test review follow-up (3)
+
+- [ ] Drop the self-check on the test's own case table in
+      `browser-synchronized.cjs`. `assert.ok(cases.some(c => !c.anchor),
+      'unanchored cases exercised')` checks the literal `cases` array, not the
+      viewer. It can only fail if someone edits the test, so it is a test of
+      the test. Remove it. The anchored cases already stop agreement from
+      passing vacuously.
+- [ ] Keep one authoritative browser test for each export-identity case.
+      Both `browser-lifecycle.cjs` and `browser-export.cjs` check that export
+      returns the accepted board while a read is pending, and again after a
+      rejected candidate. The lifecycle checks are single inline asserts
+      (`'export during a pending read uses the accepted board'` and
+      `'export after rejections is the accepted board'`). `browser-export.cjs`
+      covers the same cases more fully (after release → new board, rejected
+      candidate → previous board). Remove the two lifecycle asserts. Keep the
+      lifecycle export checks that belong to the renderer-failure outcome table,
+      and update the lifecycle header/summary text to match.

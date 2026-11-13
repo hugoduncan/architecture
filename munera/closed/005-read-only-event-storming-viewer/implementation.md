@@ -469,3 +469,7 @@ Closed as accepted for current use, not abandoned. Tasks 001–003 are unchanged
   identity; inspection duplicates dropped (unique fit/reveal/End assertions
   moved to orientation).
 - 36 model+fixture tests pass; all 7 browser suites pass on Chrome 157 (file://).
+
+## 2026-11-13 — test review (3)
+
+- Added 2 follow-up steps. Model tests (36) and the lifecycle, export, and synchronized suites pass on Chrome 157.
