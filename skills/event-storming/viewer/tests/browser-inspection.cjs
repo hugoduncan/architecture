@@ -1,7 +1,9 @@
 /* Optional: PLAYWRIGHT_MODULE=/absolute/path/to/playwright node tests/browser-inspection.cjs
-   Browser regressions for the inspection workspace: results/chips, surface agreement,
-   history/reveal/fit, keyboard + skip links, start/loading.
-   Render-fault recovery is covered by browser-lifecycle.cjs. */
+   Browser regressions unique to the inspection workspace: start-panel open, filter chips,
+   Escape in search, skip links, centre-preserving zoom, branching relationships, and
+   outside-view endpoint markers. Surface agreement is covered by browser-synchronized.cjs;
+   history/reveal/fit and keyboard stepping by browser-orientation.cjs; render-fault
+   recovery by browser-lifecycle.cjs. */
 'use strict';
 const {launch, openViewer, fixture} = require('./browser-launch.cjs');
 const assert = require('node:assert/strict');
@@ -10,9 +12,6 @@ const sample = require('../sample.js');
   const browser = await launch();
   try {
     const {page, text, upload, assertClean} = await openViewer(browser);
-    const pressed = () => page.locator('.note[aria-pressed="true"]').evaluateAll(els => els.map(e => e.dataset.noteId));
-    const current = () => page.locator('#results button[aria-current="true"]').allTextContents();
-    const focusedNote = () => page.evaluate(() => document.activeElement?.dataset?.noteId);
 
     // Start state → open via the start panel file input.
     assert.ok(await page.locator('#loaded').isHidden());
@@ -22,10 +21,9 @@ const sample = require('../sample.js');
     assert.equal(await page.evaluate(() => document.body.hasAttribute('aria-busy')), false);
     assert.match(await text('board-info'), /16 notes · \d+ links/);
 
-    // Results list, chips, zero results.
-    assert.equal(await page.locator('#results button').count(), 16);
+    // Filter chips (each removable, Clear all) and the zero-results message.
+    // Board/list/count agreement is covered by browser-synchronized.cjs.
     await page.locator('#search').fill('provider terms');
-    assert.equal(await page.locator('#results button').count(), 1);
     assert.equal(await page.locator('#filter-chips .chip').count(), 1);
     await page.locator('#type').selectOption('event');
     assert.equal(await page.locator('#filter-chips .chip').count(), 2);
@@ -33,74 +31,14 @@ const sample = require('../sample.js');
     await page.locator('#filter-chips .chip').first().click(); // removes query chip
     assert.equal(await page.locator('#search').inputValue(), '');
     assert.equal(await page.locator('#filter-chips .chip').count(), 1);
-    const events = await page.locator('#results button').count();
-    assert.equal(events, await page.locator('.note:not(.dimmed)').count(), 'list and board agree on matches');
     await page.getByRole('button', {name: 'Clear all filters'}).click();
     assert.equal(await page.locator('#filter-chips .chip').count(), 0);
     assert.equal(await page.locator('#results button').count(), 16);
 
-    // Board, list, inspector agree on selection; selection outside filters is reported.
-    await page.locator('[data-note-id="E2"]').click();
-    assert.deepEqual(await pressed(), ['E2']);
-    assert.deepEqual(await current(), ['Payment requested']);
-    assert.equal(await text('detail-title'), 'Payment requested');
-    await page.locator('#type').selectOption('command');
-    assert.match(await text('details'), /outside the current filters/);
-    assert.deepEqual(await current(), [], 'selected note not in filtered list');
-    await page.locator('#reset-filters').click();
-    assert.deepEqual(await current(), ['Payment requested']);
-
-    // Back / forward / reveal.
-    await page.locator('#results button', {hasText: 'Submit order'}).click();
-    assert.equal(await text('detail-title'), 'Submit order');
-    assert.ok(await page.locator('#forward').isDisabled());
-    await page.locator('#back').click();
-    assert.equal(await text('detail-title'), 'Payment requested');
-    assert.deepEqual(await pressed(), ['E2']);
-    await page.locator('#forward').click();
-    assert.equal(await text('detail-title'), 'Submit order');
-    await page.locator('#viewport').evaluate(vp => vp.scrollTo(vp.scrollWidth, vp.scrollHeight));
-    await page.locator('#reveal').click();
-    assert.ok(await page.locator('.note[aria-pressed="true"]').isVisible());
-    assert.equal(await focusedNote(), 'C1');
-    const inView = await page.evaluate(() => {
-      const vp = document.getElementById('viewport').getBoundingClientRect();
-      const n = document.querySelector('.note[aria-pressed="true"]').getBoundingClientRect();
-      return n.left >= vp.left - 1 && n.right <= vp.right + 1 && n.top >= vp.top - 1 && n.bottom <= vp.bottom + 1;
-    });
-    assert.ok(inView, 'reveal scrolls the selected note into the viewport');
-
-    // Fit / reset viewport leave filters alone.
+    // Escape in search clears the query.
     await page.locator('#search').fill('payment');
-    await page.locator('#fit').click();
-    const fitted = await page.evaluate(() => {
-      const vp = document.getElementById('viewport');
-      return vp.scrollWidth <= vp.clientWidth + 1 && vp.scrollHeight <= vp.clientHeight + 1;
-    });
-    assert.ok(fitted, 'fit makes the whole board visible');
-    assert.equal(await page.locator('#search').inputValue(), 'payment');
-    await page.locator('#reset-viewport').click();
-    assert.equal(await page.locator('#zoom').inputValue(), '1');
-    assert.equal(await page.locator('#search').inputValue(), 'payment');
-    assert.equal(await page.locator('#viewport').evaluate(vp => vp.scrollLeft + vp.scrollTop), 0);
     await page.locator('#search').press('Escape');
     assert.equal(await page.locator('#search').inputValue(), '');
-
-    // Keyboard: results list stepping and spatial board navigation.
-    await page.locator('#results button').first().focus();
-    await page.keyboard.press('Home');
-    const first = (await current())[0];
-    await page.keyboard.press('ArrowDown');
-    assert.notEqual((await current())[0], first);
-    assert.equal(await page.evaluate(() => document.activeElement.getAttribute('aria-current')), 'true');
-    await page.keyboard.press('End');
-    assert.equal((await current())[0], await page.locator('#results button').last().textContent());
-    await page.locator('[data-note-id="C1"]').focus();
-    await page.keyboard.press('ArrowRight');
-    const moved = await focusedNote();
-    assert.ok(moved && moved !== 'C1', 'ArrowRight moves focus to another note');
-    assert.deepEqual(await pressed(), [moved]);
-    assert.equal(await text('detail-title'), sample.notes.find(n => n.id === moved).title);
 
     // Skip links move focus to their targets.
     for (const [label, id] of [['Board', 'viewport'], ['Results list', 'results-title'], ['Details', 'details']]) {
@@ -171,6 +109,6 @@ const sample = require('../sample.js');
     await page.setViewportSize({width: 1440, height: 1000});
 
     assertClean();
-    console.log('Browser inspection checks passed: start/open, results & chips, surface agreement, history/reveal, fit/reset, centre-preserving zoom, inspector relationships, keyboard, skip links.');
+    console.log('Browser inspection checks passed: start/open, filter chips, Escape in search, skip links, centre-preserving zoom, inspector relationships, outside-view markers.');
   } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });

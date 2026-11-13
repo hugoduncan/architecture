@@ -21,7 +21,7 @@ open skills/event-storming/viewer/index.html
 - Search titles, IDs, descriptions, evidence, owners, statuses, and type names.
   Combine search with the type and evidence filters. Nonmatching notes are dimmed to preserve
   context; links are drawn only when both endpoints match. The **Results** list
-  shows matching notes in reading order with a matching/total count; active
+  shows matching notes (ID · title) in reading order with a matching/total count; active
   filters appear as chips (each removable) with **Clear filters**. A selection
   hidden by filters stays inspectable and is flagged. In the list, Arrow keys,
   Home and End step through results; Escape in search clears the query.
@@ -135,10 +135,14 @@ notices say saving is not verified and nothing survives reload.
 `browser-orientation.cjs` checks orientation cues, selection history across
 filter and zoom changes, that filter/viewport resets and reveal preserve
 unrelated context, keyboard-only access to notes, inspector relationships and
-history, and 390px reflow keeping every note and relationship reachable.
+history, fit showing the whole board, reveal bringing the selection into view,
+results-list Home/Arrow/End stepping, and 390px reflow keeping every note and
+relationship reachable.
 
 `browser-synchronized.cjs` checks that board, results list, inspector, and count
-agree on matches and selection for every search/type/evidence combination, that
+agree with each other on matches and selection across representative
+search/type/evidence combinations (anchored by known results; search semantics are
+tested at model level), that
 full text and every explicit relationship (including filtered-out endpoints) stay
 reachable on long-text, repeated, and dense fixtures, and that filtering never
 changes exported content.
@@ -154,10 +158,10 @@ unsafe text with no network access.
 produce no approval controls or displayed status, and `session.review` is shown
 unchanged under its author-text qualification.
 
-`browser-inspection.cjs` covers the inspection workspace: start-panel open,
-results list/filter chips/zero results, board–list–inspector agreement,
-back/forward/reveal, fit/reset viewport, centre-preserving zoom, inspector
-relationships and outside-view markers, keyboard stepping, and skip links.
+`browser-inspection.cjs` covers checks unique to the inspection workspace:
+start-panel open, filter chips and zero results, Escape in search, skip links,
+centre-preserving zoom, branching inspector relationships, and outside-view
+markers.
 
 Set `SCREENSHOT_PATH` to optionally save a desktop screenshot. Neither Playwright
 nor Node is required to use the viewer itself.

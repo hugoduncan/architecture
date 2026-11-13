@@ -75,12 +75,16 @@ async function openViewer(browser, {viewport = {width: 1440, height: 1000}} = {}
   const exportedJson = async () => JSON.parse(await exported());
   const pendingRead = name => page.waitForFunction(n => window.releaseRead[n], name);
   const releaseRead = name => page.evaluate(n => window.releaseRead[n](), name);
+  // Results-list buttons are named "<id> · <title>"; select and read them by that accessible name.
+  const result = id => page.locator('#results').getByRole('button', {name: new RegExp(`^${id.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')} · `)});
+  const resultIds = () =>
+    page.locator('#results button').evaluateAll(bs => bs.map(b => b.textContent.split(' · ')[0]));
   const assertClean = () => {
     assert.deepEqual(dialogs, [], 'no dialogs');
     assert.deepEqual(errors, [], 'no page errors');
     assert.deepEqual(network, [], 'no network requests');
   };
-  return {context, page, text, set, upload, exported, exportedJson, pendingRead, releaseRead, assertClean};
+  return {context, page, text, set, upload, exported, exportedJson, pendingRead, releaseRead, result, resultIds, assertClean};
 }
 
 module.exports = {launch, openViewer, fixture, viewerUrl};

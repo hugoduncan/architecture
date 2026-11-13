@@ -291,12 +291,12 @@
     }
     hits.forEach(note => {
       const item = make('li');
-      const button = make('button', note.title);
+      // The id keeps repeated titles distinguishable, as in inspector endpoint buttons.
+      const button = make('button', `${note.id} · ${note.title}`);
       button.type = 'button';
       button.dataset.type = note.type;
-      button.dataset.resultId = note.id;
       button.setAttribute('aria-current', String(note.id === view.selected));
-      button.title = `${note.id} · ${M.types[note.type]} · ${note.status}`;
+      button.title = `${M.types[note.type]} · ${note.status}`;
       button.addEventListener('click', () => select(note.id, true));
       item.append(button);
       list.append(item);

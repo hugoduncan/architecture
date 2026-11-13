@@ -1,6 +1,6 @@
 /* Optional: PLAYWRIGHT_MODULE=/absolute/path/to/playwright node tests/browser-synchronized.cjs
    Browser regressions for synchronized inspection (AC2, AC4): board/list/inspector/count
-   agreement across every filter combination, full-text and relationship reachability on
+   agreement across representative filter combinations, full-text and relationship reachability on
    long-text/repeated/dense fixtures, and filters that never change board content. */
 'use strict';
 const {launch, openViewer, fixture} = require('./browser-launch.cjs');
@@ -10,56 +10,61 @@ const sample = require('../sample.js');
 (async () => {
   const browser = await launch();
   try {
-    const {page, text, upload: uploadTo, exportedJson: exported, assertClean} = await openViewer(browser);
+    const {page, text, upload: uploadTo, exportedJson: exported, result, assertClean} = await openViewer(browser);
     const upload = (name, data) => uploadTo('#file', name, data);
     // One snapshot of every surface that reports matches or selection.
     const surfaces = () => page.evaluate(() => {
       const board = [...document.querySelectorAll('.note')];
+      const resultId = b => b.textContent.split(' · ')[0];
       return {
         total: board.length,
         boardMatching: board.filter(n => !n.classList.contains('dimmed')).map(n => n.dataset.noteId).sort(),
-        listMatching: [...document.querySelectorAll('#results button')].map(b => b.dataset.resultId).sort(),
+        boardMatchingTypes: [...new Set(board.filter(n => !n.classList.contains('dimmed')).map(n => n.dataset.type))],
+        listMatching: [...document.querySelectorAll('#results button')].map(resultId).sort(),
         count: document.getElementById('count').textContent,
         boardSelected: board.filter(n => n.getAttribute('aria-pressed') === 'true').map(n => n.dataset.noteId),
-        listSelected: [...document.querySelectorAll('#results button[aria-current="true"]')].map(b => b.dataset.resultId),
+        listSelected: [...document.querySelectorAll('#results button[aria-current="true"]')].map(resultId),
         inspector: document.getElementById('detail-title').textContent
       };
     });
-    const expectedMatches = (board, q, type, status) => board.notes.filter(n =>
-      oracleMatches(n, q, type, status)).map(n => n.id).sort();
-    // Mirror of the documented search semantics, used only as an oracle for counts.
-    const typeLabels = {};
-    function oracleMatches(n, q, type, status) {
-      return (!type || n.type === type) && (!status || n.status === status) &&
-        [n.id, n.title, n.description, n.owner, n.evidence, n.status, typeLabels[n.type]]
-          .join(' ').toLowerCase().includes(q.toLowerCase());
-    }
-    Object.assign(typeLabels, await page.evaluate(() => window.EventStormingModel.types));
 
     // --- Agreement across filter combinations on the sample board (AC2) ---
+    // Search semantics are tested in model.test.cjs; here the surfaces must agree with each
+    // other and with selection. Anchored cases keep agreement from passing vacuously.
     await upload('sample.json', JSON.stringify(sample));
-    assert.ok(await page.locator('#results button').first().getAttribute('data-result-id'), 'results carry note ids');
-    const types = ['', ...new Set(sample.notes.map(n => n.type))];
-    const statuses = ['', ...new Set(sample.notes.map(n => n.status))];
+    const allIds = sample.notes.map(n => n.id).sort();
+    const types = [...new Set(sample.notes.map(n => n.type))];
+    const statuses = [...new Set(sample.notes.map(n => n.status))];
+    const cases = [
+      {q: '', anchor: allIds},
+      {q: 'provider terms', anchor: ['H2']},
+      {q: 'zzz-no-match', anchor: []},
+      {q: 'payment'},
+      ...types.map(type => ({q: '', type})),
+      ...statuses.map(status => ({q: '', status})),
+      {q: 'payment', type: 'event', status: statuses[0]}
+    ];
     const before = await exported();
     await page.locator('[data-note-id="E2"]').click();
-    for (const q of ['', 'payment', 'zzz-no-match']) for (const type of types) for (const status of statuses) {
+    for (const {q, type = '', status = '', anchor} of cases) {
       await page.locator('#search').fill(q);
       await page.locator('#type').selectOption(type);
       await page.locator('#status').selectOption(status);
       const s = await surfaces();
-      const expected = expectedMatches(sample, q, type, status);
       const label = JSON.stringify({q, type, status});
       assert.equal(s.total, sample.notes.length, `filters never remove notes ${label}`);
-      assert.deepEqual(s.boardMatching, expected, `board matches ${label}`);
-      assert.deepEqual(s.listMatching, expected, `list matches ${label}`);
-      assert.equal(s.count, `${expected.length} / ${sample.notes.length} notes match`, `count ${label}`);
+      if (anchor) assert.deepEqual(s.listMatching, anchor, `known matches ${label}`);
+      if (type) assert.ok(s.boardMatchingTypes.every(t => t === type), `type filter ${label}`);
+      assert.deepEqual(s.boardMatching, s.listMatching, `board and list agree ${label}`);
+      assert.equal(s.count, `${s.listMatching.length} / ${sample.notes.length} notes match`, `count ${label}`);
       assert.deepEqual(s.boardSelected, ['E2'], `selection survives filters ${label}`);
-      assert.deepEqual(s.listSelected, expected.includes('E2') ? ['E2'] : [], `list selection ${label}`);
+      const inList = s.listMatching.includes('E2');
+      assert.deepEqual(s.listSelected, inList ? ['E2'] : [], `list selection ${label}`);
       assert.equal(s.inspector, 'Payment requested', `inspector ${label}`);
       assert.equal(await page.locator('#details', {hasText: 'outside the current filters'}).count(),
-        expected.includes('E2') ? 0 : 1, `outside-filter notice ${label}`);
+        inList ? 0 : 1, `outside-filter notice ${label}`);
     }
+    assert.ok(cases.some(c => !c.anchor), 'unanchored cases exercised');
     // Filters/search are presentation only: exported content is unchanged (AC2, AC4).
     assert.deepEqual(await exported(), before, 'filtered export equals unfiltered accepted board');
     await page.locator('#reset-filters').click();
@@ -74,7 +79,7 @@ const sample = require('../sample.js');
       const details = await text('details');
       for (const value of [note.description, note.owner, note.evidence].filter(Boolean))
         assert.ok(details.includes(value), `full field text reachable for ${note.id}`);
-      assert.ok((await page.locator(`#results button[data-result-id="${note.id}"]`).textContent()).includes(note.title.slice(0, 200)));
+      assert.ok((await result(note.id).textContent()).includes(note.title.slice(0, 200)));
     }
     for (const link of longBoard.links) {
       await page.locator(`[data-note-id="${link.from}"]`).click();
@@ -104,7 +109,7 @@ const sample = require('../sample.js');
     await upload('dense.json', JSON.stringify(dense));
     const denseBefore = await exported();
     const target = dense.notes[150];
-    await page.locator(`#results button[data-result-id="${target.id}"]`).click();
+    await result(target.id).click();
     await page.locator('#search').fill(target.id);
     const s = await surfaces();
     assert.equal(s.total, dense.notes.length);
@@ -119,6 +124,6 @@ const sample = require('../sample.js');
     assert.deepEqual(await exported(), denseBefore, 'dense export unchanged by filters/navigation');
 
     assertClean();
-    console.log('Browser synchronized-inspection checks passed: surface/count agreement across filter combinations, long-text/repeated/dense reachability, presentation-only filters.');
+    console.log('Browser synchronized-inspection checks passed: surface/count agreement across anchored filter combinations, long-text/repeated/dense reachability, presentation-only filters.');
   } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });

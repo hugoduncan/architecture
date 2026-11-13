@@ -10,7 +10,7 @@ const sample = require('../sample.js');
 (async () => {
   const browser = await launch();
   try {
-    const {page, text, assertClean} = await openViewer(browser);
+    const {page, text, result, resultIds, assertClean} = await openViewer(browser);
     // Snapshot of the independent pieces of view context.
     const context = () => page.evaluate(() => {
       const vp = document.getElementById('viewport');
@@ -74,6 +74,8 @@ const sample = require('../sample.js');
     const beforeFit = await context();
     await page.locator('#fit').click();
     ctx = await context();
+    assert.ok(await page.locator('#viewport').evaluate(vp =>
+      vp.scrollWidth <= vp.clientWidth + 1 && vp.scrollHeight <= vp.clientHeight + 1), 'fit makes the whole board visible');
     assert.equal(ctx.selected, beforeFit.selected);
     assert.equal(ctx.type, beforeFit.type);
     assert.equal(ctx.back, beforeFit.back);
@@ -87,6 +89,11 @@ const sample = require('../sample.js');
     ctx = await context();
     assert.deepEqual({...ctx, scroll: beforeReveal.scroll}, beforeReveal, 'reveal changes only scroll');
     assert.equal(await activeId(), beforeReveal.selected);
+    assert.ok(await page.evaluate(() => {
+      const vp = document.getElementById('viewport').getBoundingClientRect();
+      const n = document.querySelector('.note[aria-pressed="true"]').getBoundingClientRect();
+      return n.left >= vp.left - 1 && n.right <= vp.right + 1 && n.top >= vp.top - 1 && n.bottom <= vp.bottom + 1;
+    }), 'reveal scrolls the selected note into the viewport');
 
     // Reset all clears every piece of context.
     await page.locator('#reset').click();
@@ -137,12 +144,12 @@ const sample = require('../sample.js');
     for (const id of ['viewport', 'results', 'details', 'search', 'back', 'fit', 'export']) {
       assert.ok(await page.locator(`#${id}`).isVisible(), `${id} visible at narrow width`);
     }
-    const listed = await page.locator('#results button').evaluateAll(bs => bs.map(b => b.dataset.resultId).sort());
+    const listed = (await resultIds()).sort();
     assert.deepEqual(listed, sample.notes.map(n => n.id).sort(), 'results list keeps every note');
     const rich = sample.notes.reduce((best, n) =>
       sample.links.filter(l => l.from === n.id || l.to === n.id).length >
       sample.links.filter(l => l.from === best.id || l.to === best.id).length ? n : best);
-    await page.locator(`#results button[data-result-id="${rich.id}"]`).click();
+    await result(rich.id).click();
     assert.equal(await text('detail-title'), rich.title);
     const incident = sample.links.filter(l => l.from === rich.id || l.to === rich.id).map(l => l.id).sort();
     const shown = await page.locator('#details li > span').evaluateAll(ss => ss.map(s => s.textContent.split(' · ')[0]).sort());
@@ -153,7 +160,13 @@ const sample = require('../sample.js');
     // Keyboard stepping still works at narrow width.
     await page.locator('#results button[aria-current="true"]').focus();
     await page.keyboard.press('Home');
-    assert.equal((await context()).selected, listed.length && await page.locator('#results button').first().getAttribute('data-result-id'));
+    const order = await resultIds();
+    assert.equal((await context()).selected, order[0]);
+    await page.keyboard.press('ArrowDown');
+    assert.equal((await context()).selected, order[1]);
+    assert.equal(await page.evaluate(() => document.activeElement.getAttribute('aria-current')), 'true', 'focus follows selection');
+    await page.keyboard.press('End');
+    assert.equal((await context()).selected, order.at(-1));
 
     assertClean();
     console.log('Browser orientation checks passed: orientation cues, history across filters/zoom, independent resets, fit/reveal, keyboard-only detail and relationships, narrow-screen reflow.');

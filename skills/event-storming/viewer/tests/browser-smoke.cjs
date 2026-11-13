@@ -31,7 +31,7 @@ const sample = require('../sample.js');
     await page.locator('[data-note-id="H3"]').focus();
     await page.keyboard.press('Enter');
     assert.equal(await page.locator('#detail-title').textContent(), 'Can the customer retry?');
-    await page.getByRole('button', {name: 'E4 · Payment declined', exact: true}).click();
+    await page.locator('#details').getByRole('button', {name: 'E4 · Payment declined', exact: true}).click();
     assert.equal(await page.locator('#detail-title').textContent(), 'Payment declined');
     assert.equal(await page.locator('[data-note-id="E4"]').getAttribute('aria-pressed'), 'true');
 

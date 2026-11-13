@@ -460,3 +460,12 @@ Closed as accepted for current use, not abandoned. Tasks 001–003 are unchanged
 ## 2026-11-13 — test review (2)
 
 - Added 4 follow-up steps. Model tests (36) and the lifecycle, boundary, and export suites pass on Chrome 157.
+
+## 2026-11-13 — test review (2) follow-up
+
+- addressed 4 review steps: results buttons show `id · title` (no
+  `data-result-id`); synchronized suite asserts surface agreement with anchors
+  instead of a search oracle; lifecycle compares against captured startup
+  identity; inspection duplicates dropped (unique fit/reveal/End assertions
+  moved to orientation).
+- 36 model+fixture tests pass; all 7 browser suites pass on Chrome 157 (file://).
