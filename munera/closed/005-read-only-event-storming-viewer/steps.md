@@ -606,7 +606,7 @@ verification. G5 was resolved by scoped user acceptance; see Slice 7.
 
 ## Test review follow-up (8)
 
-- [ ] Make the `browser-boundary.cjs` "not displayed" check cover attributes
+- [x] Make the `browser-boundary.cjs` "not displayed" check cover attributes
       too. It only checks `body.innerText` for `-MARK`. The viewer also puts
       note fields into the DOM outside rendered text: the board note
       `aria-label` and `title` tooltip (`viewer.js` `renderBoard`), the results
@@ -616,7 +616,8 @@ verification. G5 was resolved by scoped user acceptance; see Slice 7.
       `document.documentElement.outerHTML` contains no `-MARK`. That covers
       text, attributes, and the `<title>` in one check. Keep the controls check
       as it is.
-- [ ] Stop pinning results-list title length in `browser-synchronized.cjs`.
+      - Done: asserts `document.documentElement.outerHTML` has no `-MARK`.
+- [x] Stop pinning results-list title length in `browser-synchronized.cjs`.
       The long-text loop asserts that the results button text includes
       `note.title.slice(0, 200)`. AC2 needs full text to be reachable, and the
       inspector asserts just above it already prove that (full title,
@@ -624,3 +625,4 @@ verification. G5 was resolved by scoped user acceptance; see Slice 7.
       the list entry shows. A list that legitimately shortened long titles
       (with the inspector keeping the full text) would fail. Remove the assert.
       If list identity matters, check that the entry is found by `result(note.id)`.
+      - Done: length assert replaced by `result(note.id)` count 1.

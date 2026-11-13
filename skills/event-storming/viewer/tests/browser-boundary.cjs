@@ -17,8 +17,8 @@ const sample = require('../sample.js');
     assert.ok(await page.locator('#loaded').isVisible());
     await page.locator(`[data-note-id="${board.notes[0].id}"]`).click();
 
-    const body = await page.locator('body').innerText();
-    assert.doesNotMatch(body, /-MARK/, 'approval-like fields are not displayed as status');
+    const html = await page.evaluate(() => document.documentElement.outerHTML);
+    assert.doesNotMatch(html, /-MARK/, 'approval-like fields appear in no text, attribute or title');
     const controls = await page.locator('button, input, select, a, [role="button"]').evaluateAll(els =>
       els.map(e => `${e.textContent} ${e.getAttribute('aria-label') || ''} ${e.id}`));
     assert.deepEqual(controls.filter(t => /approv|withdraw|sign.?off|accept/i.test(t)), [], 'no approval controls');

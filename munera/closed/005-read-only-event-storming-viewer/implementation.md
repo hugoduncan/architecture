@@ -530,3 +530,10 @@ Closed as accepted for current use, not abandoned. Tasks 001–003 are unchanged
 ## 2026-11-13 — test review (8)
 
 - Added 2 follow-up steps. 35 model tests pass, and the boundary and synchronized suites pass on Chrome 157.
+
+## 2026-11-13 — test review (8) follow-up
+
+- addressed 2 review steps: boundary `-MARK` check covers full
+  `outerHTML` (text, attributes, title); synchronized long-text list
+  check asserts entry presence by id, not title length.
+- 35 model+fixture tests pass; boundary and synchronized suites pass on Chrome 157 (file://).

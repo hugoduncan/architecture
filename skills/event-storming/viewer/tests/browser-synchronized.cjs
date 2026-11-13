@@ -80,7 +80,7 @@ const countNumbers = text => (text.match(/\d+/g) || []).map(Number);
       const details = await text('details');
       for (const value of [note.description, note.owner, note.evidence].filter(Boolean))
         assert.ok(details.includes(value), `full field text reachable for ${note.id}`);
-      assert.ok((await result(note.id).textContent()).includes(note.title.slice(0, 200)));
+      assert.equal(await result(note.id).count(), 1, `list entry for ${note.id}`);
     }
     for (const link of longBoard.links) {
       await page.locator(`[data-note-id="${link.from}"]`).click();
