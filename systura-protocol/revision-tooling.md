@@ -37,6 +37,12 @@ uncommitted definition/index changes; a new proposition has no committed referen
 Malformed indexes, missing files, and unmerged Git entries are errors, not clean
 states. The displayed committed reference does not include pending edits.
 
+The mechanism relies on one definition file per proposition. The commit identifies
+repository state; the indexed file supplies the proposition boundary. If definitions
+share files, retrieval and change detection must identify individual records rather
+than treat every file edit as a change to all contained propositions. Review the
+version mechanism before changing this storage boundary.
+
 ## Record an assessment
 
 Retrieve both current references, inspect the dependency and definitions, then make

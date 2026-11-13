@@ -83,6 +83,13 @@ mapping and always write full SHAs adds maintenance and context cost. The user
 selected this compact representation. D10 keeps document authority; no new version
 numbering service is introduced.
 
+D2 supplies the one-file-per-proposition boundary used by this version mechanism.
+A commit SHA identifies a repository state, not a proposition by itself. The indexed
+file identifies the proposition content within that state. If propositions shared
+files, retrieval and change detection would need explicit record boundaries; a
+change to one record must not automatically revise its neighbours. Changing D2
+therefore requires review of this mechanism, though Git SHAs could still be used.
+
 ## Consequences
 
 Resolve references before using them. Short forms may require later disambiguation;
@@ -108,6 +115,7 @@ See the self-description's [Git version procedure](../working-with-versions.md).
 - Addresses: [R7 — Minimize Mechanical Maintenance](../requirements/R7-minimize-mechanical-maintenance.md)
 - Addresses: [R1 — Relevant Propositions are Discoverable](../requirements/R1-relevant-propositions-are-discoverable.md)
 - Addresses: [R4 — Preserve Relationship Integrity](../requirements/R4-preserve-relationship-integrity.md)
+- Depends on: [D2 — Use Separate File for each Proposition](D2-use-separate-file-for-each-item.md)
 - Depends on: [D6 — Preserve Repository-wide Proposition Identity](D6-preserve-repository-wide-proposition-identity.md)
 - Depends on: [D10 — Maintain Document Authority](D10-maintain-document-authority.md)
 - Affects: [Q2 — Maintenance Cost](../qualities/Q2-maintenance-cost.md)

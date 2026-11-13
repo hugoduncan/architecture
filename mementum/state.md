@@ -17,6 +17,12 @@ permitted. Reject ambiguity, missing/non-commit objects, and inconsistent histor
 indexes; do not use today's path or peel tags. Abbreviations can become ambiguous;
 lengthen only using verified original-commit evidence. D13 supplies the resolver.
 
+D12 now explicitly depends on D2's one-file-per-proposition boundary, in addition
+to its indirect dependency through D10. This records an existing design assumption,
+not a new version encoding. Git SHAs could support shared files, but that design
+would need record-level retrieval and change detection. D12 is modified and must
+be committed before its new dependency or affected assessments can be reviewed.
+
 D12 restates the unchanged version/lifecycle obligations: every requirement content
 change and every Unknown resolution requires a new recorded version; continuing
 requirements retain logical IDs. Material established decision/quality changes still

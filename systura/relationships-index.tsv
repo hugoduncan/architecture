@@ -22,6 +22,7 @@ D12	addresses	R7
 D12	addresses	R8
 D12	affects	Q2
 D12	depends-on	D10
+D12	depends-on	D2
 D12	depends-on	D6
 D12	replaces	D11
 D13	addresses	R6
