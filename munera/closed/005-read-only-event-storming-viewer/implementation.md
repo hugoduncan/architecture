@@ -363,3 +363,7 @@ Closed as accepted for current use, not abandoned. Tasks 001–003 are unchanged
   example replacement (inspection duplicate removed); test-only model API
   (`connections`, `selectionOutsideFilters`, `projection().dimmed`) removed.
 - 36 model+fixture tests pass; all 7 browser suites pass on Chrome 157 (file://).
+
+## 2026-11-13 — implementation-review (7)
+
+- Added 2 follow-up steps. 36 model tests pass; lifecycle, inspection, export, and synchronized browser suites pass on Chrome 157.
