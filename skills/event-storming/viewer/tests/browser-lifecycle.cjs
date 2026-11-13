@@ -84,6 +84,11 @@ const sampleText = JSON.stringify(sample, null, 2) + '\n';
     assert.equal(await exported(), sampleText, 'export after restore is the previous board, not the failed candidate');
 
     // Renderer failure where restoration also fails: no accepted board, start state, export disabled, retry works.
+    await page.locator('[data-note-id="E3"]').click();
+    await page.locator('#search').fill('payment');
+    assert.match(await text('count'), /notes match/);
+    assert.ok(await page.locator('#back').isEnabled());
+    assert.ok(await page.locator('#reveal').isEnabled());
     await page.evaluate(() => { window.EventStormingModel.boardSummary = () => { throw new Error('boom'); }; });
     await upload('#file', 'faulty.json', JSON.stringify(faulty));
     assert.match(await text('message'), /No board is shown; open a board file or explore the example/);
@@ -95,6 +100,11 @@ const sampleText = JSON.stringify(sample, null, 2) + '\n';
     assert.equal(await text('title'), 'EventStorming board');
     for (const id of ['review', 'question', 'scope', 'participants', 'session-tags', 'board-info'])
       assert.equal(await text(id), '', `#${id} cleared when no board is accepted`);
+    assert.equal(await text('count'), '', 'no counts when no board is accepted');
+    assert.equal(await page.locator('#search').inputValue(), '', 'filter controls reset');
+    for (const id of ['back', 'forward', 'reveal'])
+      assert.ok(await page.locator(`#${id}`).isDisabled(), `#${id} disabled when no board is accepted`);
+    assert.equal(await page.locator('#filter-chips button, #results li').count(), 0);
     await page.evaluate(() => window.restoreSummary());
     await page.locator('#start-sample').click();
     assert.ok(await page.locator('#loaded').isVisible());

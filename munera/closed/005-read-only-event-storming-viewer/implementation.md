@@ -333,3 +333,10 @@ Closed as accepted for current use, not abandoned. Tasks 001–003 are unchanged
 ## 2026-11-13 — implementation-review (4)
 
 - Added 1 follow-up step. 36 model tests pass; Chrome probe of the unrecoverable render-fault state.
+
+## 2026-11-13 — implementation-review follow-up (4)
+
+- addressed 1 review step: unrecoverable render fault goes through one
+  `clearBoard()` reset path; `#count`, filter/zoom controls, and history buttons
+  now reset too. New lifecycle assertions fail without the fix.
+- 36 model+fixture tests pass; all 7 browser suites pass on Chrome 157 (file://).

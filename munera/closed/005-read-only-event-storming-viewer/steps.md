@@ -185,7 +185,7 @@ verification. G5 was resolved by scoped user acceptance; see Slice 7.
 
 ## Implementation-review follow-up (4)
 
-- [ ] Clear the remaining board-derived workspace state when no board stays
+- [x] Clear the remaining board-derived workspace state when no board stays
       accepted, through one reset path. The unrecoverable `commit` branch in
       `viewer.js` clears a hand-picked set of elements and then calls
       `clearSummary`. It skips `#count`, the filter/zoom controls, and the
@@ -199,3 +199,6 @@ verification. G5 was resolved by scoped user acceptance; see Slice 7.
       details, results, and the board, then call `clearSummary`. That way, new
       board-derived UI can't be missed. Extend the `browser-lifecycle.cjs`
       restoration-fails case to assert these.
+      - Done: unrecoverable `commit` calls one `clearBoard()` (resets `view`,
+        zoom, `syncControls`/`syncHistory`, `#count`, chips, details, results,
+        board, summary, workspace). New assertions fail without the fix.

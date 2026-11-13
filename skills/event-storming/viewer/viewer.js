@@ -363,6 +363,26 @@
      (and its reset view) and rethrow so the caller reports the failure.
      If even that fails, the workspace is cleared and marked unavailable. */
   let accepted = null;
+  /* The single reset path to "no accepted board": drops the board, its view
+     state, and every board-derived element (counts, controls, history, summary). */
+  function clearBoard() {
+    model = undefined; index = undefined; accepted = null;
+    view = M.initialView();
+    appliedZoom = view.zoom;
+    syncControls();
+    syncHistory();
+    const svg = $('links');
+    svg.replaceChildren();
+    $('board').replaceChildren(svg);
+    buttons = new Map(); positions = new Map();
+    Object.assign($('board-wrap').style, {width: '', height: ''});
+    $('count').textContent = '';
+    $('details').replaceChildren();
+    $('results').replaceChildren();
+    $('filter-chips').replaceChildren();
+    clearSummary();
+    setWorkspace(false);
+  }
   function commit(admitted) {
     try {
       show(admitted);
@@ -374,16 +394,7 @@
         if (!accepted) throw error;
         show(accepted);
       } catch (_) {
-        model = undefined; index = undefined; accepted = null;
-        const svg = $('links');
-        svg.replaceChildren();
-        $('board').replaceChildren(svg);
-        buttons = new Map();
-        $('details').replaceChildren();
-        $('results').replaceChildren();
-        $('filter-chips').replaceChildren();
-        clearSummary();
-        setWorkspace(false);
+        clearBoard();
         fault.unrecoverable = true;
       }
       throw fault;
