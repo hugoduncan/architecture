@@ -11,8 +11,9 @@ including after retirement or restoration.
 
 ## Rationale/source
 
-Readers need to locate recorded development information without relying on
-memory of earlier sessions or reading every definition.
+Here, relevant means matching a supplied ID or literal title term, not inferred
+semantic relevance. Readers need to locate recorded development information
+without relying on memory of earlier sessions or reading every definition.
 
 ## Satisfaction criterion
 

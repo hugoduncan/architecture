@@ -1,4 +1,10 @@
 # Glossary
 
 proposition
-: A statement or decision concerning requirements, decisions, qualities, etc
+: An individually identified requirement, decision, or quality recorded by Systura.
+
+active
+: Not retired; not a claim of applicability, a settled choice, or satisfaction.
+
+retired
+: Located in the archive and retained for reference; not current governing support.

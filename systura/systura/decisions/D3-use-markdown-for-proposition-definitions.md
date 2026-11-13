@@ -1,16 +1,34 @@
 # D3 Use Markdown for Proposition Definitions
 
+## Subject
+
+The authoring format for Systura proposition definitions.
+
 ## Alternatives
 
-- Markdown
-- EDN
-- YAML
-- JSON
+- Markdown.
+- EDN.
+- YAML.
+- JSON.
 
-## Chosen
+## Chosen alternative
 
-Markdown
+Markdown.
 
-## Rational
+## Rationale
 
-Most LLM friendly
+Headings, prose, lists, and links express the required fields without wrapping
+narrative text in a data serialization format. This is expected to support human
+and LLM reading; superiority over other formats has not been demonstrated.
+
+## Consequences
+
+Definitions remain readable as plain text. Flexible prose needs explicit field
+conventions and separate validation; valid Markdown alone does not establish
+protocol conformance. Formatting and explanatory prose consume context, with no
+comparative token measurements yet.
+
+## Relationships
+
+- Addresses: [R0 — Record System Develepmont as First Class Entities](../requirements/R0-record-system-develepmont-as-first-class-entities.md)
+- Affects: [Q1 — LLM Context Usage](../qualities/Q1-llm-context-usage.md)

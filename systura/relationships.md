@@ -52,6 +52,15 @@ consult the active/archived proposition indexes before making status-sensitive
 claims. Retirement/restoration requires updating Markdown links and proposition
 index paths, then regenerating this index. Edges keep their original IDs.
 
+An active source depending on a retired target requires applicability review;
+it is not automatically retired, invalid, or redirected to a replacement. Check
+both endpoints before using an assertion as current support. Structural validation
+does not establish that the governing propositions are mutually consistent.
+
+Renaming or moving a target requires updating incoming links, including those in
+archived definitions. Stable IDs preserve identity but do not eliminate this
+maintenance cost. Archives are not frozen snapshots; Git retains earlier text.
+
 ## Commands
 
 From the repository root, using Python 3.10 or later (standard library only):

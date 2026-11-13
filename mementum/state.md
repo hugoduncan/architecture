@@ -1,30 +1,34 @@
 # Working state
 
-## Systura relationships and index contract
+## Systura protocol and self-description
 
-[systura.md](../systura.md) defines headerless `id/entity/title/path` proposition
-indexes and minimum fields for requirements, decisions, and qualities. R0–R4 and
-new D4/D5 use those fields; old D1–D3 and Q1 still need field migration. The repo
-now contains 11 indexed propositions and 12 explicit relationship assertions.
+[systura.md](../systura.md) scopes Systura to persistent, selectively retrievable
+records, not guaranteed semantic relevance or cross-session consistency. All 14
+indexed definitions now have the mandatory type-specific headings. D1–D3 were
+completed without changing their choices; Q1 now defines cumulative tool-response
+token assessment conditional on answer adequacy, with a small D5 retrieval
+scenario. No assessment has been run or numeric target set.
 
-[Relationship rules](../systura/relationships.md) specify typed Markdown links
-in source definitions and a generated `source-id/relation/target-id` TSV index.
-Use `python3 scripts/systura_relationships.py build` then `check`; no automatic
-hook exists. Tests: `python3 -m unittest discover -s tests -p
- 'test_systura_relationships.py'` (one command). Task
-[006](../munera/open/006-systura-relationship-discovery/design.md) is implemented,
-open for review: 14/14 tests passed on Python 3.14.6; live build/check passed.
+D6–D8 record repository-wide identity, archive/replacement semantics, and minimum
+fields. Identity uses an exact first-line `# ID Title` matching the index; entity
+comes from the directory. Filename slugs need not exactly normalize titles.
+Material changes require replacement IDs and explicit Replaces links; wording,
+link repairs, added evidence, and meaning-preserving clarifications may retain IDs.
+Active means only not retired. Dependencies on retired targets require applicability
+review, not automatic invalidation or redirection. Archives retain propositions;
+Git preserves historical text. Incoming path/title updates also affect archives.
 
-Status is location-based (no `active?` field); IDs are unique across the Git repo,
-including archives. Replacements use typed Replaces assertions. Retirement and
-restoration require reference/index-path updates and regeneration; restoration
-preserves the original ID. Archived edges remain indexed: consumers must consult
-proposition status before treating them as current support. Temp-repository tests
-exercise lifecycle transitions; no live propositions were retired.
+[Relationship rules](../systura/relationships.md) retain authored typed links and
+a generated source-id/relation/target-id TSV index. Run
+`python3 scripts/systura_relationships.py build` then `check`; no automatic hook
+exists. The documentation-only critique follow-up validated 23 relationships,
+14/14 existing tests, required headings in all 14 definitions, and 23 resolving
+definition links. `git diff --check` passed. Structural checks do not establish
+field semantics, satisfaction, or consistency. No tooling changes were needed.
 
-The boundary between in-place decision edits and superseding changes remains
-ambiguous; quantitative quality targets remain unspecified. The user authorized
-committing the protocol, records, tooling, tests, and task documentation together.
+Task [006](../munera/open/006-systura-relationship-discovery/design.md) remains
+implemented and open for review. Its original implementation evidence remains
+separate from this later documentation revision. No live proposition was retired.
 
 ## Skill vocabulary
 

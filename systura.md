@@ -1,7 +1,9 @@
 # Systura protocol
 
-Record all system development requirements, qualities and decisions
-(collectively called propositions).
+Persist system development requirements, qualities and decisions (collectively
+called propositions) as selectively retrievable records. This protocol governs
+recorded propositions; it does not guarantee capture of every development concern,
+semantic relevance, or consistent decisions across sessions.
 
 ## Record all Propositions
 
@@ -21,30 +23,37 @@ resolve to that definition.
 
 Keep a definition of each proposition:
 
-`systura/<entity-of-interest>/<proposition-type>/<<proposition-type>-id>-<<proposition-type>-title>.md`
+`systura/<entity-of-interest>/<proposition-type>/<proposition-id>-<title-slug>.md`
+
+Types are `requirements`, `decisions`, and `qualities`. The title slug is a
+readable filename label, not an identity field; no exact title-to-slug conversion
+is required. Use plain paths without spaces, parentheses, query strings, or
+fragments so definitions can be relationship targets.
 
 Proposition IDs are unique across all propositions in a single Git repository,
 including all types, entities of interest, and active and archived records.
 An ID must not be reassigned to a different proposition. Restoring the same
 retired proposition under its original ID is permitted.
 
-proposition titles should be informative about the actual proposition for search purposes.
+Proposition titles should describe their content for search.
 
 ## Retiring and Restoring Propositions
 
 A proposition's location determines whether it is active or retired; do not
-store a separate `active?` field.
+store a separate `active?` field. Active means only not retired, not settled,
+applicable, or satisfied. Archives retain retired propositions, not immutable
+text snapshots; Git preserves historical text.
 
 To retire a proposition, move its definition and index entry to:
 
 - `systura/archived/<proposition-type>-index.tsv`
-- `systura/<entity-of-interest>/<proposition-type>/archived/<proposition-id>-<proposition-title>.md`
+- `systura/<entity-of-interest>/<proposition-type>/archived/<proposition-id>-<title-slug>.md`
 
 Archived indexes use the same four-column schema as active indexes. Update the
 entry's path to the archived definition. A proposition must have exactly one
 definition and one index entry, either active or archived, not both.
 
-A replacement proposition may list the propositions it replaces using **Replaces**
+A replacement must identify the propositions it replaces using **Replaces**
 relationships. Replacement does not reuse their IDs.
 
 When archiving a definition, update references in repository documents and
@@ -56,7 +65,8 @@ to the replacement where appropriate.
 A retired proposition may be restored under its original ID by moving its
 definition and index entry back to their active locations and updating paths and
 references. Restoration does not automatically retire any replacement; review
-those relationships and any conflicting active propositions explicitly.
+those relationships, applicability conditions, and any conflicting active
+propositions explicitly.
 
 ## Relationships
 
@@ -77,9 +87,10 @@ Every proposition definition must identify:
 - **Entity of interest** — the system or other entity the proposition concerns.
 - **Title** — an informative description of the proposition for search purposes.
 
-The ID and title may appear in the document heading. The entity of interest
-may be supplied by the definition's directory path; if also stated in the
-content, it must match the path. These identity fields must be known.
+The first line must be exactly `# <ID> <Title>`, matching the index. IDs must
+contain no whitespace or square brackets. The entity of interest is supplied
+by the definition's directory path; if also stated in the content, it must match
+the path. These identity fields must be known.
 
 The type-specific fields below are mandatory unless labelled optional. Use
 Markdown headings or labelled fields to make them identifiable. A required
@@ -119,9 +130,7 @@ Each decision definition needs:
 Commitment, confidence, affected qualities, assumptions, and decisions on
 which the choice is conditional are optional.
 
-To change a decision, it's definition and index entry must be archived
-and a new decision (or decisions) added.  Decision rationale, etc, may
-be updated in place.
+Decision changes follow the identity rules below.
 
 ## Qualities
 
@@ -137,3 +146,17 @@ Each quality definition needs:
 
 Preferred direction, related requirements or decisions, and assessment evidence
 are optional. Required thresholds or targets belong in requirements.
+
+## Identity-preserving Edits and Replacements
+
+Correcting wording, updating links, or adding rationale or evidence may preserve
+an ID only when the proposition's meaning remains unchanged. Changing a decision's
+choice, scope, or material applicability conditions requires archiving it and
+adding a replacement with a new ID. The same rule applies to a changed requirement
+obligation or quality characteristic/assessment meaning; clarifying previously
+unspecified details without changing meaning may retain the ID.
+
+Record explicit Replaces links for replacements. Review incoming relationships:
+links to the old proposition remain historical references, not automatic support
+for its replacement. New evidence that undermines a choice requires applicability
+review; it does not itself select or activate a replacement.

@@ -3,3 +3,6 @@ D2	systura	Use Separate File for each Proposition	systura/systura/decisions/D2-u
 D3	systura	Use Markdown for Proposition Definitions	systura/systura/decisions/D3-use-markdown-for-proposition-definitions.md
 D4	systura	Author Typed Relationships in Definitions	systura/systura/decisions/D4-author-typed-relationships-in-definitions.md
 D5	systura	Generate Relationship Index from Definitions	systura/systura/decisions/D5-generate-relationship-index-from-definitions.md
+D6	systura	Preserve Repository-wide Proposition Identity	systura/systura/decisions/D6-preserve-repository-wide-proposition-identity.md
+D7	systura	Retain Retired Propositions and Replace Material Changes	systura/systura/decisions/D7-retain-retired-propositions-and-replace-material-changes.md
+D8	systura	Require Minimum Proposition Fields	systura/systura/decisions/D8-require-minimum-proposition-fields.md

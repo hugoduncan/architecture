@@ -28,7 +28,10 @@ from evidence of satisfaction and distinguish replacement from ordinary relevanc
 Authors must follow the documented syntax and update paths/titles when targets
 move or change title. Explanatory prose remains outside the Relationships section.
 The vocabulary is deliberately limited; additional types need a protocol change.
-Discoverability benefits are expected, not a measured improvement.
+Incoming-link maintenance also applies to archived definitions; Git preserves
+earlier text. Stable IDs do not remove path/title coupling. No rename/retirement
+maintenance-cost measurement has been performed. Discoverability benefits are
+expected, not a measured improvement.
 
 ## Relationships
 

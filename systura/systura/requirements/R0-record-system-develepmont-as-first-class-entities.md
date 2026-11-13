@@ -11,9 +11,9 @@ propositions with definitions and index entries.
 
 ## Rationale/source
 
-Reify the system development process to support consistent architecture and
-design across LLM sessions. Persistence supports this goal but does not itself
-prove cross-session consistency.
+Preserve development information for selective retrieval across LLM sessions.
+Consistent architecture and design are motivations, not guaranteed outcomes of
+this protocol.
 
 ## Satisfaction criterion
 
