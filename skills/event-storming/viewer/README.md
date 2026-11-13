@@ -144,8 +144,8 @@ agree with each other on matches and selection across representative
 search/type/evidence combinations (anchored by known results; search semantics are
 tested at model level), that
 full text and every explicit relationship (including filtered-out endpoints) stay
-reachable on long-text, repeated, and dense fixtures, and that filtering never
-changes exported content.
+reachable on long-text, repeated, and dense fixtures. Filter-independent export
+is checked in `browser-export.cjs`.
 
 `browser-lifecycle.cjs` covers loading: start/error/empty states, malformed
 candidates never replacing the accepted board, loading and stale-read ordering,

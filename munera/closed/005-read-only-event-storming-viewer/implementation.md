@@ -541,3 +541,9 @@ Closed as accepted for current use, not abandoned. Tasks 001–003 are unchanged
 ## 2026-11-13 — test review (9)
 
 - Added 1 follow-up step. Tests not run: the sandbox blocked `node --test`.
+
+## 2026-11-13 — test review (9) follow-up
+
+- addressed 1 review step: synchronized-suite export checks removed;
+  header, summary, and README point to `browser-export.cjs`.
+- 35 model+fixture tests pass; synchronized suite passes on Chrome 157 (file://).

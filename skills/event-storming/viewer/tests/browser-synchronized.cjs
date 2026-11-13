@@ -1,7 +1,7 @@
 /* Optional: PLAYWRIGHT_MODULE=/absolute/path/to/playwright node tests/browser-synchronized.cjs
    Browser regressions for synchronized inspection (AC2, AC4): board/list/inspector/count
    agreement across representative filter combinations, full-text and relationship reachability on
-   long-text/repeated/dense fixtures, and filters that never change board content. */
+   long-text/repeated/dense fixtures. Filter-independent export is covered by browser-export.cjs. */
 'use strict';
 const {launch, openViewer, fixture} = require('./browser-launch.cjs');
 const assert = require('node:assert/strict');
@@ -12,7 +12,7 @@ const countNumbers = text => (text.match(/\d+/g) || []).map(Number);
 (async () => {
   const browser = await launch();
   try {
-    const {page, text, upload: uploadTo, exportedJson: exported, result, assertClean} = await openViewer(browser);
+    const {page, text, upload: uploadTo, result, assertClean} = await openViewer(browser);
     const upload = (name, data) => uploadTo('#file', name, data);
     // One snapshot of every surface that reports matches or selection.
     const surfaces = () => page.evaluate(() => {
@@ -46,7 +46,6 @@ const countNumbers = text => (text.match(/\d+/g) || []).map(Number);
       ...statuses.map(status => ({q: '', status})),
       {q: 'payment', type: 'event', status: statuses[0]}
     ];
-    const before = await exported();
     await page.locator('[data-note-id="E2"]').click();
     for (const {q, type = '', status = '', anchor} of cases) {
       await page.locator('#search').fill(q);
@@ -66,8 +65,6 @@ const countNumbers = text => (text.match(/\d+/g) || []).map(Number);
       assert.equal(await page.locator('#details', {hasText: 'outside the current filters'}).count(),
         inList ? 0 : 1, `outside-filter notice ${label}`);
     }
-    // Filters/search are presentation only: exported content is unchanged (AC2, AC4).
-    assert.deepEqual(await exported(), before, 'filtered export equals unfiltered accepted board');
     await page.locator('#reset-filters').click();
 
     // --- Long text: full content reachable in inspector and list (AC2) ---
@@ -108,7 +105,6 @@ const countNumbers = text => (text.match(/\d+/g) || []).map(Number);
     // --- Dense board: hidden (filtered-out) endpoints remain reachable via the inspector ---
     const dense = JSON.parse(fixture('dense'));
     await upload('dense.json', JSON.stringify(dense));
-    const denseBefore = await exported();
     const target = dense.notes[150];
     await result(target.id).click();
     await page.locator('#search').fill(target.id);
@@ -122,9 +118,8 @@ const countNumbers = text => (text.match(/\d+/g) || []).map(Number);
     assert.ok(hidden, 'dense fixture yields a filtered-out endpoint');
     await page.locator('#details li button', {hasText: `${hidden} ·`}).first().click();
     assert.equal(await text('detail-title'), dense.notes.find(n => n.id === hidden).title, 'hidden endpoint reachable');
-    assert.deepEqual(await exported(), denseBefore, 'dense export unchanged by filters/navigation');
 
     assertClean();
-    console.log('Browser synchronized-inspection checks passed: surface/count agreement across anchored filter combinations, long-text/repeated/dense reachability, presentation-only filters.');
+    console.log('Browser synchronized-inspection checks passed: surface/count agreement across anchored filter combinations, long-text/repeated/dense reachability.');
   } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });

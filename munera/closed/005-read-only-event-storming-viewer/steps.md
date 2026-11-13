@@ -629,7 +629,7 @@ verification. G5 was resolved by scoped user acceptance; see Slice 7.
 
 ## Test review follow-up (9)
 
-- [ ] Keep `browser-export.cjs` as the only browser test for "filters don't
+- [x] Keep `browser-export.cjs` as the only browser test for "filters don't
       change export", as test review (3) did for export identity.
       `browser-synchronized.cjs` exports twice more: the sample board before
       and after the filter grid ("filtered export equals unfiltered accepted
@@ -643,3 +643,5 @@ verification. G5 was resolved by scoped user acceptance; see Slice 7.
       synchronized header ("filters that never change board content") and
       the README synchronized paragraph ("filtering never changes exported
       content"), and point both to `browser-export.cjs`.
+      - Done: synchronized export checks and `exportedJson` binding removed;
+        header, summary line, and README paragraph point to browser-export.cjs.
