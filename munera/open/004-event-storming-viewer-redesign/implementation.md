@@ -89,3 +89,11 @@ and trade-offs here without rewriting earlier entries.
 
 - No new plan inconsistency review feedback; plan/steps unchanged since the
   ambiguity turn (`993da75`).
+
+## 2026-11-12 — Plan-review handoff
+
+- `skills/event-storming/viewer/tests/browser-smoke.cjs` assumes automatic example
+  loading and a combined `#reset` control. When adapting regressions to deliberate
+  startup and separate resets, preserve the underlying import, text-safety, export,
+  and offline assertions; those legacy UI assumptions are not redesign constraints.
+  This was source inspection, not a new test run.
