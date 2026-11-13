@@ -97,3 +97,22 @@ and trade-offs here without rewriting earlier entries.
   startup and separate resets, preserve the underlying import, text-safety, export,
   and offline assertions; those legacy UI assumptions are not redesign constraints.
   This was source inspection, not a new test run.
+
+## 2026-11-12 — Slice 1: baseline + state boundaries
+
+- Baseline: Node v26.12.0, `node --test tests/` 7/7 pass. Browser smoke cannot
+  run here (`playwright` not resolvable; set `PLAYWRIGHT_MODULE`). viewer.js
+  changes are therefore only syntax-checked (`node --check`), not browser-run.
+- `M.admit(text, size)` → `{ok, board, index}` | `{ok:false, error}`; parses,
+  validates a `structuredClone`, deep-freezes, indexes. Accepted boards are now
+  frozen copies (input untouched; custom fields survive). `admitValue` wraps
+  JSON.stringify for the built-in sample.
+- `index` = Maps `notes/lanes/columns` by id plus `incoming/outgoing` link lists.
+- View state is a frozen value `{selected, filters{query,type}, zoom, allLinks,
+  back, forward}`; `M.transition(view, action)` actions: select/back/forward/
+  filter/clear-filters/zoom/all-links/reset-viewport. `select` of the current id
+  is a no-op (same object). Back history may contain `null` (pre-first selection).
+- viewer.js: `load` replaced by `commit(admitted)`; size check moved to admit
+  (oversized files are not read). Only selection goes through `transition` yet;
+  filters/zoom still read from DOM controls. Sample still auto-loads (deliberate
+  start state belongs to the inspection-workspace step).

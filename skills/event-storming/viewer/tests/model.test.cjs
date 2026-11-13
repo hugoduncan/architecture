@@ -91,3 +91,55 @@ test('connections use explicit links in either direction, not board placement', 
   assert.deepEqual(M.connections(sample, 'E4').map(l => l.id), ['L8', 'L10', 'L16']);
   assert.deepEqual(M.connections(sample, 'missing'), []);
 });
+
+test('admission stages parse, validation, copy, freeze and index without touching input', () => {
+  const input = copy();
+  input.extra = {kept: true};
+  const result = M.admitValue(input);
+  assert.equal(result.ok, true);
+  assert.notEqual(result.board, input);
+  assert.deepEqual(result.board, input);
+  assert.equal(Object.isFrozen(result.board.notes[0]), true);
+  assert.equal(Object.isFrozen(input), false);
+  assert.throws(() => { result.board.notes[0].title = 'changed'; }, TypeError);
+  assert.deepEqual(JSON.parse(JSON.stringify(result.board)), input, 'custom fields round trip');
+  assert.equal(result.index.notes.get('E4').title, sample.notes.find(n => n.id === 'E4').title);
+  assert.deepEqual(result.index.outgoing.get('E4'), []);
+  assert.deepEqual(result.index.incoming.get('E4').map(l => l.id), ['L8', 'L10', 'L16']);
+});
+
+test('admission reports failures as values', () => {
+  assert.deepEqual(M.admit('{not json'), {ok: false, error: M.admit('{not json').error});
+  assert.match(M.admit('{}').error, /version/);
+  assert.match(M.admit('{}', M.maxBytes + 1).error, /2 MiB/);
+});
+
+test('view transitions are pure and maintain back/forward history', () => {
+  const v0 = M.initialView();
+  const v1 = M.transition(v0, {type: 'select', id: 'E1'});
+  const v2 = M.transition(v1, {type: 'select', id: 'E2'});
+  assert.equal(v0.selected, null);
+  assert.equal(M.transition(v2, {type: 'select', id: 'E2'}), v2);
+  const b = M.transition(v2, {type: 'back'});
+  assert.equal(b.selected, 'E1');
+  assert.equal(M.transition(b, {type: 'forward'}).selected, 'E2');
+  assert.deepEqual(M.transition(b, {type: 'select', id: 'E3'}).forward, []);
+  assert.equal(M.transition(v0, {type: 'back'}), v0);
+  assert.throws(() => M.transition(v0, {type: 'nope'}), /Unknown/);
+});
+
+test('filter and viewport resets are independent; selection survives filtering', () => {
+  const {board, index} = M.admitValue(sample);
+  let v = M.transition(M.initialView(), {type: 'select', id: 'E2'});
+  v = M.transition(v, {type: 'filter', filters: {query: 'provider terms'}});
+  v = M.transition(v, {type: 'zoom', zoom: 0.7});
+  assert.deepEqual(M.visibleNotes(board, v).map(n => n.id), ['H2']);
+  assert.equal(M.selectionOutsideFilters(board, index, v), true);
+  const cleared = M.transition(v, {type: 'clear-filters'});
+  assert.equal(cleared.zoom, 0.7);
+  assert.equal(cleared.selected, 'E2');
+  assert.equal(M.visibleNotes(board, cleared).length, sample.notes.length);
+  const reset = M.transition(v, {type: 'reset-viewport'});
+  assert.equal(reset.zoom, 1);
+  assert.equal(reset.filters.query, 'provider terms');
+});

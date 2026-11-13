@@ -9,7 +9,9 @@ and annotate completed items with test results, evidence paths, or commits.
 
 - [ ] Read the current implementation, UX1–UX5, R1–R13, KAOS responsibilities,
       vocabulary, and system-design model; confirm actual starting behavior.
-- [ ] Run existing model/browser checks and record baseline environment/results.
+- [x] Run existing model/browser checks and record baseline environment/results.
+      Node v26.12.0: model tests 7/7 pass. Browser smoke not runnable here
+      (no `playwright` module installed); see implementation.md.
 - [ ] Capture concrete failed user tasks and create representative fixtures for
       empty, long-text, branching, repeated, dense, malformed, and unsafe inputs.
 - [ ] Review inspection prototype and settle operating-envelope/test targets G5.
@@ -23,10 +25,16 @@ and annotate completed items with test results, evidence paths, or commits.
 
 ## State boundaries and admission — AC1, AC6
 
-- [ ] Separate immutable board values/indexes, view state, projection rendering,
+- [x] Separate immutable board values/indexes, view state, projection rendering,
       and file-admission responsibilities; add pure selector/transition tests.
+      `model.js`: admit/admitValue/indexBoard/deepFreeze, initialView/transition,
+      visibleNotes/selectionOutsideFilters; 4 new tests (11/11 pass).
+  - [ ] Route remaining DOM-read filter/zoom/all-links state in `viewer.js`
+        through `view` (currently only selection uses `transition`).
 - [ ] Stage imports, preserve prior accepted state on rejection, ignore obsolete
       read results, and define honest renderer-fault recovery/fallback behavior.
+      Staging/rejection/obsolete-read done via `M.admit`; renderer-fault
+      recovery (exception inside `commit` after state swap) still open.
 - [ ] Preserve version-1/custom-field round trips, data-only rendering, local-file
       startup, and offline operation; test all affected paths.
 

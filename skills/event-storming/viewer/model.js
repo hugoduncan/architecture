@@ -71,7 +71,72 @@
   function connections(model, id) {
     return model.links.filter(link => link.from === id || link.to === id);
   }
-  const api = {types, statuses, validate, matches, connections};
+  const maxBytes = 2 * 1024 * 1024;
+  function deepFreeze(value) {
+    if (value && typeof value === 'object' && !Object.isFrozen(value)) {
+      Object.freeze(value);
+      Object.values(value).forEach(deepFreeze);
+    }
+    return value;
+  }
+  /* Indexes are derived from an accepted board and never written back to it. */
+  function indexBoard(board) {
+    const byId = list => new Map(list.map(item => [item.id, item]));
+    const incoming = new Map(board.notes.map(note => [note.id, []]));
+    const outgoing = new Map(board.notes.map(note => [note.id, []]));
+    board.links.forEach(link => { outgoing.get(link.from).push(link); incoming.get(link.to).push(link); });
+    return {notes: byId(board.notes), lanes: byId(board.lanes), columns: byId(board.columns), incoming, outgoing};
+  }
+  /* Staged admission: parse, validate, copy, freeze and index before anything is accepted.
+     Returns a result value; callers commit only {ok: true}. */
+  function admit(text, size = text.length) {
+    try {
+      if (size > maxBytes) throw new Error('File exceeds the 2 MiB limit.');
+      const board = deepFreeze(validate(structuredClone(JSON.parse(text))));
+      return {ok: true, board, index: indexBoard(board)};
+    } catch (error) {
+      return {ok: false, error: error.message};
+    }
+  }
+  function admitValue(value) {
+    return admit(JSON.stringify(value));
+  }
+  /* View state: selection, filters, viewport and history. Pure transitions; boards are never mutated. */
+  const emptyFilters = Object.freeze({query: '', type: ''});
+  const initialView = () => Object.freeze({selected: null, filters: emptyFilters, zoom: 1,
+    allLinks: false, back: Object.freeze([]), forward: Object.freeze([])});
+  function transition(view, action) {
+    const next = patch => Object.freeze({...view, ...patch});
+    switch (action.type) {
+      case 'select':
+        if (action.id === view.selected) return view;
+        return next({selected: action.id, back: Object.freeze([...view.back, view.selected]), forward: Object.freeze([])});
+      case 'back':
+        if (!view.back.length) return view;
+        return next({selected: view.back[view.back.length - 1], back: Object.freeze(view.back.slice(0, -1)),
+          forward: Object.freeze([view.selected, ...view.forward])});
+      case 'forward':
+        if (!view.forward.length) return view;
+        return next({selected: view.forward[0], forward: Object.freeze(view.forward.slice(1)),
+          back: Object.freeze([...view.back, view.selected])});
+      case 'filter': return next({filters: Object.freeze({...view.filters, ...action.filters})});
+      case 'clear-filters': return next({filters: emptyFilters});
+      case 'zoom': return next({zoom: action.zoom});
+      case 'all-links': return next({allLinks: action.value});
+      case 'reset-viewport': return next({zoom: 1});
+      default: throw new Error(`Unknown view action: ${action.type}`);
+    }
+  }
+  const noteMatches = (view, note) => matches(note, view.filters.query, view.filters.type);
+  function visibleNotes(board, view) {
+    return board.notes.filter(note => noteMatches(view, note));
+  }
+  function selectionOutsideFilters(board, index, view) {
+    const note = view.selected && index.notes.get(view.selected);
+    return Boolean(note) && !noteMatches(view, note);
+  }
+  const api = {types, statuses, maxBytes, validate, matches, connections, deepFreeze, indexBoard,
+    admit, admitValue, initialView, transition, visibleNotes, selectionOutsideFilters};
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.EventStormingModel = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

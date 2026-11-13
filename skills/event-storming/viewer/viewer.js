@@ -9,7 +9,7 @@
     if (className) el.className = className;
     return el;
   };
-  let model, selected = null, positions = new Map(), buttons = new Map();
+  let model, index, view = M.initialView(), selected = null, positions = new Map(), buttons = new Map();
   let width = 0, height = 0, loadGeneration = 0;
   const colWidth = 258, laneWidth = 160, noteWidth = 204, noteHeight = 126;
   const message = (text, error = false) => {
@@ -17,7 +17,7 @@
     $('message').classList.toggle('error', error);
   };
   const match = note => M.matches(note, $('search').value, $('type').value);
-  const noteById = id => model.notes.find(note => note.id === id);
+  const noteById = id => index.notes.get(id);
 
   Object.entries(M.types).forEach(([type, label]) => {
     const option = make('option', label);
@@ -31,7 +31,8 @@
   });
 
   function select(id, focus = false) {
-    selected = id;
+    view = M.transition(view, {type: 'select', id});
+    selected = view.selected;
     buttons.forEach((button, key) => button.setAttribute('aria-pressed', String(key === id)));
     renderDetails();
     renderLinks();
@@ -202,15 +203,18 @@
     $('type').value = '';
     $('zoom').value = '1';
     $('all-links').checked = false;
+    view = M.initialView();
     selected = null;
     buttons.forEach(button => button.setAttribute('aria-pressed', 'false'));
     applyZoom();
     applyFilters();
     $('viewport').scrollTo(0, 0);
   }
-  function load(value) {
-    M.validate(value); // No state changes before validation succeeds.
-    model = value;
+  /* Commit an admitted board; admission failures never reach this point. */
+  function commit(admitted) {
+    model = admitted.board;
+    index = admitted.index;
+    view = M.initialView();
     selected = null;
     $('title').textContent = model.session.title;
     document.title = `${model.session.title} · EventStorming`;
@@ -226,7 +230,7 @@
   $('reset').addEventListener('click', reset);
   $('sample').addEventListener('click', () => {
     loadGeneration++;
-    load(EventStormingSample);
+    commit(M.admitValue(EventStormingSample));
     message('Loaded the hypothetical example. No stakeholder validation is implied.');
   });
   $('file').addEventListener('change', async event => {
@@ -234,10 +238,11 @@
     if (!file) return;
     const generation = ++loadGeneration;
     try {
-      if (file.size > 2 * 1024 * 1024) throw new Error('File exceeds the 2 MiB limit.');
-      const text = await file.text();
-      if (generation !== loadGeneration) return;
-      load(JSON.parse(text));
+      const text = file.size > M.maxBytes ? '' : await file.text();
+      if (generation !== loadGeneration) return; // A newer read superseded this one.
+      const admitted = M.admit(text, file.size);
+      if (!admitted.ok) throw new Error(admitted.error);
+      commit(admitted);
       message(`Loaded ${file.name}. Data stays in this browser tab.`);
     } catch (error) {
       if (generation === loadGeneration) message(`Could not load board: ${error.message} The previous board is unchanged.`, true);
@@ -256,5 +261,5 @@
     setTimeout(() => URL.revokeObjectURL(url), 10000);
     message('Export requested. The JSON includes all notes, not just filter matches.');
   });
-  load(EventStormingSample);
+  commit(M.admitValue(EventStormingSample));
 })();
