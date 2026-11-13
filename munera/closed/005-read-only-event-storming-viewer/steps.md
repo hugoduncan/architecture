@@ -348,3 +348,19 @@ verification. G5 was resolved by scoped user acceptance; see Slice 7.
       The model reading-order test already checks the column/lane/file order.
       - Done: `indexBoard` builds `order` as columns × lanes × `cells` stack;
         `orderedNotes` removed.
+
+## Implementation-review follow-up (13)
+
+- [ ] Name the stack pitch shared by board layout and link routing. `viewer.js`
+      hard-codes the per-slot pitch `158` three times: in `renderBoard`
+      (`laneHeight = … * 158 + 24`, `top = y + 20 + slot * 158`) and in
+      `renderLinks`, where `Math.abs(to.y - from.y) <= 158` decides whether
+      a same-column link joins adjacent stack slots (straight line) or bends
+      around intervening notes. Routing therefore depends on a duplicated
+      layout literal. If someone changes the pitch in one place only, links
+      between adjacent notes will route wrongly, and no test will fail. Add
+      `slotPitch` next to `colWidth`/`noteHeight` and use it at all three
+      sites. Alternatively, decide adjacency from `index.position` (same `c`
+      and `l`, `|Δs| === 1`). That keeps routing on the single layout
+      derivation from reviews (11)/(12). The existing inspection/orientation
+      suites cover link rendering.
