@@ -306,3 +306,8 @@ Closed as accepted for current use, not abandoned. Tasks 001–003 are unchanged
   export from `accepted.board`.
 - 36 model tests pass; all 7 browser suites pass on Chrome 157.0.8103.51,
   Chromium 158.0.8127.18, Firefox 159.0, WebKit 27.2 (file://).
+
+## 2026-11-13 — implementation-review (2)
+
+- Added 1 follow-up step. Re-ran 36 model tests and the smoke, inspection,
+  boundary, lifecycle, and export browser suites on Chrome 157: all pass.

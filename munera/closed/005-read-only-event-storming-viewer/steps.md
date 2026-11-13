@@ -151,3 +151,15 @@ verification. G5 was resolved by scoped user acceptance; see Slice 7.
       "export uses the accepted board" contract is structural rather than
       relying on `show`/`commit` keeping `model` and `accepted` aligned.
       - Done: export checks and serializes `accepted.board`.
+
+## Implementation-review follow-up (2)
+
+- [ ] Clear a superseded read's file input. In `viewer.js` `openFile`, the
+      `finally` clears `event.target.value` only when the read is still the
+      newest one. If an example load or a read from the other input supersedes
+      it, that input keeps the stale selection (probe: `#file` stays
+      `C:\fakepath\slow-a.json` after `#start-sample`). Choosing the same file
+      again then fires no `change` event, so the board can't be reopened. Always
+      clear the input that triggered the read. Keep the `aria-busy` reset
+      generation-guarded. Add an assertion to `browser-lifecycle.cjs` after the
+      "superseded by choosing the example" case.
