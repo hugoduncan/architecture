@@ -80,3 +80,7 @@ and trade-offs here without rewriting earlier entries.
   `ramora/event-storming-viewer/requirements/kaos.md` (KG4–KG12 and environmental
   dependencies). Preserve those traces in any subsequent design follow-up;
   this review established document agreement, not implementation compliance.
+
+## 2026-11-12 — Plan-review: ambiguity turn
+
+- No new plan ambiguity review feedback; reviewed plan/steps at `431688c`.
