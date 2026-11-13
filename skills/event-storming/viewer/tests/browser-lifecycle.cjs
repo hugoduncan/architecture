@@ -83,6 +83,22 @@ const sampleText = JSON.stringify(sample, null, 2) + '\n';
     assert.equal(await text('detail-title'), 'Payment requested');
     assert.equal(await exported(), sampleText, 'export after restore is the previous board, not the failed candidate');
 
+    // Example replacement, previous board restored: a non-sample board stays accepted when the example fails to render.
+    const otherText = JSON.stringify(later, null, 2) + '\n';
+    await upload('#file', 'later.json', otherText);
+    await page.evaluate(title => {
+      const M = window.EventStormingModel, original = M.boardSummary;
+      M.boardSummary = board => { if (board.session.title === title) throw new Error('boom'); return original(board); };
+    }, sample.session.title);
+    await page.locator('#sample').click();
+    assert.match(await text('message'), /could not be displayed \(boom\).*previous board is shown unchanged/);
+    assert.equal(await text('title'), 'Later board');
+    assert.equal(await page.title(), 'Later board · EventStorming');
+    assert.equal(await page.locator('.note').count(), 16);
+    assert.equal(await page.locator('#results button').count(), 16);
+    assert.match(await text('board-info'), /^16 notes/);
+    assert.equal(await exported(), otherText, 'export after example restore is the previous board');
+
     // Renderer failure where restoration also fails: no accepted board, start state, export disabled, retry works.
     await page.locator('[data-note-id="E3"]').click();
     await page.locator('#search').fill('payment');
@@ -105,6 +121,12 @@ const sampleText = JSON.stringify(sample, null, 2) + '\n';
     for (const id of ['back', 'forward', 'reveal'])
       assert.ok(await page.locator(`#${id}`).isDisabled(), `#${id} disabled when no board is accepted`);
     assert.equal(await page.locator('#filter-chips button, #results li').count(), 0);
+    // Example replacement with no previous board: still no accepted board, start state, export disabled.
+    await page.locator('#start-sample').click();
+    assert.match(await text('message'), /could not be displayed \(boom\).*No board is shown/);
+    assert.ok(await page.locator('#start').isVisible());
+    assert.ok(await page.locator('#loaded').isHidden());
+    assert.ok(await page.locator('#export').isDisabled());
     await page.evaluate(() => window.restoreSummary());
     await page.locator('#start-sample').click();
     assert.ok(await page.locator('#loaded').isVisible());
@@ -116,6 +138,6 @@ const sampleText = JSON.stringify(sample, null, 2) + '\n';
     assert.ok((await text('board')).includes('<img src=x onerror=alert(1)>'));
 
     assertClean();
-    console.log('Browser lifecycle checks passed: start/error/empty states, rejection keeps accepted board, loading + stale reads, pending-read export, render-fault outcome table with export identity, inert unsafe text, offline.');
+    console.log('Browser lifecycle checks passed: start/error/empty states, rejection keeps accepted board, loading + stale reads, pending-read export, render-fault outcome table (file and example replacement) with export identity, inert unsafe text, offline.');
   } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });

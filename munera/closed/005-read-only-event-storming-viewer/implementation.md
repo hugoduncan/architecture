@@ -356,3 +356,10 @@ Closed as accepted for current use, not abandoned. Tasks 001–003 are unchanged
 ## 2026-11-13 — implementation-review (6)
 
 - Added 1 follow-up step; the test-review step is still open. 36 model tests pass, and the lifecycle and inspection browser suites pass on Chrome 157.
+
+## 2026-11-13 — test review + implementation-review (6) follow-up
+
+- addressed 2 review steps: lifecycle suite covers both render-fault rows for
+  example replacement (inspection duplicate removed); test-only model API
+  (`connections`, `selectionOutsideFilters`, `projection().dimmed`) removed.
+- 36 model+fixture tests pass; all 7 browser suites pass on Chrome 157 (file://).

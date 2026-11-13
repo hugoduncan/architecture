@@ -1,6 +1,7 @@
 /* Optional: PLAYWRIGHT_MODULE=/absolute/path/to/playwright node tests/browser-inspection.cjs
    Browser regressions for the inspection workspace: results/chips, surface agreement,
-   history/reveal/fit, keyboard + skip links, start/loading, and render-fault recovery. */
+   history/reveal/fit, keyboard + skip links, start/loading.
+   Render-fault recovery is covered by browser-lifecycle.cjs. */
 'use strict';
 const {launch, openViewer, fixture} = require('./browser-launch.cjs');
 const assert = require('node:assert/strict');
@@ -169,31 +170,7 @@ const sample = require('../sample.js');
     await page.locator('#zoom').selectOption('1');
     await page.setViewportSize({width: 1440, height: 1000});
 
-    // Render fault: prior board is restored and the failure reported.
-    await upload('#file', 'sample.json', JSON.stringify(sample));
-    await page.locator('[data-note-id="E2"]').click();
-    await page.evaluate(() => {
-      const M = window.EventStormingModel, original = M.boardSummary;
-      M.boardSummary = board => { if (board.session.title === 'Faulty') throw new Error('boom'); return original(board); };
-    });
-    const faulty = structuredClone(sample);
-    faulty.session.title = 'Faulty';
-    await upload('#file', 'faulty.json', JSON.stringify(faulty));
-    assert.match(await text('message'), /could not be displayed \(boom\).*previous board is (shown )?unchanged/);
-    assert.equal(await text('title'), sample.session.title);
-    assert.equal(await page.locator('.note').count(), 16);
-    assert.ok(await page.locator('#loaded').isVisible());
-
-    // Unrecoverable fault (no accepted board to restore) returns to the start state.
-    await page.reload();
-    await page.evaluate(() => { window.EventStormingModel.boardSummary = () => { throw new Error('boom'); }; });
-    await page.locator('#start-sample').click();
-    assert.match(await text('message'), /No board is shown/);
-    assert.ok(await page.locator('#start').isVisible());
-    assert.ok(await page.locator('#loaded').isHidden());
-    assert.ok(await page.locator('#export').isDisabled());
-
     assertClean();
-    console.log('Browser inspection checks passed: start/open, results & chips, surface agreement, history/reveal, fit/reset, centre-preserving zoom, inspector relationships, keyboard, skip links, render-fault recovery.');
+    console.log('Browser inspection checks passed: start/open, results & chips, surface agreement, history/reveal, fit/reset, centre-preserving zoom, inspector relationships, keyboard, skip links.');
   } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });

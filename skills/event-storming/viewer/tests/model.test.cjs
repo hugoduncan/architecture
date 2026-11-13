@@ -87,9 +87,14 @@ test('search is case-insensitive, trims queries, searches evidence and combines 
   assert.equal(M.matches(sample.notes[0], '', ''), true);
 });
 
-test('connections use explicit links in either direction, not board placement', () => {
-  assert.deepEqual(M.connections(sample, 'E4').map(l => l.id), ['L8', 'L10', 'L16']);
-  assert.deepEqual(M.connections(sample, 'missing'), []);
+test('relationships use explicit links in either direction, not board placement', () => {
+  const {board, index} = M.admitValue(sample);
+  const view = M.initialView();
+  const r = M.relationships(board, index, view, 'E4');
+  assert.deepEqual([...r.outgoing, ...r.incoming].map(e => e.link.id), ['L8', 'L10', 'L16']);
+  assert.deepEqual(r.incoming.map(e => e.direction), ['incoming', 'incoming', 'incoming']);
+  const none = M.relationships(board, index, view, 'missing');
+  assert.deepEqual([none.outgoing, none.incoming, none.branches], [[], [], false]);
 });
 
 test('admission stages parse, validation, copy, freeze and index without touching input', () => {
@@ -134,7 +139,7 @@ test('filter and viewport resets are independent; selection survives filtering',
   v = M.transition(v, {type: 'filter', filters: {query: 'provider terms'}});
   v = M.transition(v, {type: 'zoom', zoom: 0.7});
   assert.deepEqual(M.visibleNotes(board, v).map(n => n.id), ['H2']);
-  assert.equal(M.selectionOutsideFilters(board, index, v), true);
+  assert.equal(M.projection(board, index, v).selectedOutsideFilters, true);
   const cleared = M.transition(v, {type: 'clear-filters'});
   assert.equal(cleared.zoom, 0.7);
   assert.equal(cleared.selected, 'E2');
@@ -218,7 +223,7 @@ test('zero results keep the selection and report it as outside filters', () => {
   v = M.transition(v, {type: 'filter', filters: {query: 'zzz-no-such-text'}});
   assert.equal(M.results(board, index, v).length, 0);
   assert.equal(v.selected, board.notes[0].id);
-  assert.equal(M.selectionOutsideFilters(board, index, v), true);
+  assert.equal(M.projection(board, index, v).selectedOutsideFilters, true);
 });
 
 test('relationships expose direction, condition, branch alternatives, and filtered-out endpoints', () => {
@@ -328,11 +333,11 @@ test('projection keeps board, results list and inspector consistent across view 
     const p = M.projection(board, index, view);
     const ordered = M.orderedNotes(board).map(n => n.id).filter(id => p.visible.has(id));
     assert.deepEqual(p.results, ordered, 'results = visible notes in reading order');
-    assert.equal(p.count.matching + p.dimmed.length, p.count.total);
-    assert.ok(p.dimmed.every(id => !p.visible.has(id)));
+    assert.equal(p.count.matching, p.visible.size);
+    assert.equal(p.count.total, board.notes.length);
+    assert.deepEqual([...p.visible].sort(), board.notes.filter(n => M.matches(n, view.filters.query, view.filters.type, view.filters.status)).map(n => n.id).sort());
     assert.equal(p.selected, index.notes.has(view.selected) ? view.selected : null);
     assert.equal(p.selectedOutsideFilters, Boolean(p.selected) && !p.results.includes(p.selected));
-    assert.equal(p.selectedOutsideFilters, Boolean(p.selected) && M.selectionOutsideFilters(board, index, view));
     for (const id of p.links) {
       const link = index.links.get(id);
       assert.ok(p.visible.has(link.from) && p.visible.has(link.to), 'links only between visible notes');

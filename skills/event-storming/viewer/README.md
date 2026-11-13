@@ -145,8 +145,9 @@ changes exported content.
 
 `browser-lifecycle.cjs` covers loading: start/error/empty states, malformed
 candidates never replacing the accepted board, loading and stale-read ordering,
-export during a pending read, both renderer-failure outcomes (restored board
-with export identity; unrecoverable → start state, export disabled), and inert
+export during a pending read, both renderer-failure outcomes for file and
+example replacement (restored board with export identity; unrecoverable → start
+state, export disabled), and inert
 unsafe text with no network access.
 
 `browser-boundary.cjs` checks the read-only boundary: approval-like custom fields
@@ -156,8 +157,7 @@ unchanged under its author-text qualification.
 `browser-inspection.cjs` covers the inspection workspace: start-panel open,
 results list/filter chips/zero results, board–list–inspector agreement,
 back/forward/reveal, fit/reset viewport, centre-preserving zoom, inspector
-relationships and outside-view markers, keyboard stepping, skip links, and
-render-fault recovery (prior board restored, or return to start).
+relationships and outside-view markers, keyboard stepping, and skip links.
 
 Set `SCREENSHOT_PATH` to optionally save a desktop screenshot. Neither Playwright
 nor Node is required to use the viewer itself.

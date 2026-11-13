@@ -68,9 +68,6 @@
       [note.id, note.title, note.description, note.owner, note.evidence, note.status, types[note.type]]
         .filter(Boolean).join(' ').toLowerCase().includes(query.trim().toLowerCase());
   }
-  function connections(model, id) {
-    return model.links.filter(link => link.from === id || link.to === id);
-  }
   const maxBytes = 2 * 1024 * 1024;
   function deepFreeze(value) {
     if (value && typeof value === 'object' && !Object.isFrozen(value)) {
@@ -182,10 +179,6 @@
     if (f.status) chips.push({key: 'status', label: `Evidence: ${f.status}`});
     return chips;
   }
-  function selectionOutsideFilters(board, index, view) {
-    const note = view.selected && index.notes.get(view.selected);
-    return Boolean(note) && !noteMatches(view, note);
-  }
   /* Inspector relationships for one note: direction, condition, endpoint visibility under the
      current filters, and branch alternatives (other outgoing links of the same source). */
   function relationships(board, index, view, id) {
@@ -267,7 +260,7 @@
     const visible = new Set(visibleNotes(board, view).map(note => note.id));
     const selected = view.selected && index.notes.has(view.selected) ? view.selected : null;
     return Object.freeze({
-      visible, dimmed: board.notes.filter(note => !visible.has(note.id)).map(note => note.id),
+      visible,
       results: results(board, index, view).map(note => note.id),
       count: {matching: visible.size, total: board.notes.length},
       chips: filterChips(view), selected,
@@ -275,8 +268,8 @@
       links: board.links.filter(link => (view.allLinks || (selected && (link.from === selected || link.to === selected))) &&
         visible.has(link.from) && visible.has(link.to)).map(link => link.id)});
   }
-  const api = {projection, boardSummary, stepNote, stepResult, relationships, types, statuses, maxBytes, validate, matches, connections, deepFreeze, indexBoard,
-    admit, admitValue, serialize, initialView, transition, visibleNotes, selectionOutsideFilters,
+  const api = {projection, boardSummary, stepNote, stepResult, relationships, types, statuses, maxBytes, validate, matches, deepFreeze, indexBoard,
+    admit, admitValue, serialize, initialView, transition, visibleNotes,
     orderedNotes, results, filterChips, fitZoom, rescroll, inViewport, minZoom, maxZoom};
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.EventStormingModel = api;

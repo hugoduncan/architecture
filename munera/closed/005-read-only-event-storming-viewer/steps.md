@@ -205,7 +205,7 @@ verification. G5 was resolved by scoped user acceptance; see Slice 7.
 
 ## Test review follow-up
 
-- [ ] Cover the example-replacement renderer-failure restore. The design's
+- [x] Cover the example-replacement renderer-failure restore. The design's
       outcome table applies to "file and example replacement", but tests only
       exercise an example render fault with no prior board
       (`browser-inspection.cjs`, `#start-sample` after reload). The
@@ -217,10 +217,13 @@ verification. G5 was resolved by scoped user acceptance; see Slice 7.
       Then drop the weaker duplicate render-fault block from
       `browser-inspection.cjs`, since the lifecycle suite covers both rows of the
       outcome table.
+      - Done: lifecycle covers example restore over a non-sample board (title,
+        tab title, notes, list, counts, message, export) and example fault with
+        no board; inspection render-fault block removed.
 
 ## Implementation-review follow-up (6)
 
-- [ ] Remove test-only model API that duplicates the shared projection and
+- [x] Remove test-only model API that duplicates the shared projection and
       board index. `viewer.js` never calls `M.connections` (it scans
       `model.links`, though `index.incoming`/`index.outgoing` back
       `relationships`), `M.selectionOutsideFilters` (it duplicates
@@ -229,3 +232,6 @@ verification. G5 was resolved by scoped user acceptance; see Slice 7.
       cross-check the projection against itself. Drop them from `model.js` and
       `api`. Rewrite the affected tests against `projection`/`relationships`,
       so there is one derivation path for each fact.
+      - Done: `connections`, `selectionOutsideFilters`, `projection().dimmed`
+        removed; tests use `relationships`/`projection` (visible cross-checked
+        against `matches`).
