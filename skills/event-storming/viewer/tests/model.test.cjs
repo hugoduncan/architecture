@@ -347,3 +347,12 @@ test('projection with no selection and links off shows no links', () => {
   const {board, index} = M.admitValue(copy());
   assert.deepEqual(M.projection(board, index, M.initialView()).links, []);
 });
+
+test('inViewport reports overlap of a scaled board rect with the visible region', () => {
+  const vp = {width: 400, height: 300}, rect = {x: 100, y: 100, width: 200, height: 100};
+  assert.equal(M.inViewport(rect, {left: 0, top: 0}, vp, 1), true);
+  assert.equal(M.inViewport(rect, {left: 300, top: 0}, vp, 1), false, 'edge-touching is outside');
+  assert.equal(M.inViewport(rect, {left: 301, top: 0}, vp, 0.5), false);
+  assert.equal(M.inViewport(rect, {left: 0, top: 0}, vp, 2), true);
+  assert.equal(M.inViewport(rect, {left: 0, top: 600}, vp, 2), false);
+});

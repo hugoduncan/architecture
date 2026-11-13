@@ -154,6 +154,12 @@
     return {left: axis(scroll.left, viewport.width, size.width),
       top: axis(scroll.top, viewport.height, size.height)};
   }
+  /* Whether an unscaled board rect overlaps the visible viewport region at `zoom`
+     (any overlap counts as visible; an edge-touching rect is outside). */
+  function inViewport(rect, scroll, viewport, zoom) {
+    const l = rect.x * zoom, t = rect.y * zoom, r = (rect.x + rect.width) * zoom, b = (rect.y + rect.height) * zoom;
+    return r > scroll.left && l < scroll.left + viewport.width && b > scroll.top && t < scroll.top + viewport.height;
+  }
   const noteMatches = (view, note) => matches(note, view.filters.query, view.filters.type, view.filters.status || '');
   function visibleNotes(board, view) {
     return board.notes.filter(note => noteMatches(view, note));
@@ -271,7 +277,7 @@
   }
   const api = {projection, boardSummary, stepNote, stepResult, relationships, types, statuses, maxBytes, validate, matches, connections, deepFreeze, indexBoard,
     admit, admitValue, serialize, initialView, transition, visibleNotes, selectionOutsideFilters,
-    orderedNotes, results, filterChips, fitZoom, rescroll, minZoom, maxZoom};
+    orderedNotes, results, filterChips, fitZoom, rescroll, inViewport, minZoom, maxZoom};
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.EventStormingModel = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

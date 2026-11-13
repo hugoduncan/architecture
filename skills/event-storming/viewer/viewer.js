@@ -110,12 +110,27 @@
       button.addEventListener('click', () => select(other.id, true));
       li.append(button);
       if (otherOutsideFilters) li.append(make('small', ' (outside current filters)'));
+      const offscreen = make('small', '', 'offscreen');
+      offscreen.dataset.endpoint = other.id;
+      li.append(offscreen);
       if (link.condition) li.append(make('small', `Condition: ${link.condition}`));
       if (outgoing && alternatives.length) li.append(make('small', `Alternatives: ${alternatives
         .map(a => `${a.target.id}${a.link.condition ? ` when ${a.link.condition}` : ''}`).join('; ')}`));
       list.append(li);
     });
     panel.append(list);
+    markOffscreen();
+  }
+  /* Label inspector endpoints whose notes lie outside the current viewport. */
+  function markOffscreen() {
+    const vp = $('viewport');
+    if (!vp) return;
+    const scroll = {left: vp.scrollLeft, top: vp.scrollTop}, size = {width: vp.clientWidth, height: vp.clientHeight};
+    document.querySelectorAll('#details .offscreen').forEach(el => {
+      const pos = positions.get(el.dataset.endpoint);
+      const visible = !pos || M.inViewport({x: pos.x, y: pos.y, width: noteWidth, height: noteHeight}, scroll, size, view.zoom);
+      el.textContent = visible ? '' : ' (outside current view)';
+    });
   }
 
   function renderBoard() {
@@ -215,13 +230,14 @@
   }
 
   /* Apply view.zoom; keep the board coordinate at the viewport centre fixed. */
-  let appliedZoom = 1;
+  let appliedZoom = 1, offscreenFrame = 0;
   function applyZoom() {
     const scale = view.zoom, vp = $('viewport');
     const target = M.rescroll({left: vp.scrollLeft, top: vp.scrollTop},
       {width: vp.clientWidth, height: vp.clientHeight}, {width, height}, appliedZoom, scale);
     appliedZoom = scale;
     $('board').style.transform = `scale(${scale})`;
+    scheduleOffscreen();
     Object.assign($('board-wrap').style, {width: `${width * scale}px`, height: `${height * scale}px`});
     vp.scrollTo(target.left, target.top);
   }
@@ -403,6 +419,9 @@
   $('status').addEventListener('change', e => update({type: 'filter', filters: {status: e.target.value}}, applyFilters));
   $('zoom').addEventListener('change', e => update({type: 'zoom', zoom: Number(e.target.value)}, applyZoom));
   $('all-links').addEventListener('change', e => update({type: 'all-links', value: e.target.checked}, () => renderLinks(M.projection(model, index, view))));
+  function scheduleOffscreen() { cancelAnimationFrame(offscreenFrame); offscreenFrame = requestAnimationFrame(markOffscreen); }
+  $('viewport').addEventListener('scroll', scheduleOffscreen, {passive: true});
+  window.addEventListener('resize', scheduleOffscreen);
   $('reset').addEventListener('click', reset);
   $('reset-filters').addEventListener('click', clearFilters);
   $('reset-viewport').addEventListener('click', () => update({type: 'reset-viewport'}, () => {

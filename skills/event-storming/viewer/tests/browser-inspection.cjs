@@ -149,6 +149,30 @@ const sample = require('../sample.js');
     assert.match(await text('details'), /L2 · Incoming ← leads to/);
     await page.locator('#search').fill('');
 
+    // Viewport-outside endpoints: labelled after scrolling away, cleared on return.
+    await page.locator('[data-note-id="D"]').click();
+    await page.setViewportSize({width: 700, height: 600});
+    await page.locator('#zoom').selectOption('1.2');
+    // Each marker must agree with real layout: labelled iff the note's box misses the viewport box.
+    const agreement = () => page.evaluate(() => {
+      const v = document.getElementById('viewport').getBoundingClientRect();
+      return [...document.querySelectorAll('#details small.offscreen')].map(el => {
+        const r = document.querySelector(`[data-note-id="${el.dataset.endpoint}"]`).getBoundingClientRect();
+        const visible = r.right > v.left && r.left < v.right && r.bottom > v.top && r.top < v.bottom;
+        return {id: el.dataset.endpoint, labelled: el.textContent.includes('outside current view'), visible};
+      });
+    });
+    const scrollTo = async (x, y) => {
+      await page.evaluate(([x, y]) => { const vp = document.getElementById('viewport'); vp.scrollLeft = x; vp.scrollTop = y; }, [x, y]);
+      await page.waitForTimeout(100);
+      return agreement();
+    };
+    const states = [await scrollTo(0, 0), await scrollTo(1e6, 1e6)];
+    for (const marks of states) for (const m of marks) assert.equal(m.labelled, !m.visible, `endpoint ${m.id} marker matches layout`);
+    assert.notDeepEqual(states[0].map(m => m.labelled), states[1].map(m => m.labelled), 'scrolling changes markers');
+    await page.locator('#zoom').selectOption('1');
+    await page.setViewportSize({width: 1440, height: 1000});
+
     // Render fault: prior board is restored and the failure reported.
     await upload('#file', 'sample.json', JSON.stringify(sample));
     await page.locator('[data-note-id="E2"]').click();

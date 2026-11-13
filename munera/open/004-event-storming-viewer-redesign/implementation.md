@@ -265,3 +265,14 @@ and trade-offs here without rewriting earlier entries.
   when it can be reached at every zoom level. At 1440×1000 the sample viewport is 830×670 and the board
   is 1192×1272, so the test centres on (600,600) and tries 120%/85%/100%. A centre near an edge moves
   because of clamping. That is correct behaviour, not a bug. Do not "fix" it.
+
+## 2026-11-12 — Slice 15: endpoints outside the viewport
+
+- `M.inViewport(rect, scroll, viewport, zoom)`: rect is in unscaled board coords (as in the viewer's
+  `positions` + noteWidth/noteHeight); any overlap counts as visible, and touching an edge counts as outside.
+- The inspector puts an empty `small.offscreen[data-endpoint]` on each relationship. `markOffscreen()` fills in
+  " (outside current view)". It runs after renderDetails and is rAF-scheduled on viewport scroll,
+  window resize, and applyZoom. `scheduleOffscreen` is a function declaration so it is hoisted
+  (applyZoom can run before the listener block).
+- The browser test sets the viewport to 700×600 at 120% zoom, then checks at both scroll extremes that each marker matches
+  the getBoundingClientRect intersection. Zoom options max out at 120%, so 2 is not available.

@@ -75,8 +75,9 @@ and annotate completed items with test results, evidence paths, or commits.
       "(outside current filters)" endpoint marker. Model tests 18/18.
   - [x] Browser-verify inspector relationships (branching fixture: direction,
         condition, alternatives, outside-filter endpoints, endpoint navigation). Passes.
-  - [ ] Mark relationship endpoints outside the viewport (needs layout/scroll
-        info, not yet modelled).
+  - [x] Mark relationship endpoints outside the viewport. `M.inViewport` +
+        inspector "(outside current view)" marker refreshed on scroll/resize/zoom;
+        model tests 34/34; browser-inspection checks markers against DOM geometry.
 - [x] Add selection/reveal, back/forward, fit/zoom/recenter, persistent coordinates,
       and independent filter/viewport resets; verify restoration invariants.
       `M.fitZoom/rescroll`, bounded zoom; Back/Forward/Reveal, Fit, Reset zoom &
