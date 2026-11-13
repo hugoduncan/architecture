@@ -34,3 +34,8 @@ and trade-offs here without rewriting earlier entries.
 ## 2026-11-12 — Ambiguity review
 
 - Ambiguity review added 1 new design step: clarify G5's blocking milestone.
+
+## 2026-11-12 — Inconsistency review
+
+- Inconsistency review added 1 new design step: reconcile the referenced board
+  model's “semantic validation” responsibility with the frozen exclusion.
