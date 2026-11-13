@@ -11,7 +11,7 @@
   };
   let model, index, view = M.initialView(), positions = new Map(), buttons = new Map();
   let width = 0, height = 0, loadGeneration = 0;
-  const colWidth = 258, laneWidth = 160, noteWidth = 204, noteHeight = 126;
+  const colWidth = 258, laneWidth = 160, noteWidth = 204, noteHeight = 126, slotPitch = 158;
   const message = (text, error = false) => {
     $('message').textContent = text;
     $('message').classList.toggle('error', error);
@@ -151,7 +151,7 @@
     let y = 54;
     model.lanes.forEach(lane => {
       const cells = index.cells.get(lane.id);
-      const laneHeight = Math.max(1, ...cells.map(cell => cell.length)) * 158 + 24;
+      const laneHeight = Math.max(1, ...cells.map(cell => cell.length)) * slotPitch + 24;
       const label = make('div', lane.label, 'lane-title');
       Object.assign(label.style, {top: `${y}px`, height: `${laneHeight}px`});
       const line = make('div', undefined, 'lane-line');
@@ -159,7 +159,7 @@
       board.append(label, line);
       cells.forEach((notes, columnIndex) => notes.forEach((note, slot) => {
         const x = laneWidth + columnIndex * colWidth + 24;
-        const top = y + 20 + slot * 158;
+        const top = y + 20 + slot * slotPitch;
         positions.set(note.id, {x, y: top});
         const button = make('button', undefined, 'note');
         button.type = 'button';
@@ -202,7 +202,7 @@
         const down = to.y > from.y;
         const sx = from.x + noteWidth / 2, ex = to.x + noteWidth / 2;
         const sy = from.y + (down ? noteHeight : 0), ey = to.y + (down ? 0 : noteHeight);
-        if (Math.abs(to.y - from.y) <= 158) {
+        if (Math.abs(to.y - from.y) <= slotPitch) {
           d = `M ${sx} ${sy} L ${ex} ${ey}`;
           tx = sx + 6; ty = (sy + ey) / 2;
         } else {

@@ -351,7 +351,7 @@ verification. G5 was resolved by scoped user acceptance; see Slice 7.
 
 ## Implementation-review follow-up (13)
 
-- [ ] Name the stack pitch shared by board layout and link routing. `viewer.js`
+- [x] Name the stack pitch shared by board layout and link routing. `viewer.js`
       hard-codes the per-slot pitch `158` three times: in `renderBoard`
       (`laneHeight = … * 158 + 24`, `top = y + 20 + slot * 158`) and in
       `renderLinks`, where `Math.abs(to.y - from.y) <= 158` decides whether
@@ -364,3 +364,5 @@ verification. G5 was resolved by scoped user acceptance; see Slice 7.
       and `l`, `|Δs| === 1`). That keeps routing on the single layout
       derivation from reviews (11)/(12). The existing inspection/orientation
       suites cover link rendering.
+      - Done: `slotPitch = 158` declared with `colWidth`/`noteHeight`; used
+        for lane height, stack top, and adjacent-slot link routing.
