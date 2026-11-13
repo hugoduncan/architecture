@@ -154,7 +154,7 @@ verification. G5 was resolved by scoped user acceptance; see Slice 7.
 
 ## Implementation-review follow-up (2)
 
-- [ ] Clear a superseded read's file input. In `viewer.js` `openFile`, the
+- [x] Clear a superseded read's file input. In `viewer.js` `openFile`, the
       `finally` clears `event.target.value` only when the read is still the
       newest one. If an example load or a read from the other input supersedes
       it, that input keeps the stale selection (probe: `#file` stays
@@ -163,3 +163,5 @@ verification. G5 was resolved by scoped user acceptance; see Slice 7.
       clear the input that triggered the read. Keep the `aria-busy` reset
       generation-guarded. Add an assertion to `browser-lifecycle.cjs` after the
       "superseded by choosing the example" case.
+      - Done: `openFile` always clears its triggering input; `aria-busy`
+        reset stays generation-guarded. Assertion fails without the fix.

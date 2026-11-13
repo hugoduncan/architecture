@@ -444,7 +444,8 @@
     } catch (error) { renderFault(error); }
   };
   const openFile = async event => {
-    const file = event.target.files[0];
+    const input = event.target;
+    const file = input.files[0];
     if (!file) return;
     const generation = ++loadGeneration;
     message(`Reading ${file.name}…`);
@@ -461,10 +462,8 @@
       if (error.render) renderFault(error);
       else message(`Could not load board: ${error.message} The previous board is unchanged.`, true);
     } finally {
-      if (generation === loadGeneration) {
-        event.target.value = '';
-        document.body.removeAttribute('aria-busy');
-      }
+      input.value = ''; // Always clear, so re-choosing the same file fires `change` even if superseded.
+      if (generation === loadGeneration) document.body.removeAttribute('aria-busy');
     }
   };
   $('sample').addEventListener('click', loadSample);

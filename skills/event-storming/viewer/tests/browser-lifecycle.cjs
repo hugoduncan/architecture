@@ -62,6 +62,7 @@ const sampleText = JSON.stringify(sample, null, 2) + '\n';
     await page.locator('#sample').click();
     await releaseRead('slow-other.json');
     assert.equal(await text('title'), sample.session.title);
+    assert.equal(await page.locator('#file').inputValue(), '', 'superseded read clears its file input');
 
     // Renderer failure, previous board restored: board/list/inspector/counts/export refer to it.
     await upload('#file', 'sample.json', sampleText);

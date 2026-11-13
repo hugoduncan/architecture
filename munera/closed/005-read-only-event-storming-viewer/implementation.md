@@ -311,3 +311,10 @@ Closed as accepted for current use, not abandoned. Tasks 001–003 are unchanged
 
 - Added 1 follow-up step. Re-ran 36 model tests and the smoke, inspection,
   boundary, lifecycle, and export browser suites on Chrome 157: all pass.
+
+## 2026-11-13 — implementation-review follow-up (2)
+
+- addressed 1 review step: `openFile` always clears the triggering file input
+  (superseded reads included); `aria-busy` reset remains generation-guarded.
+  New lifecycle assertion fails without the fix.
+- 36 model tests pass; all 7 browser suites pass on Chrome (file://).
