@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EventStorming · Board viewer</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="model.js"></script>
+  <script defer src="sample.js"></script>
+  <script defer src="viewer.js"></script>
+</head>
+<body>
+  <header>
+    <div class="brand">EVENTSTORMING <span> / BOARD VIEWER</span></div>
+    <div class="file-actions">
+      <button id="sample" type="button">Example board</button>
+      <label class="file-button">Open JSON<input id="file" type="file" accept=".json,application/json"></label>
+      <button id="export" type="button">Export JSON</button>
+    </div>
+  </header>
+  <main>
+    <section class="summary" aria-labelledby="title">
+      <div id="session-tags" class="eyebrow"></div>
+      <h1 id="title">EventStorming board</h1>
+      <p id="question"></p>
+      <p id="review" class="review"></p>
+      <details><summary>Scope & participant coverage</summary><p id="scope"></p><p id="participants"></p></details>
+    </section>
+    <section class="toolbar" aria-label="Board controls">
+      <label>Search notes<input id="search" type="search" placeholder="Title, owner, evidence…"></label>
+      <label>Note type<select id="type"><option value="">All types</option></select></label>
+      <label>Zoom<select id="zoom"><option value="0.7">70%</option><option value="0.85">85%</option><option value="1" selected>100%</option><option value="1.2">120%</option></select></label>
+      <label class="checkbox"><input id="all-links" type="checkbox"> All matching links</label>
+      <button id="reset" type="button">Reset view</button>
+      <output id="count" aria-live="polite"></output>
+    </section>
+    <p id="message" role="status" aria-live="polite"></p>
+    <div class="workspace">
+      <section class="board-panel" aria-label="EventStorming timeline">
+        <div class="board-caption"><strong>Earlier → later</strong><span>Placement is not causality. Select a note to trace labeled links.</span></div>
+        <div id="viewport" tabindex="0" aria-label="Scrollable board. Use arrow keys to scroll, Tab to reach notes.">
+          <div id="board-wrap"><div id="board"><svg id="links" aria-hidden="true"></svg></div></div>
+        </div>
+      </section>
+      <aside id="details" aria-labelledby="detail-title"><h2 id="detail-title">Inspect a note</h2><p>Select any note to see its evidence, ownership, and relationships.</p></aside>
+    </div>
+    <section class="legend" aria-label="Note legend" id="legend"></section>
+    <p class="footnote">Local, read-only viewer · No uploads or automatic saving · Export to keep a copy · One behavior per board; keep current and proposed views separate.</p>
+  </main>
+  <noscript>This viewer requires JavaScript. Enable it to load the local example or a JSON board.</noscript>
+</body>
+</html>

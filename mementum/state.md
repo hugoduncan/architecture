@@ -16,3 +16,69 @@ The ISO reference skills were left unchanged.
 Checks: all 43 skill Markdown files below 1,000 words; 53 relative Markdown links
 resolve; skill frontmatter fields present; `git diff --check` clean.
 No normative standards verification was performed.
+
+## EventStorming browser viewer
+
+A dependency-free local viewer now lives at
+[skills/event-storming/viewer/index.html](../skills/event-storming/viewer/index.html).
+Open directly in a browser (no build/server). Start with the hypothetical example,
+or import a version-1 JSON board. It supports all eight note types, columns/lanes,
+labeled links, evidence/owner inspection, search/type filtering, zoom, and export.
+Read [usage](../skills/event-storming/viewer/README.md) and
+[format](../skills/event-storming/viewer/data-format.md) before changing it or
+producing compatible artifacts. It is read-only, not a collaborative editor;
+current/proposed behavior belongs in separate boards. No automatic persistence.
+
+Model tests: `node --test skills/event-storming/viewer/tests/model.test.cjs`.
+Seven tests pass; optional Playwright/Chrome smoke tests passed on file://,
+including import safety, export round trip, keyboard interaction, mobile width,
+and no network requests. Other browsers/assistive technologies are unverified.
+Task [001](../munera/open/001-event-storming-viewer/design.md) is implemented,
+open for human review. No new dependencies were installed.
+
+## Ramora subject organization
+
+[ramora/INDEX.md](../ramora/INDEX.md) is now a cross-subject entry point. All 120
+previous documents, including their architecture index, moved unchanged under
+[ramora/system-design/](../ramora/system-design/INDEX.md). Add future subjects as
+sibling directories and link their indexes from the root index. The existing
+relative-link hierarchy is preserved; all 186 local Markdown file links resolved
+after relocation. Task [002](../munera/open/002-ramora-subject-organization/design.md)
+is implemented and verified, open for human review.
+
+## EventStorming viewer architecture
+
+[Design](../ramora/event-storming-viewer/INDEX.md) applies the system-design model
+to the current viewer: purpose/context, decisions, embodiment, ownership, trust
+boundaries, evidence-scoped qualities, and evolution. It is linked from the root
+Ramora index and viewer README. Read before changing the viewer architecture;
+keep observed behavior distinct from intended benefits and unverified qualities.
+Task [003](../munera/open/003-event-storming-viewer-design/design.md) is documented,
+open for human review.
+
+## EventStorming viewer requirements
+
+[Draft requirements](../ramora/event-storming-viewer/requirements.md) applies
+`skills/problem-frames` to desired viewer behavior, not the example business.
+Linked context and frame-analysis documents define domains, controlling/shared
+phenomena, assumptions, proposed world requirements, subproblems,
+interface specifications, counterexamples, and composition obligations. Requirements
+are not stakeholder-approved; existing implementation and tests are evidence of
+behavior, not proof of need or satisfaction of the new requirements. No new tests
+were run. User confirmed inspection plus approval, excluding board editing.
+No task or code changes were made for this document-only skill application.
+
+## Approval scope
+
+The user confirmed inspection-only board handling plus approval capability.
+[Approval analysis](../ramora/event-storming-viewer/requirements/approval.md) adds
+proposed R9–R13, D7/P9–P11/A6, SP5, and CO5–CO7: separate review records, explicit
+confirmation, exact snapshot/scope binding, attribution limits, withdrawal/history,
+and export/reload. Board assertions remain immutable. Approval is not implemented.
+The user confirmed authoritative approval without authentication or identity
+verification (S6). Authority derives from trusted review policy, not verified
+attribution. Snapshot/scope binding still matters; no identity assurance or
+non-repudiation is promised. Other detailed policies remain proposals: approval
+scope/meaning, withdrawal, conflicting records, and retention need agreement.
+Requirements, context, frame analysis, and design index reflect the confirmed
+scope. This is documentation work only; no runtime tests or code changes.

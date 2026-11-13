@@ -1,0 +1,10 @@
+# Plan
+
+- [001 — Browser-based EventStorming viewer](open/001-event-storming-viewer/design.md)
+  — implemented and tested; awaiting human review.
+
+- [002 — Ramora subject organization](open/002-ramora-subject-organization/design.md)
+  — implemented and verified; awaiting human review.
+
+- [003 — EventStorming viewer design](open/003-event-storming-viewer-design/design.md)
+  — documented and checked; awaiting human review.

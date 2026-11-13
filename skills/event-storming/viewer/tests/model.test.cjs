@@ -1,0 +1,93 @@
+'use strict';
+const {test} = require('node:test');
+const assert = require('node:assert/strict');
+const M = require('../model.js');
+const sample = require('../sample.js');
+const copy = () => structuredClone(sample);
+
+test('sample validates without changing data; JSON round trip preserves the model', () => {
+  const model = copy();
+  assert.equal(M.validate(model), model);
+  assert.deepEqual(model, sample);
+  assert.deepEqual(M.validate(JSON.parse(JSON.stringify(model))), sample);
+});
+
+test('every supported note type is accepted', () => {
+  for (const type of Object.keys(M.types)) {
+    const model = copy();
+    model.notes[0].type = type;
+    M.validate(model);
+  }
+});
+
+test('rejects missing, malformed, oversized, and dangling model fields', () => {
+  const cases = [
+    [m => { m.version = 2; }, /version/],
+    [m => { delete m.session; }, /session/],
+    [m => { m.session.title = ' '; }, /title/],
+    [m => { m.session.review = 2; }, /review/],
+    [m => { m.session.behavior = 'mixed'; }, /behavior/],
+    [m => { m.session.format = 'unknown'; }, /format/],
+    [m => { m.columns = []; }, /columns/],
+    [m => { m.lanes = null; }, /lanes/],
+    [m => { m.columns.push(m.columns[0]); }, /duplicate/],
+    [m => { m.notes[0] = null; }, /object/],
+    [m => { m.notes[0].id = 'not an id'; }, /id/],
+    [m => { m.notes[0].title = 'a'.repeat(4001); }, /4,000/],
+    [m => { m.notes[0].type = 'constructor'; }, /type/],
+    [m => { m.notes[0].status = 'validated'; }, /status/],
+    [m => { m.notes[0].owner = {}; }, /owner/],
+    [m => { m.notes[0].column = 'absent'; }, /column/],
+    [m => { m.notes[0].lane = 'absent'; }, /lane/],
+    [m => { m.notes.push(m.notes[0]); }, /duplicate/],
+    [m => { m.links = {}; }, /links/],
+    [m => { m.links[0].from = 'absent'; }, /unknown note/],
+    [m => { m.links[0].to = m.links[0].from; }, /different occurrences/],
+    [m => { m.links[0].label = ''; }, /label/],
+    [m => { m.links[0].condition = []; }, /condition/],
+    [m => { m.notes = Array(301).fill(m.notes[0]); }, /300/],
+    [m => { m.links = Array(601).fill(m.links[0]); }, /600/],
+    [m => { m.columns = Array(31).fill(m.columns[0]); }, /30/],
+    [m => { m.lanes = Array(13).fill(m.lanes[0]); }, /12/]
+  ];
+  for (const [mutate, error] of cases) {
+    const model = copy();
+    mutate(model);
+    assert.throws(() => M.validate(model), error);
+  }
+  for (const bad of [null, [], 1, '']) assert.throws(() => M.validate(bad), /object/);
+});
+
+test('empty board and optional descriptive fields are valid', () => {
+  const model = copy();
+  model.notes = [];
+  model.links = [];
+  M.validate(model);
+  const minimal = copy();
+  minimal.notes.forEach(note => ['description', 'evidence', 'owner'].forEach(key => { delete note[key]; }));
+  M.validate(minimal);
+});
+
+test('text is data, including markup and prototype-like valid IDs', () => {
+  const model = copy();
+  model.notes[0].title = '<img src=x onerror=alert(1)>';
+  model.notes[0].id = '__proto__'.slice(2);
+  model.links.forEach(link => { if (link.from === 'A1') link.from = model.notes[0].id; });
+  M.validate(model);
+});
+
+test('search is case-insensitive, trims queries, searches evidence and combines with type', () => {
+  const note = sample.notes.find(n => n.id === 'H2');
+  assert.equal(M.matches(note, ' PROVIDER TERMS ', 'hotspot'), true);
+  assert.equal(M.matches(note, 'provider terms', 'event'), false);
+  assert.equal(M.matches(note, 'Payment specialist', ''), true);
+  assert.equal(M.matches(note, 'unknown', ''), true);
+  assert.equal(M.matches(note, 'hot spot', ''), true);
+  assert.equal(M.matches(note, 'not present', ''), false);
+  assert.equal(M.matches(sample.notes[0], '', ''), true);
+});
+
+test('connections use explicit links in either direction, not board placement', () => {
+  assert.deepEqual(M.connections(sample, 'E4').map(l => l.id), ['L8', 'L10', 'L16']);
+  assert.deepEqual(M.connections(sample, 'missing'), []);
+});

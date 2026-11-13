@@ -1,0 +1,260 @@
+/* global EventStormingModel, EventStormingSample */
+(function () {
+  'use strict';
+  const M = EventStormingModel;
+  const $ = id => document.getElementById(id);
+  const make = (tag, text, className) => {
+    const el = document.createElement(tag);
+    if (text !== undefined) el.textContent = text;
+    if (className) el.className = className;
+    return el;
+  };
+  let model, selected = null, positions = new Map(), buttons = new Map();
+  let width = 0, height = 0, loadGeneration = 0;
+  const colWidth = 258, laneWidth = 160, noteWidth = 204, noteHeight = 126;
+  const message = (text, error = false) => {
+    $('message').textContent = text;
+    $('message').classList.toggle('error', error);
+  };
+  const match = note => M.matches(note, $('search').value, $('type').value);
+  const noteById = id => model.notes.find(note => note.id === id);
+
+  Object.entries(M.types).forEach(([type, label]) => {
+    const option = make('option', label);
+    option.value = type;
+    $('type').append(option);
+    const item = make('span');
+    const swatch = make('i', undefined, 'swatch');
+    swatch.dataset.type = type;
+    item.append(swatch, document.createTextNode(label));
+    $('legend').append(item);
+  });
+
+  function select(id, focus = false) {
+    selected = id;
+    buttons.forEach((button, key) => button.setAttribute('aria-pressed', String(key === id)));
+    renderDetails();
+    renderLinks();
+    if (focus) {
+      buttons.get(id).focus({preventScroll: true});
+      buttons.get(id).scrollIntoView({block: 'nearest', inline: 'nearest'});
+    }
+  }
+
+  function renderDetails() {
+    const panel = $('details');
+    panel.replaceChildren();
+    const title = make('h2');
+    title.id = 'detail-title';
+    if (!selected) {
+      title.textContent = 'Inspect a note';
+      panel.append(title, make('p', 'Select any note to see its evidence, ownership, and relationships. Nonmatching notes are dimmed, not removed.'));
+      return;
+    }
+    const note = noteById(selected);
+    panel.append(make('div', `${note.id} · ${M.types[note.type]}`, 'eyebrow'));
+    title.textContent = note.title;
+    panel.append(title);
+    if (!match(note)) panel.append(make('p', 'This selected note is outside the current filters.', 'review'));
+    const dl = make('dl');
+    const fields = {
+      Status: note.status,
+      Lane: model.lanes.find(lane => lane.id === note.lane).label,
+      Position: model.columns.find(column => column.id === note.column).label,
+      Description: note.description || 'Not recorded',
+      'Owner / responsible party': note.owner || 'Not recorded',
+      'Evidence / source': note.evidence || 'Not recorded — do not infer validation'
+    };
+    Object.entries(fields).forEach(([key, value]) => dl.append(make('dt', key), make('dd', value)));
+    panel.append(dl, make('h3', 'Explicit relationships'));
+    const links = M.connections(model, selected);
+    if (!links.length) panel.append(make('p', 'No relationships recorded. Placement alone does not establish cause.'));
+    const list = make('ul');
+    links.forEach(link => {
+      const outgoing = link.from === selected;
+      const other = noteById(outgoing ? link.to : link.from);
+      const li = make('li');
+      li.append(make('span', `${link.id} · ${outgoing ? 'Outgoing →' : 'Incoming ←'} ${link.label}`));
+      const button = make('button', `${other.id} · ${other.title}`);
+      button.type = 'button';
+      button.addEventListener('click', () => select(other.id, true));
+      li.append(button);
+      if (link.condition) li.append(make('small', `Condition: ${link.condition}`));
+      list.append(li);
+    });
+    panel.append(list);
+  }
+
+  function renderBoard() {
+    const board = $('board');
+    const svg = $('links');
+    board.replaceChildren(svg);
+    positions = new Map();
+    buttons = new Map();
+    width = laneWidth + model.columns.length * colWidth;
+    model.columns.forEach((column, index) => {
+      const heading = make('div', column.label, 'column-title');
+      heading.style.left = `${laneWidth + index * colWidth}px`;
+      heading.style.width = `${colWidth}px`;
+      heading.title = column.label;
+      board.append(heading);
+    });
+    let y = 54;
+    model.lanes.forEach(lane => {
+      const cells = model.columns.map(column => model.notes.filter(note => note.lane === lane.id && note.column === column.id));
+      const laneHeight = Math.max(1, ...cells.map(cell => cell.length)) * 158 + 24;
+      const label = make('div', lane.label, 'lane-title');
+      Object.assign(label.style, {top: `${y}px`, height: `${laneHeight}px`});
+      const line = make('div', undefined, 'lane-line');
+      Object.assign(line.style, {top: `${y}px`, width: `${width - laneWidth}px`});
+      board.append(label, line);
+      cells.forEach((notes, columnIndex) => notes.forEach((note, index) => {
+        const x = laneWidth + columnIndex * colWidth + 24;
+        const top = y + 20 + index * 158;
+        positions.set(note.id, {x, y: top});
+        const button = make('button', undefined, 'note');
+        button.type = 'button';
+        button.dataset.type = note.type;
+        button.dataset.noteId = note.id;
+        button.setAttribute('aria-pressed', 'false');
+        button.setAttribute('aria-label', `${note.id}: ${M.types[note.type]}. ${note.title}. ${note.status}.`);
+        button.title = `${note.title}\n${M.types[note.type]} · ${note.status}`;
+        Object.assign(button.style, {left: `${x}px`, top: `${top}px`});
+        button.append(make('small', `${note.id} · ${M.types[note.type]}`), make('strong', note.title), make('span', note.status, 'status'));
+        button.addEventListener('click', () => select(note.id));
+        buttons.set(note.id, button);
+        board.append(button);
+      }));
+      y += laneHeight;
+    });
+    height = y + 16;
+    Object.assign(board.style, {width: `${width}px`, height: `${height}px`});
+    svg.setAttribute('width', width);
+    svg.setAttribute('height', height);
+    applyZoom();
+    applyFilters();
+  }
+
+  function renderLinks() {
+    const svg = $('links');
+    svg.replaceChildren();
+    const svgEl = (tag, attrs) => {
+      const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+      Object.entries(attrs).forEach(([key, value]) => el.setAttribute(key, value));
+      return el;
+    };
+    const defs = svgEl('defs', {});
+    const marker = svgEl('marker', {id: 'arrow', viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 6, markerHeight: 6, orient: 'auto-start-reverse'});
+    marker.append(svgEl('polygon', {points: '0,0 10,5 0,10', fill: '#3c666e'}));
+    defs.append(marker);
+    svg.append(defs);
+    model.links.filter(link => ($('all-links').checked || link.from === selected || link.to === selected) && match(noteById(link.from)) && match(noteById(link.to))).forEach(link => {
+      const from = positions.get(link.from), to = positions.get(link.to);
+      let d, tx, ty;
+      if (from.x === to.x) {
+        const down = to.y > from.y;
+        const sx = from.x + noteWidth / 2, ex = to.x + noteWidth / 2;
+        const sy = from.y + (down ? noteHeight : 0), ey = to.y + (down ? 0 : noteHeight);
+        if (Math.abs(to.y - from.y) <= 158) {
+          d = `M ${sx} ${sy} L ${ex} ${ey}`;
+          tx = sx + 6; ty = (sy + ey) / 2;
+        } else {
+          const bend = from.x + noteWidth + 12;
+          d = `M ${from.x + noteWidth} ${from.y + noteHeight / 2} C ${bend} ${from.y + noteHeight / 2}, ${bend} ${to.y + noteHeight / 2}, ${to.x + noteWidth} ${to.y + noteHeight / 2}`;
+          tx = bend; ty = (from.y + to.y + noteHeight) / 2;
+        }
+      } else {
+        const right = to.x > from.x;
+        const sx = from.x + (right ? noteWidth : 0), ex = to.x + (right ? 0 : noteWidth);
+        const sy = from.y + noteHeight / 2, ey = to.y + noteHeight / 2;
+        const mid = (sx + ex) / 2;
+        d = `M ${sx} ${sy} C ${mid} ${sy}, ${mid} ${ey}, ${ex} ${ey}`;
+        tx = mid; ty = (sy + ey) / 2 - 6;
+      }
+      const path = svgEl('path', {d, 'marker-end': 'url(#arrow)'});
+      const title = svgEl('title', {});
+      title.textContent = `${link.from} → ${link.to}: ${link.label}${link.condition ? ` (${link.condition})` : ''}`;
+      path.append(title);
+      const label = svgEl('text', {x: tx, y: ty});
+      label.textContent = link.label.length > 28 ? `${link.label.slice(0, 25)}…` : link.label;
+      svg.append(path, label);
+    });
+  }
+
+  function applyZoom() {
+    const scale = Number($('zoom').value);
+    $('board').style.transform = `scale(${scale})`;
+    Object.assign($('board-wrap').style, {width: `${width * scale}px`, height: `${height * scale}px`});
+  }
+  function applyFilters() {
+    let count = 0;
+    model.notes.forEach(note => {
+      const visible = match(note);
+      if (visible) count++;
+      buttons.get(note.id).classList.toggle('dimmed', !visible);
+    });
+    $('count').textContent = `${count} / ${model.notes.length} notes match`;
+    renderDetails();
+    renderLinks();
+  }
+  function reset() {
+    $('search').value = '';
+    $('type').value = '';
+    $('zoom').value = '1';
+    $('all-links').checked = false;
+    selected = null;
+    buttons.forEach(button => button.setAttribute('aria-pressed', 'false'));
+    applyZoom();
+    applyFilters();
+    $('viewport').scrollTo(0, 0);
+  }
+  function load(value) {
+    M.validate(value); // No state changes before validation succeeds.
+    model = value;
+    selected = null;
+    $('title').textContent = model.session.title;
+    document.title = `${model.session.title} · EventStorming`;
+    ['question', 'review', 'scope', 'participants'].forEach(key => { $(key).textContent = model.session[key]; });
+    $('session-tags').textContent = `${model.session.format} / ${model.session.behavior} behavior`;
+    renderBoard();
+    reset();
+  }
+  $('search').addEventListener('input', applyFilters);
+  $('type').addEventListener('change', applyFilters);
+  $('zoom').addEventListener('change', applyZoom);
+  $('all-links').addEventListener('change', renderLinks);
+  $('reset').addEventListener('click', reset);
+  $('sample').addEventListener('click', () => {
+    loadGeneration++;
+    load(EventStormingSample);
+    message('Loaded the hypothetical example. No stakeholder validation is implied.');
+  });
+  $('file').addEventListener('change', async event => {
+    const file = event.target.files[0];
+    if (!file) return;
+    const generation = ++loadGeneration;
+    try {
+      if (file.size > 2 * 1024 * 1024) throw new Error('File exceeds the 2 MiB limit.');
+      const text = await file.text();
+      if (generation !== loadGeneration) return;
+      load(JSON.parse(text));
+      message(`Loaded ${file.name}. Data stays in this browser tab.`);
+    } catch (error) {
+      if (generation === loadGeneration) message(`Could not load board: ${error.message} The previous board is unchanged.`, true);
+    } finally {
+      if (generation === loadGeneration) event.target.value = '';
+    }
+  });
+  $('export').addEventListener('click', () => {
+    const url = URL.createObjectURL(new Blob([JSON.stringify(model, null, 2) + '\n'], {type: 'application/json'}));
+    const anchor = make('a');
+    anchor.href = url;
+    anchor.download = 'event-storming-board.json';
+    document.body.append(anchor);
+    anchor.click();
+    anchor.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 10000);
+    message('Export requested. The JSON includes all notes, not just filter matches.');
+  });
+  load(EventStormingSample);
+})();

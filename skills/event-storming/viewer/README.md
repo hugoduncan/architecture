@@ -1,0 +1,86 @@
+# EventStorming board viewer
+
+Open [index.html](index.html) in a modern browser. No server, build, package
+installation, internet connection, or account is required. Keep the adjacent
+JavaScript and CSS files together when copying the viewer.
+
+On macOS, from the repository root:
+
+```sh
+open skills/event-storming/viewer/index.html
+```
+
+## Use
+
+- Start with the bundled, explicitly hypothetical order-handling example.
+- Scroll the board horizontally and vertically. Columns indicate earlier/later
+  positions; lanes separate perspectives or alternatives, not service boundaries.
+- Select a note to inspect its full title, status, evidence, owner, and explicit
+  incoming/outgoing relationships. Select a connected note in the detail panel
+  to navigate to it. Relationship conditions appear in that panel.
+- Search titles, IDs, descriptions, evidence, owners, statuses, and type names.
+  Combine search with a type filter. Nonmatching notes are dimmed to preserve
+  context; links are drawn only when both endpoints match.
+- Use zoom for a wider overview. “All matching links” shows every relationship
+  between matching notes; otherwise only the selected note's links are drawn.
+- Tab reaches controls and note buttons; Enter or Space selects a note. Focus the
+  board's scroll region and use arrow keys to scroll it.
+- **Open JSON** loads a local model. Invalid input leaves the previous board intact.
+  **Export JSON** downloads the complete model, regardless of current filters.
+  **Example board** replaces the displayed model with the bundled example.
+
+Files are read in the browser tab, not uploaded. There is no automatic saving,
+editing, collaboration, or persistence across reloads. Export a copy when needed.
+
+## Design
+
+See the [architectural design](../../../ramora/event-storming-viewer/INDEX.md)
+for purpose, constraints, decisions, state ownership, trust boundaries, trade-offs,
+and verification limits, using the repository's system-design model.
+
+## Create a board
+
+See [data-format.md](data-format.md) for the versioned JSON format. To obtain a
+full example JSON file, open the viewer and export its example board. The source
+example is [sample.js](sample.js); it is JavaScript, not an importable JSON file.
+
+When using the EventStorming skill, request a **viewer-compatible JSON board**
+alongside the report. Supply evidence and explicitly mark inferences; the viewer
+does not validate domain truth or turn an AI draft into stakeholder consensus.
+
+## Limits
+
+This is a read-only model viewer, not a sticky-note editor. It does not parse
+Markdown reports or connect to external whiteboard products. One board has one
+behavior (current or proposed); use separate files rather than mixing them.
+
+Layout follows declared column/lane order and note array order within each cell.
+Coordinates are not timestamps or proof of causation. Connections use their
+explicit labels; conditions and full labels remain available in the detail panel.
+Dense or long-range links can cross or overlap notes; select individual notes to
+reduce clutter. Aggregates are candidate notes, not nested consistency containers;
+bounded-context overlays are not implemented. No architecture boundary is inferred.
+
+The viewer requires a modern browser with local JavaScript enabled. Automated
+browser checks were run in Chrome; other browsers have not been verified.
+
+## Tests
+
+From the repository root, run dependency-free model tests:
+
+```sh
+node --test skills/event-storming/viewer/tests/model.test.cjs
+```
+
+An optional browser smoke test requires an existing Playwright installation and
+Google Chrome. It opens the actual `file://` page, checks controls, keyboard
+navigation, valid/invalid import, text safety, export round trip, mobile layout,
+and absence of network requests/browser script errors:
+
+```sh
+PLAYWRIGHT_MODULE=/absolute/path/to/playwright \
+  node skills/event-storming/viewer/tests/browser-smoke.cjs
+```
+
+Set `SCREENSHOT_PATH` to optionally save a desktop screenshot. Neither Playwright
+nor Node is required to use the viewer itself.

@@ -18,6 +18,13 @@ Read [method.md](method.md) for notation and modeling checks. Use
 [templates.md](templates.md) for records and an example. Read
 [sources.md](sources.md) for the Brandolini reference and source limits.
 
+For a local visual board, open [viewer/index.html](viewer/index.html) in a browser;
+see [viewer usage](viewer/README.md). It supports typed notes, lanes, explicit
+relationships, inspection, filtering, and JSON import/export without a server.
+When a viewer-compatible artifact is requested, use the
+[JSON format](viewer/data-format.md) alongside the report. The viewer does not
+replace domain review or infer causality from layout.
+
 ## Start with scope
 
 1. Identify the system-of-interest, business question, start and end points, and exclusions.
