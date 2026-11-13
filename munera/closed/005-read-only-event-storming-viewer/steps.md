@@ -182,3 +182,20 @@ verification. G5 was resolved by scoped user acceptance; see Slice 7.
       - Done: unrecoverable `commit` calls `clearSummary`, restoring the
         startup `document.title` and summary-field text. Assertion fails
         without the fix.
+
+## Implementation-review follow-up (4)
+
+- [ ] Clear the remaining board-derived workspace state when no board stays
+      accepted, through one reset path. The unrecoverable `commit` branch in
+      `viewer.js` clears a hand-picked set of elements and then calls
+      `clearSummary`. It skips `#count`, the filter/zoom controls, and the
+      history buttons. Probe (Chrome 157): load the sample, search "payment",
+      select E2, make `boardSummary` throw, then open another file. `#count`
+      still says "9 / 16 notes match", and `#search` still holds "payment",
+      though `view` was reset in `show`. Back and Reveal stay enabled. The
+      design calls for "no active board details or counts" (AC1). Move the
+      branch into one `clearBoard()` that resets `view` and reuses
+      `syncControls`/`syncHistory`. It should also clear `#count`, chips,
+      details, results, and the board, then call `clearSummary`. That way, new
+      board-derived UI can't be missed. Extend the `browser-lifecycle.cjs`
+      restoration-fails case to assert these.
