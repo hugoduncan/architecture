@@ -369,7 +369,7 @@ verification. G5 was resolved by scoped user acceptance; see Slice 7.
 
 ## Implementation-review follow-up (14)
 
-- [ ] Derive Up/Down board stepping from reading order. In `model.js`,
+- [x] Derive Up/Down board stepping from reading order. In `model.js`,
       `stepNote` handles ArrowUp/ArrowDown by filtering same-column
       candidates, sorting them by lane distance and then slot distance, and
       picking the top or bottom slot of the nearest lane with a `reduce`. This
@@ -383,3 +383,5 @@ verification. G5 was resolved by scoped user acceptance; see Slice 7.
       stepping comes from the same layout derivation as reviews (11)/(12). Keep
       the sort for Left/Right, which needs nearest-lane/slot distance. The
       existing `stepNote` model and fixture tests cover the behaviour.
+      - Done: Up/Down return the previous/next id in `ids` with the same
+        column (else `current`); Left/Right keep the distance sort.

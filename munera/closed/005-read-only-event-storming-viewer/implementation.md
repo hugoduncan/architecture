@@ -445,3 +445,10 @@ Closed as accepted for current use, not abandoned. Tasks 001–003 are unchanged
 ## 2026-11-13 — implementation-review (14)
 
 - Added 1 follow-up step. 36 model tests pass.
+
+## 2026-11-13 — implementation-review (14) follow-up
+
+- addressed 1 review step: `stepNote` Up/Down scan `ids` (reading order)
+  for the previous/next same-column id; vertical sort/reduce removed.
+  Old-vs-new probe over valid fixtures: 4,984 cases, no differences.
+- 36 model+fixture tests pass; all 7 browser suites pass on Chrome (file://).

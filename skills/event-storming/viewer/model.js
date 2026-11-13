@@ -216,23 +216,17 @@
     const candidates = ids.map(id => ({id, ...index.position.get(id)}));
     const here = candidates.find(n => n.id === current);
     if (!here) return key === 'ArrowUp' || key === 'ArrowLeft' ? ids.at(-1) : ids[0];
-    let pool;
     if (key === 'ArrowUp' || key === 'ArrowDown') {
-      const sign = key === 'ArrowDown' ? 1 : -1;
-      pool = candidates.filter(n => n.c === here.c && sign * ((n.l - here.l) || (n.s - here.s)) > 0)
-        .map(n => ({n, k: [Math.abs(n.l - here.l), Math.abs(n.s - here.s)]}));
-      pool.sort((a, b) => a.k[0] - b.k[0] || a.k[1] - b.k[1]);
-      // same-lane stack neighbours come first; otherwise nearest lane, top/bottom slot
-      if (pool.length && pool[0].k[0] > 0) {
-        const l = pool[0].n.l, inLane = pool.filter(p => p.n.l === l).map(p => p.n);
-        return (sign > 0 ? inLane.reduce((a, b) => (b.s < a.s ? b : a)) : inLane.reduce((a, b) => (b.s > a.s ? b : a))).id;
-      }
-    } else if (key === 'ArrowLeft' || key === 'ArrowRight') {
-      const sign = key === 'ArrowRight' ? 1 : -1;
-      pool = candidates.filter(n => sign * (n.c - here.c) > 0)
-        .map(n => ({n, k: [Math.abs(n.c - here.c), Math.abs(n.l - here.l), Math.abs(n.s - here.s)]}));
-      pool.sort((a, b) => a.k[0] - b.k[0] || a.k[1] - b.k[1] || a.k[2] - b.k[2]);
-    } else return current;
+      // ids are in reading order (columns × lanes × stack): the next/previous id in the same column
+      const at = ids.indexOf(current), sameColumn = id => index.position.get(id).c === here.c;
+      const next = key === 'ArrowDown' ? ids.slice(at + 1).find(sameColumn) : ids.slice(0, at).findLast(sameColumn);
+      return next ?? current;
+    }
+    if (key !== 'ArrowLeft' && key !== 'ArrowRight') return current;
+    const sign = key === 'ArrowRight' ? 1 : -1;
+    const pool = candidates.filter(n => sign * (n.c - here.c) > 0)
+      .map(n => ({n, k: [Math.abs(n.c - here.c), Math.abs(n.l - here.l), Math.abs(n.s - here.s)]}));
+    pool.sort((a, b) => a.k[0] - b.k[0] || a.k[1] - b.k[1] || a.k[2] - b.k[2]);
     return pool.length ? pool[0].n.id : current;
   }
   /* Board information for the summary header. `sourceReview` is the file's own
