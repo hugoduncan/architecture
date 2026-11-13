@@ -142,9 +142,9 @@ it never redirects replacements or records assessments. Unsupported syntax needs
 ## Remaining Implementation Gaps
 
 [Currency and mechanical-maintenance requirements](systura-protocol/evolution-requirements.md)
-require detectable dependency reassessment needs, including after Unknown resolution,
-and tooling or derivation for repeated bookkeeping. The current rules do not yet
-fully satisfy them. [Revision and assessment commands](systura-protocol/revision-tooling.md)
+require dependency reassessment, reconsideration of every Addresses relationship after
+requirement version changes, and automated bookkeeping. These requirements are not
+fully implemented. [Revision and assessment commands](systura-protocol/revision-tooling.md)
 now resolve compact references, identify pending/current versions, retain review
 events, and report dependency currency. General navigation syntax and semantic validation remain gaps. No graph authority is adopted.
 

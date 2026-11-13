@@ -70,6 +70,9 @@ D9	addresses	R0
 D9	addresses	R5
 D9	affects	Q1
 D9	affects	Q2
+R10	affects	Q2
+R10	related-to	R6
+R10	related-to	R7
 R2	affects	Q1
 R3	affects	Q1
 R3	related-to	R1

@@ -2,6 +2,19 @@
 
 ## Systura protocol and self-description
 
+[R10](../systura/systura/requirements/R10-identify-decisions-needing-reconsideration.md)
+now requires reconsideration of every explicit Addresses relationship whenever its
+requirement acquires a new version, including wording corrections and Unknown
+resolution. Record both endpoint versions and outcomes; missing review is unassessed.
+No Depends on assertion is necessary, and no validity, satisfaction, or transitive
+impact is inferred. Retired decisions remain visible; whether their outstanding
+reviews block a current-governance check is explicitly unresolved. The independent
+[protocol requirement](../systura-protocol/evolution-requirements/decision-reconsideration.md)
+contains the same obligations. This is requirements-only: current assessment tooling
+still handles Depends on only; no Addresses storage/tooling design is selected.
+Indexes regenerated: 89 relationships validate. R10 is recorded with its independent
+protocol counterpart; no assessments were made.
+
 Protocol: [systura.md](../systura.md) and `systura-protocol/`. Independent development
 representation: [systura/INDEX.md](../systura/INDEX.md). R5 requires independent
 completeness; neither representation takes precedence. Review both when rules change.

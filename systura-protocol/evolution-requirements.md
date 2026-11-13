@@ -47,6 +47,12 @@ For B depending on A and C depending on B:
   of identical text; historical references retain their intended targets.
 - An unrelated record change does not alone flag B.
 
+## Identify decisions needing reconsideration
+
+Every explicit Addresses relationship requires reconsideration after its requirement
+acquires a new version. See [the complete requirement and acceptance cases](evolution-requirements/decision-reconsideration.md).
+Current dependency assessment tooling does not implement these reviews.
+
 ## Minimize mechanical maintenance
 
 Authors must not repeat semantic changes as manual updates to mechanically

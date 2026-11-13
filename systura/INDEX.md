@@ -34,6 +34,12 @@ methods are defined; benefits remain unmeasured unless evidence states otherwise
 
 ## Evolution under evaluation
 
+[R10](systura/requirements/R10-identify-decisions-needing-reconsideration.md)
+requires reconsideration of every explicit Addresses relationship after a new
+requirement version, retaining reviewed endpoint versions and outcomes. No Depends
+on assertion is needed. Current assessment tooling does not implement these reviews;
+whether retired decisions' reviews block a current-governance check remains open.
+
 [R6](systura/requirements/R6-detect-outdated-information.md) requires detectable
 outdated information and dependency reassessment needs.
 [R7](systura/requirements/R7-minimize-mechanical-maintenance.md) requires eliminating

@@ -1,5 +1,6 @@
 R0	systura	Record System Develepmont as First Class Entities	systura/systura/requirements/R0-record-system-develepmont-as-first-class-entities.md
 R1	systura	Relevant Propositions are Discoverable	systura/systura/requirements/R1-relevant-propositions-are-discoverable.md
+R10	systura	Identify Decisions Needing Reconsideration	systura/systura/requirements/R10-identify-decisions-needing-reconsideration.md
 R2	systura	Sip Decision and Requirement Details	systura/systura/requirements/R2-sip-proposition-details.md
 R3	systura	Discover Incoming and Outgoing Relationships	systura/systura/requirements/R3-discover-incoming-and-outgoing-relationships.md
 R4	systura	Preserve Relationship Integrity	systura/systura/requirements/R4-preserve-relationship-integrity.md
