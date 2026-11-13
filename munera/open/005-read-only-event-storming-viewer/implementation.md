@@ -123,3 +123,9 @@ notes/checklist were preserved rather than reorganized. Staged and unstaged
   label and value, not just the `boardSummary` projection.
 - Documentation-only change; runtime tests were not run. Approval-like fixture
   verification remains implementation work, not evidence established here.
+
+## 2026-11-12 — plan-review: ambiguity re-review
+
+- No new actionable ambiguity review feedback after custom-field clarification
+  `118f2ac`; the prior finding is resolved in plan.md/steps.md. Source inspection
+  only; no runtime tests run. Plan, steps, and design-steps unchanged.
