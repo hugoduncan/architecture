@@ -335,7 +335,7 @@ verification. G5 was resolved by scoped user acceptance; see Slice 7.
 
 ## Implementation-review follow-up (12)
 
-- [ ] Derive reading order from the indexed cells and drop `orderedNotes`.
+- [x] Derive reading order from the indexed cells and drop `orderedNotes`.
       Review (11) left `orderedNotes` with one caller, `indexBoard`. It
       rebuilds the column and lane position maps that `indexBoard` has just
       built with `at` (its `pos` helper is the same as `at`). It then sorts the
@@ -346,3 +346,5 @@ verification. G5 was resolved by scoped user acceptance; see Slice 7.
       Build `order` that way, so reading order, board stacking, and keyboard
       stepping come from one layout derivation, then remove `orderedNotes`.
       The model reading-order test already checks the column/lane/file order.
+      - Done: `indexBoard` builds `order` as columns × lanes × `cells` stack;
+        `orderedNotes` removed.

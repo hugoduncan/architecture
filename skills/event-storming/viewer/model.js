@@ -76,17 +76,10 @@
     }
     return value;
   }
-  /* Reading order: column (time) order, then lane order, then file order. */
-  function orderedNotes(board) {
-    const pos = list => new Map(list.map((item, i) => [item.id, i]));
-    const col = pos(board.columns), lane = pos(board.lanes), file = pos(board.notes);
-    return [...board.notes].sort((a, b) => col.get(a.column) - col.get(b.column) ||
-      lane.get(a.lane) - lane.get(b.lane) || file.get(a.id) - file.get(b.id));
-  }
   /* Indexes are derived from an accepted board and never written back to it.
      Layout facts depend only on the board, so they are computed once here and shared by
      board rendering and keyboard stepping:
-     `order`: note ids in reading order;
+     `order`: note ids in reading order (column, then lane, then stack/file order), read from `cells`;
      `cells`: lane id → per-column arrays of notes in stack (file) order;
      `position`: note id → {c: column index, l: lane index, s: stack slot}. */
   function indexBoard(board) {
@@ -104,8 +97,9 @@
       cell.push(note);
     }
     cells.forEach(row => { row.forEach(Object.freeze); Object.freeze(row); });
+    const order = board.columns.flatMap((_, c) => board.lanes.flatMap(l => cells.get(l.id)[c])).map(note => note.id);
     return {notes: byId(board.notes), links: byId(board.links), lanes: byId(board.lanes), columns: byId(board.columns), incoming, outgoing,
-      order: Object.freeze(orderedNotes(board).map(note => note.id)), cells, position};
+      order: Object.freeze(order), cells, position};
   }
   /* Staged admission: parse, validate, copy, freeze and index before anything is accepted.
      Returns a result value; callers commit only {ok: true}. */
