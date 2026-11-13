@@ -352,3 +352,7 @@ Closed as accepted for current use, not abandoned. Tasks 001–003 are unchanged
   (`EventStormingModel.boardSummary`, `File.prototype.text`) instead of
   injecting state. An admitted board has no state that makes rendering fail,
   and adding a production seam would be a test-only code path.
+
+## 2026-11-13 — implementation-review (6)
+
+- Added 1 follow-up step; the test-review step is still open. 36 model tests pass, and the lifecycle and inspection browser suites pass on Chrome 157.

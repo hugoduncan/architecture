@@ -217,3 +217,15 @@ verification. G5 was resolved by scoped user acceptance; see Slice 7.
       Then drop the weaker duplicate render-fault block from
       `browser-inspection.cjs`, since the lifecycle suite covers both rows of the
       outcome table.
+
+## Implementation-review follow-up (6)
+
+- [ ] Remove test-only model API that duplicates the shared projection and
+      board index. `viewer.js` never calls `M.connections` (it scans
+      `model.links`, though `index.incoming`/`index.outgoing` back
+      `relationships`), `M.selectionOutsideFilters` (it duplicates
+      `projection().selectedOutsideFilters`), or `projection().dimmed`
+      (`applyFilters` uses `visible`). Only `model.test.cjs` uses them, partly to
+      cross-check the projection against itself. Drop them from `model.js` and
+      `api`. Rewrite the affected tests against `projection`/`relationships`,
+      so there is one derivation path for each fact.
