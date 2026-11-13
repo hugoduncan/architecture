@@ -41,6 +41,11 @@ and annotate completed items with test results, evidence paths, or commits.
         renderer throw) and asserts prior-board recovery/messages.
 - [ ] Preserve version-1/custom-field round trips, data-only rendering, local-file
       startup, and offline operation; test all affected paths.
+  - [x] Version-1/custom-field round trip: `M.serialize` (used by export) +
+        tests for custom fields at all levels, stable re-admission, and
+        filter-independent export. Model tests 14/14.
+  - [ ] Browser-verify data-only rendering, file:// startup, and offline
+        operation (blocked locally: no playwright).
 
 ## Inspection workspace — AC2, AC3
 

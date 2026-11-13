@@ -153,3 +153,28 @@ test('partial filter updates merge; all-links toggles independently of selection
   assert.equal(v.selected, null);
   assert.throws(() => M.transition(v, {type: 'bogus'}), /Unknown view action/);
 });
+
+test('version-1 custom fields at every level survive admission, export and re-admission', () => {
+  const input = copy();
+  input.custom = {top: [1, {deep: 'x'}]};
+  input.session.facilitatorNote = 'kept';
+  input.columns[0].extra = 'col';
+  input.lanes[0].extra = {lane: true};
+  input.notes[0].tags = ['a', 'b'];
+  input.links[0].weight = 0.5;
+  const first = M.admitValue(input);
+  const text = M.serialize(first.board);
+  assert.equal(text.endsWith('\n'), true);
+  assert.deepEqual(JSON.parse(text), input);
+  const second = M.admit(text);
+  assert.equal(second.ok, true);
+  assert.equal(M.serialize(second.board), text, 'export is stable across re-admission');
+});
+
+test('export includes every note regardless of view filters or selection', () => {
+  const {board} = M.admitValue(sample);
+  let v = M.transition(M.initialView(), {type: 'filter', filters: {query: 'provider terms'}});
+  v = M.transition(v, {type: 'select', id: 'E2'});
+  assert.equal(M.visibleNotes(board, v).length, 1);
+  assert.equal(JSON.parse(M.serialize(board)).notes.length, sample.notes.length);
+});

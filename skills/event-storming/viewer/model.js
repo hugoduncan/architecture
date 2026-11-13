@@ -101,6 +101,10 @@
   function admitValue(value) {
     return admit(JSON.stringify(value));
   }
+  /* Board-only export: the full accepted board (all notes, custom fields), independent of view state. */
+  function serialize(board) {
+    return JSON.stringify(board, null, 2) + '\n';
+  }
   /* View state: selection, filters, viewport and history. Pure transitions; boards are never mutated. */
   const emptyFilters = Object.freeze({query: '', type: ''});
   const initialView = () => Object.freeze({selected: null, filters: emptyFilters, zoom: 1,
@@ -136,7 +140,7 @@
     return Boolean(note) && !noteMatches(view, note);
   }
   const api = {types, statuses, maxBytes, validate, matches, connections, deepFreeze, indexBoard,
-    admit, admitValue, initialView, transition, visibleNotes, selectionOutsideFilters};
+    admit, admitValue, serialize, initialView, transition, visibleNotes, selectionOutsideFilters};
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.EventStormingModel = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

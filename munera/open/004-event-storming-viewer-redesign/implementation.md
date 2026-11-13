@@ -137,3 +137,11 @@ and trade-offs here without rewriting earlier entries.
   Recovery resets view (prior selection/filters are not restored) — acceptable
   for now; revisit if view restoration on fault becomes a requirement.
 - Not browser-run (no playwright); `node --check` + model tests 12/12.
+
+## 2026-11-12 — Slice 4: board-only export contract
+
+- `M.serialize(board)` = `JSON.stringify(board, null, 2) + '\n'`; viewer export
+  now calls it, so export is the full accepted board, never view-filtered.
+- Round trip holds for custom fields on root/session/columns/lanes/notes/links;
+  `serialize(admit(serialize(b)).board)` is byte-stable (key order preserved).
+- Data-only rendering/file:// startup/offline still need a browser run.

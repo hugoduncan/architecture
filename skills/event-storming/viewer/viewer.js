@@ -291,7 +291,7 @@
   });
   $('export').addEventListener('click', () => {
     if (!model) { message('No board is loaded; nothing to export.', true); return; }
-    const url = URL.createObjectURL(new Blob([JSON.stringify(model, null, 2) + '\n'], {type: 'application/json'}));
+    const url = URL.createObjectURL(new Blob([M.serialize(model)], {type: 'application/json'}));
     const anchor = make('a');
     anchor.href = url;
     anchor.download = 'event-storming-board.json';
