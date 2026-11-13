@@ -344,3 +344,11 @@ Closed as accepted for current use, not abandoned. Tasks 001–003 are unchanged
 ## 2026-11-13 — implementation-review (5)
 
 - No new actionable findings. 36 model tests pass; lifecycle, export, boundary, and smoke browser suites pass on Chrome 157.
+
+## 2026-11-13 — test review
+
+- Added 1 follow-up step. Model tests (36) and the lifecycle and synchronized suites pass on Chrome 157.
+- Non-compliance left as is: the render-fault and slow-read tests stub behaviour
+  (`EventStormingModel.boardSummary`, `File.prototype.text`) instead of
+  injecting state. An admitted board has no state that makes rendering fail,
+  and adding a production seam would be a test-only code path.

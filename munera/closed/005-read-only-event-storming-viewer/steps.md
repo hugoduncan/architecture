@@ -202,3 +202,18 @@ verification. G5 was resolved by scoped user acceptance; see Slice 7.
       - Done: unrecoverable `commit` calls one `clearBoard()` (resets `view`,
         zoom, `syncControls`/`syncHistory`, `#count`, chips, details, results,
         board, summary, workspace). New assertions fail without the fix.
+
+## Test review follow-up
+
+- [ ] Cover the example-replacement renderer-failure restore. The design's
+      outcome table applies to "file and example replacement", but tests only
+      exercise an example render fault with no prior board
+      (`browser-inspection.cjs`, `#start-sample` after reload). The
+      previous-board-restored row goes through `loadSample` → `commit` →
+      `renderFault`, and no test covers it. In `browser-lifecycle.cjs`, accept a
+      non-sample board, make the sample fail to render, and click `#sample`.
+      Assert the previous board stays shown (title, notes, counts), the message
+      says the previous board is shown unchanged, and export returns that board.
+      Then drop the weaker duplicate render-fault block from
+      `browser-inspection.cjs`, since the lifecycle suite covers both rows of the
+      outcome table.
