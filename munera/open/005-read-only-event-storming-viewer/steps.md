@@ -1,19 +1,95 @@
 # Execution checklist
 
-This is a new scope assessment, not a copy of task 004's completed steps. Existing
-implementation and historical tests may satisfy items after verification.
+This is a new-scope assessment, not a copy of task 004's completed steps.
+Existing implementation and historical tests may satisfy items after
+verification. G5 gates formal acceptance (AC7) only, not engineering work.
 
-- [ ] Assess current implementation against AC1–AC7; record demonstrated gaps and reusable evidence.
-- [ ] Verify immutable board values and source qualification; confirm no approval UI, records, status computation, or review-package behavior (AC4).
-- [ ] Verify startup, staged admission, overlapping reads, renderer recovery, and local data-only operation (AC1/AC6).
-- [ ] Verify synchronized results/board/inspector, full text/relationships, counts, and context preservation (AC2).
-- [ ] Verify orientation, viewport/history/reset behavior, keyboard focus, and narrow-screen access; fix demonstrated gaps (AC3).
-- [ ] Verify complete version-1/custom-field round trips, filter-independent export, honest download notices, and ephemeral-state lifecycle (AC5).
-- [ ] Run model/browser regressions; record environments, failures, and unsupported coverage.
-- [ ] Gather concrete failed user tasks and agree G5 targets, workloads, and supported accessibility/browser environments.
-- [ ] Collect or reassess U1–U6 evidence against agreed criteria; include representative-user review and dense-workload measurements (AC7).
-- [ ] Synchronize usage, architecture, contracts, requirement/evidence references, and working state with verified behavior.
-- [ ] Review traceability and obtain human acceptance; close only after obligations are met or explicitly renegotiated.
+## Slice 1: Assessment and boundary audit
 
-G5 gates formal acceptance, not independent engineering. There are no approval
-policy, review-contract, approval-study, or view-persistence decision blockers.
+- [ ] Read the current viewer code, contracts, read-only design docs
+      (design.md, R1–R8, inspection, state-boundaries, validation), and task
+      004 evidence; map each of AC1–AC7 to existing behavior/tests and record
+      concrete gaps and reusable evidence in implementation.md.
+- [ ] Inspect for residual approval UI, actions, records, status computation,
+      withdrawal/replacement, or review-package paths; remove any found and
+      record the audit result (AC4).
+- [ ] Verify accepted board values and source metadata are immutable; confirm
+      approval-like custom fields render as uninterpreted source data and
+      `session.review` is shown qualified as author text (AC4).
+
+## Slice 2: Load lifecycle and recovery
+
+- [ ] Verify distinct start/example/loading/empty/error states with empty and
+      malformed fixtures (AC1).
+- [ ] Verify structural/schema and explicit-reference admission checks reject
+      invalid boards without replacing the accepted board, including types,
+      enumerations, limits, collection-local unique IDs, references, and
+      self-link rejection (AC1, AC6).
+- [ ] Verify overlapping/stale read ordering: a stale read never replaces a
+      later accepted board (AC1).
+- [ ] Implement and test the renderer-failure outcome table: previous board
+      restored → it remains accepted with board/list/inspector/counts
+      referring to it and export available; restoration fails or no previous
+      board → no accepted board, unavailable/start state with Open board and
+      Explore example retry paths, export disabled (AC1, AC5).
+- [ ] Verify local `file://` startup, offline operation, and data-only
+      rendering with injection/unsafe fixtures; confirm no network access and
+      no new runtime dependencies (AC6).
+
+## Slice 3: Synchronized inspection
+
+- [ ] Verify board/list/inspector views and counts agree on selection and
+      filter state across shared projections (AC2).
+- [ ] Verify full text, conditions, alternatives, evidence, and hidden link
+      endpoints remain reachable without content mutation or causal inference,
+      using long-text, branching, repeated, and dense fixtures (AC2).
+- [ ] Verify search and type/evidence filters change presentation only and
+      never board content (AC2, AC4).
+
+## Slice 4: Orientation and access
+
+- [ ] Verify orientation, navigation history, and fit/zoom/reveal controls;
+      confirm independent resets preserve unrelated context (AC3).
+- [ ] Verify keyboard paths reach equivalent detail: focus order, selection,
+      inspector access, and history navigation (AC3).
+- [ ] Verify narrow-screen reflow reaches equivalent detail without content
+      loss (AC3).
+- [ ] Fix demonstrated gaps from slices 3–4 incrementally with focused tests;
+      record each fix in implementation.md.
+
+## Slice 5: Export and state lifecycle
+
+- [ ] Verify export produces the complete unchanged parsed version-1 board,
+      including custom fields and filtered-out notes, independent of active
+      filters/selection (AC5).
+- [ ] Verify export uses the accepted board at command handling, including
+      while a file read is pending, and never a failed replacement candidate
+      (AC5).
+- [ ] Verify download and reload notices state that export does not imply
+      verified saving and that board/view state does not persist across
+      reloads (AC5).
+
+## Slice 6: Regression and environment evidence
+
+- [ ] Run model-level test suites; record results in implementation.md.
+- [ ] Run actual `file://` browser regressions across available browsers;
+      record versions, fixtures, script/network errors, and unsupported
+      environments (AC6, AC7 input).
+
+## Slice 7: Acceptance evidence and handoff
+
+- [ ] Gather concrete failed user tasks and agree G5 criteria with the user:
+      supported browsers/accessibility environments, representative workloads,
+      study coverage, and usability/performance targets.
+- [ ] Reassess task 004 evidence against the new scope and agreed criteria;
+      reuse only applicable results and rerun affected checks.
+- [ ] Collect missing U1–U6 evidence, including representative-user and
+      accessibility trials and dense-workload measurements; report failures,
+      assistance, and limitations without claiming comprehension from DOM
+      assertions (AC7).
+- [ ] Synchronize viewer README, data-format, architecture/contract docs, and
+      mementum working state with verified behavior, distinguishing intended
+      from verified behavior (AC7).
+- [ ] Review AC1–AC7 traceability, annotate steps with evidence, and request
+      human acceptance; close only after obligations are met or explicitly
+      renegotiated.

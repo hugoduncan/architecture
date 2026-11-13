@@ -1,52 +1,70 @@
-# Implementation approach
+# Implementation plan
 
-Follow [design.md](design.md). This plan precedes execution under the new scope;
-existing inspection implementation is input, not proof of completion.
+Follow [design.md](design.md). This plan precedes execution under the new S7
+read-only scope; the existing inspection implementation at
+`skills/event-storming/viewer/` is input, not proof of completion. Task 004's
+implementation record is historical evidence only.
 
-## Assess before changing
+## Approach
 
-Read the current code, contracts, read-only design, and task 004 evidence. Map each
-AC to existing behavior/tests and record concrete gaps. Inspect for residual approval
-UI or semantics; do not invent an approval subsystem just to remove it. Keep the
-board model, ephemeral view controller, shared projections, and staged file adapter
-as the only state responsibilities. No review model is required.
+Assess-then-fix, not rebuild. Map each AC1–AC7 to current behavior/tests, record
+concrete gaps, fix demonstrated gaps incrementally with focused tests, then
+gather acceptance evidence against agreed G5 criteria.
 
-## Complete independent inspection work
+Key decisions:
 
-Exercise deliberate startup, results, shared selection, full detail and relationships,
-history, viewport controls, reset independence, keyboard access, and narrow-screen
-navigation with empty, long-text, branching, repeated, dense, malformed, and unsafe
-fixtures. Fix demonstrated gaps incrementally with focused tests. Preserve immutable
-values, structural/reference checks, latest-read ordering, renderer recovery, and
-full custom-field export. Clarify source-review labels and reload/download notices.
-No cross-reload persistence is planned.
-
-## Verify the read-only boundary
-
-Check navigation never changes board content; approval-like imported fields remain
-uninterpreted. Confirm no approval actions, computed status, records, or review
-package paths exist. Run model and actual `file://` browser regressions. Record
-versions, fixtures, script/network errors, and unsupported environments. No new
-runtime dependencies are needed; optional browser tooling stays outside the app.
-
-## Gather acceptance evidence
-
-Agree G5 targets/support coverage and gather concrete failed tasks. Reuse historical
-results only when they test the current scope and agreed conditions. Run missing
-U1–U6 checks, including representative-user/accessibility trials and dense-workload
-measurements; report failures, assistance, and limitations. Do not claim stakeholder
-comprehension from DOM assertions.
-
-## Handoff
-
-Update usage, architecture, format/evidence references, and working state to match
-verified behavior. Append dated discoveries to implementation.md and annotate
-steps with evidence. Request human review; keep missing acceptance evidence visible.
+- Keep the board model, ephemeral view controller, shared projections, and
+  staged file adapter as the only state responsibilities. No review model.
+- Inspect for residual approval UI or semantics; remove what exists, but do not
+  invent an approval subsystem just to remove it. Approval-like custom fields
+  stay as uninterpreted source data.
+- Implement the renderer-failure outcome table from design.md exactly: previous
+  board restored → it remains accepted and exportable; restoration fails or no
+  previous board → no accepted board, unavailable/start state, export disabled.
+  A failed replacement candidate is never the export source; export uses the
+  accepted board at command handling.
+- Exercise inspection flows with empty, long-text, branching, repeated, dense,
+  malformed, and unsafe fixtures.
+- Preserve immutable accepted values, structural/reference admission checks,
+  latest-read ordering, full custom-field export, `file://` startup, offline
+  data-only operation, and no new runtime dependencies.
+- Reuse task 004 evidence only when it tests the current scope under agreed
+  conditions; rerun affected checks; automated smoke tests alone do not
+  establish usability improvement (AC7).
 
 ## Risks
 
-Synchronized views can disagree unless selectors/state are shared. Focus and history
-restoration need browser evidence. Dense graphs can be structurally correct but
-unusable. Source claims may be mistaken for endorsement despite labels. Downloads
-cannot establish durable storage. The removal of approval reduces lifecycle
-complexity but does not resolve these usability and environment risks.
+- Synchronized board/list/inspector views can disagree unless selectors and
+  state are shared through common projections.
+- Focus, history, and reflow behavior need actual `file://` browser evidence;
+  model-only tests are insufficient for AC3.
+- Dense graphs can be structurally correct but unusable; usability failures may
+  surface only under representative workloads.
+- Source review/evidence claims may be mistaken for endorsement despite
+  qualification labels (AC4).
+- Downloads cannot establish durable storage; export wording must stay honest
+  (AC5).
+- G5 criteria (browsers, accessibility environments, workloads, targets) are
+  not yet agreed; AC7 is blocked on that agreement, though engineering and
+  exploratory checks can proceed.
+- Representative-user and accessibility trial availability is uncertain;
+  missing evidence must stay visible rather than be papered over.
+
+## Slice order
+
+1. **Assessment and boundary audit** — map ACs to current behavior/tests,
+   record gaps, verify the read-only boundary and absence of approval
+   capabilities (AC4).
+2. **Load lifecycle and recovery** — startup/example/loading/empty/error
+   states, staged admission, stale-read ordering, renderer-failure outcomes
+   (AC1, AC6).
+3. **Synchronized inspection** — board/list/inspector/counts agreement, full
+   text/relationship reachability, filters and search (AC2).
+4. **Orientation and access** — history, fit/zoom/reveal, independent resets,
+   keyboard and narrow-screen paths (AC3).
+5. **Export and state lifecycle** — complete filter-independent round trips,
+   honest download/reload notices, recovery export availability (AC5).
+6. **Regression and environment evidence** — model and real-browser `file://`
+   regressions, recorded environments and failures (AC6, AC7 input).
+7. **Acceptance evidence and handoff** — agree G5 criteria, run U1–U6 checks,
+   synchronize documentation, request human review (AC7).
