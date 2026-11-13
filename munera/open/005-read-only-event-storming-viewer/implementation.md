@@ -76,3 +76,8 @@ notes/checklist were preserved rather than reorganized. Staged and unstaged
 
 - No new ambiguity review feedback after recovery clarification `3543ee9`;
   the prior recovery finding is resolved. Frozen scope unchanged.
+
+## 2026-11-12 — design-review: inconsistency re-review
+
+- No new inconsistency review feedback after recovery clarification `3543ee9`;
+  task and linked recovery contracts agree with CO1/CO2. Frozen scope unchanged.
