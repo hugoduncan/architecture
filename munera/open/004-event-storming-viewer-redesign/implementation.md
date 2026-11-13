@@ -125,3 +125,15 @@ and trade-offs here without rewriting earlier entries.
   Still not browser-run (no playwright); verified by `node --check` + model tests.
 - `reset` still resets everything at once (`initialView`); separate filter vs
   viewport reset UI belongs to the inspection-workspace step.
+
+## 2026-11-12 — Slice 3: renderer-fault recovery
+
+- viewer.js: `show(admitted)` does the DOM swap; `commit` wraps it, tracks
+  `accepted` (last board that rendered fully). On throw: re-`show(accepted)` and
+  rethrow `Error("The board could not be displayed (...)")`; if no prior board or
+  re-render also fails, clears board/details, sets `model` undefined and
+  `error.unrecoverable = true`. `renderFault` maps to honest messages.
+- With `model` undefined: `update` skips rendering, `reset` no-ops, export refuses.
+  Recovery resets view (prior selection/filters are not restored) — acceptable
+  for now; revisit if view restoration on fault becomes a requirement.
+- Not browser-run (no playwright); `node --check` + model tests 12/12.

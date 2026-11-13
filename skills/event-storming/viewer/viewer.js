@@ -207,6 +207,7 @@
     $('all-links').checked = view.allLinks;
   }
   function reset() {
+    if (!model) return;
     view = M.initialView();
     syncControls();
     buttons.forEach(button => button.setAttribute('aria-pressed', 'false'));
@@ -214,8 +215,7 @@
     applyFilters();
     $('viewport').scrollTo(0, 0);
   }
-  /* Commit an admitted board; admission failures never reach this point. */
-  function commit(admitted) {
+  function show(admitted) {
     model = admitted.board;
     index = admitted.index;
     view = M.initialView();
@@ -226,7 +226,38 @@
     renderBoard();
     reset();
   }
-  const update = (action, render) => { view = M.transition(view, action); render(); };
+  /* Commit an admitted board; admission failures never reach this point.
+     If rendering the new board throws, re-render the previously accepted board
+     (and its reset view) and rethrow so the caller reports the failure.
+     If even that fails, the workspace is cleared and marked unavailable. */
+  let accepted = null;
+  function commit(admitted) {
+    try {
+      show(admitted);
+      accepted = admitted;
+    } catch (error) {
+      const fault = new Error(`The board could not be displayed (${error.message}).`);
+      try {
+        if (!accepted) throw error;
+        show(accepted);
+      } catch (_) {
+        model = undefined; index = undefined; accepted = null;
+        const svg = $('links');
+        svg.replaceChildren();
+        $('board').replaceChildren(svg);
+        buttons = new Map();
+        $('details').replaceChildren();
+        fault.unrecoverable = true;
+      }
+      throw fault;
+    }
+  }
+  function renderFault(error) {
+    message(error.unrecoverable
+      ? `${error.message} No board is shown; open a board file or explore the example to continue.`
+      : `${error.message} The previous board is shown unchanged.`, true);
+  }
+  const update = (action, render) => { view = M.transition(view, action); if (model) render(); };
   $('search').addEventListener('input', e => update({type: 'filter', filters: {query: e.target.value}}, applyFilters));
   $('type').addEventListener('change', e => update({type: 'filter', filters: {type: e.target.value}}, applyFilters));
   $('zoom').addEventListener('change', e => update({type: 'zoom', zoom: Number(e.target.value)}, applyZoom));
@@ -234,8 +265,10 @@
   $('reset').addEventListener('click', reset);
   $('sample').addEventListener('click', () => {
     loadGeneration++;
-    commit(M.admitValue(EventStormingSample));
-    message('Loaded the hypothetical example. No stakeholder validation is implied.');
+    try {
+      commit(M.admitValue(EventStormingSample));
+      message('Loaded the hypothetical example. No stakeholder validation is implied.');
+    } catch (error) { renderFault(error); }
   });
   $('file').addEventListener('change', async event => {
     const file = event.target.files[0];
@@ -249,12 +282,15 @@
       commit(admitted);
       message(`Loaded ${file.name}. Data stays in this browser tab.`);
     } catch (error) {
-      if (generation === loadGeneration) message(`Could not load board: ${error.message} The previous board is unchanged.`, true);
+      if (generation !== loadGeneration) return;
+      if (error.unrecoverable) renderFault(error);
+      else message(`Could not load board: ${error.message} The previous board is unchanged.`, true);
     } finally {
       if (generation === loadGeneration) event.target.value = '';
     }
   });
   $('export').addEventListener('click', () => {
+    if (!model) { message('No board is loaded; nothing to export.', true); return; }
     const url = URL.createObjectURL(new Blob([JSON.stringify(model, null, 2) + '\n'], {type: 'application/json'}));
     const anchor = make('a');
     anchor.href = url;
@@ -265,5 +301,5 @@
     setTimeout(() => URL.revokeObjectURL(url), 10000);
     message('Export requested. The JSON includes all notes, not just filter matches.');
   });
-  commit(M.admitValue(EventStormingSample));
+  try { commit(M.admitValue(EventStormingSample)); } catch (error) { renderFault(error); }
 })();

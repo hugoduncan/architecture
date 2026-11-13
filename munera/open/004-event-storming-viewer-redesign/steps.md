@@ -32,10 +32,13 @@ and annotate completed items with test results, evidence paths, or commits.
   - [x] Route remaining DOM-read filter/zoom/all-links state in `viewer.js`
         through `view`. Controls now dispatch transitions; `syncControls`
         reflects view → DOM. Model tests 12/12; viewer.js syntax-checked only.
-- [ ] Stage imports, preserve prior accepted state on rejection, ignore obsolete
+- [x] Stage imports, preserve prior accepted state on rejection, ignore obsolete
       read results, and define honest renderer-fault recovery/fallback behavior.
-      Staging/rejection/obsolete-read done via `M.admit`; renderer-fault
-      recovery (exception inside `commit` after state swap) still open.
+      Staging/rejection/obsolete-read via `M.admit`; renderer faults in
+      `commit` re-render the last accepted board or clear to an honest
+      "no board" state. Syntax-checked only; needs browser fault test.
+  - [ ] Add a browser regression that forces a render fault (e.g. stubbed
+        renderer throw) and asserts prior-board recovery/messages.
 - [ ] Preserve version-1/custom-field round trips, data-only rendering, local-file
       startup, and offline operation; test all affected paths.
 
