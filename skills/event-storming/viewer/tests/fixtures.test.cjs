@@ -22,7 +22,7 @@ test('valid fixtures admit, round-trip, and support every selector', () => {
     const {board, index} = result;
     assert.equal(M.serialize(board), source, `${name} export is byte-stable`);
     const view = M.initialView();
-    const ids = M.results(board, view).map(n => n.id);
+    const ids = M.projection(board, index, view).results;
     assert.equal(ids.length, board.notes.length, name);
     assert.equal(M.boardSummary(board).title, board.session.title);
     for (const id of ids) {
@@ -36,8 +36,8 @@ test('valid fixtures admit, round-trip, and support every selector', () => {
 });
 
 test('empty fixture yields no results and undefined steps', () => {
-  const {board} = M.admit(read('empty'));
-  assert.deepEqual(M.results(board, M.initialView()), []);
+  const {board, index} = M.admit(read('empty'));
+  assert.deepEqual(M.projection(board, index, M.initialView()).results, []);
   assert.equal(M.stepResult([], null, 'ArrowDown'), undefined);
   assert.equal(M.stepNote(board, [], null, 'ArrowDown'), undefined);
 });
@@ -53,7 +53,7 @@ test('branching fixture exposes every alternative with its condition', () => {
 test('repeated fixture keeps same-titled occurrences distinct and finds all by search', () => {
   const {board, index} = M.admit(read('repeated'));
   const view = M.transition(M.initialView(), {type: 'filter', filters: {query: 'payment requested'}});
-  assert.deepEqual(M.results(board, view).map(n => n.id), ['E1', 'E2', 'E3']);
+  assert.deepEqual(M.projection(board, index, view).results, ['E1', 'E2', 'E3']);
 });
 
 test('unsafe fixture text stays inert data with prototype-like ids', () => {

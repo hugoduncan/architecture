@@ -293,7 +293,7 @@ verification. G5 was resolved by scoped user acceptance; see Slice 7.
 
 ## Implementation-review follow-up (10)
 
-- [ ] Use the shared projection for keyboard stepping, and derive its result
+- [x] Use the shared projection for keyboard stepping, and derive its result
       order once. The results-list and board `keydown` handlers in `viewer.js`
       call `M.results(model, view)`. That is a second derivation of the list
       that `projection().results` renders, which the projection comment says
@@ -305,3 +305,7 @@ verification. G5 was resolved by scoped user acceptance; see Slice 7.
       with `visible`. Have both handlers use `M.projection(model, index,
       view).results`. Then `results`/`orderedNotes` can leave `api`; rewrite
       `model.test.cjs`/`fixtures.test.cjs` callers against `projection`.
+      - Done: reading order computed once at admission (`index.order`);
+        `projection().results` filters it by `visible`; both keydown handlers
+        use `M.projection(...).results`; `results`/`orderedNotes` dropped from
+        `api`; tests rewritten against `projection`.

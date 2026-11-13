@@ -398,3 +398,13 @@ Closed as accepted for current use, not abandoned. Tasks 001–003 are unchanged
 ## 2026-11-13 — implementation-review (10)
 
 - Added 1 follow-up step. 36 model tests pass; orientation, synchronized, and inspection browser suites pass on Chrome 157.
+
+## 2026-11-13 — implementation-review (10) follow-up
+
+- addressed 1 review step: reading order computed once at admission
+  (`index.order`), and `projection().results` filters it by `visible`. Keyboard
+  handlers now use the shared projection. `results`/`orderedNotes` removed from
+  the model `api`. Tests rewritten against `projection`. The tautological
+  order cross-check is now a set-equality check; the reading-order test checks
+  the column/lane/file order directly.
+- 36 model+fixture tests pass; all 7 browser suites pass on Chrome (file://).

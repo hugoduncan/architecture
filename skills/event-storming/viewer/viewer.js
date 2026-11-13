@@ -406,7 +406,7 @@
   /* Arrow/Home/End in the results list move the shared selection and keep focus in the list. */
   $('results').addEventListener('keydown', event => {
     if (!model || !['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) return;
-    const ids = M.results(model, view).map(note => note.id);
+    const ids = M.projection(model, index, view).results;
     const next = M.stepResult(ids, view.selected, event.key);
     if (next === undefined) return;
     event.preventDefault();
@@ -417,7 +417,7 @@
   $('board').addEventListener('keydown', event => {
     const from = event.target.closest?.('button.note');
     if (!model || !from || !['ArrowDown', 'ArrowUp', 'ArrowLeft', 'ArrowRight'].includes(event.key)) return;
-    const ids = M.results(model, view).map(note => note.id);
+    const ids = M.projection(model, index, view).results;
     const next = M.stepNote(model, ids, from.dataset.noteId, event.key);
     if (next === undefined) return;
     event.preventDefault();

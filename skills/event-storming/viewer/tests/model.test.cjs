@@ -187,21 +187,25 @@ test('export includes every note regardless of view filters or selection', () =>
 test('results are in column, lane, then file order and respect all filters', () => {
   const input = copy();
   input.notes = [...input.notes].reverse();
-  const {board} = M.admitValue(input);
+  const {board, index} = M.admitValue(input);
+  const results = view => M.projection(board, index, view).results.map(id => index.notes.get(id));
   const col = new Map(board.columns.map((c, i) => [c.id, i]));
   const lane = new Map(board.lanes.map((l, i) => [l.id, i]));
-  const ordered = M.orderedNotes(board);
+  const file = new Map(board.notes.map((n, i) => [n.id, i]));
+  const ordered = results(M.initialView());
   assert.equal(ordered.length, board.notes.length);
   for (let i = 1; i < ordered.length; i++) {
     const [a, b] = [ordered[i - 1], ordered[i]];
-    const d = col.get(a.column) - col.get(b.column) || lane.get(a.lane) - lane.get(b.lane);
-    assert.ok(d <= 0, `${a.id} before ${b.id}`);
+    const d = col.get(a.column) - col.get(b.column) || lane.get(a.lane) - lane.get(b.lane) ||
+      file.get(a.id) - file.get(b.id);
+    assert.ok(d < 0, `${a.id} before ${b.id}`);
   }
   const status = board.notes[0].status;
   const v = M.transition(M.initialView(), {type: 'filter', filters: {status}});
-  const hits = M.results(board, v);
+  const hits = results(v);
   assert.ok(hits.length > 0);
   assert.ok(hits.every(n => n.status === status));
+  assert.deepEqual(hits, ordered.filter(n => n.status === status), 'filtering keeps reading order');
   assert.equal(hits.length, board.notes.filter(n => n.status === status).length);
 });
 
@@ -223,7 +227,7 @@ test('zero results keep the selection and report it as outside filters', () => {
   const {board, index} = M.admitValue(sample);
   let v = M.transition(M.initialView(), {type: 'select', id: board.notes[0].id});
   v = M.transition(v, {type: 'filter', filters: {query: 'zzz-no-such-text'}});
-  assert.equal(M.results(board, v).length, 0);
+  assert.equal(M.projection(board, index, v).results.length, 0);
   assert.equal(v.selected, board.notes[0].id);
   assert.equal(M.projection(board, index, v).selectedOutsideFilters, true);
 });
@@ -307,7 +311,8 @@ test('stepNote moves spatially between visible board notes', () => {
   assert.equal(step('A1', 'ArrowRight', ids.filter(id => id !== 'P1')), 'C2', 'skips filtered notes');
   assert.equal(step('A1', 'x'), 'A1');
   assert.equal(step(undefined, 'ArrowRight'), 'A1', 'no selection → first in reading order');
-  assert.equal(step(undefined, 'ArrowUp'), M.orderedNotes(sample).at(-1).id);
+  const {board, index} = M.admitValue(sample);
+  assert.equal(step(undefined, 'ArrowUp'), M.projection(board, index, M.initialView()).results.at(-1));
   assert.equal(step('A1', 'ArrowDown', []), undefined);
 });
 
@@ -333,8 +338,7 @@ test('projection keeps board, results list and inspector consistent across view 
   }
   for (const view of views) {
     const p = M.projection(board, index, view);
-    const ordered = M.orderedNotes(board).map(n => n.id).filter(id => p.visible.has(id));
-    assert.deepEqual(p.results, ordered, 'results = visible notes in reading order');
+    assert.deepEqual([...p.results].sort(), [...p.visible].sort(), 'results = visible notes (order tested separately)');
     assert.equal(p.count.matching, p.visible.size);
     assert.equal(p.count.total, board.notes.length);
     assert.deepEqual([...p.visible].sort(), board.notes.filter(n => M.matches(n, view.filters.query, view.filters.type, view.filters.status)).map(n => n.id).sort());

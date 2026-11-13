@@ -76,13 +76,22 @@
     }
     return value;
   }
-  /* Indexes are derived from an accepted board and never written back to it. */
+  /* Reading order: column (time) order, then lane order, then file order. */
+  function orderedNotes(board) {
+    const pos = list => new Map(list.map((item, i) => [item.id, i]));
+    const col = pos(board.columns), lane = pos(board.lanes), file = pos(board.notes);
+    return [...board.notes].sort((a, b) => col.get(a.column) - col.get(b.column) ||
+      lane.get(a.lane) - lane.get(b.lane) || file.get(a.id) - file.get(b.id));
+  }
+  /* Indexes are derived from an accepted board and never written back to it.
+     `order` (note ids in reading order) depends only on the board, so it is computed once here. */
   function indexBoard(board) {
     const byId = list => new Map(list.map(item => [item.id, item]));
     const incoming = new Map(board.notes.map(note => [note.id, []]));
     const outgoing = new Map(board.notes.map(note => [note.id, []]));
     board.links.forEach(link => { outgoing.get(link.from).push(link); incoming.get(link.to).push(link); });
-    return {notes: byId(board.notes), links: byId(board.links), lanes: byId(board.lanes), columns: byId(board.columns), incoming, outgoing};
+    return {notes: byId(board.notes), links: byId(board.links), lanes: byId(board.lanes), columns: byId(board.columns), incoming, outgoing,
+      order: Object.freeze(orderedNotes(board).map(note => note.id))};
   }
   /* Staged admission: parse, validate, copy, freeze and index before anything is accepted.
      Returns a result value; callers commit only {ok: true}. */
@@ -158,19 +167,6 @@
     return r > scroll.left && l < scroll.left + viewport.width && b > scroll.top && t < scroll.top + viewport.height;
   }
   const noteMatches = (view, note) => matches(note, view.filters.query, view.filters.type, view.filters.status || '');
-  function visibleNotes(board, view) {
-    return board.notes.filter(note => noteMatches(view, note));
-  }
-  /* Reading order: column (time) order, then lane order, then file order. */
-  function orderedNotes(board) {
-    const pos = list => new Map(list.map((item, i) => [item.id, i]));
-    const col = pos(board.columns), lane = pos(board.lanes), file = pos(board.notes);
-    return [...board.notes].sort((a, b) => col.get(a.column) - col.get(b.column) ||
-      lane.get(a.lane) - lane.get(b.lane) || file.get(a.id) - file.get(b.id));
-  }
-  function results(board, view) {
-    return orderedNotes(board).filter(note => noteMatches(view, note));
-  }
   /* Active filters as removable chips, in a stable order. */
   function filterChips(view) {
     const f = view.filters, chips = [];
@@ -257,11 +253,11 @@
      authority for selection/filters. Links shown: all (if allLinks) or the selection's,
      restricted to links whose both endpoints match the filters. */
   function projection(board, index, view) {
-    const visible = new Set(visibleNotes(board, view).map(note => note.id));
+    const visible = new Set(board.notes.filter(note => noteMatches(view, note)).map(note => note.id));
     const selected = view.selected && index.notes.has(view.selected) ? view.selected : null;
     return Object.freeze({
       visible,
-      results: results(board, view).map(note => note.id),
+      results: index.order.filter(id => visible.has(id)),
       count: {matching: visible.size, total: board.notes.length},
       chips: filterChips(view), selected,
       selectedOutsideFilters: Boolean(selected) && !visible.has(selected),
@@ -270,7 +266,7 @@
   }
   const api = {projection, boardSummary, stepNote, stepResult, relationships, types, statuses, maxBytes, validate, matches,
     admit, admitValue, serialize, initialView, transition,
-    orderedNotes, results, fitZoom, rescroll, inViewport, minZoom, maxZoom};
+    fitZoom, rescroll, inViewport, minZoom, maxZoom};
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.EventStormingModel = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
