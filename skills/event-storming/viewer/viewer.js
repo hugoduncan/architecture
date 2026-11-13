@@ -345,6 +345,13 @@
     renderBoard();
     reset();
   }
+  /* Board identity at startup, restored when no board stays accepted. */
+  const summaryFields = ['title', 'review', 'question', 'scope', 'participants', 'session-tags', 'board-info'];
+  const startSummary = { doc: document.title, text: summaryFields.map(id => $(id).textContent) };
+  function clearSummary() {
+    document.title = startSummary.doc;
+    summaryFields.forEach((id, i) => { $(id).textContent = startSummary.text[i]; });
+  }
   /* Start state (no board) vs loaded workspace; the two are never shown together. */
   function setWorkspace(loaded) {
     $('start').hidden = loaded;
@@ -375,6 +382,7 @@
         $('details').replaceChildren();
         $('results').replaceChildren();
         $('filter-chips').replaceChildren();
+        clearSummary();
         setWorkspace(false);
         fault.unrecoverable = true;
       }

@@ -91,6 +91,10 @@ const sampleText = JSON.stringify(sample, null, 2) + '\n';
     assert.ok(await page.locator('#loaded').isHidden());
     assert.ok(await page.locator('#export').isDisabled());
     assert.equal(await page.locator('.note').count(), 0);
+    assert.equal(await page.title(), 'EventStorming · Board viewer', 'no accepted board leaves the start tab title');
+    assert.equal(await text('title'), 'EventStorming board');
+    for (const id of ['review', 'question', 'scope', 'participants', 'session-tags', 'board-info'])
+      assert.equal(await text(id), '', `#${id} cleared when no board is accepted`);
     await page.evaluate(() => window.restoreSummary());
     await page.locator('#start-sample').click();
     assert.ok(await page.locator('#loaded').isVisible());

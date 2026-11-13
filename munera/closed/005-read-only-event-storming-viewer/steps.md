@@ -168,7 +168,7 @@ verification. G5 was resolved by scoped user acceptance; see Slice 7.
 
 ## Implementation-review follow-up (3)
 
-- [ ] Clear board identity when no board stays accepted. In `viewer.js`
+- [x] Clear board identity when no board stays accepted. In `viewer.js`
       `commit`, the unrecoverable branch clears the model, board, details,
       results, and chips, and disables export. It leaves `document.title`
       unchanged. Probe: load the sample, then make `boardSummary` throw and open
@@ -179,3 +179,6 @@ verification. G5 was resolved by scoped user acceptance; see Slice 7.
       `#question`, `#board-info`, …) also keep their old text. Reset
       `document.title` to the start title and clear those fields. Add an
       assertion to the `browser-lifecycle.cjs` case where restoration also fails.
+      - Done: unrecoverable `commit` calls `clearSummary`, restoring the
+        startup `document.title` and summary-field text. Assertion fails
+        without the fix.
