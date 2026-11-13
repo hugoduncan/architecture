@@ -309,3 +309,21 @@ verification. G5 was resolved by scoped user acceptance; see Slice 7.
         `projection().results` filters it by `visible`; both keydown handlers
         use `M.projection(...).results`; `results`/`orderedNotes` dropped from
         `api`; tests rewritten against `projection`.
+
+## Implementation-review follow-up (11)
+
+- [ ] Stop re-deriving board layout order in `stepNote`. Review (10) computed
+      reading order once at admission (`index.order`). But `model.js`
+      `stepNote(board, ids, …)` still calls `orderedNotes(board)` for its
+      no-selection fallback. On every arrow keystroke it also rebuilds the
+      column/lane position maps and the per-cell stack `slot` map from the
+      board. Its only caller passes `projection().results`, which is already
+      in reading order, so the fallback is just `ids[0]` / `ids.at(-1)`. The
+      column, lane, and slot positions depend only on the board. Compute them
+      once in `indexBoard` (for example `index.position`), and have
+      `stepNote(index, ids, current, key)` read them. Then `orderedNotes`
+      has a single caller (`indexBoard`). `viewer.js` `renderBoard` derives the
+      same stack slot separately: it runs `model.notes.filter` for each lane ×
+      column cell. Let it use the indexed cell grouping too, so the board
+      layout and keyboard stepping can't disagree. Update the `stepNote`
+      callers in `model.test.cjs` and `fixtures.test.cjs`.
