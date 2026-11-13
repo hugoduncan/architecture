@@ -312,7 +312,7 @@ verification. G5 was resolved by scoped user acceptance; see Slice 7.
 
 ## Implementation-review follow-up (11)
 
-- [ ] Stop re-deriving board layout order in `stepNote`. Review (10) computed
+- [x] Stop re-deriving board layout order in `stepNote`. Review (10) computed
       reading order once at admission (`index.order`). But `model.js`
       `stepNote(board, ids, …)` still calls `orderedNotes(board)` for its
       no-selection fallback. On every arrow keystroke it also rebuilds the
@@ -327,3 +327,8 @@ verification. G5 was resolved by scoped user acceptance; see Slice 7.
       column cell. Let it use the indexed cell grouping too, so the board
       layout and keyboard stepping can't disagree. Update the `stepNote`
       callers in `model.test.cjs` and `fixtures.test.cjs`.
+      - Done: `indexBoard` computes `index.cells` (lane → per-column note
+        stacks) and `index.position` (id → column/lane/slot);
+        `stepNote(index, ids, …)` reads them and falls back to
+        `ids[0]`/`ids.at(-1)`; `renderBoard` uses `index.cells`;
+        `orderedNotes` now only called by `indexBoard`; tests updated.

@@ -30,7 +30,7 @@ test('valid fixtures admit, round-trip, and support every selector', () => {
       assert.equal(rel.outgoing.length + rel.incoming.length,
         board.links.filter(l => l.from === id || l.to === id).length, `${name}/${id}`);
       for (const key of ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'])
-        assert.ok(ids.includes(M.stepNote(board, ids, id, key)), `${name}/${id}/${key}`);
+        assert.ok(ids.includes(M.stepNote(index, ids, id, key)), `${name}/${id}/${key}`);
     }
   }
 });
@@ -39,7 +39,7 @@ test('empty fixture yields no results and undefined steps', () => {
   const {board, index} = M.admit(read('empty'));
   assert.deepEqual(M.projection(board, index, M.initialView()).results, []);
   assert.equal(M.stepResult([], null, 'ArrowDown'), undefined);
-  assert.equal(M.stepNote(board, [], null, 'ArrowDown'), undefined);
+  assert.equal(M.stepNote(index, [], null, 'ArrowDown'), undefined);
 });
 
 test('branching fixture exposes every alternative with its condition', () => {

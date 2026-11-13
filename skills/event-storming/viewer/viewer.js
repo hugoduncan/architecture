@@ -141,25 +141,25 @@
     positions = new Map();
     buttons = new Map();
     width = laneWidth + model.columns.length * colWidth;
-    model.columns.forEach((column, index) => {
+    model.columns.forEach((column, columnIndex) => {
       const heading = make('div', column.label, 'column-title');
-      heading.style.left = `${laneWidth + index * colWidth}px`;
+      heading.style.left = `${laneWidth + columnIndex * colWidth}px`;
       heading.style.width = `${colWidth}px`;
       heading.title = column.label;
       board.append(heading);
     });
     let y = 54;
     model.lanes.forEach(lane => {
-      const cells = model.columns.map(column => model.notes.filter(note => note.lane === lane.id && note.column === column.id));
+      const cells = index.cells.get(lane.id);
       const laneHeight = Math.max(1, ...cells.map(cell => cell.length)) * 158 + 24;
       const label = make('div', lane.label, 'lane-title');
       Object.assign(label.style, {top: `${y}px`, height: `${laneHeight}px`});
       const line = make('div', undefined, 'lane-line');
       Object.assign(line.style, {top: `${y}px`, width: `${width - laneWidth}px`});
       board.append(label, line);
-      cells.forEach((notes, columnIndex) => notes.forEach((note, index) => {
+      cells.forEach((notes, columnIndex) => notes.forEach((note, slot) => {
         const x = laneWidth + columnIndex * colWidth + 24;
-        const top = y + 20 + index * 158;
+        const top = y + 20 + slot * 158;
         positions.set(note.id, {x, y: top});
         const button = make('button', undefined, 'note');
         button.type = 'button';
@@ -418,7 +418,7 @@
     const from = event.target.closest?.('button.note');
     if (!model || !from || !['ArrowDown', 'ArrowUp', 'ArrowLeft', 'ArrowRight'].includes(event.key)) return;
     const ids = M.projection(model, index, view).results;
-    const next = M.stepNote(model, ids, from.dataset.noteId, event.key);
+    const next = M.stepNote(index, ids, from.dataset.noteId, event.key);
     if (next === undefined) return;
     event.preventDefault();
     if (next !== view.selected) select(next);

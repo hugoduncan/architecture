@@ -84,14 +84,28 @@
       lane.get(a.lane) - lane.get(b.lane) || file.get(a.id) - file.get(b.id));
   }
   /* Indexes are derived from an accepted board and never written back to it.
-     `order` (note ids in reading order) depends only on the board, so it is computed once here. */
+     Layout facts depend only on the board, so they are computed once here and shared by
+     board rendering and keyboard stepping:
+     `order`: note ids in reading order;
+     `cells`: lane id → per-column arrays of notes in stack (file) order;
+     `position`: note id → {c: column index, l: lane index, s: stack slot}. */
   function indexBoard(board) {
     const byId = list => new Map(list.map(item => [item.id, item]));
+    const at = list => new Map(list.map((item, i) => [item.id, i]));
     const incoming = new Map(board.notes.map(note => [note.id, []]));
     const outgoing = new Map(board.notes.map(note => [note.id, []]));
     board.links.forEach(link => { outgoing.get(link.from).push(link); incoming.get(link.to).push(link); });
+    const col = at(board.columns), lane = at(board.lanes);
+    const cells = new Map(board.lanes.map(l => [l.id, board.columns.map(() => [])]));
+    const position = new Map();
+    for (const note of board.notes) {
+      const cell = cells.get(note.lane)[col.get(note.column)];
+      position.set(note.id, Object.freeze({c: col.get(note.column), l: lane.get(note.lane), s: cell.length}));
+      cell.push(note);
+    }
+    cells.forEach(row => { row.forEach(Object.freeze); Object.freeze(row); });
     return {notes: byId(board.notes), links: byId(board.links), lanes: byId(board.lanes), columns: byId(board.columns), incoming, outgoing,
-      order: Object.freeze(orderedNotes(board).map(note => note.id))};
+      order: Object.freeze(orderedNotes(board).map(note => note.id)), cells, position};
   }
   /* Staged admission: parse, validate, copy, freeze and index before anything is accepted.
      Returns a result value; callers commit only {ok: true}. */
@@ -199,27 +213,15 @@
     if (key === 'ArrowUp') return ids[at < 0 ? last : Math.max(at - 1, 0)];
     return current;
   }
-  /* Spatial keyboard step between board notes, restricted to `ids` (visible notes).
+  /* Spatial keyboard step between board notes, restricted to `ids` (visible notes, in reading order).
      Up/Down: previous/next note in the same column (lane order, then stack order).
      Left/Right: nearest column in that direction holding a candidate; prefer the same lane,
      then the nearest lane, then the nearest stack slot. Clamps at edges (returns current). */
-  function stepNote(board, ids, current, key) {
-    const allowed = new Set(ids);
-    if (!allowed.size) return undefined;
-    const col = new Map(board.columns.map((c, i) => [c.id, i]));
-    const lane = new Map(board.lanes.map((l, i) => [l.id, i]));
-    const slot = new Map(), counts = new Map();
-    for (const note of board.notes) {
-      const cell = `${note.lane}\u0000${note.column}`, n = counts.get(cell) || 0;
-      slot.set(note.id, n); counts.set(cell, n + 1);
-    }
-    const pos = note => ({c: col.get(note.column), l: lane.get(note.lane), s: slot.get(note.id)});
-    const candidates = board.notes.filter(note => allowed.has(note.id)).map(note => ({id: note.id, ...pos(note)}));
+  function stepNote(index, ids, current, key) {
+    if (!ids.length) return undefined;
+    const candidates = ids.map(id => ({id, ...index.position.get(id)}));
     const here = candidates.find(n => n.id === current);
-    if (!here) {
-      const ordered = orderedNotes(board).filter(n => allowed.has(n.id));
-      return (key === 'ArrowUp' || key === 'ArrowLeft' ? ordered[ordered.length - 1] : ordered[0]).id;
-    }
+    if (!here) return key === 'ArrowUp' || key === 'ArrowLeft' ? ids.at(-1) : ids[0];
     let pool;
     if (key === 'ArrowUp' || key === 'ArrowDown') {
       const sign = key === 'ArrowDown' ? 1 : -1;

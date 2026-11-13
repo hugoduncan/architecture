@@ -412,3 +412,12 @@ Closed as accepted for current use, not abandoned. Tasks 001–003 are unchanged
 ## 2026-11-13 — implementation-review (11)
 
 - Added 1 follow-up step. 36 model tests pass.
+
+## 2026-11-13 — implementation-review (11) follow-up
+
+- addressed 1 review step: board layout (`index.cells`, `index.position`)
+  computed once at admission and shared by `renderBoard` and `stepNote`;
+  `stepNote(index, ids, current, key)` no-selection fallback is
+  `ids[0]`/`ids.at(-1)` (ids are in reading order). Model test now passes
+  reading-order ids from `projection`.
+- 36 model+fixture tests pass; all 7 browser suites pass on Chrome (file://).

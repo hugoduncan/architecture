@@ -298,8 +298,9 @@ test('stepResult moves through ordered results with clamping and Home/End', () =
 });
 
 test('stepNote moves spatially between visible board notes', () => {
-  const ids = sample.notes.map(n => n.id);
-  const step = (cur, key, only = ids) => M.stepNote(sample, only, cur, key);
+  const {board, index} = M.admitValue(sample);
+  const ids = M.projection(board, index, M.initialView()).results;
+  const step = (cur, key, only = ids) => M.stepNote(index, only, cur, key);
   assert.equal(step('A1', 'ArrowDown'), 'R1', 'stack neighbour in same cell');
   assert.equal(step('R1', 'ArrowDown'), 'C1', 'top of next lane in column');
   assert.equal(step('C1', 'ArrowUp'), 'R1', 'bottom of previous lane in column');
@@ -311,8 +312,7 @@ test('stepNote moves spatially between visible board notes', () => {
   assert.equal(step('A1', 'ArrowRight', ids.filter(id => id !== 'P1')), 'C2', 'skips filtered notes');
   assert.equal(step('A1', 'x'), 'A1');
   assert.equal(step(undefined, 'ArrowRight'), 'A1', 'no selection → first in reading order');
-  const {board, index} = M.admitValue(sample);
-  assert.equal(step(undefined, 'ArrowUp'), M.projection(board, index, M.initialView()).results.at(-1));
+  assert.equal(step(undefined, 'ArrowUp'), ids.at(-1), 'no selection, backwards → last in reading order');
   assert.equal(step('A1', 'ArrowDown', []), undefined);
 });
 
