@@ -30,3 +30,7 @@ and trade-offs here without rewriting earlier entries.
   qualities sources, `ramora/event-storming-viewer.md`, and the linked redesign
   documents. The linked approval/state proposal supplies ownership and dependency
   boundaries; unresolved G1–G5 remain decision gates, not architectural misfits.
+
+## 2026-11-12 — Ambiguity review
+
+- Ambiguity review added 1 new design step: clarify G5's blocking milestone.
