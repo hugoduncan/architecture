@@ -273,3 +273,17 @@ verification. G5 was resolved by scoped user acceptance; see Slice 7.
       results…".
       - Done: `relationships(index, view, id)`; viewer and test callers
         updated; unused test `index` bindings dropped.
+
+## Implementation-review follow-up (9)
+
+- [ ] Trim the remaining model API that nothing in the viewer needs. `model.js`
+      exports `deepFreeze` and `indexBoard`, but nothing outside `model.js`
+      calls them (`admit` uses both internally). `visibleNotes` and
+      `filterChips` are only called by `model.test.cjs`, and they duplicate
+      `projection().visible`/`.chips`. That's the same test-only duplication
+      review (6) removed for `selectionOutsideFilters`/`dimmed`. Keep these
+      functions internal and drop them from `api`. Rewrite the
+      `visibleNotes`/`filterChips` tests against `projection`. Drop the
+      tautological cross-check `assert.deepEqual(p.chips, M.filterChips(view))`
+      in the "projection keeps board, results list and inspector consistent…"
+      test, since `p.chips` is `filterChips(view)`.
