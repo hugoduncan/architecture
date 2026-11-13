@@ -97,17 +97,19 @@ verification. G5 gates formal acceptance (AC7) only, not engineering work.
 ## Slice 6: Regression and environment evidence
 
 - [x] Run model-level test suites; record results in implementation.md.
-- [ ] Run actual `file://` browser regressions across available browsers;
+- [x] Run actual `file://` browser regressions across available browsers;
       record versions, fixtures, script/network errors, and unsupported
       environments (AC6, AC7 input).
       - Slice 6 evidence: Chrome 157.0.8103.51, all 7 suites pass (file://,
         no network/script errors). Added `BROWSER` engine selection
         (tests/browser-launch.cjs).
-- [ ] Rerun the browser suites under `BROWSER=firefox`, `webkit`, `chromium`
+- [x] Rerun the browser suites under `BROWSER=firefox`, `webkit`, `chromium`
       once matching Playwright engines are installed (`npx playwright install`,
       needs network; Safari itself is not drivable by Playwright). Fix any
       engine-specific failures. Fold the results into Slice 7 environment
       criteria.
+      - Done: Firefox 159.0, WebKit 27.2, Chromium 158.0.8127.18 — all 7
+        suites pass (file://). No engine-specific fixes needed.
 
 ## Slice 7: Acceptance evidence and handoff
 

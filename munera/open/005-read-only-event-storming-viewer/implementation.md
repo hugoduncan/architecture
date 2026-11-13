@@ -249,3 +249,22 @@ notes/checklist were preserved rather than reorganized. Staged and unstaged
   webkit-1883), so launch fails with "Executable doesn't exist". No engine
   was downloaded autonomously because that requires network. Safari.app is
   installed but Playwright cannot drive it. Follow-up step added.
+
+## 2026-11-12 — Slice 6 completion: cross-engine runs
+
+- Installed Playwright 1.65 engines (`npx playwright install firefox webkit
+  chromium`; network was available). Run with
+  `PLAYWRIGHT_MODULE=<npx cache>/node_modules/playwright BROWSER=<engine>`.
+  Without `PLAYWRIGHT_MODULE` the require fails (no local node_modules).
+- All 7 suites pass on Firefox 159.0, WebKit 27.2 (Playwright build, not
+  Safari), and Chromium 158.0.8127.18, plus Chrome 157 earlier. No
+  engine-specific failures and no viewer changes.
+- Still not covered: real Safari, and assistive technologies (screen readers).
+  These are inputs for the G5 environment criteria.
+- Slice 7 is gated on the user: G5 criteria, representative-user and
+  accessibility trials, and human acceptance.
+
+<!-- IMPLEMENTATION_BLOCKER: START -->
+- blocker: Slice 7 (AC7) needs G5 acceptance criteria and representative-user/accessibility trial evidence that only the user can supply or agree to.
+- required-human-action: Agree on G5 criteria (supported browsers/AT, workloads, study coverage, usability/performance targets), share any failed user tasks, and arrange the U1–U6 user trials.
+<!-- IMPLEMENTATION_BLOCKER: END -->
