@@ -56,99 +56,41 @@ keep observed behavior distinct from intended benefits and unverified qualities.
 Task [003](../munera/open/003-event-storming-viewer-design/design.md) is documented,
 open for human review.
 
-## EventStorming viewer requirements
+## Current viewer scope: read-only, no approval
 
-[Draft requirements](../ramora/event-storming-viewer/requirements.md) applies
-`skills/problem-frames` to desired viewer behavior, not the example business.
-Linked context and frame-analysis documents define domains, controlling/shared
-phenomena, assumptions, proposed world requirements, subproblems,
-interface specifications, counterexamples, and composition obligations. Requirements
-are not stakeholder-approved; existing implementation and tests are evidence of
-behavior, not proof of need or satisfaction of the new requirements. No new tests
-were run. User confirmed inspection plus approval, excluding board editing.
-No task or code changes were made for this document-only skill application.
+The user replaced inspection-plus-approval with completely read-only inspection
+(S7). [Redesign](../ramora/event-storming-viewer/design.md),
+[state boundaries](../ramora/event-storming-viewer/design/state-boundaries.md),
+[requirements](../ramora/event-storming-viewer/requirements.md), vocabulary, and
+validation now exclude all approval actions, records, computed status, withdrawal,
+review packages, and approval-save guards. Source `session.review` and evidence
+remain qualified author claims. Navigation changes ephemeral view state only;
+local import and complete unchanged-board/custom-field export remain supported.
+No persistence across reloads. Approval gates G1–G4 are removed, not pending.
+The prior approval and mixed KAOS analyses are explicitly historical/superseded.
 
-## Approval scope
+## Read-only redesign task
 
-The user confirmed inspection-only board handling plus approval capability.
-[Approval analysis](../ramora/event-storming-viewer/requirements/approval.md) adds
-proposed R9–R13, D7/P9–P11/A6, SP5, and CO5–CO7: separate review records, explicit
-confirmation, exact snapshot/scope binding, attribution limits, withdrawal/history,
-and export/reload. Board assertions remain immutable. Approval is not implemented.
-The user confirmed authoritative approval without authentication or identity
-verification (S6). Authority derives from trusted review policy, not verified
-attribution. Snapshot/scope binding still matters; no identity assurance or
-non-repudiation is promised. Other detailed policies remain proposals: approval
-scope/meaning, withdrawal, conflicting records, and retention need agreement.
-Requirements, context, frame analysis, and design index reflect the confirmed
-scope. This is documentation work only; no runtime tests or code changes.
+[Task 005](../munera/open/005-read-only-event-storming-viewer/design.md) is the
+current task; all four artifacts exist and it heads munera/plan.md. Task 004 was
+[closed as superseded](../munera/closed/004-event-storming-viewer-redesign/design.md),
+not completed, because the scope changed. Its implementation/checklist preserve
+historical evidence by reference, not merged task contents.
 
-## KAOS analysis
+Task 004 delivered substantial inspection changes: deliberate start state,
+immutable admission/indexes, shared view/projection state, results/filter chips,
+relationship details, viewport/history controls, keyboard navigation, and renderer
+recovery. Its last recorded checks were 34 model tests plus two Chrome browser
+suites passing (Node 26.12.0, Playwright 1.65.0, Chrome 157.0.8103.51). These are
+historical results, not rerun or treated as usability acceptance in this revision.
+Task 005 starts with assessment against the read-only AC1–AC7, not a rebuild.
 
-[KAOS model](../ramora/event-storming-viewer/requirements/kaos.md) refines R1–R13
-without replacing the Problem Frames records. Linked documents cover domain/agent
-models, operations/evidence, and obstacles/decisions. KG4–KG12 are software leaves
-assigned to the viewer; KE1–KE4 explicitly assign browser, reviewer, and policy
-expectations. Authority without identity checks remains confirmed; no authentication
-alternative is reintroduced. Approval remains unimplemented.
+G5 still gates formal acceptance: agree supported environments, workloads, study
+coverage, and targets; gather representative-user/accessibility/performance evidence.
+It does not block independent inspection engineering. No approval policy, review
+contract, approval-study, or view-persistence decision is required. The implemented
+architecture overview still describes much of the task 001 baseline and is marked
+as needing synchronization during task 005 verification.
 
-First unresolved decision: whole-board versus explicit partial approval scope and
-its meaning. Both are unselected alternatives. Withdrawal/conflict rules, retention,
-and operating-envelope targets also need agreement. Checks found all requirement
-traces and software-leaf operation/check links; all documents are below 1,000 words
-and relative links resolve. No runtime tests, formal proof, or stakeholder
-validation performed. No tasks/code changed.
-
-## Viewer domain vocabulary
-
-[Domain vocabulary](../ramora/event-storming-viewer/domain-vocabulary.md) consolidates
-board/inspection concepts, EventStorming constructs, evidence/review distinctions,
-and approval/handoff terms with source codes and requirement traces. It links from
-the viewer index and requirements. Use it to distinguish accepted from approved,
-source review from approval status, event type from occurrence, and approval scope
-from filtering. It preserves authoritative approval without identity checks and
-leaves scope, withdrawal/conflict policy, binding algorithm, and retention open.
-Documentation only; no implementation changes or runtime tests.
-
-## Proposed usability redesign
-
-[Redesign](../ramora/event-storming-viewer/design.md) is separate from the current
-implementation description in the viewer index. It responds to the user's usability
-concern with synchronized board/list/inspector views, explicit search results,
-orientation and navigation history, readable detail, keyboard/narrow-screen flows,
-and deliberate authoritative approval. Linked inspection, approval/state, and
-validation documents detail the proposal. Source-observed UI limits are distinct
-from hypothesized user effects; no new browser measurements or user study ran.
-
-Approval scope/meaning remains open; whole-board-first and a versioned review
-package are recommendations, not accepted policies. Authentication remains excluded.
-Candidate six-part usability scenarios include unaccepted targets and proposed
-checks. Implement inspection improvements before approval policy-dependent work.
-No code or task changes; this is a documentation-only proposal.
-
-## Viewer overview location
-
-The viewer overview now lives at
-[ramora/event-storming-viewer.md](../ramora/event-storming-viewer.md), with supporting
-documents remaining in `ramora/event-storming-viewer/`. Incoming and outgoing
-relative links were updated. Earlier task implementation notes retain their
-historical creation paths.
-
-## Redesign implementation task
-
-[Task 004](../munera/open/004-event-storming-viewer-redesign/design.md) plans the
-inspection/usability redesign and authoritative approval implementation, guided by
-system-design purpose/context → decisions → responsibilities → quality evidence.
-All four Munera artifacts exist; execution checklist is entirely open. It is first
-in munera/plan.md; tasks 001–003 remain unchanged, awaiting review.
-
-Inspection work can proceed first. G1–G3 require approval scope/meaning,
-withdrawal/conflicts, and retention/package policy; G4 requires a reviewed snapshot
-identity and versioned review contract. These gate approval implementation. G5
-requires agreement on usability targets and supported environments. Neither task
-creation nor the recommended whole-board-first design settles those decisions.
-No implementation or runtime tests performed during task creation.
-
-Design follow-ups complete: G5 gates AC7 acceptance, not inspection work;
-structural/reference validation stays. Task implementation notes record validator
-boundaries. No runtime changes.
+This scope revision changes documentation/task organization only; no runtime code
+changes, tests, or full acceptance claims. Tasks 001–003 remain open for review.

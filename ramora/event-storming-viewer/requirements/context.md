@@ -9,8 +9,8 @@ consulted for this analysis. See its [source limits](../../../skills/problem-fra
 
 | ID | Domain | Properties; given/designed | Basis and limits |
 | --- | --- | --- | --- |
-| M1 | Viewer software | Machine under development; designed | Inspection plus approval confirmed in S5; no board editing |
-| D1 | Author/reviewer | Biddable; given | Chooses files and review actions; may misunderstand, omit evidence, or decline saving. One person can occupy both roles. |
+| M1 | Viewer software | Machine under development; designed | Read-only inspection confirmed in S7; no editing or approval |
+| D1 | Author/reviewer | Biddable; given | Chooses files and inspection actions; may misunderstand, omit evidence, or decline saving. One person can occupy both roles. |
 | D2 | Board record | Lexical; designed format, externally supplied contents | S2 semantics and S4 schema; assertions are not guaranteed true. Includes the bundled example as an alternative input. |
 | D3 | Browser and local file/download environment | Causal; given | File reads, input events, rendering, and downloads follow platform behavior but can fail or be denied. Not assumed perfectly reliable. |
 | D4 | Review presentation | Designed content on a given display/accessibility surface; causal and lexical projections | Visible/accessible state reflects browser rendering, not merely M1's output instructions. |
@@ -55,11 +55,8 @@ browser/assistive-technology matrix has been approved. S4's 2 MiB, 300-note,
 workshop capacity requirements. Do not convert those choices into stakeholder
 needs without review.
 
-## Approval extension
+## Excluded approval extension
 
-[Approval analysis](approval.md) defines D7 (review record), P9–P11 (review
-commands, record values, and reported identity/authority), and A6 (identity
-assurance limits). S6 makes approval authoritative without identity checks.
-D1 includes an approver role. M1 may change D7 through explicit
-review commands but must not change D2. D3 still mediates saving; D4 distinguishes
-authoritative approval from verified identity, domain truth, or completed storage.
+S7 excludes approval. D7, P9–P11, and A6 from the earlier approval analysis are
+retired; M1 has no approver role, review commands, or authored review state.
+Source review prose remains ordinary D2 data displayed through D4.

@@ -289,3 +289,14 @@ and trade-offs here without rewriting earlier entries.
 - blocker: All remaining steps need human decisions or user evidence: policy gates G1–G4 for approval semantics, withdrawal and conflicts, retention, and snapshot/schema identity; G5 for the operating envelope and U1–U6 targets; studies with representative users; and a decision on whether view state persists across reload.
 - required-human-action: Decide G1–G5 (approval scope/meaning, withdrawal/conflict rules, retention/save expectations, snapshot/schema contract, accepted U1–U6 targets), say whether view state should persist, and arrange the user reviews.
 <!-- IMPLEMENTATION_BLOCKER: END -->
+
+
+## 2026-11-12 — Superseded by read-only scope
+
+The user requested a completely read-only design with no approval capabilities.
+Closed task 004 as superseded, not completed; its implementation history and
+checklist remain evidence of the original scope. The blocker above is historical,
+not a request to resolve approval policy. Task 005 defines the new inspection-only
+scope independently and references the existing implementation evidence. G1–G4
+and approval-specific user studies no longer apply. Usability acceptance still
+needs agreed environments/targets and evidence. No runtime changes in this revision.

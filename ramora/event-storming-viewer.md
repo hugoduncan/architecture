@@ -2,7 +2,9 @@
 
 This describes the implemented viewer using the [system-design model](system-design/INDEX.md).
 Facts are source-observed; benefits are intended unless tested, not stakeholder approval.
-See the [proposed usability redesign](event-storming-viewer/design.md) for desired changes, separate from
+Embodiment below describes task 001, predating task 004 inspection changes.
+Task 005 includes synchronization after verification.
+See the [read-only usability redesign](event-storming-viewer/design.md) for desired changes, separate from
 this implementation description.
 
 ## Requirements analysis
@@ -11,11 +13,11 @@ this implementation description.
 
 [Draft requirements](event-storming-viewer/requirements.md) applies Problem Frames to the viewer's
 world outcomes, domains, shared phenomena, candidate interface specifications,
-and correctness/composition concerns. The user confirmed inspection plus approval,
-excluding board editing. [Approval requirements](event-storming-viewer/requirements/approval.md) are
-proposed details, not implemented capability or an approved baseline.
-[KAOS analysis](event-storming-viewer/requirements/kaos.md) adds goal refinement, responsibilities,
-operations, obstacles, and evidence obligations.
+and correctness/composition concerns. The user confirmed completely read-only
+inspection with no approval capabilities (S7). The earlier
+[approval analysis](event-storming-viewer/requirements/approval.md) and mixed
+[KAOS analysis](event-storming-viewer/requirements/kaos.md) are historical, superseded
+models, not current implementation obligations.
 
 ## Purpose and success
 
@@ -118,7 +120,7 @@ Dense-link readability and workshop usability remain unverified.
 Preserve explicit semantic links, plain-text rendering, validation-before-replacement,
 and complete-model export when evolving the viewer. New schema versions need
 explicit compatibility/migration decisions; current validation rejects them.
-Approval requires separate review-record ownership, snapshot binding, and retention
-semantics without board mutation. Approval is to be authoritative without
-authentication or identity verification, per user decision; it remains unimplemented. Board
-editing and collaboration are outside the confirmed scope.
+Approval capabilities are excluded by the current user decision (S7), including
+review-record mutation, computed approval status, and review-package export. Board
+editing and collaboration are also excluded. Source review text is not endorsement;
+complete unchanged-board export remains part of read-only inspection.

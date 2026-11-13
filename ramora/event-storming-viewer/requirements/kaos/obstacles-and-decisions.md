@@ -1,5 +1,7 @@
 # KAOS obstacles, conflicts, and decisions
 
+> **Superseded historical model.** [S7](../../requirements.md) excludes approval; below is not an active contract.
+
 Part of the [KAOS model](../kaos.md). Goal IDs, agents, and operations are defined
 in its linked records. The witnesses below are feasible scenario arguments, not
 formal obstruction proofs or observations of failures in the current viewer.

@@ -1,5 +1,7 @@
 # KAOS analysis: inspection and authoritative approval
 
+> **Superseded historical model.** [S7](../requirements.md) excludes approval; below is not an active contract.
+
 **Draft, 2026-11-12.** Applies the [KAOS skill](../../../skills/kaos/SKILL.md) to
 desired behavior of the existing viewer. The system-of-interest includes the
 viewer, reviewers, review policy, browser, and file handoff. Only the viewer is

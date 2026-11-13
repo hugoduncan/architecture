@@ -44,7 +44,7 @@ open skills/event-storming/viewer/index.html
   **Example board** replaces the displayed model with the bundled example.
 
 Files are read in the browser tab, not uploaded. There is no automatic saving,
-editing, collaboration, or persistence across reloads. Export a copy when needed.
+editing, approval capabilities, collaboration, or persistence across reloads. Export a copy when needed.
 
 ## Design
 
@@ -52,9 +52,11 @@ See the [architectural design](../../../ramora/event-storming-viewer.md)
 for purpose, constraints, decisions, state ownership, trust boundaries, trade-offs,
 and verification limits, using the repository's system-design model.
 The [usability redesign](../../../ramora/event-storming-viewer/design.md)
-covers inspection and approval flows. The inspection workspace described above is
-implemented; approval/review records, review export, and unsaved-review guards are
-proposals only (blocked on policy decisions) and are not implemented behavior.
+covers read-only inspection. The inspection workspace described above is
+implemented; usability acceptance remains unverified. Approval actions, review
+records, computed approval status, and review packages are excluded from the design,
+not pending policy decisions. Source review text is an author claim, not a viewer
+endorsement. Export preserves the complete board without changing its values.
 
 ## Create a board
 

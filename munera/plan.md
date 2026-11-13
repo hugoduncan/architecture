@@ -2,9 +2,9 @@
 
 ## Next implementation
 
-- [004 — EventStorming viewer usability and approval redesign](open/004-event-storming-viewer-redesign/design.md)
-  — planned, not started. Implement inspection improvements first; resolve G1–G4
-  before approval implementation. Agree G5 usability targets and test coverage.
+- [005 — Read-only EventStorming viewer redesign](open/005-read-only-event-storming-viewer/design.md)
+  — inspection-only scope; no approval capabilities. Assess existing implementation
+  and complete verification. G5 gates usability acceptance, not engineering.
 
 ## Awaiting review
 

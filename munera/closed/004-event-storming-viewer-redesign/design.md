@@ -1,5 +1,10 @@
 # Implement EventStorming inspection and approval redesign
 
+**Closed as superseded, 2026-11-12.** The user removed all approval capabilities.
+This original scope is no longer executable; see
+[task 005](../../open/005-read-only-event-storming-viewer/design.md) for the
+read-only scope. Completion of this task is not claimed.
+
 ## Purpose and outcome
 
 Implement the [usability redesign](../../../ramora/event-storming-viewer/design.md)
@@ -11,7 +16,7 @@ or identity verification while keeping board assertions immutable.
 Use [system design](../../../ramora/system-design/INDEX.md) to connect purpose and
 context to decisions, implementation responsibilities, and evidenced qualities.
 Task creation authorizes planning, not approval of every outstanding product policy.
-Implementation has not started.
+Execution evidence is recorded in steps.md and implementation.md.
 
 ## Context and references
 

@@ -1,5 +1,7 @@
 # KAOS domain, agents, and allocations
 
+> **Superseded historical model.** [S7](../../requirements.md) excludes approval; below is not an active contract.
+
 Part of the [KAOS model](../kaos.md). Definitions refine PF D1–D7 and P1–P11;
 requirements are desired behavior, not disguised domain facts.
 

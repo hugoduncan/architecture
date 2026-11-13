@@ -1,5 +1,7 @@
 # KAOS operations and evidence
 
+> **Superseded historical model.** [S7](../../requirements.md) excludes approval; below is not an active contract.
+
 Part of the [KAOS model](../kaos.md); [objects and agents](domain-and-agents.md)
 define the vocabulary. Every operation below is assigned to AG1 and is proposed
 interface behavior, not a prescribed component structure. Required triggers imply

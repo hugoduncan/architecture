@@ -1,95 +1,90 @@
-# EventStorming viewer: usability redesign
+# EventStorming viewer: read-only usability redesign
 
-**Proposed design, not implemented or user-validated.** This describes a desired
-successor to the [current architecture](../event-storming-viewer.md), not a claim about current
-capabilities. It responds to the user's report that usability is lacking.
+**Confirmed scope: read-only inspection, with no approval capabilities.**
+The inspection workspace is partly evidenced by
+[task 004](../../munera/closed/004-event-storming-viewer-redesign/implementation.md).
+This document describes intended behavior, not a claim that every interaction or
+usability outcome has been verified. See the [architecture](../event-storming-viewer.md)
+and [task 005](../../munera/open/005-read-only-event-storming-viewer/design.md).
 
 ## Purpose and boundary
 
-Make inspection a guided sequence: **orient → find → understand → decide → keep**.
-A reviewer should understand where they are, what a note means, how it relates
-to other notes, and exactly what an approval covers without managing the canvas.
+Make inspection a guided sequence: **orient → find → understand → follow**.
+Readers should understand where they are, what a note means, and how it relates
+to other notes without managing the canvas.
 
-Preserve the confirmed scope: inspect immutable board content and record
-**authoritative approval without authentication or identity verification**.
-Do not introduce board editing, automatic business-truth validation, collaboration,
-or inferred service boundaries. Local browser operation remains the design basis.
+Read-only means board assertions and source metadata are immutable. Navigation,
+selection, search, filters, zoom, and view history may change presentation only.
+Opening local boards and exporting complete unchanged board values remain allowed;
+export creates a copy, not an edit or sign-off. There is no automatic persistence
+of boards or view state across reloads.
 
-Use the [domain vocabulary](domain-vocabulary.md), [R1–R8](requirements.md),
-[approval requirements](requirements/approval.md), and
-[KAOS model](requirements/kaos.md) as semantic constraints. Proposed approval
-policies are not settled by drawing their controls.
+Exclude approval actions, confirmation, records, status computation, withdrawal,
+conflict resolution, review packages, approval-specific save guards, and approval
+policy. No board editing, collaboration, authentication, business-truth validation,
+or inferred service boundaries. Local static browser operation remains the basis.
 
-## Current friction and evidence
+Author-supplied `session.review` and evidence statuses remain inspectable as source
+claims, not viewer endorsements. Unknown fields survive board export without
+interpretation as approval records. The viewer never confers authority.
 
-The following implementation facts come from
-[HTML](../../skills/event-storming/viewer/index.html),
-[CSS](../../skills/event-storming/viewer/style.css), and
-[interaction code](../../skills/event-storming/viewer/viewer.js).
-Their usability consequences are hypotheses, not measured user-study findings.
+Use [R1–R8](requirements.md), the [domain vocabulary](domain-vocabulary.md), and
+[inspection interactions](design/inspection.md) as constraints. The earlier
+approval proposal is outside scope, not deferred behind policy decisions.
 
-| Fact | Suspected consequence | Proposed response |
-| --- | --- | --- |
-| Fixed 204×126px notes; three-line title clipping; zoom scales text | Reading requires repeated selection or tiny text | Readable detail view and synchronized list; fit is navigation, not reading |
-| Search dims notes without a navigable result list | Finding a match still requires spatial hunting | Result list with counts, location, and direct reveal |
-| Non-sticky lane/column headings; fixed zoom choices; no fit/recenter | Reviewers lose orientation while scrolling | Persistent coordinates, fit/selection controls, return history |
-| Edges can overlap notes; full conditions appear only in details | Following a story becomes visually ambiguous | Selected-neighborhood links plus authoritative relationship list |
-| At narrow widths, details move below the board | Selection can change information outside the viewport | Explicit Board/List/Details navigation with focus management |
-| Reset clears search, selection, zoom, and scroll together | Recovery destroys useful context | Separate clear filters, reset viewport, and back actions |
-| Approval is absent | Inspection cannot conclude with the requested decision | Separate review flow and review artifact lifecycle |
+## Friction and intended responses
 
-## Proposed workspace
+These are baseline observations and design hypotheses, not measured user outcomes.
+Several responses now exist in the inspection implementation; acceptance remains
+subject to the [validation plan](design/validation.md).
+
+| Baseline friction | Intended response |
+| --- | --- |
+| Clipped card titles and zoom-scaled text | Full readable inspector and synchronized list |
+| Search requires spatial hunting | Ordered results, counts, location, and reveal |
+| Loss of orientation while scrolling | Persistent context, fit/reveal, and navigation history |
+| Overlapping edges and hidden conditions | Complete textual relationships and branch alternatives |
+| Details below a tall board on narrow screens | Accessible Board/List/Details navigation |
+| One reset destroys unrelated context | Separate filter and viewport resets |
+
+## Workspace
 
 ```text
-Board title · Current/Proposed · Source review: Draft
-Open board   Board information   Review: Not approved   Export ▾
-────────────────────────────────────────────────────────────────
-Find notes…   Type ▾   Evidence ▾   Clear filters   Board | List
-────────────────────────────────────────────────────────────────
-Results/outline │ Board viewport                │ Inspector
-lanes & matches │ sticky lanes/columns           │ full title
-                 │ selected note + nearby links   │ evidence/status
-                 │ Fit · 100% · Show selection    │ relationships
-────────────────────────────────────────────────────────────────
-Selected: E3 · Payment outcome / Success    Back    Review board
+Board title · Current/Proposed · Source review (from file)
+Open board   Board information   Export board
+Find notes…   Type ▾   Evidence ▾   Clear filters
+Results/list │ Board viewport               │ Inspector
+matches      │ selected note + nearby links │ full text/evidence
+             │ Fit · Zoom · Reveal          │ relationships
+Selected: E3 · Payment outcome / Success     Back · Forward
 ```
 
-This is a conceptual desktop layout, not a pixel specification. Results and
-inspector can collapse; the viewport gets remaining space. Board metadata uses
-progressive disclosure instead of occupying the first screen. Current/proposed,
-source-review qualification, and approval state remain distinct and accessible.
-At narrow widths, use the same state through full-width views, not three shrunken
-panes. The sample is explicitly labeled and opened deliberately from the start view.
+This is a conceptual layout. At narrow widths, preserve access to all three
+surfaces without shrinking text or hiding required detail. The example is labeled
+hypothetical and opens deliberately. No review or approval controls are present.
 
-## Design decisions and trade-offs
+## Design decisions
 
-| ID | Choice and causal rationale | Trace / cost |
+| ID | Choice and rationale | Trace / cost |
 | --- | --- | --- |
-| UX1 | Board and list are synchronized projections of one immutable snapshot: spatial understanding and efficient reading are complementary. | R1/R3; KG4/KG5. More presentation paths to test. |
-| UX2 | Search yields explicit results; board retains nonmatching context. Separate navigation from filtering and approval scope. | R3/R10; KG5/KG8. State coordination required. |
-| UX3 | Keep inspector legible at all board zoom levels; default to selected links, with complete textual relations always available. | R1/R2; KG4. Less simultaneous graph detail. |
-| UX4 | Treat approval as a deliberate review action, not a color change or note-status toggle. | R9–R12; KG8–KG10. Confirmation adds justified friction. |
-| UX5 | Stage imports and preserve independent board, view, and review state. Describe export as a request, not proof of saving. | R4/R5/R13; KG6/KG11/KG12. More lifecycle states. |
+| UX1 | Board/list/inspector share one immutable snapshot and view state. Spatial reading and text inspection complement each other. | R1/R3; consistency tests across projections |
+| UX2 | Search yields explicit results while the board retains nonmatching context. Selection and filtering never alter values. | R3; navigation/filter coordination |
+| UX3 | Inspector text stays readable at every board zoom; complete relationships remain available without hover. | R1/R2; less simultaneous graphical detail |
+| UX4 | Entirely read-only content: no approval or other authored review state. Source claims are qualified, never endorsed. | S7; smaller state model and no approval lifecycle |
+| UX5 | Stage imports; keep board and view ownership separate; export full values and describe downloads honestly. | R4/R5/R8; read races and renderer recovery tests |
 
-Keeping the current canvas with cosmetic changes is cheaper but leaves discovery
-and navigation problems intact. Replacing it with only a table loses spatial
-stories. A full whiteboard editor adds excluded scope. The dual-view design is
-the recommended candidate, not yet validated.
+Cosmetic-only canvas changes leave discovery problems intact; a table-only viewer
+loses spatial stories. Synchronized views preserve both at a consistency cost.
+No new framework or runtime dependency is required.
 
-## Detailed design and delivery
+## Delivery and remaining decisions
 
-- [Inspection interactions](design/inspection.md): journeys, navigation, responsive
-  behavior, keyboard access, and failure states.
-- [Approval and implementation boundaries](design/approval-and-state.md): review
-  flow, state ownership, interfaces, retention, and migration.
-- [Usability scenarios and checks](design/validation.md): candidate measures,
-  evidence limits, risk tests, and decision gates.
+- [Inspection interactions](design/inspection.md): navigation, access, recovery.
+- [State boundaries](design/state-boundaries.md): immutable content, ephemeral view,
+  admission, export, and safe rendering.
+- [Validation](design/validation.md): candidate targets and evidence limits.
 
-Implement inspection improvements first, retaining version-1 board compatibility.
-Prototype search/list/inspector navigation before graph-routing refinements.
-Add approval only after its scope/meaning and record policy are agreed; then test
-cross-view and import/approval races before release. No new framework is required.
-
-**Next design decision:** review the inspection interaction proposal and choose
-whole-board versus partial approval. Whole-board-only is recommended for the first
-approval implementation, not assumed accepted.
+Preserve version-1 board compatibility and complete custom-field round trips.
+Approval gates G1–G4 are removed. Agree usability targets and supported environments
+before claiming acceptance; this does not block inspection engineering or
+exploratory checks. Existing smoke tests do not establish improved usability.

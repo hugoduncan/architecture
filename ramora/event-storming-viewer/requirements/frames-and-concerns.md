@@ -45,8 +45,7 @@ establish R3. Product/accessibility reviewers must agree browser/device coverage
 and conduct keyboard, screen-reader, small-screen, and dense-board trials.
 
 **Mismatch:** Simple Workpieces does not fit board navigation: P1 changes a view,
-not D2. It does fit the separate approval record in [SP5](approval.md), without
-permitting board editing.
+not D2. Approval-record workpieces are excluded by S7.
 
 ### SP3 · Complete handoff — Transformation
 
@@ -104,8 +103,6 @@ reviewer for C2; product owner and maintainer for C3/C4/CO1–CO3. No owner has 
 these assignments. Capacity and response targets also need representative workshop
 measurements rather than invented thresholds.
 
-**Scope decision:** S5 confirms inspection plus approval, excluding board editing.
-[SP5 and CO5–CO7](approval.md) add approval-record mutation and composition
-obligations. S6 confirms authoritative approval without authentication or identity
-verification. Remaining decisions concern scope/meaning, withdrawal, and conflicts;
-identity checks are not prerequisites for authoritative effect.
+**Scope decision:** S7 confirms read-only inspection with no approval capabilities.
+SP5 and CO5–CO7 are retired. SP1–SP4 and CO1–CO4 remain relevant to inspection,
+unchanged-board handoff, and safe local operation.

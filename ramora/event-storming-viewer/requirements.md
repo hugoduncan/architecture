@@ -1,26 +1,28 @@
 # EventStorming viewer requirements
 
-**Draft details; scope confirmed by the user: inspection plus approval, no board editing.** This applies the
+**Draft details; scope confirmed by the user: completely read-only inspection, no approval capabilities.** This applies the
 [Problem Frames skill](../../skills/problem-frames/SKILL.md) to desired viewer
 behavior, informed but not prescribed by the current implementation. It does
 not specify the order/payment business in the bundled example.
 
 ## Scope and sources
 
-The system-of-interest is local inspection, approval, and handoff of EventStorming records,
+The system-of-interest is local inspection and unchanged-board handoff of EventStorming records,
 including reviewers, files, and their browser. Machine M1 is the viewer software;
 the browser, filesystem, people, and represented business remain outside M1.
 This is requirements analysis for an existing prototype, not an approved baseline.
 Board editing, collaboration, business-process execution, and authoritative domain
-validation are excluded. Approval records may be created without modifying board
-assertions. Approval is requested capability, not implemented behavior.
+validation are excluded. Approval actions, records, status computation, withdrawal,
+and review packages are excluded. Navigation changes view state only; complete
+unchanged-board export remains allowed.
 
 Sources:
 
 - **S1:** user requests for a browser viewer and this requirements analysis.
-- **S5:** user scope decision: “inspection only, with additional approval capability.”
-- **S6:** user decision: approval is authoritative; authentication and identity
-  verification are not required. Granularity, withdrawal, and retention remain proposals.
+- **S7:** current user decision: “completly read only, with no approval capabilities.”
+  Supersedes the approval capability and policy in S5/S6.
+- **S5/S6:** historical inspection-plus-authoritative-approval decisions; no longer
+  current requirements or implementation gates.
 - **S2:** [EventStorming guidance](../../skills/event-storming/SKILL.md) and
   [notation](../../skills/event-storming/method.md): semantic distinctions,
   alternative stories, missing voices, evidence, and review limits.
@@ -40,10 +42,10 @@ Sources:
   M1, D1–D6, P1–P8, and A1–A5 definitions.
 - [Frames, specifications, and concerns](requirements/frames-and-concerns.md) —
   SP1–SP4, candidate interface obligations, counterexamples, and composition.
-- [Approval requirements](requirements/approval.md) — R9–R13 and SP5 extend the
-  model with D7, P9–P11, and A6; detailed semantics remain proposed.
-- [KAOS analysis](requirements/kaos.md) — traced goal refinements, agent
-  responsibilities, operations, obstacles, and verification obligations for R1–R13.
+- [Retired approval requirements](requirements/approval.md) — R9–R13, SP5, D7,
+  P9–P11, A6, and CO5–CO7 are outside the current scope.
+- [Historical KAOS analysis](requirements/kaos.md) — the prior mixed inspection/approval
+  model is superseded, not a source of current approval obligations.
 
 A **record** is an authored symbolic assertion, not the business fact it reports.
 An **occurrence** is a distinct note identity; repeated business-event types can
@@ -82,13 +84,10 @@ world-versus-interface separation. No domain expert reviewed these requirements;
 no new implementation or usability tests were run. Existing test results and
 remaining scenario checks are scoped in the linked frame analysis.
 
-**Confirmed scope:** inspection plus approval; board editing is excluded (S5).
-This does not approve the detailed requirements or any board.
+**Confirmed scope:** read-only inspection, no editing or approval (S7). Import and
+complete unchanged-board export remain supported. Source review/evidence fields
+are author claims; structural acceptance does not confer authority or business truth.
 
-**Confirmed authority policy:** approval is authoritative within its stated scope
-without authentication or identity verification (S6). Declared attribution is not
-verified identity. This is compatible with local, account-free operation.
-
-**Priority decision:** define approval scope/meaning and withdrawal/conflict rules.
-Product owner and facilitator are proposed decision owners; authority does not
-imply consensus, business truth, or authorization outside the stated scope.
+**Remaining acceptance decisions:** supported environments, representative workloads,
+and usability targets. No approval policy, snapshot-binding contract, review
+retention, or approval-study decisions are required.

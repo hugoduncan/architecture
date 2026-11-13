@@ -1,5 +1,7 @@
 # Approval requirements and Problem Frames extension
 
+> **Superseded historical model.** [S7](../requirements.md) excludes approval; below is not an active contract.
+
 Part of the [viewer requirements](../requirements.md). **S5 confirms inspection
 plus approval, excluding board editing. S6 confirms authoritative approval without
 authentication or identity verification.** Approval is a decisive sign-off for its

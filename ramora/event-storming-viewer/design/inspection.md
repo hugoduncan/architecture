@@ -1,7 +1,8 @@
 # Inspection interaction design
 
-Part of the [proposed redesign](../design.md). All interactions below are proposed,
-not current capabilities. They implement UX1–UX3 and R1–R4/R6–R8 without board editing.
+Part of the [read-only redesign](../design.md). These are intended interactions;
+implementation evidence does not yet establish all usability outcomes. They
+implement UX1–UX3 and R1–R4/R6–R8 without editing or approval.
 
 ## 1. Orient and open
 
@@ -15,7 +16,7 @@ Unknown or unrecorded values stay visibly qualified; no implied stakeholder revi
 Validate before replacing the active snapshot. While loading, keep the previous
 board available with “Opening …”. Errors identify the failing field/reference
 when available, retain the selected file name as text, and offer retry. Import
-failure must not dismiss the old inspector or discard review work. Empty valid
+failure must not dismiss the old inspector or discard the accepted board. Empty valid
 boards get “No notes recorded,” not a broken canvas or fabricated workflow.
 
 ## 2. Find a note
@@ -34,14 +35,14 @@ return to all notes. Zero results explain active filters and provide clearing;
 it does not imply an empty board.
 
 Selection may remain outside current filters; label that state and offer **Show
-selected note**. Neither selection nor filtering changes approval scope.
+selected note**. Neither selection nor filtering changes board content.
 
 ## 3. Read and follow a story
 
 Inspector hierarchy: ID/type → complete title → evidence status → description →
 incoming/outgoing relationships → evidence and responsible party. Fields wrap;
 long prose expands in place. Never require hover to obtain full information.
-Source review claims and approval history use separate labeled sections.
+Source review claims are explicitly labeled as author-supplied text, not endorsements.
 
 Each relationship row reads as a sentence with direction, label, condition, and
 linked occurrence. “E2 precedes E3 if …” is not rewritten as “E2 causes E3.”
@@ -52,7 +53,7 @@ Following a relationship selects the target and records the origin. **Back**
 restores selection and viewport without clearing filters; **Forward** retraces
 where available. At branches, offer each recorded alternative explicitly. Never
 synthesize a single happy path or auto-advance by causal inference. A visit trail
-is navigation history, not approval coverage or a business-event sequence.
+is navigation history, not evidence of validation or a business-event sequence.
 
 ## 4. Navigate the board
 
@@ -72,7 +73,7 @@ routing must never alter temporal order or invent semantics.
 ## 5. Keyboard and narrow screens
 
 Use native labeled buttons, inputs, headings, and lists. Provide skip links to
-results, board, inspector, and review. Search results use ordinary focusable links
+results, board, and inspector. Search results use ordinary focusable links
 or buttons with stable order. A canvas navigation enhancement must have an
 equivalent list path; do not require tabbing through every canvas card.
 
@@ -82,8 +83,7 @@ selection opens the Details view and focuses its heading; Back restores the
 originating item and position. Board/List/Details switches preserve selection,
 query, and scroll positions. Do not leave details below a tall offscreen board.
 
-Dialog focus is contained and restored on dismissal; Escape cancels without a
-record change. Result counts use a restrained live announcement. Loading does
+No approval or editing dialogs exist. Result counts use a restrained live announcement. Loading does
 not repeatedly steal focus. Text type/status labels accompany color; reduced
 motion is honored. Proposed minimum controls are 44×44 CSS pixels; prototype
 contrast, text reflow, and 200% browser zoom before claiming accessibility.
@@ -91,8 +91,9 @@ contrast, text reflow, and 200% browser zoom before claiming accessibility.
 ## Recovery without loss of context
 
 **Clear filters** changes only filters. **Reset viewport** changes only pan/zoom.
-**Back** changes navigation history. **Open example** is a replacement action and
-uses the same unsaved-review guard as opening another file. An unexpected renderer
+**Back** changes navigation history. **Open example** replaces the loaded board
+through the same staged admission path as opening another file. No unsaved-review
+guard is needed because no content or review records can be changed. An unexpected renderer
 failure keeps the last usable snapshot if possible and offers the accessible list
 or retry; it must not report a successful replacement. Crash recovery guarantees
 remain outside the current agreed scope.

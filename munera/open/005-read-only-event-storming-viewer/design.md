@@ -1,0 +1,77 @@
+# Complete the read-only EventStorming viewer redesign
+
+## Intent and context
+
+Make the local viewer easier to navigate and understand while keeping it completely
+read-only, with no approval capabilities. The user's scope decision S7 supersedes
+the earlier approval proposal. Follow the
+[read-only design](../../../ramora/event-storming-viewer/design.md),
+[R1–R8](../../../ramora/event-storming-viewer/requirements.md),
+[inspection flows](../../../ramora/event-storming-viewer/design/inspection.md), and
+[state boundaries](../../../ramora/event-storming-viewer/design/state-boundaries.md).
+
+The user reported inadequate usability; detailed failed tasks and representative-user
+outcomes remain uncollected. Much inspection engineering already exists; assess
+it against this design rather than rebuilding it. The closed
+[task 004 implementation record](../../closed/004-event-storming-viewer-redesign/implementation.md)
+is historical evidence, not a completed acceptance claim or a source of approval
+requirements. Task 004 was superseded, not completed.
+
+Use the system-design relationship purpose/context → decisions → responsibilities
+→ evidence. Readers, facilitators, and accessibility participants inform usability;
+the browser mediates rendering, file reads, and downloads. Imported data is untrusted.
+
+## Scope and boundaries
+
+Provide synchronized board/list/inspector views, search and type/evidence filters,
+orientation, full text and relationship navigation, keyboard/narrow-screen access,
+and safe recovery. Changes to selection, filters, zoom, and navigation history
+change presentation only. Accepted board values and source metadata are immutable.
+
+Import local version-1 boards and export complete unchanged parsed values, including
+custom fields and filtered-out notes. Exporting a copy is permitted read-only
+handoff, not editing. Preserve direct `file://` startup, offline use, data-only
+rendering, explicit note types, and ordering-versus-causation distinctions. No
+mandatory account, server, build, or new runtime dependency.
+
+Exclude all approval capabilities: actions, confirmation, records, status computation,
+withdrawal/replacement, conflict policy, snapshot-binding contracts, review packages,
+and unsaved-review guards. Approval-like custom fields remain uninterpreted source
+data, never authoritative status. Source `session.review` remains inspectable and
+qualified as author text. No board editing, collaboration, authentication, automatic
+business-truth validation, or inferred architecture boundaries.
+
+Retain structural/schema and explicit-reference admission checks, including types,
+enumerations, limits, collection-local unique IDs, references, and self-link rejection.
+Structurally accepted is not factually validated. Board and view state remain
+tab-local with no persistence across reloads; persistence enhancements are outside
+this task. Do not promise browser download completion or crash recovery.
+
+## Decisions and acceptance gate
+
+S7 removes former approval gates G1–G4 and approval-specific user studies. No
+approval policy or technical review contract is required to proceed.
+
+**G5 remains an acceptance gate only:** agree supported browsers/accessibility
+environments, representative workloads, study coverage, and usability/performance
+targets before claiming AC7. Inspection engineering and exploratory checks can
+proceed. [U1–U6](../../../ramora/event-storming-viewer/design/validation.md) are
+candidate targets; U4/U5 now address read-only behavior and safe board handoff.
+Reassess previous evidence against the new scope and agreed criteria; reuse only
+applicable results, rerun affected checks, and collect missing evidence. Automated
+smoke tests alone do not establish usability improvement.
+
+## Acceptance criteria
+
+| ID | Observable completion condition | Trace / evidence |
+| --- | --- | --- |
+| AC1 | Distinct start/example/loading/empty/error states; rejected or stale imports do not replace accepted content; renderer failures are reported honestly. | R4/R8; U5; race/recovery checks |
+| AC2 | Board/list/inspector/counts agree; full text, conditions, alternatives, evidence, and hidden endpoints remain reachable without content mutation or causal inference. | R1–R3; U1/U2; fixtures and walkthrough |
+| AC3 | Orientation, history, fit/zoom/reveal, and independent resets preserve unrelated context; keyboard/narrow-screen paths reach equivalent detail. | R3; U2/U3; focus/reflow/history checks |
+| AC4 | No approval actions, records, computed status, or review-package path; source review/evidence stays qualified and unchanged, including approval-like custom fields. | S7; U4; boundary and immutability checks |
+| AC5 | Complete version-1 board/custom-field round trips are independent of filters; export does not imply verified saving; reload nonpersistence is explicit. | R5/R8; U5; readback/lifecycle checks |
+| AC6 | Local/offline/data-only behavior and existing format admission remain intact. | R4/R6/R7; network, injection, compatibility checks |
+| AC7 | Evidence records environments, agreed targets, actual outcomes and gaps; documentation distinguishes intended from verified behavior. | U1–U6; intended-use review and scoped regression evidence |
+
+Close only when these obligations are met or explicitly renegotiated. Removing
+approval does not by itself establish usability acceptance or complete this task.

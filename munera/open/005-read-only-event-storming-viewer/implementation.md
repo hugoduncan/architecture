@@ -1,0 +1,27 @@
+# Implementation notes
+
+## 2026-11-12 — Read-only scope established
+
+The user requested a completely read-only design with no approval capabilities.
+Created this replacement task and closed task 004 as superseded, not completed,
+following the Munera scope-change rule. Existing implementation remains in place;
+no task contents were merged. Consult the
+[historical implementation record](../../closed/004-event-storming-viewer-redesign/implementation.md)
+for prior decisions and tests (34 model tests and two Chrome browser suites were
+reported passing there; not rerun in this design revision).
+
+Import/export of unchanged boards and ephemeral navigation are read-only operations.
+All approval features and G1–G4 are removed, not deferred. Source review metadata
+remains qualified source text; unknown fields remain uninterpreted. Cross-reload
+view persistence is excluded, preserving the current no-persistence boundary.
+G5 and intended-use/accessibility evidence still gate acceptance.
+
+Updated the Ramora redesign, state boundaries, inspection/validation documents,
+current requirements, vocabulary, and scope references. Retired the approval
+proposal and marked the mixed historical KAOS analysis superseded rather than
+presenting it as a current contract. No runtime code changed or acceptance claimed.
+
+Documentation checks: 27 scoped documents, 124 relative links resolved; all current
+Ramora viewer documents are below 1,000 words. Historical task 004 implementation
+notes/checklist were preserved rather than reorganized. Staged and unstaged
+`git diff --check` passed. No runtime tests were run for this documentation change.
