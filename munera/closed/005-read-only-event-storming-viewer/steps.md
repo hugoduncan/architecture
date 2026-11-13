@@ -262,7 +262,7 @@ verification. G5 was resolved by scoped user acceptance; see Slice 7.
 
 ## Implementation-review follow-up (8)
 
-- [ ] Remove the unused `board` parameter of `M.relationships`. In `model.js`,
+- [x] Remove the unused `board` parameter of `M.relationships`. In `model.js`,
       `relationships(board, index, view, id)` reads only `index` and `view`;
       `board` is never used. This is the same kind of unused parameter as the
       `index` that review (7) removed from `orderedNotes`/`results`. Drop it, and
@@ -271,3 +271,5 @@ verification. G5 was resolved by scoped user acceptance; see Slice 7.
       review (7) left unused in tests: `model.test.cjs` "results are in column,
       lane, then file order…" and `fixtures.test.cjs` "empty fixture yields no
       results…".
+      - Done: `relationships(index, view, id)`; viewer and test callers
+        updated; unused test `index` bindings dropped.

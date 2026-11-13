@@ -26,7 +26,7 @@ test('valid fixtures admit, round-trip, and support every selector', () => {
     assert.equal(ids.length, board.notes.length, name);
     assert.equal(M.boardSummary(board).title, board.session.title);
     for (const id of ids) {
-      const rel = M.relationships(board, index, view, id);
+      const rel = M.relationships(index, view, id);
       assert.equal(rel.outgoing.length + rel.incoming.length,
         board.links.filter(l => l.from === id || l.to === id).length, `${name}/${id}`);
       for (const key of ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'])
@@ -36,7 +36,7 @@ test('valid fixtures admit, round-trip, and support every selector', () => {
 });
 
 test('empty fixture yields no results and undefined steps', () => {
-  const {board, index} = M.admit(read('empty'));
+  const {board} = M.admit(read('empty'));
   assert.deepEqual(M.results(board, M.initialView()), []);
   assert.equal(M.stepResult([], null, 'ArrowDown'), undefined);
   assert.equal(M.stepNote(board, [], null, 'ArrowDown'), undefined);
@@ -44,7 +44,7 @@ test('empty fixture yields no results and undefined steps', () => {
 
 test('branching fixture exposes every alternative with its condition', () => {
   const {board, index} = M.admit(read('branching'));
-  const rel = M.relationships(board, index, M.initialView(), 'D');
+  const rel = M.relationships(index, M.initialView(), 'D');
   assert.ok(rel.branches);
   assert.deepEqual(rel.outgoing.map(r => r.link.condition), ['approved', 'declined', 'no response in 30s']);
   rel.outgoing.forEach(r => assert.equal(r.alternatives.length, 2));
@@ -61,7 +61,7 @@ test('unsafe fixture text stays inert data with prototype-like ids', () => {
   assert.equal(board.notes[0].title, '<img src=x onerror=alert(1)>');
   assert.equal(index.notes.get('constructor').type, 'hotspot');
   assert.equal(Object.prototype.hasOwnProperty.call({}, 'proto__'), false);
-  assert.equal(M.relationships(board, index, M.initialView(), 'proto__').outgoing[0].other.id, 'constructor');
+  assert.equal(M.relationships(index, M.initialView(), 'proto__').outgoing[0].other.id, 'constructor');
 });
 
 test('malformed fixtures are rejected with a specific error', () => {

@@ -181,7 +181,7 @@
   }
   /* Inspector relationships for one note: direction, condition, endpoint visibility under the
      current filters, and branch alternatives (other outgoing links of the same source). */
-  function relationships(board, index, view, id) {
+  function relationships(index, view, id) {
     const entry = (link, direction) => {
       const other = index.notes.get(direction === 'outgoing' ? link.to : link.from);
       const siblings = index.outgoing.get(link.from).filter(l => l !== link);

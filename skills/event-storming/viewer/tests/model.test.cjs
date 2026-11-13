@@ -90,10 +90,10 @@ test('search is case-insensitive, trims queries, searches evidence and combines 
 test('relationships use explicit links in either direction, not board placement', () => {
   const {board, index} = M.admitValue(sample);
   const view = M.initialView();
-  const r = M.relationships(board, index, view, 'E4');
+  const r = M.relationships(index, view, 'E4');
   assert.deepEqual([...r.outgoing, ...r.incoming].map(e => e.link.id), ['L8', 'L10', 'L16']);
   assert.deepEqual(r.incoming.map(e => e.direction), ['incoming', 'incoming', 'incoming']);
-  const none = M.relationships(board, index, view, 'missing');
+  const none = M.relationships(index, view, 'missing');
   assert.deepEqual([none.outgoing, none.incoming, none.branches], [[], [], false]);
 });
 
@@ -187,7 +187,7 @@ test('export includes every note regardless of view filters or selection', () =>
 test('results are in column, lane, then file order and respect all filters', () => {
   const input = copy();
   input.notes = [...input.notes].reverse();
-  const {board, index} = M.admitValue(input);
+  const {board} = M.admitValue(input);
   const col = new Map(board.columns.map((c, i) => [c.id, i]));
   const lane = new Map(board.lanes.map((l, i) => [l.id, i]));
   const ordered = M.orderedNotes(board);
@@ -229,7 +229,7 @@ test('zero results keep the selection and report it as outside filters', () => {
 test('relationships expose direction, condition, branch alternatives, and filtered-out endpoints', () => {
   const {board, index} = M.admitValue(sample);
   let v = M.transition(M.initialView(), {type: 'filter', filters: {query: 'declin'}});
-  const r = M.relationships(board, index, v, 'E2');
+  const r = M.relationships(index, v, 'E2');
   assert.equal(r.branches, true);
   const toE3 = r.outgoing.find(e => e.link.id === 'L7');
   assert.equal(toE3.direction, 'outgoing');
@@ -240,9 +240,9 @@ test('relationships expose direction, condition, branch alternatives, and filter
   const fromC2 = r.incoming.find(e => e.link.id === 'L6');
   assert.equal(fromC2.direction, 'incoming');
   assert.equal(fromC2.other.id, 'C2');
-  const single = M.relationships(board, index, M.initialView(), 'A1');
+  const single = M.relationships(index, M.initialView(), 'A1');
   assert.ok(single.outgoing.every(e => e.otherOutsideFilters === false));
-  assert.equal(M.relationships(board, index, v, 'R1').branches, false);
+  assert.equal(M.relationships(index, v, 'R1').branches, false);
 });
 
 test('zoom is bounded; viewport reset keeps filters and selection; filter reset keeps viewport', () => {

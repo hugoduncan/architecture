@@ -96,7 +96,7 @@
     };
     Object.entries(fields).forEach(([key, value]) => dl.append(make('dt', key), make('dd', value)));
     panel.append(dl, make('h3', 'Explicit relationships'));
-    const rel = M.relationships(model, index, view, selected);
+    const rel = M.relationships(index, view, selected);
     const entries = [...rel.outgoing, ...rel.incoming];
     if (!entries.length) panel.append(make('p', 'No relationships recorded. Placement alone does not establish cause.'));
     if (rel.branches) panel.append(make('p', `Branches: ${rel.outgoing.length} outgoing alternatives.`, 'review'));
