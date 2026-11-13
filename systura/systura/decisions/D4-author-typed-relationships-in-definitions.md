@@ -15,6 +15,8 @@ The authoritative representation of relationships between Systura propositions.
 Use a dedicated Relationships section with one typed Markdown link per assertion.
 Start with Addresses, Affects, Depends on, Replaces, and Related to. Treat the
 containing definition as source. Record each assertion once; do not infer edges.
+The complete authoring grammar and relation meanings are recorded in the
+[self-description's relationship specification](../../relationships.md).
 
 ## Rationale
 
@@ -37,3 +39,4 @@ expected, not a measured improvement.
 
 - Addresses: [R3 — Discover Incoming and Outgoing Relationships](../requirements/R3-discover-incoming-and-outgoing-relationships.md)
 - Addresses: [R4 — Preserve Relationship Integrity](../requirements/R4-preserve-relationship-integrity.md)
+- Affects: [Q2 — Maintenance Cost](../qualities/Q2-maintenance-cost.md)

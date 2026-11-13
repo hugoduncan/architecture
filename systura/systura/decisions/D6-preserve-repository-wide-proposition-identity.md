@@ -24,10 +24,12 @@ identifying a different proposition.
 
 Authors must check IDs across the repository, including archives, and resolve
 concurrent allocation collisions. IDs do not eliminate path/title maintenance
-or define whether a changed proposition retains its meaning; the lifecycle rules
-supply that boundary. No distributed allocation mechanism is introduced.
+or define whether a changed proposition retains its meaning;
+[D7](D7-retain-retired-propositions-and-replace-material-changes.md) supplies that
+boundary. No distributed allocation mechanism is introduced.
 
 ## Relationships
 
 - Addresses: [R1 — Relevant Propositions are Discoverable](../requirements/R1-relevant-propositions-are-discoverable.md)
 - Addresses: [R4 — Preserve Relationship Integrity](../requirements/R4-preserve-relationship-integrity.md)
+- Affects: [Q2 — Maintenance Cost](../qualities/Q2-maintenance-cost.md)

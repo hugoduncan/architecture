@@ -5,6 +5,11 @@ called propositions) as selectively retrievable records. This protocol governs
 recorded propositions; it does not guarantee capture of every development concern,
 semantic relevance, or consistent decisions across sessions.
 
+This document and its supporting files in `systura-protocol/` form the protocol.
+They are complete without the independent development description in `systura/`.
+Neither representation incorporates the other by reference or takes precedence
+over it; discrepancies require explicit reconciliation.
+
 ## Record all Propositions
 
 Keep a `systura/<proposition-type>-index.tsv` with four columns in this order:
@@ -77,77 +82,20 @@ proposition definition. Supported labels are **Addresses**, **Affects**,
 and `target-id` for incoming and outgoing discovery, including archived records.
 Do not maintain duplicate backlinks. Regenerate and check the index after edits.
 
-See [relationship syntax, semantics, and commands](systura/relationships.md).
+See [relationship syntax, semantics, and commands](systura-protocol/relationships.md).
 
 ## Definition Fields
 
-Every proposition definition must identify:
-
-- **ID** — the proposition's stable identifier.
-- **Entity of interest** — the system or other entity the proposition concerns.
-- **Title** — an informative description of the proposition for search purposes.
-
-The first line must be exactly `# <ID> <Title>`, matching the index. IDs must
-contain no whitespace or square brackets. The entity of interest is supplied
-by the definition's directory path; if also stated in the content, it must match
-the path. These identity fields must be known.
-
-The type-specific fields below are mandatory unless labelled optional. Use
-Markdown headings or labelled fields to make them identifiable. A required
-field whose value is unresolved must say `Unknown` and identify the open
-question rather than be omitted. An unknown value records incompleteness;
-it does not establish satisfaction, assessment results, or a settled choice.
-Optional fields may be omitted.
-
-## Requirements
-
-A requirement states something its subject must satisfy.
-
-Each requirement definition needs:
-
-- **Subject** — what must satisfy the requirement, within the entity of interest.
-- **Required outcome or constraint** — the obligation to be satisfied.
-- **Rationale/source** — why the requirement exists and, when known, where it
-  comes from.
-- **Satisfaction criterion** — an observable condition or check for determining
-  whether the requirement is satisfied.
-
-Assumptions and related propositions are optional.
-
-## Decisions
-
-A decision records a choice governing development or the system.
-
-Each decision definition needs:
-
-- **Subject** — what the choice governs, within the entity of interest.
-- **Alternatives** — the options considered.
-- **Chosen alternative** — the selected option.
-- **Rationale** — why that option was selected.
-- **Consequences** — expected benefits, costs, limitations, and trade-offs;
-  distinguish expectations from observed outcomes.
-
-Commitment, confidence, affected qualities, assumptions, and decisions on
-which the choice is conditional are optional.
-
-Decision changes follow the identity rules below.
-
-## Qualities
-
-A quality is a characteristic used to evaluate its subject. A quality definition
-does not by itself impose a target or claim that a target has been achieved.
-
-Each quality definition needs:
-
-- **Subject** — what is evaluated, within the entity of interest.
-- **Characteristic** — the property of interest.
-- **Assessment method** — how the characteristic is assessed, including the
-  relevant conditions and any measure, unit, or qualitative rubric used.
-
-Preferred direction, related requirements or decisions, and assessment evidence
-are optional. Required thresholds or targets belong in requirements.
+Use the mandatory identity and type-specific fields in
+[proposition definition fields](systura-protocol/definition-fields.md).
 
 ## Identity-preserving Edits and Replacements
+
+Resolving an `Unknown` value retains the same ID, including selecting an initially
+unknown decision alternative or completing an unknown obligation or assessment
+method. This completes the proposition rather than replacing it. If the same edit
+also changes an already established choice, obligation, scope, applicability, or
+assessment meaning, that separate change still requires replacement.
 
 Correcting wording, updating links, or adding rationale or evidence may preserve
 an ID only when the proposition's meaning remains unchanged. Changing a decision's

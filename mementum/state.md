@@ -2,33 +2,34 @@
 
 ## Systura protocol and self-description
 
-[systura.md](../systura.md) scopes Systura to persistent, selectively retrievable
-records, not guaranteed semantic relevance or cross-session consistency. All 14
-indexed definitions now have the mandatory type-specific headings. D1–D3 were
-completed without changing their choices; Q1 now defines cumulative tool-response
-token assessment conditional on answer adequacy, with a small D5 retrieval
-scenario. No assessment has been run or numeric target set.
+The protocol is [systura.md](../systura.md) plus supporting field and relationship
+specifications under `systura-protocol/`. The independent development description
+starts at [systura/INDEX.md](../systura/INDEX.md). Neither representation depends on
+the other for completeness or takes precedence; reconcile discrepancies explicitly.
+D9 records this choice. D1, D2, D7, and D8 now spell out storage, lifecycle, and
+fields rather than relying on the protocol for missing content. Relationship
+specifications are intentionally separate copies; review both when rules change.
 
-D6–D8 record repository-wide identity, archive/replacement semantics, and minimum
-fields. Identity uses an exact first-line `# ID Title` matching the index; entity
-comes from the directory. Filename slugs need not exactly normalize titles.
-Material changes require replacement IDs and explicit Replaces links; wording,
-link repairs, added evidence, and meaning-preserving clarifications may retain IDs.
-Active means only not retired. Dependencies on retired targets require applicability
-review, not automatic invalidation or redirection. Archives retain propositions;
-Git preserves historical text. Incoming path/title updates also affect archives.
+Resolving `Unknown` retains identity, including initially unknown choices,
+obligations, and assessment methods. A simultaneous material change to an already
+established value still requires replacement. This clarifies D7/D8 without retiring
+them. Repository-wide IDs, archive/replacement rules, and exact first-line identity
+remain unchanged. Active means only not retired; Git preserves historical text.
 
-[Relationship rules](../systura/relationships.md) retain authored typed links and
-a generated source-id/relation/target-id TSV index. Run
-`python3 scripts/systura_relationships.py build` then `check`; no automatic hook
-exists. The documentation-only critique follow-up validated 23 relationships,
-14/14 existing tests, required headings in all 14 definitions, and 23 resolving
-definition links. `git diff --check` passed. Structural checks do not establish
-field semantics, satisfaction, or consistency. No tooling changes were needed.
+Q1 assesses retrieval tool-response tokens conditional on answer adequacy.
+[Q2](../systura/systura/qualities/Q2-maintenance-cost.md) assesses maintenance time,
+coordinated edits, validation failures, and repair iterations for rename,
+Unknown-resolution, retirement, replacement, restoration, and dual-representation
+changes. Neither quality has measured results or numeric targets.
 
-Task [006](../munera/open/006-systura-relationship-discovery/design.md) remains
-implemented and open for review. Its original implementation evidence remains
-separate from this later documentation revision. No live proposition was retired.
+Regenerate relationships with `python3 scripts/systura_relationships.py build`,
+then `check`; no automatic hook exists. This documentation update validated 34
+relationships, 14/14 tests, required headings in 16 definitions, and 50 resolving
+relative file links outside fenced examples. All 22 Systura Markdown files are
+under 1,000 words. Structural checks do not establish semantics or satisfaction.
+No tooling changes were made. Task [006](../munera/open/006-systura-relationship-discovery/design.md)
+remains implemented and open for review; these later documentation changes do not
+replace its original implementation evidence.
 
 ## Skill vocabulary
 

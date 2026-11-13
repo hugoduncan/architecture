@@ -11,7 +11,12 @@ The retrieval unit for Systura proposition definitions.
 
 ## Chosen alternative
 
-Single proposition per file.
+Use one Markdown definition per proposition at
+`systura/<entity>/<type>/<ID>-<title-slug>.md`, where type is `requirements`,
+`decisions`, or `qualities`. Retired definitions live in an `archived/` directory
+within that type directory. The slug is a readable label, not identity; no exact
+title-to-slug conversion is required. Paths contain no spaces, parentheses, query
+strings, or fragments. Each proposition has exactly one definition.
 
 ## Rationale
 
@@ -35,3 +40,4 @@ High for independent retrieval, not a measured context-efficiency claim.
 
 - Addresses: [R2 — Sip Decision and Requirement Details](../requirements/R2-sip-proposition-details.md)
 - Affects: [Q1 — LLM Context Usage](../qualities/Q1-llm-context-usage.md)
+- Affects: [Q2 — Maintenance Cost](../qualities/Q2-maintenance-cost.md)

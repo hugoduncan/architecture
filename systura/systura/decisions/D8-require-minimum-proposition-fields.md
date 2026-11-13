@@ -12,9 +12,32 @@ The minimum content and identity convention of proposition definitions.
 
 ## Chosen alternative
 
-Require the fields specified in systura.md for each type, with explicit Unknown
-values and open questions for unresolved required content. Require the first line
-to be exactly `# <ID> <Title>` matching the index; derive entity from the directory.
+Require known identity fields: ID, entity of interest, and informative searchable
+title. The first line is exactly `# <ID> <Title>`, matching the index. IDs contain
+no whitespace or square brackets. Derive entity from the directory; any entity
+stated in the content must agree.
+
+Use identifiable Markdown headings or labelled fields for these required values:
+
+- **Requirement:** subject (what must satisfy it within the entity), required
+  outcome or constraint (the obligation), rationale/source (why and, when known,
+  where it comes from), and satisfaction criterion (an observable condition or
+  check). Assumptions and related propositions are optional.
+- **Decision:** subject (what the choice governs), alternatives considered,
+  chosen alternative, rationale for selection, and consequences (expected benefits,
+  costs, limitations, and trade-offs, distinguishing expectations from observations).
+  Commitment, confidence, affected qualities, assumptions, and conditional
+  dependencies are optional.
+- **Quality:** subject (what is evaluated), characteristic (the property of
+  interest), and assessment method (conditions, measures, units, or qualitative
+  rubric). Preferred direction, related requirements or decisions, and evidence
+  are optional. Quality definitions neither impose targets nor claim achievement;
+  required thresholds belong in requirements.
+
+An unresolved required value says `Unknown` and identifies the open question;
+optional fields may be omitted. Unknowns do not establish satisfaction, results,
+or a settled choice. Resolving them retains the same proposition ID, including
+selection of an initially unknown alternative.
 
 ## Rationale
 
@@ -34,3 +57,4 @@ does not validate these type-specific fields. No approval workflow is introduced
 
 - Addresses: [R0 — Record System Develepmont as First Class Entities](../requirements/R0-record-system-develepmont-as-first-class-entities.md)
 - Affects: [Q1 — LLM Context Usage](../qualities/Q1-llm-context-usage.md)
+- Affects: [Q2 — Maintenance Cost](../qualities/Q2-maintenance-cost.md)

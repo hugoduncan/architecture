@@ -39,3 +39,4 @@ is required for these commands. Context savings remain unmeasured.
 - Addresses: [R4 — Preserve Relationship Integrity](../requirements/R4-preserve-relationship-integrity.md)
 - Depends on: [D4 — Author Typed Relationships in Definitions](D4-author-typed-relationships-in-definitions.md)
 - Affects: [Q1 — LLM Context Usage](../qualities/Q1-llm-context-usage.md)
+- Affects: [Q2 — Maintenance Cost](../qualities/Q2-maintenance-cost.md)
