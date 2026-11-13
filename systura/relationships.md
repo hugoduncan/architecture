@@ -38,14 +38,19 @@ the same endpoints are allowed. No inverse or transitive edges are inferred.
 
 A Depends on assertion identifies a dependency, not a successful assessment.
 Keep exact-version citations and review outcomes outside the Relationships section.
-Identify each assessed endpoint by logical ID, full commit SHA containing its
-recorded change, and definition path at that commit; record an explicit outcome.
-Resolve historical content through Git, not through the current index path.
+Identify each assessed endpoint as `<ID>@<commit-prefix>` and record an explicit
+outcome. Require a hexadecimal SHA prefix uniquely identifying a commit object;
+full SHAs are permitted. Resolve internally, then derive the historical path from
+the active/archived proposition indexes at that commit and verify the definition.
+Reject ambiguous, missing, non-commit, or inconsistent references; never substitute
+today's index or path. Split references at the final `@` if the ID contains one.
 
 When either endpoint changes, retain the old basis and review against the new
 versions. Missing assessment is unassessed; changed bases need review; an invalid
 outcome is not current support. Ordinary links still follow logical identity.
-Do not rewrite historical SHA/path citations on retirement, restoration, or renaming.
+Do not redirect version references on retirement, restoration, or renaming. If an
+abbreviation becomes ambiguous, lengthen it only from verified original-commit
+evidence. No fixed prefix length is guaranteed unique forever.
 There is no standardized assessment storage or automatic currency checker yet;
 passing structural validation does not establish that these reviews occurred.
 
@@ -74,7 +79,7 @@ both endpoints before using an assertion as current support. Structural validati
 does not establish that the governing propositions are mutually consistent.
 
 Renaming or moving a target requires updating incoming navigation links, including
-those in archived definitions; exact-version citations keep their historical paths. Stable IDs preserve identity but do not eliminate this
+those in archived definitions; exact-version citations derive paths from history. Stable IDs preserve identity but do not eliminate this
 maintenance cost. Archives are not frozen snapshots; Git retains earlier text.
 
 ## Commands

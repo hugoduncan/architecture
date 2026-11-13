@@ -25,7 +25,7 @@ identifying a different proposition.
 Authors must check IDs across the repository, including archives, and resolve
 concurrent allocation collisions. IDs do not eliminate path/title maintenance
 or define whether a changed proposition retains its meaning;
-[D11](D11-version-requirement-changes-and-unknown-resolution.md) supplies that
+[D12](D12-use-compact-git-version-references.md) supplies that
 boundary. No distributed allocation mechanism is introduced.
 
 ## Relationships

@@ -6,3 +6,4 @@ R4	systura	Preserve Relationship Integrity	systura/systura/requirements/R4-prese
 R5	systura	Preserve Independent Completeness	systura/systura/requirements/R5-preserve-independent-completeness.md
 R6	systura	Detect Outdated Information	systura/systura/requirements/R6-detect-outdated-information.md
 R7	systura	Minimize Mechanical Maintenance	systura/systura/requirements/R7-minimize-mechanical-maintenance.md
+R8	systura	Keep References Compact	systura/systura/requirements/R8-keep-references-compact.md

@@ -1,7 +1,7 @@
 # D7 Retain Retired Propositions and Replace Material Changes
 
 Retired: superseded by
-[D11](../D11-version-requirement-changes-and-unknown-resolution.md). The choice below
+[D11](D11-version-requirement-changes-and-unknown-resolution.md). The choice below
 is retained as historical rationale, not current governing version policy.
 
 ## Subject

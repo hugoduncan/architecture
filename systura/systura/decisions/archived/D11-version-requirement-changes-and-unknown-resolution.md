@@ -1,5 +1,8 @@
 # D11 Version Requirement Changes and Unknown Resolution
 
+Retired: replaced by [D12](../D12-use-compact-git-version-references.md).
+The reference encoding below is historical, not current policy.
+
 ## Subject
 
 Proposition versions, logical identity, and lifecycle during recorded development.
@@ -80,17 +83,17 @@ This replaces D7's lifecycle choice and preserves its remaining archive rules.
 D8's minimum fields remain applicable: retaining an ID never means retaining a
 version. Existing assessments are not grandfathered into currency. R6/R7 are not
 fully implemented, and no measured cost reduction is claimed. The self-description's
-[Git version procedure](../working-with-versions.md) supplies operational steps.
+[Git version procedure](../../working-with-versions.md) supplies operational steps.
 Keep assessment evidence separate from the definitions assessed, so recording a
 review does not itself create another endpoint version; its storage remains open.
 
 ## Relationships
 
-- Replaces: [D7 — Retain Retired Propositions and Replace Material Changes](archived/D7-retain-retired-propositions-and-replace-material-changes.md)
-- Addresses: [R6 — Detect Outdated Information](../requirements/R6-detect-outdated-information.md)
-- Addresses: [R7 — Minimize Mechanical Maintenance](../requirements/R7-minimize-mechanical-maintenance.md)
-- Addresses: [R1 — Relevant Propositions are Discoverable](../requirements/R1-relevant-propositions-are-discoverable.md)
-- Addresses: [R4 — Preserve Relationship Integrity](../requirements/R4-preserve-relationship-integrity.md)
-- Depends on: [D6 — Preserve Repository-wide Proposition Identity](D6-preserve-repository-wide-proposition-identity.md)
-- Depends on: [D10 — Maintain Document Authority](D10-maintain-document-authority.md)
-- Affects: [Q2 — Maintenance Cost](../qualities/Q2-maintenance-cost.md)
+- Replaces: [D7 — Retain Retired Propositions and Replace Material Changes](D7-retain-retired-propositions-and-replace-material-changes.md)
+- Addresses: [R6 — Detect Outdated Information](../../requirements/R6-detect-outdated-information.md)
+- Addresses: [R7 — Minimize Mechanical Maintenance](../../requirements/R7-minimize-mechanical-maintenance.md)
+- Addresses: [R1 — Relevant Propositions are Discoverable](../../requirements/R1-relevant-propositions-are-discoverable.md)
+- Addresses: [R4 — Preserve Relationship Integrity](../../requirements/R4-preserve-relationship-integrity.md)
+- Depends on: [D6 — Preserve Repository-wide Proposition Identity](../D6-preserve-repository-wide-proposition-identity.md)
+- Depends on: [D10 — Maintain Document Authority](../D10-maintain-document-authority.md)
+- Affects: [Q2 — Maintenance Cost](../../qualities/Q2-maintenance-cost.md)

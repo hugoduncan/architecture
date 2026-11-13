@@ -21,11 +21,22 @@ corrections to decisions or qualities may retain logical IDs.
 
 ## Version identity
 
-Use Git-retained states. A version reference contains logical ID, full commit SHA,
-and repository-relative definition path **at that commit**. The commit must contain
-that definition change; unrelated commits do not revise unchanged propositions.
-No new TSV column, mandatory version field, or sequential counter is introduced.
-Do not write a commit's own SHA into the file being committed.
+Author references as `<ID>@<commit-prefix>`, splitting at the final `@`. The suffix
+is a hexadecimal full SHA or an abbreviation unique among repository Git objects,
+identifying a commit object itself. No fixed seven-character length is required.
+Resolve internally to a full SHA; reject missing, ambiguous, or non-commit objects.
+Do not accept branch/tag names or revision expressions instead of SHA prefixes.
+References are repository-local; specify the repository when outside that context.
+
+Derive the historical path from the proposition indexes at the resolved commit.
+Do not require authored paths or titles. The commit must contain that definition
+change; unrelated commits do not revise unchanged propositions. No TSV column,
+mandatory version field, or sequential counter is introduced. Never write a commit's
+own SHA into the file being committed.
+
+An abbreviation may become ambiguous as the repository grows. Lengthen it only using
+verified evidence of the original commit; otherwise report unresolved identity.
+Full SHAs remain permitted. Cached paths are conveniences, never authoritative.
 
 Preserve cited states in reachable Git history. Uncommitted edits are pending
 versions, not durable assessment bases. Record each distinct state intended for
@@ -57,25 +68,30 @@ path='systura/example/requirements/R-example.md'
 sha=$(git log -1 --format=%H -- "$path")
 git cat-file -e "${sha}^{commit}"
 git show "${sha}:${path}"
+prefix=$(git rev-parse --short "$sha")
+printf '%s@%s\n' 'R-example' "$prefix"
 ```
 
-Confirm the first line identifies the expected ID and title, and inspect the change
-with `git show --format=fuller --name-status "$sha"`. The command locates a candidate
-last-touch commit, not semantic approval. For merged or unusual histories, inspect
-the parents and changes; do not choose an unrelated repository HEAD as the version.
-If the working definition differs from the committed state, it remains pending.
+Verify the first-line identity and inspect `git show --format=fuller --name-status
+"$sha"`. Last-touch lookup is not semantic approval; inspect parents for unusual
+merge histories. Uncommitted differences remain pending.
 
 ## Retrieve historical versions
 
-For a retained reference, use its recorded SHA and historical path, not today's path:
+For a retained reference:
 
-```sh
-git show "${recorded_sha}:${historical_path}"
-```
+1. Parse the logical ID and hexadecimal suffix. Require exactly one matching Git
+   object and verify its type is commit. Resolve its full SHA. Never guess from
+   an ambiguous prefix, peel a tag, or substitute HEAD.
+2. Read all existing `systura/<type>-index.tsv` and
+   `systura/archived/<type>-index.tsv` files **at that commit**, for requirements,
+   decisions, and qualities. Require exactly one ID-field match across them.
+3. Derive the path from that row and retrieve it with
+   `git show "${resolved_sha}:${derived_path}"`. Verify the definition's first-line
+   ID/title and indexed type/entity/archive location. Missing or inconsistent data
+   is an error, not permission to fall back to today's indexes or rename heuristics.
 
-Verify the referenced ID in the retrieved definition. For discovery across moves,
-use `git log --follow --format=fuller -- "$path"` and inspect historical index/path
-changes. Current indexes locate current active/retired definitions, not old versions.
+Retirement, restoration, and renaming do not require path edits to version references.
 Retired files remain editable records; Git supplies exact historical states.
 
 ## Review affected dependencies
@@ -86,10 +102,9 @@ After regeneration, query incoming edges, substituting the changed ID:
 awk -F '\t' '$3 == "R-example"' systura/relationships-index.tsv
 ```
 
-Review Depends on sources and their downstream dependency paths; inspect the old
-committed graph when dependencies were removed or retargeted. Other relation types
-may need human review but do not automatically assert validity dependencies.
-Check source and target active/retired status before claiming current support.
+Review Depends on sources and downstream paths, including old edges removed or
+retargeted. Other relations do not automatically assert validity dependencies.
+Check endpoint active/retired status before claiming current support.
 
 An assessment must identify the dependency, both endpoint versions, and an explicit
 outcome. Keep that record outside the Relationships assertion section and outside

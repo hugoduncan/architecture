@@ -7,7 +7,7 @@ Evaluated against [R6](requirements/R6-detect-outdated-information.md) and
 [R5](requirements/R5-preserve-independent-completeness.md) retained as a constraint.
 This is a qualitative design evaluation, not an adopted decision or a completed
 [Q2](qualities/Q2-maintenance-cost.md) benchmark. D6–D8 were operative at the baseline.
-[D11](decisions/D11-version-requirement-changes-and-unknown-resolution.md) subsequently
+[D11](decisions/archived/D11-version-requirement-changes-and-unknown-resolution.md) subsequently
 replaces D7 with mandatory versions for requirement changes and Unknown resolution;
 this comparison remains evidence about the earlier baseline.
 

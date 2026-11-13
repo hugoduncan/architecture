@@ -7,4 +7,4 @@ D6	systura	Preserve Repository-wide Proposition Identity	systura/systura/decisio
 D8	systura	Require Minimum Proposition Fields	systura/systura/decisions/D8-require-minimum-proposition-fields.md
 D9	systura	Keep Protocol and Development Description Independent	systura/systura/decisions/D9-keep-protocol-and-development-description-independent.md
 D10	systura	Maintain Document Authority	systura/systura/decisions/D10-maintain-document-authority.md
-D11	systura	Version Requirement Changes and Unknown Resolution	systura/systura/decisions/D11-version-requirement-changes-and-unknown-resolution.md
+D12	systura	Use Compact Git Version References	systura/systura/decisions/D12-use-compact-git-version-references.md

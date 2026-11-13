@@ -51,7 +51,7 @@ Tools must validate structured dependency declarations and preserve authoritativ
 content rather than maintain competing copies.
 
 At selection, revision identity and persistence were open.
-[D11](D11-version-requirement-changes-and-unknown-resolution.md) now specifies
+[D12](D12-use-compact-git-version-references.md) now specifies
 Git-retained versions for requirement changes and Unknown resolution. Assessment
 storage, automated review detection, and migration tooling remain open. Current
 manual path/title/index coupling is not removed by selecting authority. Assess

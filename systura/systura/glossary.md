@@ -10,5 +10,6 @@ retired
 : Located in the archive and retained for reference; not current governing support.
 
 version
-: A retained state of a logical proposition, identified by its ID, full Git commit
-  SHA, and definition path at that commit. A new version need not mean a new ID.
+: A retained state identified by logical ID and commit identity. Authored references
+  use `<ID>@<commit-prefix>`; resolve unique prefixes to full SHAs internally and
+  derive paths from historical indexes. A new version need not mean a new ID.

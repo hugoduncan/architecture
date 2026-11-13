@@ -82,7 +82,7 @@ relationships. Replacement does not reuse their IDs.
 
 When archiving a definition, update ordinary navigation references in repository
 documents and indexes to its new path. Exact-version citations retain their commit
-SHA and path at that commit; never rewrite them to current locations. References intended to identify the retired proposition
+identity; derive paths from indexes at that commit, never from current locations. References intended to identify the retired proposition
 must keep identifying it, not silently switch to its replacement. References that
 need the current governing proposition must be reviewed and explicitly changed
 to the replacement where appropriate.
@@ -118,10 +118,20 @@ requirement or completed Unknown retains its logical ID, not its version.
 
 Follow [version rules and the change procedure](systura-protocol/versioning.md):
 classify the change, update authoritative definitions and indexes, validate, commit
-the reviewable state, retrieve its full SHA and historical path, then review affected
+the reviewable state, resolve its compact reference through Git, then review affected
 dependencies. Do not insert a commit's own SHA into the definition being committed.
 Material changes to established decision choices or quality assessment meanings
 still require new-ID replacements. A changed continuing requirement does not.
+
+## Compact References
+
+Keep authored references compact without sacrificing unambiguous historical retrieval.
+Do not require repeated metadata derivable from the referenced state. Use
+`<ID>@<commit-prefix>` for version citations: unique SHA abbreviations are allowed,
+full SHAs remain permitted, and historical paths come from indexes at the resolved
+commit. Missing or ambiguous references are errors, never grounds for guessing.
+See the version procedure for resolution and repository-growth handling. Existing
+navigation-link duplication remains a tooling gap, not a satisfied requirement.
 
 ## Remaining Implementation Gaps
 

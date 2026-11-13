@@ -2,7 +2,7 @@
 
 An isolated prototype follows the [evaluation](evolution-evaluation.md), without
 itself replacing D6–D8 or changing the definition format.
-[D11](decisions/D11-version-requirement-changes-and-unknown-resolution.md) subsequently
+[D11](decisions/archived/D11-version-requirement-changes-and-unknown-resolution.md) subsequently
 replaces D7's policy, requiring Git-retained versions for requirement changes and
 Unknown resolution, not adoption of this prototype ledger. Implementation and
 commands: [usage](../../experiments/systura_revisions/USAGE.md).

@@ -15,6 +15,15 @@ D11	affects	Q2
 D11	depends-on	D10
 D11	depends-on	D6
 D11	replaces	D7
+D12	addresses	R1
+D12	addresses	R4
+D12	addresses	R6
+D12	addresses	R7
+D12	addresses	R8
+D12	affects	Q2
+D12	depends-on	D10
+D12	depends-on	D6
+D12	replaces	D11
 D2	addresses	R2
 D2	affects	Q1
 D2	affects	Q2
@@ -51,3 +60,6 @@ R6	related-to	R4
 R7	affects	Q2
 R7	related-to	R5
 R7	related-to	R6
+R8	affects	Q1
+R8	affects	Q2
+R8	related-to	R7

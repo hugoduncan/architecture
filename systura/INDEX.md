@@ -22,9 +22,9 @@ its protocol counterpart is maintained separately. The
 [relationship index](relationships-index.tsv) contains source ID, relation, and
 target ID. [D1](systura/decisions/D1-use-TSV-for-index-files.md) and
 [D2](systura/decisions/D2-use-separate-file-for-each-item.md) describe storage,
-[D11](systura/decisions/D11-version-requirement-changes-and-unknown-resolution.md)
+[D12](systura/decisions/D12-use-compact-git-version-references.md)
 describes lifecycle and mandatory versions for requirement changes and Unknown
-resolution, replacing retired D7, and
+resolution with compact Git references, replacing retired D11, and
 [D8](systura/decisions/D8-require-minimum-proposition-fields.md) records all required
 fields. See the [glossary](systura/glossary.md) for core terms.
 
@@ -46,10 +46,15 @@ The [revision prototype results](systura/revision-prototype.md) distinguish curr
 navigation from revision-pinned assessment references and compare both authority
 forms. [D10](systura/decisions/D10-maintain-document-authority.md) now selects
 maintaining document authority, with derived graphs and navigation views. Production
-assessment machinery remains open. D11 now requires Git-retained versions for
+assessment machinery remains open. D12 preserves the obligation for Git-retained versions for
 requirement changes and Unknown resolution while preserving continuing logical IDs.
 
 Follow the [Git version procedure](systura/working-with-versions.md) to classify
 changes, record reviewable states, retrieve historical content, and inspect affected
 dependencies. The procedure does not adopt the prototype ledger or imply automatic
 currency validation.
+
+[R8](systura/requirements/R8-keep-references-compact.md) requires compact references
+without redundant metadata. D12 selects `<ID>@<commit-prefix>`, resolved to a full
+SHA internally, with paths derived from indexes at that commit. Missing or ambiguous
+references fail explicitly; full SHAs remain permitted. Resolver tooling is pending.

@@ -39,7 +39,7 @@ optional fields may be omitted. Unknowns do not establish satisfaction, results,
 or a settled choice. Resolving them retains the same proposition ID, including
 selection of an initially unknown alternative. Logical ID retention does not exempt
 completion from the new-version obligation in
-[D11](D11-version-requirement-changes-and-unknown-resolution.md).
+[D12](D12-use-compact-git-version-references.md).
 
 ## Rationale
 
