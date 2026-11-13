@@ -42,3 +42,14 @@ notes/checklist were preserved rather than reorganized. Staged and unstaged
 ## 2026-11-12 — design-review: inconsistency turn
 
 - No new inconsistency review feedback; frozen scope unchanged.
+
+## 2026-11-12 — Design follow-up handoff
+
+- For the recovery clarification, preserve snapshot coherence: CO1/CO2 in
+  `ramora/event-storming-viewer/requirements/frames-and-concerns.md` tie displayed
+  details/counts to one accepted snapshot and export to the accepted snapshot at
+  command handling. Update `ramora/event-storming-viewer/design/state-boundaries.md`
+  and keep its fallback behavior aligned with “Recovery without loss of context”
+  in `ramora/event-storming-viewer/design/inspection.md`. The review selected no
+  fallback policy and inspected no runtime code; existing behavior is not a
+  decided design contract.
