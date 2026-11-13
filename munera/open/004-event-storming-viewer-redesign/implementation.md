@@ -116,3 +116,12 @@ and trade-offs here without rewriting earlier entries.
   (oversized files are not read). Only selection goes through `transition` yet;
   filters/zoom still read from DOM controls. Sample still auto-loads (deliberate
   start state belongs to the inspection-workspace step).
+
+## 2026-11-12 — Slice 2: view state is authoritative in viewer.js
+
+- viewer.js no longer keeps a `selected` variable or reads filter/zoom/all-links
+  from DOM; `view` is the single source. Event handlers call
+  `update(action, render)`; `syncControls()` writes view → controls (used by reset).
+  Still not browser-run (no playwright); verified by `node --check` + model tests.
+- `reset` still resets everything at once (`initialView`); separate filter vs
+  viewport reset UI belongs to the inspection-workspace step.

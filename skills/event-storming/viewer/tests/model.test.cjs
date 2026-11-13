@@ -143,3 +143,13 @@ test('filter and viewport resets are independent; selection survives filtering',
   assert.equal(reset.zoom, 1);
   assert.equal(reset.filters.query, 'provider terms');
 });
+
+test('partial filter updates merge; all-links toggles independently of selection', () => {
+  let v = M.transition(M.initialView(), {type: 'filter', filters: {query: 'refund'}});
+  v = M.transition(v, {type: 'filter', filters: {type: 'event'}});
+  assert.deepEqual(v.filters, {query: 'refund', type: 'event'});
+  v = M.transition(v, {type: 'all-links', value: true});
+  assert.equal(v.allLinks, true);
+  assert.equal(v.selected, null);
+  assert.throws(() => M.transition(v, {type: 'bogus'}), /Unknown view action/);
+});

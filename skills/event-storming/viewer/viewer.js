@@ -9,14 +9,14 @@
     if (className) el.className = className;
     return el;
   };
-  let model, index, view = M.initialView(), selected = null, positions = new Map(), buttons = new Map();
+  let model, index, view = M.initialView(), positions = new Map(), buttons = new Map();
   let width = 0, height = 0, loadGeneration = 0;
   const colWidth = 258, laneWidth = 160, noteWidth = 204, noteHeight = 126;
   const message = (text, error = false) => {
     $('message').textContent = text;
     $('message').classList.toggle('error', error);
   };
-  const match = note => M.matches(note, $('search').value, $('type').value);
+  const match = note => M.matches(note, view.filters.query, view.filters.type);
   const noteById = id => index.notes.get(id);
 
   Object.entries(M.types).forEach(([type, label]) => {
@@ -32,7 +32,6 @@
 
   function select(id, focus = false) {
     view = M.transition(view, {type: 'select', id});
-    selected = view.selected;
     buttons.forEach((button, key) => button.setAttribute('aria-pressed', String(key === id)));
     renderDetails();
     renderLinks();
@@ -43,6 +42,7 @@
   }
 
   function renderDetails() {
+    const selected = view.selected;
     const panel = $('details');
     panel.replaceChildren();
     const title = make('h2');
@@ -137,6 +137,7 @@
   }
 
   function renderLinks() {
+    const selected = view.selected;
     const svg = $('links');
     svg.replaceChildren();
     const svgEl = (tag, attrs) => {
@@ -149,7 +150,7 @@
     marker.append(svgEl('polygon', {points: '0,0 10,5 0,10', fill: '#3c666e'}));
     defs.append(marker);
     svg.append(defs);
-    model.links.filter(link => ($('all-links').checked || link.from === selected || link.to === selected) && match(noteById(link.from)) && match(noteById(link.to))).forEach(link => {
+    model.links.filter(link => (view.allLinks || link.from === selected || link.to === selected) && match(noteById(link.from)) && match(noteById(link.to))).forEach(link => {
       const from = positions.get(link.from), to = positions.get(link.to);
       let d, tx, ty;
       if (from.x === to.x) {
@@ -183,7 +184,7 @@
   }
 
   function applyZoom() {
-    const scale = Number($('zoom').value);
+    const scale = view.zoom;
     $('board').style.transform = `scale(${scale})`;
     Object.assign($('board-wrap').style, {width: `${width * scale}px`, height: `${height * scale}px`});
   }
@@ -198,13 +199,16 @@
     renderDetails();
     renderLinks();
   }
+  /* Reflect view state into form controls; controls are inputs, never the source of truth. */
+  function syncControls() {
+    $('search').value = view.filters.query;
+    $('type').value = view.filters.type;
+    $('zoom').value = String(view.zoom);
+    $('all-links').checked = view.allLinks;
+  }
   function reset() {
-    $('search').value = '';
-    $('type').value = '';
-    $('zoom').value = '1';
-    $('all-links').checked = false;
     view = M.initialView();
-    selected = null;
+    syncControls();
     buttons.forEach(button => button.setAttribute('aria-pressed', 'false'));
     applyZoom();
     applyFilters();
@@ -215,7 +219,6 @@
     model = admitted.board;
     index = admitted.index;
     view = M.initialView();
-    selected = null;
     $('title').textContent = model.session.title;
     document.title = `${model.session.title} · EventStorming`;
     ['question', 'review', 'scope', 'participants'].forEach(key => { $(key).textContent = model.session[key]; });
@@ -223,10 +226,11 @@
     renderBoard();
     reset();
   }
-  $('search').addEventListener('input', applyFilters);
-  $('type').addEventListener('change', applyFilters);
-  $('zoom').addEventListener('change', applyZoom);
-  $('all-links').addEventListener('change', renderLinks);
+  const update = (action, render) => { view = M.transition(view, action); render(); };
+  $('search').addEventListener('input', e => update({type: 'filter', filters: {query: e.target.value}}, applyFilters));
+  $('type').addEventListener('change', e => update({type: 'filter', filters: {type: e.target.value}}, applyFilters));
+  $('zoom').addEventListener('change', e => update({type: 'zoom', zoom: Number(e.target.value)}, applyZoom));
+  $('all-links').addEventListener('change', e => update({type: 'all-links', value: e.target.checked}, renderLinks));
   $('reset').addEventListener('click', reset);
   $('sample').addEventListener('click', () => {
     loadGeneration++;

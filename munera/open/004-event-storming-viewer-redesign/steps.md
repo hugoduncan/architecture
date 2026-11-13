@@ -29,8 +29,9 @@ and annotate completed items with test results, evidence paths, or commits.
       and file-admission responsibilities; add pure selector/transition tests.
       `model.js`: admit/admitValue/indexBoard/deepFreeze, initialView/transition,
       visibleNotes/selectionOutsideFilters; 4 new tests (11/11 pass).
-  - [ ] Route remaining DOM-read filter/zoom/all-links state in `viewer.js`
-        through `view` (currently only selection uses `transition`).
+  - [x] Route remaining DOM-read filter/zoom/all-links state in `viewer.js`
+        through `view`. Controls now dispatch transitions; `syncControls`
+        reflects view → DOM. Model tests 12/12; viewer.js syntax-checked only.
 - [ ] Stage imports, preserve prior accepted state on rejection, ignore obsolete
       read results, and define honest renderer-fault recovery/fallback behavior.
       Staging/rejection/obsolete-read done via `M.admit`; renderer-fault
