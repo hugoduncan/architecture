@@ -441,3 +441,7 @@ Closed as accepted for current use, not abandoned. Tasks 001–003 are unchanged
 - addressed 1 review step: named `slotPitch` shared by board layout and
   link routing in `viewer.js` (no remaining `158` literals).
 - 36 model+fixture tests pass; all 7 browser suites pass on Chrome (file://).
+
+## 2026-11-13 — implementation-review (14)
+
+- Added 1 follow-up step. 36 model tests pass.

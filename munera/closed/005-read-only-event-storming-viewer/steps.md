@@ -366,3 +366,20 @@ verification. G5 was resolved by scoped user acceptance; see Slice 7.
       suites cover link rendering.
       - Done: `slotPitch = 158` declared with `colWidth`/`noteHeight`; used
         for lane height, stack top, and adjacent-slot link routing.
+
+## Implementation-review follow-up (14)
+
+- [ ] Derive Up/Down board stepping from reading order. In `model.js`,
+      `stepNote` handles ArrowUp/ArrowDown by filtering same-column
+      candidates, sorting them by lane distance and then slot distance, and
+      picking the top or bottom slot of the nearest lane with a `reduce`. This
+      re-derives the lane-then-stack order that `ids` already has: `ids` is
+      `projection().results`, which is `index.order` (columns × lanes × stack)
+      filtered by `visible`. So ArrowDown is just the next id in `ids` with the
+      same `position.c`, and ArrowUp is the previous one; with none, keep
+      `current`. A probe compared both versions on every non-malformed fixture,
+      for every note and both keys, with four filter subsets: 1,808 cases, no
+      differences. Replace the vertical branch with that scan, so vertical
+      stepping comes from the same layout derivation as reviews (11)/(12). Keep
+      the sort for Left/Right, which needs nearest-lane/slot distance. The
+      existing `stepNote` model and fixture tests cover the behaviour.
