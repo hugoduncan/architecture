@@ -89,3 +89,9 @@ notes/checklist were preserved rather than reorganized. Staged and unstaged
   a competing recovery policy: use `ramora/event-storming-viewer/design/state-boundaries.md`
   for the settled contract. C4's verification concern remains relevant; agreement
   on behavior does not discharge its evidence obligation.
+
+## 2026-11-12 — plan-review: ambiguity turn
+
+- Ambiguity review added 1 new design step: clarify custom-field display versus
+  preservation/noninterpretation in Slice 1. Source inspection only; no runtime
+  tests run. Plan and execution checklist unchanged.
