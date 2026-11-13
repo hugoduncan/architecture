@@ -36,22 +36,24 @@ verification. G5 gates formal acceptance (AC7) only, not engineering work.
 
 ## Slice 2: Load lifecycle and recovery
 
-- [ ] Verify distinct start/example/loading/empty/error states with empty and
+- [x] Verify distinct start/example/loading/empty/error states with empty and
       malformed fixtures (AC1).
-- [ ] Verify structural/schema and explicit-reference admission checks reject
+- [x] Verify structural/schema and explicit-reference admission checks reject
       invalid boards without replacing the accepted board, including types,
       enumerations, limits, collection-local unique IDs, references, and
       self-link rejection (AC1, AC6).
-- [ ] Verify overlapping/stale read ordering: a stale read never replaces a
+- [x] Verify overlapping/stale read ordering: a stale read never replaces a
       later accepted board (AC1).
-- [ ] Implement and test the renderer-failure outcome table: previous board
+- [x] Implement and test the renderer-failure outcome table: previous board
       restored → it remains accepted with board/list/inspector/counts
       referring to it and export available; restoration fails or no previous
       board → no accepted board, unavailable/start state with Open board and
       Explore example retry paths, export disabled (AC1, AC5).
-- [ ] Verify local `file://` startup, offline operation, and data-only
+- [x] Verify local `file://` startup, offline operation, and data-only
       rendering with injection/unsafe fixtures; confirm no network access and
       no new runtime dependencies (AC6).
+      - Slice 2 evidence: tests/browser-lifecycle.cjs (Chrome, file://);
+        schema/limits/enums in model.test.cjs. See implementation.md Slice 2.
 
 ## Slice 3: Synchronized inspection
 

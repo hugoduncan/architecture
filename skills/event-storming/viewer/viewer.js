@@ -361,6 +361,7 @@
       accepted = admitted;
     } catch (error) {
       const fault = new Error(`The board could not be displayed (${error.message}).`);
+      fault.render = true;
       try {
         if (!accepted) throw error;
         show(accepted);
@@ -456,7 +457,7 @@
       message(`Loaded ${file.name}. Data stays in this browser tab.`);
     } catch (error) {
       if (generation !== loadGeneration) return;
-      if (error.unrecoverable) renderFault(error);
+      if (error.render) renderFault(error);
       else message(`Could not load board: ${error.message} The previous board is unchanged.`, true);
     } finally {
       if (generation === loadGeneration) {

@@ -167,3 +167,23 @@ notes/checklist were preserved rather than reorganized. Staged and unstaged
   "not verified saving" notice in export message yet (likely gap) → Slice 5.
   AC6 fixtures (unsafe/malformed) + smoke network check exist → Slice 2.
   AC7 needs G5 human agreement → Slice 7.
+
+## 2026-11-12 — Slice 2: load lifecycle and recovery
+
+- New `tests/browser-lifecycle.cjs` (README updated) covers AC1/AC5(partial)/AC6:
+  start/error/empty states, five malformed fixtures + non-JSON keep the accepted
+  board, loading (`aria-busy`, "Reading…"), stale read ignored after a later
+  load and after choosing the example, both render-fault outcomes incl. export
+  bytes == accepted board after restore, and export during a pending read.
+  Schema/types/enums/limits/self-link already covered by model.test.cjs
+  "rejects missing…" (no new model tests needed).
+- Test hook: `addInitScript` patches `File.prototype.text` so `slow-*` files
+  resolve only on `window.releaseRead[name]()` — reusable for Slice 5.
+- Fix (viewer.js): recoverable render faults from file loads were reported as
+  "Could not load board: …"; `commit` now tags faults `render = true` and
+  `openFile` routes them through `renderFault` (same wording as example path).
+- Pending-read export already evidenced here; Slice 5 still owns the
+  not-verified-saving / non-persistence notice (gap).
+- Runs: model+fixtures 36/36; browser smoke/inspection/boundary/lifecycle pass
+  (Chrome via PLAYWRIGHT_MODULE=/private/tmp/pw/node_modules/playwright).
+  No runtime dependencies added.

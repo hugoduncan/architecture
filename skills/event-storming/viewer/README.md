@@ -104,7 +104,15 @@ PLAYWRIGHT_MODULE=/absolute/path/to/playwright \
   node skills/event-storming/viewer/tests/browser-inspection.cjs
 PLAYWRIGHT_MODULE=/absolute/path/to/playwright \
   node skills/event-storming/viewer/tests/browser-boundary.cjs
+PLAYWRIGHT_MODULE=/absolute/path/to/playwright \
+  node skills/event-storming/viewer/tests/browser-lifecycle.cjs
 ```
+
+`browser-lifecycle.cjs` covers loading: start/error/empty states, malformed
+candidates never replacing the accepted board, loading and stale-read ordering,
+export during a pending read, both renderer-failure outcomes (restored board
+with export identity; unrecoverable → start state, export disabled), and inert
+unsafe text with no network access.
 
 `browser-boundary.cjs` checks the read-only boundary: approval-like custom fields
 produce no approval controls or displayed status, and `session.review` is shown
