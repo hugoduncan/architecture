@@ -3,7 +3,7 @@
    states, admission rejection keeps the accepted board, stale reads never win,
    the renderer-failure outcome table (including export identity), and inert unsafe text. */
 'use strict';
-const {chromium} = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
+const {launch} = require('./browser-launch.cjs');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -13,7 +13,7 @@ const fixture = name => fs.readFileSync(path.join(__dirname, 'fixtures', `${name
 const sampleText = JSON.stringify(sample, null, 2) + '\n';
 
 (async () => {
-  const browser = await chromium.launch({channel: 'chrome', headless: true});
+  const browser = await launch();
   try {
     const context = await browser.newContext({acceptDownloads: true, viewport: {width: 1440, height: 1000}});
     const page = await context.newPage();

@@ -2,13 +2,13 @@
    Browser regressions for the inspection workspace: results/chips, surface agreement,
    history/reveal/fit, keyboard + skip links, start/loading, and render-fault recovery. */
 'use strict';
-const {chromium} = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
+const {launch} = require('./browser-launch.cjs');
 const assert = require('node:assert/strict');
 const path = require('node:path');
 const {pathToFileURL} = require('node:url');
 const sample = require('../sample.js');
 (async () => {
-  const browser = await chromium.launch({channel: 'chrome', headless: true});
+  const browser = await launch();
   try {
     const page = await browser.newPage({viewport: {width: 1440, height: 1000}});
     const errors = [], network = [];

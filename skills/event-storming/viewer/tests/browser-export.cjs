@@ -4,7 +4,7 @@
    it uses the accepted board at command time (pending read, failed candidate); notices say
    saving is not verified and board/view state does not survive reload. */
 'use strict';
-const {chromium} = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
+const {launch} = require('./browser-launch.cjs');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -22,7 +22,7 @@ custom.links[0].weight = 3;
 const customText = JSON.stringify(custom);
 
 (async () => {
-  const browser = await chromium.launch({channel: 'chrome', headless: true});
+  const browser = await launch();
   try {
     const context = await browser.newContext({acceptDownloads: true, viewport: {width: 1440, height: 1000}});
     const page = await context.newPage();

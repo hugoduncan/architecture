@@ -114,6 +114,11 @@ PLAYWRIGHT_MODULE=/absolute/path/to/playwright \
   node skills/event-storming/viewer/tests/browser-export.cjs
 ```
 
+Each suite reads `BROWSER` to select the engine: `chrome` (default, installed
+Google Chrome), or the Playwright-bundled `chromium`, `firefox`, `webkit`
+(install them with `npx playwright install` for the matching Playwright
+version). The engine name and version are printed to stderr.
+
 `browser-export.cjs` checks that export is the complete unchanged parsed board
 (custom fields, filtered-out notes) regardless of filters and selection, uses the
 accepted board while a read is pending or after a rejected candidate, and that

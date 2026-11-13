@@ -2,13 +2,13 @@
    AC4 read-only boundary: approval-like custom fields create no approval controls or
    computed status; known session.review is shown unchanged and qualified as author text. */
 'use strict';
-const {chromium} = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
+const {launch} = require('./browser-launch.cjs');
 const assert = require('node:assert/strict');
 const path = require('node:path');
 const {pathToFileURL} = require('node:url');
 const sample = require('../sample.js');
 (async () => {
-  const browser = await chromium.launch({channel: 'chrome', headless: true});
+  const browser = await launch();
   try {
     const page = await browser.newPage({viewport: {width: 1440, height: 1000}});
     const errors = [], network = [];

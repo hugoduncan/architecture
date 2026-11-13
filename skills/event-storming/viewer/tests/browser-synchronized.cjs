@@ -3,7 +3,7 @@
    agreement across every filter combination, full-text and relationship reachability on
    long-text/repeated/dense fixtures, and filters that never change board content. */
 'use strict';
-const {chromium} = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
+const {launch} = require('./browser-launch.cjs');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -12,7 +12,7 @@ const sample = require('../sample.js');
 const fixture = name => fs.readFileSync(path.join(__dirname, 'fixtures', `${name}.json`), 'utf8');
 
 (async () => {
-  const browser = await chromium.launch({channel: 'chrome', headless: true});
+  const browser = await launch();
   try {
     const context = await browser.newContext({acceptDownloads: true, viewport: {width: 1440, height: 1000}});
     const page = await context.newPage();

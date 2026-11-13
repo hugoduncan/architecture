@@ -234,3 +234,18 @@ notes/checklist were preserved rather than reorganized. Staged and unstaged
   Tests match on those phrases.
 - Filtered notes use class `dimmed` (not `dim`).
 - Runs: model 36/36; all seven browser suites pass (Chrome).
+
+## 2026-11-12 — Slice 6: regression and environment evidence
+
+- Model + fixtures: `node --test tests/*.test.cjs` 36/36 pass (Node v26.12.0).
+- New `tests/browser-launch.cjs`: every browser suite now launches through
+  `launch()`. `BROWSER` ∈ {chrome (default), chromium, firefox, webkit}. It logs
+  `browser: <name> <version>` to stderr. README updated.
+- Chrome 157.0.8103.51 (Playwright 1.65.0, file://): smoke, inspection,
+  boundary, lifecycle, synchronized, orientation, export all pass with no
+  network or script errors.
+- Unsupported in this environment: Playwright 1.65 needs chromium_headless_shell-1254,
+  firefox-1572, and webkit-2388. The cache has only older builds (firefox-1422,
+  webkit-1883), so launch fails with "Executable doesn't exist". No engine
+  was downloaded autonomously because that requires network. Safari.app is
+  installed but Playwright cannot drive it. Follow-up step added.
