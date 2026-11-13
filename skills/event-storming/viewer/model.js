@@ -85,7 +85,7 @@
     const incoming = new Map(board.notes.map(note => [note.id, []]));
     const outgoing = new Map(board.notes.map(note => [note.id, []]));
     board.links.forEach(link => { outgoing.get(link.from).push(link); incoming.get(link.to).push(link); });
-    return {notes: byId(board.notes), lanes: byId(board.lanes), columns: byId(board.columns), incoming, outgoing};
+    return {notes: byId(board.notes), links: byId(board.links), lanes: byId(board.lanes), columns: byId(board.columns), incoming, outgoing};
   }
   /* Staged admission: parse, validate, copy, freeze and index before anything is accepted.
      Returns a result value; callers commit only {ok: true}. */
@@ -253,7 +253,23 @@
       counts: {notes: board.notes.length, links: board.links.length,
         lanes: board.lanes.length, columns: board.columns.length}};
   }
-  const api = {boardSummary, stepNote, stepResult, relationships, types, statuses, maxBytes, validate, matches, connections, deepFreeze, indexBoard,
+  /* One derived projection of (board, view) shared by board, results list and inspector,
+     so the three surfaces cannot disagree. Board values are only read; view is the sole
+     authority for selection/filters. Links shown: all (if allLinks) or the selection's,
+     restricted to links whose both endpoints match the filters. */
+  function projection(board, index, view) {
+    const visible = new Set(visibleNotes(board, view).map(note => note.id));
+    const selected = view.selected && index.notes.has(view.selected) ? view.selected : null;
+    return Object.freeze({
+      visible, dimmed: board.notes.filter(note => !visible.has(note.id)).map(note => note.id),
+      results: results(board, index, view).map(note => note.id),
+      count: {matching: visible.size, total: board.notes.length},
+      chips: filterChips(view), selected,
+      selectedOutsideFilters: Boolean(selected) && !visible.has(selected),
+      links: board.links.filter(link => (view.allLinks || (selected && (link.from === selected || link.to === selected))) &&
+        visible.has(link.from) && visible.has(link.to)).map(link => link.id)});
+  }
+  const api = {projection, boardSummary, stepNote, stepResult, relationships, types, statuses, maxBytes, validate, matches, connections, deepFreeze, indexBoard,
     admit, admitValue, serialize, initialView, transition, visibleNotes, selectionOutsideFilters,
     orderedNotes, results, filterChips, fitZoom, rescroll, minZoom, maxZoom};
   if (typeof module !== 'undefined' && module.exports) module.exports = api;

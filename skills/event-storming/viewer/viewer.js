@@ -16,7 +16,6 @@
     $('message').textContent = text;
     $('message').classList.toggle('error', error);
   };
-  const match = note => M.matches(note, view.filters.query, view.filters.type, view.filters.status);
   const noteById = id => index.notes.get(id);
 
   Object.entries(M.types).forEach(([type, label]) => {
@@ -56,14 +55,15 @@
     const id = view.selected;
     syncHistory();
     buttons.forEach((button, key) => button.setAttribute('aria-pressed', String(key === id)));
-    renderResults();
-    renderDetails();
-    renderLinks();
+    const p = M.projection(model, index, view);
+    renderResults(p);
+    renderDetails(p);
+    renderLinks(p);
     if (focus) reveal(true);
   }
 
-  function renderDetails() {
-    const selected = view.selected;
+  function renderDetails(p) {
+    const selected = p.selected;
     const panel = $('details');
     panel.replaceChildren();
     const title = make('h2');
@@ -77,7 +77,7 @@
     panel.append(make('div', `${note.id} · ${M.types[note.type]}`, 'eyebrow'));
     title.textContent = note.title;
     panel.append(title);
-    if (!match(note)) {
+    if (p.selectedOutsideFilters) {
       const outside = make('p', 'This selected note is outside the current filters. ', 'review');
       const clear = make('button', 'Clear filters');
       clear.type = 'button';
@@ -168,8 +168,7 @@
     applyFilters();
   }
 
-  function renderLinks() {
-    const selected = view.selected;
+  function renderLinks(p) {
     const svg = $('links');
     svg.replaceChildren();
     const svgEl = (tag, attrs) => {
@@ -182,7 +181,7 @@
     marker.append(svgEl('polygon', {points: '0,0 10,5 0,10', fill: '#3c666e'}));
     defs.append(marker);
     svg.append(defs);
-    model.links.filter(link => (view.allLinks || link.from === selected || link.to === selected) && match(noteById(link.from)) && match(noteById(link.to))).forEach(link => {
+    p.links.map(id => index.links.get(id)).forEach(link => {
       const from = positions.get(link.from), to = positions.get(link.to);
       let d, tx, ty;
       if (from.x === to.x) {
@@ -235,22 +234,18 @@
     });
   }
   function applyFilters() {
-    let count = 0;
-    model.notes.forEach(note => {
-      const visible = match(note);
-      if (visible) count++;
-      buttons.get(note.id).classList.toggle('dimmed', !visible);
-    });
-    $('count').textContent = `${count} / ${model.notes.length} notes match`;
-    renderChips();
-    renderResults();
-    renderDetails();
-    renderLinks();
+    const p = M.projection(model, index, view);
+    model.notes.forEach(note => buttons.get(note.id).classList.toggle('dimmed', !p.visible.has(note.id)));
+    $('count').textContent = `${p.count.matching} / ${p.count.total} notes match`;
+    renderChips(p);
+    renderResults(p);
+    renderDetails(p);
+    renderLinks(p);
   }
-  function renderChips() {
+  function renderChips(p) {
     const box = $('filter-chips');
     box.replaceChildren();
-    const chips = M.filterChips(view);
+    const chips = p.chips;
     chips.forEach(chip => {
       const button = make('button', `${chip.label} ×`, 'chip');
       button.type = 'button';
@@ -271,10 +266,10 @@
     if (model) applyFilters();
   }
   /* Ordered list equivalent of the board; selection is shared via view state. */
-  function renderResults() {
+  function renderResults(p) {
     const list = $('results');
     list.replaceChildren();
-    const hits = M.results(model, index, view);
+    const hits = p.results.map(noteById);
     if (!hits.length) {
       list.append(make('li', model.notes.length ? 'No notes match the current filters.' : 'This board has no notes.', 'empty'));
       return;
@@ -407,7 +402,7 @@
   $('type').addEventListener('change', e => update({type: 'filter', filters: {type: e.target.value}}, applyFilters));
   $('status').addEventListener('change', e => update({type: 'filter', filters: {status: e.target.value}}, applyFilters));
   $('zoom').addEventListener('change', e => update({type: 'zoom', zoom: Number(e.target.value)}, applyZoom));
-  $('all-links').addEventListener('change', e => update({type: 'all-links', value: e.target.checked}, renderLinks));
+  $('all-links').addEventListener('change', e => update({type: 'all-links', value: e.target.checked}, () => renderLinks(M.projection(model, index, view))));
   $('reset').addEventListener('click', reset);
   $('reset-filters').addEventListener('click', clearFilters);
   $('reset-viewport').addEventListener('click', () => update({type: 'reset-viewport'}, () => {

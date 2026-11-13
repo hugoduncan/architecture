@@ -227,3 +227,13 @@ and trade-offs here without rewriting earlier entries.
   a test fails if committed JSON drifts from the generator.
 - JSON files double as manual browser inputs (Open board) and future playwright/U6 workloads.
 - Run all model tests: `node --test tests/` (from `viewer/`).
+
+## 2026-11-12 — Slice 12: single shared projection
+
+- `M.projection(board, index, view)` → frozen `{visible:Set, dimmed, results(ids, reading
+  order), count{matching,total}, chips, selected (null if unknown id), selectedOutsideFilters,
+  links(ids)}`. All render paths (`applyFilters`, `renderSelection`, all-links toggle) compute
+  it once and pass `p` to renderChips/Results/Details/Links; viewer.js no longer has its own
+  `match` helper. Links rule unchanged: allLinks or touching selection, both endpoints visible.
+- `indexBoard` now also returns `links: Map(id → link)`.
+- Not browser-run (no playwright).

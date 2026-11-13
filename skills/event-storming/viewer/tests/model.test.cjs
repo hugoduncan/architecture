@@ -312,3 +312,38 @@ test('boardSummary separates source review from board information', () => {
   assert.deepEqual(s.counts, {notes: sample.notes.length, links: sample.links.length,
     lanes: sample.lanes.length, columns: sample.columns.length});
 });
+
+test('projection keeps board, results list and inspector consistent across view states', () => {
+  const {board, index} = M.admitValue(copy());
+  const before = M.serialize(board);
+  const views = [M.initialView()];
+  let v = M.initialView();
+  for (const action of [{type: 'select', id: 'E4'}, {type: 'filter', filters: {type: 'event'}},
+    {type: 'all-links', value: true}, {type: 'filter', filters: {query: 'zzz-no-match'}},
+    {type: 'clear-filters'}, {type: 'back'}, {type: 'select', id: 'missing'}]) {
+    v = M.transition(v, action);
+    views.push(v);
+  }
+  for (const view of views) {
+    const p = M.projection(board, index, view);
+    const ordered = M.orderedNotes(board).map(n => n.id).filter(id => p.visible.has(id));
+    assert.deepEqual(p.results, ordered, 'results = visible notes in reading order');
+    assert.equal(p.count.matching + p.dimmed.length, p.count.total);
+    assert.ok(p.dimmed.every(id => !p.visible.has(id)));
+    assert.equal(p.selected, index.notes.has(view.selected) ? view.selected : null);
+    assert.equal(p.selectedOutsideFilters, Boolean(p.selected) && !p.results.includes(p.selected));
+    assert.equal(p.selectedOutsideFilters, Boolean(p.selected) && M.selectionOutsideFilters(board, index, view));
+    for (const id of p.links) {
+      const link = index.links.get(id);
+      assert.ok(p.visible.has(link.from) && p.visible.has(link.to), 'links only between visible notes');
+      if (!view.allLinks) assert.ok([link.from, link.to].includes(p.selected));
+    }
+    assert.deepEqual(p.chips, M.filterChips(view));
+  }
+  assert.equal(M.serialize(board), before, 'projection never mutates the board');
+});
+
+test('projection with no selection and links off shows no links', () => {
+  const {board, index} = M.admitValue(copy());
+  assert.deepEqual(M.projection(board, index, M.initialView()).links, []);
+});

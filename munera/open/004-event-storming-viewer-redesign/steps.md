@@ -63,8 +63,11 @@ and annotate completed items with test results, evidence paths, or commits.
       viewer Results list + chips + Clear filters. Model tests 17/17; viewer
       `node --check` only.
   - [ ] Browser-verify results list/chips/zero-result behaviour (needs playwright).
-- [ ] Synchronize board, list, and inspector without duplicating authoritative
+- [x] Synchronize board, list, and inspector without duplicating authoritative
       state or mutating snapshot data; assert consistency in tests.
+      `M.projection` shared by board/count/chips/results/inspector/links;
+      consistency + non-mutation tests. Model tests 33/33; `node --check` only.
+  - [ ] Browser-verify the three surfaces agree after select/filter/back (needs playwright).
 - [x] Expose full titles, descriptions, evidence/ownership, relationship directions,
       conditions, branch alternatives, and endpoints outside filters/viewport.
       `M.relationships` + inspector: direction, condition, branch alternatives,
