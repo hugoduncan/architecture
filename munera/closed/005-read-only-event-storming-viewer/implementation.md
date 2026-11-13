@@ -519,3 +519,10 @@ Closed as accepted for current use, not abandoned. Tasks 001–003 are unchanged
 ## 2026-11-13 — test review (7)
 
 - Added 3 follow-up steps. 35 model tests pass, and the boundary and lifecycle suites pass on Chrome 157.
+
+## 2026-11-13 — test review (7) follow-up
+
+- addressed 3 review steps: boundary approval-like fields all use `*-MARK`
+  markers; lifecycle unsafe/non-JSON duplicates of smoke removed (header,
+  summary, README updated); lifecycle count/board-info wording unpinned.
+- 35 model+fixture tests pass; all 7 browser suites pass on Chrome 157 (file://).

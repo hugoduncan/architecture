@@ -572,7 +572,7 @@ verification. G5 was resolved by scoped user acceptance; see Slice 7.
 
 ## Test review follow-up (7)
 
-- [ ] Use distinctive markers for every approval-like field in
+- [x] Use distinctive markers for every approval-like field in
       `browser-boundary.cjs`, as test review (6) did for the model test.
       `board.approval.status = 'approved'` and `board.session.approved = true`
       are never checked: the body assert only looks for `APPROVER-MARK` and
@@ -580,7 +580,7 @@ verification. G5 was resolved by scoped user acceptance; see Slice 7.
       `APPROVAL-STATUS-MARK` and `SESSION-APPROVED-MARK`, and assert that no
       `-MARK` text appears in the page body. Plain words like "approved" can
       also show up in ordinary board text, so they aren't safe markers.
-- [ ] Drop the weaker duplicate data-only checks from `browser-lifecycle.cjs`.
+- [x] Drop the weaker duplicate data-only checks from `browser-lifecycle.cjs`.
       The "Unsafe fixture" block asserts there is no `img`/inline `script` and
       that the markup appears as text. It never selects a note, so its
       `#details img` check can't fail. `browser-smoke.cjs` covers the same
@@ -591,7 +591,9 @@ verification. G5 was resolved by scoped user acceptance; see Slice 7.
       Update the lifecycle header and summary line, and the README lifecycle
       paragraph ("inert unsafe text"), so each behaviour has one authoritative
       browser test.
-- [ ] Stop pinning count wording in `browser-lifecycle.cjs`, following test
+      - Done: unsafe and `garbage.json` blocks removed; header points to
+        browser-smoke.cjs; summary and README drop "inert unsafe text".
+- [x] Stop pinning count wording in `browser-lifecycle.cjs`, following test
       review (6). The precondition `assert.match(text('count'), /notes match/)`
       only needs to show that a count is displayed before the unrecoverable
       fault. Assert that it is non-empty, or parse its numbers as
@@ -599,3 +601,5 @@ verification. G5 was resolved by scoped user acceptance; see Slice 7.
       `assert.match(text('board-info'), /^16 notes/)` (both restore cases) fix
       where the note count sits in the text. Check that it contains `16 notes`,
       as `browser-orientation.cjs` does.
+      - Done: precondition asserts `#count` non-empty; both restore cases
+        check `#board-info` includes `16 notes`.

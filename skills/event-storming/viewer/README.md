@@ -151,8 +151,7 @@ changes exported content.
 candidates never replacing the accepted board, loading and stale-read ordering,
 both renderer-failure outcomes for file and
 example replacement (restored board with export identity; unrecoverable → start
-state, export disabled), and inert
-unsafe text with no network access.
+state, export disabled), with no network access.
 
 `browser-boundary.cjs` checks the read-only boundary: approval-like custom fields
 produce no approval controls or displayed status, and `session.review` is shown

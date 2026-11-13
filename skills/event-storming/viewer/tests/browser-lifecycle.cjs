@@ -1,8 +1,9 @@
 /* Optional: PLAYWRIGHT_MODULE=/absolute/path/to/playwright node tests/browser-lifecycle.cjs
    Browser regressions for the load lifecycle (AC1, AC5, AC6): start/loading/empty/error
    states, admission rejection keeps the accepted board, stale reads never win,
-   the renderer-failure outcome table (including its export identity), and inert unsafe text.
-   Pending-read and rejected-candidate export identity: browser-export.cjs. */
+   and the renderer-failure outcome table (including its export identity).
+   Pending-read and rejected-candidate export identity: browser-export.cjs.
+   Non-JSON input and inert unsafe text: browser-smoke.cjs. */
 'use strict';
 const {launch, openViewer, fixture} = require('./browser-launch.cjs');
 const assert = require('node:assert/strict');
@@ -37,7 +38,7 @@ const sampleText = JSON.stringify(sample);
     assert.match(await text('results'), /This board has no notes/);
     assert.equal(await page.locator('.note').count(), 0);
 
-    // Accepted board survives every malformed candidate (structure, references, self-link, ids, version, non-JSON).
+    // Accepted board survives every malformed candidate (structure, references, self-link, ids, version).
     await upload('#file', 'sample.json', sampleText);
     const malformed = ['malformed-type', 'malformed-version', 'malformed-dangling-link', 'malformed-duplicate-id', 'malformed-self-link'];
     for (const name of malformed) {
@@ -46,8 +47,6 @@ const sampleText = JSON.stringify(sample);
       assert.equal(await text('title'), sample.session.title, name);
       assert.equal(await page.locator('.note').count(), 16, name);
     }
-    await upload('#file', 'garbage.json', '{not json');
-    assert.match(await text('message'), /Could not load board/);
 
     // Loading state, and a stale read never replaces a later accepted board.
     const later = structuredClone(sample); later.session.title = 'Later board';
@@ -83,7 +82,7 @@ const sampleText = JSON.stringify(sample);
     assert.equal(await text('title'), sample.session.title);
     assert.equal(await page.locator('.note').count(), 16);
     assert.equal(await page.locator('#results button').count(), 16);
-    assert.match(await text('board-info'), /^16 notes/);
+    assert.ok((await text('board-info')).includes('16 notes'));
     await page.locator('[data-note-id="E2"]').click();
     assert.equal(await text('detail-title'), 'Payment requested');
     assert.deepEqual(await exportedJson(), sample, 'export after restore is the previous board, not the failed candidate');
@@ -102,13 +101,13 @@ const sampleText = JSON.stringify(sample);
     assert.notEqual(restoredTitle, startupTitle, 'tab title is not the startup title');
     assert.equal(await page.locator('.note').count(), 16);
     assert.equal(await page.locator('#results button').count(), 16);
-    assert.match(await text('board-info'), /^16 notes/);
+    assert.ok((await text('board-info')).includes('16 notes'));
     assert.deepEqual(await exportedJson(), later, 'export after example restore is the previous board');
 
     // Renderer failure where restoration also fails: no accepted board, start state, export disabled, retry works.
     await page.locator('[data-note-id="E3"]').click();
     await page.locator('#search').fill('payment');
-    assert.match(await text('count'), /notes match/);
+    assert.notEqual(await text('count'), '', 'a count is displayed before the fault');
     assert.ok(await page.locator('#back').isEnabled());
     assert.ok(await page.locator('#reveal').isEnabled());
     await page.evaluate(() => { window.EventStormingModel.boardSummary = () => { throw new Error('boom'); }; });
@@ -137,12 +136,7 @@ const sampleText = JSON.stringify(sample);
     assert.ok(await page.locator('#loaded').isVisible());
     assert.equal(await page.locator('.note').count(), 16);
 
-    // Unsafe fixture: markup stays text, no script runs.
-    await upload('#file', 'unsafe.json', fixture('unsafe'));
-    assert.equal(await page.locator('#board img, #details img, #results img, script:not([src])').count(), 0);
-    assert.ok((await text('board')).includes('<img src=x onerror=alert(1)>'));
-
     assertClean();
-    console.log('Browser lifecycle checks passed: start/error/empty states, rejection keeps accepted board, loading + stale reads, render-fault outcome table (file and example replacement) with export identity, inert unsafe text, offline.');
+    console.log('Browser lifecycle checks passed: start/error/empty states, rejection keeps accepted board, loading + stale reads, render-fault outcome table (file and example replacement) with export identity, offline.');
   } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });

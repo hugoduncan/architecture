@@ -10,15 +10,15 @@ const sample = require('../sample.js');
   try {
     const {page, upload, assertClean} = await openViewer(browser);
     const board = structuredClone(sample);
-    board.approval = {status: 'approved', by: 'APPROVER-MARK'};
-    board.session.approved = true;
+    board.approval = {status: 'APPROVAL-STATUS-MARK', by: 'APPROVER-MARK'};
+    board.session.approved = 'SESSION-APPROVED-MARK';
     board.notes[0].approvalStatus = 'APPROVAL-MARK';
     await upload('#start-file', 'b.json', JSON.stringify(board));
     assert.ok(await page.locator('#loaded').isVisible());
     await page.locator(`[data-note-id="${board.notes[0].id}"]`).click();
 
     const body = await page.locator('body').innerText();
-    assert.doesNotMatch(body, /APPROVER-MARK|APPROVAL-MARK/, 'approval-like fields are not displayed as status');
+    assert.doesNotMatch(body, /-MARK/, 'approval-like fields are not displayed as status');
     const controls = await page.locator('button, input, select, a, [role="button"]').evaluateAll(els =>
       els.map(e => `${e.textContent} ${e.getAttribute('aria-label') || ''} ${e.id}`));
     assert.deepEqual(controls.filter(t => /approv|withdraw|sign.?off|accept/i.test(t)), [], 'no approval controls');
