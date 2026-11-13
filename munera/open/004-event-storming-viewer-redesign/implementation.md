@@ -179,3 +179,14 @@ and trade-offs here without rewriting earlier entries.
   (also syncs Back/Forward/Reveal disabled state). Reset filters keeps zoom/
   selection/history; Reset zoom & position keeps filters/selection; Reset all = initialView.
 - Not browser-run (no playwright).
+
+## 2026-11-12 — Slice 8: keyboard list equivalents, skip links
+
+- `M.stepResult(ids, current, key)` pure: clamps at ends; unknown/filtered-out
+  selection → first (Down) / last (Up); unknown key → current; empty → undefined.
+- viewer: `#results` keydown uses `M.results` order, calls `select`, refocuses the
+  `aria-current` button (list rebuilds on render, so focus must be restored).
+- Skip-link targets: `#viewport`, `#results-title` and `#details` (latter two got
+  `tabindex="-1"`). Narrow screens show skip links as a sticky Board/List/Details nav
+  (anchor jumps, not tabs — no hidden panels, so no extra view state).
+- Not browser-run (no playwright).

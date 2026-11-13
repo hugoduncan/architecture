@@ -362,6 +362,22 @@
       ? `${error.message} No board is shown; open a board file or explore the example to continue.`
       : `${error.message} The previous board is shown unchanged.`, true);
   }
+  /* Arrow/Home/End in the results list move the shared selection and keep focus in the list. */
+  $('results').addEventListener('keydown', event => {
+    if (!model || !['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) return;
+    const ids = M.results(model, index, view).map(note => note.id);
+    const next = M.stepResult(ids, view.selected, event.key);
+    if (next === undefined) return;
+    event.preventDefault();
+    if (next !== view.selected) select(next);
+    $('results').querySelector('button[aria-current="true"]')?.focus();
+  });
+  /* Escape in search clears only the text query. */
+  $('search').addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || !event.target.value) return;
+    event.preventDefault();
+    update({type: 'clear-filter', key: 'query'}, () => { syncControls(); applyFilters(); });
+  });
   const update = (action, render) => { view = M.transition(view, action); if (model) render(); };
   $('search').addEventListener('input', e => update({type: 'filter', filters: {query: e.target.value}}, applyFilters));
   $('type').addEventListener('change', e => update({type: 'filter', filters: {type: e.target.value}}, applyFilters));

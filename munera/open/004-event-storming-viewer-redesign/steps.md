@@ -73,6 +73,13 @@ and annotate completed items with test results, evidence paths, or commits.
   - [ ] Decide whether view state should persist across reload (e.g. URL hash).
 - [ ] Implement keyboard/list equivalents, skip links, explicit focus behavior,
       narrow-screen Board/List/Details, dialog cancellation, and reduced motion.
+  - [x] Results-list keyboard stepping (`M.stepResult`, Arrow/Home/End), Escape
+        clears search query, skip links (Board/Results/Details; sticky nav on
+        narrow screens), focusable panel targets, reduced-motion extended to
+        animation/scroll. Model tests 22/22; `node --check` only.
+  - [ ] Board-note keyboard navigation (arrow keys between notes spatially).
+  - [ ] Dialog cancellation (no dialogs yet; revisit with approval confirmation).
+  - [ ] Browser-verify keyboard/skip-link/focus behaviour (needs playwright).
 - [ ] Review U1–U3 with representative users and agreed accessibility environments;
       record actual outcomes and gaps before claiming improved usability.
 

@@ -193,7 +193,18 @@
     return {outgoing: outgoing.map(l => entry(l, 'outgoing')), incoming: incoming.map(l => entry(l, 'incoming')),
       branches: outgoing.length > 1};
   }
-  const api = {relationships, types, statuses, maxBytes, validate, matches, connections, deepFreeze, indexBoard,
+  /* Keyboard step through an ordered result list: ArrowDown/ArrowUp clamp, Home/End jump.
+     With no current (or a filtered-out) selection, any step lands on the first/last result. */
+  function stepResult(ids, current, key) {
+    if (!ids.length) return undefined;
+    const last = ids.length - 1, at = ids.indexOf(current);
+    if (key === 'Home') return ids[0];
+    if (key === 'End') return ids[last];
+    if (key === 'ArrowDown') return ids[at < 0 ? 0 : Math.min(at + 1, last)];
+    if (key === 'ArrowUp') return ids[at < 0 ? last : Math.max(at - 1, 0)];
+    return current;
+  }
+  const api = {stepResult, relationships, types, statuses, maxBytes, validate, matches, connections, deepFreeze, indexBoard,
     admit, admitValue, serialize, initialView, transition, visibleNotes, selectionOutsideFilters,
     orderedNotes, results, filterChips, fitZoom, rescroll, minZoom, maxZoom};
   if (typeof module !== 'undefined' && module.exports) module.exports = api;

@@ -10,6 +10,9 @@
   <script defer src="viewer.js"></script>
 </head>
 <body>
+  <nav class="skip-links" aria-label="Skip to">
+    <a href="#viewport">Board</a><a href="#results-title">Results list</a><a href="#details">Details</a>
+  </nav>
   <header>
     <div class="brand">EVENTSTORMING <span> / BOARD VIEWER</span></div>
     <div class="file-actions">
@@ -48,8 +51,8 @@
           <div id="board-wrap"><div id="board"><svg id="links" aria-hidden="true"></svg></div></div>
         </div>
       </section>
-      <section class="results" aria-labelledby="results-title"><h2 id="results-title">Results</h2><ol id="results"></ol></section>
-      <aside id="details" aria-labelledby="detail-title"><h2 id="detail-title">Inspect a note</h2><p>Select any note to see its evidence, ownership, and relationships.</p></aside>
+      <section class="results" aria-labelledby="results-title"><h2 id="results-title" tabindex="-1">Results</h2><p class="hint">Arrow keys, Home and End move the selection.</p><ol id="results"></ol></section>
+      <aside id="details" tabindex="-1" aria-labelledby="detail-title"><h2 id="detail-title">Inspect a note</h2><p>Select any note to see its evidence, ownership, and relationships.</p></aside>
     </div>
     <section class="legend" aria-label="Note legend" id="legend"></section>
     <p class="footnote">Local, read-only viewer · No uploads or automatic saving · Export to keep a copy · One behavior per board; keep current and proposed views separate.</p>

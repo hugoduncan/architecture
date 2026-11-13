@@ -272,3 +272,16 @@ test('rescroll keeps the viewport centre on the same board coordinate across zoo
   assert.deepEqual(M.rescroll(at2, viewport, size, 2, 1), scroll);
   assert.deepEqual(M.rescroll({left: 0, top: 0}, viewport, size, 1, 0.1), {left: 0, top: 0});
 });
+
+test('stepResult moves through ordered results with clamping and Home/End', () => {
+  const ids = ['A', 'B', 'C'];
+  assert.equal(M.stepResult(ids, 'A', 'ArrowDown'), 'B');
+  assert.equal(M.stepResult(ids, 'C', 'ArrowDown'), 'C');
+  assert.equal(M.stepResult(ids, 'A', 'ArrowUp'), 'A');
+  assert.equal(M.stepResult(ids, 'B', 'Home'), 'A');
+  assert.equal(M.stepResult(ids, 'A', 'End'), 'C');
+  assert.equal(M.stepResult(ids, 'Z', 'ArrowDown'), 'A');
+  assert.equal(M.stepResult(ids, undefined, 'ArrowUp'), 'C');
+  assert.equal(M.stepResult(ids, 'B', 'x'), 'B');
+  assert.equal(M.stepResult([], 'B', 'ArrowDown'), undefined);
+});

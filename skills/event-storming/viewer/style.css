@@ -84,3 +84,10 @@ aside li small { display: block; margin-top: 6px; }
 .results button[aria-current="true"] { font-weight: 700; text-decoration: underline; }
 .results .empty { list-style: none; font-style: italic; }
 .board-nav { display: flex; gap: .5rem; flex-wrap: wrap; margin-bottom: .5rem; }
+
+.skip-links { position: absolute; left: 8px; top: 8px; display: flex; gap: 8px; z-index: 10; }
+.skip-links a { position: absolute; left: -9999px; background: #fff; padding: 6px 10px; border: 2px solid #066d77; border-radius: 4px; }
+.skip-links a:focus { position: static; }
+.results .hint { font-size: 12px; margin: 0 0 8px; color: #4b5753; }
+@media (max-width: 900px) { .skip-links { position: sticky; top: 0; left: 0; background: #f6f5f0; padding: 6px 0; } .skip-links a { position: static; } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; scroll-behavior: auto !important; } }
