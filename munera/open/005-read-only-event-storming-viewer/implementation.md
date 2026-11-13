@@ -204,3 +204,18 @@ notes/checklist were preserved rather than reorganized. Staged and unstaged
 - Test oracle mirrors `M.matches` semantics (id/title/description/owner/
   evidence/status/type label, case-insensitive substring); update if search changes.
 - Runs: model 36/36; all five browser suites pass (synchronized ≈30s).
+
+## 2026-11-12 — Slice 4: orientation and access
+
+- New `tests/browser-orientation.cjs` (README updated), AC3: orientation cues
+  (title, counts, earlier→later/not-causality caption, legend); back/forward
+  keep filters+zoom; reset-filters keeps selection/zoom/scroll/history;
+  reset-viewport keeps selection/filters/history; fit keeps selection/filters;
+  reveal changes only scroll; reset-all clears all. Keyboard: Tab viewport→note,
+  Enter/Space select, arrows move, skip-link→Details→Tab to relationship→Enter
+  focuses endpoint note, Back/Forward via Enter. 390px: no page overflow, key
+  controls visible, results list lists every note, inspector lists all incident
+  links, no clipped inspector content.
+- No gaps found; no viewer code changes. Note type values are model keys
+  (`event`, not `domain-event`).
+- Runs: model + fixtures pass; orientation suite passes (Chrome).

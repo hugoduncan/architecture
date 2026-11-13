@@ -108,7 +108,14 @@ PLAYWRIGHT_MODULE=/absolute/path/to/playwright \
   node skills/event-storming/viewer/tests/browser-lifecycle.cjs
 PLAYWRIGHT_MODULE=/absolute/path/to/playwright \
   node skills/event-storming/viewer/tests/browser-synchronized.cjs
+PLAYWRIGHT_MODULE=/absolute/path/to/playwright \
+  node skills/event-storming/viewer/tests/browser-orientation.cjs
 ```
+
+`browser-orientation.cjs` checks orientation cues, selection history across
+filter and zoom changes, that filter/viewport resets and reveal preserve
+unrelated context, keyboard-only access to notes, inspector relationships and
+history, and 390px reflow keeping every note and relationship reachable.
 
 `browser-synchronized.cjs` checks that board, results list, inspector, and count
 agree on matches and selection for every search/type/evidence combination, that

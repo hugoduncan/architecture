@@ -69,14 +69,16 @@ verification. G5 gates formal acceptance (AC7) only, not engineering work.
 
 ## Slice 4: Orientation and access
 
-- [ ] Verify orientation, navigation history, and fit/zoom/reveal controls;
+- [x] Verify orientation, navigation history, and fit/zoom/reveal controls;
       confirm independent resets preserve unrelated context (AC3).
-- [ ] Verify keyboard paths reach equivalent detail: focus order, selection,
+- [x] Verify keyboard paths reach equivalent detail: focus order, selection,
       inspector access, and history navigation (AC3).
-- [ ] Verify narrow-screen reflow reaches equivalent detail without content
+- [x] Verify narrow-screen reflow reaches equivalent detail without content
       loss (AC3).
-- [ ] Fix demonstrated gaps from slices 3–4 incrementally with focused tests;
+- [x] Fix demonstrated gaps from slices 3–4 incrementally with focused tests;
       record each fix in implementation.md.
+      - Slice 4 evidence: tests/browser-orientation.cjs (Chrome, file://).
+        No gaps found in slices 3–4; no viewer code changes.
 
 ## Slice 5: Export and state lifecycle
 
