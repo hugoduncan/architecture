@@ -95,3 +95,9 @@ notes/checklist were preserved rather than reorganized. Staged and unstaged
 - Ambiguity review added 1 new design step: clarify custom-field display versus
   preservation/noninterpretation in Slice 1. Source inspection only; no runtime
   tests run. Plan and execution checklist unchanged.
+
+## 2026-11-12 — plan-review: inconsistency turn
+
+- No new inconsistency review feedback; plan/steps unchanged since the ambiguity
+  turn (`3244680`). The custom-field ambiguity remains covered by its existing
+  design step.
