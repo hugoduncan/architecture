@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "session": {
+    "title": "<script>alert(\"title\")</script>",
+    "question": "What happens after an order is submitted?",
+    "scope": "Order handling; payment provider is outside the boundary. Hypothetical current behavior, not implementation evidence.",
+    "format": "Process Modelling",
+    "behavior": "current",
+    "participants": "None — AI-generated workshop draft. Missing: order owner, payment specialist, support, and customers.",
+    "review": "\"><img src=x onerror=alert(1)>"
+  },
+  "columns": [
+    {
+      "id": "c1",
+      "label": "<b>col</b>"
+    }
+  ],
+  "lanes": [
+    {
+      "id": "l1",
+      "label": "<i onmouseover=alert(1)>lane</i>"
+    }
+  ],
+  "notes": [
+    {
+      "id": "proto__",
+      "type": "event",
+      "title": "<img src=x onerror=alert(1)>",
+      "lane": "l1",
+      "column": "c1",
+      "status": "observed",
+      "description": "javascript:alert(1)",
+      "evidence": "{{constructor.constructor(\"alert(1)\")()}}"
+    },
+    {
+      "id": "constructor",
+      "type": "hotspot",
+      "title": "&lt;entity&gt; & ‮rtl",
+      "lane": "l1",
+      "column": "c1",
+      "status": "unknown"
+    }
+  ],
+  "links": [
+    {
+      "id": "hasOwnProperty",
+      "from": "proto__",
+      "to": "constructor",
+      "label": "<a href=\"javascript:alert(1)\">x</a>"
+    }
+  ]
+}

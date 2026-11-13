@@ -14,6 +14,9 @@ and annotate completed items with test results, evidence paths, or commits.
       (no `playwright` module installed); see implementation.md.
 - [ ] Capture concrete failed user tasks and create representative fixtures for
       empty, long-text, branching, repeated, dense, malformed, and unsafe inputs.
+  - [x] Fixtures: `viewer/tests/fixtures/*.json` from `generate.cjs`;
+        `tests/fixtures.test.cjs` (7 tests; suite 31/31 pass).
+  - [ ] Capture concrete failed user tasks (needs users/observation).
 - [ ] Review inspection prototype and settle operating-envelope/test targets G5.
       Do not treat proposed U1–U6 numbers as accepted by task creation.
 - [ ] Obtain G1: approval scope/granularity and the meaning of authoritative sign-off.

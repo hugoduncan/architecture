@@ -216,3 +216,14 @@ and trade-offs here without rewriting earlier entries.
   by the example (which bumps `loadGeneration`).
 - Header `#sample`/`#file` remain for replacing a loaded board; same handlers.
 - browser-smoke.cjs updated to assert start state then click `#start-sample`. Not run.
+
+## 2026-11-12 — Slice 11: representative fixtures
+
+- `viewer/tests/fixtures/generate.cjs` deterministically writes boards: empty,
+  long-text (4,000-char fields/labels), branching (3 conditional outcomes), repeated
+  (same title ×3, cyclic links), dense (validator limits 30 cols/12 lanes/300 notes/
+  600 links), unsafe (markup, `constructor`/`proto__`/`hasOwnProperty` ids, RTL char),
+  and five `malformed-*` variants. Regenerate with `node tests/fixtures/generate.cjs`;
+  a test fails if committed JSON drifts from the generator.
+- JSON files double as manual browser inputs (Open board) and future playwright/U6 workloads.
+- Run all model tests: `node --test tests/` (from `viewer/`).

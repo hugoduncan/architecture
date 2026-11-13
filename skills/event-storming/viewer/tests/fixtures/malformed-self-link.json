@@ -1,0 +1,93 @@
+{
+  "version": 1,
+  "session": {
+    "title": "Branching outcomes",
+    "question": "What happens after an order is submitted?",
+    "scope": "Order handling; payment provider is outside the boundary. Hypothetical current behavior, not implementation evidence.",
+    "format": "Process Modelling",
+    "behavior": "current",
+    "participants": "None — AI-generated workshop draft. Missing: order owner, payment specialist, support, and customers.",
+    "review": "Draft — not validated. Success and decline illustrated; cancellation, retries, and missing responses remain open."
+  },
+  "columns": [
+    {
+      "id": "c1",
+      "label": "Decide"
+    },
+    {
+      "id": "c2",
+      "label": "Outcome"
+    }
+  ],
+  "lanes": [
+    {
+      "id": "l1",
+      "label": "Main"
+    },
+    {
+      "id": "l2",
+      "label": "Alt A"
+    },
+    {
+      "id": "l3",
+      "label": "Alt B"
+    }
+  ],
+  "notes": [
+    {
+      "id": "D",
+      "type": "policy",
+      "title": "Route payment",
+      "lane": "l1",
+      "column": "c1",
+      "status": "proposed"
+    },
+    {
+      "id": "O1",
+      "type": "event",
+      "title": "Approved",
+      "lane": "l1",
+      "column": "c2",
+      "status": "inferred"
+    },
+    {
+      "id": "O2",
+      "type": "event",
+      "title": "Declined",
+      "lane": "l2",
+      "column": "c2",
+      "status": "inferred"
+    },
+    {
+      "id": "O3",
+      "type": "event",
+      "title": "Timed out",
+      "lane": "l3",
+      "column": "c2",
+      "status": "inferred"
+    }
+  ],
+  "links": [
+    {
+      "id": "L1",
+      "from": "D",
+      "to": "D",
+      "label": "leads to",
+      "condition": "approved"
+    },
+    {
+      "id": "L2",
+      "from": "D",
+      "to": "O2",
+      "label": "leads to",
+      "condition": "declined"
+    },
+    {
+      "id": "L3",
+      "from": "D",
+      "to": "O3",
+      "label": "leads to",
+      "condition": "no response in 30s"
+    }
+  ]
+}
