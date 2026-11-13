@@ -66,3 +66,8 @@ notes/checklist were preserved rather than reorganized. Staged and unstaged
   restoration. These remain verification cases, not newly passing evidence.
 - Documentation-only clarification; no runtime tests run. No `SCOPE_QUESTION:`
   items were present.
+
+## 2026-11-12 — design-review: architecture re-review
+
+- No new architectural review feedback after recovery clarification `3543ee9`;
+  frozen scope unchanged. Prior architecture context remains applicable.
