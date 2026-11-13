@@ -18,6 +18,11 @@ containing definition as source. Record each assertion once; do not infer edges.
 The complete authoring grammar and relation meanings are recorded in the
 [self-description's relationship specification](../../relationships.md).
 
+Addresses expresses intended contribution to a requirement and identifies the
+relationship subject to reconsideration when that requirement changes. It does not
+assert validity dependence or satisfaction. The grammar is unchanged; no additional
+Depends on assertion is required.
+
 ## Rationale
 
 Typed links explain why an endpoint is relevant while keeping context with the

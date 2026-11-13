@@ -146,7 +146,8 @@ require dependency reassessment, reconsideration of every Addresses relationship
 requirement version changes, and automated bookkeeping. These requirements are not
 fully implemented. [Revision and assessment commands](systura-protocol/revision-tooling.md)
 now resolve compact references, identify pending/current versions, retain review
-events, and report dependency currency. General navigation syntax and semantic validation remain gaps. No graph authority is adopted.
+events, and report dependency currency. [Relation-aware reviews](systura-protocol/relation-aware-reviews.md)
+are selected, not implemented. Semantic validation remains separate.
 
 [Prototype background](systura-protocol/revision-prototype.md) is informative, not
 a source of additional authoring rules. Use the adopted version procedure above,

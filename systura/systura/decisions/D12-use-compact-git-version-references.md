@@ -54,7 +54,7 @@ navigate by logical ID; historical citations and assessments must identify exact
 versions. Assessment records must identify both endpoint versions and an explicit
 outcome. A changed endpoint requires reassessment, including after Unknown completion;
 old assessments remain historical, not evidence of current validity. Assessment
-storage and automatic review detection are now supplied by D13.
+storage and dependency checks were supplied by D13; D16 selects relation-aware reviews.
 
 Preserve the previous lifecycle rules except that a changed continuing requirement
 no longer requires retirement and a new ID merely because its obligation changed.
@@ -100,9 +100,9 @@ to repair abbreviations safely; never choose among newly ambiguous matches.
 This replaces D11's reference encoding while preserving its version-change and
 lifecycle obligations, restated above. D8's minimum fields remain applicable.
 Keep assessment evidence outside assessed definitions to avoid review-only version
-churn. [D13](D13-provide-git-backed-assessment-tooling.md) now supplies resolver tooling,
-assessment storage, and currency reports; the structural relationship checker alone
-does not implement this decision. No
+churn. [D16](D16-provide-relation-aware-review-tooling.md) supersedes D13, retaining
+its implemented Git resolution and dependency assessments while selecting separate
+Addresses reviews, not yet implemented. Version identity is unchanged. No
 full R6/R7/R8 satisfaction or measured cost reduction is claimed. Current relationship
 link grammar remains unchanged, so navigation metadata duplication remains a gap.
 See the self-description's [Git version procedure](../working-with-versions.md).

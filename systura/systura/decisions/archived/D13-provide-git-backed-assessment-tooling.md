@@ -1,5 +1,9 @@
 # D13 Provide Git-backed Assessment Tooling
 
+Retired: replaced by [D16](../D16-provide-relation-aware-review-tooling.md).
+This records the dependency-only design still implemented by current commands;
+D16 selects the relation-aware successor, whose tooling changes remain pending.
+
 ## Subject
 
 Operational resolution of proposition versions and durable dependency assessment.
@@ -66,14 +70,14 @@ external editors or Git operations; use a stable worktree. Interrupted writers c
 leave a lock requiring inspection. History rewrites that discard ancestors, undeclared dependencies, and changes to external supporting files are not
 solved by this tool. Navigation-link maintenance remains manual. R6/R7/R8 satisfaction
 is limited to recorded dependency/version behavior, not universal correctness or
-measured maintenance savings. See [tooling usage](../revision-tooling.md).
+measured maintenance savings. See [tooling usage](../../revision-tooling.md).
 
 ## Relationships
 
-- Addresses: [R6 — Detect Outdated Information](../requirements/R6-detect-outdated-information.md)
-- Addresses: [R7 — Minimize Mechanical Maintenance](../requirements/R7-minimize-mechanical-maintenance.md)
-- Addresses: [R8 — Keep References Compact](../requirements/R8-keep-references-compact.md)
-- Depends on: [D12 — Use Compact Git Version References](D12-use-compact-git-version-references.md)
-- Depends on: [D10 — Maintain Document Authority](D10-maintain-document-authority.md)
-- Affects: [Q1 — LLM Context Usage](../qualities/Q1-llm-context-usage.md)
-- Affects: [Q2 — Maintenance Cost](../qualities/Q2-maintenance-cost.md)
+- Addresses: [R6 — Detect Outdated Information](../../requirements/R6-detect-outdated-information.md)
+- Addresses: [R7 — Minimize Mechanical Maintenance](../../requirements/R7-minimize-mechanical-maintenance.md)
+- Addresses: [R8 — Keep References Compact](../../requirements/R8-keep-references-compact.md)
+- Depends on: [D12 — Use Compact Git Version References](../D12-use-compact-git-version-references.md)
+- Depends on: [D10 — Maintain Document Authority](../D10-maintain-document-authority.md)
+- Affects: [Q1 — LLM Context Usage](../../qualities/Q1-llm-context-usage.md)
+- Affects: [Q2 — Maintenance Cost](../../qualities/Q2-maintenance-cost.md)

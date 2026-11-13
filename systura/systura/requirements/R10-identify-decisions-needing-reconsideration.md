@@ -56,8 +56,8 @@ judgment remains explicit.
 
 The current revision/assessment commands assess Depends on relationships only.
 They do not implement this requirement; a clean dependency check does not establish
-that Addresses relationships have been reviewed. Review storage and tooling for
-these relationships remain to be designed.
+that Addresses relationships have been reviewed. [D16](../decisions/D16-provide-relation-aware-review-tooling.md) now selects
+the review design; its tooling extensions remain unimplemented.
 
 ## Relationships
 

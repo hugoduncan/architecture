@@ -34,6 +34,12 @@ to` is discoverable from either endpoint without storing a reverse edge. Repeati
 the same source/relation/target triple is an error; distinct relations between
 the same endpoints are allowed. No inverse or transitive edges are inferred.
 
+Addresses also identifies decisions needing reconsideration when the requirement
+changes; no Depends on assertion is needed. Its meaning remains intended contribution,
+not validity dependence or satisfaction. The [relation-aware review design](relation-aware-reviews.md)
+keeps the two review kinds separate. Current commands implement Depends on reviews
+only; an Addresses declaration is not a completed review.
+
 ## Versioned assessment references
 
 A Depends on assertion identifies a dependency, not a successful assessment.

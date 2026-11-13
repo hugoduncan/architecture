@@ -10,10 +10,15 @@ No Depends on assertion is necessary, and no validity, satisfaction, or transiti
 impact is inferred. Retired decisions remain visible; whether their outstanding
 reviews block a current-governance check is explicitly unresolved. The independent
 [protocol requirement](../systura-protocol/evolution-requirements/decision-reconsideration.md)
-contains the same obligations. This is requirements-only: current assessment tooling
-still handles Depends on only; no Addresses storage/tooling design is selected.
-Indexes regenerated: 89 relationships validate. R10 is recorded with its independent
-protocol counterpart; no assessments were made.
+contains the same obligations. D16 now selects relation-aware immutable reviews: streams include relation type;
+schema 2 adds `relation` while schema 1 remains Depends on without rewriting.
+Addresses uses appropriate/not-appropriate judgments, with review required when
+either endpoint changes. D13 is retired with historical references preserved.
+D4 clarifies Addresses without a grammar change; D10/D12 point to the successor.
+Current commands remain dependency-only: runtime extensions are not implemented.
+Protocol design: [relation-aware reviews](../systura-protocol/relation-aware-reviews.md).
+Validation: 98 relationships and 14 structural tests pass. Decision/documentation
+changes record the selected design; no assessments were written or migrated.
 
 Protocol: [systura.md](../systura.md) and `systura-protocol/`. Independent development
 representation: [systura/INDEX.md](../systura/INDEX.md). R5 requires independent
@@ -58,8 +63,8 @@ requirements retain logical IDs. Material established decision/quality changes s
 require replacements. Git retains prior states; uncommitted changes are pending.
 D8's fields remain unchanged. Document authority remains selected by D10.
 
-[D13](../systura/systura/decisions/D13-provide-git-backed-assessment-tooling.md) now
-supplies production tooling in `scripts/systura_review.py` plus version/assessment
+Retired [D13](../systura/systura/decisions/archived/D13-provide-git-backed-assessment-tooling.md)
+records the dependency-only baseline still implemented by production tooling in `scripts/systura_review.py` plus version/assessment
 modules. Read [usage](../systura-protocol/revision-tooling.md) or its independently
 complete [development copy](../systura/systura/revision-tooling.md). Commands:
 `current ID`, `resolve ID@prefix [--content]`, `assess SOURCE@prefix TARGET@prefix

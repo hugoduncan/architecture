@@ -42,6 +42,15 @@ D15	addresses	R9
 D15	affects	Q2
 D15	depends-on	D10
 D15	depends-on	D2
+D16	addresses	R10
+D16	addresses	R6
+D16	addresses	R7
+D16	addresses	R8
+D16	affects	Q1
+D16	affects	Q2
+D16	depends-on	D10
+D16	depends-on	D12
+D16	replaces	D13
 D2	addresses	R2
 D2	affects	Q1
 D2	affects	Q2

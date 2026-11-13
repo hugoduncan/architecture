@@ -15,6 +15,14 @@ python3 scripts/systura_review.py check
 worktree root. `resolve` omits the definition body unless `--content` is supplied.
 No command commits or stages files.
 
+## Selected successor, not yet implemented
+
+The [relation-aware design](decisions/D16-provide-relation-aware-review-tooling.md) supersedes the dependency-only design.
+It selects schema-2 typed review streams and separate appropriateness judgments for
+Addresses. The commands below still implement schema 1 and Depends on only. Do not
+author schema-2 events for these commands or treat a clean check as R10 satisfaction.
+No combined current-governance verdict is selected; retired-source blocking remains open.
+
 ## Version resolution
 
 `resolve ID@prefix` requires a hexadecimal prefix unique among Git objects and a

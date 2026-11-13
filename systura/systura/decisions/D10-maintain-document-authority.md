@@ -22,7 +22,7 @@ Continue revision-aware dependency work on this document-authoritative basis.
 Retained historical states and explicit assessment outcomes are distinct records,
 not facts that can be reconstructed from current definitions alone. Document
 authority does not make an assessment ledger disposable or permit review outcomes
-to be inferred from navigation links. Their production representation remains open.
+to be inferred from navigation links. Their production representation was open at selection.
 
 This decision selects authority, not the prototype's JSON metadata fence, ledger
 format, sequential revision IDs, or checkpoint mechanism. Existing storage,
@@ -53,9 +53,10 @@ content rather than maintain competing copies.
 At selection, revision identity and persistence were open.
 [D12](D12-use-compact-git-version-references.md) now specifies
 Git-retained versions for requirement changes and Unknown resolution. Assessment
-storage and automated review detection are now specified by D13; navigation
-migration tooling remains open. Current
-manual path/title/index coupling is not removed by selecting authority. Assess
+storage and automated dependency review detection were supplied by D13.
+[D16](D16-provide-relation-aware-review-tooling.md) selects relation-aware reviews;
+its extensions remain unimplemented. D14 supplies bounded navigation maintenance.
+Selecting authority alone does not remove path/title/index coupling. Assess
 maintenance and retrieval performance before claiming improvements. Revisit this
 choice only with evidence that another authority model warrants its migration and
 ongoing costs; a material change requires explicit replacement of this decision.

@@ -40,5 +40,5 @@ separate policy question; retirement must not silently exclude these relationshi
 
 The current revision/assessment commands assess Depends on relationships only.
 They do not implement this requirement; a clean dependency check does not establish
-that Addresses relationships have been reviewed. Review storage and tooling for
-these relationships remain to be designed.
+that Addresses relationships have been reviewed. The [selected review design](../relation-aware-reviews.md) specifies these
+relationships; its tooling extensions remain unimplemented.

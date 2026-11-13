@@ -103,7 +103,7 @@ awk -F '\t' '$3 == "R-example"' systura/relationships-index.tsv
 ```
 
 Review Depends on sources and downstream paths, including old edges removed or
-retargeted. Other relations do not automatically assert validity dependencies.
+retargeted. Addresses triggers separate [reconsideration](relation-aware-reviews.md), not validity dependence.
 Check endpoint active/retired status before claiming current support.
 
 An assessment must identify the dependency, both endpoint versions, and an explicit
