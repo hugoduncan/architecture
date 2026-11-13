@@ -82,19 +82,23 @@
     };
     Object.entries(fields).forEach(([key, value]) => dl.append(make('dt', key), make('dd', value)));
     panel.append(dl, make('h3', 'Explicit relationships'));
-    const links = M.connections(model, selected);
-    if (!links.length) panel.append(make('p', 'No relationships recorded. Placement alone does not establish cause.'));
+    const rel = M.relationships(model, index, view, selected);
+    const entries = [...rel.outgoing, ...rel.incoming];
+    if (!entries.length) panel.append(make('p', 'No relationships recorded. Placement alone does not establish cause.'));
+    if (rel.branches) panel.append(make('p', `Branches: ${rel.outgoing.length} outgoing alternatives.`, 'review'));
     const list = make('ul');
-    links.forEach(link => {
-      const outgoing = link.from === selected;
-      const other = noteById(outgoing ? link.to : link.from);
+    entries.forEach(({link, direction, other, otherOutsideFilters, alternatives}) => {
+      const outgoing = direction === 'outgoing';
       const li = make('li');
       li.append(make('span', `${link.id} · ${outgoing ? 'Outgoing →' : 'Incoming ←'} ${link.label}`));
       const button = make('button', `${other.id} · ${other.title}`);
       button.type = 'button';
       button.addEventListener('click', () => select(other.id, true));
       li.append(button);
+      if (otherOutsideFilters) li.append(make('small', ' (outside current filters)'));
       if (link.condition) li.append(make('small', `Condition: ${link.condition}`));
+      if (outgoing && alternatives.length) li.append(make('small', `Alternatives: ${alternatives
+        .map(a => `${a.target.id}${a.link.condition ? ` when ${a.link.condition}` : ''}`).join('; ')}`));
       list.append(li);
     });
     panel.append(list);

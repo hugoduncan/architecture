@@ -158,7 +158,20 @@
     const note = view.selected && index.notes.get(view.selected);
     return Boolean(note) && !noteMatches(view, note);
   }
-  const api = {types, statuses, maxBytes, validate, matches, connections, deepFreeze, indexBoard,
+  /* Inspector relationships for one note: direction, condition, endpoint visibility under the
+     current filters, and branch alternatives (other outgoing links of the same source). */
+  function relationships(board, index, view, id) {
+    const entry = (link, direction) => {
+      const other = index.notes.get(direction === 'outgoing' ? link.to : link.from);
+      const siblings = index.outgoing.get(link.from).filter(l => l !== link);
+      return {link, direction, other, otherOutsideFilters: !noteMatches(view, other),
+        alternatives: siblings.map(l => ({link: l, target: index.notes.get(l.to)}))};
+    };
+    const outgoing = index.outgoing.get(id) || [], incoming = index.incoming.get(id) || [];
+    return {outgoing: outgoing.map(l => entry(l, 'outgoing')), incoming: incoming.map(l => entry(l, 'incoming')),
+      branches: outgoing.length > 1};
+  }
+  const api = {relationships, types, statuses, maxBytes, validate, matches, connections, deepFreeze, indexBoard,
     admit, admitValue, serialize, initialView, transition, visibleNotes, selectionOutsideFilters,
     orderedNotes, results, filterChips};
   if (typeof module !== 'undefined' && module.exports) module.exports = api;

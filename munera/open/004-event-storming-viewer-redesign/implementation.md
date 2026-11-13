@@ -157,3 +157,13 @@ and trade-offs here without rewriting earlier entries.
   `aria-current`; `#filter-chips` with per-chip remove + "Clear all filters";
   selected-outside-filter notice has a Clear filters button. Zero results keep
   selection. Not browser-run (no playwright).
+
+## 2026-11-12 — Slice 6: inspector relationships
+
+- `M.relationships(board, index, view, id)` → `{outgoing, incoming, branches}`;
+  entries `{link, direction, other, otherOutsideFilters, alternatives:[{link,target}]}`.
+  Alternatives = other outgoing links of the link's source (branch siblings);
+  `branches` = selected note has >1 outgoing link.
+- Inspector uses it (replaces `M.connections` there); `M.connections` kept in API.
+- "Outside viewport" endpoint marking not done — needs scroll/layout state.
+  Not browser-run (no playwright).

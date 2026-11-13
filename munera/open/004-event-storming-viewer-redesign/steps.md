@@ -59,8 +59,12 @@ and annotate completed items with test results, evidence paths, or commits.
   - [ ] Browser-verify results list/chips/zero-result behaviour (needs playwright).
 - [ ] Synchronize board, list, and inspector without duplicating authoritative
       state or mutating snapshot data; assert consistency in tests.
-- [ ] Expose full titles, descriptions, evidence/ownership, relationship directions,
+- [x] Expose full titles, descriptions, evidence/ownership, relationship directions,
       conditions, branch alternatives, and endpoints outside filters/viewport.
+      `M.relationships` + inspector: direction, condition, branch alternatives,
+      "(outside current filters)" endpoint marker. Model tests 18/18.
+  - [ ] Browser-verify inspector relationships; mark endpoints outside the
+        viewport (needs layout/scroll info, not yet modelled).
 - [ ] Add selection/reveal, back/forward, fit/zoom/recenter, persistent coordinates,
       and independent filter/viewport resets; verify restoration invariants.
 - [ ] Implement keyboard/list equivalents, skip links, explicit focus behavior,

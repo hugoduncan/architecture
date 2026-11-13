@@ -220,3 +220,22 @@ test('zero results keep the selection and report it as outside filters', () => {
   assert.equal(v.selected, board.notes[0].id);
   assert.equal(M.selectionOutsideFilters(board, index, v), true);
 });
+
+test('relationships expose direction, condition, branch alternatives, and filtered-out endpoints', () => {
+  const {board, index} = M.admitValue(sample);
+  let v = M.transition(M.initialView(), {type: 'filter', filters: {query: 'declin'}});
+  const r = M.relationships(board, index, v, 'E2');
+  assert.equal(r.branches, true);
+  const toE3 = r.outgoing.find(e => e.link.id === 'L7');
+  assert.equal(toE3.direction, 'outgoing');
+  assert.equal(toE3.other.id, 'E3');
+  assert.equal(toE3.link.condition, 'Provider authorizes payment');
+  assert.ok(toE3.alternatives.some(a => a.link.id === 'L8' && a.target.id === 'E4'));
+  assert.equal(toE3.otherOutsideFilters, !M.matches(index.notes.get('E3'), 'declin', ''));
+  const fromC2 = r.incoming.find(e => e.link.id === 'L6');
+  assert.equal(fromC2.direction, 'incoming');
+  assert.equal(fromC2.other.id, 'C2');
+  const single = M.relationships(board, index, M.initialView(), 'A1');
+  assert.ok(single.outgoing.every(e => e.otherOutsideFilters === false));
+  assert.equal(M.relationships(board, index, v, 'R1').branches, false);
+});
