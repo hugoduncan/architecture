@@ -167,3 +167,15 @@ and trade-offs here without rewriting earlier entries.
 - Inspector uses it (replaces `M.connections` there); `M.connections` kept in API.
 - "Outside viewport" endpoint marking not done — needs scroll/layout state.
   Not browser-run (no playwright).
+
+## 2026-11-12 — Slice 7: navigation, fit, centre-preserving zoom, split resets
+
+- Model: zoom transition clamps to `[M.minZoom 0.25, M.maxZoom 2]`, ignores
+  non-finite. `M.fitZoom(size, viewport)` ≤ 1, floored to 0.01.
+  `M.rescroll(scroll, viewport, size, fromZoom, toZoom)` → scroll keeping centre
+  board coordinate fixed, clamped. "Persistent coordinates" = this centre invariant.
+- viewer: `appliedZoom` tracks last rendered scale for `rescroll`; non-preset zoom
+  (fit) adds a `data-custom` option to `#zoom`. `select` → `renderSelection`
+  (also syncs Back/Forward/Reveal disabled state). Reset filters keeps zoom/
+  selection/history; Reset zoom & position keeps filters/selection; Reset all = initialView.
+- Not browser-run (no playwright).

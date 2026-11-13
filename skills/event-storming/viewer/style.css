@@ -83,3 +83,4 @@ aside li small { display: block; margin-top: 6px; }
 .results button { text-align: left; background: none; border: 0; padding: .15rem 0; cursor: pointer; }
 .results button[aria-current="true"] { font-weight: 700; text-decoration: underline; }
 .results .empty { list-style: none; font-style: italic; }
+.board-nav { display: flex; gap: .5rem; flex-wrap: wrap; margin-bottom: .5rem; }

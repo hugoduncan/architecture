@@ -126,11 +126,33 @@
       case 'filter': return next({filters: Object.freeze({...view.filters, ...action.filters})});
       case 'clear-filters': return next({filters: emptyFilters});
       case 'clear-filter': return next({filters: Object.freeze({...view.filters, [action.key]: ''})});
-      case 'zoom': return next({zoom: action.zoom});
+      case 'zoom': {
+        const zoom = Number(action.zoom);
+        if (!Number.isFinite(zoom)) return view;
+        return next({zoom: Math.max(minZoom, Math.min(maxZoom, zoom))});
+      }
       case 'all-links': return next({allLinks: action.value});
       case 'reset-viewport': return next({zoom: 1});
       default: throw new Error(`Unknown view action: ${action.type}`);
     }
+  }
+  /* Largest zoom (bounded) at which a width×height board fits the viewport. */
+  const minZoom = 0.25, maxZoom = 2;
+  function fitZoom(size, viewport) {
+    if (!(size.width > 0 && size.height > 0)) return 1;
+    const z = Math.min(viewport.width / size.width, viewport.height / size.height, 1);
+    return Math.max(minZoom, Math.min(maxZoom, Math.floor(z * 100) / 100));
+  }
+  /* Scroll offset that keeps the same board coordinate at the viewport centre
+     when zoom changes from `from` to `to`; clamped to the scrollable range. */
+  function rescroll(scroll, viewport, size, from, to) {
+    const axis = (pos, extent, total) => {
+      const centre = (pos + extent / 2) / from;
+      const max = Math.max(0, total * to - extent);
+      return Math.max(0, Math.min(max, centre * to - extent / 2));
+    };
+    return {left: axis(scroll.left, viewport.width, size.width),
+      top: axis(scroll.top, viewport.height, size.height)};
   }
   const noteMatches = (view, note) => matches(note, view.filters.query, view.filters.type, view.filters.status || '');
   function visibleNotes(board, view) {
@@ -173,7 +195,7 @@
   }
   const api = {relationships, types, statuses, maxBytes, validate, matches, connections, deepFreeze, indexBoard,
     admit, admitValue, serialize, initialView, transition, visibleNotes, selectionOutsideFilters,
-    orderedNotes, results, filterChips};
+    orderedNotes, results, filterChips, fitZoom, rescroll, minZoom, maxZoom};
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.EventStormingModel = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

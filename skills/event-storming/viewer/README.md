@@ -21,7 +21,12 @@ open skills/event-storming/viewer/index.html
 - Search titles, IDs, descriptions, evidence, owners, statuses, and type names.
   Combine search with a type filter. Nonmatching notes are dimmed to preserve
   context; links are drawn only when both endpoints match.
-- Use zoom for a wider overview. “All matching links” shows every relationship
+- **Back / Forward** step through selection history; **Reveal selected** scrolls
+  the selected note into view without changing filters or zoom.
+- Use zoom or **Fit board** for a wider overview; zooming keeps the board point
+  at the viewport centre in place. **Reset zoom & position**, **Reset filters**,
+  and **Reset all**: the first two are independent and keep the selection.
+- “All matching links” shows every relationship
   between matching notes; otherwise only the selected note's links are drawn.
 - Tab reaches controls and note buttons; Enter or Space selects a note. Focus the
   board's scroll region and use arrow keys to scroll it.

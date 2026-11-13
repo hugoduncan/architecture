@@ -32,13 +32,17 @@
       <label>Evidence<select id="status"><option value="">Any evidence</option></select></label>
       <label>Zoom<select id="zoom"><option value="0.7">70%</option><option value="0.85">85%</option><option value="1" selected>100%</option><option value="1.2">120%</option></select></label>
       <label class="checkbox"><input id="all-links" type="checkbox"> All matching links</label>
-      <button id="reset" type="button">Reset view</button>
+      <button id="fit" type="button">Fit board</button>
+      <button id="reset-viewport" type="button">Reset zoom &amp; position</button>
+      <button id="reset-filters" type="button">Reset filters</button>
+      <button id="reset" type="button">Reset all</button>
       <output id="count" aria-live="polite"></output>
     </section>
     <div id="filter-chips" class="chips" aria-label="Active filters"></div>
     <p id="message" role="status" aria-live="polite"></p>
     <div class="workspace">
       <section class="board-panel" aria-label="EventStorming timeline">
+        <div class="board-nav" role="group" aria-label="Selection history"><button id="back" type="button" disabled>← Back</button><button id="forward" type="button" disabled>Forward →</button><button id="reveal" type="button" disabled>Reveal selected</button></div>
         <div class="board-caption"><strong>Earlier → later</strong><span>Placement is not causality. Select a note to trace labeled links.</span></div>
         <div id="viewport" tabindex="0" aria-label="Scrollable board. Use arrow keys to scroll, Tab to reach notes.">
           <div id="board-wrap"><div id="board"><svg id="links" aria-hidden="true"></svg></div></div>

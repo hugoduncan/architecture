@@ -65,8 +65,12 @@ and annotate completed items with test results, evidence paths, or commits.
       "(outside current filters)" endpoint marker. Model tests 18/18.
   - [ ] Browser-verify inspector relationships; mark endpoints outside the
         viewport (needs layout/scroll info, not yet modelled).
-- [ ] Add selection/reveal, back/forward, fit/zoom/recenter, persistent coordinates,
+- [x] Add selection/reveal, back/forward, fit/zoom/recenter, persistent coordinates,
       and independent filter/viewport resets; verify restoration invariants.
+      `M.fitZoom/rescroll`, bounded zoom; Back/Forward/Reveal, Fit, Reset zoom &
+      position, Reset filters, Reset all. Model tests 21/21; `node --check` only.
+  - [ ] Browser-verify history/reveal/fit/centre-preserving zoom (needs playwright).
+  - [ ] Decide whether view state should persist across reload (e.g. URL hash).
 - [ ] Implement keyboard/list equivalents, skip links, explicit focus behavior,
       narrow-screen Board/List/Details, dialog cancellation, and reduced motion.
 - [ ] Review U1–U3 with representative users and agreed accessibility environments;

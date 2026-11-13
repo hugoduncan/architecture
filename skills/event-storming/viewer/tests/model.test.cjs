@@ -239,3 +239,36 @@ test('relationships expose direction, condition, branch alternatives, and filter
   assert.ok(single.outgoing.every(e => e.otherOutsideFilters === false));
   assert.equal(M.relationships(board, index, v, 'R1').branches, false);
 });
+
+test('zoom is bounded; viewport reset keeps filters and selection; filter reset keeps viewport', () => {
+  let v = M.initialView();
+  assert.equal(M.transition(v, {type: 'zoom', zoom: 99}).zoom, M.maxZoom);
+  assert.equal(M.transition(v, {type: 'zoom', zoom: 0}).zoom, M.minZoom);
+  assert.equal(M.transition(v, {type: 'zoom', zoom: 'x'}), v);
+  v = M.transition(M.transition(M.transition(v, {type: 'select', id: 'E2'}),
+    {type: 'filter', filters: {query: 'pay'}}), {type: 'zoom', zoom: 0.7});
+  const vp = M.transition(v, {type: 'reset-viewport'});
+  assert.equal(vp.zoom, 1);
+  assert.equal(vp.selected, 'E2');
+  assert.equal(vp.filters.query, 'pay');
+  const f = M.transition(v, {type: 'clear-filters'});
+  assert.equal(f.zoom, 0.7);
+  assert.equal(f.selected, 'E2');
+  assert.deepEqual(f.back, v.back);
+});
+
+test('fitZoom fits the board in the viewport without enlarging, within bounds', () => {
+  assert.equal(M.fitZoom({width: 1000, height: 500}, {width: 500, height: 500}), 0.5);
+  assert.equal(M.fitZoom({width: 100, height: 100}, {width: 500, height: 500}), 1);
+  assert.equal(M.fitZoom({width: 100000, height: 10}, {width: 100, height: 100}), M.minZoom);
+  assert.equal(M.fitZoom({width: 0, height: 0}, {width: 100, height: 100}), 1);
+});
+
+test('rescroll keeps the viewport centre on the same board coordinate across zoom', () => {
+  const size = {width: 2000, height: 1000}, viewport = {width: 400, height: 200};
+  const scroll = {left: 600, top: 300};             // centre (800, 400) at zoom 1
+  const at2 = M.rescroll(scroll, viewport, size, 1, 2);
+  assert.deepEqual(at2, {left: 1400, top: 700});     // centre (1600, 800) = 2×
+  assert.deepEqual(M.rescroll(at2, viewport, size, 2, 1), scroll);
+  assert.deepEqual(M.rescroll({left: 0, top: 0}, viewport, size, 1, 0.1), {left: 0, top: 0});
+});

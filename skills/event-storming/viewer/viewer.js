@@ -38,14 +38,28 @@
 
   function select(id, focus = false) {
     view = M.transition(view, {type: 'select', id});
+    renderSelection(focus);
+  }
+  /* Bring the selected note into view without changing filters or zoom. */
+  function reveal(focus = true) {
+    const button = view.selected && buttons.get(view.selected);
+    if (!button) return;
+    if (focus) button.focus({preventScroll: true});
+    button.scrollIntoView({block: 'nearest', inline: 'nearest'});
+  }
+  function syncHistory() {
+    $('back').disabled = !view.back.length;
+    $('forward').disabled = !view.forward.length;
+    $('reveal').disabled = !view.selected;
+  }
+  function renderSelection(focus = false) {
+    const id = view.selected;
+    syncHistory();
     buttons.forEach((button, key) => button.setAttribute('aria-pressed', String(key === id)));
     renderResults();
     renderDetails();
     renderLinks();
-    if (focus) {
-      buttons.get(id).focus({preventScroll: true});
-      buttons.get(id).scrollIntoView({block: 'nearest', inline: 'nearest'});
-    }
+    if (focus) reveal(true);
   }
 
   function renderDetails() {
@@ -201,10 +215,24 @@
     });
   }
 
+  /* Apply view.zoom; keep the board coordinate at the viewport centre fixed. */
+  let appliedZoom = 1;
   function applyZoom() {
-    const scale = view.zoom;
+    const scale = view.zoom, vp = $('viewport');
+    const target = M.rescroll({left: vp.scrollLeft, top: vp.scrollTop},
+      {width: vp.clientWidth, height: vp.clientHeight}, {width, height}, appliedZoom, scale);
+    appliedZoom = scale;
     $('board').style.transform = `scale(${scale})`;
     Object.assign($('board-wrap').style, {width: `${width * scale}px`, height: `${height * scale}px`});
+    vp.scrollTo(target.left, target.top);
+  }
+  function fit() {
+    if (!model) return;
+    const vp = $('viewport');
+    update({type: 'zoom', zoom: M.fitZoom({width, height}, {width: vp.clientWidth, height: vp.clientHeight})}, () => {
+      syncControls();
+      applyZoom();
+    });
   }
   function applyFilters() {
     let count = 0;
@@ -268,7 +296,15 @@
     $('search').value = view.filters.query;
     $('type').value = view.filters.type;
     $('status').value = view.filters.status;
-    $('zoom').value = String(view.zoom);
+    const zoom = $('zoom'), value = String(view.zoom);
+    zoom.querySelector('option[data-custom]')?.remove();
+    if (![...zoom.options].some(option => option.value === value)) {
+      const custom = make('option', `${Math.round(view.zoom * 100)}%`);
+      custom.value = value;
+      custom.dataset.custom = 'true';
+      zoom.append(custom);
+    }
+    zoom.value = value;
     $('all-links').checked = view.allLinks;
   }
   function reset() {
@@ -276,6 +312,8 @@
     view = M.initialView();
     syncControls();
     buttons.forEach(button => button.setAttribute('aria-pressed', 'false'));
+    syncHistory();
+    appliedZoom = view.zoom;
     applyZoom();
     applyFilters();
     $('viewport').scrollTo(0, 0);
@@ -331,6 +369,16 @@
   $('zoom').addEventListener('change', e => update({type: 'zoom', zoom: Number(e.target.value)}, applyZoom));
   $('all-links').addEventListener('change', e => update({type: 'all-links', value: e.target.checked}, renderLinks));
   $('reset').addEventListener('click', reset);
+  $('reset-filters').addEventListener('click', clearFilters);
+  $('reset-viewport').addEventListener('click', () => update({type: 'reset-viewport'}, () => {
+    syncControls();
+    applyZoom();
+    $('viewport').scrollTo(0, 0);
+  }));
+  $('fit').addEventListener('click', fit);
+  $('back').addEventListener('click', () => update({type: 'back'}, () => renderSelection(true)));
+  $('forward').addEventListener('click', () => update({type: 'forward'}, () => renderSelection(true)));
+  $('reveal').addEventListener('click', () => reveal(true));
   $('sample').addEventListener('click', () => {
     loadGeneration++;
     try {
