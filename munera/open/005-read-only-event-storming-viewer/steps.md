@@ -4,6 +4,14 @@ This is a new-scope assessment, not a copy of task 004's completed steps.
 Existing implementation and historical tests may satisfy items after
 verification. G5 gates formal acceptance (AC7) only, not engineering work.
 
+## Plan-review follow-up
+
+- [x] Resolve the custom-field display ambiguity from the plan-review item in
+      design-steps.md: plan and Slice 1 now require unchanged preservation and
+      noninterpretation, not arbitrary custom-field display. Qualified display
+      of known `session.review` remains required. Documentation clarification
+      only; runtime verification below remains unchecked.
+
 ## Slice 1: Assessment and boundary audit
 
 - [ ] Read the current viewer code, contracts, read-only design docs
@@ -13,9 +21,15 @@ verification. G5 gates formal acceptance (AC7) only, not engineering work.
 - [ ] Inspect for residual approval UI, actions, records, status computation,
       withdrawal/replacement, or review-package paths; remove any found and
       record the audit result (AC4).
-- [ ] Verify accepted board values and source metadata are immutable; confirm
-      approval-like custom fields render as uninterpreted source data and
-      `session.review` is shown qualified as author text (AC4).
+- [ ] Verify accepted board values and source metadata are immutable; use
+      approval-like unknown-field fixtures to check unchanged parsed values
+      through admission/export (AC4; complete round trips in Slice 5). Arbitrary
+      custom-field display is not required; no generic inspector is to be added.
+- [ ] In browser checks, confirm approval-like unknown fields create no approval
+      controls or computed authoritative status. Separately verify known
+      `session.review` is displayed unchanged with the author-text/not-viewer-
+      approval qualification (AC4). Do not treat generic round-trip tests as
+      evidence for these UI checks.
 
 ## Slice 2: Load lifecycle and recovery
 

@@ -16,8 +16,12 @@ Key decisions:
 - Keep the board model, ephemeral view controller, shared projections, and
   staged file adapter as the only state responsibilities. No review model.
 - Inspect for residual approval UI or semantics; remove what exists, but do not
-  invent an approval subsystem just to remove it. Approval-like custom fields
-  stay as uninterpreted source data.
+  invent an approval subsystem just to remove it. Unknown custom fields,
+  including approval-like fields, are preserved unchanged through admission and
+  export without interpretation, per `skills/event-storming/viewer/data-format.md`.
+  Display of arbitrary custom fields is not required; do not add a generic
+  custom-field inspector. Known `session.review` is a separate display obligation:
+  show its unchanged text qualified as author-supplied, not viewer approval.
 - Implement the renderer-failure outcome table from design.md exactly: previous
   board restored → it remains accepted and exportable; restoration fails or no
   previous board → no accepted board, unavailable/start state, export disabled.
@@ -54,7 +58,11 @@ Key decisions:
 
 1. **Assessment and boundary audit** — map ACs to current behavior/tests,
    record gaps, verify the read-only boundary and absence of approval
-   capabilities (AC4).
+   capabilities (AC4). Use approval-like unknown-field fixtures for admission/export
+   value-equality checks; in browser checks confirm those fields create no approval
+   controls or computed status. Separately check qualified `session.review` display.
+   Existing generic round-trip tests are relevant but do not establish these UI
+   checks; custom-field display assertions are not required.
 2. **Load lifecycle and recovery** — startup/example/loading/empty/error
    states, staged admission, stale-read ordering, renderer-failure outcomes
    (AC1, AC6).

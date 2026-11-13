@@ -100,3 +100,9 @@ keeps the previous accepted board exportable; unavailable/start fallback has no
 accepted board and disables export. Task design and linked state/inspection
 contracts agree. See its implementation handoff for code/test entry points and
 remaining recovery-export verification gaps; this was documentation-only.
+
+Task 005's custom-field plan-review ambiguity is resolved in plan.md/steps.md:
+unknown fields require unchanged preservation and noninterpretation, not a generic
+field inspector. Known `session.review` still requires qualified display. Follow-up
+completion is tracked in steps.md; design/review artifacts are unchanged. Runtime
+AC4 checks remain pending; this clarification adds no test or acceptance evidence.

@@ -111,3 +111,15 @@ notes/checklist were preserved rather than reorganized. Staged and unstaged
   Preserve that distinction when selecting verification evidence. If display is
   required, retain the data-only rendering boundary (`make` uses `textContent`);
   do not turn arbitrary field names or values into controls or executable markup.
+
+## 2026-11-12 — Plan follow-up handoff
+
+- Resolved the plan-review custom-field ambiguity in plan.md and steps.md;
+  design.md and the review-owned design-steps.md are unchanged. Completion is
+  tracked in steps.md, not as completion of the pending AC4 runtime checks.
+- For the separate known-field browser check, the qualification is static markup
+  in `skills/event-storming/viewer/index.html`: “Source review (from file, not a
+  viewer approval)”; `viewer.js` supplies the source text to `#review`. Check both
+  label and value, not just the `boardSummary` projection.
+- Documentation-only change; runtime tests were not run. Approval-like fixture
+  verification remains implementation work, not evidence established here.
