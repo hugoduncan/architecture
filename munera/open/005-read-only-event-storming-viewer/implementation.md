@@ -25,3 +25,12 @@ Documentation checks: 27 scoped documents, 124 relative links resolved; all curr
 Ramora viewer documents are below 1,000 words. Historical task 004 implementation
 notes/checklist were preserved rather than reorganized. Staged and unstaged
 `git diff --check` passed. No runtime tests were run for this documentation change.
+
+## 2026-11-12 — design-review: architecture turn
+
+- No architectural review feedback; frozen scope unchanged.
+- `ramora/META.md` and `doc/architecture.md` are absent. Used `AGENTS.md`,
+  `ramora/system-design/INDEX.md` and its architecture overviews, plus
+  `ramora/event-storming-viewer.md` and the linked read-only design, ownership,
+  inspection, requirements, and validation documents. The viewer overview describes
+  the task 001 baseline, not current implementation evidence.
