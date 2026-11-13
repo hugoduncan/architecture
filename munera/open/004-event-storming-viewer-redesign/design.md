@@ -47,6 +47,14 @@ automatic semantic validation, and inferred architecture boundaries. Automatic
 browser persistence is not selected. Do not promise non-repudiation, save completion
 from request issuance, or crash recovery without an agreed mechanism/failure scope.
 
+The board model retains structural/schema and explicit-reference validation under
+R4 and the version-1 contract, including field types, enumerations, limits, unique
+IDs within each collection, valid references, and rejection of self-links. These
+admission checks remain in scope; excluded automatic semantic validation means
+validation of business/domain assertions. An accepted board is structurally valid,
+not approved or factually validated. Neither admission nor approval certifies
+business truth, source accuracy, or workshop completeness.
+
 ## Decision gates
 
 Inspection implementation can proceed independently. Before approval-specific

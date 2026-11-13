@@ -9,7 +9,7 @@
   the next step's permission to proceed unclear. Preserve the frozen scope and
   the requirement for agreed targets and evidence before claiming completion.
 
-- [ ] Align the referenced approval/state proposal's board-model responsibility
+- [x] Align the referenced approval/state proposal's board-model responsibility
   with the frozen task boundary: `design.md` excludes “automatic semantic
   validation,” while `ramora/event-storming-viewer/design/approval-and-state.md`
   assigns “semantic validation” to the board model. Replace that responsibility

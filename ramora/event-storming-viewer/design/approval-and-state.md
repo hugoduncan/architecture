@@ -72,11 +72,17 @@ to a framework or one file per component.
 
 | Boundary | Owned state / responsibilities | Permitted dependencies |
 | --- | --- | --- |
-| Board model | Immutable accepted values, ID indexes, semantic validation | No DOM or review mutation |
+| Board model | Immutable accepted values, ID indexes, structural/schema and explicit-reference validation | No DOM or review mutation |
 | View controller | Selection, query, filters, per-view scroll/zoom, back/forward history | Read board; dispatch presentation updates |
 | Board/list/inspector projections | Render consistent state; emit navigation commands | Shared selectors; no independent snapshot copies |
 | Review model | Decisions/history, applicability, local-change state, confirmation context | Read snapshot identity; never write board |
 | File adapter | Read generations, validation staging, import/export packaging | Explicit controller commands; plain-text diagnostics |
+
+Board admission preserves R4's structural checks and the version-1 contract:
+field types, enumerations, limits, unique IDs within each collection, valid
+references, and rejection of self-links. An accepted board is structurally valid,
+not approved or factually validated; these checks do not validate business truth,
+source accuracy, or workshop completeness.
 
 Use pure commands/selectors for transitions and an atomic accepted-state boundary.
 Stage reads, model validation, and derived indexes before acceptance. Keep prior
@@ -94,8 +100,8 @@ the same data-only rendering rules as board text.
 ## Delivery gates and unresolved decisions
 
 1. Prototype and evaluate inspection UX without changing the board format.
-2. Implement/test navigation state and staged import; preserve existing semantic
-   and local-file checks.
+2. Implement/test navigation state and staged import; preserve structural/schema,
+   explicit-reference, presentation-fidelity, and local-file checks.
 3. Agree approval meaning/granularity, withdrawal/conflict policy, snapshot identity,
    review packaging, and retention before implementing approval persistence.
 4. Verify stale-confirmation, conflicting-record, cancelled-save, and readback paths.

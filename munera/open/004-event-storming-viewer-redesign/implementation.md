@@ -52,3 +52,13 @@ and trade-offs here without rewriting earlier entries.
   `ramora/event-storming-viewer/requirements/kaos/domain-and-agents.md` (DP1).
   The finding concerns a proposed responsibility label, not evidence of an
   implementation defect; do not infer that existing import checks need removal.
+
+## 2026-11-12 — Design follow-ups completed
+
+- Validation currently spans two boundaries: `viewer.js` checks the 2 MiB file
+  limit and parses JSON; `model.js` exposes `validate`, which returns the same
+  input object rather than freezing or copying it. Preserve admission checks
+  without mistaking validation for enforcement of snapshot immutability.
+  `tests/model.test.cjs` covers rejection cases and unchanged-value round trips.
+- Both follow-ups completed; no scope-question items were present. Documentation
+  checks only; no runtime tests or viewer implementation changes.
