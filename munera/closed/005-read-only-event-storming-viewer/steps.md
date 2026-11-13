@@ -526,7 +526,7 @@ verification. G5 was resolved by scoped user acceptance; see Slice 7.
 
 ## Test review follow-up (6)
 
-- [ ] Drop the projection test's remaining copies of `projection`'s own
+- [x] Drop the projection test's remaining copies of `projection`'s own
       formulas. In `model.test.cjs` "projection keeps board, results list and
       inspector consistent…", three asserts restate the implementation line by
       line, as the `visible` and `chips` copies that reviews (5)/(9) removed
@@ -540,7 +540,7 @@ verification. G5 was resolved by scoped user acceptance; see Slice 7.
       The fixed `selectedOutsideFilters` cases are already pinned in "zero
       results keep the selection…" and "filter and viewport resets are
       independent…".
-- [ ] Make the model approval-like test's non-interpretation check use
+- [x] Make the model approval-like test's non-interpretation check use
       distinctive markers. "approval-like custom fields round trip unchanged
       and are not interpreted" only checks that the summary doesn't contain
       `'approved'`. Its `reviewStatus: 'accepted'`, `approvalStatus:
@@ -550,7 +550,10 @@ verification. G5 was resolved by scoped user acceptance; see Slice 7.
       and assert that none appear in `boardSummary`. The round-trip assert
       repeats "version-1 custom fields at every level survive…". Keep it only
       if it adds something beyond the approval-like field names.
-- [ ] Stop pinning formats the design doesn't fix in the browser suites,
+      - Done: unique `*-MARK` values; summary must not contain `-MARK`.
+        Round-trip assert dropped (custom-fields test covers it); test renamed
+        "approval-like custom fields are not interpreted".
+- [x] Stop pinning formats the design doesn't fix in the browser suites,
       following test reviews (2)/(4):
       - `browser-synchronized.cjs` compares `#count` to the full string
         `` `${n} / ${total} notes match` `` twice, in the filter grid and the
@@ -562,3 +565,5 @@ verification. G5 was resolved by scoped user acceptance; see Slice 7.
         requires a complete, unchanged export, not this filename. Drop the
         assert, or keep just one check in `browser-export.cjs` that the
         download is named as a `.json` file.
+      - Done: synchronized parses the two numbers from `#count`; filename
+        assert dropped from `exported()`.

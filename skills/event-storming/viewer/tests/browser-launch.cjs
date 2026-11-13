@@ -69,7 +69,6 @@ async function openViewer(browser, {viewport = {width: 1440, height: 1000}} = {}
   // Click Export and return the downloaded text.
   const exported = async () => {
     const [download] = await Promise.all([page.waitForEvent('download'), page.locator('#export').click()]);
-    assert.equal(download.suggestedFilename(), 'event-storming-board.json');
     return fs.readFileSync(await download.path(), 'utf8');
   };
   const exportedJson = async () => JSON.parse(await exported());

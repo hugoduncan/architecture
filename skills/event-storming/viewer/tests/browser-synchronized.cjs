@@ -6,6 +6,8 @@
 const {launch, openViewer, fixture} = require('./browser-launch.cjs');
 const assert = require('node:assert/strict');
 const sample = require('../sample.js');
+// The two numbers #count reports (matching, total); its wording is not fixed.
+const countNumbers = text => (text.match(/\d+/g) || []).map(Number);
 
 (async () => {
   const browser = await launch();
@@ -56,7 +58,7 @@ const sample = require('../sample.js');
       if (anchor) assert.deepEqual(s.listMatching, anchor, `known matches ${label}`);
       if (type) assert.ok(s.boardMatchingTypes.every(t => t === type), `type filter ${label}`);
       assert.deepEqual(s.boardMatching, s.listMatching, `board and list agree ${label}`);
-      assert.equal(s.count, `${s.listMatching.length} / ${sample.notes.length} notes match`, `count ${label}`);
+      assert.deepEqual(countNumbers(s.count), [s.listMatching.length, sample.notes.length], `count ${label}`);
       assert.deepEqual(s.boardSelected, ['E2'], `selection survives filters ${label}`);
       const inList = s.listMatching.includes('E2');
       assert.deepEqual(s.listSelected, inList ? ['E2'] : [], `list selection ${label}`);
@@ -113,7 +115,7 @@ const sample = require('../sample.js');
     const s = await surfaces();
     assert.equal(s.total, dense.notes.length);
     assert.deepEqual(s.boardMatching, s.listMatching);
-    assert.equal(s.count, `${s.listMatching.length} / ${dense.notes.length} notes match`);
+    assert.deepEqual(countNumbers(s.count), [s.listMatching.length, dense.notes.length]);
     const incident = dense.links.filter(l => l.from === target.id || l.to === target.id);
     assert.equal(await page.locator('#details li').count(), incident.length);
     const hidden = incident.map(l => l.from === target.id ? l.to : l.from).find(id => !s.listMatching.includes(id));

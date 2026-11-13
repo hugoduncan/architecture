@@ -507,3 +507,11 @@ Closed as accepted for current use, not abandoned. Tasks 001–003 are unchanged
 ## 2026-11-13 — test review (6)
 
 - Added 3 follow-up steps. 35 model tests pass, and the synchronized suite passes on Chrome 157.
+
+## 2026-11-13 — test review (6) follow-up
+
+- addressed 3 review steps: projection test formula copies replaced by
+  count/results agreement and fixed `missing`-selection case; approval-like
+  model test uses `*-MARK` values, redundant round trip dropped; synchronized
+  count compared numerically, export filename assert dropped.
+- 35 model+fixture tests pass; all 7 browser suites pass on Chrome 157 (file://).
