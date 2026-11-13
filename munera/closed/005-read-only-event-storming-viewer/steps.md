@@ -290,3 +290,18 @@ verification. G5 was resolved by scoped user acceptance; see Slice 7.
       - Done: `deepFreeze`, `indexBoard`, `visibleNotes`, `filterChips`
         dropped from `api` (kept internal); tests use `projection`
         `.visible`/`.chips`; tautological chips cross-check removed.
+
+## Implementation-review follow-up (10)
+
+- [ ] Use the shared projection for keyboard stepping, and derive its result
+      order once. The results-list and board `keydown` handlers in `viewer.js`
+      call `M.results(model, view)`. That is a second derivation of the list
+      that `projection().results` renders, which the projection comment says
+      must be shared "so the three surfaces cannot disagree". Inside
+      `projection`, `visibleNotes` and `results` each run `matches` over every
+      note, and `results` re-sorts the board (`orderedNotes`) on every keystroke
+      and selection. The reading order depends only on the board. Compute it once
+      at admission (for example `index.order`). Derive `results` by filtering it
+      with `visible`. Have both handlers use `M.projection(model, index,
+      view).results`. Then `results`/`orderedNotes` can leave `api`; rewrite
+      `model.test.cjs`/`fixtures.test.cjs` callers against `projection`.

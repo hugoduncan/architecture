@@ -394,3 +394,7 @@ Closed as accepted for current use, not abandoned. Tasks 001–003 are unchanged
 - addressed 1 review step: `deepFreeze`, `indexBoard`, `visibleNotes`,
   `filterChips` removed from model `api`; tests rewritten against `projection`.
 - 36 model+fixture tests pass; all 7 browser suites pass on Chrome 157 (file://).
+
+## 2026-11-13 — implementation-review (10)
+
+- Added 1 follow-up step. 36 model tests pass; orientation, synchronized, and inspection browser suites pass on Chrome 157.
