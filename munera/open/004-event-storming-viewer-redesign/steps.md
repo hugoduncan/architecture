@@ -77,7 +77,8 @@ and annotate completed items with test results, evidence paths, or commits.
         clears search query, skip links (Board/Results/Details; sticky nav on
         narrow screens), focusable panel targets, reduced-motion extended to
         animation/scroll. Model tests 22/22; `node --check` only.
-  - [ ] Board-note keyboard navigation (arrow keys between notes spatially).
+  - [x] Board-note keyboard navigation (arrow keys between notes spatially).
+        `M.stepNote` + board keydown handler; model tests 23/23; `node --check` only.
   - [ ] Dialog cancellation (no dialogs yet; revisit with approval confirmation).
   - [ ] Browser-verify keyboard/skip-link/focus behaviour (needs playwright).
 - [ ] Review U1–U3 with representative users and agreed accessibility environments;

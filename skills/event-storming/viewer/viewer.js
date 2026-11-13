@@ -372,6 +372,19 @@
     if (next !== view.selected) select(next);
     $('results').querySelector('button[aria-current="true"]')?.focus();
   });
+  /* Arrow keys on a focused board note move selection spatially among visible notes. */
+  $('board').addEventListener('keydown', event => {
+    const from = event.target.closest?.('button.note');
+    if (!model || !from || !['ArrowDown', 'ArrowUp', 'ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+    const ids = M.results(model, index, view).map(note => note.id);
+    const next = M.stepNote(model, ids, from.dataset.noteId, event.key);
+    if (next === undefined) return;
+    event.preventDefault();
+    if (next !== view.selected) select(next);
+    const target = $('board').querySelector(`button.note[data-note-id="${CSS.escape(next)}"]`);
+    target?.focus();
+    target?.scrollIntoView?.({block: 'nearest', inline: 'nearest'});
+  });
   /* Escape in search clears only the text query. */
   $('search').addEventListener('keydown', event => {
     if (event.key !== 'Escape' || !event.target.value) return;

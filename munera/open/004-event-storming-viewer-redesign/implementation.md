@@ -190,3 +190,15 @@ and trade-offs here without rewriting earlier entries.
   `tabindex="-1"`). Narrow screens show skip links as a sticky Board/List/Details nav
   (anchor jumps, not tabs — no hidden panels, so no extra view state).
 - Not browser-run (no playwright).
+
+## 2026-11-12 — Slice 9: spatial board-note keyboard navigation
+
+- `M.stepNote(board, ids, current, key)` pure; `ids` = visible (filtered) notes.
+  Up/Down: same column, (lane, stack-slot) order; crossing lanes lands on the
+  bottom/top slot of the nearest lane. Left/Right: nearest column with a
+  candidate, then nearest lane, then nearest slot. Edges clamp (returns current);
+  missing current → first/last in reading order; empty → undefined.
+- Stack slot = file order within a (lane, column) cell — matches viewer layout.
+- viewer: delegated `keydown` on `#board` for `button.note`; selects, focuses and
+  `scrollIntoView({block/inline:'nearest'})` the target. Filtered-out notes skipped.
+- Not browser-run (no playwright).

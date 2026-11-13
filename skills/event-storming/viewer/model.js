@@ -204,7 +204,47 @@
     if (key === 'ArrowUp') return ids[at < 0 ? last : Math.max(at - 1, 0)];
     return current;
   }
-  const api = {stepResult, relationships, types, statuses, maxBytes, validate, matches, connections, deepFreeze, indexBoard,
+  /* Spatial keyboard step between board notes, restricted to `ids` (visible notes).
+     Up/Down: previous/next note in the same column (lane order, then stack order).
+     Left/Right: nearest column in that direction holding a candidate; prefer the same lane,
+     then the nearest lane, then the nearest stack slot. Clamps at edges (returns current). */
+  function stepNote(board, ids, current, key) {
+    const allowed = new Set(ids);
+    if (!allowed.size) return undefined;
+    const col = new Map(board.columns.map((c, i) => [c.id, i]));
+    const lane = new Map(board.lanes.map((l, i) => [l.id, i]));
+    const slot = new Map(), counts = new Map();
+    for (const note of board.notes) {
+      const cell = `${note.lane}\u0000${note.column}`, n = counts.get(cell) || 0;
+      slot.set(note.id, n); counts.set(cell, n + 1);
+    }
+    const pos = note => ({c: col.get(note.column), l: lane.get(note.lane), s: slot.get(note.id)});
+    const candidates = board.notes.filter(note => allowed.has(note.id)).map(note => ({id: note.id, ...pos(note)}));
+    const here = candidates.find(n => n.id === current);
+    if (!here) {
+      const ordered = orderedNotes(board).filter(n => allowed.has(n.id));
+      return (key === 'ArrowUp' || key === 'ArrowLeft' ? ordered[ordered.length - 1] : ordered[0]).id;
+    }
+    let pool;
+    if (key === 'ArrowUp' || key === 'ArrowDown') {
+      const sign = key === 'ArrowDown' ? 1 : -1;
+      pool = candidates.filter(n => n.c === here.c && sign * ((n.l - here.l) || (n.s - here.s)) > 0)
+        .map(n => ({n, k: [Math.abs(n.l - here.l), Math.abs(n.s - here.s)]}));
+      pool.sort((a, b) => a.k[0] - b.k[0] || a.k[1] - b.k[1]);
+      // same-lane stack neighbours come first; otherwise nearest lane, top/bottom slot
+      if (pool.length && pool[0].k[0] > 0) {
+        const l = pool[0].n.l, inLane = pool.filter(p => p.n.l === l).map(p => p.n);
+        return (sign > 0 ? inLane.reduce((a, b) => (b.s < a.s ? b : a)) : inLane.reduce((a, b) => (b.s > a.s ? b : a))).id;
+      }
+    } else if (key === 'ArrowLeft' || key === 'ArrowRight') {
+      const sign = key === 'ArrowRight' ? 1 : -1;
+      pool = candidates.filter(n => sign * (n.c - here.c) > 0)
+        .map(n => ({n, k: [Math.abs(n.c - here.c), Math.abs(n.l - here.l), Math.abs(n.s - here.s)]}));
+      pool.sort((a, b) => a.k[0] - b.k[0] || a.k[1] - b.k[1] || a.k[2] - b.k[2]);
+    } else return current;
+    return pool.length ? pool[0].n.id : current;
+  }
+  const api = {stepNote, stepResult, relationships, types, statuses, maxBytes, validate, matches, connections, deepFreeze, indexBoard,
     admit, admitValue, serialize, initialView, transition, visibleNotes, selectionOutsideFilters,
     orderedNotes, results, filterChips, fitZoom, rescroll, minZoom, maxZoom};
   if (typeof module !== 'undefined' && module.exports) module.exports = api;

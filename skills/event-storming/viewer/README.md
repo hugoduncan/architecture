@@ -29,7 +29,9 @@ open skills/event-storming/viewer/index.html
 - “All matching links” shows every relationship
   between matching notes; otherwise only the selected note's links are drawn.
 - Tab reaches controls and note buttons; Enter or Space selects a note. Focus the
-  board's scroll region and use arrow keys to scroll it.
+  board's scroll region and use arrow keys to scroll it. On a focused note,
+  arrow keys move selection and focus to the nearest matching note: Up/Down
+  within the column, Left/Right to the adjacent column (same lane preferred).
 - **Open JSON** loads a local model. Invalid input leaves the previous board intact.
   **Export JSON** downloads the complete model, regardless of current filters.
   **Example board** replaces the displayed model with the bundled example.
