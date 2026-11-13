@@ -247,6 +247,43 @@ class AssessmentTests(GitFixture):
         with self.assertRaisesRegex(ValueError, 'declare'):
             self.assess('B', 'U')
 
+    def test_attachment_only_changes_leave_versions_and_assessments_unchanged(self):
+        attachment = self.root / 'systura/example/attachments/report.md'
+        attachment.parent.mkdir(parents=True)
+        attachment.write_text('Initial supporting measurement.\n')
+        self.records['A']['body'] += '\n\nEvidence: [Report](../attachments/report.md)'
+        self.write_records()
+        self.commit('Attach evidence without delegating obligation')
+        reference = self.ref('A')
+        self.assess()
+        self.commit('Retain explicit review')
+        attachment.write_text('New measurement contradicts the earlier evidence.\n')
+        self.assertFalse(Repository(self.root).current('A')['pending'])
+        self.assertEqual('reviewed', self.status()['status'])
+        self.commit('Update evidence only')
+        self.assertEqual(reference, self.ref('A'))
+        self.assertEqual('reviewed', self.status()['status'])
+        self.assess(outcome='invalid')
+        self.assertEqual(reference, self.ref('A'))
+        self.assertEqual('invalid', self.status()['status'])
+        self.commit('Record adverse evidence judgment')
+        attachment.unlink()
+        self.commit('Remove separate evidence')
+        self.assertEqual(reference, self.ref('A'))
+        self.assertEqual('invalid', self.status()['status'])
+
+    def test_attachment_link_edits_and_evidence_driven_resolution_still_revise_definition(self):
+        before = self.ref('A')
+        self.records['A']['body'] += '\n\nEvidence: [Report](../attachments/report.md)'
+        self.write_records()
+        self.commit('Add link in definition')
+        with_link = self.ref('A')
+        self.assertNotEqual(before, with_link)
+        self.records['A']['body'] = self.records['A']['body'].replace('Unknown: obligation.', 'Retrieve a definition.')
+        self.write_records()
+        self.commit('Resolve obligation from evidence')
+        self.assertNotEqual(with_link, self.ref('A'))
+
     def test_assessment_commit_and_unrelated_changes_do_not_revise_endpoints(self):
         before = self.ref('B')
         self.assess()

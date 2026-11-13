@@ -68,3 +68,9 @@ establish semantic truth.
 [preview-first maintenance](systura/navigation-maintenance.md) for definition titles,
 paths, lifecycle, and derived indexes. Supported navigation repairs preserve targets
 and historical evidence; no automatic semantic redirects or reassessments occur.
+
+[R9](systura/requirements/R9-separate-supporting-evidence-from-proposition-meaning.md)
+requires separation of evidence and governing meaning.
+[D15](systura/decisions/D15-treat-attachments-as-unversioned-supporting-evidence.md)
+selects [evidence-only attachments](systura/attachments.md), excluded from proposition
+versions. Definition edits still follow version rules; new evidence can require review.

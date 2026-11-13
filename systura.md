@@ -5,8 +5,8 @@ called propositions) as selectively retrievable records. This protocol governs
 recorded propositions; it does not guarantee capture of every development concern,
 semantic relevance, or consistent decisions across sessions.
 
-This document and its supporting files in `systura-protocol/` form the protocol.
-They are complete without the independent development description in `systura/`.
+This document and `systura-protocol/` form the protocol, complete without the
+independent development description in `systura/`.
 Neither representation incorporates the other by reference or takes precedence
 over it; discrepancies require explicit reconciliation.
 
@@ -120,6 +120,9 @@ the reviewable state, resolve its compact reference through Git, then review aff
 dependencies. Do not insert a commit's own SHA into the definition being committed.
 Material changes to established decision choices or quality assessment meanings
 still require new-ID replacements. A changed continuing requirement does not.
+
+[Attachments](systura-protocol/attachments.md) are supporting evidence only.
+Attachment-only changes do not revise propositions; definition edits still do.
 
 ## Compact References
 

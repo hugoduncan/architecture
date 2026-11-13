@@ -125,6 +125,6 @@ Document authority and this Git procedure are adopted. Use the
 [revision and assessment commands](revision-tooling.md) for compact resolution,
 current-version lookup, pending-state checks, durable evidence, and currency reports.
 The experimental ledger is not adopted. [Maintenance commands](navigation-maintenance.md)
-automate bounded navigation/index repairs. Semantic validation and external support
-tracking remain gaps. Structural
+automate bounded navigation/index repairs. Attachment-only changes are excluded; see [attachment rules](attachments.md).
+Normative-support tracking and semantic validation remain separate work. Structural
 relationship checks alone do not validate assessment currency.

@@ -72,3 +72,9 @@ Each quality definition needs:
 Preferred direction, related requirements or decisions, and assessment evidence
 are optional. Required thresholds or targets belong in requirements.
 
+
+## Evidence attachments
+
+[Attachments](attachments.md) supply evidence, not omitted required fields or
+governing rules. Attachment-only changes do not revise the proposition. Editing
+evidence or links within the definition still follows the normal version rules.

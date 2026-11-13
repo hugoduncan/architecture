@@ -111,6 +111,7 @@ The relationship build/check command still validates the generated relationship
 index separately. Separate [maintenance commands](navigation-maintenance.md) repair supported navigation.
 These review tools do not infer undeclared
 relationships, authenticate reviewers, enforce semantic replacement choices, or
-track arbitrary external supporting-file changes. Cited history must be preserved;
-rewrites that discard prior ancestry are not cryptographically audited. Explicit supporting
-content and richer applicability policies require additional work.
+monitor evidence attachments. [Attachment-only changes](attachments.md) intentionally
+do not revise propositions; adverse evidence can still require a new review outcome.
+Cited history must be preserved; discarded ancestry is not audited. Normative supporting
+specifications are not evidence attachments; tracking their effects remains separate work.

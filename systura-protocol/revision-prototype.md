@@ -31,6 +31,10 @@ A historical citation intended to identify an exact statement also needs a revis
 A historical declaration of a logical dependency must not invent an assessment basis.
 Replacement must not silently redirect existing references.
 
+The prototype's supporting-file snapshots below are historical experiment behavior.
+Production [attachment rules](attachments.md) exclude evidence attachments from
+proposition version identity; normative support is a different category.
+
 ## Prototype mechanism and limits
 
 The experiment compares per-record documents (JSON metadata plus Markdown body)

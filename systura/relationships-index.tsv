@@ -37,6 +37,11 @@ D14	addresses	R7
 D14	affects	Q2
 D14	depends-on	D10
 D14	depends-on	D12
+D15	addresses	R7
+D15	addresses	R9
+D15	affects	Q2
+D15	depends-on	D10
+D15	depends-on	D2
 D2	addresses	R2
 D2	affects	Q1
 D2	affects	Q2
@@ -76,3 +81,6 @@ R7	related-to	R6
 R8	affects	Q1
 R8	affects	Q2
 R8	related-to	R7
+R9	affects	Q2
+R9	related-to	R6
+R9	related-to	R7

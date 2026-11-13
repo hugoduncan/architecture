@@ -20,8 +20,24 @@ lengthen only using verified original-commit evidence. D13 supplies the resolver
 D12 now explicitly depends on D2's one-file-per-proposition boundary, in addition
 to its indirect dependency through D10. This records an existing design assumption,
 not a new version encoding. Git SHAs could support shared files, but that design
-would need record-level retrieval and change detection. D12 is modified and must
-be committed before its new dependency or affected assessments can be reviewed.
+would need record-level retrieval and change detection. D12 was committed in
+`d814008`; affected dependency assessments still need explicit review.
+
+[R9](../systura/systura/requirements/R9-separate-supporting-evidence-from-proposition-meaning.md)
+requires evidence to remain separate from governing meaning.
+[D15](../systura/systura/decisions/D15-treat-attachments-as-unversioned-supporting-evidence.md)
+selects evidence-only attachments: no Systura IDs/versions or dependency endpoints,
+no propagation of attachment bytes/hashes into proposition versions. Git history and
+optional evidence-source citations remain permitted. Separate attachment changes do
+not revise propositions; editing links/evidence inside a definition still does.
+New evidence may require an explicit adverse assessment despite unchanged endpoints.
+Normative specifications (such as D4's relationship grammar) are NOT attachments and
+must not be reclassified to bypass review. Their automatic tracking remains separate.
+Read [attachment rules](../systura-protocol/attachments.md) or the independent
+[development copy](../systura/systura/attachments.md). No runtime change was needed;
+two real-Git regressions verify attachment isolation and definition-change boundaries.
+Validation: 89 tests, 86 relationships, 45 Markdown files under 1,000 words,
+168 resolving relative links. No automatic assessments or commits were made.
 
 D12 restates the unchanged version/lifecycle obligations: every requirement content
 change and every Unknown resolution requires a new recorded version; continuing

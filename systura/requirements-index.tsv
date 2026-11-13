@@ -7,3 +7,4 @@ R5	systura	Preserve Independent Completeness	systura/systura/requirements/R5-pre
 R6	systura	Detect Outdated Information	systura/systura/requirements/R6-detect-outdated-information.md
 R7	systura	Minimize Mechanical Maintenance	systura/systura/requirements/R7-minimize-mechanical-maintenance.md
 R8	systura	Keep References Compact	systura/systura/requirements/R8-keep-references-compact.md
+R9	systura	Separate Supporting Evidence from Proposition Meaning	systura/systura/requirements/R9-separate-supporting-evidence-from-proposition-meaning.md

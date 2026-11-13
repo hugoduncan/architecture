@@ -28,6 +28,10 @@ Links intended to identify a continuing proposition may follow its logical ID.
 Existing historical references must not be silently redirected to replacements.
 This is prototype semantics, not new syntax imposed on existing Markdown links.
 
+The prototype's supporting-content behavior is experimental, not the adopted
+[attachment policy](attachments.md). Evidence attachments do not revise production
+propositions; normative supporting specifications are a different category.
+
 ## Implemented comparison
 
 Both forms use identical hypothetical A/B/C dependency-chain records, an archived
