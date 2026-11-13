@@ -21,3 +21,12 @@ Existing tasks 001–003 remain unchanged and open for review. This task is a ne
 implementation scope, not a merger of those tasks. Update steps.md throughout
 execution and append dated discoveries, accepted decisions, evidence references,
 and trade-offs here without rewriting earlier entries.
+
+## 2026-11-12 — Architectural-fit review
+
+- No architectural review feedback; frozen scope unchanged.
+- `ramora/META.md` and `doc/architecture.md` are absent. Architecture context came
+  from `AGENTS.md`, `ramora/system-design/INDEX.md` and its decisions/principles/
+  qualities sources, `ramora/event-storming-viewer.md`, and the linked redesign
+  documents. The linked approval/state proposal supplies ownership and dependency
+  boundaries; unresolved G1–G5 remain decision gates, not architectural misfits.
