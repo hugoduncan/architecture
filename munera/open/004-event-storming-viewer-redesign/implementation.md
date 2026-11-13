@@ -39,3 +39,16 @@ and trade-offs here without rewriting earlier entries.
 
 - Inconsistency review added 1 new design step: reconcile the referenced board
   model's “semantic validation” responsibility with the frozen exclusion.
+
+## 2026-11-12 — Design follow-up handoff
+
+- For G5, consult `ramora/event-storming-viewer/design/validation.md`, especially
+  “Evidence and next checks”: it calls for concrete failed-task examples and
+  baseline/prototype comparison. Distinguish permission to gather exploratory
+  evidence from agreement that makes it acceptance evidence; this review selected
+  neither a blocking milestone nor stakeholder targets.
+- For validation terminology, use `ramora/event-storming-viewer/requirements.md`
+  (R4), `ramora/event-storming-viewer/domain-vocabulary.md` (“Accepted board”), and
+  `ramora/event-storming-viewer/requirements/kaos/domain-and-agents.md` (DP1).
+  The finding concerns a proposed responsibility label, not evidence of an
+  implementation defect; do not infer that existing import checks need removal.
