@@ -648,7 +648,7 @@ verification. G5 was resolved by scoped user acceptance; see Slice 7.
 
 ## Test review follow-up (10)
 
-- [ ] Drop the per-fixture rejection loop in `browser-lifecycle.cjs`.
+- [x] Drop the per-fixture rejection loop in `browser-lifecycle.cjs`.
       "Accepted board survives every malformed candidate" uploads all five
       `malformed-*` fixtures in turn. The viewer has one rejection path
       (`admit` error → message, board unchanged), so the five uploads exercise
@@ -660,10 +660,14 @@ verification. G5 was resolved by scoped user acceptance; see Slice 7.
       the title and note count stay unchanged, and drop the loop. This is the
       same one-authoritative-test rule test review (7) applied to the
       lifecycle duplicates of smoke.
-- [ ] Make the `browser-orientation.cjs` keyboard comment match what the test
+      - Done: one `malformed-duplicate-id` replacement checks message, title,
+        and note count; header and README point to `fixtures.test.cjs` for
+        per-rule errors.
+- [x] Make the `browser-orientation.cjs` keyboard comment match what the test
       checks. The comment says "Tab from the board viewport reaches board
       notes, then results, without a pointer", but the test presses Tab once
       and only asserts that focus lands on a note. Either drop "then results"
       or add the assertion. The results list is already reachable by keyboard
       through the "Results list" skip link (`browser-inspection.cjs`) and the
       Home/ArrowDown/End checks.
+      - Done: comment now reads "reaches a board note without a pointer".

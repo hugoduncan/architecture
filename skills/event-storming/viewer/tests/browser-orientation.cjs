@@ -100,7 +100,7 @@ const sample = require('../sample.js');
     assert.deepEqual(await context(), {selected: null, query: '', type: '', zoom: '1', scroll: [0, 0], back: false, forward: false});
 
     // --- Keyboard-only path to equivalent detail (AC3) ---
-    // Tab from the board viewport reaches board notes, then results, without a pointer.
+    // Tab from the board viewport reaches a board note without a pointer.
     await page.locator('#viewport').focus();
     await page.keyboard.press('Tab');
     const firstNote = await activeId();

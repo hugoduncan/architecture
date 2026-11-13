@@ -2,6 +2,7 @@
    Browser regressions for the load lifecycle (AC1, AC5, AC6): start/loading/empty/error
    states, admission rejection keeps the accepted board, stale reads never win,
    and the renderer-failure outcome table (including its export identity).
+   Per-rule admission errors: fixtures.test.cjs.
    Pending-read and rejected-candidate export identity: browser-export.cjs.
    Non-JSON input and inert unsafe text: browser-smoke.cjs. */
 'use strict';
@@ -38,15 +39,13 @@ const sampleText = JSON.stringify(sample);
     assert.match(await text('results'), /This board has no notes/);
     assert.equal(await page.locator('.note').count(), 0);
 
-    // Accepted board survives every malformed candidate (structure, references, self-link, ids, version).
+    // A rejected candidate leaves the accepted board unchanged. One rejection path;
+    // per-rule admission errors: fixtures.test.cjs.
     await upload('#file', 'sample.json', sampleText);
-    const malformed = ['malformed-type', 'malformed-version', 'malformed-dangling-link', 'malformed-duplicate-id', 'malformed-self-link'];
-    for (const name of malformed) {
-      await upload('#file', `${name}.json`, fixture(name));
-      assert.match(await text('message'), /Could not load board: .*previous board is unchanged/, name);
-      assert.equal(await text('title'), sample.session.title, name);
-      assert.equal(await page.locator('.note').count(), 16, name);
-    }
+    await upload('#file', 'malformed-duplicate-id.json', fixture('malformed-duplicate-id'));
+    assert.match(await text('message'), /Could not load board: .*previous board is unchanged/);
+    assert.equal(await text('title'), sample.session.title);
+    assert.equal(await page.locator('.note').count(), 16);
 
     // Loading state, and a stale read never replaces a later accepted board.
     const later = structuredClone(sample); later.session.title = 'Later board';

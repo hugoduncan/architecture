@@ -147,8 +147,9 @@ full text and every explicit relationship (including filtered-out endpoints) sta
 reachable on long-text, repeated, and dense fixtures. Filter-independent export
 is checked in `browser-export.cjs`.
 
-`browser-lifecycle.cjs` covers loading: start/error/empty states, malformed
-candidates never replacing the accepted board, loading and stale-read ordering,
+`browser-lifecycle.cjs` covers loading: start/error/empty states, a malformed
+candidate never replacing the accepted board (per-rule admission errors are in
+`fixtures.test.cjs`), loading and stale-read ordering,
 both renderer-failure outcomes for file and
 example replacement (restored board with export identity; unrecoverable → start
 state, export disabled), with no network access.

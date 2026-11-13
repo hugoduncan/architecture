@@ -551,3 +551,10 @@ Closed as accepted for current use, not abandoned. Tasks 001–003 are unchanged
 ## 2026-11-13 — test review (10)
 
 - Added 2 follow-up steps. 35 model tests pass; browser suites not run.
+
+## 2026-11-13 — test review (10) follow-up
+
+- addressed 2 review steps: lifecycle malformed loop reduced to one
+  rejected replacement (README/header updated); orientation Tab comment
+  matches its assertion.
+- lifecycle and orientation suites pass on Chrome 157 (file://).
