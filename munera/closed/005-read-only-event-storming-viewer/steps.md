@@ -674,7 +674,7 @@ verification. G5 was resolved by scoped user acceptance; see Slice 7.
 
 ## Test review follow-up (11)
 
-- [ ] Check the evidence (status) filter in `browser-synchronized.cjs`. In
+- [x] Check the evidence (status) filter in `browser-synchronized.cjs`. In
       the filter grid, type cases check that every non-dimmed board note has
       the selected `data-type`, but status cases only check that the surfaces
       agree with each other. If the `#status` select stopped filtering (for
@@ -685,7 +685,10 @@ verification. G5 was resolved by scoped user acceptance; see Slice 7.
       shows the selected status. Also require a non-empty match set for each
       type and status case (every option comes from the sample's own notes),
       so neither check passes on an empty set.
-- [ ] Guard the `browser-orientation.cjs` Fit and Reveal checks with
+      - Done: status cases assert every non-dimmed `.note .status` equals the
+        selection; filter-only type/status cases require non-empty matches.
+        Disabling the `#status` handler fails "status filter".
+- [x] Guard the `browser-orientation.cjs` Fit and Reveal checks with
       preconditions. "fit makes the whole board visible" never checks that the
       board overflowed the viewport before Fit. "reveal changes only scroll"
       and "reveal scrolls the selected note into the viewport" never check that
@@ -696,3 +699,5 @@ verification. G5 was resolved by scoped user acceptance; see Slice 7.
       them false, and the assertions would then pass without testing anything.
       Assert the overflow before `#fit` and the note being outside the viewport
       before `#reveal`.
+      - Done: asserts board overflow before `#fit` and selected note outside
+        the viewport before `#reveal` (shared `selectedInViewport`).

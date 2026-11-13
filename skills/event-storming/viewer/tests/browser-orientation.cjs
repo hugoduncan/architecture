@@ -71,6 +71,8 @@ const sample = require('../sample.js');
     assert.deepEqual({...ctx, zoom: beforeViewportReset.zoom, scroll: beforeViewportReset.scroll}, beforeViewportReset,
       'reset zoom & position keeps selection, filters and history');
 
+    assert.ok(await page.locator('#viewport').evaluate(vp =>
+      vp.scrollWidth > vp.clientWidth + 1 || vp.scrollHeight > vp.clientHeight + 1), 'board overflows before fit');
     const beforeFit = await context();
     await page.locator('#fit').click();
     ctx = await context();
@@ -84,16 +86,18 @@ const sample = require('../sample.js');
     await page.locator('#reset-viewport').click();
     await page.locator('#zoom').selectOption('1.2');
     await page.locator('#viewport').evaluate(vp => vp.scrollTo(vp.scrollWidth, vp.scrollHeight));
+    const selectedInViewport = () => page.evaluate(() => {
+      const vp = document.getElementById('viewport').getBoundingClientRect();
+      const n = document.querySelector('.note[aria-pressed="true"]').getBoundingClientRect();
+      return n.left >= vp.left - 1 && n.right <= vp.right + 1 && n.top >= vp.top - 1 && n.bottom <= vp.bottom + 1;
+    });
+    assert.equal(await selectedInViewport(), false, 'selected note is outside the viewport before reveal');
     const beforeReveal = await context();
     await page.locator('#reveal').click();
     ctx = await context();
     assert.deepEqual({...ctx, scroll: beforeReveal.scroll}, beforeReveal, 'reveal changes only scroll');
     assert.equal(await activeId(), beforeReveal.selected);
-    assert.ok(await page.evaluate(() => {
-      const vp = document.getElementById('viewport').getBoundingClientRect();
-      const n = document.querySelector('.note[aria-pressed="true"]').getBoundingClientRect();
-      return n.left >= vp.left - 1 && n.right <= vp.right + 1 && n.top >= vp.top - 1 && n.bottom <= vp.bottom + 1;
-    }), 'reveal scrolls the selected note into the viewport');
+    assert.ok(await selectedInViewport(), 'reveal scrolls the selected note into the viewport');
 
     // Reset all clears every piece of context.
     await page.locator('#reset').click();

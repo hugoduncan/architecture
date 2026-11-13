@@ -562,3 +562,10 @@ Closed as accepted for current use, not abandoned. Tasks 001–003 are unchanged
 ## 2026-11-13 — test review (11)
 
 - Added 2 follow-up steps. Browser suites not run; one Chrome 157 layout probe.
+
+## 2026-11-13 — test review (11) follow-up
+
+- addressed 2 review steps: synchronized status filter checked against
+  rendered note status with non-empty matches; orientation Fit/Reveal
+  preconditions asserted.
+- synchronized and orientation suites pass on Chrome 157 (file://).

@@ -22,6 +22,8 @@ const countNumbers = text => (text.match(/\d+/g) || []).map(Number);
         total: board.length,
         boardMatching: board.filter(n => !n.classList.contains('dimmed')).map(n => n.dataset.noteId).sort(),
         boardMatchingTypes: [...new Set(board.filter(n => !n.classList.contains('dimmed')).map(n => n.dataset.type))],
+        boardMatchingStatuses: [...new Set(board.filter(n => !n.classList.contains('dimmed'))
+          .map(n => n.querySelector('.status').textContent))],
         listMatching: [...document.querySelectorAll('#results button')].map(resultId).sort(),
         count: document.getElementById('count').textContent,
         boardSelected: board.filter(n => n.getAttribute('aria-pressed') === 'true').map(n => n.dataset.noteId),
@@ -55,7 +57,10 @@ const countNumbers = text => (text.match(/\d+/g) || []).map(Number);
       const label = JSON.stringify({q, type, status});
       assert.equal(s.total, sample.notes.length, `filters never remove notes ${label}`);
       if (anchor) assert.deepEqual(s.listMatching, anchor, `known matches ${label}`);
+      // Every type/status option comes from the sample's notes, so a filter-only case must match some.
+      if ((type || status) && !q) assert.ok(s.boardMatching.length > 0, `non-empty matches ${label}`);
       if (type) assert.ok(s.boardMatchingTypes.every(t => t === type), `type filter ${label}`);
+      if (status) assert.ok(s.boardMatchingStatuses.every(t => t === status), `status filter ${label}`);
       assert.deepEqual(s.boardMatching, s.listMatching, `board and list agree ${label}`);
       assert.deepEqual(countNumbers(s.count), [s.listMatching.length, sample.notes.length], `count ${label}`);
       assert.deepEqual(s.boardSelected, ['E2'], `selection survives filters ${label}`);
