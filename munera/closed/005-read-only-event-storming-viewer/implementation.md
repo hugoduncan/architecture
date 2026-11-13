@@ -456,3 +456,7 @@ Closed as accepted for current use, not abandoned. Tasks 001–003 are unchanged
 ## 2026-11-13 — implementation-review (15)
 
 - No new follow-up steps.
+
+## 2026-11-13 — test review (2)
+
+- Added 4 follow-up steps. Model tests (36) and the lifecycle, boundary, and export suites pass on Chrome 157.

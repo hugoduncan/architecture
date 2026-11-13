@@ -385,3 +385,41 @@ verification. G5 was resolved by scoped user acceptance; see Slice 7.
       existing `stepNote` model and fixture tests cover the behaviour.
       - Done: Up/Down return the previous/next id in `ids` with the same
         column (else `current`); Left/Right keep the distance sort.
+
+## Test review follow-up (2)
+
+- [ ] Remove the test-only `data-result-id` attribute from production. Slice 3
+      added `button.dataset.resultId` in `viewer.js` `renderResults` only as a
+      test hook. Nothing in the viewer, CSS, or HTML reads it. The
+      synchronized, orientation, and lifecycle suites select results through it.
+      Results buttons show only `note.title`. In the `repeated` fixture, E1–E3
+      are all "Payment requested", so their list entries look the same except
+      for the tooltip. Prefer putting the note id in the button's visible text
+      or accessible name, as inspector endpoint buttons do (`${id} · ${title}`).
+      Then select results by role/name in the tests and drop `data-result-id`.
+- [ ] Stop re-implementing search semantics in `browser-synchronized.cjs`.
+      `oracleMatches` copies `M.matches`: the searched fields, type labels, and
+      case folding. Its comment says "update if search changes". Changing which
+      fields are searched, which the design doesn't fix, therefore breaks a
+      suite that is about surface agreement. Search correctness is already
+      covered in `model.test.cjs` (`matches` and the projection cross-check). In
+      the browser, assert that the board non-dimmed set, the results list, and
+      `#count` agree with each other and with selection. Keep one or two anchored
+      known results (e.g. "provider terms" → H2) so agreement can't pass
+      vacuously. Consider shrinking the query × type × status grid (≈30 s).
+- [ ] Don't pin startup copy in the `browser-lifecycle.cjs` restoration-fails
+      case. It asserts the literal strings `'EventStorming · Board viewer'`,
+      `'EventStorming board'`, and `''` for the summary fields. The behaviour
+      under test is "back to the startup identity" (`clearSummary`), not that
+      wording. Capture `page.title()` and the summary-field texts right after
+      `openViewer`, before any load, and assert they are restored. That way a
+      copy change in `index.html` can't fail the test.
+- [ ] Drop `browser-inspection.cjs` checks that the task 005 suites now cover
+      in full. `browser-orientation.cjs` covers Back/Forward, Reveal (focus and
+      scroll only), Fit and reset viewport keeping filters, and Home and arrow
+      keyboard stepping. `browser-synchronized.cjs` covers list/board match
+      agreement and the selection-outside-filters notice. `browser-inspection.cjs`
+      still has weaker copies of each. Keep only the checks that are unique to
+      inspection: chips, Escape in search, skip links, centre-preserving zoom,
+      branching relationships, and offscreen endpoint markers. Each behaviour
+      then has one authoritative browser test.
