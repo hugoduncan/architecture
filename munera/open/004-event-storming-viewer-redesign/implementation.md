@@ -284,3 +284,8 @@ and trade-offs here without rewriting earlier entries.
 - Remaining open items are all gated: G1–G4 (approval policy), G5 (operating envelope/U1–U6),
   user studies (failed tasks, U1–U5), U6 measurement, view-state persistence decision, human review.
   No further autonomous inspection work identified.
+
+<!-- IMPLEMENTATION_BLOCKER: START -->
+- blocker: All remaining steps need human decisions or user evidence: policy gates G1–G4 for approval semantics, withdrawal and conflicts, retention, and snapshot/schema identity; G5 for the operating envelope and U1–U6 targets; studies with representative users; and a decision on whether view state persists across reload.
+- required-human-action: Decide G1–G5 (approval scope/meaning, withdrawal/conflict rules, retention/save expectations, snapshot/schema contract, accepted U1–U6 targets), say whether view state should persist, and arrange the user reviews.
+<!-- IMPLEMENTATION_BLOCKER: END -->
