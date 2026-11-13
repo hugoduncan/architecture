@@ -149,11 +149,6 @@ requires agreement on usability targets and supported environments. Neither task
 creation nor the recommended whole-board-first design settles those decisions.
 No implementation or runtime tests performed during task creation.
 
-Design follow-up: G5 blocks formal AC7 acceptance evaluation, not inspection
-implementation or exploratory checks. Prior provisional results require applicability
-review against agreed criteria, affected reruns, and missing evidence before acceptance.
-Stakeholder targets remain unselected; no runtime implementation changed.
-Both design follow-ups are complete: task and approval/state proposal retain
-structural/schema and explicit-reference admission checks, not business-truth
-validation. The task implementation notes record the existing validator's boundary
-and lack of snapshot freezing/copying for the next implementation pass.
+Design follow-ups complete: G5 gates AC7 acceptance, not inspection work;
+structural/reference validation stays. Task implementation notes record validator
+boundaries. No runtime changes.
