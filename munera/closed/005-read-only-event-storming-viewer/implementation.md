@@ -515,3 +515,7 @@ Closed as accepted for current use, not abandoned. Tasks 001–003 are unchanged
   model test uses `*-MARK` values, redundant round trip dropped; synchronized
   count compared numerically, export filename assert dropped.
 - 35 model+fixture tests pass; all 7 browser suites pass on Chrome 157 (file://).
+
+## 2026-11-13 — test review (7)
+
+- Added 3 follow-up steps. 35 model tests pass, and the boundary and lifecycle suites pass on Chrome 157.
