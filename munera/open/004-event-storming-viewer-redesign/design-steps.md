@@ -1,6 +1,6 @@
 # Design follow-ups
 
-- [ ] Clarify G5's blocking milestone: must agreement on supported environments,
+- [x] Clarify G5's blocking milestone: must agreement on supported environments,
   representative workloads, usability study coverage, and acceptance targets
   precede inspection implementation, formal acceptance evaluation, or another
   explicit milestone? State what inspection/prototype work and provisional checks

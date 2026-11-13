@@ -148,3 +148,8 @@ identity and versioned review contract. These gate approval implementation. G5
 requires agreement on usability targets and supported environments. Neither task
 creation nor the recommended whole-board-first design settles those decisions.
 No implementation or runtime tests performed during task creation.
+
+Design follow-up: G5 blocks formal AC7 acceptance evaluation, not inspection
+implementation or exploratory checks. Prior provisional results require applicability
+review against agreed criteria, affected reruns, and missing evidence before acceptance.
+Stakeholder targets remain unselected; no runtime implementation changed.

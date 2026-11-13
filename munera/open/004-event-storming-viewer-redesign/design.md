@@ -64,9 +64,18 @@ snapshot equivalence/canonicalization, numeric handling, versioned schema, bindi
 duplicate-command handling, and invalid-record behavior. No digest authenticates
 an approver. Any user-visible semantic choice returns to G1–G3.
 
-Agree **G5** with product/accessibility stakeholders: supported environments,
-representative workloads, usability study coverage, and acceptance targets.
-U1–U6 timings/counts and 44px controls are proposals, not silently accepted targets.
+Before formal acceptance evaluation against AC7, agree and record **G5** with
+product/accessibility stakeholders: supported environments, representative
+workloads, usability study coverage, and acceptance targets. G5 does not block
+inspection implementation, prototypes, baseline gathering, exploratory user studies,
+or provisional regression/accessibility/performance checks. Approval implementation
+still requires G1–G4. While G5 is pending, label results provisional and record
+configurations, fixtures, methods, and limitations; they do not establish acceptance.
+After agreement, assess prior results against the agreed criteria and coverage:
+reuse only demonstrably applicable evidence, rerun affected checks, and collect
+missing evidence before claiming acceptance. G5 agreement and the required evidence
+remain prerequisites for task completion. U1–U6 timings/counts and 44px controls
+remain proposals until agreed, not silently accepted targets.
 
 ## Acceptance and quality evidence
 
