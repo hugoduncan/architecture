@@ -135,3 +135,11 @@ notes/checklist were preserved rather than reorganized. Staged and unstaged
 - No new actionable inconsistency review feedback; plan/steps unchanged since
   ambiguity re-review `642b74e` and consistent with the task design. Reused the
   shared review context; no runtime tests run. Plan, steps, and design-steps unchanged.
+
+## 2026-11-12 — Plan re-review handoff
+
+- For AC3 assessment, `skills/event-storming/viewer/tests/browser-inspection.cjs`
+  checks Back/Forward selection, not restoration of the prior viewport required
+  by `ramora/event-storming-viewer/design/inspection.md`. Do not equate that
+  historical smoke coverage with full history verification. This is an assessment
+  concern under existing Slice 4, not a new design inconsistency or follow-up.
