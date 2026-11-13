@@ -5,7 +5,8 @@ Document authority and Git-retained versions are adopted; follow the
 [version procedure](versioning.md) for requirement changes and Unknown resolution.
 The structural checker alone does not establish currency. Separate
 [revision tooling](revision-tooling.md) now resolves versions, stores assessments,
-and reports currency; title/path maintenance remains manual. The prototype
+and reports currency. [Maintenance commands](navigation-maintenance.md) automate
+bounded title/path/index repairs; unsupported navigation remains manual. The prototype
 ledger and graph authority are not adopted.
 
 ## Detect outdated information

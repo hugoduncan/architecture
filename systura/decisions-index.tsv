@@ -1,4 +1,8 @@
 D1	systura	Use TSV for index files	systura/systura/decisions/D1-use-TSV-for-index-files.md
+D10	systura	Maintain Document Authority	systura/systura/decisions/D10-maintain-document-authority.md
+D12	systura	Use Compact Git Version References	systura/systura/decisions/D12-use-compact-git-version-references.md
+D13	systura	Provide Git-backed Assessment Tooling	systura/systura/decisions/D13-provide-git-backed-assessment-tooling.md
+D14	systura	Automate Navigation and Index Maintenance	systura/systura/decisions/D14-automate-navigation-and-index-maintenance.md
 D2	systura	Use Separate File for each Proposition	systura/systura/decisions/D2-use-separate-file-for-each-item.md
 D3	systura	Use Markdown for Proposition Definitions	systura/systura/decisions/D3-use-markdown-for-proposition-definitions.md
 D4	systura	Author Typed Relationships in Definitions	systura/systura/decisions/D4-author-typed-relationships-in-definitions.md
@@ -6,6 +10,3 @@ D5	systura	Generate Relationship Index from Definitions	systura/systura/decision
 D6	systura	Preserve Repository-wide Proposition Identity	systura/systura/decisions/D6-preserve-repository-wide-proposition-identity.md
 D8	systura	Require Minimum Proposition Fields	systura/systura/decisions/D8-require-minimum-proposition-fields.md
 D9	systura	Keep Protocol and Development Description Independent	systura/systura/decisions/D9-keep-protocol-and-development-description-independent.md
-D10	systura	Maintain Document Authority	systura/systura/decisions/D10-maintain-document-authority.md
-D12	systura	Use Compact Git Version References	systura/systura/decisions/D12-use-compact-git-version-references.md
-D13	systura	Provide Git-backed Assessment Tooling	systura/systura/decisions/D13-provide-git-backed-assessment-tooling.md

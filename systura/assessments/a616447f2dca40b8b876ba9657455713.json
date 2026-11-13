@@ -1,0 +1,16 @@
+{
+  "created": "2026-11-13T22:39:50.182460+00:00",
+  "id": "a616447f2dca40b8b876ba9657455713",
+  "note": "D13 derives versions and dependency reports from committed/working Markdown and indexes. Separate immutable assessment events record authored judgments, not competing proposition content or relationship authority. This respects D10; supporting-file tracking remains outside the implementation.",
+  "outcome": "valid",
+  "schema": 1,
+  "source": {
+    "commit": "de504190f956dae19d1bf88389b1b61b776a5757",
+    "ref": "D13@de50419"
+  },
+  "supersedes": [],
+  "target": {
+    "commit": "de504190f956dae19d1bf88389b1b61b776a5757",
+    "ref": "D10@de50419"
+  }
+}

@@ -1,0 +1,93 @@
+# Navigation and index maintenance
+
+Use Python 3.10+ and Git on Unix (including macOS/Linux) from the worktree root. Commands preview by default, returning
+JSON changed-file lists and unified diffs. Inspect before applying; no command stages,
+commits, chooses replacement targets, or approves assessments.
+
+```sh
+python3 scripts/systura_maintain.py change R0 --title 'Corrected requirement title'
+python3 scripts/systura_maintain.py --apply change R0 --title 'Corrected requirement title'
+python3 scripts/systura_maintain.py change R0 --path systura/systura/requirements/R0-new-slug.md
+python3 scripts/systura_maintain.py retire R0
+python3 scripts/systura_maintain.py restore R0
+python3 scripts/systura_maintain.py reindex
+```
+
+These are command examples, not instructions to retire R0. Add `--apply` before the
+subcommand to write. `--root /absolute/worktree` selects another explicit repository.
+Exit 0 means valid preview/apply; exit 2 means a validation or operational error.
+
+## Authoritative input and scope
+
+Definitions remain authoritative. Title comes from `# ID Title`; entity, type, and
+active/retired state come from canonical location. IDs are never inferred from prose
+or reassigned. Index output retains the four-column headerless TSV schema and sorts
+rows by ID. Existing empty indexes are preserved. Relationship output is regenerated
+from validated typed assertions, not independently edited.
+
+- `change` accepts title and/or path. Paths must retain ID/entity/type and lifecycle;
+  use `retire`/`restore` for lifecycle changes. No exact title-to-slug conversion is
+  required, so changing a title need not rename the file.
+- `retire`/`restore` move the definition and index row while preserving logical targets.
+  Replacement choices and conflicting applicability still need explicit review.
+- `reindex` derives metadata from definitions, repairs links using old index locations,
+  and adds new definitions. It refuses missing formerly indexed IDs and entity/type
+  reassignment. Do not discard the old index before repairing a manual move.
+
+Commands repair supported incoming navigation links, including from archived sources,
+and rebase outgoing links in moved definitions. Canonical `ID — Title` labels are
+updated; other labels are preserved. Version references and assessment JSON are not
+touched. Changed source definitions nevertheless acquire new versions when committed;
+run the review checker afterwards and reassess affected dependencies explicitly.
+
+## Markdown boundary
+
+Automatic navigation covers plain relative inline links `[label](path)` and
+`[label](path#fragment)` in tracked and non-ignored repository Markdown files. Canonical
+Systura definitions are included even if ignored, to avoid silently dropping IDs.
+External URLs, literal fenced/inline-code examples, and compact version references
+are preserved. Destination fragments are retained, not semantically validated.
+
+Reference-style links, HTML, image links, nested labels, destinations with spaces,
+parentheses, percent encoding, or optional Markdown titles are not generally supported.
+Unsupported local query/encoded destinations and affected unsupported path spellings
+cause rejection; moved definitions with unsupported
+navigation also require manual repair. This is a bounded transformer, not a complete
+Markdown parser. Ignored non-definition documents and external repositories are outside
+the scan; inspect the preview and search for other consumers before applying a move.
+
+## Safe apply and recovery
+
+Use a stable worktree. The command validates its proposed indexes and relationship
+endpoints before writing, then verifies the input snapshot still matches. Existing
+paths cannot be overwritten by a move; unsafe symlink destinations are rejected.
+Unrelated working changes are not staged or discarded.
+
+Apply retains a before/after byte journal at the Git metadata path returned by:
+
+```sh
+git rev-parse --git-path systura-maintenance.json
+```
+
+Apply and recovery share a nonblocking OS advisory lock (`fcntl.flock`) on the
+sibling `.lock` file. A live owner prevents recovery; process exit releases ownership.
+The lock file may remain and must not be deleted while a writer is active.
+Each file replacement is atomic, but multiple files are not one atomic transaction.
+A crash can leave a partial change and the journal. New maintenance is blocked until
+you inspect it and recover:
+
+```sh
+python3 scripts/systura_maintain.py --apply recover
+```
+
+Recovery restores the original bytes only when every touched path still matches a
+recorded before/after state. It refuses later edits rather than overwriting them.
+A damaged/truncated journal or external concurrent edits need manual reconciliation;
+do not blindly delete the journal or reset the worktree. Retain the journal until
+recovery is complete. The lock coordinates this tool only, not arbitrary Git/editor
+operations. Empty directories left after moves are harmless.
+
+After applying, inspect `git diff`, run both structural and revision checks, and
+commit only with authorization. Commit retirement and restoration separately when
+both lifecycle states must remain inspectable. New review events are separate authored
+evidence, not automatically generated consequences of maintenance.

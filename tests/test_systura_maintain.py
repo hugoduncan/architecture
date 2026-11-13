@@ -1,0 +1,261 @@
+"""Navigation/index maintenance through real files and Git fixtures."""
+
+import json
+from pathlib import Path
+import subprocess
+import unittest
+
+from test_systura_review import GitFixture
+from scripts.systura_maintain import plan, snapshot, apply, recover, journal_path, encode
+from scripts.systura_versions import parse_catalog, dependencies
+from scripts.systura_navigation import rewrite
+
+CLI = Path(__file__).resolve().parents[1] / 'scripts' / 'systura_maintain.py'
+
+
+class MaintenanceTests(GitFixture):
+    def test_title_change_repairs_typed_labels_including_retired_sources(self):
+        self.records['B']['retired'] = True
+        self.write_records()
+        before = snapshot(self.root)
+        after = plan(before, 'change', 'A', title='New obligation title')
+        self.assertIn(b'# A New obligation title', after[self.path('A')])
+        self.assertIn('[A — New obligation title]'.encode(), after[self.path('B')])
+        self.assertEqual(b'A\texample\tNew obligation title\tsystura/example/requirements/A-record.md\n',
+                         after['systura/requirements-index.tsv'].splitlines(keepends=True)[0])
+        self.assertEqual(before, snapshot(self.root), 'preview must not write')
+        apply(self.root, before, after)
+        self.assertEqual(after, snapshot(self.root))
+
+    def test_retirement_rebases_incoming_outgoing_and_external_navigation(self):
+        self.records['A']['depends'] = ['U']
+        self.write_records()
+        external = self.root / 'notes.md'
+        external.write_text('[A](systura/example/requirements/A-record.md#subject)\n'
+                            'Historical `A@abcdef` stays.\n')
+        before = snapshot(self.root)
+        after = plan(before, 'retire', 'A')
+        moved = 'systura/example/requirements/archived/A-record.md'
+        self.assertNotIn(self.path('A'), after)
+        self.assertIn(b'(../U-record.md)', after[moved])
+        self.assertIn(b'(archived/A-record.md)', after[self.path('B')])
+        self.assertIn(b'(systura/example/requirements/archived/A-record.md#subject)', after['notes.md'])
+        self.assertIn(b'`A@abcdef`', after['notes.md'])
+        restored = plan(after, 'restore', 'A')
+        self.assertEqual(before[self.path('A')], restored[self.path('A')])
+        self.assertEqual(before['notes.md'], restored['notes.md'])
+
+    def test_move_rebases_self_links_and_preserves_ordinary_label(self):
+        name = self.path('A')
+        p = self.root / name
+        p.write_text(p.read_text() + '\n[Self](A-record.md#subject)\n')
+        (self.root / 'notes.md').write_text('[Custom label](systura/example/requirements/A-record.md)\n')
+        after = plan(snapshot(self.root), 'change', 'A', path='systura/example/requirements/A-renamed.md')
+        self.assertIn(b'[Self](A-renamed.md#subject)', after['systura/example/requirements/A-renamed.md'])
+        self.assertIn(b'[Custom label]', after['notes.md'])
+
+    def test_reindex_repairs_authoritative_title_and_new_definitions(self):
+        path = self.root / self.path('A')
+        path.write_text(path.read_text().replace('# A A', '# A Updated'))
+        new = self.root / 'systura/example/requirements/N-new.md'
+        new.write_text('# N New\n\nNew obligation.\n')
+        after = plan(snapshot(self.root), 'reindex')
+        records = parse_catalog(after, lambda path: after[path].decode())
+        self.assertEqual('Updated', records['A']['title'])
+        self.assertIn('N', records)
+        self.assertIn(('B', 'A'), dependencies(records))
+
+    def test_reindex_manual_move_uses_old_index_to_repair_links(self):
+        old = self.root / self.path('A')
+        new = old.with_name('A-renamed.md')
+        old.rename(new)
+        after = plan(snapshot(self.root), 'reindex')
+        self.assertIn(b'(A-renamed.md)', after[self.path('B')])
+        self.assertIn(b'A-renamed.md', after['systura/requirements-index.tsv'])
+
+    def test_index_cannot_silently_drop_deleted_ids(self):
+        (self.root / self.path('A')).unlink()
+        with self.assertRaisesRegex(ValueError, 'disappeared'):
+            plan(snapshot(self.root), 'reindex')
+
+    def test_invalid_destinations_titles_and_collisions_are_rejected(self):
+        before = snapshot(self.root)
+        for path in ('../escape.md', 'systura/other/requirements/A-record.md',
+                     'systura/example/decisions/A-record.md',
+                     'systura/example/requirements/archived/A-record.md'):
+            with self.subTest(path=path), self.assertRaises(ValueError):
+                plan(before, 'change', 'A', path=path)
+        for title in ('', 'bad\ttitle', '[unsafe]'):
+            with self.subTest(title=title), self.assertRaises(ValueError):
+                plan(before, 'change', 'A', title=title)
+        duplicate = dict(before)
+        duplicate['systura/example/requirements/A-other.md'] = b'# Z Another\n'
+        with self.assertRaises(ValueError):
+            plan(duplicate, 'change', 'A', path='systura/example/requirements/A-other.md')
+
+    def test_reference_style_affected_links_fail_without_writing(self):
+        (self.root / 'notes.md').write_text('[named]: systura/example/requirements/A-record.md\n')
+        before = snapshot(self.root)
+        with self.assertRaisesRegex(ValueError, 'outside supported'):
+            plan(before, 'retire', 'A')
+        self.assertEqual(before, snapshot(self.root))
+
+    def test_fenced_inline_code_and_historical_references_are_preserved(self):
+        text = ('[A — A](A-record.md)\n`[A — A](A-record.md)`\n'
+                '```markdown\n[A — A](A-record.md)\n```\nA@abcdef\n')
+        changed = rewrite(text, 'docs/B.md', 'docs/B.md', {'docs/A-record.md': 'docs/archived/A-record.md'},
+                          {'docs/A-record.md': ('A', 'New')})
+        self.assertTrue(changed.startswith('[A — New](archived/A-record.md)'))
+        self.assertIn('`[A — A](A-record.md)`', changed)
+        self.assertIn('```markdown\n[A — A](A-record.md)\n```', changed)
+        self.assertTrue(changed.endswith('A@abcdef\n'))
+
+    def test_assessment_json_and_generated_links_do_not_redirect_replacements(self):
+        directory = self.root / 'systura' / 'assessments'
+        directory.mkdir()
+        event = directory / 'fixture.json'
+        event.write_text('{"source":"A@abcdef","path":"A-record.md"}')
+        original = event.read_bytes()
+        before = snapshot(self.root)
+        after = plan(before, 'retire', 'A')
+        apply(self.root, before, after)
+        self.assertEqual(original, event.read_bytes())
+        self.assertIn(b'B\tdepends-on\tA\n', after['systura/relationships-index.tsv'])
+
+    def test_changed_preconditions_abort_apply(self):
+        before = snapshot(self.root)
+        after = plan(before, 'change', 'A', title='New')
+        (self.root / 'concurrent.md').write_text('new work')
+        with self.assertRaisesRegex(ValueError, 'worktree changed'):
+            apply(self.root, before, after)
+        self.assertFalse(journal_path(self.root).exists())
+        self.assertEqual(before[self.path('A')], (self.root / self.path('A')).read_bytes())
+
+    def test_recovery_restores_partial_transaction_but_refuses_later_edits(self):
+        before = snapshot(self.root)
+        after = plan(before, 'change', 'A', title='New')
+        changed = [name for name in before.keys() | after.keys() if before.get(name) != after.get(name)]
+        payload = {name: {'before': encode(before.get(name)), 'after': encode(after.get(name))} for name in changed}
+        journal_path(self.root).write_text(json.dumps(payload))
+        target = self.root / self.path('A')
+        target.write_bytes(after[self.path('A')])
+        recover(self.root)
+        self.assertEqual(before, snapshot(self.root))
+        journal_path(self.root).write_text(json.dumps(payload))
+        target.write_text('later unrelated edits')
+        with self.assertRaisesRegex(ValueError, 'later edits'):
+            recover(self.root)
+        self.assertTrue(journal_path(self.root).exists())
+        self.assertEqual('later unrelated edits', target.read_text())
+
+    def test_ignored_canonical_definitions_are_not_silently_omitted(self):
+        (self.root / '.gitignore').write_text('systura/example/requirements/N-new.md\n')
+        (self.root / 'systura/example/requirements/N-new.md').write_text('# N New\n')
+        after = plan(snapshot(self.root), 'reindex')
+        self.assertIn(b'N\texample\tNew', after['systura/requirements-index.tsv'])
+
+    def test_reindex_refuses_type_reassignment(self):
+        old = self.root / self.path('A')
+        new = self.root / 'systura/example/decisions/A-record.md'
+        new.parent.mkdir(parents=True)
+        old.rename(new)
+        with self.assertRaisesRegex(ValueError, 'entity/type'):
+            plan(snapshot(self.root), 'reindex')
+
+    def test_new_destination_appearing_after_plan_is_not_overwritten(self):
+        before = snapshot(self.root)
+        name = 'systura/example/requirements/A-new.md'
+        after = plan(before, 'change', 'A', path=name)
+        (self.root / name).write_text('User content')
+        with self.assertRaises(ValueError):
+            apply(self.root, before, after)
+        self.assertEqual('User content', (self.root / name).read_text())
+
+    def test_version_pinned_markdown_citation_is_not_retargeted(self):
+        text = '[A@abcdef](A-record.md)\n[A](A-record.md)\n'
+        actual = rewrite(text, 'docs/B.md', 'docs/B.md',
+                         {'docs/A-record.md': 'docs/archived/A-record.md'}, {})
+        self.assertTrue(actual.startswith('[A@abcdef](A-record.md)'))
+        self.assertIn('[A](archived/A-record.md)', actual)
+
+    def test_recovery_rejects_absolute_and_git_metadata_paths(self):
+        for name in (str(self.root / 'notes.md'), '.git/config'):
+            with self.subTest(name=name):
+                journal_path(self.root).write_text(json.dumps({name: {'before': None, 'after': None}}))
+                with self.assertRaisesRegex(ValueError, 'unsafe'):
+                    recover(self.root)
+                journal_path(self.root).unlink()
+
+    def test_corrupt_index_cannot_redirect_another_logical_target(self):
+        index = self.root / 'systura/requirements-index.tsv'
+        index.write_text(index.read_text().replace('A-record.md', 'U-record.md'))
+        (self.root / 'notes.md').write_text('[U](systura/example/requirements/U-record.md)\n')
+        before = snapshot(self.root)
+        with self.assertRaisesRegex(ValueError, 'ownership|different definition'):
+            plan(before, 'reindex')
+        self.assertEqual(before, snapshot(self.root))
+
+    def test_angle_bracket_destination_rejected_without_corruption(self):
+        path = self.root / self.path('A')
+        path.write_text(path.read_text() + '\n[U](<U-record.md>)\n')
+        before = snapshot(self.root)
+        with self.assertRaisesRegex(ValueError, 'unsupported'):
+            plan(before, 'retire', 'A')
+        self.assertEqual(before, snapshot(self.root))
+
+    def test_multibacktick_code_and_external_fragment_links_stay_literal(self):
+        text = '``literal ` [U](U-record.md)``\n[Web](https://example.com) [Section](#subject)\n'
+        actual = rewrite(text, 'docs/A.md', 'docs/archived/A.md', {'docs/A.md': 'docs/archived/A.md'}, {})
+        self.assertEqual(text, actual)
+
+    def test_recovery_cannot_interrupt_live_transaction_owner(self):
+        from scripts.systura_maintain import transaction_lock
+        before = snapshot(self.root)
+        after = plan(before, 'change', 'A', title='New')
+        payload = {name: {'before': encode(before.get(name)), 'after': encode(after.get(name))}
+                   for name in before.keys() | after.keys() if before.get(name) != after.get(name)}
+        journal_path(self.root).write_text(json.dumps(payload))
+        with transaction_lock(self.root):
+            result = subprocess.run(['python3', str(CLI), '--root', str(self.root), '--apply', 'recover'],
+                                    capture_output=True, text=True)
+            self.assertEqual(2, result.returncode)
+            self.assertIn('still active', result.stderr)
+            self.assertTrue(journal_path(self.root).exists())
+        recover(self.root)
+        self.assertEqual(before, snapshot(self.root))
+
+    def test_unsupported_local_destinations_fail_instead_of_changing_meaning(self):
+        for destination in ('U-record.md?view=1', '%55-record.md', 'U%2drecord.md'):
+            with self.subTest(destination=destination), self.assertRaisesRegex(ValueError, 'unsupported relative'):
+                rewrite(f'[U]({destination})\n', 'docs/A.md', 'docs/archived/A.md',
+                        {'docs/A.md': 'docs/archived/A.md'}, {})
+
+    def test_unmatched_runs_and_multiline_code_spans_preserve_examples(self):
+        for text in ('`` unmatched `literal [U](U-record.md)`\n',
+                     '`literal\n[U](U-record.md)\n`\n',
+                     '``literal `\n[U](U-record.md)``\n'):
+            with self.subTest(text=text):
+                self.assertEqual(text, rewrite(text, 'docs/A.md', 'docs/archived/A.md',
+                                              {'docs/A.md': 'docs/archived/A.md'}, {}))
+
+    def test_backticks_cannot_hide_links_across_paragraph_boundaries(self):
+        text = '`unmatched opener\n\n[U](U-record.md)\n\nunmatched closer`\n'
+        actual = rewrite(text, 'docs/A.md', 'docs/archived/A.md',
+                         {'docs/A.md': 'docs/archived/A.md'}, {})
+        self.assertIn('[U](../U-record.md)', actual)
+
+    def test_cli_preview_apply_and_idempotent_reindex(self):
+        command = ['python3', str(CLI), '--root', str(self.root)]
+        before = snapshot(self.root)
+        preview = subprocess.run(command + ['change', 'A', '--title', 'New'], capture_output=True, text=True)
+        self.assertEqual(0, preview.returncode, preview.stderr)
+        self.assertFalse(json.loads(preview.stdout)['applied'])
+        self.assertEqual(before, snapshot(self.root))
+        result = subprocess.run(command + ['--apply', 'change', 'A', '--title', 'New'], capture_output=True, text=True)
+        self.assertEqual(0, result.returncode, result.stderr)
+        result = subprocess.run(command + ['reindex'], capture_output=True, text=True)
+        self.assertEqual([], json.loads(result.stdout)['changed'])
+
+
+if __name__ == '__main__':
+    unittest.main()

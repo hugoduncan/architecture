@@ -1,0 +1,16 @@
+{
+  "created": "2026-11-13T22:39:44.781551+00:00",
+  "id": "d99946be5f0e4d31970714c497ca5d95",
+  "note": "D12 retains Markdown definitions as authority and uses committed indexes only to locate historical states. Compact refs and assessment evidence do not establish a separately authored graph. D10 does not mandate the rejected sequential prototype ledger.",
+  "outcome": "valid",
+  "schema": 1,
+  "source": {
+    "commit": "de504190f956dae19d1bf88389b1b61b776a5757",
+    "ref": "D12@de50419"
+  },
+  "supersedes": [],
+  "target": {
+    "commit": "de504190f956dae19d1bf88389b1b61b776a5757",
+    "ref": "D10@de50419"
+  }
+}

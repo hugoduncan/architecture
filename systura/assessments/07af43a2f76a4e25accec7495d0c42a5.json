@@ -1,0 +1,16 @@
+{
+  "created": "2026-11-13T22:39:52.844449+00:00",
+  "id": "07af43a2f76a4e25accec7495d0c42a5",
+  "note": "D13 implements D12 compact commit resolution, historical-index path derivation, current committed endpoint checks, and explicit pinned assessments. First-parent transitions distinguish lifecycle changes without sequential ledger versions; ambiguity and pending states fail explicitly. The 62-test implementation evidence supports these mechanisms, not universal R6/R7/R8 satisfaction.",
+  "outcome": "valid",
+  "schema": 1,
+  "source": {
+    "commit": "de504190f956dae19d1bf88389b1b61b776a5757",
+    "ref": "D13@de50419"
+  },
+  "supersedes": [],
+  "target": {
+    "commit": "de504190f956dae19d1bf88389b1b61b776a5757",
+    "ref": "D12@de50419"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "created": "2026-11-13T22:39:39.330074+00:00",
+  "id": "35df85e2754a4ddea925401486dff624",
+  "note": "Historical compatibility review of retired D11 only: its Git-retained definition states and separate assessment evidence preserve D10 document authority. D11 full-SHA/path encoding is superseded by D12; valid here does not reactivate D11 or endorse its encoding as current policy.",
+  "outcome": "valid",
+  "schema": 1,
+  "source": {
+    "commit": "fd5c0e5ef894a99b40ed956fc6f541699389f024",
+    "ref": "D11@fd5c0e5"
+  },
+  "supersedes": [],
+  "target": {
+    "commit": "de504190f956dae19d1bf88389b1b61b776a5757",
+    "ref": "D10@de50419"
+  }
+}

@@ -19,3 +19,6 @@
 
 - [008 — Git-backed revision and assessment tooling](open/008-systura-revision-assessment-tooling/design.md)
   — implemented and reviewed; awaiting human acceptance.
+
+- [009 — Dependency assessment and navigation maintenance](open/009-systura-navigation-maintenance/design.md)
+  — existing dependencies assessed; maintenance implemented and tested, awaiting acceptance.

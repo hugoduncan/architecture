@@ -24,11 +24,8 @@ from current definitions or generated views. Store assessment events using the
 [revision tooling](systura-protocol/revision-tooling.md); history and review outcomes
 are retained records, not disposable caches.
 
-This selects the authority model, not the prototype's metadata syntax, ledger,
-revision IDs, or checkpoint mechanism. The version policy below now governs
-identity; relationship syntax and proposition-index maintenance remain unchanged.
-These rules do not establish satisfaction of all evolution requirements or measured
-maintenance savings.
+The version policy below governs identity; prototype metadata and ledgers are not
+adopted. No measured maintenance savings or universal requirement satisfaction is claimed.
 
 ## Record all Propositions
 
@@ -132,7 +129,12 @@ Do not require repeated metadata derivable from the referenced state. Use
 full SHAs remain permitted, and historical paths come from indexes at the resolved
 commit. Missing or ambiguous references are errors, never grounds for guessing.
 See the version procedure for resolution and repository-growth handling. Existing
-navigation-link duplication remains a tooling gap, not a satisfied requirement.
+navigation-link syntax still duplicates metadata; maintenance now automates bounded repairs.
+
+Use [navigation/index maintenance](systura-protocol/navigation-maintenance.md) for
+preview-first title/path changes, retirement/restoration, and index regeneration.
+Explicit apply repairs supported navigation and derives indexes from definitions;
+it never redirects replacements or records assessments. Unsupported syntax needs review.
 
 ## Remaining Implementation Gaps
 
@@ -141,8 +143,7 @@ require detectable dependency reassessment needs, including after Unknown resolu
 and tooling or derivation for repeated bookkeeping. The current rules do not yet
 fully satisfy them. [Revision and assessment commands](systura-protocol/revision-tooling.md)
 now resolve compact references, identify pending/current versions, retain review
-events, and report dependency currency. Navigation-link automation and semantic
-validation remain gaps. No graph authority is adopted.
+events, and report dependency currency. General navigation syntax and semantic validation remain gaps. No graph authority is adopted.
 
 [Prototype background](systura-protocol/revision-prototype.md) is informative, not
 a source of additional authoring rules. Use the adopted version procedure above,

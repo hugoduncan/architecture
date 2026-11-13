@@ -1,0 +1,16 @@
+{
+  "created": "2026-11-13T22:39:58.769780+00:00",
+  "id": "e6f121340a424af39d2e0a4c82c1a616",
+  "note": "Historical compatibility review of retired D7: archive retention, same-ID restoration, and new IDs for replacements rely on D6 non-reuse and global uniqueness. The old requirement-change policy is superseded, but its declared identity dependency is coherent. This does not restore D7.",
+  "outcome": "valid",
+  "schema": 1,
+  "source": {
+    "commit": "fd5c0e5ef894a99b40ed956fc6f541699389f024",
+    "ref": "D7@fd5c0e5"
+  },
+  "supersedes": [],
+  "target": {
+    "commit": "fd5c0e5ef894a99b40ed956fc6f541699389f024",
+    "ref": "D6@fd5c0e5"
+  }
+}

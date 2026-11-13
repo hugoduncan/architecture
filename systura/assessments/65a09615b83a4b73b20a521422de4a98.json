@@ -1,0 +1,16 @@
+{
+  "created": "2026-11-13T22:39:55.763289+00:00",
+  "id": "65a09615b83a4b73b20a521422de4a98",
+  "note": "D5 generates the discovery index from D4 typed source assertions, preserving direction and never inferring inverses or backlinks. D4 grammar and endpoint meanings supply the generator input contract; structural agreement is not requirement satisfaction evidence.",
+  "outcome": "valid",
+  "schema": 1,
+  "source": {
+    "commit": "6885ab3dccd9a33b7333e3f79c23b0192ada2383",
+    "ref": "D5@6885ab3"
+  },
+  "supersedes": [],
+  "target": {
+    "commit": "6885ab3dccd9a33b7333e3f79c23b0192ada2383",
+    "ref": "D4@6885ab3"
+  }
+}

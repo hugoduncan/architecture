@@ -1,0 +1,16 @@
+{
+  "created": "2026-11-13T22:39:33.929328+00:00",
+  "id": "be74df20539e46c6a7aef2dd9a8d1341",
+  "note": "D10 explicitly chooses Markdown document authority; D3 selects Markdown as the authoring format. The choices agree; D3 does not imply semantic validation or generated graph authority.",
+  "outcome": "valid",
+  "schema": 1,
+  "source": {
+    "commit": "de504190f956dae19d1bf88389b1b61b776a5757",
+    "ref": "D10@de50419"
+  },
+  "supersedes": [],
+  "target": {
+    "commit": "6885ab3dccd9a33b7333e3f79c23b0192ada2383",
+    "ref": "D3@6885ab3"
+  }
+}

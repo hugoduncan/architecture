@@ -1,0 +1,16 @@
+{
+  "created": "2026-11-13T22:39:36.817319+00:00",
+  "id": "3c803b24e17e4bd7a9037ffe1d8fba7d",
+  "note": "D4 makes typed assertions in source definitions authoritative. D10 preserves exactly that boundary and derives graph views rather than authoring competing edges. Assessment evidence remains distinct from declared relationships.",
+  "outcome": "valid",
+  "schema": 1,
+  "source": {
+    "commit": "de504190f956dae19d1bf88389b1b61b776a5757",
+    "ref": "D10@de50419"
+  },
+  "supersedes": [],
+  "target": {
+    "commit": "6885ab3dccd9a33b7333e3f79c23b0192ada2383",
+    "ref": "D4@6885ab3"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "created": "2026-11-13T22:39:31.279377+00:00",
+  "id": "16cbf31cfe42484daa683cc2e46f3035",
+  "note": "D10 preserves individually authored definitions and one-way derivation. D2 supplies one Markdown definition per proposition and archive locations, consistent with that authority boundary. This validates the declared dependency, not measured retrieval or maintenance benefit.",
+  "outcome": "valid",
+  "schema": 1,
+  "source": {
+    "commit": "de504190f956dae19d1bf88389b1b61b776a5757",
+    "ref": "D10@de50419"
+  },
+  "supersedes": [],
+  "target": {
+    "commit": "6885ab3dccd9a33b7333e3f79c23b0192ada2383",
+    "ref": "D2@6885ab3"
+  }
+}

@@ -63,3 +63,8 @@ references fail explicitly; full SHAs remain permitted. D13 supplies resolver an
 [revision/assessment commands](systura/revision-tooling.md), immutable review events,
 and first-parent version provenance. This does not automate navigation repairs or
 establish semantic truth.
+
+[D14](systura/decisions/D14-automate-navigation-and-index-maintenance.md) provides
+[preview-first maintenance](systura/navigation-maintenance.md) for definition titles,
+paths, lifecycle, and derived indexes. Supported navigation repairs preserve targets
+and historical evidence; no automatic semantic redirects or reassessments occur.

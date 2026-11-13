@@ -31,6 +31,11 @@ D13	affects	Q1
 D13	affects	Q2
 D13	depends-on	D10
 D13	depends-on	D12
+D14	addresses	R4
+D14	addresses	R7
+D14	affects	Q2
+D14	depends-on	D10
+D14	depends-on	D12
 D2	addresses	R2
 D2	affects	Q1
 D2	affects	Q2

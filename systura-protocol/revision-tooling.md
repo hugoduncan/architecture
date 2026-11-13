@@ -102,7 +102,8 @@ assessments, not semantic truth, completeness, satisfaction, or authorization.
 ## Boundaries
 
 The relationship build/check command still validates the generated relationship
-index separately. These tools do not repair navigation links, infer undeclared
+index separately. Separate [maintenance commands](navigation-maintenance.md) repair supported navigation.
+These review tools do not infer undeclared
 relationships, authenticate reviewers, enforce semantic replacement choices, or
 track arbitrary external supporting-file changes. Cited history must be preserved;
 rewrites that discard prior ancestry are not cryptographically audited. Explicit supporting

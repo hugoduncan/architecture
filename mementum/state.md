@@ -39,16 +39,38 @@ identities, outcome/note and explicit predecessor IDs. Multiple tips are conflic
 not timestamp winners. Publication is atomic with a cooperating-writer lock.
 Historical event rewrites/deletions across all HEAD ancestors/merge parents fail;
 ignored untracked evidence remains pending. Commit review events to make them durable.
-No project assessments were invented. Stable-worktree and retained-history limits apply.
+Existing dependencies have now been explicitly assessed; see task 009 below.
+Stable-worktree and retained-history limits apply.
 
 Task [008](../munera/open/008-systura-revision-assessment-tooling/design.md) is implemented
-and reviewed, awaiting human acceptance. Initial independent review found four defects;
-all were fixed with regressions and follow-up review passed. Final validation: 62 tests
-(32 new real-Git tests, 30 existing), 72 relationships, independent docs agree. Live
-check reports 11 declared dependencies, zero assessments, and pending D10/D12/D13
-changes; it correctly does not report clean. Navigation repairs, semantic truth,
-authentication, external supporting-file tracking, and discarded-history auditing
-remain outside scope. No automatic commits/hooks or measured Q1/Q2 improvements.
+and reviewed, awaiting human acceptance. Its final baseline was 62 passing tests,
+including 32 real-Git tests. It does not authenticate reviewers, infer supporting-file
+changes, or recover discarded ancestry.
+
+Task [009](../munera/open/009-systura-navigation-maintenance/design.md) records explicit
+valid compatibility assessments for all 11 pre-existing Depends on edges. Individual
+rationales are retained under `systura/assessments/`; three retired-source edges are
+historical compatibility reviews, not restored governing choices. Existing assessed
+definitions were left unchanged. Events remain pending until committed.
+
+[D14](../systura/systura/decisions/D14-automate-navigation-and-index-maintenance.md)
+adds preview-first maintenance via `scripts/systura_maintain.py`: change title/path,
+retire, restore, reindex, recover; explicit `--apply` writes. Read
+[usage](../systura-protocol/navigation-maintenance.md) before use. Plain relative
+inline links and canonical labels are repaired, outgoing links rebased, and indexes
+derived from headings/locations. Exact refs and assessment JSON stay untouched.
+Unsupported Markdown needs review. Uses Unix flock for apply/recover ownership and
+a retained rollback journal; individual writes atomic, multi-file apply recoverable.
+No automatic stage/commit, replacement selection, or reassessment.
+
+Initial maintenance review found four defects (old-path ownership, angle destinations,
+backtick literals, recovery race); fixed with regressions. Current tests pass in
+separate suites: 25 maintenance + 32 review + 14 structural + 16 prototype = 87.
+77 relationships validate; 41 Systura Markdown files below 1,000 words; 147 relative
+links resolve outside code. Reindex was applied to live indexes and is now idempotent.
+Live assessment report: 11 reviewed, two pending D14 dependencies, 11 uncommitted
+assessment events. D14 cannot be assessed until its first version is committed.
+No measured Q1/Q2 improvement or universal R7/R8 satisfaction is claimed.
 
 Task [007](../munera/open/007-systura-revision-prototype/design.md) remains open for
 review; its sequential ledger is historical prototype evidence, not production.

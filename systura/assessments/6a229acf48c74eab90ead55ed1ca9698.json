@@ -1,0 +1,16 @@
+{
+  "created": "2026-11-13T22:39:47.577216+00:00",
+  "id": "6a229acf48c74eab90ead55ed1ca9698",
+  "note": "D12 ID@commit-prefix resolution requires repository-wide unambiguous logical IDs. D6 uniqueness across active/archived records and non-reuse supplies this condition. Revision changes preserve a continuing ID while unrelated replacements receive new IDs.",
+  "outcome": "valid",
+  "schema": 1,
+  "source": {
+    "commit": "de504190f956dae19d1bf88389b1b61b776a5757",
+    "ref": "D12@de50419"
+  },
+  "supersedes": [],
+  "target": {
+    "commit": "fd5c0e5ef894a99b40ed956fc6f541699389f024",
+    "ref": "D6@fd5c0e5"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "created": "2026-11-13T22:39:41.844786+00:00",
+  "id": "1a72c43dd4d443c896ae2f43fe9bafb0",
+  "note": "Historical compatibility review of retired D11: retaining IDs for continuing propositions, never reassigning them, and allocating new IDs for replacements is compatible with D6 repository-wide uniqueness/non-reuse. D11 is superseded; this review does not restore it.",
+  "outcome": "valid",
+  "schema": 1,
+  "source": {
+    "commit": "fd5c0e5ef894a99b40ed956fc6f541699389f024",
+    "ref": "D11@fd5c0e5"
+  },
+  "supersedes": [],
+  "target": {
+    "commit": "fd5c0e5ef894a99b40ed956fc6f541699389f024",
+    "ref": "D6@fd5c0e5"
+  }
+}
