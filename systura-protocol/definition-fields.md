@@ -16,8 +16,8 @@ Markdown headings or labelled fields to make them identifiable. A required
 field whose value is unresolved must say `Unknown` and identify the open
 question rather than be omitted. An unknown value records incompleteness;
 it does not establish satisfaction, assessment results, or a settled choice.
-Resolving an unknown value completes the same proposition and does not change
-its identity. Optional fields may be omitted.
+Resolving an unknown value retains its logical ID but requires a new version.
+Every requirement-definition content change also requires a new version. Optional fields may be omitted.
 
 ## Requirements
 
@@ -51,8 +51,8 @@ Commitment, confidence, affected qualities, assumptions, and decisions on
 which the choice is conditional are optional.
 
 Resolving an `Unknown` value retains the proposition ID, including selecting an
-initially unknown alternative. Changing an already established value is governed
-by the [identity rules](../systura.md#identity-preserving-edits-and-replacements).
+initially unknown alternative, but requires a new version. Changing an already
+established value is governed by the [version rules](versioning.md).
 
 ## Qualities
 

@@ -24,8 +24,8 @@ from current definitions alone; document authority does not make their storage a
 disposable cache. Their production representation remains undecided.
 
 This selects the authority model, not the prototype's metadata syntax, ledger,
-revision IDs, or checkpoint mechanism. Existing identity rules, relationship syntax,
-and proposition-index maintenance remain unchanged. It does not establish satisfaction
+revision IDs, or checkpoint mechanism. The version policy below now governs
+identity; relationship syntax and proposition-index maintenance remain unchanged. It does not establish satisfaction
 of the unmet evolution requirements or measured maintenance savings.
 
 ## Record all Propositions
@@ -107,34 +107,26 @@ See [relationship syntax, semantics, and commands](systura-protocol/relationship
 Use the mandatory identity and type-specific fields in
 [proposition definition fields](systura-protocol/definition-fields.md).
 
-## Identity-preserving Edits and Replacements
+## Versions, Identity, and Replacement
 
-Resolving an `Unknown` value retains the same ID, including selecting an initially
-unknown decision alternative or completing an unknown obligation or assessment
-method. This completes the proposition rather than replacing it. If the same edit
-also changes an already established choice, obligation, scope, applicability, or
-assessment meaning, that separate change still requires replacement.
+Require a new recorded version for every requirement-definition content change
+and every resolution of an Unknown in any proposition type. A continuing
+requirement or completed Unknown retains its logical ID, not its version.
 
-Correcting wording, updating links, or adding rationale or evidence may preserve
-an ID only when the proposition's meaning remains unchanged. Changing a decision's
-choice, scope, or material applicability conditions requires archiving it and
-adding a replacement with a new ID. The same rule applies to a changed requirement
-obligation or quality characteristic/assessment meaning; clarifying previously
-unspecified details without changing meaning may retain the ID.
-
-Record explicit Replaces links for replacements. Review incoming relationships:
-links to the old proposition remain historical references, not automatic support
-for its replacement. New evidence that undermines a choice requires applicability
-review; it does not itself select or activate a replacement.
+Use [version rules and historical references](systura-protocol/versioning.md) for
+Git-retained versions, review bases, and the boundary between revision and replacement.
+Material changes to established decision choices or quality assessment meanings
+still require new-ID replacements. A changed continuing requirement does not.
 
 ## Unmet Evolution Requirements
 
 [Currency and mechanical-maintenance requirements](systura-protocol/evolution-requirements.md)
 require detectable dependency reassessment needs, including after Unknown resolution,
 and tooling or derivation for repeated bookkeeping. The current rules do not yet
-satisfy them. Identity and storage rules above remain operative pending an explicit
-replacement decision; no revision-tracking or graph architecture is adopted here.
+satisfy them. Version-change obligations are now specified; automatic revision
+tracking and assessment storage remain unimplemented. No graph authority is adopted.
 
 [Experimental revision/link semantics](systura-protocol/revision-prototype.md)
 separate current navigation from pinned assessment bases. The isolated prototype
-does not change existing link syntax or adopt a new identity policy.
+does not supply the production version format. Existing relationship syntax is
+unchanged; the version rules above now govern identity and historical references.

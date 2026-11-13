@@ -37,7 +37,9 @@ Use identifiable Markdown headings or labelled fields for these required values:
 An unresolved required value says `Unknown` and identifies the open question;
 optional fields may be omitted. Unknowns do not establish satisfaction, results,
 or a settled choice. Resolving them retains the same proposition ID, including
-selection of an initially unknown alternative.
+selection of an initially unknown alternative. Logical ID retention does not exempt
+completion from the new-version obligation in
+[D11](D11-version-requirement-changes-and-unknown-resolution.md).
 
 ## Rationale
 

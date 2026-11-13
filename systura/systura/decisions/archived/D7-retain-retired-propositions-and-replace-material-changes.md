@@ -1,5 +1,9 @@
 # D7 Retain Retired Propositions and Replace Material Changes
 
+Retired: superseded by
+[D11](../D11-version-requirement-changes-and-unknown-resolution.md). The choice below
+is retained as historical rationale, not current governing version policy.
+
 ## Subject
 
 Proposition lifecycle and historical relationship interpretation.
@@ -53,7 +57,7 @@ boundary requires judgment; structural checks cannot establish consistency.
 
 ## Relationships
 
-- Addresses: [R1 — Relevant Propositions are Discoverable](../requirements/R1-relevant-propositions-are-discoverable.md)
-- Addresses: [R4 — Preserve Relationship Integrity](../requirements/R4-preserve-relationship-integrity.md)
-- Depends on: [D6 — Preserve Repository-wide Proposition Identity](D6-preserve-repository-wide-proposition-identity.md)
-- Affects: [Q2 — Maintenance Cost](../qualities/Q2-maintenance-cost.md)
+- Addresses: [R1 — Relevant Propositions are Discoverable](../../requirements/R1-relevant-propositions-are-discoverable.md)
+- Addresses: [R4 — Preserve Relationship Integrity](../../requirements/R4-preserve-relationship-integrity.md)
+- Depends on: [D6 — Preserve Repository-wide Proposition Identity](../D6-preserve-repository-wide-proposition-identity.md)
+- Affects: [Q2 — Maintenance Cost](../../qualities/Q2-maintenance-cost.md)

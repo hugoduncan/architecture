@@ -22,7 +22,7 @@ operator/tool conditions; record any differences.
 Exercise these scenarios separately from the frozen baseline:
 
 - Correct a title without changing meaning, updating its index and incoming links.
-- Resolve an Unknown value, retaining the ID.
+- Resolve an Unknown value, retaining the logical ID and recording a new version.
 - Retire a proposition without replacement, preserving references to its ID.
 - Replace a material choice, explicitly reviewing which incoming references remain
   historical and which change to the new proposition.

@@ -3,7 +3,9 @@
 This page records the isolated prototype direction, not an adopted replacement for
 current identity or relationship rules. The protocol still lacks a production
 mechanism satisfying the evolution requirements. Existing Markdown assertions do
-not acquire a new version syntax from this experiment.
+not acquire a new version syntax from this experiment. The separately adopted
+[version rules](versioning.md) now require Git-retained versions for requirement
+changes and Unknown resolution; the experimental ledger is not adopted.
 
 ## Distinguish navigation, dependency, and evidence
 

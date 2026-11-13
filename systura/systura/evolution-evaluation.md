@@ -6,8 +6,10 @@ Evaluated against [R6](requirements/R6-detect-outdated-information.md) and
 [R7](requirements/R7-minimize-mechanical-maintenance.md), with
 [R5](requirements/R5-preserve-independent-completeness.md) retained as a constraint.
 This is a qualitative design evaluation, not an adopted decision or a completed
-[Q2](qualities/Q2-maintenance-cost.md) benchmark. Existing D6–D8 and storage rules
-remain operative; the new requirements expose unmet needs.
+[Q2](qualities/Q2-maintenance-cost.md) benchmark. D6–D8 were operative at the baseline.
+[D11](decisions/D11-version-requirement-changes-and-unknown-resolution.md) subsequently
+replaces D7 with mandatory versions for requirement changes and Unknown resolution;
+this comparison remains evidence about the earlier baseline.
 
 Baseline: Git `6885ab3dccd9a33b7333e3f79c23b0192ada2383`, with the working-tree R5–R7
 additions. The relationship script is unchanged. A temporary, hypothetical fixture

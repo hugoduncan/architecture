@@ -22,8 +22,9 @@ its protocol counterpart is maintained separately. The
 [relationship index](relationships-index.tsv) contains source ID, relation, and
 target ID. [D1](systura/decisions/D1-use-TSV-for-index-files.md) and
 [D2](systura/decisions/D2-use-separate-file-for-each-item.md) describe storage,
-[D7](systura/decisions/D7-retain-retired-propositions-and-replace-material-changes.md)
-describes lifecycle and identity-preserving completion, and
+[D11](systura/decisions/D11-version-requirement-changes-and-unknown-resolution.md)
+describes lifecycle and mandatory versions for requirement changes and Unknown
+resolution, replacing retired D7, and
 [D8](systura/decisions/D8-require-minimum-proposition-fields.md) records all required
 fields. See the [glossary](systura/glossary.md) for core terms.
 
@@ -45,4 +46,5 @@ The [revision prototype results](systura/revision-prototype.md) distinguish curr
 navigation from revision-pinned assessment references and compare both authority
 forms. [D10](systura/decisions/D10-maintain-document-authority.md) now selects
 maintaining document authority, with derived graphs and navigation views. Production
-revision machinery and identity-rule changes remain undecided.
+assessment machinery remains open. D11 now requires Git-retained versions for
+requirement changes and Unknown resolution while preserving continuing logical IDs.

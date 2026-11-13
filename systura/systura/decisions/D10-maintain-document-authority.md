@@ -50,8 +50,10 @@ queries, impact analysis, and generated updates without owning proposition meani
 Tools must validate structured dependency declarations and preserve authoritative
 content rather than maintain competing copies.
 
-Revision identity, historical snapshots, assessment storage, persistence safeguards,
-checkpoint enforcement, and migration still need production decisions. Current
+At selection, revision identity and persistence were open.
+[D11](D11-version-requirement-changes-and-unknown-resolution.md) now specifies
+Git-retained versions for requirement changes and Unknown resolution. Assessment
+storage, automated review detection, and migration tooling remain open. Current
 manual path/title/index coupling is not removed by selecting authority. Assess
 maintenance and retrieval performance before claiming improvements. Revisit this
 choice only with evidence that another authority model warrants its migration and

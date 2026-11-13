@@ -29,6 +29,42 @@ class RevisionModelTests(unittest.TestCase):
         self.assertEqual(before, self.ledger, 'observation must not mutate historical input')
         self.assertIn('Unknown', result['history']['A'][0]['record']['body'])
 
+    def test_requirement_changes_create_versions_without_replacing_logical_identity(self):
+        requirement = {
+            'title': 'Retrieval requirement', 'status': 'active',
+            'body': 'The reader must retrieve one definition independently.',
+            'depends': [], 'replaces': [], 'support': {},
+        }
+        records = {'R': requirement}
+        original = observe(records)
+        for content in (
+            'The reader must retrieve two definitions independently.',
+            'The reader shall retrieve one definition independently.',
+        ):
+            with self.subTest(content=content):
+                records['R']['body'] = content
+                updated = observe(records, original)
+                self.assertEqual({'R'}, set(updated['history']))
+                self.assertEqual(2, current(updated, 'R')['revision'])
+                self.assertEqual(original['history']['R'][0], updated['history']['R'][0])
+                self.assertEqual(updated, observe(records, updated), 'unchanged observation is not a version')
+
+    def test_unknown_resolution_requires_version_change_for_each_proposition_type(self):
+        for ident, before, after in (
+            ('R', 'Unknown: required outcome.', 'Must retrieve the selected record.'),
+            ('D', 'Unknown: chosen alternative.', 'Use Markdown.'),
+            ('Q', 'Unknown: assessment method.', 'Count tool-response tokens.'),
+        ):
+            with self.subTest(ident=ident):
+                record = {'title': ident, 'status': 'active', 'body': before,
+                          'depends': [], 'replaces': [], 'support': {}}
+                original = observe({ident: record})
+                record['body'] = after
+                updated = observe({ident: record}, original)
+                self.assertEqual({ident}, set(updated['history']))
+                self.assertEqual(2, current(updated, ident)['revision'])
+                self.assertEqual(before, updated['history'][ident][0]['record']['body'])
+
     def test_source_change_invalidates_its_assessment_and_downstream(self):
         self.records['B']['body'] = 'New reader obligation.'
         result = observe(self.records, self.ledger)

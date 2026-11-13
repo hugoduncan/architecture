@@ -4,7 +4,7 @@ D3	systura	Use Markdown for Proposition Definitions	systura/systura/decisions/D3
 D4	systura	Author Typed Relationships in Definitions	systura/systura/decisions/D4-author-typed-relationships-in-definitions.md
 D5	systura	Generate Relationship Index from Definitions	systura/systura/decisions/D5-generate-relationship-index-from-definitions.md
 D6	systura	Preserve Repository-wide Proposition Identity	systura/systura/decisions/D6-preserve-repository-wide-proposition-identity.md
-D7	systura	Retain Retired Propositions and Replace Material Changes	systura/systura/decisions/D7-retain-retired-propositions-and-replace-material-changes.md
 D8	systura	Require Minimum Proposition Fields	systura/systura/decisions/D8-require-minimum-proposition-fields.md
 D9	systura	Keep Protocol and Development Description Independent	systura/systura/decisions/D9-keep-protocol-and-development-description-independent.md
 D10	systura	Maintain Document Authority	systura/systura/decisions/D10-maintain-document-authority.md
+D11	systura	Version Requirement Changes and Unknown Resolution	systura/systura/decisions/D11-version-requirement-changes-and-unknown-resolution.md

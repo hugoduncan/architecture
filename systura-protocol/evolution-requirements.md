@@ -76,13 +76,12 @@ representations where applicable.
   Incorrect runs are failures, not low-cost successes. Design estimates are not
   measured savings; no numeric time target or achieved improvement is claimed.
 
-## Authority selected; revision mechanism still open
+## Authority and version obligations selected; assessment machinery open
 
 Maintain document authority for proposition content and declared relationships;
 graphs and navigation views remain derived, not separately authored authorities.
-New logical IDs and stable IDs with revisions were evaluated as possible identity
-mechanisms, not requirements. The production revision and assessment representation
-still needs selection. It must satisfy both currency and maintenance obligations
-and preserve independently complete protocol and development representations.
-Existing identity and syntax rules remain operative until explicitly replaced;
-selecting document authority does not satisfy the requirements on this page.
+[Version rules](versioning.md) now require a new Git-retained version for every
+requirement-definition content change and every Unknown resolution, preserving the
+logical ID of a continuing proposition. Assessment storage and automatic review
+tracking remain open. Relationship syntax is unchanged. These choices do not by
+themselves satisfy the currency and maintenance requirements on this page.

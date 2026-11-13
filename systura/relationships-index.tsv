@@ -7,6 +7,14 @@ D10	affects	Q2
 D10	depends-on	D2
 D10	depends-on	D3
 D10	depends-on	D4
+D11	addresses	R1
+D11	addresses	R4
+D11	addresses	R6
+D11	addresses	R7
+D11	affects	Q2
+D11	depends-on	D10
+D11	depends-on	D6
+D11	replaces	D7
 D2	addresses	R2
 D2	affects	Q1
 D2	affects	Q2
