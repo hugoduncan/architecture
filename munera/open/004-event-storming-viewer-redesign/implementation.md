@@ -62,3 +62,8 @@ and trade-offs here without rewriting earlier entries.
   `tests/model.test.cjs` covers rejection cases and unchanged-value round trips.
 - Both follow-ups completed; no scope-question items were present. Documentation
   checks only; no runtime tests or viewer implementation changes.
+
+## 2026-11-12 — Ambiguity re-review
+
+- No new ambiguity review feedback after the completed design follow-ups; frozen
+  scope unchanged.
