@@ -187,3 +187,20 @@ notes/checklist were preserved rather than reorganized. Staged and unstaged
 - Runs: model+fixtures 36/36; browser smoke/inspection/boundary/lifecycle pass
   (Chrome via PLAYWRIGHT_MODULE=/private/tmp/pw/node_modules/playwright).
   No runtime dependencies added.
+
+## 2026-11-12 — Slice 3: synchronized inspection
+
+- New `tests/browser-synchronized.cjs` (README updated): for 3 queries × all
+  types × all statuses on the sample board, board non-dimmed set == results
+  list set == oracle == `#count`; selection (E2) persists on board/inspector,
+  list selection and outside-filter notice track membership; export after
+  filtering deep-equals export before (AC2, AC4). Long-text full title/fields/
+  link label/condition in inspector; repeated: every link reachable from both
+  ends, inspector entries == incident explicit links (no inference); dense:
+  filtered-out endpoint navigable via inspector, export unchanged.
+- Only code change: results-list buttons get `data-result-id` (not
+  `data-note-id` — existing tests select board notes by `[data-note-id]` and
+  would hit strict-mode duplicates). No behavior gaps found.
+- Test oracle mirrors `M.matches` semantics (id/title/description/owner/
+  evidence/status/type label, case-insensitive substring); update if search changes.
+- Runs: model 36/36; all five browser suites pass (synchronized ≈30s).

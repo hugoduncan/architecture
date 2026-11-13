@@ -295,6 +295,7 @@
       const button = make('button', note.title);
       button.type = 'button';
       button.dataset.type = note.type;
+      button.dataset.resultId = note.id;
       button.setAttribute('aria-current', String(note.id === view.selected));
       button.title = `${note.id} · ${M.types[note.type]} · ${note.status}`;
       button.addEventListener('click', () => select(note.id, true));

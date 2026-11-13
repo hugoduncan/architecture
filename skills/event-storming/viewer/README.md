@@ -106,7 +106,15 @@ PLAYWRIGHT_MODULE=/absolute/path/to/playwright \
   node skills/event-storming/viewer/tests/browser-boundary.cjs
 PLAYWRIGHT_MODULE=/absolute/path/to/playwright \
   node skills/event-storming/viewer/tests/browser-lifecycle.cjs
+PLAYWRIGHT_MODULE=/absolute/path/to/playwright \
+  node skills/event-storming/viewer/tests/browser-synchronized.cjs
 ```
+
+`browser-synchronized.cjs` checks that board, results list, inspector, and count
+agree on matches and selection for every search/type/evidence combination, that
+full text and every explicit relationship (including filtered-out endpoints) stay
+reachable on long-text, repeated, and dense fixtures, and that filtering never
+changes exported content.
 
 `browser-lifecycle.cjs` covers loading: start/error/empty states, malformed
 candidates never replacing the accepted board, loading and stale-read ordering,

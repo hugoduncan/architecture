@@ -57,13 +57,15 @@ verification. G5 gates formal acceptance (AC7) only, not engineering work.
 
 ## Slice 3: Synchronized inspection
 
-- [ ] Verify board/list/inspector views and counts agree on selection and
+- [x] Verify board/list/inspector views and counts agree on selection and
       filter state across shared projections (AC2).
-- [ ] Verify full text, conditions, alternatives, evidence, and hidden link
+- [x] Verify full text, conditions, alternatives, evidence, and hidden link
       endpoints remain reachable without content mutation or causal inference,
       using long-text, branching, repeated, and dense fixtures (AC2).
-- [ ] Verify search and type/evidence filters change presentation only and
+- [x] Verify search and type/evidence filters change presentation only and
       never board content (AC2, AC4).
+      - Slice 3 evidence: tests/browser-synchronized.cjs (Chrome, file://).
+        No behavior gaps; added results-list `data-result-id` hook only.
 
 ## Slice 4: Orientation and access
 
