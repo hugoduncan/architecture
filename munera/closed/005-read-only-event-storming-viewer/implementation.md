@@ -294,3 +294,7 @@ Updated task acceptance/steps, viewer README, architecture overview, redesign an
 validation status, and working state. Reviewed data-format and state-boundaries:
 existing format, immutability, export, and recovery contracts remain unchanged.
 Closed as accepted for current use, not abandoned. Tasks 001–003 are unchanged.
+
+## 2026-11-12 — implementation-review
+
+- Added 3 follow-up steps (task closed; address here or in a new task).
