@@ -102,7 +102,13 @@ PLAYWRIGHT_MODULE=/absolute/path/to/playwright \
   node skills/event-storming/viewer/tests/browser-smoke.cjs
 PLAYWRIGHT_MODULE=/absolute/path/to/playwright \
   node skills/event-storming/viewer/tests/browser-inspection.cjs
+PLAYWRIGHT_MODULE=/absolute/path/to/playwright \
+  node skills/event-storming/viewer/tests/browser-boundary.cjs
 ```
+
+`browser-boundary.cjs` checks the read-only boundary: approval-like custom fields
+produce no approval controls or displayed status, and `session.review` is shown
+unchanged under its author-text qualification.
 
 `browser-inspection.cjs` covers the inspection workspace: start-panel open,
 results list/filter chips/zero results, board–list–inspector agreement,

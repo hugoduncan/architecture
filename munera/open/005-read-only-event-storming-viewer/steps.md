@@ -14,22 +14,25 @@ verification. G5 gates formal acceptance (AC7) only, not engineering work.
 
 ## Slice 1: Assessment and boundary audit
 
-- [ ] Read the current viewer code, contracts, read-only design docs
+- [x] Read the current viewer code, contracts, read-only design docs
       (design.md, R1–R8, inspection, state-boundaries, validation), and task
       004 evidence; map each of AC1–AC7 to existing behavior/tests and record
       concrete gaps and reusable evidence in implementation.md.
-- [ ] Inspect for residual approval UI, actions, records, status computation,
+- [x] Inspect for residual approval UI, actions, records, status computation,
       withdrawal/replacement, or review-package paths; remove any found and
       record the audit result (AC4).
-- [ ] Verify accepted board values and source metadata are immutable; use
+- [x] Verify accepted board values and source metadata are immutable; use
       approval-like unknown-field fixtures to check unchanged parsed values
       through admission/export (AC4; complete round trips in Slice 5). Arbitrary
       custom-field display is not required; no generic inspector is to be added.
-- [ ] In browser checks, confirm approval-like unknown fields create no approval
+- [x] In browser checks, confirm approval-like unknown fields create no approval
       controls or computed authoritative status. Separately verify known
       `session.review` is displayed unchanged with the author-text/not-viewer-
       approval qualification (AC4). Do not treat generic round-trip tests as
       evidence for these UI checks.
+      - Slice 1 evidence: tests/model.test.cjs (approval-like round trip,
+        immutability), tests/browser-boundary.cjs (Chrome, file://). See
+        implementation.md 2026-11-12 Slice 1.
 
 ## Slice 2: Load lifecycle and recovery
 

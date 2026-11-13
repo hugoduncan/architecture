@@ -356,3 +356,30 @@ test('inViewport reports overlap of a scaled board rect with the visible region'
   assert.equal(M.inViewport(rect, {left: 0, top: 0}, vp, 2), true);
   assert.equal(M.inViewport(rect, {left: 0, top: 600}, vp, 2), false);
 });
+
+/* AC4: approval-like custom fields are opaque source data — preserved, frozen, never interpreted. */
+const approvalLike = () => {
+  const input = copy();
+  input.approval = {status: 'approved', by: 'someone', at: '2026-01-01'};
+  input.session.approved = true;
+  input.session.reviewStatus = 'accepted';
+  input.notes[0].approvalStatus = 'rejected';
+  return input;
+};
+
+test('approval-like custom fields round trip unchanged and are not interpreted', () => {
+  const input = approvalLike();
+  const admitted = M.admitValue(input);
+  assert.deepEqual(JSON.parse(M.serialize(admitted.board)), input);
+  const summary = M.boardSummary(admitted.board);
+  assert.equal(summary.sourceReview, input.session.review, 'only known session.review is surfaced');
+  assert.ok(!JSON.stringify(summary).includes('approved'), 'summary does not project approval-like fields');
+});
+
+test('accepted board values and source metadata are immutable', () => {
+  const {board} = M.admitValue(approvalLike());
+  assert.throws(() => { board.approval.status = 'withdrawn'; }, TypeError);
+  assert.throws(() => { board.session.review = 'Approved'; }, TypeError);
+  assert.throws(() => { board.notes[0].title = 'x'; }, TypeError);
+  assert.throws(() => { board.notes.push({}); }, TypeError);
+});

@@ -143,3 +143,27 @@ notes/checklist were preserved rather than reorganized. Staged and unstaged
   by `ramora/event-storming-viewer/design/inspection.md`. Do not equate that
   historical smoke coverage with full history verification. This is an assessment
   concern under existing Slice 4, not a new design inconsistency or follow-up.
+
+## 2026-11-12 — Slice 1: assessment and boundary audit
+
+- Audit (AC4): no approval UI, actions, records, status computation,
+  withdrawal/replacement, or review-package code in viewer.js/model.js/index.html.
+  Only approval-adjacent text: static `session.review` qualification label. Nothing removed.
+- Immutability already holds: `admit` = parse → structuredClone → validate →
+  deepFreeze; view state is separate frozen objects. New tests: approval-like
+  custom-field round trip + non-projection by `boardSummary`; mutation of
+  accepted values throws (model.test.cjs, 36/36 pass).
+- New `tests/browser-boundary.cjs` (README updated): approval-like fields not
+  shown, no approval-named controls, `#review` label+value unchanged. Run with
+  `PLAYWRIGHT_MODULE=/private/tmp/pw/node_modules/playwright` (Chrome channel);
+  smoke/inspection/boundary all pass, no network/script errors.
+- AC map for later slices (existing evidence, still to verify per slice):
+  AC1 start/loading/error + stale-generation guard (`loadGeneration`) + render
+  fault recovery exist (`commit`), browser-inspection covers both fault rows but
+  not export identity after restore nor pending-read export → Slices 2/5.
+  AC2 shared `M.projection` drives board/list/inspector/count → Slice 3.
+  AC3 history restores selection only, not viewport (known gap) → Slice 4.
+  AC5 export uses `model` at click time; no explicit reload-nonpersistence or
+  "not verified saving" notice in export message yet (likely gap) → Slice 5.
+  AC6 fixtures (unsafe/malformed) + smoke network check exist → Slice 2.
+  AC7 needs G5 human agreement → Slice 7.
