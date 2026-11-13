@@ -138,12 +138,12 @@ test('filter and viewport resets are independent; selection survives filtering',
   let v = M.transition(M.initialView(), {type: 'select', id: 'E2'});
   v = M.transition(v, {type: 'filter', filters: {query: 'provider terms'}});
   v = M.transition(v, {type: 'zoom', zoom: 0.7});
-  assert.deepEqual(M.visibleNotes(board, v).map(n => n.id), ['H2']);
+  assert.deepEqual([...M.projection(board, index, v).visible], ['H2']);
   assert.equal(M.projection(board, index, v).selectedOutsideFilters, true);
   const cleared = M.transition(v, {type: 'clear-filters'});
   assert.equal(cleared.zoom, 0.7);
   assert.equal(cleared.selected, 'E2');
-  assert.equal(M.visibleNotes(board, cleared).length, sample.notes.length);
+  assert.equal(M.projection(board, index, cleared).visible.size, sample.notes.length);
   const reset = M.transition(v, {type: 'reset-viewport'});
   assert.equal(reset.zoom, 1);
   assert.equal(reset.filters.query, 'provider terms');
@@ -177,10 +177,10 @@ test('version-1 custom fields at every level survive admission, export and re-ad
 });
 
 test('export includes every note regardless of view filters or selection', () => {
-  const {board} = M.admitValue(sample);
+  const {board, index} = M.admitValue(sample);
   let v = M.transition(M.initialView(), {type: 'filter', filters: {query: 'provider terms'}});
   v = M.transition(v, {type: 'select', id: 'E2'});
-  assert.equal(M.visibleNotes(board, v).length, 1);
+  assert.equal(M.projection(board, index, v).visible.size, 1);
   assert.equal(JSON.parse(M.serialize(board)).notes.length, sample.notes.length);
 });
 
@@ -206,15 +206,17 @@ test('results are in column, lane, then file order and respect all filters', () 
 });
 
 test('filter chips describe active filters and can be cleared one at a time', () => {
+  const {board, index} = M.admitValue(sample);
+  const chips = view => M.projection(board, index, view).chips;
   let v = M.initialView();
-  assert.deepEqual(M.filterChips(v), []);
+  assert.deepEqual(chips(v), []);
   v = M.transition(v, {type: 'filter', filters: {query: '  terms ', type: 'event', status: 'inferred'}});
-  assert.deepEqual(M.filterChips(v).map(c => c.key), ['query', 'type', 'status']);
-  assert.equal(M.filterChips(v)[0].label, 'Text: “terms”');
+  assert.deepEqual(chips(v).map(c => c.key), ['query', 'type', 'status']);
+  assert.equal(chips(v)[0].label, 'Text: “terms”');
   v = M.transition(v, {type: 'clear-filter', key: 'type'});
-  assert.deepEqual(M.filterChips(v).map(c => c.key), ['query', 'status']);
+  assert.deepEqual(chips(v).map(c => c.key), ['query', 'status']);
   v = M.transition(v, {type: 'clear-filters'});
-  assert.deepEqual(M.filterChips(v), []);
+  assert.deepEqual(chips(v), []);
 });
 
 test('zero results keep the selection and report it as outside filters', () => {
@@ -343,7 +345,6 @@ test('projection keeps board, results list and inspector consistent across view 
       assert.ok(p.visible.has(link.from) && p.visible.has(link.to), 'links only between visible notes');
       if (!view.allLinks) assert.ok([link.from, link.to].includes(p.selected));
     }
-    assert.deepEqual(p.chips, M.filterChips(view));
   }
   assert.equal(M.serialize(board), before, 'projection never mutates the board');
 });

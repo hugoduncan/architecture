@@ -276,7 +276,7 @@ verification. G5 was resolved by scoped user acceptance; see Slice 7.
 
 ## Implementation-review follow-up (9)
 
-- [ ] Trim the remaining model API that nothing in the viewer needs. `model.js`
+- [x] Trim the remaining model API that nothing in the viewer needs. `model.js`
       exports `deepFreeze` and `indexBoard`, but nothing outside `model.js`
       calls them (`admit` uses both internally). `visibleNotes` and
       `filterChips` are only called by `model.test.cjs`, and they duplicate
@@ -287,3 +287,6 @@ verification. G5 was resolved by scoped user acceptance; see Slice 7.
       tautological cross-check `assert.deepEqual(p.chips, M.filterChips(view))`
       in the "projection keeps board, results list and inspector consistent…"
       test, since `p.chips` is `filterChips(view)`.
+      - Done: `deepFreeze`, `indexBoard`, `visibleNotes`, `filterChips`
+        dropped from `api` (kept internal); tests use `projection`
+        `.visible`/`.chips`; tautological chips cross-check removed.

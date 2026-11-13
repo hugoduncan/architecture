@@ -388,3 +388,9 @@ Closed as accepted for current use, not abandoned. Tasks 001–003 are unchanged
 ## 2026-11-13 — implementation-review (9)
 
 - Added 1 follow-up step. 36 model tests pass; lifecycle and synchronized browser suites pass on Chrome 157.
+
+## 2026-11-13 — implementation-review (9) follow-up
+
+- addressed 1 review step: `deepFreeze`, `indexBoard`, `visibleNotes`,
+  `filterChips` removed from model `api`; tests rewritten against `projection`.
+- 36 model+fixture tests pass; all 7 browser suites pass on Chrome 157 (file://).
