@@ -318,3 +318,7 @@ Closed as accepted for current use, not abandoned. Tasks 001–003 are unchanged
   (superseded reads included); `aria-busy` reset remains generation-guarded.
   New lifecycle assertion fails without the fix.
 - 36 model tests pass; all 7 browser suites pass on Chrome (file://).
+
+## 2026-11-13 — implementation-review (3)
+
+- Added 1 follow-up step. 36 model tests pass, and the lifecycle browser suite passes on Chrome 157.

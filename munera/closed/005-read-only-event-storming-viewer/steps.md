@@ -165,3 +165,17 @@ verification. G5 was resolved by scoped user acceptance; see Slice 7.
       "superseded by choosing the example" case.
       - Done: `openFile` always clears its triggering input; `aria-busy`
         reset stays generation-guarded. Assertion fails without the fix.
+
+## Implementation-review follow-up (3)
+
+- [ ] Clear board identity when no board stays accepted. In `viewer.js`
+      `commit`, the unrecoverable branch clears the model, board, details,
+      results, and chips, and disables export. It leaves `document.title`
+      unchanged. Probe: load the sample, then make `boardSummary` throw and open
+      another file. The start state shows, but the tab title is still
+      "From order to confirmation · EventStorming". A board that is no longer
+      accepted stays in the title, against the design's "no active board
+      details" outcome (AC1). The hidden summary fields (`#title`, `#review`,
+      `#question`, `#board-info`, …) also keep their old text. Reset
+      `document.title` to the start title and clear those fields. Add an
+      assertion to the `browser-lifecycle.cjs` case where restoration also fails.
