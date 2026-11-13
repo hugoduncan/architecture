@@ -110,7 +110,14 @@ PLAYWRIGHT_MODULE=/absolute/path/to/playwright \
   node skills/event-storming/viewer/tests/browser-synchronized.cjs
 PLAYWRIGHT_MODULE=/absolute/path/to/playwright \
   node skills/event-storming/viewer/tests/browser-orientation.cjs
+PLAYWRIGHT_MODULE=/absolute/path/to/playwright \
+  node skills/event-storming/viewer/tests/browser-export.cjs
 ```
+
+`browser-export.cjs` checks that export is the complete unchanged parsed board
+(custom fields, filtered-out notes) regardless of filters and selection, uses the
+accepted board while a read is pending or after a rejected candidate, and that
+notices say saving is not verified and nothing survives reload.
 
 `browser-orientation.cjs` checks orientation cues, selection history across
 filter and zoom changes, that filter/viewport resets and reveal preserve

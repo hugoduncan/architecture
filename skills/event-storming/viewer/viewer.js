@@ -481,7 +481,7 @@
     anchor.click();
     anchor.remove();
     setTimeout(() => URL.revokeObjectURL(url), 10000);
-    message('Export requested. The JSON includes all notes, not just filter matches.');
+    message('Download requested; saving is not verified — check your downloads. The JSON includes all notes, not just filter matches. Board and view state are not kept after reload.');
   });
   setWorkspace(false); // Deliberate start: no board until the user opens one or chooses the example.
 })();

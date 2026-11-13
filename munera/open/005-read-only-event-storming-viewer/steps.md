@@ -82,15 +82,17 @@ verification. G5 gates formal acceptance (AC7) only, not engineering work.
 
 ## Slice 5: Export and state lifecycle
 
-- [ ] Verify export produces the complete unchanged parsed version-1 board,
+- [x] Verify export produces the complete unchanged parsed version-1 board,
       including custom fields and filtered-out notes, independent of active
       filters/selection (AC5).
-- [ ] Verify export uses the accepted board at command handling, including
+- [x] Verify export uses the accepted board at command handling, including
       while a file read is pending, and never a failed replacement candidate
       (AC5).
-- [ ] Verify download and reload notices state that export does not imply
+- [x] Verify download and reload notices state that export does not imply
       verified saving and that board/view state does not persist across
       reloads (AC5).
+      - Slice 5 evidence: tests/browser-export.cjs (Chrome, file://). Fix:
+        export notice + footnote wording. See implementation.md Slice 5.
 
 ## Slice 6: Regression and environment evidence
 

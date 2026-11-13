@@ -219,3 +219,18 @@ notes/checklist were preserved rather than reorganized. Staged and unstaged
 - No gaps found; no viewer code changes. Note type values are model keys
   (`event`, not `domain-event`).
 - Runs: model + fixtures pass; orientation suite passes (Chrome).
+
+## 2026-11-12 — Slice 5: export and state lifecycle
+
+- New `tests/browser-export.cjs` (README updated), AC5: custom fields at every
+  level (incl. approval-like) exported deep-equal to input under search +
+  selection; dense board exported complete with zero matches; export during a
+  pending read = accepted board, after release = new board; after rejected
+  candidate = previous board; reload → start state, export disabled, filters
+  cleared, no local/session storage.
+- Fix (gap from Slice 2): export message now "Download requested; saving is not
+  verified … Board and view state are not kept after reload."; footnote adds
+  "Board and view state are lost on reload" and "download not verified".
+  Tests match on those phrases.
+- Filtered notes use class `dimmed` (not `dim`).
+- Runs: model 36/36; all seven browser suites pass (Chrome).
