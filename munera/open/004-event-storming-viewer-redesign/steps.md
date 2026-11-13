@@ -49,8 +49,11 @@ and annotate completed items with test results, evidence paths, or commits.
 
 ## Inspection workspace — AC2, AC3
 
-- [ ] Implement deliberate Open board / Explore example start states, loading,
+- [x] Implement deliberate Open board / Explore example start states, loading,
       empty/error recovery, board information, and separate source-review labels.
+      `#start` panel (no auto-load), `#loaded` workspace, `M.boardSummary`, "Reading…"
+      + aria-busy, unrecoverable fault returns to start. Model tests 24/24.
+  - [ ] Browser-verify start/loading/fault-to-start flow (smoke test updated; needs playwright).
 - [x] Add ordered result/list views, search/type/evidence filters, counts, filter
       chips, clear action, and selected-outside-filter/zero-result handling.
       `M.orderedNotes/results/filterChips`, `clear-filter` action, status filter;

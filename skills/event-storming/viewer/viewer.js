@@ -322,12 +322,22 @@
     model = admitted.board;
     index = admitted.index;
     view = M.initialView();
-    $('title').textContent = model.session.title;
-    document.title = `${model.session.title} · EventStorming`;
-    ['question', 'review', 'scope', 'participants'].forEach(key => { $(key).textContent = model.session[key]; });
-    $('session-tags').textContent = `${model.session.format} / ${model.session.behavior} behavior`;
+    const info = M.boardSummary(model), c = info.counts;
+    $('title').textContent = info.title;
+    document.title = `${info.title} · EventStorming`;
+    $('review').textContent = info.sourceReview;
+    ['question', 'scope', 'participants'].forEach(key => { $(key).textContent = info[key]; });
+    $('session-tags').textContent = info.tags;
+    $('board-info').textContent = `${c.notes} notes · ${c.links} links · ${c.lanes} lanes · ${c.columns} columns`;
+    setWorkspace(true);
     renderBoard();
     reset();
+  }
+  /* Start state (no board) vs loaded workspace; the two are never shown together. */
+  function setWorkspace(loaded) {
+    $('start').hidden = loaded;
+    $('loaded').hidden = !loaded;
+    $('export').disabled = !loaded;
   }
   /* Commit an admitted board; admission failures never reach this point.
      If rendering the new board throws, re-render the previously accepted board
@@ -352,6 +362,7 @@
         $('details').replaceChildren();
         $('results').replaceChildren();
         $('filter-chips').replaceChildren();
+        setWorkspace(false);
         fault.unrecoverable = true;
       }
       throw fault;
@@ -408,17 +419,20 @@
   $('back').addEventListener('click', () => update({type: 'back'}, () => renderSelection(true)));
   $('forward').addEventListener('click', () => update({type: 'forward'}, () => renderSelection(true)));
   $('reveal').addEventListener('click', () => reveal(true));
-  $('sample').addEventListener('click', () => {
-    loadGeneration++;
+  const loadSample = () => {
+    loadGeneration++; // Supersedes any in-flight file read.
+    document.body.removeAttribute('aria-busy');
     try {
       commit(M.admitValue(EventStormingSample));
       message('Loaded the hypothetical example. No stakeholder validation is implied.');
     } catch (error) { renderFault(error); }
-  });
-  $('file').addEventListener('change', async event => {
+  };
+  const openFile = async event => {
     const file = event.target.files[0];
     if (!file) return;
     const generation = ++loadGeneration;
+    message(`Reading ${file.name}…`);
+    document.body.setAttribute('aria-busy', 'true');
     try {
       const text = file.size > M.maxBytes ? '' : await file.text();
       if (generation !== loadGeneration) return; // A newer read superseded this one.
@@ -431,9 +445,16 @@
       if (error.unrecoverable) renderFault(error);
       else message(`Could not load board: ${error.message} The previous board is unchanged.`, true);
     } finally {
-      if (generation === loadGeneration) event.target.value = '';
+      if (generation === loadGeneration) {
+        event.target.value = '';
+        document.body.removeAttribute('aria-busy');
+      }
     }
-  });
+  };
+  $('sample').addEventListener('click', loadSample);
+  $('start-sample').addEventListener('click', loadSample);
+  $('file').addEventListener('change', openFile);
+  $('start-file').addEventListener('change', openFile);
   $('export').addEventListener('click', () => {
     if (!model) { message('No board is loaded; nothing to export.', true); return; }
     const url = URL.createObjectURL(new Blob([M.serialize(model)], {type: 'application/json'}));
@@ -446,5 +467,5 @@
     setTimeout(() => URL.revokeObjectURL(url), 10000);
     message('Export requested. The JSON includes all notes, not just filter matches.');
   });
-  try { commit(M.admitValue(EventStormingSample)); } catch (error) { renderFault(error); }
+  setWorkspace(false); // Deliberate start: no board until the user opens one or chooses the example.
 })();

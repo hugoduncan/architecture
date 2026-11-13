@@ -303,3 +303,12 @@ test('stepNote moves spatially between visible board notes', () => {
   assert.equal(step(undefined, 'ArrowUp'), M.orderedNotes(sample).at(-1).id);
   assert.equal(step('A1', 'ArrowDown', []), undefined);
 });
+
+test('boardSummary separates source review from board information', () => {
+  const s = M.boardSummary(sample);
+  assert.equal(s.title, sample.session.title);
+  assert.equal(s.sourceReview, sample.session.review);
+  assert.equal(s.tags, `${sample.session.format} / ${sample.session.behavior} behavior`);
+  assert.deepEqual(s.counts, {notes: sample.notes.length, links: sample.links.length,
+    lanes: sample.lanes.length, columns: sample.columns.length});
+});

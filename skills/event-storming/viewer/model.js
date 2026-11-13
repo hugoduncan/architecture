@@ -244,7 +244,16 @@
     } else return current;
     return pool.length ? pool[0].n.id : current;
   }
-  const api = {stepNote, stepResult, relationships, types, statuses, maxBytes, validate, matches, connections, deepFreeze, indexBoard,
+  /* Board information for the summary header. `sourceReview` is the file's own
+     review statement — authored data, never a viewer-issued approval. */
+  function boardSummary(board) {
+    const s = board.session;
+    return {title: s.title, tags: `${s.format} / ${s.behavior} behavior`, question: s.question,
+      scope: s.scope, participants: s.participants, sourceReview: s.review,
+      counts: {notes: board.notes.length, links: board.links.length,
+        lanes: board.lanes.length, columns: board.columns.length}};
+  }
+  const api = {boardSummary, stepNote, stepResult, relationships, types, statuses, maxBytes, validate, matches, connections, deepFreeze, indexBoard,
     admit, admitValue, serialize, initialView, transition, visibleNotes, selectionOutsideFilters,
     orderedNotes, results, filterChips, fitZoom, rescroll, minZoom, maxZoom};
   if (typeof module !== 'undefined' && module.exports) module.exports = api;

@@ -22,11 +22,22 @@
     </div>
   </header>
   <main>
+    <p id="message" role="status" aria-live="polite"></p>
+    <section id="start" class="start" aria-labelledby="start-title">
+      <h1 id="start-title">Inspect an EventStorming board</h1>
+      <p>Open a local board JSON file, or explore the hypothetical example. Nothing is uploaded; files stay in this browser tab.</p>
+      <div class="start-actions">
+        <label class="file-button">Open board<input id="start-file" type="file" accept=".json,application/json"></label>
+        <button id="start-sample" type="button">Explore example</button>
+      </div>
+    </section>
+    <div id="loaded" hidden>
     <section class="summary" aria-labelledby="title">
       <div id="session-tags" class="eyebrow"></div>
       <h1 id="title">EventStorming board</h1>
       <p id="question"></p>
-      <p id="review" class="review"></p>
+      <p id="board-info" class="board-info"></p>
+      <p class="review"><strong>Source review (from file, not a viewer approval):</strong> <span id="review"></span></p>
       <details><summary>Scope & participant coverage</summary><p id="scope"></p><p id="participants"></p></details>
     </section>
     <section class="toolbar" aria-label="Board controls">
@@ -42,7 +53,6 @@
       <output id="count" aria-live="polite"></output>
     </section>
     <div id="filter-chips" class="chips" aria-label="Active filters"></div>
-    <p id="message" role="status" aria-live="polite"></p>
     <div class="workspace">
       <section class="board-panel" aria-label="EventStorming timeline">
         <div class="board-nav" role="group" aria-label="Selection history"><button id="back" type="button" disabled>← Back</button><button id="forward" type="button" disabled>Forward →</button><button id="reveal" type="button" disabled>Reveal selected</button></div>
@@ -53,6 +63,7 @@
       </section>
       <section class="results" aria-labelledby="results-title"><h2 id="results-title" tabindex="-1">Results</h2><p class="hint">Arrow keys, Home and End move the selection.</p><ol id="results"></ol></section>
       <aside id="details" tabindex="-1" aria-labelledby="detail-title"><h2 id="detail-title">Inspect a note</h2><p>Select any note to see its evidence, ownership, and relationships.</p></aside>
+    </div>
     </div>
     <section class="legend" aria-label="Note legend" id="legend"></section>
     <p class="footnote">Local, read-only viewer · No uploads or automatic saving · Export to keep a copy · One behavior per board; keep current and proposed views separate.</p>

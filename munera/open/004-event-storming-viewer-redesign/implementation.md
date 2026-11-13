@@ -202,3 +202,17 @@ and trade-offs here without rewriting earlier entries.
 - viewer: delegated `keydown` on `#board` for `button.note`; selects, focuses and
   `scrollIntoView({block/inline:'nearest'})` the target. Filtered-out notes skipped.
 - Not browser-run (no playwright).
+
+## 2026-11-12 — Slice 10: deliberate start state, board info, source-review label
+
+- No auto-load: page opens on `#start` (Open board `#start-file` / Explore example
+  `#start-sample`); board UI wrapped in `#loaded[hidden]`. `setWorkspace(loaded)` toggles
+  both and disables Export when empty. Unrecoverable render fault → back to start.
+- `#message` moved to top of `<main>` so errors show in the start state.
+- `M.boardSummary(board)` → `{title,tags,question,scope,participants,sourceReview,counts}`;
+  header shows counts in `#board-info`; review labelled "Source review (from file, not a
+  viewer approval)".
+- Loading: "Reading <name>…" + `body[aria-busy]`, cleared by the current generation or
+  by the example (which bumps `loadGeneration`).
+- Header `#sample`/`#file` remain for replacing a loaded board; same handlers.
+- browser-smoke.cjs updated to assert start state then click `#start-sample`. Not run.

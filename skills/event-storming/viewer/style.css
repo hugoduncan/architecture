@@ -91,3 +91,7 @@ aside li small { display: block; margin-top: 6px; }
 .results .hint { font-size: 12px; margin: 0 0 8px; color: #4b5753; }
 @media (max-width: 900px) { .skip-links { position: sticky; top: 0; left: 0; background: #f6f5f0; padding: 6px 0; } .skip-links a { position: static; } }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; scroll-behavior: auto !important; } }
+[hidden] { display: none !important; }
+.start { max-width: 640px; margin: 40px auto; text-align: center; }
+.start-actions { display: flex; gap: 12px; justify-content: center; margin-top: 18px; }
+.board-info { font-size: 13px; }

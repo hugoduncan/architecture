@@ -12,7 +12,7 @@ open skills/event-storming/viewer/index.html
 
 ## Use
 
-- Start with the bundled, explicitly hypothetical order-handling example.
+- Start from a deliberate empty state: **Open board** (local JSON) or **Explore example** (the bundled, explicitly hypothetical order-handling example). Nothing loads automatically. The file's `session.review` is shown as "Source review (from file)", never as a viewer approval.
 - Scroll the board horizontally and vertically. Columns indicate earlier/later
   positions; lanes separate perspectives or alternatives, not service boundaries.
 - Select a note to inspect its full title, status, evidence, owner, and explicit
