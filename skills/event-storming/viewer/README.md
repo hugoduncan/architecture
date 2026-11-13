@@ -149,7 +149,7 @@ changes exported content.
 
 `browser-lifecycle.cjs` covers loading: start/error/empty states, malformed
 candidates never replacing the accepted board, loading and stale-read ordering,
-export during a pending read, both renderer-failure outcomes for file and
+both renderer-failure outcomes for file and
 example replacement (restored board with export identity; unrecoverable → start
 state, export disabled), and inert
 unsafe text with no network access.

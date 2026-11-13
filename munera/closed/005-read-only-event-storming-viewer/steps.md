@@ -466,13 +466,14 @@ verification. G5 was resolved by scoped user acceptance; see Slice 7.
 
 ## Test review follow-up (4)
 
-- [ ] Update the viewer README's `browser-lifecycle.cjs` description. It still
+- [x] Update the viewer README's `browser-lifecycle.cjs` description. It still
       lists "export during a pending read", but test review (3) removed that
       assert from the lifecycle suite. `browser-export.cjs` is now the only
       suite that checks it, and the README's export paragraph already says so.
       Drop the phrase from the lifecycle paragraph so the suite docs match the
       tests.
-- [ ] Stop pinning full copy strings where the behaviour is identity or
+      - Done: phrase dropped from the lifecycle paragraph.
+- [x] Stop pinning full copy strings where the behaviour is identity or
       qualification. Test review (2) made the same change for startup copy.
       Two asserts still compare whole strings:
       - `browser-boundary.cjs` compares `.review strong` to the full string
@@ -483,3 +484,5 @@ verification. G5 was resolved by scoped user acceptance; see Slice 7.
         to `'Later board · EventStorming'`, which fixes the tab-title format.
         Assert that the title contains the restored board's title. Better, also
         assert that it differs from the captured `startupTitle`.
+      - Done: boundary matches `/not a viewer approval/`; lifecycle asserts the
+        tab title includes "Later board" and differs from `startupTitle`.

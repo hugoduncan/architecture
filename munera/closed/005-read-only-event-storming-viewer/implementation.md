@@ -484,3 +484,10 @@ Closed as accepted for current use, not abandoned. Tasks 001–003 are unchanged
 ## 2026-11-13 — test review (4)
 
 - Added 2 follow-up steps. Model tests (36) and the boundary and lifecycle suites pass on Chrome 157.
+
+## 2026-11-13 — test review (4) follow-up
+
+- addressed 2 review steps: README lifecycle paragraph no longer lists
+  pending-read export; boundary and lifecycle asserts match qualifying phrase /
+  restored board title instead of full copy strings.
+- 36 model+fixture tests pass; boundary and lifecycle suites pass on Chrome 157 (file://).

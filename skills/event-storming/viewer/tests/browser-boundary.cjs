@@ -22,7 +22,7 @@ const sample = require('../sample.js');
     const controls = await page.locator('button, input, select, a, [role="button"]').evaluateAll(els =>
       els.map(e => `${e.textContent} ${e.getAttribute('aria-label') || ''} ${e.id}`));
     assert.deepEqual(controls.filter(t => /approv|withdraw|sign.?off|accept/i.test(t)), [], 'no approval controls');
-    assert.equal(await page.locator('.review strong').textContent(), 'Source review (from file, not a viewer approval):');
+    assert.match(await page.locator('.review strong').textContent(), /not a viewer approval/);
     assert.equal(await page.locator('#review').textContent(), board.session.review, 'session.review shown unchanged');
     assertClean();
     console.log('Browser boundary checks passed: no approval controls/status from approval-like fields; source review qualified and unchanged.');
