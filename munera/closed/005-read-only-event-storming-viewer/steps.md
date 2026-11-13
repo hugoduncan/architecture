@@ -489,26 +489,30 @@ verification. G5 was resolved by scoped user acceptance; see Slice 7.
 
 ## Test review follow-up (5)
 
-- [ ] Compare lifecycle exports as parsed values, not bytes. The
+- [x] Compare lifecycle exports as parsed values, not bytes. The
       `browser-lifecycle.cjs` render-fault cases compare `exported()` with
       `sampleText`/`otherText` (`JSON.stringify(…, null, 2) + '\n'`). That fixes
       `serialize`'s indentation and trailing newline. The design asks for a
       "complete unchanged parsed" board. Use `exportedJson()` and `deepEqual`
       against `sample`/`later`, as `browser-export.cjs` does.
-- [ ] Drop the projection test's copy of the filter rule. In `model.test.cjs`
+      - Done: render-fault exports use `exportedJson()` + `deepEqual` against
+        `sample`/`later`; uploads no longer pin indentation.
+- [x] Drop the projection test's copy of the filter rule. In `model.test.cjs`
       "projection keeps board, results list and inspector consistent…", the
       line `[...p.visible] == board.notes.filter(n => M.matches(…))` repeats
       `projection`'s own `notes.filter(noteMatches…)`. It is the same kind of
       tautology as the `p.chips == filterChips(view)` check that review (9)
       removed. Fixed filter cases are already pinned elsewhere (`['H2']` for
       "provider terms", the status-filter reading-order test). Remove the line.
-- [ ] Remove the vacuous model test "export includes every note regardless of
+      - Done: line removed.
+- [x] Remove the vacuous model test "export includes every note regardless of
       view filters or selection". `M.serialize(board)` takes no view, so the
       view setup can't change its result, and the projection assert only checks
       the setup. "version-1 custom fields … survive admission, export and
       re-admission" already covers complete export at model level.
       `browser-export.cjs` covers filter/selection independence in the UI.
-- [ ] Finish trimming the test-only model API (as in reviews (6)/(9)).
+      - Done: test removed.
+- [x] Finish trimming the test-only model API (as in reviews (6)/(9)).
       `viewer.js` never calls `M.validate`, `M.matches`, `M.minZoom`, or
       `M.maxZoom`; only the tests do. Keep them internal and drop them from
       `api`. Write the validation cases against `M.admitValue(…).error` (the
@@ -516,3 +520,6 @@ verification. G5 was resolved by scoped user acceptance; see Slice 7.
       `projection(…).visible`. Write the zoom-bound cases against the clamped
       `transition` result itself (e.g. very large/small requests clamp to
       fixed bounds that stay inside the range), not against exported constants.
+      - Done: `validate`, `matches`, `minZoom`, `maxZoom` dropped from `api`;
+        validation via `admitValue(…).ok/.error`, search via `projection().visible`,
+        zoom bounds via clamped `transition` results (fitZoom lower bound too).

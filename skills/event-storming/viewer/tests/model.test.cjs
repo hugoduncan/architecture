@@ -7,16 +7,17 @@ const copy = () => structuredClone(sample);
 
 test('sample validates without changing data; JSON round trip preserves the model', () => {
   const model = copy();
-  assert.equal(M.validate(model), model);
+  const result = M.admitValue(model);
+  assert.equal(result.ok, true);
   assert.deepEqual(model, sample);
-  assert.deepEqual(M.validate(JSON.parse(JSON.stringify(model))), sample);
+  assert.deepEqual(result.board, sample);
 });
 
 test('every supported note type is accepted', () => {
   for (const type of Object.keys(M.types)) {
     const model = copy();
     model.notes[0].type = type;
-    M.validate(model);
+    assert.equal(M.admitValue(model).ok, true, type);
   }
 });
 
@@ -53,19 +54,19 @@ test('rejects missing, malformed, oversized, and dangling model fields', () => {
   for (const [mutate, error] of cases) {
     const model = copy();
     mutate(model);
-    assert.throws(() => M.validate(model), error);
+    assert.match(M.admitValue(model).error, error);
   }
-  for (const bad of [null, [], 1, '']) assert.throws(() => M.validate(bad), /object/);
+  for (const bad of [null, [], 1, '']) assert.match(M.admitValue(bad).error, /object/);
 });
 
 test('empty board and optional descriptive fields are valid', () => {
   const model = copy();
   model.notes = [];
   model.links = [];
-  M.validate(model);
+  assert.equal(M.admitValue(model).ok, true);
   const minimal = copy();
   minimal.notes.forEach(note => ['description', 'evidence', 'owner'].forEach(key => { delete note[key]; }));
-  M.validate(minimal);
+  assert.equal(M.admitValue(minimal).ok, true);
 });
 
 test('text is data, including markup and prototype-like valid IDs', () => {
@@ -73,18 +74,22 @@ test('text is data, including markup and prototype-like valid IDs', () => {
   model.notes[0].title = '<img src=x onerror=alert(1)>';
   model.notes[0].id = '__proto__'.slice(2);
   model.links.forEach(link => { if (link.from === 'A1') link.from = model.notes[0].id; });
-  M.validate(model);
+  const result = M.admitValue(model);
+  assert.equal(result.ok, true);
+  assert.equal(result.index.notes.get('proto__').title, model.notes[0].title);
 });
 
 test('search is case-insensitive, trims queries, searches evidence and combines with type', () => {
-  const note = sample.notes.find(n => n.id === 'H2');
-  assert.equal(M.matches(note, ' PROVIDER TERMS ', 'hotspot'), true);
-  assert.equal(M.matches(note, 'provider terms', 'event'), false);
-  assert.equal(M.matches(note, 'Payment specialist', ''), true);
-  assert.equal(M.matches(note, 'unknown', ''), true);
-  assert.equal(M.matches(note, 'hot spot', ''), true);
-  assert.equal(M.matches(note, 'not present', ''), false);
-  assert.equal(M.matches(sample.notes[0], '', ''), true);
+  const {board, index} = M.admitValue(sample);
+  const visible = (query, type = '') => M.projection(board, index,
+    M.transition(M.initialView(), {type: 'filter', filters: {query, type}})).visible;
+  assert.equal(visible(' PROVIDER TERMS ', 'hotspot').has('H2'), true);
+  assert.equal(visible('provider terms', 'event').has('H2'), false);
+  assert.equal(visible('Payment specialist').has('H2'), true);
+  assert.equal(visible('unknown').has('H2'), true);
+  assert.equal(visible('hot spot').has('H2'), true);
+  assert.equal(visible('not present').size, 0);
+  assert.equal(visible('').size, sample.notes.length);
 });
 
 test('relationships use explicit links in either direction, not board placement', () => {
@@ -176,14 +181,6 @@ test('version-1 custom fields at every level survive admission, export and re-ad
   assert.equal(M.serialize(second.board), text, 'export is stable across re-admission');
 });
 
-test('export includes every note regardless of view filters or selection', () => {
-  const {board, index} = M.admitValue(sample);
-  let v = M.transition(M.initialView(), {type: 'filter', filters: {query: 'provider terms'}});
-  v = M.transition(v, {type: 'select', id: 'E2'});
-  assert.equal(M.projection(board, index, v).visible.size, 1);
-  assert.equal(JSON.parse(M.serialize(board)).notes.length, sample.notes.length);
-});
-
 test('results are in column, lane, then file order and respect all filters', () => {
   const input = copy();
   input.notes = [...input.notes].reverse();
@@ -242,7 +239,7 @@ test('relationships expose direction, condition, branch alternatives, and filter
   assert.equal(toE3.other.id, 'E3');
   assert.equal(toE3.link.condition, 'Provider authorizes payment');
   assert.ok(toE3.alternatives.some(a => a.link.id === 'L8' && a.target.id === 'E4'));
-  assert.equal(toE3.otherOutsideFilters, !M.matches(index.notes.get('E3'), 'declin', ''));
+  assert.equal(toE3.otherOutsideFilters, !M.projection(board, index, v).visible.has('E3'));
   const fromC2 = r.incoming.find(e => e.link.id === 'L6');
   assert.equal(fromC2.direction, 'incoming');
   assert.equal(fromC2.other.id, 'C2');
@@ -253,8 +250,12 @@ test('relationships expose direction, condition, branch alternatives, and filter
 
 test('zoom is bounded; viewport reset keeps filters and selection; filter reset keeps viewport', () => {
   let v = M.initialView();
-  assert.equal(M.transition(v, {type: 'zoom', zoom: 99}).zoom, M.maxZoom);
-  assert.equal(M.transition(v, {type: 'zoom', zoom: 0}).zoom, M.minZoom);
+  const zoomTo = zoom => M.transition(v, {type: 'zoom', zoom}).zoom;
+  const [lo, hi] = [zoomTo(0), zoomTo(99)];
+  assert.ok(lo > 0 && lo < 1 && hi > 1 && Number.isFinite(hi), 'bounds bracket the default zoom');
+  assert.equal(zoomTo(-5), lo, 'small requests clamp to a fixed lower bound');
+  assert.equal(zoomTo(1e6), hi, 'large requests clamp to a fixed upper bound');
+  assert.equal(zoomTo(0.7), 0.7, 'in-range requests are unchanged');
   assert.equal(M.transition(v, {type: 'zoom', zoom: 'x'}), v);
   v = M.transition(M.transition(M.transition(v, {type: 'select', id: 'E2'}),
     {type: 'filter', filters: {query: 'pay'}}), {type: 'zoom', zoom: 0.7});
@@ -271,7 +272,8 @@ test('zoom is bounded; viewport reset keeps filters and selection; filter reset 
 test('fitZoom fits the board in the viewport without enlarging, within bounds', () => {
   assert.equal(M.fitZoom({width: 1000, height: 500}, {width: 500, height: 500}), 0.5);
   assert.equal(M.fitZoom({width: 100, height: 100}, {width: 500, height: 500}), 1);
-  assert.equal(M.fitZoom({width: 100000, height: 10}, {width: 100, height: 100}), M.minZoom);
+  assert.equal(M.fitZoom({width: 100000, height: 10}, {width: 100, height: 100}),
+    M.transition(M.initialView(), {type: 'zoom', zoom: 0}).zoom, 'clamped to the view zoom lower bound');
   assert.equal(M.fitZoom({width: 0, height: 0}, {width: 100, height: 100}), 1);
 });
 
@@ -341,7 +343,6 @@ test('projection keeps board, results list and inspector consistent across view 
     assert.deepEqual([...p.results].sort(), [...p.visible].sort(), 'results = visible notes (order tested separately)');
     assert.equal(p.count.matching, p.visible.size);
     assert.equal(p.count.total, board.notes.length);
-    assert.deepEqual([...p.visible].sort(), board.notes.filter(n => M.matches(n, view.filters.query, view.filters.type, view.filters.status)).map(n => n.id).sort());
     assert.equal(p.selected, index.notes.has(view.selected) ? view.selected : null);
     assert.equal(p.selectedOutsideFilters, Boolean(p.selected) && !p.results.includes(p.selected));
     for (const id of p.links) {

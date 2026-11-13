@@ -254,9 +254,8 @@
       links: board.links.filter(link => (view.allLinks || (selected && (link.from === selected || link.to === selected))) &&
         visible.has(link.from) && visible.has(link.to)).map(link => link.id)});
   }
-  const api = {projection, boardSummary, stepNote, stepResult, relationships, types, statuses, maxBytes, validate, matches,
-    admit, admitValue, serialize, initialView, transition,
-    fitZoom, rescroll, inViewport, minZoom, maxZoom};
+  const api = {projection, boardSummary, stepNote, stepResult, relationships, types, statuses, maxBytes,
+    admit, admitValue, serialize, initialView, transition, fitZoom, rescroll, inViewport};
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.EventStormingModel = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

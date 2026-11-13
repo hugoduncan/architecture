@@ -495,3 +495,11 @@ Closed as accepted for current use, not abandoned. Tasks 001–003 are unchanged
 ## 2026-11-13 — test review (5)
 
 - Added 4 follow-up steps. 36 model tests pass, and the lifecycle suite passes on Chrome 157.
+
+## 2026-11-13 — test review (5) follow-up
+
+- addressed 4 review steps: lifecycle exports compared as parsed values;
+  projection filter-rule copy and vacuous export model test removed;
+  `validate`/`matches`/`minZoom`/`maxZoom` dropped from model `api`, tests
+  rewritten against `admitValue`/`projection`/`transition`.
+- 35 model+fixture tests pass; all 7 browser suites pass on Chrome 157 (file://).

@@ -7,12 +7,12 @@
 const {launch, openViewer, fixture} = require('./browser-launch.cjs');
 const assert = require('node:assert/strict');
 const sample = require('../sample.js');
-const sampleText = JSON.stringify(sample, null, 2) + '\n';
+const sampleText = JSON.stringify(sample);
 
 (async () => {
   const browser = await launch();
   try {
-    const {page, text, set, upload, exported, pendingRead, releaseRead, assertClean} = await openViewer(browser);
+    const {page, text, set, upload, exportedJson, pendingRead, releaseRead, assertClean} = await openViewer(browser);
 
     // Startup identity (tab title and summary fields), captured before any load.
     const summaryIds = ['title', 'review', 'question', 'scope', 'participants', 'session-tags', 'board-info'];
@@ -86,11 +86,10 @@ const sampleText = JSON.stringify(sample, null, 2) + '\n';
     assert.match(await text('board-info'), /^16 notes/);
     await page.locator('[data-note-id="E2"]').click();
     assert.equal(await text('detail-title'), 'Payment requested');
-    assert.equal(await exported(), sampleText, 'export after restore is the previous board, not the failed candidate');
+    assert.deepEqual(await exportedJson(), sample, 'export after restore is the previous board, not the failed candidate');
 
     // Example replacement, previous board restored: a non-sample board stays accepted when the example fails to render.
-    const otherText = JSON.stringify(later, null, 2) + '\n';
-    await upload('#file', 'later.json', otherText);
+    await upload('#file', 'later.json', JSON.stringify(later));
     await page.evaluate(title => {
       const M = window.EventStormingModel, original = M.boardSummary;
       M.boardSummary = board => { if (board.session.title === title) throw new Error('boom'); return original(board); };
@@ -104,7 +103,7 @@ const sampleText = JSON.stringify(sample, null, 2) + '\n';
     assert.equal(await page.locator('.note').count(), 16);
     assert.equal(await page.locator('#results button').count(), 16);
     assert.match(await text('board-info'), /^16 notes/);
-    assert.equal(await exported(), otherText, 'export after example restore is the previous board');
+    assert.deepEqual(await exportedJson(), later, 'export after example restore is the previous board');
 
     // Renderer failure where restoration also fails: no accepted board, start state, export disabled, retry works.
     await page.locator('[data-note-id="E3"]').click();
