@@ -68,6 +68,9 @@ and annotate completed items with test results, evidence paths, or commits.
 
 - [ ] Run model and browser regressions on actual file:// assets; record versions,
       fixtures, script/network errors, and supported/untested environments.
+- [ ] After G5 agreement, reassess provisional U1–U6 evidence against the agreed
+      criteria and coverage: reuse only demonstrably applicable results, rerun
+      affected checks, and collect missing evidence before claiming acceptance.
 - [ ] Measure U6 on agreed workload/hardware; record failures and timings, not only
       successful interactions. Explain unmet targets and remaining risks.
 - [ ] Update viewer usage, JSON/review contracts, architecture overview, requirements,

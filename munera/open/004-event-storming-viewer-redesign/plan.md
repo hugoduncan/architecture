@@ -19,6 +19,11 @@ Prototype the synchronized results/list/board/inspector layout with representati
 fixtures. Review find→inspect→follow→back and narrow-screen behavior. Keep approval
 policy out of this first iteration. Do not replace a usable spatial story with a
 table-only interface. Confirm G5 targets before claiming benchmark/study acceptance.
+While G5 is pending, label all usability/performance results provisional and record
+configurations, fixtures, methods, and limitations. After G5 agreement, reassess
+prior provisional results against the agreed criteria: reuse only demonstrably
+applicable evidence, rerun affected checks, and collect missing evidence before
+claiming acceptance.
 
 ## 2. Separate responsibilities before growing interactions
 
