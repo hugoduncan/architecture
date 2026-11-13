@@ -463,3 +463,23 @@ verification. G5 was resolved by scoped user acceptance; see Slice 7.
       - Done: both lifecycle asserts removed; renderer-failure export checks
         kept; header points to browser-export.cjs, summary drops
         "pending-read export".
+
+## Test review follow-up (4)
+
+- [ ] Update the viewer README's `browser-lifecycle.cjs` description. It still
+      lists "export during a pending read", but test review (3) removed that
+      assert from the lifecycle suite. `browser-export.cjs` is now the only
+      suite that checks it, and the README's export paragraph already says so.
+      Drop the phrase from the lifecycle paragraph so the suite docs match the
+      tests.
+- [ ] Stop pinning full copy strings where the behaviour is identity or
+      qualification. Test review (2) made the same change for startup copy.
+      Two asserts still compare whole strings:
+      - `browser-boundary.cjs` compares `.review strong` to the full string
+        `'Source review (from file, not a viewer approval):'`. AC4 needs the
+        source review to be qualified as author text, not this punctuation.
+        Match the qualifying phrase instead (e.g. `/not a viewer approval/`).
+      - `browser-lifecycle.cjs` (example-restore case) compares `page.title()`
+        to `'Later board · EventStorming'`, which fixes the tab-title format.
+        Assert that the title contains the restored board's title. Better, also
+        assert that it differs from the captured `startupTitle`.

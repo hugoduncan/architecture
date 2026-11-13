@@ -480,3 +480,7 @@ Closed as accepted for current use, not abandoned. Tasks 001–003 are unchanged
   self-check; dropped lifecycle's duplicate pending-read/rejected-candidate
   export asserts (browser-export.cjs is authoritative).
 - 36 model+fixture tests pass; lifecycle, synchronized, export suites pass on Chrome 157 (file://).
+
+## 2026-11-13 — test review (4)
+
+- Added 2 follow-up steps. Model tests (36) and the boundary and lifecycle suites pass on Chrome 157.
