@@ -1,7 +1,7 @@
 # Systura protocol
 
-Persist system development requirements, qualities and decisions (collectively
-called propositions) as selectively retrievable records. This protocol governs
+Persist development requirements, qualities and decisions (propositions) as
+selectively retrievable records. This protocol governs
 recorded propositions; it does not guarantee capture of every development concern,
 semantic relevance, or consistent decisions across sessions.
 
@@ -24,8 +24,8 @@ from current definitions or generated views. Store assessment events using the
 [revision tooling](systura-protocol/revision-tooling.md); history and review outcomes
 are retained records, not disposable caches.
 
-The version policy below governs identity; prototype metadata and ledgers are not
-adopted. No measured maintenance savings or universal requirement satisfaction is claimed.
+The version policy governs identity, not prototype ledgers. No universal satisfaction
+or measured maintenance savings are claimed.
 
 ## Record all Propositions
 
@@ -57,7 +57,7 @@ including all types, entities of interest, and active and archived records.
 An ID must not be reassigned to a different proposition. Restoring the same
 retired proposition under its original ID is permitted.
 
-Proposition titles should describe their content for search.
+Titles should describe content for search.
 
 ## Retiring and Restoring Propositions
 
@@ -146,8 +146,10 @@ require dependency reassessment, reconsideration of every Addresses relationship
 requirement version changes, and automated bookkeeping. These requirements are not
 fully implemented. [Revision and assessment commands](systura-protocol/revision-tooling.md)
 now resolve compact references, identify pending/current versions, retain review
-events, and report dependency currency. [Relation-aware reviews](systura-protocol/relation-aware-reviews.md)
-are selected, not implemented. Semantic validation remains separate.
+events, and report dependency currency and direct Addresses reconsideration through
+[relation-aware reviews](systura-protocol/relation-aware-reviews.md). Dependency check
+remains scoped; retired-source governance blocking, normative-support tracking, and
+abbreviation repair remain unresolved. Semantic validation remains separate.
 
 [Prototype background](systura-protocol/revision-prototype.md) is informative, not
 a source of additional authoring rules. Use the adopted version procedure above,

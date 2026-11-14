@@ -2,17 +2,33 @@
 
 ## Systura protocol and self-description
 
-Task [010](../munera/open/010-systura-relation-aware-review-tooling/design.md) now
-has a design for implementing D16. Its own indexed propositions live under
-`systura/task-010-relation-aware-reviews/`: R11–R16 implementation requirements,
-D17–D20 implementation decisions. They derive from `D16@d493bf3`, not new generic
-protocol obligations. Choices: one typed internal review model; assess gains an
-explicit relation selector defaulting to Depends on; check retains dependency-only
-semantics; a separate report exposes both kinds without a global clean verdict;
-real-Git acceptance fixtures preserve old event bytes. Retired-source governance
-blocking remains unresolved. Design only: plan/steps/implementation record must be
-prepared before execution. The task design is recorded; no runtime changes or
-assessments accompany it.
+Task [010](../munera/open/010-systura-relation-aware-review-tooling/design.md) is
+implemented and verified, recorded with user-authorized commit; open for human
+acceptance. No live judgments were authored. [Acceptance matrix](../munera/open/010-systura-relation-aware-review-tooling/acceptance-matrix.md)
+maps every R11–R16 criterion. 103 unittest cases pass (89 existing + 14 real-Git
+relation-aware cases); 129 relationships validate. All 11 live assessment JSON
+files are byte-identical to the pre-pass SHA-256 manifest.
+
+`scripts/systura_review.py assess` now writes schema 2, with explicit
+`--relation depends-on|addresses` defaulting to depends-on. Schema 1 loads as
+Depends on without modifying bytes or returned objects. Typed predecessor streams
+isolate validity and appropriateness. `check` retains dependency-only fields and
+0/1/2 exits plus `scope: "depends-on"`; all-event integrity/durability guards remain.
+`report` exposes dependencies and direct reconsiderations, current refs, lifecycle,
+tip/uncommitted-tip IDs, typed inactive edges, and unresolved retired-source blocking.
+It has no `clean`, and exits 0 for a valid report even with outstanding needs, 2 on
+errors. Historical inactive report edges include never-assessed assertions from HEAD
+ancestry; check retains its legacy inactive-pair projection. Retention now compares
+raw Git blob hashes (newline normalization must not hide byte mutations).
+
+Both usage representations and D16 implementation status are updated. Older tools
+do not support schema-2 events. Retired-source governance blocking, normative-support
+tracking, abbreviation repair, and semantic validation remain unresolved/outside scope.
+Pre-commit live read-only report: 28 dependencies, 50 reconsiderations, 11 committed
+events; pending D10/D12/D13/D16/R10 includes parent-reviewed implementation-status
+corrections, not new live judgments. Independent runtime review found no actionable issues. Report exit 0 is not clean; dependency check exits 1.
+No universal satisfaction or measured benefit is claimed. Next: human implementation
+review, not further planned runtime work; do not bulk-assess to make reports clean.
 
 [R10](../systura/systura/requirements/R10-identify-decisions-needing-reconsideration.md)
 now requires reconsideration of every explicit Addresses relationship whenever its
@@ -27,7 +43,7 @@ schema 2 adds `relation` while schema 1 remains Depends on without rewriting.
 Addresses uses appropriate/not-appropriate judgments, with review required when
 either endpoint changes. D13 is retired with historical references preserved.
 D4 clarifies Addresses without a grammar change; D10/D12 point to the successor.
-Current commands remain dependency-only: runtime extensions are not implemented.
+Task 010 now implements those runtime extensions; dependency check remains scoped.
 Protocol design: [relation-aware reviews](../systura-protocol/relation-aware-reviews.md).
 Validation: 98 relationships and 14 structural tests pass. Decision/documentation
 changes record the selected design; no assessments were written or migrated.
@@ -76,11 +92,12 @@ require replacements. Git retains prior states; uncommitted changes are pending.
 D8's fields remain unchanged. Document authority remains selected by D10.
 
 Retired [D13](../systura/systura/decisions/archived/D13-provide-git-backed-assessment-tooling.md)
-records the dependency-only baseline still implemented by production tooling in `scripts/systura_review.py` plus version/assessment
-modules. Read [usage](../systura-protocol/revision-tooling.md) or its independently
+records the historical dependency-only baseline, now extended by D16/task 010 in
+`scripts/systura_review.py` plus version/assessment modules. Read [usage](../systura-protocol/revision-tooling.md) or its independently
 complete [development copy](../systura/systura/revision-tooling.md). Commands:
 `current ID`, `resolve ID@prefix [--content]`, `assess SOURCE@prefix TARGET@prefix
---outcome valid|invalid --note ...`, `history`, and `check`; optional `--root` precedes
+--relation depends-on|addresses --outcome VALUE --note ...`, `history`, `check`,
+and `report`; optional `--root` precedes
 subcommand. JSON output; check exits 0 clean, 1 outstanding/pending, 2 errors.
 
 Current versions use first-parent state transitions, including paths/lifecycle;

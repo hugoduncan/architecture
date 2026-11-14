@@ -102,7 +102,7 @@ lifecycle obligations, restated above. D8's minimum fields remain applicable.
 Keep assessment evidence outside assessed definitions to avoid review-only version
 churn. [D16](D16-provide-relation-aware-review-tooling.md) supersedes D13, retaining
 its implemented Git resolution and dependency assessments while selecting separate
-Addresses reviews, not yet implemented. Version identity is unchanged. No
+Addresses reviews implemented by task 010. Version identity is unchanged. No
 full R6/R7/R8 satisfaction or measured cost reduction is claimed. Current relationship
 link grammar remains unchanged, so navigation metadata duplication remains a gap.
 See the self-description's [Git version procedure](../working-with-versions.md).

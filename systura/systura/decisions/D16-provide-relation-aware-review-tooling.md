@@ -104,10 +104,10 @@ relationships, normative-support tracking, and evidence monitoring remain outsid
 D14 separately supplies bounded navigation maintenance. Conservative version checks
 can increase review work; no measured maintenance saving is claimed.
 
-This decision selects the design, not a completed implementation. Current commands
-still implement schema-1 dependency-only behavior. Schema-2 writing/loading, Addresses
-reviews, and separated reports require implementation and tests before use. Existing
-commands and their scoped exit status remain documented in [usage](../revision-tooling.md).
+Task 010 implements schema-2 writing/loading with schema-1 read compatibility,
+Addresses reviews, and separate reports, verified with real-Git acceptance fixtures.
+Dependency check remains scoped; no combined governance verdict is implemented.
+Commands, durability limits, and exit status are documented in [usage](../revision-tooling.md).
 
 ## Relationships
 

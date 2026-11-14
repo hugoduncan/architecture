@@ -1,8 +1,8 @@
 # D13 Provide Git-backed Assessment Tooling
 
 Retired: replaced by [D16](../D16-provide-relation-aware-review-tooling.md).
-This records the dependency-only design still implemented by current commands;
-D16 selects the relation-aware successor, whose tooling changes remain pending.
+This records the historical dependency-only design. D16 selects the relation-aware
+successor implemented by task 010; existing schema-1 evidence remains unchanged.
 
 ## Subject
 

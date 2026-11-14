@@ -37,8 +37,8 @@ the same endpoints are allowed. No inverse or transitive edges are inferred.
 Addresses also identifies decisions needing reconsideration when the requirement
 changes; no Depends on assertion is needed. Its meaning remains intended contribution,
 not validity dependence or satisfaction. The [relation-aware review design](relation-aware-reviews.md)
-keeps the two review kinds separate. Current commands implement Depends on reviews
-only; an Addresses declaration is not a completed review.
+keeps the two review kinds separate. Current commands implement both; an Addresses
+declaration is not a completed review. The check command remains dependency-only.
 
 ## Versioned assessment references
 

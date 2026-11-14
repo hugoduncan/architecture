@@ -54,10 +54,11 @@ judgment remains explicit.
 
 ## Implementation boundary
 
-The current revision/assessment commands assess Depends on relationships only.
-They do not implement this requirement; a clean dependency check does not establish
-that Addresses relationships have been reviewed. [D16](../decisions/D16-provide-relation-aware-review-tooling.md) now selects
-the review design; its tooling extensions remain unimplemented.
+The [review commands](../revision-tooling.md) implement D16's relation-aware design,
+including Addresses judgments and direct reconsideration reports. A clean dependency
+check still does not establish that Addresses relationships have been reviewed.
+Task 010 records bounded acceptance evidence, not universal satisfaction or semantic
+truth; retired-source governance blocking remains unresolved.
 
 ## Relationships
 

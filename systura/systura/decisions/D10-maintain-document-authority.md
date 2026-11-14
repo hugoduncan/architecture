@@ -55,7 +55,7 @@ At selection, revision identity and persistence were open.
 Git-retained versions for requirement changes and Unknown resolution. Assessment
 storage and automated dependency review detection were supplied by D13.
 [D16](D16-provide-relation-aware-review-tooling.md) selects relation-aware reviews;
-its extensions remain unimplemented. D14 supplies bounded navigation maintenance.
+task 010 implements its extensions. D14 supplies bounded navigation maintenance.
 Selecting authority alone does not remove path/title/index coupling. Assess
 maintenance and retrieval performance before claiming improvements. Revisit this
 choice only with evidence that another authority model warrants its migration and

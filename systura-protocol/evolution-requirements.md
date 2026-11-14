@@ -51,7 +51,7 @@ For B depending on A and C depending on B:
 
 Every explicit Addresses relationship requires reconsideration after its requirement
 acquires a new version. See [the complete requirement and acceptance cases](evolution-requirements/decision-reconsideration.md).
-Current dependency assessment tooling does not implement these reviews.
+Relation-aware tooling implements these reviews; dependency-only check remains separate.
 
 ## Minimize mechanical maintenance
 

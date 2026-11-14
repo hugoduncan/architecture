@@ -40,7 +40,7 @@ methods are defined; benefits remain unmeasured unless evidence states otherwise
 [R10](systura/requirements/R10-identify-decisions-needing-reconsideration.md)
 requires reconsideration of every explicit Addresses relationship after a new
 requirement version, retaining reviewed endpoint versions and outcomes. No Depends
-on assertion is needed. Current assessment tooling does not implement these reviews;
+on assertion is needed. Task 010 implements these reviews and their direct reports;
 whether retired decisions' reviews block a current-governance check remains open.
 
 [R6](systura/requirements/R6-detect-outdated-information.md) requires detectable
@@ -66,14 +66,15 @@ currency validation.
 [R8](systura/requirements/R8-keep-references-compact.md) requires compact references
 without redundant metadata. D12 selects `<ID>@<commit-prefix>`, resolved to a full
 SHA internally, with paths derived from indexes at that commit. Missing or ambiguous
-references fail explicitly; full SHAs remain permitted. Existing commands supply resolution and dependency assessment.
+references fail explicitly; full SHAs remain permitted. Commands supply resolution and typed reviews.
 
 [D16](systura/decisions/D16-provide-relation-aware-review-tooling.md) replaces D13
 with relation-aware review streams and distinct dependency-validity and requirement-
 appropriateness judgments. It preserves first-parent versions and immutable history;
 schema-1 events remain dependency reviews without rewriting. Schema-2 and Addresses
-support are selected but unimplemented. The [current commands](systura/revision-tooling.md)
-still assess Depends on only; retired-source blocking policy remains open.
+support are implemented with real-Git tests. The [commands](systura/revision-tooling.md)
+provide a separate relation-aware report; check remains dependency-only and
+retired-source governance blocking policy remains open.
 
 [D14](systura/decisions/D14-automate-navigation-and-index-maintenance.md) provides
 [preview-first maintenance](systura/navigation-maintenance.md) for definition titles,

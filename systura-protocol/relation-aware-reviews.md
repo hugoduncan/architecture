@@ -1,6 +1,6 @@
 # Relation-aware review design
 
-Selected design; not yet implemented by the current revision commands.
+Selected design, implemented by the revision commands with real-Git acceptance tests.
 
 Use one review mechanism with distinct relationship kinds. Depends on asks whether
 the source remains valid/applicable under its target; Addresses asks whether a
@@ -78,9 +78,10 @@ Their reviews must remain visible; do not silently exclude or declare them block
 
 ## Implementation boundary
 
-Current commands retain schema-1 dependency-only behavior. Do not submit schema-2
-events to them. Relation-aware writing/loading, Addresses reviews, and separated
-reports require implementation and tests. See [current usage](revision-tooling.md).
+Current commands write schema 2, read schema 1 unchanged, and support Addresses
+reviews plus a separate report without a combined clean verdict. Older tools do
+not support schema-2 events. See [usage](revision-tooling.md) for invocation,
+status vocabulary, durability, and dependency-only check exits.
 Git and Python 3.10+ remain required, without a database or additional packages.
 Stable-worktree and cooperating-writer limits remain. Discarded ancestry, reviewer
 authentication, undeclared relationships, normative-support tracking, and evidence

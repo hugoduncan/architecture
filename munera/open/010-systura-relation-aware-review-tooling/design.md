@@ -16,9 +16,8 @@ requires reconsideration for every Addresses edge. D12's Git version policy and
 D10's document authority remain unchanged. D13 is historical, not the governing
 choice for this implementation.
 
-The existing commands resolve versions, retain schema-1 events, and report Depends
-on currency. They do not implement Addresses reviews. Current baseline commands and
-limits are documented in [usage](../../../systura/systura/revision-tooling.md).
+The pre-task commands resolved versions, retained schema-1 events, and reported
+Depends on currency only. Implemented commands and limits are documented in [usage](../../../systura/systura/revision-tooling.md).
 Production boundaries are catalog/version resolution, authored relationship parsing,
 immutable event persistence, review derivation, and the JSON command interface.
 
@@ -92,6 +91,7 @@ legacy check consumers. R11–R16 and D17–D20 specify their acceptance boundar
 Performance follows existing Git-history costs; this task introduces no performance
 target or new service.
 
-Design only. Before execution, prepare plan.md and steps.md and initialize an
-append-only implementation.md in this task directory. No runtime changes or
-implementation evidence are claimed by this design.
+Implementation and verification are complete for this scope; the task remains open
+for human review. See [acceptance evidence](acceptance-matrix.md),
+[steps](steps.md), and the append-only [implementation record](implementation.md).
+No live judgments were authored and no commits or task closure were performed.

@@ -1,4 +1,4 @@
-"""Immutable assessment events and derived dependency currency."""
+"""Immutable typed review events and relation-specific currency."""
 
 from contextlib import contextmanager
 from datetime import datetime, timezone
@@ -9,9 +9,25 @@ import tempfile
 import uuid
 
 try:
-    from .systura_versions import dependencies
+    from .systura_versions import authored_relations
 except ImportError:
-    from systura_versions import dependencies
+    from systura_versions import authored_relations
+
+
+RELATIONS = {
+    'depends-on': {'outcomes': ('valid', 'invalid'), 'changed': 'needs-review'},
+    'addresses': {'outcomes': ('appropriate', 'not-appropriate'), 'changed': 'needs-reconsideration'},
+}
+
+
+def relation(event):
+    """Interpret legacy events without mutating their original objects."""
+    return 'depends-on' if event['schema'] == 1 else event['relation']
+
+
+def stream(event):
+    source, target = pair(event)
+    return source, relation(event), target
 
 
 def committed_evidence(repo):
@@ -49,8 +65,13 @@ def load(repo):
             raise ValueError('assessment files cannot be symlinks')
         event = json.loads(path.read_text(encoding='utf-8'))
         required = {'schema', 'id', 'source', 'target', 'outcome', 'note', 'created', 'supersedes'}
-        if (not isinstance(event, dict) or set(event) != required or event['schema'] != 1
-                or event['id'] != path.stem or event['outcome'] not in ('valid', 'invalid')
+        if isinstance(event, dict) and event.get('schema') == 2:
+            required.add('relation')
+        if (not isinstance(event, dict) or set(event) != required
+                or type(event['schema']) is not int or event['schema'] not in (1, 2)
+                or not isinstance(relation(event), str) or relation(event) not in RELATIONS
+                or event['id'] != path.stem
+                or event['outcome'] not in RELATIONS[relation(event)]['outcomes']
                 or not isinstance(event['note'], str) or not event['note'].strip()
                 or not isinstance(event['created'], str)
                 or not isinstance(event['supersedes'], list)
@@ -67,16 +88,16 @@ def load(repo):
                 raise ValueError(f'assessment canonical identity mismatch: {path}')
         source = event['source']['ref'].rpartition('@')[0]
         target = event['target']['ref'].rpartition('@')[0]
-        if (source, target) not in dependencies(repo.catalog(event['source']['commit'])):
-            raise ValueError(f'assessment source did not declare dependency: {path}')
+        if (source, relation(event), target) not in authored_relations(repo.catalog(event['source']['commit'])):
+            raise ValueError(f'assessment source did not declare relation: {path}')
         events[event['id']] = event
     for name, blob in committed_evidence(repo).items():
         path = repo.root / name
-        if not path.is_file() or path.read_text(encoding='utf-8') != repo.git('cat-file', 'blob', blob):
+        if not path.is_file() or repo.git('hash-object', '--no-filters', str(path)).strip() != blob:
             raise ValueError(f'immutable committed assessment changed or deleted: {name}')
     for ident, event in events.items():
         for predecessor in event['supersedes']:
-            if predecessor not in events or pair(events[predecessor]) != pair(event):
+            if predecessor not in events or stream(events[predecessor]) != stream(event):
                 raise ValueError(f'{ident}: missing or different-edge predecessor')
     for ident, event in events.items():
         visited, stack = set(), list(event['supersedes'])
@@ -95,7 +116,7 @@ def pair(event):
 
 
 def tips(events, edge):
-    selected = {ident: event for ident, event in events.items() if pair(event) == edge}
+    selected = {ident: event for ident, event in events.items() if stream(event) == edge}
     superseded = {ident for event in selected.values() for ident in event['supersedes']}
     return sorted(set(selected) - superseded)
 
@@ -117,25 +138,27 @@ def locked(directory):
         lock.unlink()
 
 
-def record(repo, source_ref, target_ref, outcome, note):
-    if outcome not in ('valid', 'invalid') or not note.strip():
-        raise ValueError('assessment requires valid/invalid outcome and a nonempty note')
+def record(repo, source_ref, target_ref, outcome, note, relation='depends-on'):
+    if (not isinstance(relation, str) or relation not in RELATIONS
+            or outcome not in RELATIONS[relation]['outcomes']
+            or not isinstance(note, str) or not note.strip()):
+        raise ValueError('assessment requires a supported relation, compatible outcome and a nonempty note')
     directory = repo.root / 'systura' / 'assessments'
     with locked(directory):
         events = load(repo)
         committed, working, pending = repo.states()
-        dependencies(working)  # fail closed on malformed current relationships
+        authored_relations(working)  # fail closed on malformed current relationships
         source, target = repo.resolve(source_ref), repo.resolve(target_ref)
-        edge = (source['id'], target['id'])
+        edge = (source['id'], relation, target['id'])
         for endpoint in (source, target):
             ident = endpoint['id']
             if ident in pending or ident not in committed:
                 raise ValueError(f'{ident}: pending definition/index changes cannot be assessed')
             if repo.version(ident) != endpoint['commit']:
                 raise ValueError(f'{ident}: assessment requires its current committed version')
-        if edge not in dependencies(committed):
-            raise ValueError('source does not currently declare this dependency')
-        event = {'schema': 1, 'id': uuid.uuid4().hex,
+        if edge not in authored_relations(committed):
+            raise ValueError('source does not currently declare this relation')
+        event = {'schema': 2, 'relation': relation, 'id': uuid.uuid4().hex,
                  'source': {'ref': source['reference'], 'commit': source['commit']},
                  'target': {'ref': target['reference'], 'commit': target['commit']},
                  'outcome': outcome, 'note': note,
@@ -144,49 +167,49 @@ def record(repo, source_ref, target_ref, outcome, note):
         # Detect concurrent Git commits and endpoint edits before publishing.
         if repo.git('rev-parse', 'HEAD').strip() != repo.head or repo.states() != (committed, working, pending):
             raise ValueError('repository changed during assessment; retry')
-        temporary = None
-        try:
-            with tempfile.NamedTemporaryFile(mode='w', encoding='utf-8', dir=directory, delete=False) as stream:
-                temporary = Path(stream.name)
-                json.dump(event, stream, indent=2, sort_keys=True)
-                stream.write('\n')
-                stream.flush()
-                os.fsync(stream.fileno())
-            # Hard-link publication is atomic and refuses to overwrite an existing event.
-            os.link(temporary, directory / (event['id'] + '.json'))
-        finally:
-            if temporary is not None:
-                temporary.unlink(missing_ok=True)
+        publish(directory, event)
     return event
 
 
-def report(repo):
-    events = load(repo)
-    committed, working, pending = repo.states()
-    edges = dependencies(working)
-    committed_edges = dependencies(committed)
-    versions = {ident: repo.version(ident) for ident in committed}
-    reverse = {ident: [] for ident in working}
-    results = []
-    for source, target in edges:
-        reverse[target].append(source)
-        leaves = tips(events, (source, target))
-        status = 'unassessed'
-        if source in pending or target in pending:
-            status = 'pending'
-        elif len(leaves) > 1:
-            status = 'conflicting-assessments'
-        elif leaves:
-            event = events[leaves[0]]
-            if (event['source']['commit'] != versions.get(source)
-                    or event['target']['commit'] != versions.get(target)):
-                status = 'needs-review'
-            else:
-                status = 'reviewed' if event['outcome'] == 'valid' else 'invalid'
-        results.append({'source': source, 'target': target, 'status': status,
-                        'source_status': working[source]['status'], 'target_status': working[target]['status'],
-                        'assessments': leaves, 'affected_paths': []})
+def publish(directory, event):
+    """Publish complete event bytes atomically; the caller owns the writer lock."""
+    temporary = None
+    try:
+        with tempfile.NamedTemporaryFile(mode='w', encoding='utf-8', dir=directory, delete=False) as stream:
+            temporary = Path(stream.name)
+            json.dump(event, stream, indent=2, sort_keys=True)
+            stream.write('\n')
+            stream.flush()
+            os.fsync(stream.fileno())
+        # Hard-link publication is atomic and refuses to overwrite an existing event.
+        os.link(temporary, directory / (event['id'] + '.json'))
+    finally:
+        if temporary is not None:
+            temporary.unlink(missing_ok=True)
+
+
+def review_status(events, leaves, source, target, relation, versions, pending):
+    if source in pending or target in pending:
+        return 'pending'
+    if len(leaves) > 1:
+        return 'conflicting-assessments'
+    if not leaves:
+        return 'unassessed'
+    event = events[leaves[0]]
+    if (event['source']['commit'] != versions.get(source)
+            or event['target']['commit'] != versions.get(target)):
+        return RELATIONS[relation]['changed']
+    affirmative, adverse = RELATIONS[relation]['outcomes']
+    return 'reviewed' if event['outcome'] == affirmative else adverse
+
+
+def affected_paths(results):
+    """Attach cycle-safe dependency paths; Addresses never enters this graph."""
+    reverse = {}
     for item in results:
+        reverse.setdefault(item['target'], []).append(item['source'])
+    for item in results:
+        item['affected_paths'] = []
         if item['status'] == 'reviewed':
             continue
         path = [item['source'], item['target']]
@@ -194,19 +217,63 @@ def report(repo):
         queue = [path]
         while queue:
             path = queue.pop(0)
-            for source in sorted(reverse[path[0]]):
+            for source in sorted(reverse.get(path[0], [])):
                 if source not in path:
                     extended = [source] + path
                     item['affected_paths'].append(extended)
                     queue.append(extended)
-    historical_edges = {pair(event) for event in events.values()}
-    inactive = sorted((historical_edges | set(committed_edges)) - set(edges))
+
+
+def derive(repo):
+    events = load(repo)
+    committed, working, pending = repo.states()
+    edges = [edge for edge in authored_relations(working) if edge[1] in RELATIONS]
+    committed_edges = {edge for edge in authored_relations(committed) if edge[1] in RELATIONS}
+    versions = {ident: repo.version(ident) for ident in committed}
+    references = {ident: repo.compact(ident, commit) for ident, commit in versions.items()}
     committed_ids = {Path(name).stem for name in committed_evidence(repo)}
+    results = {kind: [] for kind in RELATIONS}
+    for source, kind, target in edges:
+        leaves = tips(events, (source, kind, target))
+        results[kind].append({
+            'source': source, 'relation': kind, 'target': target,
+            'status': review_status(events, leaves, source, target, kind, versions, pending),
+            'source_status': working[source]['status'], 'target_status': working[target]['status'],
+            'source_ref': references.get(source), 'target_ref': references.get(target),
+            'assessments': leaves,
+            'uncommitted_assessments': [ident for ident in leaves if ident not in committed_ids],
+        })
+    affected_paths(results['depends-on'])
     evidence_pending = set(events) != committed_ids or bool(
         repo.git('status', '--porcelain', '--untracked-files=all', '--', 'systura/assessments').strip())
-    return {'head': repo.head, 'pending': pending, 'assessment_changes_pending': evidence_pending,
-            'dependencies': results,
-            'inactive_assessed_or_committed_edges': [list(edge) for edge in inactive],
-            'clean': not pending and not evidence_pending
-            and all(item['status'] == 'reviewed' for item in results),
-            'assessment_count': len(events)}
+    common = {'head': repo.head, 'pending': pending, 'assessment_changes_pending': evidence_pending,
+              'assessment_count': len(events)}
+    historical_edges = {stream(event) for event in events.values()}
+    return common, results, set(edges), committed_edges | historical_edges
+
+
+def report(repo):
+    """Legacy dependency-only check projection (all-event integrity still applies)."""
+    common, results, edges, known = derive(repo)
+    dependencies = [{key: value for key, value in item.items()
+                     if key not in ('relation', 'source_ref', 'target_ref', 'uncommitted_assessments')}
+                    for item in results['depends-on']]
+    inactive = sorted((source, target) for source, kind, target in known - edges if kind == 'depends-on')
+    return dict(common, scope='depends-on', dependencies=dependencies,
+                inactive_assessed_or_committed_edges=[list(edge) for edge in inactive],
+                clean=not common['pending'] and not common['assessment_changes_pending']
+                and all(item['status'] == 'reviewed' for item in dependencies))
+
+
+def relation_report(repo):
+    """Observe both relations without deciding a combined governance verdict."""
+    common, results, edges, known = derive(repo)
+    # Include removed, never-assessed assertions from retained HEAD ancestry too.
+    for commit in repo.git('rev-list', repo.head).splitlines():
+        known.update(edge for edge in authored_relations(repo.catalog(commit)) if edge[1] in RELATIONS)
+    inactive = sorted(known - edges)
+    return dict(common, scope='relation-aware-reviews', dependencies=results['depends-on'],
+                reconsiderations=results['addresses'],
+                inactive_dependencies=[list(edge) for edge in inactive if edge[1] == 'depends-on'],
+                inactive_reconsiderations=[list(edge) for edge in inactive if edge[1] == 'addresses'],
+                retired_source_governance_blocking='unresolved')

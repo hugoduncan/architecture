@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Resolve Git versions and record/report dependency assessments (JSON output)."""
+"""Resolve Git versions and record/report typed reviews (JSON output)."""
 
 import argparse
 import json
@@ -26,10 +26,12 @@ def main():
     assess = commands.add_parser('assess')
     assess.add_argument('source')
     assess.add_argument('target')
-    assess.add_argument('--outcome', choices=['valid', 'invalid'], required=True)
+    assess.add_argument('--relation', default='depends-on', help='depends-on (default) or addresses')
+    assess.add_argument('--outcome', required=True)
     assess.add_argument('--note', required=True)
     commands.add_parser('history')
     commands.add_parser('check')
+    commands.add_parser('report')
     args = parser.parse_args()
     try:
         repo = Repository(args.root)
@@ -42,9 +44,11 @@ def main():
             result = repo.current(args.id)
             result.pop('body')
         elif args.operation == 'assess':
-            result = assessments.record(repo, args.source, args.target, args.outcome, args.note)
+            result = assessments.record(repo, args.source, args.target, args.outcome, args.note, args.relation)
         elif args.operation == 'history':
             result = assessments.load(repo)
+        elif args.operation == 'report':
+            result = assessments.relation_report(repo)
         else:
             result = assessments.report(repo)
             exit_code = 0 if result['clean'] else 1

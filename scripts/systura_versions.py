@@ -53,7 +53,7 @@ def parse_catalog(paths, read):
     return records
 
 
-def dependencies(records):
+def authored_relations(records):
     """Read validated authored edges, not a possibly stale derived index."""
     edges = set()
     for source, record in records.items():
@@ -71,7 +71,12 @@ def dependencies(records):
             if edge in edges:
                 raise ValueError(f'{where}: duplicate relationship')
             edges.add(edge)
-    return sorted((s, t) for s, relation, t in edges if relation == 'depends-on')
+    return sorted(edges)
+
+
+def dependencies(records):
+    """Compatibility projection of validated authored dependency pairs."""
+    return [(s, t) for s, relation, t in authored_relations(records) if relation == 'depends-on']
 
 
 class Repository:
