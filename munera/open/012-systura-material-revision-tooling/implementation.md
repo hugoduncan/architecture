@@ -653,3 +653,7 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
 - `authoring.pin_proposal`/`revision_proposal` use `capture.pending(catalogs)` (init keeps its
   proposal-based pending).
 - Suite: `python3 -m unittest discover -s tests -p 'test_systura_*.py'` → 221 OK, 85s.
+
+## 2026-11-14 — Implementation review 9
+
+- Added 2 R9 steps; suite 221 OK (83s) at `e3429b6`.
