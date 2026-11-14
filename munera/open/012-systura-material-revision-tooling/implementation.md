@@ -525,3 +525,13 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
 ## 2026-11-14 — Implementation review 2
 
 - Added 2 R2 steps; suite 213 OK (78s) at `7fa854c`.
+
+## 2026-11-14 — R2 review follow-ups
+
+- addressed 2 R2 review steps.
+- `publish.bound_request(..., expected, writes=, navigation=, allocations=, conflicts=)` is the single
+  recapture → exact-bytes `capture-race` → request helper; authoring wrapper removed; maintenance uses
+  it with `navigation=sorted(files)` (compare now bidirectional: recaptured files ≡ first capture).
+- README: "Implementation review and human acceptance are pending".
+- Suite: `python3 -m unittest discover -s tests -p 'test_systura_*.py'` → 213 OK, 75s. Actual repo:
+  `systura_maintain.py reindex --non-material` preview exit 0, changed [], tree unchanged.

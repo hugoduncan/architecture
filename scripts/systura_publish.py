@@ -209,6 +209,17 @@ def request(root, operation, manifest, before, after):
             "capture": manifest, "proposal": proposal(before, after)}
 
 
+def bound_request(root, head, operation, expected, before, after, writes=(), navigation=(),
+                  allocations=(), conflicts=()):
+    """Recapture the complete manifest, require exactly the first capture's
+    path->bytes EXPECTED (else `capture-race`) and return the caller-carried request."""
+    manifest, recaptured = capture(root, head, writes=writes, navigation=navigation,
+                                   allocations=allocations, conflicts=conflicts)
+    if recaptured.files != dict(expected):
+        raise error("capture-race", "working tree changed during capture; re-run")
+    return request(root, operation, manifest, before, after)
+
+
 def diffs(before, after):
     def lines(path, data):
         return [] if data is None else data.decode("utf-8").splitlines(keepends=True)

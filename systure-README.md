@@ -53,7 +53,7 @@ The Python 3.10+ tools (stdlib and Git only) read and write the current format:
 kinds including acyclic Refines, retained numbered history, and direct freshness
 (`pending`/`unassessed`/`stale`/`fresh`; never approval). Every write is an explicit
 preview then token-bound apply through one lock and recovery journal. Implementation
-review is complete; human acceptance is pending. See the
+review and human acceptance are pending. See the
 [command documentation](systura/systura/revision-tooling.md) and the
 [adoption status](systura/baseline-adoption/INDEX.md).
 

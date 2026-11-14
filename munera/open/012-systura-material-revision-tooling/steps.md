@@ -218,8 +218,8 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
 
 ## R2 — Second implementation review follow-ups
 
-- [ ] `maintain.proposal` still hand-rolls capture → `publish.capture` → one-directional
+- [x] `maintain.proposal` still hand-rolls capture → `publish.capture` → one-directional
       `capture-race` compare instead of the shared `authoring.bound_request` (R1 helper);
       generalise the helper (e.g. `navigation=`) and use it, or move it to `publish`.
-- [ ] `systure-README.md` says "Implementation review is complete" while S7's review step
+- [x] `systure-README.md` says "Implementation review is complete" while S7's review step
       is unchecked; make the wording true at the time it is committed.

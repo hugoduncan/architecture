@@ -53,16 +53,6 @@ def capture_inputs(root, head, known, parse_working=True):
     return working, catalogs
 
 
-def bound_request(root, head, operation, working, before, after, writes, allocations, known):
-    """Recapture the complete manifest, require the first capture's exact working
-    bytes (else `capture-race`) and return the caller-carried request."""
-    manifest, recaptured = publish.capture(root, head, writes=writes, allocations=allocations,
-                                           conflicts=known.entries)
-    if recaptured.files != working.files:
-        raise catalog.CatalogError("capture-race", "working catalog changed during capture; re-run")
-    return publish.request(root, operation, manifest, before, after)
-
-
 def pinned_line(edge, revision):
     return f"- {LABEL[edge.kind]}: [{edge.target}@{revision} — {edge.title}]({edge.link})"
 
@@ -148,7 +138,9 @@ def pin_proposal(root, head, arguments, paths):
     after = {edge.path: proposed[edge.path]}
     allocations = [allocation(i, retained, catalogs) for i in sorted({source, target})]
     operation = {"name": "preview-pin", "arguments": arguments, "conflicts": paths}
-    request = bound_request(root, head, operation, working, before, after, (edge.path,), allocations, known)
+    request = publish.bound_request(root, head, operation, working.files, before, after,
+                                    writes=(edge.path,), allocations=allocations,
+                                    conflicts=known.entries)
     pending = catalog.pending(catalogs["head"], catalogs["index"], selected)
     return request, before, after, proposal, pending
 
@@ -240,8 +232,10 @@ def revision_proposal(root, head, arguments, paths):
     before = {record.path: working.files[record.path]} if changed else {}
     after = {record.path: proposed[record.path]} if changed else {}
     operation = {"name": "preview-revision", "arguments": arguments, "conflicts": paths}
-    request = bound_request(root, head, operation, working, before, after, (record.path,),
-                            [allocation(ident, retained, catalogs)], known)
+    request = publish.bound_request(root, head, operation, working.files, before, after,
+                                    writes=(record.path,),
+                                    allocations=[allocation(ident, retained, catalogs)],
+                                    conflicts=known.entries)
     pending = catalog.pending(catalogs["head"], catalogs["index"], catalogs["working"])
     return request, before, after, proposal, pending
 
@@ -308,7 +302,9 @@ def init_proposal(root, head, arguments, paths):
     after = {p: proposed[p] for p in changed}
     writes = (path, f"systura/{catalog.definition_location(path)[1]}-index.tsv", catalog.RELATIONSHIP_INDEX)
     operation = {"name": "preview-init-marker", "arguments": arguments, "conflicts": paths}
-    request = bound_request(root, head, operation, working, before, after, writes,
-                            [allocation(ident, retained, catalogs)], known)
+    request = publish.bound_request(root, head, operation, working.files, before, after,
+                                    writes=writes,
+                                    allocations=[allocation(ident, retained, catalogs)],
+                                    conflicts=known.entries)
     pending = catalog.pending(catalogs["head"], catalogs["index"], proposal)
     return request, before, after, proposal, pending

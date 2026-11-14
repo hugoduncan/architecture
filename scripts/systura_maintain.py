@@ -306,13 +306,11 @@ def proposal(root, head, operation):
     after = plan(files, name, arguments.get('id'), arguments.get('title'), arguments.get('path'), revision)
     changed = sorted(n for n in files.keys() | after.keys() if files.get(n) != after.get(n))
     block_conflicts(name, arguments.get('id'), files, after, changed, known)
-    manifest, working = publish.capture(root, head, writes=changed, navigation=sorted(files),
-                                        allocations=allocations, conflicts=known.entries)
-    if any(working.files.get(n) != data for n, data in files.items()):
-        raise catalog.CatalogError('capture-race', 'working tree changed during capture; re-run')
     before = {n: files.get(n) for n in changed}
     proposed = {n: after.get(n) for n in changed}
-    request = publish.request(root, operation, manifest, before, proposed)
+    request = publish.bound_request(root, head, operation, files, before, proposed, writes=changed,
+                                    navigation=sorted(files), allocations=allocations,
+                                    conflicts=known.entries)
     if preview_pending is None:
         selected = catalogs_for(root, head, after)
         preview_pending = catalog.pending(selected['head'], selected['index'], selected['working'])
