@@ -74,9 +74,10 @@ class Repo:
         self.git("commit", "-q", "--allow-empty", "-m", message)
         return self.git("rev-parse", "HEAD")
 
-    def cli(self, *args, code=0):
+    def cli(self, *args, code=0, env=None):
         result = subprocess.run([sys.executable, str(SCRIPT), "--root", str(self.root), *args],
-                                capture_output=True, text=True, cwd=self.root.parent)
+                                capture_output=True, text=True, cwd=self.root.parent,
+                                env=None if env is None else {**os.environ, **env})
         payload = json.loads(result.stdout)
         if result.returncode != code:
             raise AssertionError(f"exit {result.returncode}: {result.stdout}{result.stderr}")
@@ -378,6 +379,45 @@ class ActualRepositoryTests(unittest.TestCase):
         self.assertEqual(0, result.returncode, result.stdout)
         self.assertTrue(payload["occurrences"])
         self.assertTrue(all(o["revision"] == 1 for o in payload["occurrences"]))
+
+
+
+class RetainedCaptureRaceTests(Fixture):
+    """retained_capture_races: movement during lookup fails before any occurrence is returned."""
+
+    RACES = {"retained-ref-created": "git branch side",
+             "symbolic-head-target": "git branch other && git symbolic-ref HEAD refs/heads/other",
+             "grafts-configured": "git rev-parse HEAD > .git/info/grafts",
+             "conflict-bytes": "printf ' ' >> ../conflicts.json",
+             "working-byte-edit": "echo more >> systura/ex/requirements/R2-record.md",
+             "working-addition": "echo '# R3 New' > systura/ex/requirements/R3-record.md"}
+
+    def test_retained_capture_races(self):
+        self.repo.commit("one", numbered(R1=1, R2=1))
+        conflicts = self.repo.root.parent / "conflicts.json"
+        conflicts.write_text('{"format": "systura-conflicts/1", "conflicts": []}')
+        hook = self.repo.root.parent / "hook.sh"
+        for name, script in self.RACES.items():
+            for command in (("resolve", "R1@1"), ("history", "R1")):
+                with self.subTest(race=name, command=command[0]):
+                    hook.write_text("#!/bin/sh\nset -e\n" + script + "\n")
+                    hook.chmod(0o755)
+                    state = self.repo.git("rev-parse", "HEAD")
+                    payload = self.repo.cli("--known-conflict", str(conflicts), *command, code=2,
+                                            env={"SYSTURA_CAPTURE_HOOK": str(hook)})
+                    self.assertEqual("capture-race", payload["error"]["code"])
+                    self.assertNotIn("occurrences", payload)
+                    self.reset(state, conflicts)
+
+    def reset(self, head, conflicts):
+        self.repo.git("symbolic-ref", "HEAD", "refs/heads/main")
+        for branch in ("side", "other"):
+            self.repo.git("branch", "-D", branch, check=False)
+        (self.repo.root / ".git/info/grafts").unlink(missing_ok=True)
+        conflicts.write_text('{"format": "systura-conflicts/1", "conflicts": []}')
+        self.repo.git("reset", "-q", "--hard", head)
+        self.repo.git("clean", "-qfd")
+        self.assertEqual([], self.repo.cli("--known-conflict", str(conflicts), "history", "R1")["pending"])
 
 
 if __name__ == "__main__":

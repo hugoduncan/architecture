@@ -62,6 +62,8 @@ class Snapshot:
     files: dict
     symlinks: frozenset = frozenset()
     commit: str | None = None
+    # Working only: lstat/listing observations for capture rechecks (not identity).
+    inventory: tuple = field(default=(), compare=False)
 
 
 @dataclass(frozen=True)
@@ -563,45 +565,86 @@ def index_snapshot(root):
     return Snapshot("index", files, symlinks)
 
 
+def _observed(info):
+    return (stat.S_IFMT(info.st_mode), stat.S_IMODE(info.st_mode), info.st_dev, info.st_ino,
+            info.st_size, info.st_mtime_ns, info.st_ctime_ns)
+
+
 def working_snapshot(root):
-    """Capture fixed indexes, indexed paths and all canonical definition locations."""
+    """Capture fixed indexes, indexed paths and all canonical definition locations.
+
+    Every file is read between two identical lstat observations; the returned
+    `inventory` records file/absence/directory observations and sorted
+    directory listings so a later capture can detect file-set, inode, metadata
+    and (with exact bytes) content movement.
+    """
     root = Path(root)
-    files, symlinks = {}, set()
+    files, symlinks, inventory = {}, set(), []
+
+    def race(path):
+        return CatalogError("capture-race", f"{path}: changed while being read; re-run",
+                            location=path, input_state="working")
 
     def capture(path):
         full = root / path
-        try:
-            info = os.lstat(full)
-        except FileNotFoundError:
-            return
         for parent in Path(path).parents:
             if parent != Path(".") and os.path.islink(root / parent):
                 raise CatalogError("invalid-catalog", f"{parent}: symlinked directory",
                                    location=parent.as_posix(), input_state="working")
+        try:
+            info = os.lstat(full)
+        except (FileNotFoundError, NotADirectoryError):
+            inventory.append(("absent", path))
+            return
         if stat.S_ISLNK(info.st_mode):
             symlinks.add(path)
         elif stat.S_ISREG(info.st_mode):
-            files[path] = full.read_bytes()
+            try:
+                files[path] = full.read_bytes()
+                after = os.lstat(full)
+            except OSError:
+                raise race(path) from None
+            if _observed(after) != _observed(info):
+                raise race(path)
+        inventory.append(("file", path, _observed(info)))
+
+    def listing(directory, keep=lambda name: True):
+        full = root / directory
+        try:
+            info = os.lstat(full)
+        except (FileNotFoundError, NotADirectoryError):
+            inventory.append(("absent", directory))
+            return None
+        if stat.S_ISLNK(info.st_mode):
+            raise CatalogError("invalid-catalog", f"{directory}: symlinked directory",
+                               location=directory, input_state="working")
+        if not stat.S_ISDIR(info.st_mode):
+            inventory.append(("file", directory, _observed(info)))
+            return None
+        names = sorted(n for n in os.listdir(full) if keep(n))
+        inventory.append(("dir", directory, info.st_dev, info.st_ino, tuple(names)))
+        return names
 
     for path in (*INDEXES, RELATIONSHIP_INDEX):
         capture(path)
-    base = root / "systura"
-    if base.is_dir():
-        for entity in sorted(os.listdir(base)):
-            for kind in KINDS:
-                for suffix in ("", "/archived"):
-                    directory = f"systura/{entity}/{kind}{suffix}"
-                    if (root / directory).is_dir():
-                        for name in sorted(os.listdir(root / directory)):
-                            if name.endswith(".md"):
-                                capture(f"{directory}/{name}")
+    for entity in listing("systura") or ():
+        if os.path.islink(root / "systura" / entity):
+            raise CatalogError("invalid-catalog", f"systura/{entity}: symlinked directory",
+                               location=f"systura/{entity}", input_state="working")
+        if not (root / "systura" / entity).is_dir():
+            continue
+        for kind in KINDS:
+            for suffix in ("", "/archived"):
+                directory = f"systura/{entity}/{kind}{suffix}"
+                for name in listing(directory, lambda n: n.endswith(".md")) or ():
+                    capture(f"{directory}/{name}")
     for index in INDEXES:
         if index in files:
             for line in files[index].decode("utf-8", "replace").splitlines():
                 fields = line.split("\t")
                 if len(fields) == 4 and fields[3] not in files and not posixpath.isabs(fields[3]):
                     capture(fields[3])
-    return Snapshot("working", files, frozenset(symlinks))
+    return Snapshot("working", files, frozenset(symlinks), inventory=tuple(inventory))
 
 
 def repository(root):

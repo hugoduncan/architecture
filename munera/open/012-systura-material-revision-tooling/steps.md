@@ -54,7 +54,7 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
 - [x] Run S1 tests completely, append evidence, commit.
 - [x] Follow-up (S2/S5): migrate `systura_versions.py`/`systura_maintain.py` off the
       legacy `systura_relationships.assertions` tuple shim, then delete the shim.
-- [ ] Follow-up (S6): working-capture lstat/byte rechecks and `capture-race`; S1
+- [x] Follow-up (S6): working-capture lstat/byte rechecks and `capture-race`; S1
       adapters capture exact bytes once without race detection.
 
 ## S2 — Retained-occurrence history (R20, D26)
@@ -75,7 +75,7 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
 - [x] Exercise retained-read pending/context/error subprocess cases in
       [follow-up verification](plan/follow-up-verification.md), without substituting
       current bytes into retained occurrences.
-- [ ] Follow-up (S6): `retained_capture_races` needs the deterministic capture hook;
+- [x] Follow-up (S6): `retained_capture_races` needs the deterministic capture hook;
       S2 rechecks HEAD/raw HEAD/roots/raw index/shallow/grafts/working bytes but has
       no coordinated race test yet.
 - [x] Run S2 tests completely, append evidence, commit.
@@ -150,14 +150,17 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
 
 - [x] Create `scripts/systura_graph.py`: pure projections over the shared validated
       catalogs (no parser); wired as `find`/`node`/`graph`/`validate` in `systura_review.py`.
-- [ ] Full capture boundary for both states: lstat/path-set/directory/raw-index/backing
+- [x] Full capture boundary for both states: lstat/path-set/directory/raw-index/backing
       rechecks + deterministic capture hook (`capture-race`); also closes S1/S2 follow-ups.
 - [x] Implement find/node/graph/validate JSON contracts, exact content/adjacency,
       deterministic complete export, isolated/retired nodes and all kinds.
 - [x] Add `tests/test_systura_graph.py`: pending separation, independent JSON consumer,
       search misses vs unknown/invalid/missing model, valid empty graph, nonmutation.
-- [ ] `snapshot_races_both_states` in `tests/test_systura_graph.py` (needs hook above).
-- [ ] Run S6 tests completely, append evidence, commit.
+- [x] `snapshot_races_both_states` in `tests/test_systura_graph.py` (needs hook above).
+- [x] Run S6 tests completely, append evidence, commit.
+- [ ] Follow-up (S7): authoring/maintenance previews still use `publish.capture`'s own
+      manifest (lstat+sha per file); consider reusing `catalog.working_snapshot.inventory`
+      for directory listings so preview file-set additions are bound identically.
 
 ## S7 — Acceptance, implementation review and handoff (R25, D30)
 

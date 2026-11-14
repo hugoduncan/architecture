@@ -37,6 +37,7 @@ never read or written.
 
 import json
 import os
+import subprocess
 import sys
 
 try:
@@ -140,29 +141,56 @@ def current_context(root, head):
     return snapshots, catalogs
 
 
-def fingerprint(root, working):
+def fingerprint(root, working, conflict_paths=()):
     """Inputs rechecked before success; any movement is a capture race.
 
-    Covers HEAD (raw symbolic target and commit), retained roots, raw index,
-    shallow/graft configuration and working model bytes. Full lstat/path-set
-    rechecks belong to the S6 capture boundary.
+    Covers HEAD (raw symbolic target and commit), retained roots, raw index and
+    split-index backing files, staged entries, shallow/graft configuration,
+    known-conflict bytes and the working capture (exact bytes, symlinks, and
+    the lstat/listing inventory recorded by `catalog.working_snapshot`).
     """
-    def raw(name):
-        path = catalog.git(root, "rev-parse", "--git-path", name).decode().strip()
+    def git_path(name):
+        return os.path.join(root, catalog.git(root, "rev-parse", "--git-path", name).decode().strip())
+
+    def raw(path):
         try:
-            with open(os.path.join(root, path), "rb") as handle:
+            with open(path, "rb") as handle:
                 return handle.read()
-        except FileNotFoundError:
+        except (FileNotFoundError, NotADirectoryError):
             return None
 
+    git_dir = os.path.dirname(git_path("index"))
+    backing = tuple(sorted((name, raw(os.path.join(git_dir, name)))
+                           for name in os.listdir(git_dir) if name.startswith("sharedindex.")))
     head = catalog.git(root, "rev-parse", "--verify", "HEAD^{commit}").decode().strip()
-    return (raw("HEAD"), head, history.retained_roots(root, head), raw("index"),
-            raw("shallow"), raw("info/grafts"), working.files, working.symlinks)
+    return {"symbolic-head": raw(git_path("HEAD")), "head": head,
+            "roots": history.retained_roots(root, head),
+            "index": raw(git_path("index")), "backing": backing,
+            "staged": catalog.git(root, "ls-files", "-s", "-z"),
+            "shallow": raw(git_path("shallow")), "grafts": raw(git_path("info/grafts")),
+            "conflicts": tuple((path, raw(path)) for path in conflict_paths),
+            "working": (working.files, working.symlinks, working.inventory)}
 
 
-def recheck(root, before, captured):
-    after = fingerprint(root, catalog.working_snapshot(root))
-    if after != before or (captured.files, captured.symlinks) != before[-2:]:
+CAPTURE_HOOK = "SYSTURA_CAPTURE_HOOK"
+
+
+def capture_boundary(root):
+    """Deterministic test coordination point between projection and recheck.
+
+    When SYSTURA_CAPTURE_HOOK names an executable it runs (cwd ROOT) and may
+    mutate the repository; read commands must then fail `capture-race`.
+    """
+    hook = os.environ.get(CAPTURE_HOOK)
+    if hook:
+        subprocess.run([hook], cwd=root, check=True)
+
+
+def recheck(root, before, captured, conflict_paths=()):
+    capture_boundary(root)
+    after = fingerprint(root, catalog.working_snapshot(root), conflict_paths)
+    working = (captured.files, captured.symlinks, captured.inventory)
+    if after != before or working != before["working"]:
         raise catalog.CatalogError("capture-race", "repository inputs changed during capture; re-run")
 
 
@@ -281,11 +309,12 @@ def run(argv, context):
     context.update(root=root, head=head)
     if args.command in AUTHORING:
         return author(args, root, head)
-    known = conflicts.load(cli.known_conflicts(args) or [])
+    conflict_paths = tuple(cli.known_conflicts(args) or ())
+    known = conflicts.load(conflict_paths)
     if args.command == "resolve":
         ident, revision = history.parse_reference(args.reference)
-    before = fingerprint(root, catalog.working_snapshot(root))
-    if before[1] != head:
+    before = fingerprint(root, catalog.working_snapshot(root), conflict_paths)
+    if before["head"] != head:
         raise catalog.CatalogError("capture-race", "HEAD moved during capture; re-run")
     snapshots, catalogs = current_context(root, head)
     pending_ids = catalog.pending(catalogs["head"], catalogs["index"], catalogs["working"])
@@ -326,7 +355,7 @@ def run(argv, context):
                 if known.blocked(args.id, number):
                     raise conflicts.error(args.id, number, input_state="retained")
             result.update(id=args.id, occurrences=occurrences, pre_numbering_commits=pre)
-    recheck(root, before, snapshots["working"])
+    recheck(root, before, snapshots["working"], conflict_paths)
     return result
 
 

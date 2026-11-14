@@ -411,3 +411,25 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
 - Test helper fix: `Repo.write` (test_systura_history) now emits ONE `## Relationships`
   section per definition (multiple links previously produced duplicate sections → invalid).
 - Evidence: graph 11 OK; all modules 206 OK (~63s, `cd tests && PYTHONPATH=..:. python3 -m unittest …`).
+
+## 2026-11-14 — S6 pass 2: capture boundary + capture-race hook (S6 complete)
+
+- `catalog.working_snapshot` reads each file between two identical lstat observations
+  (`(fmt, mode, dev, ino, size, mtime_ns, ctime_ns)`; mismatch → `capture-race`) and returns
+  `Snapshot.inventory` (field `compare=False`, so Snapshot equality is unchanged): file/absent/
+  dir entries + sorted listings (`systura/` all names; type dirs `.md` names only). Symlinked
+  entity/type directories now raise `invalid-catalog` at listing time.
+- `review.fingerprint` now returns a dict: symbolic HEAD, HEAD, retained roots, raw index,
+  `sharedindex.*` backing bytes, `ls-files -s`, shallow, grafts, `--known-conflict` bytes,
+  working (files, symlinks, inventory). `recheck` compares the whole dict.
+- Test hook: env `SYSTURA_CAPTURE_HOOK=<executable>` runs (cwd ROOT) in `review.capture_boundary`
+  just before the final recheck of read commands (current/status/resolve/history/find/node/
+  graph/validate). Not used by authoring/maintenance (they recheck via publish manifests).
+- `Repo.cli(..., env=)` added in test_systura_history.
+- Tests: `CaptureRaceTests.test_snapshot_races_both_states` (graph; HEAD move, staged-only,
+  ignored+unindexed addition, deletion, inode replacement, same-size restored-mtime edit, ×head/
+  working), `RetainedCaptureRaceTests.test_retained_capture_races` (resolve/history; ref, symbolic
+  HEAD, grafts, conflict bytes, working edit/addition).
+- Evidence: all 12 modules 209 tests OK (72s). Actual repo graph/graph --state working/history R1
+  exit 0, no tree changes.
+- Next: S7 (acceptance matrix, full smoke, docs incl. revision-tooling.md rewrite).
