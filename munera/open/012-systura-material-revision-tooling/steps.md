@@ -328,7 +328,7 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
 
 ## R10 — Tenth implementation review follow-ups
 
-- [ ] `acceptance-matrix.md` R20 "Current from definition…" cites history
+- [x] `acceptance-matrix.md` R20 "Current from definition…" cites history
       `allocations_cover_side_branches_not_only_head`, which no longer exists (renamed in R1
       `7fa854c` to `test_retained_revisions_cover_side_branches_not_only_head`). Update the
       name and re-check every matrix test name resolves to a `def test_…` in its cited file.

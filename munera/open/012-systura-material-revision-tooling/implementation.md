@@ -669,3 +669,11 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
 ## 2026-11-14 — Implementation review 10
 
 - Added 1 R10 step; suite 221 OK (85s) at `97ca7c6`.
+
+## 2026-11-14 — R10 review follow-ups
+
+- addressed 1 R10 review step (matrix only; no code/tests changed).
+- R20 cite → `retained_revisions_cover_side_branches_not_only_head`. R22 ambiguous
+  `pin/revision:` label split (`revision: edit_after_preview_is_stale; pin:
+  source_edit_after_preview_is_stale`). Scripted check: all 125 cited names resolve to
+  `def test_…` in their labelled `tests/test_systura_<file>.py`.
