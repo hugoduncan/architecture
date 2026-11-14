@@ -10,7 +10,7 @@ Evidence, not approval. Test files are `tests/test_systura_<file>.py`; names omi
 |---|---|
 | Split reviewable reference at final @ | catalog: `ids_containing_at_split_at_final_at`, `pinned_edges_keep_logical_target_and_pin_separately` |
 | Accept pinned + unpinned; report every missing basis | catalog: `unpinned_reviewable_link_is_explicit_incomplete_diagnostic`; graph: `validate_counts_and_incomplete_pins` |
-| Reject bad/duplicate markers, malformed pins, wrong kinds, duplicate triples, fenced pseudo-edges | catalog: `revision_markers`, `malformed_pins_and_pins_on_unreviewable_kinds`, `target_and_endpoint_validation`, `catalog_identity_rules`, `fenced_and_prose_pseudo_assertions_are_inert`, `symlinked_definition_is_rejected` |
+| Reject bad/duplicate markers, malformed pins, wrong kinds, duplicate triples, fenced pseudo-edges | catalog: `revision_markers`, `malformed_pins_and_pins_on_unreviewable_kinds`, `target_and_endpoint_validation`, `catalog_identity_rules`, `fenced_and_prose_pseudo_assertions_are_inert`, `symlinked_definition_is_rejected`, `index_rows_outside_canonical_locations_are_never_read` |
 | Refines: multiple parents accepted; pinned/wrong-kind/self/cyclic rejected incl. cross-entity/archive; dependency cycles distinct | catalog: `refines_multiple_parents_across_entities_and_archive`, `refines_rejections`, `refines_cycle_across_entity_and_archive_is_rejected`, `dependency_cycles_are_not_refinement_cycles` |
 | Failed build keeps prior index; check non-writing, detects drift | catalog: `invalid_working_catalog_fails_with_input_state_and_preserves_index`, `check_detects_drift_without_writing`, `check_both_states_is_read_only`, `build_preview_reports_content_and_leaves_prior_bytes` |
 | Adopted repo read unchanged; task records counted separately | catalog: `adopted_repository_parses_without_writes`; Smoke (273 edges, 46 incomplete-pin incl. task D25–D32); Preserve |
@@ -19,7 +19,7 @@ Evidence, not approval. Test files are `tests/test_systura_<file>.py`; names omi
 
 | Criterion | Evidence |
 |---|---|
-| Basis-only edit retains N, both states returned; exact commit gives historical path/content after moves | history: `same_number_states_all_returned_with_exact_selection`, `historical_move_and_archive_keep_lineage` |
+| Basis-only edit retains N, both states returned; exact commit gives historical path/content after moves | history: `same_number_states_all_returned_with_exact_selection`, `exact_commit_selection_returns_each_state_path_after_move`, `historical_move_and_archive_keep_lineage` |
 | Rebase/merge/cherry-pick keep identity | history: `rebase_and_merge_keep_unchanged_revision_identity`, `cherry_pick_retains_number_in_same_group`, `independent_roots_and_their_numbered_merge` |
 | Current from definition despite higher allocation elsewhere | history: `current_from_definition_despite_higher_side_branch_allocation`, `current_head_selection_of_uncommitted_id`; status: `higher_valid_pin_and_current_marker_rollback_are_stale` |
 | Pre-numbering ancestry not converted; malformed numbered not skipped | history: `unnumbered_sibling_stays_prehistory_and_mixed_merge_fails`, `catalog_corruption_is_invalid_retained_catalog`, `incomplete_index_is_not_prehistory`, `prehistory_and_empty_model_are_distinct_from_corruption`, `actual_repository_resolves_revision_one`; Smoke (D4 2 occurrences) |
@@ -81,13 +81,13 @@ Evidence, not approval. Test files are `tests/test_systura_<file>.py`; names omi
 |---|---|
 | Exact ID active/retired/isolated; literal casefolded search | graph: `exact_id_retrieves_active_retired_isolated_and_unknown_fails`, `title_search_is_literal_casefolded_and_misses_succeed` |
 | Content + both directions, kinds, pins, unassessed, Refines | graph: `node_adjacency_both_directions_and_content` |
-| Miss vs invalid vs unknown vs pending, subprocess | graph: `invalid_catalog_fails_with_attributed_state`, `pending_new_id_is_absent_from_head_but_found_in_working`, `empty_valid_model_exports_empty_arrays_but_missing_model_fails`; capture: `every_race_between_capture_and_recheck_fails` (in-process, between `read_capture`/`recheck`) |
+| Miss vs invalid vs unknown vs pending, subprocess | graph: `invalid_catalog_fails_with_attributed_state` (find/node/graph, head and working), `pending_new_id_is_absent_from_head_but_found_in_working`, `empty_valid_model_exports_empty_arrays_but_missing_model_fails`; capture: `every_race_between_capture_and_recheck_fails` (in-process, between `read_capture`/`recheck`) |
 
 ## R27 — graph export
 
 | Criterion | Evidence |
 |---|---|
-| Reconstruct nodes/edges/locations, isolated/retired, kinds, pins, Refines | graph: `complete_graph_reconstructs_nodes_edges_and_locations` |
+| Reconstruct nodes/edges/locations, isolated/retired/cross-entity, kinds, pins, Refines | graph: `complete_graph_reconstructs_nodes_edges_and_locations` (incl. second-entity node + cross-entity Refines) |
 | Single state, pending disclosed, no substitution | graph: `selected_state_never_mixes_pending_content` |
 | Malformed/missing endpoint/race fail; empty valid → empty arrays | graph: `refines_cycle_and_unknown_endpoint_fail`, `empty_valid_model_exports_empty_arrays_but_missing_model_fails`; capture: `every_race_between_capture_and_recheck_fails` (in-process, between `read_capture`/`recheck`) |
 | Deterministic; bytes unchanged; no approval annotation | graph: `complete_graph_reconstructs_nodes_edges_and_locations`; Smoke (repeat bytes identical, index/JSON sha unchanged) |

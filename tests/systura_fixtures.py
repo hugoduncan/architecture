@@ -107,13 +107,15 @@ class Repo:
         return result.stdout.strip()
 
     def write(self, records):
-        """records: {id: dict(kind, title, revision, archived, body, links)}; replaces the model."""
+        """records: {id: dict(kind, title, revision, archived, body, links, entity)}; replaces
+        the model. `entity` defaults to `ex`."""
         shutil.rmtree(self.root / "systura", ignore_errors=True)
         rows = {}
         for ident, spec in records.items():
             kind = spec.get("kind", "requirements")
             archived = spec.get("archived", False)
-            path = f"systura/ex/{kind}/{'archived/' if archived else ''}{ident}-record.md"
+            entity = spec.get("entity", "ex")
+            path = f"systura/{entity}/{kind}/{'archived/' if archived else ''}{ident}-record.md"
             marker = spec.get("revision", 1)
             text = f"# {ident} {spec.get('title', ident)}\n\n"
             if marker is not None:
@@ -123,13 +125,13 @@ class Repo:
                 text += "\n## Relationships\n\n"
             for label, token, target in spec.get("links", ()):
                 other = records[target]
-                to = (f"systura/ex/{other.get('kind', 'requirements')}/"
+                to = (f"systura/{other.get('entity', 'ex')}/{other.get('kind', 'requirements')}/"
                       f"{'archived/' if other.get('archived') else ''}{target}-record.md")
                 rel = os.path.relpath(to, os.path.dirname(path))
                 text += f"- {label}: [{token} — {other.get('title', target)}]({rel})\n"
             self.put(path, text)
             index = f"systura/{'archived/' if archived else ''}{kind}-index.tsv"
-            rows.setdefault(index, []).append(f"{ident}\tex\t{spec.get('title', ident)}\t{path}\n")
+            rows.setdefault(index, []).append(f"{ident}\t{entity}\t{spec.get('title', ident)}\t{path}\n")
         for index, lines in rows.items():
             self.put(index, "".join(sorted(lines)))
         if not rows:

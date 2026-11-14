@@ -514,21 +514,21 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
 
 ## T9 — Ninth test review follow-ups
 
-- [ ] R20 satisfaction: "exact commit selection returns the selected state's historical path/content,
+- [x] R20 satisfaction: "exact commit selection returns the selected state's historical path/content,
       including after moves." No test does this: the only `resolve --commit … --content` case
       (`same_number_states_all_returned_with_exact_selection`) has no move, and
       `historical_move_and_archive_keep_lineage` uses `history` across a retire (two revisions).
       Add a subprocess case: R1@1 committed at one path, moved non-materially (same `Revision: 1`)
       to another path in a later commit; `resolve R1@1 --commit <each> --content` returns that
       commit's `metadata.location` and bytes. Cite it in acceptance-matrix R20 (first row).
-- [ ] R26 satisfaction distinguishes "invalid catalog" for discovery, but only `graph` is tested
+- [x] R26 satisfaction distinguishes "invalid catalog" for discovery, but only `graph` is tested
       (`invalid_catalog_fails_with_attributed_state`); matrix R26 cites it for find/node. Add
       `find`/`node` legs (head and working `input_state`, no `results`/`node` in the payload).
-- [ ] R27 required outcome: every node "including isolated, retired and cross-entity records"; the
+- [x] R27 required outcome: every node "including isolated, retired and cross-entity records"; the
       graph `model()` uses one entity (`systura_fixtures.Repo.write` hardcodes `systura/ex/`).
       Let `Repo.write` take an `entity` spec key and add a second-entity node plus a cross-entity
       Refines edge to `complete_graph_reconstructs_nodes_edges_and_locations` (entity, location, edge).
-- [ ] catalog `test_index_rows_outside_canonical_locations_are_never_read` inspects internal
+- [x] catalog `test_index_rows_outside_canonical_locations_are_never_read` inspects internal
       `catalog.working_snapshot(...).files`/`.inventory` (a `compare=False` implementation field),
       pinning the capture structure. Assert the observable property instead: make the outside path
       unreadable (mode 000 or a FIFO) and require subprocess `check` to fail promptly with

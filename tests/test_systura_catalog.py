@@ -1,6 +1,7 @@
 """Catalog/grammar family (task 012 S1): real files, real Git, subprocess CLI; no mocks."""
 
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -268,18 +269,17 @@ class GitCliTests(unittest.TestCase):
         self.assertEqual(before, self.tree_state())
 
     def test_index_rows_outside_canonical_locations_are_never_read(self):
+        # A FIFO outside the worktree: any open/read of it would block, so a prompt
+        # `invalid-catalog` shows the non-canonical row path is never read.
         outside = self.root.parent / f"{self.root.name}-R1-outside.md"
-        outside.write_text("# R1 Outside\n")
+        os.mkfifo(outside)
         self.addCleanup(outside.unlink)
         index = next(p for p in catalog.INDEXES if (self.root / p).exists())
-        row = f"R1\texample\tOutside\t../{outside.name}\n"
-        snapshot = catalog.working_snapshot(self.root)
-        (self.root / index).write_text(row)
-        captured = catalog.working_snapshot(self.root)
-        self.assertNotIn(f"../{outside.name}", captured.files)
-        self.assertFalse(any("outside" in str(entry) for entry in captured.inventory))
-        self.assertEqual(set(snapshot.files) - set(catalog.INDEXES), set(captured.files) - set(catalog.INDEXES))
-        self.assertEqual("invalid-catalog", self.cli("check", code=2)["error"]["code"])
+        (self.root / index).write_text(f"R1\texample\tOutside\t../{outside.name}\n")
+        result = subprocess.run([sys.executable, SCRIPT, "--root", self.root, "check"],
+                                capture_output=True, text=True, timeout=20)
+        self.assertEqual(2, result.returncode, result.stdout + result.stderr)
+        self.assertEqual("invalid-catalog", json.loads(result.stdout)["error"]["code"])
 
     def test_check_detects_drift_without_writing(self):
         index = self.root / catalog.RELATIONSHIP_INDEX

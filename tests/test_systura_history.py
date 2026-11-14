@@ -194,6 +194,18 @@ class AdoptionTests(Fixture):
         self.assertEqual(([], [pre]), (history["occurrences"], history["pre_numbering_commits"]))
         self.assertEqual("revision-unavailable", self.error("resolve", "R3@1")["code"])
 
+    def test_exact_commit_selection_returns_each_state_path_after_move(self):
+        before = self.repo.commit("one", {"R1": {"revision": 1, "body": "Before move."}})
+        after = self.repo.commit("move", {"R1": {"revision": 1, "entity": "moved", "body": "After move."}})
+        for commit, location, body in (
+                (before, "systura/ex/requirements/R1-record.md", "Before move."),
+                (after, "systura/moved/requirements/R1-record.md", "After move.")):
+            occurrences = self.repo.cli("resolve", "R1@1", "--commit", commit, "--content")["occurrences"]
+            self.assertEqual([[commit]], [o["commits"] for o in occurrences])
+            self.assertEqual(location, occurrences[0]["metadata"]["location"])
+            self.assertEqual(f"# R1 R1\n\nRevision: 1\n\n{body}\n", occurrences[0]["content"])
+            self.assertEqual(self.repo.git("show", f"{commit}:{location}") + "\n", occurrences[0]["content"])
+
     def test_historical_move_and_archive_keep_lineage(self):
         active = self.repo.commit("active", numbered(R1=1))
         retired = self.repo.commit("retire", {"R1": {"revision": 2, "archived": True}})

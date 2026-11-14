@@ -11,7 +11,7 @@ from tests.systura_fixtures import RepoFixture
 
 
 def model():
-    """R1 <-refines- R2 (cross-entity-free), D1 addresses/depends, Q1 affected, R9 isolated, R8 retired."""
+    """R1 <-refines- R2 (single entity `ex`), D1 addresses/depends, Q1 affected, R9 isolated, R8 retired."""
     return {"R1": {"title": "Parent Need"},
             "R2": {"title": "Child need", "links": [("Refines", "R1", "R1")]},
             "R8": {"title": "Old need", "archived": True},
@@ -51,14 +51,18 @@ class Fixture(RepoFixture):
 
 class GraphExportTests(Fixture):
     def test_complete_graph_reconstructs_nodes_edges_and_locations(self):
-        self.repo.commit("model", model())
+        records = model()
+        records["R3"] = {"title": "Other entity need", "entity": "other", "links": [("Refines", "R1", "R1")]}
+        self.repo.commit("model", records)
         before = self.fingerprint()
         result = self.read("graph", scope="complete")
         self.assertEqual(("head", [], ["addresses", "depends-on"]),
                          (result["state"], result["pending"], result["reviewable_kinds"]))
         nodes = {n["id"]: n for n in result["nodes"]}
         self.assertEqual(sorted(nodes), [n["id"] for n in result["nodes"]])
-        self.assertEqual({"R1", "R2", "R8", "R9", "Q1", "D0", "D1"}, set(nodes))
+        self.assertEqual({"R1", "R2", "R3", "R8", "R9", "Q1", "D0", "D1"}, set(nodes))
+        self.assertEqual(("other", "systura/other/requirements/R3-record.md", "ex"),
+                         (nodes["R3"]["entity"], nodes["R3"]["location"], nodes["R1"]["entity"]))
         self.assertEqual({"id": "R8", "entity": "ex", "type": "requirements", "title": "Old need",
                           "revision": 1, "lifecycle": "retired",
                           "location": "systura/ex/requirements/archived/R8-record.md",
@@ -72,7 +76,8 @@ class GraphExportTests(Fixture):
         self.assertEqual(sorted(edges), edges)
         self.assertEqual([("D1", "addresses", "R1", 1, True), ("D1", "addresses", "R2", None, True),
                           ("D1", "affects", "Q1", None, False), ("D1", "depends-on", "D0", 1, True),
-                          ("D1", "related-to", "D0", None, False), ("R2", "refines", "R1", None, False)],
+                          ("D1", "related-to", "D0", None, False), ("R2", "refines", "R1", None, False),
+                          ("R3", "refines", "R1", None, False)],
                          edges)
         self.assertEqual([("incomplete-pin", "D1", "R2")],
                          [(d["code"], d["source"], d["target"]) for d in result["diagnostics"]])
@@ -95,12 +100,18 @@ class GraphExportTests(Fixture):
     def test_invalid_catalog_fails_with_attributed_state(self):
         broken = model()
         broken["D1"]["links"] = [("Addresses", "R1@01", "R1")]
+        commands = (("graph",), ("find", "need"), ("node", "R1"))
         self.repo.commit("broken", broken)
-        error = self.error("graph")
-        self.assertEqual(("invalid-catalog", "head"), (error["code"], error["detail"]["input_state"]))
+        for command in commands:
+            error = self.error(*command)
+            self.assertEqual(("invalid-catalog", "head"), (error["code"], error["detail"]["input_state"]),
+                             command)
         self.repo.commit("fix", model())
         self.repo.write(broken)
-        self.assertEqual("working", self.error("graph")["detail"]["input_state"])
+        for command in commands:
+            error = self.error(*command)
+            self.assertEqual(("invalid-catalog", "working"), (error["code"], error["detail"]["input_state"]),
+                             command)
 
     def test_refines_cycle_and_unknown_endpoint_fail(self):
         cyclic = model()

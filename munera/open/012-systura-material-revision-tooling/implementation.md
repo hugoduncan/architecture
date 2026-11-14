@@ -838,3 +838,16 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
 ## 2026-11-14 — Test review 9
 
 - Added 4 T9 steps; suite 218 OK (80s) at `bb5c9ad`.
+
+## 2026-11-14 — T9 test review follow-ups
+
+- addressed 4 T9 review steps.
+- history: new `exact_commit_selection_returns_each_state_path_after_move` (R1@1 moved across
+  entities, same `Revision: 1`; `resolve --commit <each> --content` returns that commit's location
+  and bytes). Matrix R20 cites it.
+- graph `invalid_catalog_fails_with_attributed_state` covers find/node/graph for head and working.
+- `systura_fixtures.Repo.write` takes an `entity` key (default `ex`); graph complete export adds a
+  second-entity R3 with a cross-entity Refines edge to R1. Matrix R26/R27 updated.
+- catalog `index_rows_outside_canonical_locations_are_never_read`: outside path is a FIFO; subprocess
+  `check` must exit 2 `invalid-catalog` within a timeout; in-process snapshot assertions dropped.
+- Suite: `python3 -m unittest discover -s tests -p 'test_systura_*.py'` → 219 OK, 81s.
