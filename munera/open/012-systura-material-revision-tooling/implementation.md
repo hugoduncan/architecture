@@ -600,3 +600,7 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
   Test `test_preview_and_apply_emit_working_catalog_diagnostics`.
 - Suite: `python3 -m unittest discover -s tests -p 'test_systura_*.py'` → 219 OK, 84s. Actual repo:
   relationships check/build and reindex preview exit 0, 46 diagnostics each, changed []; tree unchanged.
+
+## 2026-11-14 — Implementation review 6
+
+- Added 2 R6 steps; suite 219 OK (83s) at `cf87051`.
