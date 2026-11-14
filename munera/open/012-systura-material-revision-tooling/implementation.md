@@ -938,3 +938,10 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
 ## 2026-11-14 — Test review 14
 
 - Added 1 T14 step; suite 217 OK (93s) at `dbdca35`.
+
+## 2026-11-14 — T14 test review follow-ups
+
+- addressed 1 T14 review step.
+- pin: new `target_edit_after_preview_is_refused` (preview CLEAN, edit D2 prose, `apply-pin` → exit 2
+  `invalid-pin` `target-pending`, D1 unchanged); matrix R22 row 1 cites it.
+- Suite: `python3 -m unittest discover -s tests -p 'test_systura_*.py'` → 218 OK, 95s.

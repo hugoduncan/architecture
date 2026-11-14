@@ -638,7 +638,7 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
 
 ## T14 — Fourteenth test review follow-ups
 
-- [ ] R22 "apply refuses changed … files"; plan/verification.md `preview_manifest_stale_inputs` lists
+- [x] R22 "apply refuses changed … files"; plan/verification.md `preview_manifest_stale_inputs` lists
       "target" bytes, and `explicit_source_review` "dirty target fails". Pin tests change only the source
       after preview (`source_edit_after_preview_is_stale`) and check target dirtiness only before preview
       (`staged_target_change_is_pending`, `bump`). Add a pin leg: `preview-pin` CLEAN, then edit D2 working

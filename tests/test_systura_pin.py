@@ -61,6 +61,15 @@ class RoundTripTests(Repository):
         self.assertEqual(("stale-preview", "inputs"), (error["code"], error["detail"]["reason"]))
         self.assertNotIn("D2@1", self.read(D1))
 
+    def test_target_edit_after_preview_is_refused(self):
+        result, saved = self.preview(*CLEAN)
+        self.write(D2, self.read(D2).replace("Text.", "Edited."))
+        original = self.read(D1)
+        error = self.apply(saved, result["token"], code=2)["error"]
+        self.assertEqual(("invalid-pin", "target-pending"), (error["code"], error["detail"]["reason"]))
+        self.assertEqual(original, self.read(D1))
+        self.assertNotIn("D2@1", self.read(D1))
+
     def test_definition_file_added_after_preview_is_stale(self):
         result, saved = self.preview(*CLEAN)
         added = model()
