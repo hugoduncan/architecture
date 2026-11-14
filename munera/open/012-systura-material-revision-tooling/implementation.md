@@ -10,3 +10,10 @@
   and ramora/system-design/INDEX.md with its decision, embodiment, and principle
   sources. The suggested ramora/META.md and doc/architecture.md do not exist;
   the Ramora system-design model is descriptive, not a prescribed implementation style.
+
+## 2026-11-13 — Ambiguity design review
+
+- No ambiguity review feedback. Reused the unchanged design and governing context
+  from the architectural-fit review. No new design steps or scope changes; no plan
+  or steps review. Explicitly delegated contract and algorithm details remain
+  pre-coding planning obligations, not unresolved user intent.
