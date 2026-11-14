@@ -181,8 +181,9 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
       `systura/INDEX.md`, `systura/relationships.md`, `protocol-prototype-background.md` status text ("acceptance
       pending"). R10 body untouched (proposition: needs explicit revision judgment).
       After acceptance: drop "acceptance pending" wording.
-- [ ] Successfully review implementation before knowledge extraction; record limits
+- [x] Successfully review implementation before knowledge extraction; record limits
       and evidence, commit. Leave task open awaiting human acceptance.
+      Implementation review 13 at `a6d2509`: no new steps (see implementation.md).
 
 ## R1 — Implementation review follow-ups
 
