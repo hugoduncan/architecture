@@ -638,3 +638,7 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
   reindex: 1; one preparation each); fails on prior code (4/4/1).
 - Suite: `python3 -m unittest discover -s tests -p 'test_systura_*.py'` → 221 OK, 84s. Actual repo:
   reindex preview exit 0, pending [], changed [], 46 diagnostics; tree unchanged.
+
+## 2026-11-14 — Implementation review 8
+
+- Added 2 R8 steps; suite 221 OK (88s) at `ad278b8`.
