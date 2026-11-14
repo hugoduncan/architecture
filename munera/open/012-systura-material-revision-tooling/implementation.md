@@ -698,3 +698,7 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
 ## 2026-11-14 — Implementation review 12
 
 - No new steps; suite 223 OK (84s) at `074d8cd`.
+
+## 2026-11-14 — Test review
+
+- Added 3 T1 steps.
