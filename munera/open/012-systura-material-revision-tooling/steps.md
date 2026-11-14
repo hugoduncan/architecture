@@ -132,7 +132,7 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
       above every retained allocation; repaired sources keep numbers).
 - [x] Preview-bound (token) change/retire/restore/reindex via `publish.apply`; no
       redirects, source cascades or pin advancement.
-- [ ] Remaining maintenance tests: old-index repair, collisions, malformed catalogs,
+- [x] Remaining maintenance tests: old-index repair, collisions, malformed catalogs,
       missing old paths, symlinks and idempotence through the token CLI.
 - [x] Follow-up (S5): reindex preview `pending` currently uses the proposed (post-repair)
       catalog; switch to pre-repair inputs with the reindex preparation view.

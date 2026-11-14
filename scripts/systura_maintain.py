@@ -61,7 +61,8 @@ def snapshot(root):
             continue
         path = root / name
         if path.is_symlink() or not path.resolve().is_relative_to(root):
-            raise ValueError(f'unsafe symlink/path: {name}')
+            raise catalog.CatalogError('invalid-catalog', f'unsafe symlink/path: {name}',
+                                       location=name, input_state='working')
         if path.is_file():
             result[name] = path.read_bytes()
     return result

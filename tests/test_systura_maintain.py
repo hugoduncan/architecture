@@ -556,5 +556,61 @@ class MaintenanceTests(GitFixture):
             plan(snapshot(self.root), 'change', 'A', title='New', revision=2)
 
 
+    # Remaining maintenance guards exercised only through the token CLI.
+
+    def tree_state(self):
+        """Exact working bytes (symlinks as link text) plus index entries."""
+        files = {str(p.relative_to(self.root)): (p.readlink() if p.is_symlink() else p.read_bytes())
+                 for p in self.root.rglob('*') if '.git' not in p.parts and (p.is_symlink() or p.is_file())}
+        return files, self.git('ls-files', '-s')
+
+    def assert_rejected(self, args, code, pattern=None):
+        before = self.tree_state()
+        result = self.run_cli(*args)
+        self.assertEqual(code, self.error_code(result))
+        if pattern:
+            self.assertRegex(json.loads(result.stdout)['error']['message'], pattern)
+        self.assertEqual(before, self.tree_state())
+        self.assertFalse(journal_path(self.root).exists())
+
+    def test_cli_old_index_repair_rebases_links_and_is_idempotent(self):
+        old = self.root / self.path('B')
+        old.rename(old.with_name('B-moved.md'))
+        result = self.apply_cli('reindex', '--non-material')
+        self.assertEqual(0, result.returncode, result.stdout)
+        self.assertIn('(B-moved.md)', (self.root / self.path('C')).read_text())
+        self.assertIn('B-moved.md', (self.root / 'systura/requirements-index.tsv').read_text())
+        repeat, _ = self.preview('reindex', '--non-material')
+        self.assertEqual([], repeat['changed'])
+
+    def test_cli_change_rejects_collisions_and_invalid_destinations(self):
+        for path in (self.path('B'), '../escape.md',
+                     'systura/example/decisions/A-record.md'):
+            with self.subTest(path=path):
+                self.assert_rejected(('change', 'A', '--path', path, '--non-material'),
+                                     'invalid-maintenance')
+
+    def test_cli_malformed_catalog_rejected(self):
+        self.edit('A', 'Revision: 1', 'Revision: one')
+        self.assert_rejected(('change', 'A', '--title', 'New', '--non-material'),
+                             'invalid-catalog')
+
+    def test_cli_missing_old_path_rejected(self):
+        (self.root / self.path('U')).unlink()
+        self.assert_rejected(('reindex', '--non-material'), 'invalid-catalog')
+        self.assert_rejected(('change', 'U', '--title', 'New', '--non-material'),
+                             'invalid-catalog')
+
+    def test_cli_symlinked_definition_rejected(self):
+        target = self.root / self.path('U')
+        moved = self.root.parent / f'outside-{id(self)}.md'
+        target.rename(moved)
+        self.addCleanup(moved.unlink, missing_ok=True)
+        target.symlink_to(moved)
+        self.assert_rejected(('reindex', '--non-material'), 'invalid-catalog', 'symlink')
+        self.assert_rejected(('change', 'A', '--title', 'New', '--non-material'),
+                             'invalid-catalog')
+
+
 if __name__ == '__main__':
     unittest.main()

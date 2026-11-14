@@ -370,3 +370,16 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
   failure that did not reproduce in 3 reruns — possible flake, watch in S7.
 - Remaining S5: maintenance tests list (old-index repair/collisions/missing old paths/symlinks via
   token CLI), maintain `--known-conflict` blocking, full maintain-suite evidence item.
+
+## 2026-11-14 — S5 pass 8: maintenance CLI safety tests
+
+- Added token-CLI tests `test_cli_old_index_repair_rebases_links_and_is_idempotent`,
+  `test_cli_change_rejects_collisions_and_invalid_destinations` (`invalid-maintenance`),
+  `test_cli_malformed_catalog_rejected`, `test_cli_missing_old_path_rejected`,
+  `test_cli_symlinked_definition_rejected` (`invalid-catalog`); helper `tree_state()` compares
+  bytes/link text + `ls-files -s` because `snapshot()` itself refuses symlinks.
+- Behaviour change: `maintain.snapshot` symlink/escape now raises
+  `CatalogError('invalid-catalog', location, input_state='working')` (was plain ValueError →
+  `invalid-maintenance`).
+- Evidence: maintain 51 OK; all modules 193 tests OK (~56s, PYTHONPATH=..:. from tests/).
+- Remaining S5: maintain `--known-conflict` blocking; full maintain-suite evidence item.
