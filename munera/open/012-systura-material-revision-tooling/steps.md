@@ -242,3 +242,24 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
 - [x] Deduplicate small helpers: `maintain.set_marker` ≡ `authoring.marker_index` + rewrite;
       the prepared-revision allocation check is repeated verbatim in
       `authoring.check_source` and `authoring.revision_target`.
+
+## R4 — Fourth implementation review follow-ups
+
+- [ ] `systura_relationships.py check` result deviates from plan/results.md: it returns
+      `relationships` instead of `node_count/edge_count/reviewable_count/incomplete_count`
+      plus `index_matches: true` (reuse `graph.validate`). Update tests asserting
+      `result["relationships"]` (`test_systura_catalog.py:309,327`) and the usage guide.
+- [ ] `check` is a state-sensitive read reporting pending but skips the snapshots.md step-5
+      recheck (`review.fingerprint`/`recheck`/capture hook); route it through the same
+      capture boundary as review reads and add a `capture-race` case.
+- [ ] Diagnostic arrays are emitted in edge order, not results.md's location/line/code/edge
+      order (actual repo `validate`: D11 lines 104,101,102). Sort once (e.g. in
+      `cli.envelope`) and test.
+- [ ] `recover --apply` result lacks results.md's `journal` (Git-path location) field.
+- [ ] `review.run` captures the working tree three times (fingerprint, `current_catalogs`,
+      recheck); pass the first `working_snapshot` to `current_catalogs` instead of re-reading.
+- [ ] `catalog.working_snapshot` lstat/reads index-row paths (`fields[3]`) before any
+      ownership check, so `../…` rows read outside the worktree; capture only paths passing
+      `canonical_path` (others still fail in `load_records`).
+- [ ] Maintenance preview hand-rolls the journal refusal (no `location`) while authoring/build
+      previews do not refuse at all; use `publish.refuse_journal` uniformly or not at all.

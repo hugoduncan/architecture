@@ -560,3 +560,7 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
   all digits; now `R1@1a2b3c4`.
 - Suite: `python3 -m unittest discover -s tests -p 'test_systura_*.py'` → 214 OK, 80s. Actual repo:
   validate/relationships check exit 0 (273); build and reindex previews changed []; tree unchanged.
+
+## 2026-11-14 — Implementation review 4
+
+- Added 7 R4 steps; suite 214 OK (80s) at `ebbf81a`.
