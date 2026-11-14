@@ -834,3 +834,7 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
 - maintain title-change test asserts literal bytes of the touched files (A, archived B, requirements
   index, plus the relationships index apply publishes since the fixture has none); `plan` leg dropped.
 - Suite: `python3 -m unittest discover -s tests -p 'test_systura_*.py'` → 218 OK, 79s.
+
+## 2026-11-14 — Test review 9
+
+- Added 4 T9 steps; suite 218 OK (80s) at `bb5c9ad`.
