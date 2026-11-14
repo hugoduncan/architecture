@@ -138,9 +138,9 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
       catalog; switch to pre-repair inputs with the reindex preparation view.
 - [x] Implement the reindex preparation-only catalog view in `systura_catalog.py`
       (moved from S1), per [reindex](plan/reindex.md).
-- [ ] Remaining reindex cases: `reindex_manual_move_preparation` (archived incoming),
+- [x] Remaining reindex cases: `reindex_manual_move_preparation` (archived incoming),
       `reindex_complete_proposal_required`, `reindex_capture_and_idempotence` via CLI.
-- [ ] Exercise [reindex preparation cases](plan/follow-up-verification.md) through
+- [x] Exercise [reindex preparation cases](plan/follow-up-verification.md) through
       subprocess preview/apply, including pre-repair versus post-write pending and
       rejection/nonmutation before publication.
 - [ ] Update/run `tests/test_systura_maintain.py` completely, preserve existing

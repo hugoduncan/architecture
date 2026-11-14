@@ -357,3 +357,16 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
 - `plan()`'s legacy `old_index_records`/`definitions` remain for rebasing (duplicated
   checks; could be folded onto `Preparation` later).
 - Evidence: maintain 42 OK; all modules 184 tests OK (~54s, PYTHONPATH=..:. from tests/).
+
+## 2026-11-14 — S5 pass 7: remaining reindex CLI cases
+
+- Added subprocess tests `test_reindex_manual_move_preparation` (retired C incoming → `../A-renamed.md`),
+  `test_reindex_complete_proposal_required` (unknown target, duplicate triple, bad pin, Refines
+  cycle, reference-style link after move → exit 2, no write/journal), `test_reindex_capture_and_idempotence`
+  (prior-row / definition / staged / ref change → `stale-preview`; unrelated bytes + `git ls-files -s`
+  preserved; repeat preview no changes, no allocations) and idempotence after prepared retire.
+- All passed without production changes: the pass-6 preparation view already covered them.
+- Evidence: all modules 188 tests OK ×3 (~52s); one earlier full run reported 1 unidentified
+  failure that did not reproduce in 3 reruns — possible flake, watch in S7.
+- Remaining S5: maintenance tests list (old-index repair/collisions/missing old paths/symlinks via
+  token CLI), maintain `--known-conflict` blocking, full maintain-suite evidence item.

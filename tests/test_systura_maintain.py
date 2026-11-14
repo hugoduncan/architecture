@@ -471,6 +471,86 @@ class MaintenanceTests(GitFixture):
         result = self.apply_cli('reindex', '--non-material')
         self.assertEqual([], json.loads(result.stdout)['pending'])
 
+    def test_reindex_manual_move_preparation(self):
+        self.records['C']['retired'] = True
+        self.records['C']['depends'] = ['A']
+        self.write_records()
+        self.commit_records()
+        old = self.root / self.path('A')
+        old.rename(old.with_name('A-renamed.md'))
+        response, _ = self.preview('reindex', '--non-material')
+        self.assertEqual(['A'], response['pending'])
+        result = self.apply_cli('reindex', '--non-material')
+        self.assertEqual(0, result.returncode, result.stdout)
+        self.assertIn('(A-renamed.md)', (self.root / self.path('B')).read_text())
+        self.assertIn('(../A-renamed.md)', (self.root / self.path('C')).read_text(),
+                      'archived incoming source repaired')
+        self.assertIn('A-renamed.md', (self.root / 'systura/requirements-index.tsv').read_text())
+        self.assertEqual([], json.loads(self.run_cli('reindex', '--non-material').stdout)['changed'])
+
+    def test_reindex_complete_proposal_required(self):
+        self.edit('A', '# A A', '# A Updated')
+        dep = '- Depends on: [A — A](A-record.md)\n'
+        cases = (
+            ('B', dep, dep + '- Depends on: [Z — Z](Z-record.md)\n', 'unknown target ID Z'),
+            ('B', dep, dep + dep, 'duplicate relationship'),
+            ('B', dep, dep.replace('A — A', 'A@0 — A'), 'pin|malformed'),
+            ('B', dep, dep + '- Refines: [A — A](A-record.md)\n', ''),
+        )
+        notes = self.root / 'notes.md'
+        for ident, old, new, pattern in cases:
+            with self.subTest(new=new):
+                original = (self.root / self.path(ident)).read_bytes()
+                self.edit(ident, old, new)
+                if not pattern:  # Refines cycle: A refines B refines A
+                    self.edit('A', 'Unknown: obligation.\n', 'Unknown: obligation.\n\n'
+                              '## Relationships\n\n- Refines: [B — B](B-record.md)\n')
+                    pattern = 'cycle'
+                self.assert_reindex_rejected('working', pattern)
+                (self.root / self.path(ident)).write_bytes(original)
+                self.edit('A', '\n## Relationships\n\n- Refines: [B — B](B-record.md)\n', '')
+        notes.write_text('[named]: systura/example/requirements/A-record.md\n')
+        old = self.root / self.path('A')
+        old.rename(old.with_name('A-renamed.md'))
+        before = snapshot(self.root)
+        result = self.run_cli('reindex', '--non-material')
+        self.assertRegex(json.loads(result.stdout)['error']['message'], 'outside supported')
+        self.assertEqual(2, result.returncode)
+        self.assertEqual(before, snapshot(self.root))
+
+    def test_reindex_capture_and_idempotence(self):
+        self.edit('A', '# A A', '# A Updated')
+        rows = self.root / 'systura/requirements-index.tsv'
+        mutations = (
+            lambda: rows.write_text(rows.read_text().replace('U\texample\tU\t', 'U\texample\tX\t')),
+            lambda: self.edit('U', 'Unrelated.', 'Unrelated, again.'),
+            lambda: self.git('add', self.path('U')),
+            lambda: self.git('commit', '-q', '--allow-empty', '-m', 'ref moves'),
+        )
+        for mutate in mutations:
+            with self.subTest(mutate=mutate):
+                response, saved = self.preview('reindex', '--non-material')
+                mutate()
+                before = snapshot(self.root)
+                result = self.run_cli('reindex', '--non-material', '--apply', '--preview',
+                                      str(saved), '--token', response['token'])
+                self.assertEqual('stale-preview', self.error_code(result))
+                self.assertEqual(before, snapshot(self.root))
+        (self.root / 'unrelated.txt').write_text('keep')
+        index_before = self.git('ls-files', '-s')
+        result = self.apply_cli('reindex', '--non-material')
+        self.assertEqual(0, result.returncode, result.stdout)
+        self.assertEqual('keep', (self.root / 'unrelated.txt').read_text())
+        self.assertEqual(index_before, self.git('ls-files', '-s'))
+        again = json.loads(self.run_cli('reindex', '--non-material').stdout)
+        self.assertEqual(([], []), (again['changed'], again['request']['capture']['allocations']))
+
+    def test_reindex_idempotent_after_prepared_lifecycle_transition(self):
+        self.commit_records()
+        self.assertEqual(0, self.apply_cli('retire', 'A').returncode)
+        again = json.loads(self.run_cli('reindex', '--non-material').stdout)
+        self.assertEqual([], again['changed'])
+
     def test_revision_rejected_for_non_lifecycle_operation(self):
         with self.assertRaisesRegex(ValueError, 'only retire/restore'):
             plan(snapshot(self.root), 'change', 'A', title='New', revision=2)
