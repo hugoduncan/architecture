@@ -87,6 +87,6 @@ Revision/lifecycle allocation blocks ANY reported revision for the allocated ID,
 it cannot sidestep a collision by choosing a larger number. Init blocks any conflict
 for its selected ID. Change/reindex block conflicts for rewritten definitions; build,
 validate, find/node/graph only expose authored structure and do not resolve identities
-or confer semantic clearance. Recovery only restores journal bytes. Their successful
+or confer semantic clearance. Recovery validates the input, then only restores journal bytes. Their successful
 results do not negate supplied conflicts. Apply re-reads saved conflict paths/digests;
 new/deleted/edited conflict input invalidates the preview.

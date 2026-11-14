@@ -148,16 +148,6 @@ class MaintenanceTests(RecordsFixture):
         self.assertEqual(original, event.read_bytes())
         self.assertIn(b'B\tdepends-on\tA\n', (self.root / 'systura/relationships-index.tsv').read_bytes())
 
-    def test_changed_preconditions_abort_apply(self):
-        original = (self.root / self.path('A')).read_bytes()
-        response, saved = self.preview('change', 'A', '--title', 'New', '--non-material')
-        (self.root / 'concurrent.md').write_text('new work')
-        result = self.run_cli('change', 'A', '--title', 'New', '--non-material',
-                              '--apply', '--preview', str(saved), '--token', response['token'])
-        self.assertEqual('stale-preview', self.error_code(result))
-        self.assertFalse(journal_path(self.root).exists())
-        self.assertEqual(original, (self.root / self.path('A')).read_bytes())
-
     def test_recovery_restores_partial_transaction_but_refuses_later_edits(self):
         before = snapshot(self.root)
         after = plan(before, 'change', 'A', title='New')

@@ -291,6 +291,7 @@ def run(argv, context):
             if not args.apply:
                 raise cli.Usage('recovery requires recover --apply')
             context['state'] = 'recovery'
+            conflicts.load(cli.known_conflicts(args) or ())  # validated; recovery only restores bytes
             result = cli.envelope(root, head, 'recovery', 'recovery', 'recovery')
             result.update(recovered=recover(root), journal=publish.journal_location(root))
             return result

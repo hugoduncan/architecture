@@ -96,7 +96,9 @@ Known conflicts are caller assertions:
 {"format":"systura-conflicts/1","conflicts":[{"id":"R6","revision":2,"note":"why"}]}
 ```
 
-Matching `ID@N` identities block affected reads and writes with `known-conflict`.
+Every command, including `recover --apply`, validates the files (`invalid-conflict`).
+Matching `ID@N` identities block affected reads and writes with `known-conflict`;
+`find`/`node`/`graph`/`validate`, build and recovery do not resolve identities.
 Tools never discover semantic conflicts.
 
 ## Related entry points

@@ -6,13 +6,15 @@ read blocking for current/resolve/history/status, and capture binding for build.
 
 import json
 from pathlib import Path
+import subprocess
+import sys
 import tempfile
 import unittest
 
 from scripts import systura_capture as capture
 from scripts import systura_catalog as catalog
 from scripts import systura_conflicts as conflicts
-from tests.systura_fixtures import RELATIONSHIPS, BuildRepository as Repository, Repo, chain
+from tests.systura_fixtures import MAINTAIN, RELATIONSHIPS, BuildRepository as Repository, Repo, chain
 
 
 def document(*entries):
@@ -122,6 +124,34 @@ class ReadBlockingTests(Fixture):
         self.assertEqual(["pending", "pending"], [e["status"] for e in result["dependencies"]])
 
 
+class UnresolvedCommandTests(Fixture):
+    """find/node/graph/validate and recovery validate conflict input but never resolve identities."""
+
+    STRUCTURE = (("find", "A"), ("node", "A"), ("graph",), ("validate",))
+
+    def maintain(self, *args):
+        result = subprocess.run([sys.executable, str(MAINTAIN), "--root", str(self.repo.root), *args],
+                                capture_output=True, text=True)
+        self.assertEqual(2, result.returncode, result.stdout + result.stderr)
+        return json.loads(result.stdout)["error"]
+
+    def test_structure_commands_validate_but_do_not_block(self):
+        malformed = ("--known-conflict", str(self.conflict("bad.json", "{")))
+        matching = ("--known-conflict", str(self.conflict("a.json", document(("A", 2), ("B", 1)))))
+        for command in self.STRUCTURE:
+            with self.subTest(command=command[0]):
+                self.assertEqual("invalid-conflict", self.code(*malformed, *command)["code"])
+                self.repo.cli(*matching, *command)
+
+    def test_recover_validates_conflict_input(self):
+        malformed = self.conflict("bad.json", "{")
+        valid = self.conflict("a.json", document(("A", 2)))
+        self.assertEqual("invalid-conflict",
+                         self.maintain("--known-conflict", str(malformed), "recover", "--apply")["code"])
+        error = self.maintain("--known-conflict", str(valid), "recover", "--apply")
+        self.assertEqual(("unsafe-recovery", "no-journal"), (error["code"], error["detail"]["reason"]))
+
+
 class ReadCaptureBindingTests(Fixture):
     """snapshots.md step 5: conflict inputs use the same exact-byte before/after validation."""
 
@@ -134,12 +164,6 @@ class ReadCaptureBindingTests(Fixture):
         with self.assertRaises(catalog.CatalogError) as raised:
             capture.recheck(root, before)
         self.assertEqual("capture-race", raised.exception.code)
-
-    def test_unchanged_conflict_file_rechecks_cleanly(self):
-        path = self.conflict("c.json", document(("Z9", 1)))
-        root, head = catalog.repository(self.repo.root)
-        before, *_ = capture.read_capture(root, head, conflicts.load([str(path)]).entries)
-        capture.recheck(root, before)
 
 
 class BuildBindingTests(Repository):

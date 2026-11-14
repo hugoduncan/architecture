@@ -759,3 +759,15 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
 ## 2026-11-14 — Test review 4
 
 - Added 3 T4 steps.
+
+## 2026-11-14 — T4 test review follow-ups
+
+- addressed 3 T4 review steps.
+- `maintain recover --apply` now validates `--known-conflict` (`conflicts.load`) before
+  recovering; plan/authoring.md and `revision-tooling.md` state it. New conflicts tests
+  `structure_commands_validate_but_do_not_block` (find/node/graph/validate: malformed →
+  `invalid-conflict`; matching ID/N succeeds) and `recover_validates_conflict_input`; matrix R24 cites them.
+- Deleted maintain `test_changed_preconditions_abort_apply`, conflicts
+  `test_unchanged_conflict_file_rechecks_cleanly`, and `Repo.cli`'s unused `env`.
+- History shallow/grafts legs assert exit 2 + `history-unavailable`.
+- Suite: `python3 -m unittest discover -s tests -p 'test_systura_*.py'` → 219 OK, 79s.

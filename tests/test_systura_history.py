@@ -236,13 +236,16 @@ class ProvenanceTests(Fixture):
         self.repo.commit("two", numbered(R1=2))
         shallow = self.repo.root.parent / "shallow"
         subprocess.run(["git", "clone", "-q", "--depth", "1", f"file://{self.repo.root}", str(shallow)], check=True)
-        payload = json.loads(subprocess.run([sys.executable, str(SCRIPT), "--root", str(shallow), "history", "R1"],
-                                            capture_output=True, text=True).stdout)
-        self.assertEqual("shallow", payload["error"]["detail"]["reason"])
+        result = subprocess.run([sys.executable, str(SCRIPT), "--root", str(shallow), "history", "R1"],
+                                capture_output=True, text=True)
+        self.assertEqual(2, result.returncode, result.stdout + result.stderr)
+        error = json.loads(result.stdout)["error"]
+        self.assertEqual(("history-unavailable", "shallow"), (error["code"], error["detail"]["reason"]))
         grafts = self.repo.root / ".git/info/grafts"
         grafts.parent.mkdir(exist_ok=True)
         grafts.write_text(self.repo.git("rev-parse", "HEAD") + "\n")
-        self.assertEqual("grafts", self.error("history", "R1")["detail"]["reason"])
+        error = self.error("history", "R1")
+        self.assertEqual(("history-unavailable", "grafts"), (error["code"], error["detail"]["reason"]))
 
     def test_missing_retained_object_is_history_unavailable(self):
         self.repo.commit("one", {"R1": {"revision": 1, "body": "Unique old body."}})

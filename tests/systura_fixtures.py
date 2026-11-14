@@ -147,10 +147,9 @@ class Repo:
         self.git("commit", "-q", "--allow-empty", "-m", message)
         return self.git("rev-parse", "HEAD")
 
-    def cli(self, *args, code=0, env=None):
+    def cli(self, *args, code=0):
         result = subprocess.run([sys.executable, str(REVIEW), "--root", str(self.root), *args],
-                                capture_output=True, text=True, cwd=self.root.parent,
-                                env=None if env is None else {**os.environ, **env})
+                                capture_output=True, text=True, cwd=self.root.parent)
         payload = json.loads(result.stdout)
         if result.returncode != code:
             raise AssertionError(f"exit {result.returncode}: {result.stdout}{result.stderr}")
