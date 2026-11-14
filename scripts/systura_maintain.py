@@ -337,6 +337,23 @@ def reindex_admission(head, preparation, retained):
                                            'Revision: 1', **where)
 
 
+def block_conflicts(name, ident, files, after, changed, known):
+    """Lifecycle allocation blocks ANY reported revision for ID; change/reindex block
+    the current identity of every definition whose file or index row is rewritten."""
+    if name in ('retire', 'restore'):
+        blocked = known.revisions(ident)
+        if blocked:
+            raise conflicts.error(ident, blocked[0], input_state='working')
+        return
+    rewritten = set(changed)
+    prior = catalog.prepare_reindex(catalog.Snapshot('working', files))
+    rows = catalog.prepare_reindex(catalog.Snapshot('working', after)).rows
+    for key, record in sorted(prior.definitions.items()):
+        touched = record.path in rewritten or prior.rows.get(key) != rows.get(key)
+        if touched and known.blocked(key, record.revision):
+            raise conflicts.error(key, record.revision, input_state='working', location=record.path)
+
+
 def proposal(root, head, operation):
     """Fresh capture -> (request, before, after, pending) for a maintenance operation."""
     name, arguments, paths = operation['name'], operation['arguments'], operation['conflicts']
@@ -357,6 +374,7 @@ def proposal(root, head, operation):
         allocations = [authoring.allocation(ident, retained, catalogs)]
     after = plan(files, name, arguments.get('id'), arguments.get('title'), arguments.get('path'), revision)
     changed = sorted(n for n in files.keys() | after.keys() if files.get(n) != after.get(n))
+    block_conflicts(name, arguments.get('id'), files, after, changed, known)
     manifest, working = publish.capture(root, head, writes=changed, navigation=sorted(files),
                                         allocations=allocations, conflicts=known.entries)
     if any(working.files.get(n) != data for n, data in files.items()):

@@ -105,7 +105,7 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
       blocking ANY known conflict for the allocated ID (`tests/test_systura_revision.py`).
 - [x] Bounded init flow (`preview-init-marker`/`init-marker`) over `catalog.prepare_init`
       (`tests/test_systura_init.py`).
-- [ ] Follow-up (S5): `systura_maintain.py` accept/validate `--known-conflict` and block
+- [x] Follow-up (S5): `systura_maintain.py` accept/validate `--known-conflict` and block
       rewritten-definition/lifecycle-allocation conflicts (still legacy argparse).
 - [x] Route relationship build through same publisher; preserve guarded recovery.
 - [x] Follow-up (S5): maintenance change/retire/restore/reindex adopt `publish.apply`
@@ -143,8 +143,8 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
 - [x] Exercise [reindex preparation cases](plan/follow-up-verification.md) through
       subprocess preview/apply, including pre-repair versus post-write pending and
       rejection/nonmutation before publication.
-- [ ] Update/run `tests/test_systura_maintain.py` completely, preserve existing
-      lock/journal safety coverage, append evidence, commit.
+- [x] Update/run `tests/test_systura_maintain.py` completely, preserve existing
+      lock/journal safety coverage, append evidence, commit. (S5 pass 9: 53 OK)
 
 ## S6 — Discovery + graph export (R26/R27, D32)
 

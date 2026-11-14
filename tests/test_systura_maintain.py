@@ -612,5 +612,35 @@ class MaintenanceTests(GitFixture):
                              'invalid-catalog')
 
 
+    def conflict_file(self, ident, revision):
+        path = self.root.parent / f'conflicts-{id(self)}-{ident}-{revision}.json'
+        path.write_text(json.dumps({'format': 'systura-conflicts/1', 'conflicts': [
+            {'id': ident, 'revision': revision, 'note': 'materially different meanings'}]}))
+        self.addCleanup(path.unlink, missing_ok=True)
+        return str(path)
+
+    def test_cli_lifecycle_blocks_any_conflict_for_allocated_id(self):
+        self.commit_records()
+        self.assert_rejected(('--known-conflict', self.conflict_file('A', 7), 'retire', 'A'),
+                             'known-conflict')
+        result = self.run_cli('--known-conflict', self.conflict_file('B', 7), 'retire', 'A')
+        self.assertEqual(0, result.returncode, result.stdout)
+
+    def test_cli_change_and_reindex_block_rewritten_definition_conflicts(self):
+        blocked = self.conflict_file('A', 1)
+        self.assert_rejected(('--known-conflict', blocked, 'change', 'A', '--title', 'New',
+                              '--non-material'), 'known-conflict')
+        other = self.conflict_file('A', 2)
+        result = self.run_cli('--known-conflict', other, 'change', 'A', '--title', 'New',
+                              '--non-material')
+        self.assertEqual(0, result.returncode, result.stdout)
+        self.edit('A', '# A A', '# A Updated')
+        self.assert_rejected(('--known-conflict', blocked, 'reindex', '--non-material'),
+                             'known-conflict')
+        unrelated = self.run_cli('--known-conflict', self.conflict_file('U', 1),
+                                 'reindex', '--non-material')
+        self.assertEqual(0, unrelated.returncode, unrelated.stdout)
+
+
 if __name__ == '__main__':
     unittest.main()

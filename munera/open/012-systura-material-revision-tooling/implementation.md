@@ -383,3 +383,17 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
   `invalid-maintenance`).
 - Evidence: maintain 51 OK; all modules 193 tests OK (~56s, PYTHONPATH=..:. from tests/).
 - Remaining S5: maintain `--known-conflict` blocking; full maintain-suite evidence item.
+
+## 2026-11-14 — S5 pass 9: maintenance known-conflict blocking (S5 complete)
+
+- `maintain.block_conflicts(name, id, files, after, changed, known)` runs in `proposal`
+  (so preview AND apply's fresh re-proposal): retire/restore → any `known.revisions(id)`;
+  change/reindex → `(ID, current revision)` of each definition whose file is in `changed`
+  OR whose prior index row (`prepare_reindex(...).rows`) differs before/after (covers
+  reindex of a manual title edit, where only the index row changes). Error `known-conflict`
+  exit 2, `input_state: working`, location = definition path.
+- Link-label navigation rewrites count as rewritten definitions (source file bytes change).
+- Tests: `test_cli_lifecycle_blocks_any_conflict_for_allocated_id`,
+  `test_cli_change_and_reindex_block_rewritten_definition_conflicts`.
+- Evidence: maintain 53 OK; all modules 195 tests OK (~57s, PYTHONPATH=..:. from tests/).
+- Next: S6 (graph) incl. the deferred capture-race follow-ups in S1/S2.
