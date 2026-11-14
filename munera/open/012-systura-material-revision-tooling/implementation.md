@@ -68,3 +68,16 @@
   provenance must be read with its explicit requirement to ignore replacement objects,
   not as blanket refusal of repositories containing replace refs. Correct the plan
   to the selected contracts; no new product scope or live relationship review is needed.
+
+## 2026-11-13 — Design-follow-up implementation pointers
+
+- Resolve overlapping ambiguity/inconsistency items together before freezing contracts
+  again; a schema completion must not preserve the contradictory semantics identified
+  by the later pass. Earlier "all frozen/no inconsistencies" planning notes are
+  historical assertions, not evidence that these open findings are resolved.
+- Relevant existing safeguards: `scripts/systura_versions.py::Repository.git` already
+  passes `--no-replace-objects`; `tests/test_systura_review.py` contains real-Git
+  shallow/graft and historical-index checks. Reuse safety intent, not SHA-era expected
+  identities. `tests/test_systura_maintain.py` covers stale preconditions, unsafe journal
+  paths, rollback refusal after later edits and live-owner recovery exclusion;
+  `systura-protocol/navigation-maintenance.md` specifies the journal bytes/path contract.
