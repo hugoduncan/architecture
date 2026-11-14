@@ -7,9 +7,10 @@ D4's unversioned link grammar; [D22](systura/decisions/D22-use-revision-pinned-l
 selects local review with materiality-controlled propagation. The protocol now
 specifies these rules. Stored definitions have committed revision-1 baselines; 90
 reviewed edges now carry pins, while 22 unresolved/adverse edges remain unassessed.
-See [baseline adoption](baseline-adoption/INDEX.md). Existing tools still use
-the unversioned grammar and SHA-based events; they do not accept pins yet. No general
-migration/compatibility layer is required; pin publication is recorded separately from the baseline; tool updates remain separate.
+See [baseline adoption](baseline-adoption/INDEX.md). Task 012 tooling
+reads and validates numbered markers, pins and Refines (acceptance pending); SHA
+commands and assessment events are retired without a compatibility layer. Pin
+publication is recorded separately from the baseline.
 
 ## Authoring
 
@@ -60,8 +61,8 @@ subgraph, including archived and cross-entity records. Multiple parents are allo
 with explicit contribution rationale. The link does not imply complete coverage,
 individual/joint satisfaction, AND/OR grouping, inheritance, or approval. Do not infer
 inverse/transitive assertions. Review adequacy when meaning changes; Refines does
-not create a validity dependency or automatic freshness stream. Python support remains
-unimplemented alongside pin support.
+not create a validity dependency or automatic freshness stream. Task 012 tooling
+validates Refines endpoints and acyclicity (acceptance pending).
 
 ## Local review and propagation
 
@@ -119,13 +120,13 @@ Renaming or moving a target requires updating incoming navigation links, includi
 those in archived definitions; exact-version citations derive paths from history. Stable IDs preserve identity but do not eliminate this
 maintenance cost. Archives are not frozen snapshots; Git retains earlier text.
 
-## Existing commands — older grammar only
+## Commands
 
-The current `scripts/systura_relationships.py build|check` commands validate the older
-unversioned grammar, not pins or Refines. Do not use their success as current-protocol
-conformance. Tool changes are separate work; [existing usage](systura/revision-tooling.md)
-records the implementation boundary. Structural validation never establishes semantic
-refinement, approval, or review completion.
+`scripts/systura_relationships.py check|build` validates the numbered/pinned grammar,
+including Refines, and checks or previews the derived TSV; `scripts/systura_review.py`
+provides current/resolve/history/status/find/node/graph/validate and explicit
+authoring. See [usage](systura/revision-tooling.md). Structural validation never
+establishes semantic refinement, approval, or review completion.
 
 For discovery, filter the logical-edge TSV by source/target ID, then retrieve selected
 definitions through proposition indexes. Generation must read authoritative definitions;

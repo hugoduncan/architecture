@@ -468,3 +468,15 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
   41 unassessed); no clean/approval verdict.
 - Nonmutation: `.git/index` sha256 unchanged; 11 assessment/event JSON sha256 unchanged.
 - Remaining S7: acceptance matrix, adverse-prose byte check, implementation review, S6 follow-up.
+
+## 2026-11-14 — S7 pass 4: preservation check + relationships.md
+
+- Base = first task commit e0cc082. `git diff --numstat e0cc082 HEAD`: 11 `systura/assessments/*.json`
+  zero diff; every pre-existing record file has 0 deleted lines except docs (INDEX, relationships.md,
+  revision-tooling/navigation/working-with-versions/background) and task-012 D25–D30/R19–R25 bodies.
+  No pin added to pre-existing unresolved edges: validate still reports the 46 `incomplete-pin`
+  (D4/D5/D7/D10–D16/KAOS-D3 + task D25–D32). Task D25–D32 Addresses remain unpinned (not cleared).
+- Correction: `systura/relationships.md` DOES exist (pass-2 note wrong); its "tools use SHA / Refines
+  unimplemented / older grammar only" text replaced with task-012 status ("acceptance pending").
+  `relationships check` / `review validate --state working` exit 0.
+- Remaining S7: acceptance matrix, S6 publish.capture follow-up, implementation review.

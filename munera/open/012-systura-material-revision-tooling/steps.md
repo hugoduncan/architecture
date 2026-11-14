@@ -170,11 +170,11 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
 - [x] Run full [actual-repo smoke matrix](plan/verification.md) on one clean H,
       including current/resolve/history of revision 1; record SHAs/paths/outputs,
       environment, dynamic counts and byte/index/status nonmutation. (S7 pass 3, H=da691bf)
-- [ ] Verify historical assessment JSON and preexisting unresolved/adverse links/prose
-      preserved; no new/revised Addresses cleared for acceptance.
+- [x] Verify historical assessment JSON and preexisting unresolved/adverse links/prose
+      preserved; no new/revised Addresses cleared for acceptance. (S7 pass 4)
 - [ ] Update help/usage/README and selected implementation-status docs after verification.
       Done: `revision-tooling.md`, `navigation-maintenance.md`, `working-with-versions.md`,
-      `systura/INDEX.md`, `protocol-prototype-background.md` status text ("acceptance
+      `systura/INDEX.md`, `systura/relationships.md`, `protocol-prototype-background.md` status text ("acceptance
       pending"). R10 body untouched (proposition: needs explicit revision judgment).
       After acceptance: drop "acceptance pending" wording.
 - [ ] Successfully review implementation before knowledge extraction; record limits
