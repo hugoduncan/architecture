@@ -480,3 +480,12 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
   unimplemented / older grammar only" text replaced with task-012 status ("acceptance pending").
   `relationships check` / `review validate --state working` exit 0.
 - Remaining S7: acceptance matrix, S6 publish.capture follow-up, implementation review.
+
+## 2026-11-14 — S7 pass 5: acceptance matrix
+
+- `acceptance-matrix.md` maps every R19–R27 satisfaction bullet to named tests / Smoke / Preserve checks.
+- Gap found + closed: R20 "rebase" had no test → `test_rebase_and_merge_keep_unchanged_revision_identity`
+  (history; rebased+merge commits share D1@1 group; pre-rebase commit unreachable, not returned).
+- Suite: `python3 -m unittest discover -s tests -p 'test_systura_*.py'` → 210 OK, 73.8s, exit 0.
+- Stdlib-only verified by grep of script imports (fcntl = Unix lock, allowed by R24).
+- Remaining S7: S6 publish.capture follow-up (optional), implementation review, drop "acceptance pending" after human acceptance.

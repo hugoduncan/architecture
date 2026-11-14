@@ -164,7 +164,8 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
 
 ## S7 — Acceptance, implementation review and handoff (R25, D30)
 
-- [ ] Complete per-criterion R19–R27 acceptance matrix with actual evidence.
+- [x] Complete per-criterion R19–R27 acceptance matrix with actual evidence.
+      [acceptance-matrix.md](acceptance-matrix.md) (S7 pass 5; added rebase/merge history test).
 - [x] Run ALL `tests/test_systura_*.py` to completion; record exact commands, counts,
       runtime, exits, failures/re-runs. Killed suites and old parser are not success.
 - [x] Run full [actual-repo smoke matrix](plan/verification.md) on one clean H,

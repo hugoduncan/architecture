@@ -166,6 +166,26 @@ class NumberedResolutionTests(Fixture):
         groups = self.repo.cli("resolve", "D1@1")["occurrences"]
         self.assertIn(sorted([picked, copy]), [g["commits"] for g in groups])
 
+    def test_rebase_and_merge_keep_unchanged_revision_identity(self):
+        self.repo.commit("base", self.pinned("R1"))
+        self.repo.git("checkout", "-q", "-b", "side")
+        original = self.repo.commit("pin", self.pinned("R1@1"))
+        self.repo.git("checkout", "-q", "main")
+        self.repo.put("README.md", "advance\n")
+        self.repo.commit("advance main")
+        self.repo.git("checkout", "-q", "side")
+        self.repo.git("rebase", "-q", "main")
+        rebased = self.repo.git("rev-parse", "HEAD")
+        self.repo.git("checkout", "-q", "main")
+        self.repo.git("merge", "-q", "--no-ff", "-m", "merge side", "side")
+        merged = self.repo.git("rev-parse", "HEAD")
+        self.assertEqual("D1@1", self.repo.cli("current", "D1")["committed_reference"])
+        groups = [g["commits"] for g in self.repo.cli("resolve", "D1@1")["occurrences"]]
+        pinned = [g for g in groups if rebased in g]
+        self.assertEqual(1, len(pinned))
+        self.assertIn(merged, pinned[0])
+        self.assertNotIn(original, sum(groups, []))
+
 
 class AdoptionTests(Fixture):
     def unnumbered(self, body="Text."):
