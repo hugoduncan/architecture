@@ -1,8 +1,9 @@
 # Planned contract verification and repository smoke
 
 These are named future tests/assertions, not passing evidence. Use real temporary Git
-repositories and subprocess CLI calls; no mocks of Git, locks or publication. A bounded
-capture/publication hook may coordinate real filesystem/process races. Retain applicable
+repositories and subprocess CLI calls; no mocks of Git, locks or publication. Read
+capture races are coordinated in-process by mutating real repository state between
+`capture.read_capture` and `capture.recheck` (no production test hook). Retain applicable
 existing safety regressions while replacing obsolete SHA/event expectations.
 
 ## Follow-up coverage
@@ -22,7 +23,7 @@ existing safety regressions while replacing obsolete SHA/event expectations.
 | `adoption_historical_move_archive` (S2) | Historical index paths retrieve old/new locations without resetting lineage |
 | `numbered_resolution_multiple_states` (S2) | Two same-number pin states succeed with all provenance; full commit selects each exactly; unknown/absent/mismatch/unavailable remain distinct |
 | `replacement_objects_ignored` (S2) | Replace ref leaves original retained content/provenance unchanged; replacement-only synthetic selector and mismatched ID/N fail; shallow/graft refusal remains |
-| `snapshot_races_both_states` (S6) | HEAD movement, raw/staged index changes, canonical additions including ignored/unindexed, deletion/replacement and same-size/restored-mtime byte edits fail for head and working |
+| `snapshot_races_both_states` (S6; `tests/test_systura_capture.py`, state-independent capture) | HEAD movement, raw/staged index changes, canonical additions including ignored/unindexed, deletion/replacement and same-size/restored-mtime byte edits fail for head and working |
 | `snapshot_pending_separation` (S3/S6) | Staged-only/working-only/new IDs, HEAD immutable content and null committed reference; empty-valid vs missing/invalid model |
 | `json_cli_contracts` (S2–S6) | Documented command examples/root placement, schema keys/kinds, content omission, sorted output, structured usage failures, success 0/error 2 |
 | `status_lifecycle_and_precedence` (S3) | Retired source/target with fresh/stale/unassessed/pending; malformed/unavailable/conflict errors outrank pending; separate dependencies/addresses, all endpoint fields |

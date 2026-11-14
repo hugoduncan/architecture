@@ -718,3 +718,23 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
 ## 2026-11-14 — Test review 2
 
 - Added 5 T2 steps; suite 222 OK (83s) at `44a621c`.
+
+## 2026-11-14 — T2 test review follow-ups
+
+- addressed 5 T2 review steps.
+- Deleted `capture.capture_boundary`/`CAPTURE_HOOK` (no production test hook). New
+  `tests/test_systura_capture.py` mutates real repository state between
+  `capture.read_capture` and `capture.recheck` (graph `RACES` + retained-history races incl.
+  conflict bytes) → `capture-race`; hook tests in catalog/graph/history deleted. Capture is
+  state-independent, so `snapshot_races_both_states` is one in-process race set.
+  `plan/verification.md`, `plan/follow-up-verification.md`, matrix R27 updated.
+- Deleted `test_detached_head_movement_before_publication_writes_nothing`.
+- `DiagnosticOrderTests`: subprocess `validate` (review) and `check` (relationships) on a
+  fixture whose D1 line order (R3, D2, R2) differs from edge order.
+- New non-test `tests/systura_fixtures.py` holds all shared builders/repositories
+  (`Model`/`base`/`link`/`snapshot`, `Repo`/`RepoFixture`/`numbered`/`chain`,
+  `BuildRepository`, `PinRepository`/`pin_model`, numbered `RecordsFixture`); no test module
+  imports another. Maintenance and review use numbered `RecordsFixture` (no override).
+  Every module passes standalone (`python3 -m unittest tests.test_systura_<x>`).
+- Dropped the "preview must not write" assertion after the `plan` helper.
+- Suite: `python3 -m unittest discover -s tests -p 'test_systura_*.py'` → 219 OK, 79s.

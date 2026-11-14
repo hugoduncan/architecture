@@ -6,9 +6,6 @@ step 5); writers (authoring, maintenance, relationship build) start from
 `first_capture`; post-write results project `current_state`.
 """
 
-import os
-import subprocess
-
 try:
     from . import systura_catalog as catalog
     from . import systura_history as history
@@ -74,23 +71,8 @@ def reread_digests(digests):
     return tuple((path, publish.sha256(catalog.read_optional(path))) for path, _ in digests)
 
 
-CAPTURE_HOOK = "SYSTURA_CAPTURE_HOOK"
-
-
-def capture_boundary(root):
-    """Deterministic test coordination point between projection and recheck.
-
-    When SYSTURA_CAPTURE_HOOK names an executable it runs (cwd ROOT) and may
-    mutate the repository; read commands must then fail `capture-race`.
-    """
-    hook = os.environ.get(CAPTURE_HOOK)
-    if hook:
-        subprocess.run([hook], cwd=root, check=True)
-
-
 def recheck(root, before):
     """Re-observe every fingerprinted input, re-reading the bound conflict files."""
-    capture_boundary(root)
     after = fingerprint(root, catalog.working_snapshot(root), reread_digests(before["conflicts"]))
     if after != before:
         raise catalog.CatalogError("capture-race", "repository inputs changed during capture; re-run")

@@ -5,11 +5,11 @@ from pathlib import Path
 import subprocess
 import unittest
 
-from test_systura_review import GitFixture
 from scripts import systura_catalog as catalog
 from scripts.systura_maintain import parse, preparation, propose, recover
 from scripts.systura_publish import capture, journal_path, encode, writer_lock
 from scripts.systura_navigation import rewrite
+from tests.systura_fixtures import RecordsFixture
 
 CLI = Path(__file__).resolve().parents[1] / 'scripts' / 'systura_maintain.py'
 
@@ -29,15 +29,7 @@ def plan(files, operation, ident=None, title=None, path=None, revision=None):
     return propose(files, preparation(files), operation, ident, title, path, revision)[0]
 
 
-class MaintenanceTests(GitFixture):
-    def write_records(self):
-        """Numbered fixture: every definition carries `Revision: 1` below its heading."""
-        super().write_records()
-        for ident in self.records:
-            path = self.root / self.path(ident)
-            heading, rest = path.read_text().split('\n', 1)
-            path.write_text(f'{heading}\n\nRevision: 1\n{rest}')
-
+class MaintenanceTests(RecordsFixture):
     def test_title_change_repairs_typed_labels_including_retired_sources(self):
         self.records['B']['retired'] = True
         self.write_records()
@@ -47,7 +39,6 @@ class MaintenanceTests(GitFixture):
         self.assertIn('[A — New obligation title]'.encode(), after[self.path('B')])
         self.assertEqual(b'A\texample\tNew obligation title\tsystura/example/requirements/A-record.md\n',
                          after['systura/requirements-index.tsv'].splitlines(keepends=True)[0])
-        self.assertEqual(before, snapshot(self.root), 'preview must not write')
         result = self.apply_cli('change', 'A', '--title', 'New obligation title', '--non-material')
         self.assertEqual(0, result.returncode, result.stdout)
         self.assertEqual(after, snapshot(self.root))

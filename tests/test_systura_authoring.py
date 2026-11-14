@@ -8,59 +8,15 @@ verbatim through `sh`, CLI usage failures (exit 2, JSON envelope) and authoring
 
 import json
 import os
-from pathlib import Path
 import subprocess
 import sys
-import tempfile
 import unittest
 
 from scripts import systura_catalog as catalog
 from scripts import systura_publish as publish
-from tests.test_systura_catalog import base
-from tests import test_systura_pin as pin
-
-
-SCRIPTS = Path(__file__).resolve().parents[1] / "scripts"
-RELATIONSHIPS = SCRIPTS / "systura_relationships.py"
-MAINTAIN = SCRIPTS / "systura_maintain.py"
-INDEX = catalog.RELATIONSHIP_INDEX
-
-
-class Repository(unittest.TestCase):
-    def setUp(self):
-        temporary = tempfile.TemporaryDirectory()
-        self.addCleanup(temporary.cleanup)
-        self.root = Path(temporary.name).resolve() / "repo"
-        self.root.mkdir()
-        self.outside = Path(temporary.name).resolve()
-        self.git("init", "-q")
-        for path, content in base().files.items():
-            (self.root / path).parent.mkdir(parents=True, exist_ok=True)
-            (self.root / path).write_text(content, encoding="utf-8")
-        (self.root / INDEX).write_text("stale\n")
-        self.git("add", "-A")
-        self.git("commit", "-qm", "model")
-
-    def git(self, *args):
-        env = {**os.environ, "GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@t",
-               "GIT_COMMITTER_NAME": "t", "GIT_COMMITTER_EMAIL": "t@t", "GIT_OPTIONAL_LOCKS": "0"}
-        return subprocess.run(["git", *args], cwd=self.root, check=True, env=env,
-                              capture_output=True, text=True).stdout
-
-    def run_cli(self, script, *args, code=0):
-        result = subprocess.run([sys.executable, script, "--root", self.root, *args],
-                                capture_output=True, text=True)
-        self.assertEqual(code, result.returncode, result.stdout + result.stderr)
-        return json.loads(result.stdout) if result.stdout.strip().startswith("{") else result
-
-    def preview(self):
-        result = self.run_cli(RELATIONSHIPS, "build")
-        saved = self.outside / "build.json"
-        saved.write_text(json.dumps(result))
-        return result, saved
-
-    def apply(self, saved, token, code=0):
-        return self.run_cli(RELATIONSHIPS, "build", "--apply", "--preview", saved, "--token", token, code=code)
+from tests.systura_fixtures import (CLEAN, D1, INDEX, MAINTAIN, RELATIONSHIPS, REVIEW, SCRIPTS,
+                                    BuildRepository as Repository,
+                                    PinRepository, base)
 
 
 class RoundTripTests(Repository):
@@ -164,32 +120,6 @@ class TamperTests(Repository):
             publish.bound_request(self.root, head, operation, working.files, {}, {}, writes=(INDEX,))
         self.assertEqual("capture-race", raised.exception.code)
 
-    def test_detached_head_movement_before_publication_writes_nothing(self):
-        self.git("checkout", "-q", "--detach")
-        head = self.git("rev-parse", "HEAD").strip()
-        moved = self.git("commit-tree", "HEAD^{tree}", "-p", "HEAD", "-m", "moved").strip()
-        operation = {"name": "build", "arguments": {}, "conflicts": []}
-        calls = []
-
-        def compute(paths):
-            calls.append(paths)
-            if len(calls) == 3:  # preview, in-lock recompute, then the pre-write recheck
-                self.git("update-ref", "--no-deref", "HEAD", moved)
-            manifest, working = publish.capture(self.root, head, writes=(INDEX,))
-            before = {INDEX: working.files.get(INDEX)}
-            after = {INDEX: catalog.parse_catalog(working).tsv()}
-            return publish.request(self.root, operation, manifest, before, after), before, after
-
-        req, before, after = compute([])
-        saved = self.outside / "build.json"
-        saved.write_text(json.dumps(publish.presentation(req, before, after, False)))
-        with self.assertRaises(catalog.CatalogError) as raised:
-            publish.apply(self.root, saved, publish.token(req), operation, compute)
-        self.assertEqual("capture-race", raised.exception.code)
-        self.assertEqual(3, len(calls))
-        self.assertEqual(b"stale\n", (self.root / INDEX).read_bytes())
-        self.assertFalse(publish.journal_path(self.root).exists())
-
     def test_new_untracked_definition_invalidates(self):
         result, saved = self.preview()
         (self.root / "systura/example/requirements/R9-new.md").write_text("# R9 New\n")
@@ -226,7 +156,7 @@ class WriterTests(Repository):
         journal.write_text(json.dumps({INDEX: {"before": publish.encode(b"stale\n"),
                                                "after": publish.encode(b"partial\n")}}))
         for script, args in ((RELATIONSHIPS, ("build",)),
-                             (pin.REVIEW, ("preview-revision", "R1", "--non-material")),
+                             (REVIEW, ("preview-revision", "R1", "--non-material")),
                              (MAINTAIN, ("reindex", "--non-material"))):
             with self.subTest(args=args):
                 error = self.run_cli(script, *args, code=2)["error"]
@@ -266,7 +196,7 @@ python3 scripts/systura_relationships.py --root "$REPO" check --state head > "$O
 """
 
 
-class CrossProcessExampleTests(pin.Repository):
+class CrossProcessExampleTests(PinRepository):
     """plan/cli.md examples, exact spellings, executed by an independent shell."""
 
     def test_documented_examples_run_end_to_end(self):
@@ -282,14 +212,14 @@ class CrossProcessExampleTests(pin.Repository):
         self.assertEqual("R1", load("history.json")["id"])
         self.assertIn("dependencies", load("status.json"))
         self.assertEqual(("write", True), (load("applied.json")["effect"], load("applied.json")["applied"]))
-        self.assertIn("[D2@1 — Store]", self.read(pin.D1))
+        self.assertIn("[D2@1 — Store]", self.read(D1))
         self.assertEqual("", before)
-        self.assertEqual([f" M {pin.D1}"], self.git("status", "--porcelain").splitlines())
+        self.assertEqual([f" M {D1}"], self.git("status", "--porcelain").splitlines())
 
 
-class CliUsageTests(pin.Repository):
+class CliUsageTests(PinRepository):
     def assertUsage(self, *args):
-        result = subprocess.run([sys.executable, pin.REVIEW, "--root", self.root, *args],
+        result = subprocess.run([sys.executable, REVIEW, "--root", self.root, *args],
                                 capture_output=True, text=True)
         self.assertEqual(2, result.returncode, result.stdout + result.stderr)
         self.assertEqual("usage", json.loads(result.stdout)["error"]["code"])
@@ -308,9 +238,9 @@ class CliUsageTests(pin.Repository):
         self.assertEqual("", self.git("status", "--porcelain"))
 
 
-class AuthoringWriterTests(pin.Repository):
+class AuthoringWriterTests(PinRepository):
     def preview(self):
-        result = self.run_cli("preview-pin", *pin.CLEAN)
+        result = self.run_cli("preview-pin", *CLEAN)
         saved = self.outside / "pin.json"
         saved.write_text(json.dumps(result))
         return result, saved
@@ -319,34 +249,34 @@ class AuthoringWriterTests(pin.Repository):
         return self.run_cli("apply-pin", "--preview", saved, "--token", token, code=code)
 
     def test_contention_and_remaining_journal_refuse_pin_without_writing(self):
-        original = self.read(pin.D1)
+        original = self.read(D1)
         result, saved = self.preview()
         with publish.writer_lock(self.root):
             self.assertEqual("writer-busy", self.apply(saved, result["token"], code=2)["error"]["code"])
         publish.journal_path(self.root).write_text(json.dumps(
-            {pin.D1: {"before": publish.encode(original.encode()), "after": publish.encode(b"partial\n")}}))
+            {D1: {"before": publish.encode(original.encode()), "after": publish.encode(b"partial\n")}}))
         self.assertEqual("recovery-required", self.apply(saved, result["token"], code=2)["error"]["code"])
-        self.assertEqual(original, self.read(pin.D1))
+        self.assertEqual(original, self.read(D1))
 
     def test_interrupted_pin_recovers_and_later_edit_refuses(self):
-        original = self.read(pin.D1)
+        original = self.read(D1)
         journal = publish.journal_path(self.root)
-        entry = {pin.D1: {"before": publish.encode(original.encode()), "after": publish.encode(b"partial\n")}}
-        self.write(pin.D1, "partial\n")
+        entry = {D1: {"before": publish.encode(original.encode()), "after": publish.encode(b"partial\n")}}
+        self.write(D1, "partial\n")
         journal.write_text(json.dumps(entry))
         subprocess.run([sys.executable, MAINTAIN, "--root", self.root, "recover", "--apply"], check=True,
                        capture_output=True)
-        self.assertEqual(original, self.read(pin.D1))
+        self.assertEqual(original, self.read(D1))
         self.assertFalse(journal.exists())
-        self.write(pin.D1, "someone else\n")
+        self.write(D1, "someone else\n")
         journal.write_text(json.dumps(entry))
         result = subprocess.run([sys.executable, MAINTAIN, "--root", self.root, "recover", "--apply"],
                                 capture_output=True)
         self.assertEqual(2, result.returncode)
         self.assertTrue(journal.exists())
-        self.assertEqual("someone else\n", self.read(pin.D1))
+        self.assertEqual("someone else\n", self.read(D1))
         journal.unlink()
-        self.write(pin.D1, original)
+        self.write(D1, original)
         result, saved = self.preview()  # recovered state publishes normally
         self.assertTrue(self.apply(saved, result["token"])["applied"])
 

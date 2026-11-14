@@ -370,26 +370,26 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
 
 ## T2 — Second test review follow-ups
 
-- [ ] `capture.capture_boundary` runs any executable named by env `SYSTURA_CAPTURE_HOOK` on
+- [x] `capture.capture_boundary` runs any executable named by env `SYSTURA_CAPTURE_HOOK` on
       every read: a test-only production code path. Delete it; cover race detection in-process
       by mutating repository state (the `RACES` scripts) between `capture.read_capture` and
       `capture.recheck` and asserting `capture-race`. Port/delete the hook tests
       (`catalog.test_check_rechecks_capture_boundary`, `graph.CaptureRaceTests`,
       `history.test_retained_capture_races`); update `plan/verification.md` and the matrix (R27).
-- [ ] `authoring.test_detached_head_movement_before_publication_writes_nothing` substitutes a
+- [x] `authoring.test_detached_head_movement_before_publication_writes_nothing` substitutes a
       test-written `compute` for production build and asserts the internal call count (3,
       "preview, in-lock recompute, pre-write recheck"). Delete it (HEAD re-read is covered by
       `test_capture_rereads_detached_head`; ref moves by the stale-input tests) or drive the
       production build without the count assertion.
-- [ ] `catalog.DiagnosticOrderTests` calls `cli.main` with an injected run lambda and pins
+- [x] `catalog.DiagnosticOrderTests` calls `cli.main` with an injected run lambda and pins
       "cli.main sorts". Replace with a subprocess `validate`/`check` on a fixture with unpinned
       edges across several files/lines, asserting results.md location/line/code/edge order.
-- [ ] Test modules are not uniformly importable: `test_systura_maintain` uses
+- [x] Test modules are not uniformly importable: `test_systura_maintain` uses
       `from test_systura_review import GitFixture` (`python3 -m unittest tests.test_systura_maintain`
       fails), and `graph.CaptureRaceTests` is defined after the `__main__` guard. Tests import
       fixtures from other test modules (catalog, pin, history, status, review); move shared
       builders into one non-test helper module, and give maintenance a numbered fixture instead of
       overriding the unnumbered SHA-era `GitFixture.write_records`.
-- [ ] `maintain.test_title_change_repairs_typed_labels_including_retired_sources` asserts
+- [x] `maintain.test_title_change_repairs_typed_labels_including_retired_sources` asserts
       "preview must not write" after the pure `plan` test helper, which is not a preview; drop the
       assertion (CLI preview nonmutation is covered elsewhere).

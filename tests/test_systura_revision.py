@@ -10,7 +10,7 @@ revision leg) and allocation-scope known conflicts
 import json
 
 from scripts import systura_publish as publish
-from tests.test_systura_pin import D1, R1, Repository
+from tests.systura_fixtures import D1, R1, PinRepository as Repository
 
 
 class Revision(Repository):

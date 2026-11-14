@@ -81,7 +81,7 @@ Evidence, not approval. Test files are `tests/test_systura_<file>.py`; names omi
 |---|---|
 | Exact ID active/retired/isolated; literal casefolded search | graph: `exact_id_retrieves_active_retired_isolated_and_unknown_fails`, `title_search_is_literal_casefolded_and_misses_succeed` |
 | Content + both directions, kinds, pins, unassessed, Refines | graph: `node_adjacency_both_directions_and_content` |
-| Miss vs invalid vs unknown vs pending, subprocess | graph: `invalid_catalog_fails_with_attributed_state`, `pending_new_id_is_absent_from_head_but_found_in_working`, `empty_valid_model_exports_empty_arrays_but_missing_model_fails` |
+| Miss vs invalid vs unknown vs pending, subprocess | graph: `invalid_catalog_fails_with_attributed_state`, `pending_new_id_is_absent_from_head_but_found_in_working`, `empty_valid_model_exports_empty_arrays_but_missing_model_fails`; capture: `every_race_between_capture_and_recheck_fails` (in-process, between `read_capture`/`recheck`) |
 
 ## R27 — graph export
 
@@ -89,5 +89,5 @@ Evidence, not approval. Test files are `tests/test_systura_<file>.py`; names omi
 |---|---|
 | Reconstruct nodes/edges/locations, isolated/retired, kinds, pins, Refines | graph: `complete_graph_reconstructs_nodes_edges_and_locations` |
 | Single state, pending disclosed, no substitution | graph: `selected_state_never_mixes_pending_content` |
-| Malformed/missing endpoint/race fail; empty valid → empty arrays | graph: `refines_cycle_and_unknown_endpoint_fail`, `snapshot_races_both_states`, `empty_valid_model_exports_empty_arrays_but_missing_model_fails` |
+| Malformed/missing endpoint/race fail; empty valid → empty arrays | graph: `refines_cycle_and_unknown_endpoint_fail`, `empty_valid_model_exports_empty_arrays_but_missing_model_fails`; capture: `every_race_between_capture_and_recheck_fails` (in-process, between `read_capture`/`recheck`) |
 | Deterministic; bytes unchanged; no approval annotation | graph: `complete_graph_reconstructs_nodes_edges_and_locations`; Smoke (repeat bytes identical, index/JSON sha unchanged) |

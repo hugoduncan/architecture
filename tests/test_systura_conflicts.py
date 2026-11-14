@@ -12,9 +12,7 @@ import unittest
 from scripts import systura_capture as capture
 from scripts import systura_catalog as catalog
 from scripts import systura_conflicts as conflicts
-from tests.test_systura_authoring import RELATIONSHIPS, Repository
-from tests.test_systura_history import Repo
-from tests.test_systura_status import chain
+from tests.systura_fixtures import RELATIONSHIPS, BuildRepository as Repository, Repo, chain
 
 
 def document(*entries):

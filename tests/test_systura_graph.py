@@ -4,12 +4,10 @@ Every assertion reads only the documented JSON on stdout, as an independent
 consumer would: no Markdown parsing and no import of the Systura modules.
 """
 
-from pathlib import Path
 import hashlib
-import tempfile
 import unittest
 
-from tests.test_systura_history import Repo
+from tests.systura_fixtures import RepoFixture
 
 
 def model():
@@ -26,12 +24,7 @@ def model():
                              ("Affects", "Q1", "Q1")]}}
 
 
-class Fixture(unittest.TestCase):
-    def setUp(self):
-        temporary = tempfile.TemporaryDirectory()
-        self.addCleanup(temporary.cleanup)
-        self.repo = Repo(Path(temporary.name) / "repo")
-
+class Fixture(RepoFixture):
     def read(self, command, *args, scope=None):
         result = self.repo.cli(command, *args)
         self.assertEqual(("systura/1", "read", self.repo.git("rev-parse", "HEAD")),
@@ -220,42 +213,3 @@ class ValidateAndUsageTests(Fixture):
 if __name__ == "__main__":
     unittest.main()
 
-
-# Mutations run by SYSTURA_CAPTURE_HOOK between projection and the final recheck.
-# R7 is gitignored and unindexed: physical canonical scanning must still notice it.
-RACES = {
-    "head-moves": "git commit -q --allow-empty -m moved",
-    "staged-index-only": "echo x > notes.txt && git add notes.txt",
-    "ignored-unindexed-addition": "echo '# R7 New' > systura/ex/requirements/R7-record.md",
-    "deletion": "rm systura/ex/requirements/R9-record.md",
-    "inode-replacement": ("cp systura/ex/requirements/R9-record.md r9.tmp && "
-                          "mv r9.tmp systura/ex/requirements/R9-record.md"),
-    "same-size-restored-mtime": (
-        "python3 -c \"import os; p='systura/ex/requirements/R9-record.md'; s=os.stat(p); "
-        "b=open(p,'rb').read(); open(p,'wb').write(b.replace(b'Text.', b'Txet.')); "
-        "os.utime(p, ns=(s.st_atime_ns, s.st_mtime_ns))\""),
-}
-
-
-class CaptureRaceTests(Fixture):
-    def hook(self, script):
-        path = self.repo.root.parent / "hook.sh"
-        path.write_text("#!/bin/sh\nset -e\n" + script + "\n")
-        path.chmod(0o755)
-        return {"SYSTURA_CAPTURE_HOOK": str(path)}
-
-    def test_snapshot_races_both_states(self):
-        for state in ("head", "working"):
-            for name, script in RACES.items():
-                with self.subTest(state=state, race=name):
-                    self.setUp()
-                    self.repo.put(".gitignore", "R7-record.md\n")
-                    self.repo.commit("model", model())
-                    payload = self.repo.cli("graph", "--state", state, code=2, env=self.hook(script))
-                    self.assertEqual("capture-race", payload["error"]["code"])
-                    self.assertNotIn("nodes", payload)
-
-    def test_noop_hook_succeeds(self):
-        self.repo.commit("model", model())
-        result = self.repo.cli("graph", env=self.hook("true"))
-        self.assertEqual(7, len(result["nodes"]))

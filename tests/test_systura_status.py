@@ -1,25 +1,11 @@
 """Freshness-status family (task 012 S3): real Git repositories, subprocess CLI; no mocks."""
 
-from pathlib import Path
-import tempfile
 import unittest
 
-from tests.test_systura_history import Repo
+from tests.systura_fixtures import RepoFixture, chain
 
 
-def chain(a=1, b=1, c=1, pin_b="A@1", pin_c="B@1", note="Text."):
-    """C depends on B depends on A."""
-    return {"A": {"revision": a},
-            "B": {"revision": b, "links": [("Depends on", pin_b, "A")]},
-            "C": {"revision": c, "body": note, "links": [("Depends on", pin_c, "B")]}}
-
-
-class Fixture(unittest.TestCase):
-    def setUp(self):
-        temporary = tempfile.TemporaryDirectory()
-        self.addCleanup(temporary.cleanup)
-        self.repo = Repo(Path(temporary.name) / "repo")
-
+class Fixture(RepoFixture):
     def status(self, *args):
         result = self.repo.cli("status", *args)
         self.assertEqual(("relationship-freshness", "read"), (result["scope"], result["effect"]))

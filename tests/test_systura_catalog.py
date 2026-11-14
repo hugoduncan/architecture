@@ -1,7 +1,6 @@
 """Catalog/grammar family (task 012 S1): real files, real Git, subprocess CLI; no mocks."""
 
 import json
-import os
 from pathlib import Path
 import subprocess
 import sys
@@ -9,51 +8,10 @@ import tempfile
 import unittest
 
 from scripts import systura_catalog as catalog
+from tests.systura_fixtures import REVIEW, Model, base, git_in, link, snapshot, write_model
 
 
 SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "systura_relationships.py"
-
-
-def snapshot(files, symlinks=()):
-    return catalog.Snapshot("working", {k: v.encode() for k, v in files.items()}, frozenset(symlinks))
-
-
-class Model:
-    """In-memory definition builder for pure parsing tests."""
-
-    def __init__(self):
-        self.files = {}
-
-    def add(self, ident, kind, title, relations="", revision="Revision: 1", archived=False,
-            entity="example", body=None):
-        sub = "/archived" if archived else ""
-        path = f"systura/{entity}/{kind}{sub}/{ident}-record.md"
-        marker = f"\n{revision}\n" if revision is not None else ""
-        text = body if body is not None else f"# {ident} {title}\n{marker}\n## Subject\n\nText.\n"
-        if relations:
-            text += "\n## Relationships\n\n" + relations
-        self.files[path] = text
-        index = f"systura/{'archived/' if archived else ''}{kind}-index.tsv"
-        self.files[index] = self.files.get(index, "") + f"{ident}\t{entity}\t{title}\t{path}\n"
-        return path
-
-    def parse(self, **kw):
-        return catalog.parse_catalog(snapshot(self.files), **kw)
-
-
-def link(label, token, title, kind, ident, up="../"):
-    target = f"{ident}-record.md" if up is None else f"{up}{kind}/{ident}-record.md"
-    return f"- {label}: [{token} — {title}]({target})\n"
-
-
-def base():
-    model = Model()
-    model.add("R1", "requirements", "Find records")
-    model.add("Q1", "qualities", "Context usage")
-    model.add("D1", "decisions", "Use index",
-              link("Addresses", "R1@1", "Find records", "requirements", "R1")
-              + link("Affects", "Q1", "Context usage", "qualities", "Q1"))
-    return model
 
 
 class GrammarTests(unittest.TestCase):
@@ -280,15 +238,10 @@ class GitCliTests(unittest.TestCase):
         self.git("commit", "-qm", "model")
 
     def git(self, *args):
-        env = {**os.environ, "GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@t",
-               "GIT_COMMITTER_NAME": "t", "GIT_COMMITTER_EMAIL": "t@t"}
-        return subprocess.run(["git", *args], cwd=self.root, check=True, env=env,
-                              capture_output=True, text=True).stdout
+        return git_in(self.root, *args)
 
     def write_model(self, model):
-        for path, content in model.files.items():
-            (self.root / path).parent.mkdir(parents=True, exist_ok=True)
-            (self.root / path).write_text(content, encoding="utf-8")
+        write_model(self.root, model)
 
     def cli(self, *args, code=0):
         result = subprocess.run([sys.executable, SCRIPT, "--root", self.root, *args],
@@ -315,20 +268,6 @@ class GitCliTests(unittest.TestCase):
                                                      "incomplete_count")})
             self.assertNotIn("relationships", result)
         self.assertEqual(before, self.tree_state())
-
-    def test_check_rechecks_capture_boundary(self):
-        hook = self.root.parent / f"{self.root.name}-hook.sh"
-        hook.write_text("#!/bin/sh\nset -e\ngit commit -q --allow-empty -m moved\n")
-        hook.chmod(0o755)
-        self.addCleanup(hook.unlink)
-        env = {**os.environ, "SYSTURA_CAPTURE_HOOK": str(hook), "GIT_AUTHOR_NAME": "t",
-               "GIT_AUTHOR_EMAIL": "t@t", "GIT_COMMITTER_NAME": "t", "GIT_COMMITTER_EMAIL": "t@t"}
-        result = subprocess.run([sys.executable, SCRIPT, "--root", self.root, "check"],
-                                capture_output=True, text=True, env=env)
-        self.assertEqual(2, result.returncode, result.stdout + result.stderr)
-        payload = json.loads(result.stdout)
-        self.assertEqual("capture-race", payload["error"]["code"])
-        self.assertNotIn("index_matches", payload)
 
     def test_index_rows_outside_canonical_locations_are_never_read(self):
         outside = self.root.parent / f"{self.root.name}-R1-outside.md"
@@ -446,27 +385,40 @@ class ActualRepositoryTests(unittest.TestCase):
 
 
 class DiagnosticOrderTests(unittest.TestCase):
-    """cli.main sorts every diagnostic array by location/line/code/edge (results.md)."""
+    """results.md: diagnostic arrays ordered by location, line, code, then edge."""
 
-    def test_main_sorts_diagnostics_with_null_as_empty(self):
-        import contextlib
-        import io
-        from scripts import systura_cli as cli
-
-        def d(location, line, code, source=None):
-            return catalog.diagnostic(code, "incomplete", "m", location=location, line=line,
-                                      source=source, kind="addresses" if source else None,
-                                      target="R1" if source else None)
-
-        unsorted = [d("b.md", 2, "x"), d("a.md", 104, "incomplete-pin", "D11"), d(None, None, "z"),
-                    d("a.md", 101, "incomplete-pin", "D11"), d("a.md", 101, "incomplete-pin", "D10"),
-                    d("a.md", 102, "incomplete-pin", "D11")]
-        out = io.StringIO()
-        with contextlib.redirect_stdout(out):
-            self.assertEqual(0, cli.main(lambda argv, context: cli.envelope(diagnostics=unsorted), "", []))
-        got = [(x["location"], x["line"], x["source"]) for x in json.loads(out.getvalue())["diagnostics"]]
-        self.assertEqual([(None, None, None), ("a.md", 101, "D10"), ("a.md", 101, "D11"),
-                          ("a.md", 102, "D11"), ("a.md", 104, "D11"), ("b.md", 2, None)], got)
+    def test_validate_and_check_order_diagnostics_by_location_and_line(self):
+        model = Model()
+        for ident in ("R1", "R2", "R3"):
+            model.add(ident, "requirements", f"Need {ident}")
+        # D1 line order (R3, D2, R2) deliberately differs from edge order (R2, R3, D2).
+        model.add("D2", "decisions", "Later", link("Addresses", "R2", "Need R2", "requirements", "R2"))
+        model.add("D1", "decisions", "Earlier",
+                  link("Addresses", "R3", "Need R3", "requirements", "R3")
+                  + link("Depends on", "D2", "Later", "decisions", "D2", up=None)
+                  + link("Addresses", "R1@1", "Need R1", "requirements", "R1")
+                  + link("Addresses", "R2", "Need R2", "requirements", "R2"))
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        root = Path(temporary.name).resolve()
+        git_in(root, "init", "-q")
+        write_model(root, model)
+        (root / catalog.RELATIONSHIP_INDEX).write_bytes(model.parse().tsv())
+        git_in(root, "add", "-A")
+        git_in(root, "commit", "-qm", "model")
+        d1 = "systura/example/decisions/D1-record.md"
+        d2 = "systura/example/decisions/D2-record.md"
+        for script, command in ((REVIEW, "validate"), (SCRIPT, "check")):
+            with self.subTest(command=command):
+                result = subprocess.run([sys.executable, script, "--root", root, command],
+                                        capture_output=True, text=True)
+                self.assertEqual(0, result.returncode, result.stdout + result.stderr)
+                got = [(d["location"], d["line"], d["code"], d["target"])
+                       for d in json.loads(result.stdout)["diagnostics"]]
+                self.assertEqual([(d1, "R3"), (d1, "D2"), (d1, "R2"), (d2, "R2")],
+                                 [(g[0], g[3]) for g in got])
+                self.assertEqual({"incomplete-pin"}, {g[2] for g in got})
+                self.assertEqual(sorted(g[1] for g in got[:3]), [g[1] for g in got[:3]])
 
 
 if __name__ == "__main__":

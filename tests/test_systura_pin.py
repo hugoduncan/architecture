@@ -7,88 +7,12 @@ publisher round trip (`prepared_revision_no_double_allocation` pin leg,
 """
 
 import json
-import os
 from pathlib import Path
 import subprocess
-import sys
-import tempfile
 import unittest
 
 from scripts import systura_publish as publish
-from tests.test_systura_catalog import Model, link
-
-
-REVIEW = Path(__file__).resolve().parents[1] / "scripts" / "systura_review.py"
-D1 = "systura/example/decisions/D1-record.md"
-D2 = "systura/example/decisions/D2-record.md"
-R1 = "systura/example/requirements/R1-record.md"
-
-
-def model():
-    result = Model()
-    result.add("R1", "requirements", "Find records")
-    result.add("D2", "decisions", "Store")
-    result.add("D1", "decisions", "Use index",
-               link("Addresses", "R1", "Find records", "requirements", "R1")
-               + link("Depends on", "D2", "Store", "decisions", "D2", up=None))
-    return result
-
-
-class Repository(unittest.TestCase):
-    def setUp(self):
-        temporary = tempfile.TemporaryDirectory()
-        self.addCleanup(temporary.cleanup)
-        self.outside = Path(temporary.name).resolve()
-        self.root = self.outside / "repo"
-        self.root.mkdir()
-        self.git("init", "-q")
-        built = model()
-        for path, content in built.files.items():
-            self.write(path, content)
-        self.write("systura/relationships-index.tsv", built.parse().tsv().decode())
-        self.commit()
-
-    def git(self, *args):
-        env = {**os.environ, "GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@t",
-               "GIT_COMMITTER_NAME": "t", "GIT_COMMITTER_EMAIL": "t@t"}
-        return subprocess.run(["git", *args], cwd=self.root, check=True, env=env,
-                              capture_output=True, text=True).stdout
-
-    def write(self, path, content):
-        (self.root / path).parent.mkdir(parents=True, exist_ok=True)
-        (self.root / path).write_text(content, encoding="utf-8")
-
-    def read(self, path):
-        return (self.root / path).read_text(encoding="utf-8")
-
-    def commit(self):
-        self.git("add", "-A")
-        self.git("commit", "-qm", "model")
-
-    def run_cli(self, *args, code=0):
-        result = subprocess.run([sys.executable, REVIEW, "--root", self.root, *args],
-                                capture_output=True, text=True)
-        self.assertEqual(code, result.returncode, result.stdout + result.stderr)
-        return json.loads(result.stdout)
-
-    def preview(self, *args, code=0):
-        result = self.run_cli("preview-pin", *args, code=code)
-        saved = self.outside / "pin.json"
-        saved.write_text(json.dumps(result))
-        return result, saved
-
-    def apply(self, saved, token, *extra, code=0):
-        return self.run_cli(*extra, "apply-pin", "--preview", saved, "--token", token, code=code)
-
-    def error(self, *args):
-        return self.preview(*args, code=2)[0]["error"]
-
-    def bump(self, path, old, new):
-        self.write(path, self.read(path).replace(f"Revision: {old}", f"Revision: {new}"))
-
-
-CLEAN = ("D1", "depends-on", "D2", "--revision", "1", "--affirm-reconciled",
-         "--source-classification", "non-material")
+from tests.systura_fixtures import CLEAN, D1, D2, PinRepository as Repository, link, pin_model as model
 
 
 class RoundTripTests(Repository):

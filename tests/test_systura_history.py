@@ -1,99 +1,21 @@
 """Retained-history family (task 012 S2): real Git repositories, subprocess CLI; no mocks."""
 
 import json
-import os
 from pathlib import Path
 import shutil
 import subprocess
 import sys
-import tempfile
 import unittest
 
 from scripts import systura_catalog as catalog
 from scripts import systura_history as history
+from tests.systura_fixtures import REVIEW, RepoFixture, numbered
 
 
-SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "systura_review.py"
+SCRIPT = REVIEW
 
 
-class Repo:
-    """Temporary Git worktree with a small requirements/decisions catalog builder."""
-
-    def __init__(self, root):
-        self.root = Path(root)
-        self.root.mkdir()
-        self.git("init", "-q", "-b", "main")
-        for key, value in (("user.name", "Systura test"), ("user.email", "t@example.invalid"),
-                           ("commit.gpgsign", "false")):
-            self.git("config", key, value)
-
-    def git(self, *args, check=True):
-        result = subprocess.run(["git", "-C", str(self.root), *args], capture_output=True, text=True)
-        if check and result.returncode:
-            raise AssertionError(result.stderr)
-        return result.stdout.strip()
-
-    def write(self, records):
-        """records: {id: dict(kind, title, revision, archived, body, links)}; replaces the model."""
-        shutil.rmtree(self.root / "systura", ignore_errors=True)
-        rows = {}
-        for ident, spec in records.items():
-            kind = spec.get("kind", "requirements")
-            archived = spec.get("archived", False)
-            path = f"systura/ex/{kind}/{'archived/' if archived else ''}{ident}-record.md"
-            marker = spec.get("revision", 1)
-            text = f"# {ident} {spec.get('title', ident)}\n\n"
-            if marker is not None:
-                text += f"Revision: {marker}\n\n" if isinstance(marker, int) else f"{marker}\n\n"
-            text += spec.get("body", "Text.") + "\n"
-            if spec.get("links"):
-                text += "\n## Relationships\n\n"
-            for label, token, target in spec.get("links", ()):
-                other = records[target]
-                to = (f"systura/ex/{other.get('kind', 'requirements')}/"
-                      f"{'archived/' if other.get('archived') else ''}{target}-record.md")
-                rel = os.path.relpath(to, os.path.dirname(path))
-                text += f"- {label}: [{token} — {other.get('title', target)}]({rel})\n"
-            self.put(path, text)
-            index = f"systura/{'archived/' if archived else ''}{kind}-index.tsv"
-            rows.setdefault(index, []).append(f"{ident}\tex\t{spec.get('title', ident)}\t{path}\n")
-        for index, lines in rows.items():
-            self.put(index, "".join(sorted(lines)))
-        if not rows:
-            self.put("systura/requirements-index.tsv", "")
-
-    def put(self, path, text):
-        target = self.root / path
-        target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_text(text)
-
-    def commit(self, message, records=None):
-        if records is not None:
-            self.write(records)
-        self.git("add", "--all")
-        self.git("commit", "-q", "--allow-empty", "-m", message)
-        return self.git("rev-parse", "HEAD")
-
-    def cli(self, *args, code=0, env=None):
-        result = subprocess.run([sys.executable, str(SCRIPT), "--root", str(self.root), *args],
-                                capture_output=True, text=True, cwd=self.root.parent,
-                                env=None if env is None else {**os.environ, **env})
-        payload = json.loads(result.stdout)
-        if result.returncode != code:
-            raise AssertionError(f"exit {result.returncode}: {result.stdout}{result.stderr}")
-        return payload
-
-
-def numbered(**revisions):
-    return {ident: {"revision": n} for ident, n in revisions.items()}
-
-
-class Fixture(unittest.TestCase):
-    def setUp(self):
-        temporary = tempfile.TemporaryDirectory()
-        self.addCleanup(temporary.cleanup)
-        self.repo = Repo(Path(temporary.name) / "repo")
-
+class Fixture(RepoFixture):
     def error(self, *args):
         payload = self.repo.cli(*args, code=2)
         self.assertNotIn("occurrences", payload)
@@ -406,44 +328,6 @@ class ActualRepositoryTests(unittest.TestCase):
         self.assertTrue(payload["occurrences"])
         self.assertTrue(all(o["revision"] == 1 for o in payload["occurrences"]))
 
-
-
-class RetainedCaptureRaceTests(Fixture):
-    """retained_capture_races: movement during lookup fails before any occurrence is returned."""
-
-    RACES = {"retained-ref-created": "git branch side",
-             "symbolic-head-target": "git branch other && git symbolic-ref HEAD refs/heads/other",
-             "grafts-configured": "git rev-parse HEAD > .git/info/grafts",
-             "conflict-bytes": "printf ' ' >> ../conflicts.json",
-             "working-byte-edit": "echo more >> systura/ex/requirements/R2-record.md",
-             "working-addition": "echo '# R3 New' > systura/ex/requirements/R3-record.md"}
-
-    def test_retained_capture_races(self):
-        self.repo.commit("one", numbered(R1=1, R2=1))
-        conflicts = self.repo.root.parent / "conflicts.json"
-        conflicts.write_text('{"format": "systura-conflicts/1", "conflicts": []}')
-        hook = self.repo.root.parent / "hook.sh"
-        for name, script in self.RACES.items():
-            for command in (("resolve", "R1@1"), ("history", "R1")):
-                with self.subTest(race=name, command=command[0]):
-                    hook.write_text("#!/bin/sh\nset -e\n" + script + "\n")
-                    hook.chmod(0o755)
-                    state = self.repo.git("rev-parse", "HEAD")
-                    payload = self.repo.cli("--known-conflict", str(conflicts), *command, code=2,
-                                            env={"SYSTURA_CAPTURE_HOOK": str(hook)})
-                    self.assertEqual("capture-race", payload["error"]["code"])
-                    self.assertNotIn("occurrences", payload)
-                    self.reset(state, conflicts)
-
-    def reset(self, head, conflicts):
-        self.repo.git("symbolic-ref", "HEAD", "refs/heads/main")
-        for branch in ("side", "other"):
-            self.repo.git("branch", "-D", branch, check=False)
-        (self.repo.root / ".git/info/grafts").unlink(missing_ok=True)
-        conflicts.write_text('{"format": "systura-conflicts/1", "conflicts": []}')
-        self.repo.git("reset", "-q", "--hard", head)
-        self.repo.git("clean", "-qfd")
-        self.assertEqual([], self.repo.cli("--known-conflict", str(conflicts), "history", "R1")["pending"])
 
 
 if __name__ == "__main__":

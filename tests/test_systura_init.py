@@ -8,7 +8,7 @@ already-initialized no-op, new-ID-only rules, staged drafts and conflicts.
 import json
 
 from scripts import systura_publish as publish
-from tests.test_systura_pin import R1, Repository
+from tests.systura_fixtures import R1, PinRepository as Repository
 
 NEW = "systura/example/requirements/R5-new-thing.md"
 DRAFT = ("# R5 New thing\n\n## Subject\n\nDraft prose.\n\n## Relationships\n\n"

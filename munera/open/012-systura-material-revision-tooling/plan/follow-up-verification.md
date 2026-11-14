@@ -17,7 +17,7 @@ and `history ID`, with and without `--content`.
 | `retained_pending_union` | Valid working-only edits, indexed new IDs and coherent deletions contribute IDs from all current states, including IDs absent from selected history |
 | `retained_pending_invalid_context` | Valid selected occurrence with unrelated malformed working marker fails `invalid-catalog`, input_state working; staged-only malformed marker fails with index attribution; absent current model fails `missing-model`; no occurrences or verified pending claim |
 | `retained_history_error_separation` | With valid current context, missing retained object fails `history-unavailable`; corrupt numbered retained catalog fails `invalid-catalog`, retained attribution/commit; absent revision and exact mismatch keep their distinct codes |
-| `retained_capture_races` | Coordinated HEAD/symbolic target, retained ref/history configuration, index/backing entries, conflict bytes or working file-set/byte change during lookup fails `capture-race`; no partial occurrences |
+| `retained_capture_races` (`tests/test_systura_capture.py`) | Coordinated HEAD/symbolic target, retained ref/history configuration, index/backing entries, conflict bytes or working file-set/byte change during lookup fails `capture-race`; no partial occurrences |
 
 ## Reindex preparation (S1/S5)
 
