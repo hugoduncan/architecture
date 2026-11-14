@@ -535,3 +535,7 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
 - README: "Implementation review and human acceptance are pending".
 - Suite: `python3 -m unittest discover -s tests -p 'test_systura_*.py'` → 213 OK, 75s. Actual repo:
   `systura_maintain.py reindex --non-material` preview exit 0, changed [], tree unchanged.
+
+## 2026-11-14 — Implementation review 3
+
+- Added 4 R3 steps; suite 213 OK (74s) at `b00f3b8`.
