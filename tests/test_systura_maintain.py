@@ -54,17 +54,27 @@ class MaintenanceTests(RecordsFixture):
         external = self.root / 'notes.md'
         external.write_text('[A](systura/example/requirements/A-record.md#subject)\n'
                             'Historical `A@abcdef` stays.\n')
-        before = snapshot(self.root)
-        after = plan(before, 'retire', 'A')
-        moved = 'systura/example/requirements/archived/A-record.md'
-        self.assertNotIn(self.path('A'), after)
-        self.assertIn(b'(../U-record.md)', after[moved])
-        self.assertIn(b'(archived/A-record.md)', after[self.path('B')])
-        self.assertIn(b'(systura/example/requirements/archived/A-record.md#subject)', after['notes.md'])
-        self.assertIn(b'`A@abcdef`', after['notes.md'])
-        restored = plan(after, 'restore', 'A')
-        self.assertEqual(before[self.path('A')], restored[self.path('A')])
-        self.assertEqual(before['notes.md'], restored['notes.md'])
+        self.commit_records()
+        active = self.root / 'systura/example/requirements/A-record.md'
+        archived = self.root / 'systura/example/requirements/archived/A-record.md'
+        b = self.root / self.path('B')
+        result = self.apply_cli('retire', 'A')
+        self.assertEqual(0, result.returncode, result.stdout)
+        self.assertFalse(active.exists())
+        self.assertEqual(('# A A\n\nRevision: 2\n\nUnknown: obligation.\n\n## Relationships\n\n'
+                          '- Depends on: [U \u2014 U](../U-record.md)\n'), archived.read_text())
+        self.assertIn('- Depends on: [A \u2014 A](archived/A-record.md)\n', b.read_text())
+        self.assertEqual('[A](systura/example/requirements/archived/A-record.md#subject)\n'
+                         'Historical `A@abcdef` stays.\n', external.read_text())
+        self.commit_records()
+        result = self.apply_cli('restore', 'A')
+        self.assertEqual(0, result.returncode, result.stdout)
+        self.assertFalse(archived.exists())
+        self.assertEqual(('# A A\n\nRevision: 3\n\nUnknown: obligation.\n\n## Relationships\n\n'
+                          '- Depends on: [U \u2014 U](U-record.md)\n'), active.read_text())
+        self.assertIn('- Depends on: [A \u2014 A](A-record.md)\n', b.read_text())
+        self.assertEqual('[A](systura/example/requirements/A-record.md#subject)\n'
+                         'Historical `A@abcdef` stays.\n', external.read_text())
 
     def test_move_rebases_self_links_and_preserves_ordinary_label(self):
         name = self.path('A')
@@ -105,8 +115,14 @@ class MaintenanceTests(RecordsFixture):
     def test_ignored_canonical_definitions_are_not_silently_omitted(self):
         (self.root / '.gitignore').write_text('systura/example/requirements/N-new.md\n')
         (self.root / 'systura/example/requirements/N-new.md').write_text('# N New\n\nRevision: 1\n')
-        after = plan(snapshot(self.root), 'reindex')
-        self.assertIn(b'N\texample\tNew', after['systura/requirements-index.tsv'])
+        index = self.root / 'systura/requirements-index.tsv'
+        response, _ = self.preview('reindex', '--non-material')
+        self.assertIn('systura/requirements-index.tsv', response['changed'])
+        self.assertIn('+N\texample\tNew\tsystura/example/requirements/N-new.md',
+                      response['diffs']['systura/requirements-index.tsv'])
+        result = self.apply_cli('reindex', '--non-material')
+        self.assertEqual(0, result.returncode, result.stdout)
+        self.assertIn(b'N\texample\tNew\tsystura/example/requirements/N-new.md\n', index.read_bytes())
 
     def test_new_destination_appearing_after_plan_is_not_overwritten(self):
         name = 'systura/example/requirements/A-new.md'

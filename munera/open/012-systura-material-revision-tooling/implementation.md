@@ -949,3 +949,13 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
 ## 2026-11-14 — Test review 15
 
 - Added 2 T15 steps; suite 218 OK (97s) at `69e8b4b`.
+
+## 2026-11-14 — T15 test review follow-ups
+
+- addressed 2 T15 review steps.
+- maintain `retirement_rebases_incoming_outgoing_and_external_navigation`: token-CLI `retire A` → commit →
+  `restore A`; asserts literal archived/restored A bytes (`Revision: 2`/`3`, outgoing `../U-record.md` ↔
+  `U-record.md`), B's incoming path, and `notes.md` fragment link rebased with `A@abcdef` kept. `plan` leg deleted.
+- maintain `ignored_canonical_definitions_are_not_silently_omitted`: token-CLI `reindex --non-material`
+  (preview diff adds the N row; apply writes it). `plan` leg deleted. Neither test is cited in the matrix.
+- Suite: `python3 -m unittest discover -s tests -p 'test_systura_*.py'` → 218 OK, 98s.

@@ -647,14 +647,14 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
 
 ## T15 — Fifteenth test review follow-ups
 
-- [ ] maintain `test_retirement_rebases_incoming_outgoing_and_external_navigation` drives `retire`/`restore`
+- [x] maintain `test_retirement_rebases_incoming_outgoing_and_external_navigation` drives `retire`/`restore`
       through the `plan` helper, which calls `propose` without the lifecycle `revision` production always
       passes (`proposal` → `lifecycle_revision`), and asserts restore returns A byte-identical — unreachable
       (production gives `Revision: 2` then `3`; T6 pattern). Its unique legs (archived A's outgoing link
       rebased to `../U-record.md`, external `notes.md` fragment link rebased, literal `A@abcdef` kept) have
       no CLI coverage. Rewrite as token-CLI `retire A` → commit → `restore A`, asserting those bytes and
       A's revision markers; delete the `plan` version.
-- [ ] maintain `test_ignored_canonical_definitions_are_not_silently_omitted` gets its inputs from the test
+- [x] maintain `test_ignored_canonical_definitions_are_not_silently_omitted` gets its inputs from the test
       `snapshot` (`publish.capture`), not the production maintenance capture (`capture.first_capture`), so
       it does not show that `reindex` finds gitignored canonical definitions. Drive it through token-CLI
       `reindex --non-material` (preview lists the N index row; apply writes it) and drop the `plan` leg.
