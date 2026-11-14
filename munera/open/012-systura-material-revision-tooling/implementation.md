@@ -452,3 +452,19 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
   explicitly "acceptance pending". `systura/relationships.md` does not exist (step text was wrong).
 - Prose-only edits; `systura_review.py validate --state working` and
   `systura_relationships.py check` exit 0. Remaining S7: matrix, full suite, smoke, review.
+
+## 2026-11-14 — S7 pass 3: full suite + actual-repo smoke (H=da691bfa2ba00e16ac319c62d23e983e39fa9d15)
+
+- Env: Darwin 27.0.0 arm64, Python 3.14.6, git 2.56.0. Clean tree (`git status --porcelain=v1` empty before/after).
+- Suite: `python3 -m unittest discover -s tests -p 'test_systura_*.py'` → 209 OK, 74.6s, exit 0, no re-runs.
+- Smoke (all `--root .`, outputs kept in /tmp, all exit 0): validate/relationships check head → 273
+  relationships, 46 `incomplete-pin` diagnostics (pre-existing D4/D10–D16/D5/D7/KAOS-D3 + new task
+  D25–D32 Addresses), pending []. find R6 --id / node R6 --content → incoming 11, outgoing 1.
+  graph head ≡ working: 95 nodes, 273 edges, 2 reviewable kinds, pending 0; repeat head bytes identical.
+  current R6 → R6@1 active; current D4 → D4@1 retired (archived path). resolve R6@1 / history R6 →
+  1 occurrence, 49 commits; history D4 → 2 occurrences (48+1 commits, same revision 1, not merged).
+  resolve R6@1 --commit 33f57a7304326d75f52912302d645035407868df --content → 1 occurrence/1 commit.
+  status --all head ≡ working: dependencies 72 (67 fresh, 5 unassessed), addresses 99 (58 fresh,
+  41 unassessed); no clean/approval verdict.
+- Nonmutation: `.git/index` sha256 unchanged; 11 assessment/event JSON sha256 unchanged.
+- Remaining S7: acceptance matrix, adverse-prose byte check, implementation review, S6 follow-up.
