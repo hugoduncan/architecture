@@ -306,12 +306,48 @@ def catalogs_for(root, head, working_files):
             'working': catalog.parse_catalog(catalog.Snapshot('working', working_files))}
 
 
+def reindex_admission(head, preparation, retained):
+    """Admit only bounded drift (plan/reindex.md step 3); RETAINED is a History."""
+    definitions, rows = preparation.definitions, preparation.rows
+    for ident in sorted(rows.keys() | head.records.keys()):
+        if ident not in definitions:
+            raise catalog.CatalogError('invalid-catalog', f'{ident}: indexed or committed definition '
+                                       'disappeared; restore or retire it, do not drop IDs',
+                                       id=ident, input_state='working')
+    for ident, record in sorted(definitions.items()):
+        where = dict(id=ident, location=record.path, input_state='working')
+        committed, row = head.records.get(ident), rows.get(ident)
+        if committed is not None and row is None:
+            raise catalog.CatalogError('invalid-catalog', f'{ident}: committed ID lost its prior index row',
+                                       **where)
+        for prior in filter(None, (committed and catalog.row_key(committed), row)):
+            if prior[:2] != (record.entity, record.type):
+                raise catalog.CatalogError('invalid-catalog', f'{ident}: entity/type changes require '
+                                           'explicit semantic migration', **where)
+        if row is not None and row[4] != record.lifecycle:
+            raise catalog.CatalogError('invalid-catalog', f'{ident}: lifecycle differs from its index row; '
+                                       'use retire/restore', **where)
+        if committed is None and row is None:
+            if retained.known(ident):
+                raise catalog.CatalogError('invalid-catalog', f'{ident}: retained ID is not a new addition',
+                                           **where)
+            if record.revision != 1:
+                raise catalog.CatalogError('invalid-catalog', f'{ident}: new definition must start at '
+                                           'Revision: 1', **where)
+
+
 def proposal(root, head, operation):
     """Fresh capture -> (request, before, after, pending) for a maintenance operation."""
     name, arguments, paths = operation['name'], operation['arguments'], operation['conflicts']
     known = conflicts.load(paths)
     files = snapshot(root)
-    revision, allocations = None, []
+    revision, allocations, preview_pending = None, [], None
+    if name == 'reindex':
+        selected = {'head': catalog.parse_catalog(catalog.commit_snapshot(root, head)),
+                    'index': catalog.parse_catalog(catalog.index_snapshot(root))}
+        preparation = catalog.prepare_reindex(catalog.Snapshot('working', files))
+        reindex_admission(selected['head'], preparation, history.load(root, head))
+        preview_pending = catalog.reindex_pending(selected['head'], selected['index'], preparation)
     if name in ('retire', 'restore'):
         catalogs = catalogs_for(root, head, files)
         retained = history.load(root, head)
@@ -327,8 +363,10 @@ def proposal(root, head, operation):
     before = {n: files.get(n) for n in changed}
     proposed = {n: after.get(n) for n in changed}
     request = publish.request(root, operation, manifest, before, proposed)
-    selected = catalogs_for(root, head, after)
-    return request, before, proposed, catalog.pending(selected['head'], selected['index'], selected['working'])
+    if preview_pending is None:
+        selected = catalogs_for(root, head, after)
+        preview_pending = catalog.pending(selected['head'], selected['index'], selected['working'])
+    return request, before, proposed, preview_pending
 
 
 def run(argv, context):

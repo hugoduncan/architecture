@@ -339,3 +339,21 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
 - Docs: `systura/systura/navigation-maintenance.md` examples updated; its SHA-era
   "implementation boundary" prose is left for S7.
 - Evidence: maintain 34 OK; all 11 modules 176 tests OK (~50s, PYTHONPATH=..:. from tests/).
+
+## 2026-11-14 — S5 pass 6: reindex preparation view + pre-repair pending
+
+- `catalog.prepare_reindex(snapshot) -> Preparation(definitions, rows)`: definitions parsed
+  from canonical files only (heading/location, unique IDs, marker REQUIRED, no symlinks);
+  rows = prior index rows `(entity,type,title,path,lifecycle)` with ownership checks
+  (existing old path must head with its ID). Errors carry `input_state: working`.
+- `catalog.reindex_pending(head, staged, prep)`: staged pending ∪ IDs whose definition key
+  OR prior row differs from HEAD. Used only for reindex preview pending; apply still
+  reports post-write pending from the strict repaired catalog.
+- `maintain.reindex_admission(head, prep, history)`: missing indexed/HEAD IDs, HEAD ID
+  without prior row, entity/type reassignment, row/definition lifecycle mismatch,
+  retained-ID reuse (`history.known`), new ID not at 1 → `invalid-catalog` (not
+  `invalid-maintenance`). Reindex proposal now strictly parses HEAD and staged first
+  (staged drift → `input_state: index`).
+- `plan()`'s legacy `old_index_records`/`definitions` remain for rebasing (duplicated
+  checks; could be folded onto `Preparation` later).
+- Evidence: maintain 41 OK; all modules 184 tests OK (~54s, PYTHONPATH=..:. from tests/).

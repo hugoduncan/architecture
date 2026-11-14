@@ -380,6 +380,97 @@ class MaintenanceTests(GitFixture):
         self.assertEqual(0, result.returncode, result.stdout)
         self.assertIn('+Revision: 5', ''.join(json.loads(result.stdout)['diffs'].values()))
 
+    def edit(self, ident, old, new):
+        p = self.root / self.path(ident)
+        p.write_text(p.read_text().replace(old, new))
+
+    def assert_reindex_rejected(self, state, pattern):
+        before = snapshot(self.root)
+        result = self.run_cli('reindex', '--non-material')
+        self.assertEqual('invalid-catalog', self.error_code(result))
+        error = json.loads(result.stdout)['error']
+        self.assertEqual(state, error['detail']['input_state'], result.stdout)
+        self.assertRegex(error['message'], pattern)
+        self.assertEqual(before, snapshot(self.root))
+        self.assertFalse(journal_path(self.root).exists())
+
+    def test_reindex_manual_title_preparation(self):
+        self.edit('A', '# A A', '# A Updated')
+        response, _ = self.preview('reindex', '--non-material')
+        self.assertEqual(['A'], response['pending'], 'pre-repair: only the edited target')
+        result = self.apply_cli('reindex', '--non-material')
+        self.assertEqual(0, result.returncode, result.stdout)
+        self.assertEqual(['A', 'B'], json.loads(result.stdout)['pending'],
+                         'post-write: repaired source label is pending too')
+        self.assertIn('[A — Updated]', (self.root / self.path('B')).read_text())
+        self.assertIn('Revision: 1', (self.root / self.path('B')).read_text())
+
+    def test_reindex_numbered_unindexed_addition(self):
+        new = self.root / 'systura/example/requirements/N-new.md'
+        new.write_text('# N New\n\nRevision: 1\n\nNew obligation.\n')
+        response, _ = self.preview('reindex', '--non-material')
+        self.assertEqual(['N'], response['pending'])
+        new.write_text('# N New\n\nRevision: 2\n\nNew obligation.\n')
+        self.assert_reindex_rejected('working', 'must start at Revision: 1')
+
+    def test_reindex_rejects_retained_id_reuse(self):
+        self.git('rm', '-q', self.path('U'))
+        rows = self.root / 'systura/requirements-index.tsv'
+        rows.write_text(''.join(l for l in rows.read_text().splitlines(keepends=True) if not l.startswith('U\t')))
+        self.commit_records()
+        (self.root / self.path('U')).write_text('# U Reused\n\nRevision: 1\n\nOther.\n')
+        self.assert_reindex_rejected('working', 'retained ID')
+
+    def test_reindex_staged_drift_rejected(self):
+        self.edit('A', '# A A', '# A Updated')
+        self.git('add', self.path('A'))
+        self.assert_reindex_rejected('index', 'heading does not match')
+
+    def test_reindex_coherent_staged_edit_contributes_pending(self):
+        self.edit('U', 'Unrelated.', 'Unrelated, edited.')
+        self.git('add', self.path('U'))
+        self.edit('A', '# A A', '# A Updated')
+        response, _ = self.preview('reindex', '--non-material')
+        self.assertEqual(['A', 'U'], response['pending'])
+
+    def test_reindex_malformed_marker_rejected(self):
+        for old, new in (('Revision: 1', 'Revision: 01'), ('Revision: 1\n', ''),
+                         ('Revision: 1\n', 'Revision: 1\n\nRevision: 2\n')):
+            with self.subTest(new=new):
+                self.edit('A', old, new)
+                self.edit('A', '# A A', '# A Updated')
+                self.assert_reindex_rejected('working', 'revision marker')
+                self.git('checkout', '-q', '--', self.path('A'))
+
+    def test_reindex_prior_ownership_rejected(self):
+        rows = self.root / 'systura/requirements-index.tsv'
+        original = rows.read_text()
+        cases = (
+            (original + 'X\tbad\n', 'malformed index row'),
+            (original.replace('B\texample\tB\t', 'A\texample\tB\t'), 'duplicate index ID'),
+            (original.replace('U-record.md', 'B-record.md'), 'ownership|duplicate'),
+            (''.join(l for l in original.splitlines(keepends=True) if not l.startswith('U\t')),
+             'lost its prior index row'),
+        )
+        for content, pattern in cases:
+            with self.subTest(pattern=pattern):
+                rows.write_text(content)
+                self.assert_reindex_rejected('working', pattern)
+        rows.write_text(original)
+        archived = self.root / 'systura/example/requirements/archived'
+        archived.mkdir()
+        (self.root / self.path('U')).rename(archived / 'U-record.md')
+        self.assert_reindex_rejected('working', 'use retire/restore')
+
+    def test_reindex_pending_projection(self):
+        rows = self.root / 'systura/requirements-index.tsv'
+        rows.write_text(rows.read_text().replace('U\texample\tU\t', 'U\texample\tStale\t'))
+        (self.root / 'systura/relationships-index.tsv').write_text('')
+        response, _ = self.preview('reindex', '--non-material')
+        self.assertEqual(['U'], response['pending'], 'stale row only; TSV drift adds no IDs')
+        result = self.apply_cli('reindex', '--non-material')
+        self.assertEqual([], json.loads(result.stdout)['pending'])
+
     def test_revision_rejected_for_non_lifecycle_operation(self):
         with self.assertRaisesRegex(ValueError, 'only retire/restore'):
             plan(snapshot(self.root), 'change', 'A', title='New', revision=2)

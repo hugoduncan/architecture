@@ -394,6 +394,98 @@ def prepare_init(snapshot, ident, path):
     return proposal
 
 
+@dataclass(frozen=True)
+class Preparation:
+    """Reindex-only working view (plan/reindex.md); NOT a validated indexed catalog.
+
+    `definitions`: ID -> Record parsed from canonical definitions alone.
+    `rows`: ID -> prior working index row as (entity, type, title, path, lifecycle).
+    """
+
+    definitions: dict
+    rows: dict
+
+
+def row_key(record):
+    return (record.entity, record.type, record.title, record.path, record.lifecycle)
+
+
+def prepare_reindex(snapshot):
+    """Parse working definitions and prior index rows independently of equality."""
+    try:
+        return Preparation(reindex_definitions(snapshot), reindex_rows(snapshot))
+    except CatalogError as error:
+        error.detail.setdefault("input_state", snapshot.state)
+        raise
+
+
+def reindex_definitions(snapshot):
+    for path in sorted(snapshot.symlinks):
+        if definition_location(path):
+            raise CatalogError("invalid-catalog", f"{path}: symlink definition", location=path)
+    records = {}
+    for path in sorted(p for p in snapshot.files if definition_location(p)):
+        entity, kind, archived = definition_location(path)
+        lines = text(snapshot, path).splitlines()
+        match = re.fullmatch(r"# ([^\s\[\]]+) (.+)", lines[0]) if lines else None
+        name = path.rsplit("/", 1)[-1]
+        if (match is None or not name.startswith(match.group(1) + "-") or entity in (".", "..")
+                or UNSAFE_PATH & set(path) or posixpath.normpath(path) != path):
+            raise CatalogError("invalid-catalog", f"{path}:1: expected canonical ID/title heading and location",
+                               location=path, line=1)
+        ident, title = match.groups()
+        if ident in records:
+            raise CatalogError("invalid-catalog", f"duplicate definition ID {ident}", id=ident, location=path)
+        revision = revision_marker(lines, path, ident)
+        records[ident] = Record(ident, entity, kind, title, revision,
+                                "retired" if archived else "active", path, snapshot.files[path])
+    return records
+
+
+def reindex_rows(snapshot):
+    rows, paths = {}, set()
+    for index in INDEXES:
+        if index not in snapshot.files:
+            continue
+        kind = index.rsplit("/", 1)[1].removesuffix("-index.tsv")
+        archived = index.startswith("systura/archived/")
+        for number, line in enumerate(text(snapshot, index).splitlines(), 1):
+            where = dict(location=index, line=number)
+            fields = line.split("\t")
+            if len(fields) != 4 or not all(fields) or ID.fullmatch(fields[0]) is None:
+                raise CatalogError("invalid-catalog", f"{index}:{number}: malformed index row", **where)
+            ident, entity, title, path = fields
+            if ident in rows or path in paths:
+                raise CatalogError("invalid-catalog", f"{index}:{number}: duplicate index ID or path",
+                                   id=ident, **where)
+            name = path.rsplit("/", 1)[-1]
+            if (definition_location(path) != (entity, kind, archived) or entity in (".", "..")
+                    or UNSAFE_PATH & set(path) or not name.startswith(ident + "-")
+                    or posixpath.normpath(path) != path):
+                raise CatalogError("invalid-catalog", f"{index}:{number}: invalid old path ownership",
+                                   id=ident, **where)
+            if path in snapshot.symlinks:
+                raise CatalogError("invalid-catalog", f"{path}: symlink definition", id=ident, location=path)
+            if path in snapshot.files and not text(snapshot, path).startswith(f"# {ident} "):
+                raise CatalogError("invalid-catalog", f"{index}:{number}: old path belongs to another definition",
+                                   id=ident, **where)
+            paths.add(path)
+            rows[ident] = (entity, kind, title, path, "retired" if archived else "active")
+    return rows
+
+
+def reindex_pending(head, staged, preparation):
+    """Preview pending: staged differences plus PRE-repair working differences."""
+    ids = set(pending(head, staged))
+    working = preparation.definitions
+    for ident in head.records.keys() | working.keys() | preparation.rows.keys():
+        a, b = head.records.get(ident), working.get(ident)
+        if (a is None or b is None or a.key() != b.key()
+                or row_key(a) != preparation.rows.get(ident)):
+            ids.add(ident)
+    return sorted(ids)
+
+
 def pending(head, *others):
     """Sorted IDs whose exact definition or indexed metadata differs from HEAD."""
     ids = set()

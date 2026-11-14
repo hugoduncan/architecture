@@ -134,10 +134,12 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
       redirects, source cascades or pin advancement.
 - [ ] Remaining maintenance tests: old-index repair, collisions, malformed catalogs,
       missing old paths, symlinks and idempotence through the token CLI.
-- [ ] Follow-up (S5): reindex preview `pending` currently uses the proposed (post-repair)
+- [x] Follow-up (S5): reindex preview `pending` currently uses the proposed (post-repair)
       catalog; switch to pre-repair inputs with the reindex preparation view.
-- [ ] Implement the reindex preparation-only catalog view in `systura_catalog.py`
+- [x] Implement the reindex preparation-only catalog view in `systura_catalog.py`
       (moved from S1), per [reindex](plan/reindex.md).
+- [ ] Remaining reindex cases: `reindex_manual_move_preparation` (archived incoming),
+      `reindex_complete_proposal_required`, `reindex_capture_and_idempotence` via CLI.
 - [ ] Exercise [reindex preparation cases](plan/follow-up-verification.md) through
       subprocess preview/apply, including pre-repair versus post-write pending and
       rejection/nonmutation before publication.
