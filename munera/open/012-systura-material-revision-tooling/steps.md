@@ -267,7 +267,7 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
 ## R5 — Fifth implementation review follow-ups
 
 - [ ] Build preview/apply add an undocumented `relationships` field outside results.md's
-      preview/apply schema (`systura_relationships.py:116`; asserted at
+      preview/apply schema (`systura_relationships.py:112`; asserted at
       `test_systura_catalog.py:362`). Remove it, or freeze it in results.md and the usage guide.
 - [ ] Maintenance preview/apply envelopes always emit `diagnostics: []` (`systura_maintain.py`
       `cli.envelope(..., pending)`), while build/authoring emit working-catalog diagnostics
