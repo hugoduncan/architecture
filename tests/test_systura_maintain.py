@@ -111,13 +111,16 @@ class MaintenanceTests(RecordsFixture):
         self.assertEqual(0, result.returncode, result.stdout)
         self.assertIn(b'N\texample\tNew\tsystura/example/requirements/N-new.md\n', index.read_bytes())
 
-    def test_new_destination_appearing_after_plan_is_not_overwritten(self):
+    def test_destination_created_after_preview_is_rejected_as_unindexed_definition(self):
         name = 'systura/example/requirements/A-new.md'
         response, saved = self.preview('change', 'A', '--path', name, '--non-material')
         (self.root / name).write_text('User content')
         result = self.run_cli('change', 'A', '--path', name, '--non-material',
                               '--apply', '--preview', str(saved), '--token', response['token'])
-        self.assertEqual(2, result.returncode, result.stdout)
+        self.assertEqual('invalid-catalog', self.error_code(result))
+        error = json.loads(result.stdout)['error']
+        self.assertIn('unindexed definitions', error['message'])
+        self.assertEqual(name, error['detail']['location'])
         self.assertFalse(journal_path(self.root).exists())
         self.assertEqual('User content', (self.root / name).read_text())
 

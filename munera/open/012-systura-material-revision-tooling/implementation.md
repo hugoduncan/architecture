@@ -981,3 +981,14 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
 ## 2026-11-14 — Test review 17
 
 - Added 2 T17 steps; suite 218 OK (97s) at `9a1d3d3`.
+
+## 2026-11-14 — T17 test review follow-ups
+
+- addressed 2 T17 review steps.
+- revision `allocation_on_other_ref_after_preview_is_stale`: preview material R1, then `commit-tree` + `update-ref`
+  R1 `Revision: 2` on `refs/heads/other` (scratch index; worktree/index untouched); `apply-revision` → exit 2
+  `stale-preview` `inputs`, R1 `Revision: 1`, no journal; fresh preview allocates 3. Matrix R22 row 3 cites it.
+  Optional maintenance `retire` leg not added. `systura_fixtures.git_in` gained `input=`.
+- maintain renamed to `destination_created_after_preview_is_rejected_as_unindexed_definition`; asserts
+  `invalid-catalog`, message `unindexed definitions`, `detail.location` = new path.
+- Suite: `python3 -m unittest discover -s tests -p 'test_systura_*.py'` → 219 OK, 99s.

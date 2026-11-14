@@ -10,7 +10,7 @@ revision leg) and allocation-scope known conflicts
 import json
 
 from scripts import systura_publish as publish
-from tests.systura_fixtures import D1, R1, PinRepository as Repository
+from tests.systura_fixtures import D1, R1, PinRepository as Repository, git_in
 
 
 class Revision(Repository):
@@ -92,6 +92,27 @@ class AllocationTests(Revision):
         self.apply(saved, result["token"])
         self.assertIn("Revision: 4", self.read(R1))
         self.assertEqual(4, self.run_cli("current", "R1", "--state", "working")["node"]["revision"])
+
+    def test_allocation_on_other_ref_after_preview_is_stale(self):
+        result, saved = self.preview(*MATERIAL)
+        self.assertEqual([R1], result["changed"])
+        # Commit R1 at Revision: 2 on another ref without touching the worktree or index.
+        blob = git_in(self.root, "hash-object", "-w", "--stdin",
+                      input=self.read(R1).replace("Revision: 1", "Revision: 2"))
+        scratch = self.outside / "scratch-index"
+        env = {"GIT_INDEX_FILE": str(scratch)}
+        git_in(self.root, "read-tree", "HEAD", extra_env=env)
+        git_in(self.root, "update-index", "--cacheinfo", f"100644,{blob.strip()},{R1}", extra_env=env)
+        tree = git_in(self.root, "write-tree", extra_env=env).strip()
+        commit = git_in(self.root, "commit-tree", tree, "-p", "HEAD", "-m", "other").strip()
+        git_in(self.root, "update-ref", "refs/heads/other", commit)
+        error = self.apply(saved, result["token"], code=2)["error"]
+        self.assertEqual(("stale-preview", "inputs"), (error["code"], error["detail"]["reason"]))
+        self.assertIn("Revision: 1", self.read(R1))
+        self.assertFalse(publish.journal_path(self.root).exists())
+        again, saved = self.preview(*MATERIAL)
+        self.apply(saved, again["token"])
+        self.assertIn("Revision: 3", self.read(R1))
 
     def test_prepared_number_cannot_adopt_retained_allocation(self):
         self.git("checkout", "-qb", "other")

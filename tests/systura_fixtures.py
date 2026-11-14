@@ -27,10 +27,10 @@ GIT_IDENTITY = {"GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@t",
                 "GIT_COMMITTER_NAME": "t", "GIT_COMMITTER_EMAIL": "t@t"}
 
 
-def git_in(root, *args, extra_env=None):
+def git_in(root, *args, extra_env=None, input=None):
     """Run git in ROOT with a fixed identity; return stdout."""
     env = {**os.environ, **GIT_IDENTITY, **(extra_env or {})}
-    return subprocess.run(["git", *args], cwd=root, check=True, env=env,
+    return subprocess.run(["git", *args], cwd=root, check=True, env=env, input=input,
                           capture_output=True, text=True).stdout
 
 
