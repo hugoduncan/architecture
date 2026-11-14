@@ -31,3 +31,14 @@
   `systura-protocol/relationships.md` from retained-basis checks and status precedence
   in `systura-protocol/review-reporting.md`. A structurally valid graph need not prove
   pin history is available; do not make graph export silently acquire report semantics.
+
+## 2026-11-13 — Plan and steps created
+
+- Created plan.md (approach, frozen command/JSON contracts, preview token,
+  known-conflict input, snapshot capture, adoption-boundary algorithm, risks,
+  seven-slice order S1–S7) and steps.md (per-slice checklist) from the stable
+  design.md at HEAD fef2292. No code written; no tests run; no pins or
+  relationships touched. Ambiguity check: design reviews recorded no feedback;
+  all delegated contract details are now frozen in plan.md rather than deferred
+  to code behavior. No inconsistencies found between design.md,
+  acceptance-design.md, product-allocation.md, and R19–R27/D25–D30/D32.
