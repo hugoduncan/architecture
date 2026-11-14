@@ -992,3 +992,7 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
 - maintain renamed to `destination_created_after_preview_is_rejected_as_unindexed_definition`; asserts
   `invalid-catalog`, message `unindexed definitions`, `detail.location` = new path.
 - Suite: `python3 -m unittest discover -s tests -p 'test_systura_*.py'` → 219 OK, 99s.
+
+## 2026-11-14 — Test review 18
+
+- No new steps; suite 219 OK (99s) at `b3f0ad9`.
