@@ -91,7 +91,8 @@ legacy check consumers. R11–R16 and D17–D20 specify their acceptance boundar
 Performance follows existing Git-history costs; this task introduces no performance
 target or new service.
 
-Implementation and verification are complete for this scope; the task remains open
-for human review. See [acceptance evidence](acceptance-matrix.md),
+Implementation and verification are complete for this scope. The user accepted
+closure on 2026-11-13; task 010 is closed. See [acceptance evidence](acceptance-matrix.md),
 [steps](steps.md), and the append-only [implementation record](implementation.md).
-No live judgments were authored and no commits or task closure were performed.
+Implementation is retained in commit `b250f5d`. No live judgments were authored;
+task acceptance does not approve proposition review streams or resolve deferred policy.

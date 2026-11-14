@@ -140,3 +140,10 @@ they are not unexpected external edits. Task remains open and uncommitted.
 User requested committing the verified implementation, tests, documentation, and
 task artifacts. Task remains open for acceptance. No live assessment events were
 created or changed. Earlier pending-state counts describe pre-commit verification.
+
+## 2026-11-13 — accepted and closed
+
+User requested “close 010” after implementation commit `b250f5d`. Moved this task
+to munera/closed and removed its orchestration entry. Task-owned Systura propositions
+remain active; closure does not retire them or approve live review streams. Deferred
+policy and evidence limitations remain unchanged. No runtime changes accompany closure.

@@ -2,9 +2,9 @@
 
 ## Systura protocol and self-description
 
-Task [010](../munera/open/010-systura-relation-aware-review-tooling/design.md) is
-implemented and verified, recorded with user-authorized commit; open for human
-acceptance. No live judgments were authored. [Acceptance matrix](../munera/open/010-systura-relation-aware-review-tooling/acceptance-matrix.md)
+Task [010](../munera/closed/010-systura-relation-aware-review-tooling/design.md) is
+accepted and closed at the user’s request on 2026-11-13; implementation commit
+`b250f5d`. No live judgments were authored. [Acceptance matrix](../munera/closed/010-systura-relation-aware-review-tooling/acceptance-matrix.md)
 maps every R11–R16 criterion. 103 unittest cases pass (89 existing + 14 real-Git
 relation-aware cases); 129 relationships validate. All 11 live assessment JSON
 files are byte-identical to the pre-pass SHA-256 manifest.
@@ -27,8 +27,8 @@ tracking, abbreviation repair, and semantic validation remain unresolved/outside
 Pre-commit live read-only report: 28 dependencies, 50 reconsiderations, 11 committed
 events; pending D10/D12/D13/D16/R10 includes parent-reviewed implementation-status
 corrections, not new live judgments. Independent runtime review found no actionable issues. Report exit 0 is not clean; dependency check exits 1.
-No universal satisfaction or measured benefit is claimed. Next: human implementation
-review, not further planned runtime work; do not bulk-assess to make reports clean.
+No universal satisfaction or measured benefit is claimed. Task closure does not approve review streams or resolve deferred policy; do not
+bulk-assess to make reports clean.
 
 [R10](../systura/systura/requirements/R10-identify-decisions-needing-reconsideration.md)
 now requires reconsideration of every explicit Addresses relationship whenever its

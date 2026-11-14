@@ -55,7 +55,7 @@ From repository root:
 python3 -m unittest discover -s tests -p 'test_systura_*.py'
 python3 scripts/systura_relationships.py build
 python3 scripts/systura_relationships.py check
-python3 munera/open/010-systura-relation-aware-review-tooling/verify_artifacts.py
+python3 munera/closed/010-systura-relation-aware-review-tooling/verify_artifacts.py
 python3 scripts/systura_review.py report
 python3 scripts/systura_review.py check
 git diff --check

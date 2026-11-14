@@ -2,10 +2,6 @@
 
 ## Awaiting review
 
-- [010 — Implement relation-aware Systura reviews](open/010-systura-relation-aware-review-tooling/design.md)
-  — relation-aware runtime, real-Git tests, independent docs, and acceptance matrix
-  implemented and verified; awaiting human acceptance.
-
 - [001 — Browser-based EventStorming viewer](open/001-event-storming-viewer/design.md)
   — implemented and tested; awaiting human review.
 
