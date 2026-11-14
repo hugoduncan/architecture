@@ -297,6 +297,45 @@ class MaintenanceTests(GitFixture):
         result = subprocess.run(command + ['reindex'], capture_output=True, text=True)
         self.assertEqual([], json.loads(result.stdout)['changed'])
 
+    def commit_records(self):
+        self.git('add', '-A')
+        self.git('commit', '-q', '--allow-empty', '-m', 'Numbered records')
+
+    def run_cli(self, *args):
+        return subprocess.run(['python3', str(CLI), '--root', str(self.root), *args],
+                              capture_output=True, text=True)
+
+    def test_retire_and_restore_allocate_lifecycle_revisions_through_commits(self):
+        self.commit_records()
+        archived = 'systura/example/requirements/archived/A-record.md'
+        result = self.run_cli('--apply', 'retire', 'A')
+        self.assertEqual(0, result.returncode, result.stderr)
+        self.assertIn(b'\nRevision: 2\n', (self.root / archived).read_bytes())
+        self.assertIn(b'\nRevision: 1\n', (self.root / self.path('B')).read_bytes(),
+                      'repaired sources retain their numbers')
+        refused = self.run_cli('restore', 'A')
+        self.assertEqual(2, refused.returncode)
+        self.assertIn('commit the pending transition', refused.stderr)
+        self.commit_records()
+        result = self.run_cli('--apply', 'restore', 'A')
+        self.assertEqual(0, result.returncode, result.stderr)
+        self.assertIn(b'\nRevision: 3\n', (self.root / self.path('A')).read_bytes())
+
+    def test_lifecycle_allocation_exceeds_retained_revisions(self):
+        self.commit_records()
+        p = self.root / self.path('A')
+        p.write_text(p.read_text().replace('Revision: 1', 'Revision: 4'))
+        self.commit_records()
+        p.write_text(p.read_text().replace('Revision: 4', 'Revision: 2'))
+        self.commit_records()  # a lower current marker cannot reuse retained 4
+        result = self.run_cli('retire', 'A')
+        self.assertEqual(0, result.returncode, result.stderr)
+        self.assertIn('+Revision: 5', ''.join(json.loads(result.stdout)['diffs'].values()))
+
+    def test_revision_rejected_for_non_lifecycle_operation(self):
+        with self.assertRaisesRegex(ValueError, 'only retire/restore'):
+            plan(snapshot(self.root), 'change', 'A', title='New', revision=2)
+
 
 if __name__ == '__main__':
     unittest.main()

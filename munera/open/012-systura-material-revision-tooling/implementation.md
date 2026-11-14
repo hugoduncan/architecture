@@ -308,3 +308,17 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
   than pass 2 = removed VersionTests.
 - Next S5: preview-token change/retire/restore with lifecycle revision allocation, then
   reindex preparation view and maintain `--known-conflict`.
+
+## 2026-11-14 — S5 pass 4: lifecycle revision allocation
+
+- `systura_maintain.lifecycle_revision(ident, catalogs, retained_numbers)` (pure) requires
+  HEAD/index/working records with identical `(lifecycle, revision)`; returns
+  `max(retained ∪ {head}) + 1`. `allocate(root, ident)` captures fresh catalogs + `history.load`.
+  `plan(..., revision=N)` rewrites only the moved definition's marker (retire/restore only).
+- CLI retire/restore call `allocate`; opposite transition before commit → exit 2
+  "commit the pending transition first". Pure `plan` without `revision` keeps the marker
+  (existing round-trip tests rely on that).
+- Allocation is computed outside the lock and not yet bound into a token manifest; the
+  token/`publish.apply` adoption item must move it into the proposal's `allocations`.
+- Not yet: `--known-conflict` blocking for lifecycle allocation (existing S5 follow-up).
+- Evidence: maintain 32 OK; all 11 modules 174 tests OK (~47s, PYTHONPATH=..:. from tests/).

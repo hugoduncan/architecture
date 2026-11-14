@@ -12,10 +12,12 @@ import sys
 
 try:
     from . import systura_catalog as catalog
+    from . import systura_history as history
     from .systura_navigation import rewrite
     from . import systura_publish as publish
 except ImportError:
     import systura_catalog as catalog
+    import systura_history as history
     import systura_publish as publish
     from systura_navigation import rewrite
 
@@ -122,7 +124,42 @@ def old_index_records(files):
     return rows
 
 
-def plan(files, operation, ident=None, title=None, path=None):
+def lifecycle_revision(ident, catalogs, retained_numbers):
+    """Allocate the lifecycle transition revision (plan/authoring.md).
+
+    HEAD, index and working must agree on lifecycle and revision for IDENT, so
+    an uncommitted transition must be committed before the opposite one. The new
+    number exceeds every retained and current allocation."""
+    records = {state: catalogs[state].records.get(ident) for state in ('head', 'index', 'working')}
+    if any(r is None for r in records.values()):
+        raise ValueError(f'{ident}: lifecycle transition requires a committed, indexed and working definition')
+    if len({(r.lifecycle, r.revision) for r in records.values()}) != 1:
+        raise ValueError(f'{ident}: HEAD/index/working lifecycle or revision differ; '
+                         'commit the pending transition first')
+    return max(set(retained_numbers) | {records['head'].revision}) + 1
+
+
+def allocate(root, ident):
+    """Fresh-capture lifecycle allocation for ROOT's working tree."""
+    root, head = catalog.repository(root)
+    catalogs = {'head': catalog.parse_catalog(catalog.commit_snapshot(root, head)),
+                'index': catalog.parse_catalog(catalog.index_snapshot(root)),
+                'working': catalog.parse_catalog(catalog.working_snapshot(root))}
+    retained = history.load(root, head)
+    return lifecycle_revision(ident, catalogs, {o['revision'] for o in retained.occurrences(ident)})
+
+
+def set_marker(body, number):
+    lines = body.split('\n')
+    index = 1
+    while not lines[index].strip():
+        index += 1
+    lines[index] = f'Revision: {number}'
+    return '\n'.join(lines)
+
+
+def plan(files, operation, ident=None, title=None, path=None, revision=None):
+    """Pure proposal. REVISION (retire/restore only) is the allocated marker."""
     before = definitions(files)
     old_rows = old_index_records(files)
     if operation != 'reindex':
@@ -157,6 +194,10 @@ def plan(files, operation, ident=None, title=None, path=None):
         body = files[record['path']].decode()
         if title is not None:
             body = body.replace(f"# {ident} {record['title']}", f'# {ident} {title}', 1)
+        if revision is not None:
+            if operation not in ('retire', 'restore'):
+                raise ValueError('only retire/restore allocate a lifecycle revision')
+            body = set_marker(body, revision)
         del modified[record['path']]
         modified[path or record['path']] = body.encode()
     else:
@@ -235,8 +276,11 @@ def main():
             if journal_path(root).exists():
                 raise ValueError('unfinished maintenance journal; inspect and recover first')
             before = snapshot(root)
+            revision = None
+            if args.operation in ('retire', 'restore'):
+                revision = allocate(root, args.id)
             after = plan(before, args.operation, getattr(args, 'id', None),
-                         getattr(args, 'title', None), getattr(args, 'path', None))
+                         getattr(args, 'title', None), getattr(args, 'path', None), revision)
             changed = sorted(name for name in before.keys() | after.keys() if before.get(name) != after.get(name))
             if args.apply:
                 apply(root, before, after)

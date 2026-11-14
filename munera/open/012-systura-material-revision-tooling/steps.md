@@ -127,8 +127,10 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
       parse; migrate `plan`/`validate_output` to `systura_catalog` with numbered markers.
 - [x] Follow-up (S5/S7): delete `systura_versions.py` + `relationships.assertions` shim;
       only remaining users are `test_systura_review.VersionTests`/`GitFixture.ref`.
-- [ ] Implement preview-bound change/reindex and distinct retire/restore allocations;
-      no redirects, source cascades or pin advancement. Test old-index repair,
+- [x] Distinct retire/restore lifecycle allocations (HEAD/index/working agreement,
+      above every retained allocation; repaired sources keep numbers).
+- [ ] Preview-bound (token) change/retire/restore/reindex via `publish.apply`; no
+      redirects, source cascades or pin advancement. Test old-index repair,
       collisions, malformed catalogs, missing old paths, symlinks and idempotence.
 - [ ] Implement the reindex preparation-only catalog view in `systura_catalog.py`
       (moved from S1), per [reindex](plan/reindex.md).
