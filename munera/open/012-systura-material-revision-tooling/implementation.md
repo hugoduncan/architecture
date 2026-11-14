@@ -775,3 +775,14 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
 ## 2026-11-14 — Test review 5
 
 - Added 3 T5 steps; suite 219 OK (80s) at `a2bac75`.
+
+## 2026-11-14 — T5 test review follow-ups
+
+- addressed 3 T5 review steps.
+- Maintenance CLI nonmutation (`assert_reindex_rejected`, apply-refuses, usage-errors,
+  preview/apply reindex, reindex capture/idempotence, complete-proposal) now uses the
+  independent `tree_state` (filesystem bytes + `git ls-files -s`), not `publish.capture`.
+- Deleted recovery copies (authoring `interrupted_pin_recovers_and_later_edit_refuses`,
+  maintain `recovery_restores_partial_transaction_but_refuses_later_edits`); matrix R22/R23
+  cite the authoring subprocess pair. Deleted 3 `plan`-helper duplicates of CLI cases.
+- Suite: `python3 -m unittest discover -s tests -p 'test_systura_*.py'` → 214 OK, 82s.

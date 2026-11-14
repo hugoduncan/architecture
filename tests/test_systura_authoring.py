@@ -3,7 +3,7 @@
 Covers `shared_publication_and_recovery` and `preview_tamper_and_replay` for the
 relationship-build writer, the plan/cli.md cross-process example spellings run
 verbatim through `sh`, CLI usage failures (exit 2, JSON envelope) and authoring
-(pin) publication contention, interruption and later-edit recovery refusal.
+(pin) publication contention.
 """
 
 import json
@@ -260,27 +260,6 @@ class AuthoringWriterTests(PinRepository):
         self.assertEqual("recovery-required", self.apply(saved, result["token"], code=2)["error"]["code"])
         self.assertEqual(original, self.read(D1))
 
-    def test_interrupted_pin_recovers_and_later_edit_refuses(self):
-        original = self.read(D1)
-        journal = publish.journal_path(self.root)
-        entry = {D1: {"before": publish.encode(original.encode()), "after": publish.encode(b"partial\n")}}
-        self.write(D1, "partial\n")
-        journal.write_text(json.dumps(entry))
-        subprocess.run([sys.executable, MAINTAIN, "--root", self.root, "recover", "--apply"], check=True,
-                       capture_output=True)
-        self.assertEqual(original, self.read(D1))
-        self.assertFalse(journal.exists())
-        self.write(D1, "someone else\n")
-        journal.write_text(json.dumps(entry))
-        result = subprocess.run([sys.executable, MAINTAIN, "--root", self.root, "recover", "--apply"],
-                                capture_output=True)
-        self.assertEqual(2, result.returncode)
-        self.assertTrue(journal.exists())
-        self.assertEqual("someone else\n", self.read(D1))
-        journal.unlink()
-        self.write(D1, original)
-        result, saved = self.preview()  # recovered state publishes normally
-        self.assertTrue(self.apply(saved, result["token"])["applied"])
 
 
 class CanonicalTests(unittest.TestCase):

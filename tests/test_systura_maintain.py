@@ -87,25 +87,6 @@ class MaintenanceTests(RecordsFixture):
         with self.assertRaisesRegex(ValueError, 'missing revision marker'):
             plan(before, 'reindex')
 
-    def test_change_rejects_malformed_marker_in_input_catalog(self):
-        path = self.root / self.path('U')
-        path.write_text(path.read_text().replace('Revision: 1', 'Revision: 01'))
-        with self.assertRaisesRegex(ValueError, 'malformed revision marker'):
-            plan(snapshot(self.root), 'change', 'A', title='New')
-
-    def test_reindex_manual_move_uses_old_index_to_repair_links(self):
-        old = self.root / self.path('A')
-        new = old.with_name('A-renamed.md')
-        old.rename(new)
-        after = plan(snapshot(self.root), 'reindex')
-        self.assertIn(b'(A-renamed.md)', after[self.path('B')])
-        self.assertIn(b'A-renamed.md', after['systura/requirements-index.tsv'])
-
-    def test_index_cannot_silently_drop_deleted_ids(self):
-        (self.root / self.path('A')).unlink()
-        with self.assertRaisesRegex(ValueError, 'disappeared'):
-            plan(snapshot(self.root), 'reindex')
-
     def test_invalid_destinations_titles_and_collisions_are_rejected(self):
         before = snapshot(self.root)
         for path in ('../escape.md', 'systura/other/requirements/A-record.md',
@@ -147,23 +128,6 @@ class MaintenanceTests(RecordsFixture):
         self.assertEqual(0, result.returncode, result.stdout)
         self.assertEqual(original, event.read_bytes())
         self.assertIn(b'B\tdepends-on\tA\n', (self.root / 'systura/relationships-index.tsv').read_bytes())
-
-    def test_recovery_restores_partial_transaction_but_refuses_later_edits(self):
-        before = snapshot(self.root)
-        after = plan(before, 'change', 'A', title='New')
-        changed = [name for name in before.keys() | after.keys() if before.get(name) != after.get(name)]
-        payload = {name: {'before': encode(before.get(name)), 'after': encode(after.get(name))} for name in changed}
-        journal_path(self.root).write_text(json.dumps(payload))
-        target = self.root / self.path('A')
-        target.write_bytes(after[self.path('A')])
-        recover(self.root)
-        self.assertEqual(before, snapshot(self.root))
-        journal_path(self.root).write_text(json.dumps(payload))
-        target.write_text('later unrelated edits')
-        with self.assertRaisesRegex(ValueError, 'later edits'):
-            recover(self.root)
-        self.assertTrue(journal_path(self.root).exists())
-        self.assertEqual('later unrelated edits', target.read_text())
 
     def test_ignored_canonical_definitions_are_not_silently_omitted(self):
         (self.root / '.gitignore').write_text('systura/example/requirements/N-new.md\n')
@@ -306,12 +270,12 @@ class MaintenanceTests(RecordsFixture):
         self.git('commit', '-q', '--allow-empty', '-m', 'Numbered records')
 
     def test_cli_preview_apply_and_idempotent_reindex(self):
-        before = snapshot(self.root)
+        before = self.tree_state()
         response, saved = self.preview('change', 'A', '--title', 'New', '--non-material')
         self.assertEqual(('preview', False), (response['effect'], response['applied']))
         self.assertEqual({'id': 'A', 'title': 'New', 'non-material': True},
                          response['request']['operation']['arguments'])
-        self.assertEqual(before, snapshot(self.root))
+        self.assertEqual(before, self.tree_state())
         result = self.run_cli('change', 'A', '--title', 'New', '--non-material',
                               '--apply', '--preview', str(saved), '--token', response['token'])
         self.assertEqual(0, result.returncode, result.stdout)
@@ -360,21 +324,21 @@ class MaintenanceTests(RecordsFixture):
         self.assertEqual('stale-preview', self.error_code(
             self.run_cli('change', 'A', '--title', 'New', '--non-material', *apply, '0' * 64)))
         (self.root / 'concurrent.md').write_text('new work')
-        before = snapshot(self.root)
+        before = self.tree_state()
         self.assertEqual('stale-preview', self.error_code(
             self.run_cli('change', 'A', '--title', 'New', '--non-material', *apply, token)))
-        self.assertEqual(before, snapshot(self.root))
+        self.assertEqual(before, self.tree_state())
         self.assertFalse(journal_path(self.root).exists())
 
     def test_cli_usage_errors_exit_2_without_writes(self):
-        before = snapshot(self.root)
+        before = self.tree_state()
         for args in (('change', 'A', '--title', 'New'), ('change', 'A', '--non-material'),
                      ('reindex',), ('recover',), ('retire', 'A', '--apply'),
                      ('--apply', 'change', 'A', '--title', 'New', '--non-material')):
             with self.subTest(args=args):
                 self.assertEqual('usage', self.error_code(self.run_cli(*args)))
         self.assertEqual('invalid-maintenance', self.error_code(self.run_cli('restore', 'A')))
-        self.assertEqual(before, snapshot(self.root))
+        self.assertEqual(before, self.tree_state())
 
     def test_retire_and_restore_allocate_lifecycle_revisions_through_commits(self):
         self.commit_records()
@@ -411,13 +375,13 @@ class MaintenanceTests(RecordsFixture):
         p.write_text(p.read_text().replace(old, new))
 
     def assert_reindex_rejected(self, state, pattern):
-        before = snapshot(self.root)
+        before = self.tree_state()
         result = self.run_cli('reindex', '--non-material')
         self.assertEqual('invalid-catalog', self.error_code(result))
         error = json.loads(result.stdout)['error']
         self.assertEqual(state, error['detail']['input_state'], result.stdout)
         self.assertRegex(error['message'], pattern)
-        self.assertEqual(before, snapshot(self.root))
+        self.assertEqual(before, self.tree_state())
         self.assertFalse(journal_path(self.root).exists())
 
     def test_reindex_manual_title_preparation(self):
@@ -538,11 +502,11 @@ class MaintenanceTests(RecordsFixture):
         notes.write_text('[named]: systura/example/requirements/A-record.md\n')
         old = self.root / self.path('A')
         old.rename(old.with_name('A-renamed.md'))
-        before = snapshot(self.root)
+        before = self.tree_state()
         result = self.run_cli('reindex', '--non-material')
         self.assertRegex(json.loads(result.stdout)['error']['message'], 'outside supported')
         self.assertEqual(2, result.returncode)
-        self.assertEqual(before, snapshot(self.root))
+        self.assertEqual(before, self.tree_state())
 
     def test_reindex_capture_and_idempotence(self):
         self.edit('A', '# A A', '# A Updated')
@@ -557,11 +521,11 @@ class MaintenanceTests(RecordsFixture):
             with self.subTest(mutate=mutate):
                 response, saved = self.preview('reindex', '--non-material')
                 mutate()
-                before = snapshot(self.root)
+                before = self.tree_state()
                 result = self.run_cli('reindex', '--non-material', '--apply', '--preview',
                                       str(saved), '--token', response['token'])
                 self.assertEqual('stale-preview', self.error_code(result))
-                self.assertEqual(before, snapshot(self.root))
+                self.assertEqual(before, self.tree_state())
         (self.root / 'unrelated.txt').write_text('keep')
         index_before = self.git('ls-files', '-s')
         result = self.apply_cli('reindex', '--non-material')
