@@ -786,3 +786,7 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
   maintain `recovery_restores_partial_transaction_but_refuses_later_edits`); matrix R22/R23
   cite the authoring subprocess pair. Deleted 3 `plan`-helper duplicates of CLI cases.
 - Suite: `python3 -m unittest discover -s tests -p 'test_systura_*.py'` → 214 OK, 82s.
+
+## 2026-11-14 — Test review 6
+
+- Added 4 T6 steps; suite 214 OK (75s) at `9b66278`.

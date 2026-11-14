@@ -453,3 +453,25 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
       `test_change_rejects_malformed_marker_in_input_catalog` repeats `test_cli_malformed_catalog_rejected`;
       `test_index_cannot_silently_drop_deleted_ids` repeats `test_cli_missing_old_path_rejected`. Delete
       these three (none is cited in the matrix).
+
+## T6 — Sixth test review follow-ups
+
+- [ ] graph `test_refines_cycle_and_unknown_endpoint_fail` tests only the Refines cycle; no
+      graph/validate case has a link to an unindexed/unknown target, yet acceptance-matrix R27
+      cites it for "missing endpoint … fail" (R27: "missing endpoints … fail explicitly"). Add a
+      subprocess unknown-endpoint leg (`invalid-catalog`, no `nodes`/`edges`), or rename and cite
+      real coverage.
+- [ ] status `test_retired_endpoints_are_lifecycle_not_status` checks retired endpoints only
+      with `fresh`; plan/verification.md `status_lifecycle_and_precedence` requires retired
+      source/target with fresh/stale/unassessed/pending. Add the missing legs, in particular an
+      incoming pin made stale by a committed retire (lifecycle revision allocation), an unpinned
+      edge to a retired target (`unassessed`), and a pending retire.
+- [ ] maintain `test_revision_rejected_for_non_lifecycle_operation` drives `propose(..., revision=2)`
+      for `change`, which production (`proposal`) never does: it pins an unreachable internal guard
+      of a pure helper's argument, not CLI behaviour. Delete the test (and the unreachable guard).
+- [ ] Remaining production-capture oracles in `test_systura_maintain` (T5 pattern):
+      `test_title_change_repairs_typed_labels_including_retired_sources` asserts
+      `after == snapshot(self.root)` after the CLI apply, and
+      `test_recovery_cannot_interrupt_live_transaction_owner` asserts `before == snapshot(self.root)`
+      after `recover`; `snapshot` is `publish.capture`. Compare against independent filesystem
+      bytes (`tree_state`, or the expected bytes of the touched files) instead.
