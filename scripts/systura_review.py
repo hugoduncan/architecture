@@ -130,16 +130,7 @@ def positive(value):
     return int(value)
 
 
-# ---------------------------------------------------------------- current context
-
-def current_context(root, head):
-    """Validate HEAD, index and working catalogs (in that order) independently."""
-    snapshots = {"head": catalog.commit_snapshot(root, head),
-                 "index": catalog.index_snapshot(root),
-                 "working": catalog.working_snapshot(root)}
-    catalogs = {state: catalog.parse_catalog(snapshot) for state, snapshot in snapshots.items()}
-    return snapshots, catalogs
-
+# ---------------------------------------------------------------- capture boundary
 
 def fingerprint(root, working, conflict_paths=()):
     """Inputs rechecked before success; any movement is a capture race.
@@ -194,9 +185,6 @@ def recheck(root, before, captured, conflict_paths=()):
         raise catalog.CatalogError("capture-race", "repository inputs changed during capture; re-run")
 
 
-node = graph.node
-
-
 # ---------------------------------------------------------------- commands
 
 def current(args, catalogs, pending_ids, known):
@@ -212,13 +200,13 @@ def current(args, catalogs, pending_ids, known):
               "committed_revision": committed.revision if committed else None,
               "committed_reference": f"{ident}@{committed.revision}" if committed else None}
     if selected is not None:
-        result["node"] = node(selected, catalogs, pending_ids)
+        result["node"] = graph.node(selected, catalogs, pending_ids)
     elif args.state == "working":
         raise catalog.CatalogError("unknown-id", f"{ident}: not in the working catalog",
                                    id=ident, input_state="working")
     else:
         state = "working" if ident in catalogs["working"].records else "index"
-        result["pending_record"] = node(catalogs[state].records[ident], catalogs, pending_ids) | {
+        result["pending_record"] = graph.node(catalogs[state].records[ident], catalogs, pending_ids) | {
             "record_state": state}
     return result
 
@@ -254,9 +242,8 @@ def freshness_entry(edge, catalogs, selected, pending_ids, retained, known):
             revision=blocked[1], source=edge.source, kind=edge.kind, target=edge.target,
             location=edge.path, line=edge.line, input_state=selected.state)
     if edge.pin is not None:
-        retained_numbers = {o["revision"] for o in retained.occurrences(edge.target)}
         prepared = target_pending and edge.pin == target.revision
-        if edge.pin not in retained_numbers and not prepared:
+        if edge.pin not in retained.revisions(edge.target) and not prepared:
             raise catalog.CatalogError(
                 "revision-unavailable",
                 f"{edge.path}:{edge.line}: {edge.source} {edge.kind} {edge.target}@{edge.pin}: "
@@ -316,7 +303,7 @@ def run(argv, context):
     before = fingerprint(root, catalog.working_snapshot(root), conflict_paths)
     if before["head"] != head:
         raise catalog.CatalogError("capture-race", "HEAD moved during capture; re-run")
-    snapshots, catalogs = current_context(root, head)
+    snapshots, catalogs = catalog.current_catalogs(root, head, catalog.working_snapshot(root))
     pending_ids = catalog.pending(catalogs["head"], catalogs["index"], catalogs["working"])
     current_ids = set().union(*(c.records for c in catalogs.values()))
     if args.command == "current":
@@ -403,7 +390,7 @@ def author(args, root, head):
         return proposal_of(root, head, saved["arguments"], paths)[:3]
 
     req, before, after = publish.apply(root, args.preview, args.token, operation, fresh)
-    snapshots, catalogs = current_context(root, head)
+    _, catalogs = catalog.current_catalogs(root, head, catalog.working_snapshot(root))
     pending_ids = catalog.pending(catalogs["head"], catalogs["index"], catalogs["working"])
     result = cli.envelope(root, head, "working", scope, "write", pending_ids, catalogs["working"].diagnostics)
     result.update(publish.presentation(req, before, after, True))

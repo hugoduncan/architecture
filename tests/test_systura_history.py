@@ -285,13 +285,18 @@ class AdoptionTests(Fixture):
 
 
 class AllocationTests(Fixture):
-    def test_allocations_cover_side_branches_not_only_head(self):
+    def test_retained_revisions_cover_side_branches_not_only_head(self):
         self.repo.commit("one", numbered(R1=1, R2=1))
         self.repo.git("checkout", "-q", "-b", "side")
         self.repo.commit("side revision", numbered(R1=3, R2=1))
         self.repo.git("checkout", "-q", "main")
         root, head = catalog.repository(self.repo.root)
-        self.assertEqual({"R1": 3, "R2": 1}, history.load(root, head).allocations())
+        retained = history.load(root, head)
+        self.assertEqual(({1, 3}, {1}, frozenset()),
+                         (retained.revisions("R1"), retained.revisions("R2"), retained.revisions("R9")))
+        for ident in ("R1", "R2"):
+            self.assertEqual(retained.revisions(ident),
+                             {o["revision"] for o in retained.occurrences(ident)})
 
 
 class ProvenanceTests(Fixture):

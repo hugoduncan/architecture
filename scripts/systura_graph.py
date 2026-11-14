@@ -28,17 +28,12 @@ def node(record, catalogs, pending_ids):
             "pending_states": states}
 
 
-def edge(item):
-    return {"source": item.source, "target": item.target, "kind": item.kind,
-            "pin": item.pin, "reviewable": item.reviewable}
-
-
 def nodes(selected, catalogs, pending_ids):
     return [node(selected.records[i], catalogs, pending_ids) for i in sorted(selected.records)]
 
 
 def edges(selected, keep=lambda e: True):
-    return [edge(e) for e in sorted(selected.edges, key=lambda e: (e.source, e.kind, e.target)) if keep(e)]
+    return [e.as_json() for e in sorted(selected.edges, key=lambda e: (e.source, e.kind, e.target)) if keep(e)]
 
 
 def require(selected, ident):

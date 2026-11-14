@@ -40,27 +40,34 @@ rationale fields remain required.
 5. Validate and commit the initial coherent records with repository authorization.
    Generated relationship indexes start empty when no relationships are declared.
 6. Supply tools implementing the protocol's operations. The bundled Python tools
-   do not yet implement the current numbered/pinned format; see their boundary below.
+   implement the numbered/pinned format (acceptance pending); see their boundary below.
    The protocol specifies behavior, not a required executable distribution.
 
 The README and Systura's development description are optional reference material;
 neither is needed in the adopting repository's routine LLM context.
 
-## Bundled Python tools — not yet conforming
+## Bundled Python tools — acceptance pending
 
-The existing Python 3.10+ tools implement the earlier SHA-based versions, unversioned
-relationships, and assessment-event store. They do **not** yet support `Revision: N`,
-pinned link syntax, or materiality-controlled propagation. Stored definitions now
-have committed numbered baselines; reviewed links carry pins while unresolved/adverse
-links remain explicitly unassessed. Pin publication is recorded separately from the baseline.
-See the [adoption status](systura/baseline-adoption/INDEX.md). Do not use an old check/report
-as proof of current-protocol conformance, or feed pins to the old parser.
+The Python 3.10+ tools (stdlib and Git only) read and write the current format:
+`Revision: N` markers, final-`@` pins on Depends on/Addresses, the six relationship
+kinds including acyclic Refines, retained numbered history, and direct freshness
+(`pending`/`unassessed`/`stale`/`fresh`; never approval). Every write is an explicit
+preview then token-bound apply through one lock and recovery journal. Implementation
+review is complete; human acceptance is pending. See the
+[command documentation](systura/systura/revision-tooling.md) and the
+[adoption status](systura/baseline-adoption/INDEX.md).
 
-[Existing command documentation](systura/systura/revision-tooling.md) describes that
-implementation for inspection; it is not the current protocol's operation contract.
-Updating tools and this repository's records is separate internal adoption work.
-There are no external adopters requiring backward compatibility or a general migration
-path. The current protocol contains no SHA-reference fallback or event-schema adapter.
+The former SHA-version and assessment-event commands are removed, not adapted:
+`assess`, event `check`, `report`, argument-less `history` and SHA references are
+usage errors. Historical `systura/assessments/*.json` bytes are preserved as legacy
+evidence and never read or written. There is no SHA-reference fallback, event-schema
+adapter or general migration path; no external adopters require backward compatibility.
+
+Proposition bodies [R10](systura/systura/requirements/R10-identify-decisions-needing-reconsideration.md)
+and [D22](systura/systura/decisions/D22-use-revision-pinned-links-for-local-review.md)
+still describe the earlier SHA-based tool status. Updating them is a proposition change
+that needs an explicit revision judgment; until then this boundary supersedes that
+status prose only, not their requirements or choices.
 
 ## Routine use
 
@@ -74,11 +81,12 @@ need judgment. Record unresolved values as Unknown rather than inventing them.
 
 ## Maturity and AI use
 
-The protocol is evolving and the bundled implementation currently lags it. Historical
-tests of SHA-based tooling are not verification of the new protocol. Pin parsing,
-recording, freshness reports, and internal record adoption still need implementation
-and acceptance checks. Retired-source governance blocking and automatic normative-
-support/evidence monitoring remain unspecified or outside scope.
+The protocol is evolving. The bundled tools implement numbered revisions, pin parsing
+and publication, retained history, freshness reports and graph export, with tests and
+an actual-repository smoke check; human acceptance is pending. Historical tests of the
+removed SHA-based tooling are not verification of the current protocol. Retired-source
+governance blocking and automatic normative-support/evidence monitoring remain
+unspecified or outside scope.
 
 AI assists development and documentation. Human review remains necessary for design
 choices, evidence, and approval. Neither generated text nor a mechanically current

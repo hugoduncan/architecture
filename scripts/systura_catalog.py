@@ -33,7 +33,7 @@ MARKER = re.compile(r"Revision: ([1-9][0-9]*)")
 MARKER_LIKE = re.compile(r"^\s*revision\s*:", re.IGNORECASE)
 POSITIVE = re.compile(r"[1-9][0-9]*")
 ID = re.compile(r"[^\s\[\]]+")
-UNSAFE_PATH = set(" ()?#\t\n")
+UNSAFE_PATH = set(" ()?#\t\n\\")
 
 
 class CatalogError(ValueError):
@@ -98,6 +98,11 @@ class Edge:
     def reviewable(self):
         return self.kind in REVIEWABLE
 
+    def as_json(self):
+        """Typed-edge result object (plan/results.md)."""
+        return {"source": self.source, "target": self.target, "kind": self.kind,
+                "pin": self.pin, "reviewable": self.reviewable}
+
 
 @dataclass(frozen=True)
 class Catalog:
@@ -121,6 +126,18 @@ def definition_location(path):
             and parts[-1].endswith(".md") and (len(parts) == 4 or parts[3] == "archived")):
         return parts[1], parts[2], len(parts) == 5
     return None
+
+
+def canonical_path(path, ident):
+    """(entity, type, archived) when PATH is a safe canonical definition location
+    whose file name is owned by IDENT, else None. The single ownership predicate
+    shared by index validation, reindex preparation and maintenance destinations."""
+    location = definition_location(path)
+    if (location is None or location[0] in (".", "..") or UNSAFE_PATH & set(path)
+            or not path.rsplit("/", 1)[-1].startswith(ident + "-")
+            or posixpath.normpath(path) != path):
+        return None
+    return location
 
 
 def text(snapshot, path):
@@ -205,7 +222,7 @@ def load_records(snapshot, draft=None, require_markers=True):
     `require_markers=False` (retained-history classification) admits absent
     markers on every definition; malformed/duplicate/misplaced ones still fail.
     """
-    records = {}
+    records, paths = {}, set()
     present = [index for index in INDEXES if index in snapshot.files]
     discovered = sorted(p for p in snapshot.files if definition_location(p))
     if not present and not discovered:
@@ -213,8 +230,9 @@ def load_records(snapshot, draft=None, require_markers=True):
     for index in present:
         kind = index.rsplit("/", 1)[1].removesuffix("-index.tsv")
         archived = index.startswith("systura/archived/")
-        for number, line in enumerate(text(snapshot, index).split("\n"), 1):
-            if line == "" and number == len(text(snapshot, index).split("\n")):
+        lines = text(snapshot, index).split("\n")
+        for number, line in enumerate(lines, 1):
+            if line == "" and number == len(lines):
                 continue
             where = dict(location=index, line=number)
             fields = line.split("\t")
@@ -227,11 +245,7 @@ def load_records(snapshot, draft=None, require_markers=True):
             if ident in records:
                 raise CatalogError("invalid-catalog", f"{index}:{number}: duplicate ID {ident}",
                                    id=ident, **where)
-            location = definition_location(path)
-            name = path.rsplit("/", 1)[-1]
-            if (location != (entity, kind, archived) or entity in (".", "..")
-                    or UNSAFE_PATH & set(path) or not name.startswith(ident + "-")
-                    or posixpath.normpath(path) != path):
+            if canonical_path(path, ident) != (entity, kind, archived):
                 raise CatalogError("invalid-catalog",
                                    f"{index}:{number}: definition path does not match entity/type/archive",
                                    id=ident, **where)
@@ -240,22 +254,22 @@ def load_records(snapshot, draft=None, require_markers=True):
             if path not in snapshot.files:
                 raise CatalogError("invalid-catalog", f"{index}:{number}: missing definition {path}",
                                    id=ident, **where)
-            if any(r.path == path for r in records.values()):
+            if path in paths:
                 raise CatalogError("invalid-catalog", f"{index}:{number}: duplicate definition path",
                                    id=ident, **where)
-            lines = text(snapshot, path).splitlines()
-            if not lines or lines[0] != f"# {ident} {title}":
+            paths.add(path)
+            body = text(snapshot, path).splitlines()
+            if not body or body[0] != f"# {ident} {title}":
                 raise CatalogError("invalid-catalog", f"{path}:1: heading does not match ID/title",
                                    id=ident, location=path, line=1)
             numbered = require_markers and not (draft and draft == (ident, path))
-            revision = revision_marker(lines, path, ident, required=numbered)
+            revision = revision_marker(body, path, ident, required=numbered)
             records[ident] = Record(ident, entity, kind, title, revision,
                                     "retired" if archived else "active", path, snapshot.files[path])
-    indexed = {r.path for r in records.values()}
     for path in sorted(snapshot.symlinks):
         if definition_location(path):
             raise CatalogError("invalid-catalog", f"{path}: symlink definition", location=path)
-    unindexed = [p for p in discovered if p not in indexed]
+    unindexed = [p for p in discovered if p not in paths]
     if unindexed:
         raise CatalogError("invalid-catalog", "unindexed definitions: " + ", ".join(unindexed),
                            location=unindexed[0])
@@ -430,9 +444,7 @@ def reindex_definitions(snapshot):
         entity, kind, archived = definition_location(path)
         lines = text(snapshot, path).splitlines()
         match = re.fullmatch(r"# ([^\s\[\]]+) (.+)", lines[0]) if lines else None
-        name = path.rsplit("/", 1)[-1]
-        if (match is None or not name.startswith(match.group(1) + "-") or entity in (".", "..")
-                or UNSAFE_PATH & set(path) or posixpath.normpath(path) != path):
+        if match is None or canonical_path(path, match.group(1)) is None:
             raise CatalogError("invalid-catalog", f"{path}:1: expected canonical ID/title heading and location",
                                location=path, line=1)
         ident, title = match.groups()
@@ -460,10 +472,7 @@ def reindex_rows(snapshot):
             if ident in rows or path in paths:
                 raise CatalogError("invalid-catalog", f"{index}:{number}: duplicate index ID or path",
                                    id=ident, **where)
-            name = path.rsplit("/", 1)[-1]
-            if (definition_location(path) != (entity, kind, archived) or entity in (".", "..")
-                    or UNSAFE_PATH & set(path) or not name.startswith(ident + "-")
-                    or posixpath.normpath(path) != path):
+            if canonical_path(path, ident) != (entity, kind, archived):
                 raise CatalogError("invalid-catalog", f"{index}:{number}: invalid old path ownership",
                                    id=ident, **where)
             if path in snapshot.symlinks:
@@ -645,6 +654,19 @@ def working_snapshot(root):
                 if len(fields) == 4 and fields[3] not in files and not posixpath.isabs(fields[3]):
                     capture(fields[3])
     return Snapshot("working", files, frozenset(symlinks), inventory=tuple(inventory))
+
+
+def current_catalogs(root, head, working=None):
+    """Capture HEAD and index snapshots, add WORKING (a captured Snapshot) when
+    given, and validate each catalog in HEAD, index, working order.
+
+    Returns (snapshots, catalogs) keyed by state. The single construction point
+    for read commands, authoring proposals, maintenance and relationship build.
+    """
+    snapshots = {"head": commit_snapshot(root, head), "index": index_snapshot(root)}
+    if working is not None:
+        snapshots["working"] = working
+    return snapshots, {state: parse_catalog(snapshot) for state, snapshot in snapshots.items()}
 
 
 def repository(root):

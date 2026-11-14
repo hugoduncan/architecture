@@ -8,6 +8,7 @@ commits contribute occurrences. Nothing here writes.
 """
 
 from dataclasses import dataclass
+from functools import cached_property
 from pathlib import Path
 import re
 
@@ -18,7 +19,6 @@ except ImportError:
 
 CatalogError = catalog.CatalogError
 FULL_SHA = re.compile(r"[0-9a-f]{40}|[0-9a-f]{64}")
-POSITIVE = re.compile(r"[1-9][0-9]*")
 
 
 def unavailable(message, **detail):
@@ -122,11 +122,6 @@ def classify(snapshot):
     return Classified("numbered", records, catalog.load_edges(records))
 
 
-def edge_json(edge):
-    return {"source": edge.source, "target": edge.target, "kind": edge.kind,
-            "pin": edge.pin, "reviewable": edge.reviewable}
-
-
 @dataclass
 class History:
     """Classified retained DAG: per-commit catalogs plus lineage state."""
@@ -142,7 +137,7 @@ class History:
             record = classified.records.get(ident) if classified.kind == "numbered" else None
             if record is None:
                 continue
-            outgoing = tuple(edge_json(e) for e in classified.edges if e.source == ident)
+            outgoing = tuple(e.as_json() for e in classified.edges if e.source == ident)
             key = (record.key(), tuple(tuple(sorted(e.items())) for e in outgoing))
             group = groups.setdefault(key, {"record": record, "outgoing": outgoing, "commits": []})
             group["commits"].append(commit)
@@ -162,17 +157,26 @@ class History:
         return sorted(c for c, _ in self.order
                       if self.catalogs[c].kind == "unnumbered" and ident in self.catalogs[c].records)
 
-    def allocations(self):
-        """ID -> highest revision number retained anywhere (consumed by S4/S5 allocation)."""
+    @cached_property
+    def _revisions(self):
+        """ID -> frozenset of every retained numbered revision (one pass per distinct tree)."""
         result = {}
-        for classified in self.catalogs.values():
+        for classified in {id(c): c for c in self.catalogs.values()}.values():
             if classified.kind == "numbered":
                 for ident, record in classified.records.items():
-                    result[ident] = max(result.get(ident, 0), record.revision)
-        return result
+                    result.setdefault(ident, set()).add(record.revision)
+        return {ident: frozenset(numbers) for ident, numbers in result.items()}
+
+    @cached_property
+    def _known(self):
+        return frozenset().union(*(c.records for c in {id(c): c for c in self.catalogs.values()}.values()))
+
+    def revisions(self, ident):
+        """Retained numbered revisions of IDENT (allocation/pin validity); memoized."""
+        return self._revisions.get(ident, frozenset())
 
     def known(self, ident):
-        return any(ident in classified.records for classified in self.catalogs.values())
+        return ident in self._known
 
 
 def load(root, head):
@@ -217,7 +221,7 @@ def retained_error(error, commit):
 def parse_reference(reference):
     """`ID@N` split at the final @; N positive decimal without leading zeroes."""
     ident, separator, number = reference.rpartition("@")
-    if not separator or not ident or POSITIVE.fullmatch(number) is None:
+    if not separator or not ident or catalog.POSITIVE.fullmatch(number) is None:
         raise CatalogError("usage", f"{reference!r}: expected ID@N with positive decimal N")
     return ident, int(number)
 

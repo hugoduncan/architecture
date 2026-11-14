@@ -14,7 +14,6 @@ Output is one JSON object on stdout; success exits 0, every error exits 2.
 
 import os
 from pathlib import Path, PurePosixPath
-import re
 import subprocess
 import sys
 
@@ -68,34 +67,18 @@ def snapshot(root):
     return result
 
 
-def definitions(files):
-    records = {}
-    for path, content in sorted(files.items()):
-        parts = PurePosixPath(path).parts
-        valid = (len(parts) == 4 and parts[0] == 'systura' and parts[2] in KINDS
-                 or len(parts) == 5 and parts[0] == 'systura' and parts[2] in KINDS and parts[3] == 'archived')
-        if not valid or not path.endswith('.md'):
-            continue
-        text = content.decode('utf-8')
-        first = text.splitlines()[0] if text.splitlines() else ''
-        match = re.fullmatch(r'# ([^\s\[\]]+) (.+)', first)
-        if not match:
-            raise ValueError(f'{path}: expected canonical ID/title heading')
-        ident, title = match.groups()
-        if ident in records:
-            raise ValueError(f'duplicate definition ID {ident}')
-        records[ident] = dict(id=ident, entity=parts[1], kind=parts[2], title=title,
-                              path=path, status='retired' if len(parts) == 5 else 'active')
-    return records
+def preparation(files):
+    """Shared reindex preparation view (definitions + prior index rows) over FILES."""
+    return catalog.prepare_reindex(catalog.Snapshot('working', files))
 
 
 def index_files(files):
-    records = definitions(files)
+    """FILES with every type index regenerated from the canonical definitions."""
     rows = {name: [] for name in INDEXES}
-    for ident, record in sorted(records.items()):
-        archive = 'archived/' if record['status'] == 'retired' else ''
-        index = f"systura/{archive}{record['kind']}-index.tsv"
-        rows[index].append('\t'.join((ident, record['entity'], record['title'], record['path'])) + '\n')
+    for ident, record in sorted(catalog.reindex_definitions(catalog.Snapshot('working', files)).items()):
+        archive = 'archived/' if record.lifecycle == 'retired' else ''
+        index = f'systura/{archive}{record.type}-index.tsv'
+        rows[index].append('\t'.join((ident, record.entity, record.title, record.path)) + '\n')
     result = dict(files)
     for index, values in rows.items():
         if values or index in files:
@@ -112,31 +95,6 @@ def validate_output(files):
     result = dict(files)
     result[catalog.RELATIONSHIP_INDEX] = parse(files).tsv()
     return result
-
-
-def old_index_records(files):
-    """Read discovery metadata for repair; never silently invent/reassign IDs."""
-    rows = {}
-    paths = set()
-    for name in INDEXES:
-        for line in files.get(name, b'').decode().splitlines():
-            fields = line.split('\t')
-            if len(fields) != 4 or not all(fields) or fields[0] in rows:
-                raise ValueError(f'{name}: malformed or duplicate index row')
-            ident, entity, title, path = fields
-            parts = PurePosixPath(path).parts
-            kind = name.rsplit('/', 1)[1].removesuffix('-index.tsv')
-            retired = '/archived/' in name
-            expected = ('systura', entity, kind) + (('archived',) if retired else ())
-            if (parts[:-1] != expected or str(PurePosixPath(path)) != path
-                    or not parts[-1].startswith(ident + '-') or not path.endswith('.md')
-                    or '..' in parts or path in paths):
-                raise ValueError(f'{name}: invalid or conflicting old path ownership')
-            if path in files and not files[path].decode().startswith(f'# {ident} '):
-                raise ValueError(f'{name}: old path belongs to a different definition')
-            paths.add(path)
-            rows[ident] = dict(zip(('id', 'entity', 'title', 'path'), fields))
-    return rows
 
 
 def lifecycle_revision(ident, catalogs, retained_numbers):
@@ -165,61 +123,58 @@ def set_marker(body, number):
 
 def plan(files, operation, ident=None, title=None, path=None, revision=None):
     """Pure proposal. REVISION (retire/restore only) is the allocated marker."""
-    before = definitions(files)
-    old_rows = old_index_records(files)
+    prior = preparation(files)
+    before, old_rows = prior.definitions, prior.rows
     if operation != 'reindex':
         parse(files)
         if ident not in before:
             raise ValueError(f'unknown proposition {ident}')
         record = before[ident]
+        source = PurePosixPath(record.path)
         if operation == 'retire':
-            if record['status'] != 'active':
+            if record.lifecycle != 'active':
                 raise ValueError('already retired')
-            path = str(PurePosixPath(record['path']).parent / 'archived' / PurePosixPath(record['path']).name)
+            path = str(source.parent / 'archived' / source.name)
         elif operation == 'restore':
-            if record['status'] != 'retired':
+            if record.lifecycle != 'retired':
                 raise ValueError('not retired')
-            path = str(PurePosixPath(record['path']).parent.parent / PurePosixPath(record['path']).name)
+            path = str(source.parent.parent / source.name)
         elif operation != 'change':
             raise ValueError('unknown operation')
         if title is not None and (not title.strip() or any(c in title for c in '\t\n\r[]')):
             raise ValueError('title must be nonempty and safe for relationship labels')
         if path is not None:
-            parts = PurePosixPath(path).parts
-            if (str(PurePosixPath(path)) != path or '..' in parts or any(c in path for c in ' ()?#\\\t\n')
-                    or len(parts) not in (4, 5) or parts[:3] != ('systura', record['entity'], record['kind'])
-                    or (len(parts) == 5 and parts[3] != 'archived')
-                    or not parts[-1].startswith(ident + '-') or not path.endswith('.md')):
+            location = catalog.canonical_path(path, ident)
+            if location is None or location[:2] != (record.entity, record.type):
                 raise ValueError('destination must preserve ID/entity/type and canonical path')
-            if operation == 'change' and ('archived' in parts[3:-1]) != (record['status'] == 'retired'):
+            if operation == 'change' and location[2] != (record.lifecycle == 'retired'):
                 raise ValueError('use retire/restore for lifecycle transitions')
-            if path != record['path'] and path in files:
+            if path != record.path and path in files:
                 raise ValueError('destination already exists')
         modified = dict(files)
-        body = files[record['path']].decode()
+        body = files[record.path].decode()
         if title is not None:
-            body = body.replace(f"# {ident} {record['title']}", f'# {ident} {title}', 1)
+            body = body.replace(f'# {ident} {record.title}', f'# {ident} {title}', 1)
         if revision is not None:
             if operation not in ('retire', 'restore'):
                 raise ValueError('only retire/restore allocate a lifecycle revision')
             body = set_marker(body, revision)
-        del modified[record['path']]
-        modified[path or record['path']] = body.encode()
+        del modified[record.path]
+        modified[path or record.path] = body.encode()
     else:
         modified = dict(files)
-    current = definitions(modified)
+    current = catalog.reindex_definitions(catalog.Snapshot('working', modified))
     if set(old_rows) - set(current):
         raise ValueError('indexed definitions disappeared; restore or retire them, do not drop IDs')
     moves, titles = {}, {}
-    for key, old in old_rows.items():
+    for key, (entity, kind, old_title, old_path, _) in old_rows.items():
         new = current[key]
-        old_kind = PurePosixPath(old['path']).parts[2] if len(PurePosixPath(old['path']).parts) > 2 else None
-        if old['entity'] != new['entity'] or old_kind != new['kind']:
+        if (entity, kind) != (new.entity, new.type):
             raise ValueError('entity/type changes require explicit semantic migration')
-        if old['path'] != new['path']:
-            moves[old['path']] = new['path']
-        if old['title'] != new['title']:
-            titles[old['path']] = (key, new['title'])
+        if old_path != new.path:
+            moves[old_path] = new.path
+        if old_title != new.title:
+            titles[old_path] = (key, new.title)
     # Paths for reindex have already moved on disk; old index paths supply origin.
     origins = {new: old for old, new in moves.items()}
     for name, content in list(modified.items()):
@@ -228,31 +183,8 @@ def plan(files, operation, ident=None, title=None, path=None, revision=None):
     return validate_output(index_files(modified))
 
 
-journal_path = publish.journal_path
-atomic_write = publish.atomic_write
-encode = publish.encode
-decode = publish.decode
-
-
-def apply(root, before, after):
-    """Legacy maintenance apply over the shared lock/journal (S5 adopts tokens)."""
-    root = Path(root).resolve()
-
-    def recheck():
-        changed = [n for n in before.keys() | after.keys() if before.get(n) != after.get(n)]
-        if snapshot(root) != before or any((root / n).exists() for n in changed if n not in before):
-            raise ValueError('worktree changed since preview computation; retry')
-
-    with publish.writer_lock(root):
-        publish.refuse_journal(root)
-        return publish.publish(root, before, after, recheck)
-
-
 def recover(root):
     return publish.recover(Path(root).resolve())
-
-
-transaction_lock = publish.writer_lock
 
 
 OPERATION_SCOPE = {'change': 'change', 'retire': 'lifecycle', 'restore': 'lifecycle',
@@ -301,15 +233,15 @@ def operation_arguments(args):
     return result
 
 
-def catalogs_for(root, head, working_files):
-    return {'head': catalog.parse_catalog(catalog.commit_snapshot(root, head)),
-            'index': catalog.parse_catalog(catalog.index_snapshot(root)),
-            'working': catalog.parse_catalog(catalog.Snapshot('working', working_files))}
+def catalogs_for(root, head, working_files=None):
+    """Validated HEAD/index (and, given WORKING_FILES, working) catalogs."""
+    working = None if working_files is None else catalog.Snapshot('working', working_files)
+    return catalog.current_catalogs(root, head, working)[1]
 
 
-def reindex_admission(head, preparation, retained):
+def reindex_admission(head, prepared, retained):
     """Admit only bounded drift (plan/reindex.md step 3); RETAINED is a History."""
-    definitions, rows = preparation.definitions, preparation.rows
+    definitions, rows = prepared.definitions, prepared.rows
     for ident in sorted(rows.keys() | head.records.keys()):
         if ident not in definitions:
             raise catalog.CatalogError('invalid-catalog', f'{ident}: indexed or committed definition '
@@ -346,8 +278,8 @@ def block_conflicts(name, ident, files, after, changed, known):
             raise conflicts.error(ident, blocked[0], input_state='working')
         return
     rewritten = set(changed)
-    prior = catalog.prepare_reindex(catalog.Snapshot('working', files))
-    rows = catalog.prepare_reindex(catalog.Snapshot('working', after)).rows
+    prior = preparation(files)
+    rows = catalog.reindex_rows(catalog.Snapshot('working', after))
     for key, record in sorted(prior.definitions.items()):
         touched = record.path in rewritten or prior.rows.get(key) != rows.get(key)
         if touched and known.blocked(key, record.revision):
@@ -361,16 +293,15 @@ def proposal(root, head, operation):
     files = snapshot(root)
     revision, allocations, preview_pending = None, [], None
     if name == 'reindex':
-        selected = {'head': catalog.parse_catalog(catalog.commit_snapshot(root, head)),
-                    'index': catalog.parse_catalog(catalog.index_snapshot(root))}
-        preparation = catalog.prepare_reindex(catalog.Snapshot('working', files))
-        reindex_admission(selected['head'], preparation, history.load(root, head))
-        preview_pending = catalog.reindex_pending(selected['head'], selected['index'], preparation)
+        selected = catalogs_for(root, head)
+        prepared = preparation(files)
+        reindex_admission(selected['head'], prepared, history.load(root, head))
+        preview_pending = catalog.reindex_pending(selected['head'], selected['index'], prepared)
     if name in ('retire', 'restore'):
         catalogs = catalogs_for(root, head, files)
         retained = history.load(root, head)
         ident = arguments['id']
-        revision = lifecycle_revision(ident, catalogs, {o['revision'] for o in retained.occurrences(ident)})
+        revision = lifecycle_revision(ident, catalogs, retained.revisions(ident))
         allocations = [authoring.allocation(ident, retained, catalogs)]
     after = plan(files, name, arguments.get('id'), arguments.get('title'), arguments.get('path'), revision)
     changed = sorted(n for n in files.keys() | after.keys() if files.get(n) != after.get(n))

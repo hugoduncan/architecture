@@ -45,10 +45,7 @@ def arguments(argv):
 
 def capture(root, head):
     """Validate HEAD, staged and working catalogs; return (catalogs, snapshots, pending)."""
-    snapshots = {"head": catalog.commit_snapshot(root, head),
-                 "index": catalog.index_snapshot(root),
-                 "working": catalog.working_snapshot(root)}
-    catalogs = {state: catalog.parse_catalog(snap) for state, snap in snapshots.items()}
+    snapshots, catalogs = catalog.current_catalogs(root, head, catalog.working_snapshot(root))
     return catalogs, snapshots, catalog.pending(catalogs["head"], catalogs["index"], catalogs["working"])
 
 

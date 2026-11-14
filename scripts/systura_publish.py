@@ -84,9 +84,13 @@ def git_path(root, name):
 
 
 def _head(root, head):
+    """Re-read HEAD (commit and symbolic target); movement from the caller's HEAD races."""
+    oid = _git(root, "rev-parse", "--verify", "HEAD^{commit}").decode().strip()
+    if oid != head:
+        raise error("capture-race", f"HEAD moved during capture ({head} -> {oid}); re-run", input_state="head")
     result = subprocess.run(["git", "symbolic-ref", "-q", "HEAD"], cwd=root, capture_output=True,
                             env={**os.environ, "GIT_OPTIONAL_LOCKS": "0"})
-    return {"oid": head, "symbolic": result.stdout.decode().strip() or None}
+    return {"oid": oid, "symbolic": result.stdout.decode().strip() or None}
 
 
 def _refs(root):

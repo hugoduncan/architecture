@@ -503,3 +503,21 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
 ## 2026-11-14 — Implementation review
 
 - Added 8 R1 steps; suite 211 OK (74s) at `ac71a30`.
+
+## 2026-11-14 — R1 review follow-ups
+
+- addressed 8 R1 review steps.
+- `publish._head` re-reads HEAD; mismatch with caller HEAD → `capture-race` (tests: detached
+  capture + apply whose pre-write recheck sees moved HEAD writes nothing; both fail pre-fix).
+- `catalog.current_catalogs` is the single HEAD/index/working construction (review, relationships,
+  maintain `catalogs_for`, authoring `capture_inputs`/`bound_request`).
+- `catalog.canonical_path` = single ownership predicate (load_records, reindex defs/rows, maintain
+  destinations); `UNSAFE_PATH` gains `\`. Maintain parsers replaced by `prepare_reindex`.
+- Legacy `maintain.apply` + aliases removed; 4 library-apply tests ported to token CLI.
+- `Edge.as_json` replaces `history.edge_json`/`graph.edge`; `review.node` alias and
+  `history.POSITIVE` removed. `History.revisions(id)` memoized (one pass per distinct tree);
+  `allocations()` deleted; `load_records` hoists index split + path set.
+- README tool/maturity sections rewritten (acceptance pending); R10 + D22 listed as stale status prose.
+- Suite: `python3 -m unittest discover -s tests -p 'test_systura_*.py'` → 213 OK, 77s. Actual repo:
+  validate 95 nodes/273 edges/46 incomplete; relationships check exit 0; status --all 72/99 (0.7s);
+  reindex preview changed [].

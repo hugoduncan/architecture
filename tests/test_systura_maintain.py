@@ -6,8 +6,8 @@ import subprocess
 import unittest
 
 from test_systura_review import GitFixture
-from scripts.systura_maintain import plan, snapshot, apply, recover, journal_path, encode
-from scripts.systura_maintain import parse
+from scripts.systura_maintain import plan, snapshot, recover, parse
+from scripts.systura_publish import journal_path, encode, writer_lock
 from scripts.systura_navigation import rewrite
 
 CLI = Path(__file__).resolve().parents[1] / 'scripts' / 'systura_maintain.py'
@@ -32,7 +32,8 @@ class MaintenanceTests(GitFixture):
         self.assertEqual(b'A\texample\tNew obligation title\tsystura/example/requirements/A-record.md\n',
                          after['systura/requirements-index.tsv'].splitlines(keepends=True)[0])
         self.assertEqual(before, snapshot(self.root), 'preview must not write')
-        apply(self.root, before, after)
+        result = self.apply_cli('change', 'A', '--title', 'New obligation title', '--non-material')
+        self.assertEqual(0, result.returncode, result.stdout)
         self.assertEqual(after, snapshot(self.root))
 
     def test_retirement_rebases_incoming_outgoing_and_external_navigation(self):
@@ -137,20 +138,20 @@ class MaintenanceTests(GitFixture):
         event = directory / 'fixture.json'
         event.write_text('{"source":"A@abcdef","path":"A-record.md"}')
         original = event.read_bytes()
-        before = snapshot(self.root)
-        after = plan(before, 'retire', 'A')
-        apply(self.root, before, after)
+        result = self.apply_cli('retire', 'A')
+        self.assertEqual(0, result.returncode, result.stdout)
         self.assertEqual(original, event.read_bytes())
-        self.assertIn(b'B\tdepends-on\tA\n', after['systura/relationships-index.tsv'])
+        self.assertIn(b'B\tdepends-on\tA\n', (self.root / 'systura/relationships-index.tsv').read_bytes())
 
     def test_changed_preconditions_abort_apply(self):
-        before = snapshot(self.root)
-        after = plan(before, 'change', 'A', title='New')
+        original = (self.root / self.path('A')).read_bytes()
+        response, saved = self.preview('change', 'A', '--title', 'New', '--non-material')
         (self.root / 'concurrent.md').write_text('new work')
-        with self.assertRaisesRegex(ValueError, 'worktree changed'):
-            apply(self.root, before, after)
+        result = self.run_cli('change', 'A', '--title', 'New', '--non-material',
+                              '--apply', '--preview', str(saved), '--token', response['token'])
+        self.assertEqual('stale-preview', self.error_code(result))
         self.assertFalse(journal_path(self.root).exists())
-        self.assertEqual(before[self.path('A')], (self.root / self.path('A')).read_bytes())
+        self.assertEqual(original, (self.root / self.path('A')).read_bytes())
 
     def test_recovery_restores_partial_transaction_but_refuses_later_edits(self):
         before = snapshot(self.root)
@@ -184,12 +185,13 @@ class MaintenanceTests(GitFixture):
             plan(snapshot(self.root), 'reindex')
 
     def test_new_destination_appearing_after_plan_is_not_overwritten(self):
-        before = snapshot(self.root)
         name = 'systura/example/requirements/A-new.md'
-        after = plan(before, 'change', 'A', path=name)
+        response, saved = self.preview('change', 'A', '--path', name, '--non-material')
         (self.root / name).write_text('User content')
-        with self.assertRaises(ValueError):
-            apply(self.root, before, after)
+        result = self.run_cli('change', 'A', '--path', name, '--non-material',
+                              '--apply', '--preview', str(saved), '--token', response['token'])
+        self.assertEqual(2, result.returncode, result.stdout)
+        self.assertFalse(journal_path(self.root).exists())
         self.assertEqual('User content', (self.root / name).read_text())
 
     def test_version_pinned_markdown_citation_is_not_retargeted(self):
@@ -250,13 +252,12 @@ class MaintenanceTests(GitFixture):
         self.assertEqual(text, actual)
 
     def test_recovery_cannot_interrupt_live_transaction_owner(self):
-        from scripts.systura_maintain import transaction_lock
         before = snapshot(self.root)
         after = plan(before, 'change', 'A', title='New')
         payload = {name: {'before': encode(before.get(name)), 'after': encode(after.get(name))}
                    for name in before.keys() | after.keys() if before.get(name) != after.get(name)}
         journal_path(self.root).write_text(json.dumps(payload))
-        with transaction_lock(self.root):
+        with writer_lock(self.root):
             result = subprocess.run(['python3', str(CLI), '--root', str(self.root), 'recover', '--apply'],
                                     capture_output=True, text=True)
             self.assertEqual(2, result.returncode)

@@ -39,8 +39,28 @@ def pin_arguments(source, kind, target, revision, classification, prepared=None)
 def allocation(ident, retained, catalogs):
     numbers = lambda state: sorted({catalogs[state].records[ident].revision}
                                    if ident in catalogs[state].records else [])
-    return {"id": ident, "retained": sorted({o["revision"] for o in retained.occurrences(ident)}),
+    return {"id": ident, "retained": sorted(retained.revisions(ident)),
             "index": numbers("index"), "working": numbers("working")}
+
+
+# ---------------------------------------------------------------- shared capture
+
+def capture_inputs(root, head, known, parse_working=True):
+    """First capture: manifest-bound working bytes plus validated HEAD/index
+    (and, unless PARSE_WORKING is false, working) catalogs."""
+    _, working = publish.capture(root, head, conflicts=known.entries)
+    _, catalogs = catalog.current_catalogs(root, head, working if parse_working else None)
+    return working, catalogs
+
+
+def bound_request(root, head, operation, working, before, after, writes, allocations, known):
+    """Recapture the complete manifest, require the first capture's exact working
+    bytes (else `capture-race`) and return the caller-carried request."""
+    manifest, recaptured = publish.capture(root, head, writes=writes, allocations=allocations,
+                                           conflicts=known.entries)
+    if recaptured.files != working.files:
+        raise catalog.CatalogError("capture-race", "working catalog changed during capture; re-run")
+    return publish.request(root, operation, manifest, before, after)
 
 
 def pinned_line(edge, revision):
@@ -59,7 +79,7 @@ def check_target(edge, revision, catalogs, retained, known):
         record = catalogs[state].records.get(target)
         if record is None or record.key() != committed.key():
             raise invalid_pin("target-pending", f"{target}: target has pending {state} changes", **where)
-    if revision not in {o["revision"] for o in retained.occurrences(target)}:
+    if revision not in retained.revisions(target):
         raise invalid_pin("target-provenance", f"{target}@{revision}: no retained numbered state", **where)
     for number in (revision, edge.pin):
         if number is not None and known.blocked(target, number):
@@ -73,7 +93,7 @@ def check_source(edge, classification, prepared, catalogs, retained, known):
     working = catalogs["working"].records[ident]
     committed = catalogs["head"].records.get(ident)
     staged = catalogs["index"].records.get(ident)
-    retained_numbers = {o["revision"] for o in retained.occurrences(ident)}
+    retained_numbers = retained.revisions(ident)
     for record in (working, committed):
         if record is not None and known.blocked(ident, record.revision):
             raise conflicts.error(ident, record.revision, input_state="working")
@@ -106,11 +126,7 @@ def pin_proposal(root, head, arguments, paths):
     source, kind, target = arguments["source"], arguments["kind"], arguments["target"]
     revision = arguments["revision"]
     classification = arguments["source-classification"]
-    manifest_inputs = dict(conflicts=known.entries)
-    _, working = publish.capture(root, head, **manifest_inputs)
-    catalogs = {"head": catalog.parse_catalog(catalog.commit_snapshot(root, head)),
-                "index": catalog.parse_catalog(catalog.index_snapshot(root)),
-                "working": catalog.parse_catalog(working)}
+    working, catalogs = capture_inputs(root, head, known)
     selected = catalogs["working"]
     for ident in (source, target):
         if ident not in selected.records:
@@ -131,12 +147,8 @@ def pin_proposal(root, head, arguments, paths):
     before = {edge.path: working.files[edge.path]}
     after = {edge.path: proposed[edge.path]}
     allocations = [allocation(i, retained, catalogs) for i in sorted({source, target})]
-    manifest, recaptured = publish.capture(root, head, writes=(edge.path,), allocations=allocations,
-                                           **manifest_inputs)
-    if recaptured.files != working.files:
-        raise catalog.CatalogError("capture-race", "working catalog changed during capture; re-run")
     operation = {"name": "preview-pin", "arguments": arguments, "conflicts": paths}
-    request = publish.request(root, operation, manifest, before, after)
+    request = bound_request(root, head, operation, working, before, after, (edge.path,), allocations, known)
     pending = catalog.pending(catalogs["head"], catalogs["index"], selected)
     return request, before, after, proposal, pending
 
@@ -187,7 +199,7 @@ def revision_target(ident, arguments, catalogs, retained, known):
         raise invalid_revision("reason", f"{ident}: continuing-requirement applies only to requirements; "
                                "replace decisions/qualities with a new ID", **where)
     prepared = arguments.get("prepared-revision")
-    retained_numbers = {o["revision"] for o in retained.occurrences(ident)}
+    retained_numbers = retained.revisions(ident)
     if prepared is None:
         if working.revision != committed.revision:
             raise catalog.CatalogError(
@@ -195,7 +207,7 @@ def revision_target(ident, arguments, catalogs, retained, known):
                 f"committed {committed.revision}; pass --prepared-revision", input_state="working", **where)
         if not material:
             return committed.revision
-        allocated = retained_numbers | {committed.revision, working.revision}
+        allocated = {*retained_numbers, committed.revision, working.revision}
         if staged is not None:
             allocated.add(staged.revision)
         return max(allocated) + 1
@@ -212,10 +224,7 @@ def revision_proposal(root, head, arguments, paths):
     """Compute a preview-revision proposal from fresh inputs; raises before any preview."""
     known = conflicts.load(paths)
     ident = arguments["id"]
-    _, working = publish.capture(root, head, conflicts=known.entries)
-    catalogs = {"head": catalog.parse_catalog(catalog.commit_snapshot(root, head)),
-                "index": catalog.parse_catalog(catalog.index_snapshot(root)),
-                "working": catalog.parse_catalog(working)}
+    working, catalogs = capture_inputs(root, head, known)
     record = catalogs["working"].records.get(ident)
     if record is None:
         raise catalog.CatalogError("unknown-id", f"{ident}: not in the working catalog",
@@ -230,13 +239,9 @@ def revision_proposal(root, head, arguments, paths):
     changed = proposed[record.path] != working.files[record.path]
     before = {record.path: working.files[record.path]} if changed else {}
     after = {record.path: proposed[record.path]} if changed else {}
-    manifest, recaptured = publish.capture(root, head, writes=(record.path,),
-                                           allocations=[allocation(ident, retained, catalogs)],
-                                           conflicts=known.entries)
-    if recaptured.files != working.files:
-        raise catalog.CatalogError("capture-race", "working catalog changed during capture; re-run")
     operation = {"name": "preview-revision", "arguments": arguments, "conflicts": paths}
-    request = publish.request(root, operation, manifest, before, after)
+    request = bound_request(root, head, operation, working, before, after, (record.path,),
+                            [allocation(ident, retained, catalogs)], known)
     pending = catalog.pending(catalogs["head"], catalogs["index"], catalogs["working"])
     return request, before, after, proposal, pending
 
@@ -285,9 +290,7 @@ def init_proposal(root, head, arguments, paths):
     blocked = known.revisions(ident)
     if blocked:  # init blocks ANY conflict for the selected ID
         raise conflicts.error(ident, blocked[0], input_state="working", location=path)
-    _, working = publish.capture(root, head, conflicts=known.entries)
-    catalogs = {"head": catalog.parse_catalog(catalog.commit_snapshot(root, head)),
-                "index": catalog.parse_catalog(catalog.index_snapshot(root))}
+    working, catalogs = capture_inputs(root, head, known, parse_working=False)
     if ident in catalogs["head"].records:
         raise invalid_init("committed", f"{ident}: already committed; init is new-ID only", **where)
     retained = history.load(root, head)
@@ -304,12 +307,8 @@ def init_proposal(root, head, arguments, paths):
     before = {p: working.files.get(p) for p in changed}
     after = {p: proposed[p] for p in changed}
     writes = (path, f"systura/{catalog.definition_location(path)[1]}-index.tsv", catalog.RELATIONSHIP_INDEX)
-    manifest, recaptured = publish.capture(root, head, writes=writes,
-                                           allocations=[allocation(ident, retained, catalogs)],
-                                           conflicts=known.entries)
-    if recaptured.files != working.files:
-        raise catalog.CatalogError("capture-race", "working catalog changed during capture; re-run")
     operation = {"name": "preview-init-marker", "arguments": arguments, "conflicts": paths}
-    request = publish.request(root, operation, manifest, before, after)
+    request = bound_request(root, head, operation, working, before, after, writes,
+                            [allocation(ident, retained, catalogs)], known)
     pending = catalog.pending(catalogs["head"], catalogs["index"], proposal)
     return request, before, after, proposal, pending

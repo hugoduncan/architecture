@@ -144,6 +144,43 @@ class TamperTests(Repository):
         self.git("tag", "moved")
         self.assertStale(saved, result["token"], "inputs")
 
+    def test_capture_rereads_detached_head(self):
+        self.git("checkout", "-q", "--detach")
+        head = self.git("rev-parse", "HEAD").strip()
+        moved = self.git("commit-tree", "HEAD^{tree}", "-p", "HEAD", "-m", "moved").strip()
+        manifest, _ = publish.capture(self.root, head)
+        self.assertEqual({"oid": head, "symbolic": None}, manifest["head"])
+        self.git("update-ref", "--no-deref", "HEAD", moved)
+        with self.assertRaises(catalog.CatalogError) as raised:
+            publish.capture(self.root, head)
+        self.assertEqual("capture-race", raised.exception.code)
+
+    def test_detached_head_movement_before_publication_writes_nothing(self):
+        self.git("checkout", "-q", "--detach")
+        head = self.git("rev-parse", "HEAD").strip()
+        moved = self.git("commit-tree", "HEAD^{tree}", "-p", "HEAD", "-m", "moved").strip()
+        operation = {"name": "build", "arguments": {}, "conflicts": []}
+        calls = []
+
+        def compute(paths):
+            calls.append(paths)
+            if len(calls) == 3:  # preview, in-lock recompute, then the pre-write recheck
+                self.git("update-ref", "--no-deref", "HEAD", moved)
+            manifest, working = publish.capture(self.root, head, writes=(INDEX,))
+            before = {INDEX: working.files.get(INDEX)}
+            after = {INDEX: catalog.parse_catalog(working).tsv()}
+            return publish.request(self.root, operation, manifest, before, after), before, after
+
+        req, before, after = compute([])
+        saved = self.outside / "build.json"
+        saved.write_text(json.dumps(publish.presentation(req, before, after, False)))
+        with self.assertRaises(catalog.CatalogError) as raised:
+            publish.apply(self.root, saved, publish.token(req), operation, compute)
+        self.assertEqual("capture-race", raised.exception.code)
+        self.assertEqual(3, len(calls))
+        self.assertEqual(b"stale\n", (self.root / INDEX).read_bytes())
+        self.assertFalse(publish.journal_path(self.root).exists())
+
     def test_new_untracked_definition_invalidates(self):
         result, saved = self.preview()
         (self.root / "systura/example/requirements/R9-new.md").write_text("# R9 New\n")
