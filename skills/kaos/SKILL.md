@@ -1,6 +1,6 @@
 ---
 name: kaos
-description: Apply KAOS goal-oriented requirements engineering to a new or existing system. Use to elicit goals, refine requirements, assign agent responsibilities, model domain objects and operations, analyze obstacles and conflicts, or review requirement completeness and traceability.
+description: Apply Knowledge Acquisition in Automated Specification (KAOS) goal-oriented requirements engineering to a new or existing system. Use to elicit goals, refine requirements, assign agent responsibilities, model domain objects and operations, analyze obstacles and conflicts, or review requirement completeness and traceability.
 ---
 
 # Apply KAOS to a system
