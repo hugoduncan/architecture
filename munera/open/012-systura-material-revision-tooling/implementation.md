@@ -919,3 +919,18 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
 ## 2026-11-14 — Test review 13
 
 - Added 4 T13 steps; suite 219 OK (92s) at `6bdc88d`.
+
+## 2026-11-14 — T13 test review follow-ups
+
+- addressed 4 T13 review steps.
+- pin: new `duplicate_selected_edge_is_rejected` (two `Depends on` D2 lines → `invalid-catalog`, D1
+  unchanged); matrix R22 row 2 cites it.
+- init `existing_or_malformed_marker_is_not_repaired`: `Revision: 2`, `Revision: 01`, duplicated marker legs
+  (each `invalid-catalog`, draft unchanged).
+- maintain: deleted `plan`-helper `corrupt_index_cannot_redirect_another_logical_target` and
+  `reindex_repairs_authoritative_title_and_new_definitions`; unnumbered-new-definition now token-CLI
+  (`assert_reindex_rejected('working', 'missing revision marker')`); `reindex_numbered_unindexed_addition`
+  applies the valid addition (N row, `Revision: 1` kept) after its rejection leg (post-apply N is indexed, so
+  the rejection must precede apply).
+- authoring: deleted `CanonicalTests`; `malformed_saved_response_is_usage` gains a `NaN` leg.
+- Suite: `python3 -m unittest discover -s tests -p 'test_systura_*.py'` → 217 OK, 96s.

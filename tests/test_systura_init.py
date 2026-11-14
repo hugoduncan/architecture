@@ -94,8 +94,12 @@ class RejectionTests(Init):
         self.assertError("invalid-catalog")
 
     def test_existing_or_malformed_marker_is_not_repaired(self):
-        self.write(NEW, DRAFT.replace("\n\n## Subject", "\n\nRevision: 2\n\n## Subject", 1))
-        self.assertError("invalid-catalog")
+        for marker in ("Revision: 2", "Revision: 01", "Revision: 1\n\nRevision: 1"):
+            with self.subTest(marker=marker):
+                draft = DRAFT.replace("\n\n## Subject", f"\n\n{marker}\n\n## Subject", 1)
+                self.write(NEW, draft)
+                self.assertError("invalid-catalog")
+                self.assertEqual(draft, self.read(NEW))
 
     def test_mismatched_heading_and_unresolved_reference_fail_before_preview(self):
         self.write(NEW, DRAFT.replace("# R5", "# R6"))

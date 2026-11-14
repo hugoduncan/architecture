@@ -75,23 +75,6 @@ class MaintenanceTests(RecordsFixture):
         self.assertIn(b'[Self](A-renamed.md#subject)', after['systura/example/requirements/A-renamed.md'])
         self.assertIn(b'[Custom label]', after['notes.md'])
 
-    def test_reindex_repairs_authoritative_title_and_new_definitions(self):
-        path = self.root / self.path('A')
-        path.write_text(path.read_text().replace('# A A', '# A Updated'))
-        new = self.root / 'systura/example/requirements/N-new.md'
-        new.write_text('# N New\n\nRevision: 1\n\nNew obligation.\n')
-        after = plan(snapshot(self.root), 'reindex')
-        result = parse(after)
-        self.assertEqual('Updated', result.records['A'].title)
-        self.assertEqual(1, result.records['N'].revision)
-        self.assertIn(b'B\tdepends-on\tA\n', result.tsv())
-
-    def test_reindex_rejects_unnumbered_new_definition(self):
-        (self.root / 'systura/example/requirements/N-new.md').write_text('# N New\n\nDraft.\n')
-        before = snapshot(self.root)
-        with self.assertRaisesRegex(ValueError, 'missing revision marker'):
-            plan(before, 'reindex')
-
     def test_reference_style_affected_links_fail(self):
         (self.root / 'notes.md').write_text('[named]: systura/example/requirements/A-record.md\n')
         before = snapshot(self.root)
@@ -177,14 +160,6 @@ class MaintenanceTests(RecordsFixture):
                 self.assertEqual(content, journal.read_bytes())
                 self.assertEqual(before, [path.read_bytes() for path in protected])
                 journal.unlink()
-
-    def test_corrupt_index_cannot_redirect_another_logical_target(self):
-        index = self.root / 'systura/requirements-index.tsv'
-        index.write_text(index.read_text().replace('A-record.md', 'U-record.md'))
-        (self.root / 'notes.md').write_text('[U](systura/example/requirements/U-record.md)\n')
-        before = snapshot(self.root)
-        with self.assertRaisesRegex(ValueError, 'ownership|different definition'):
-            plan(before, 'reindex')
 
     def test_angle_bracket_destination_rejected(self):
         path = self.root / self.path('A')
@@ -451,6 +426,16 @@ class MaintenanceTests(RecordsFixture):
         self.assertEqual(['N'], response['pending'])
         new.write_text('# N New\n\nRevision: 2\n\nNew obligation.\n')
         self.assert_reindex_rejected('working', 'must start at Revision: 1')
+        new.write_text('# N New\n\nRevision: 1\n\nNew obligation.\n')
+        result = self.apply_cli('reindex', '--non-material')
+        self.assertEqual(0, result.returncode, result.stdout)
+        self.assertIn('N\texample\tNew\tsystura/example/requirements/N-new.md\n',
+                      (self.root / 'systura/requirements-index.tsv').read_text())
+        self.assertEqual('# N New\n\nRevision: 1\n\nNew obligation.\n', new.read_text())
+
+    def test_reindex_rejects_unnumbered_new_definition(self):
+        (self.root / 'systura/example/requirements/N-new.md').write_text('# N New\n\nDraft.\n')
+        self.assert_reindex_rejected('working', 'missing revision marker')
 
     def test_reindex_rejects_retained_id_reuse(self):
         self.git('rm', '-q', self.path('U'))

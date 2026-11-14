@@ -91,6 +91,9 @@ class TamperTests(Repository):
         self.assertEqual("usage", self.apply(saved, result["token"], code=2)["error"]["code"])
         saved.write_text(json.dumps({**result, "request": {**result["request"], "version": 1.0}}))
         self.assertEqual("usage", self.apply(saved, result["token"], code=2)["error"]["code"])
+        saved.write_text(json.dumps({**result, "request": {**result["request"], "version": float("nan")}}))
+        self.assertIn("NaN", saved.read_text())
+        self.assertEqual("usage", self.apply(saved, result["token"], code=2)["error"]["code"])
 
     def test_source_only_staged_only_and_ref_only_changes_invalidate(self):
         decision = self.root / "systura/example/decisions/D1-record.md"
@@ -308,14 +311,6 @@ class AuthoringWriterTests(PinRepository):
                                 capture_output=True, text=True)
         self.assertEqual(code, result.returncode, result.stdout + result.stderr)
         return json.loads(result.stdout)
-
-
-class CanonicalTests(unittest.TestCase):
-    def test_canonical_form_and_strict_parser(self):
-        self.assertEqual(b'{"a":[1,true,null],"b":"\xc3\xa9"}', publish.canonical({"b": "é", "a": [1, True, None]}))
-        for bad in ('{"a":1,"a":2}', '{"a":1.5}', '{"a":NaN}'):
-            with self.subTest(bad=bad), self.assertRaises(ValueError):
-                publish.strict_load(bad)
 
 
 if __name__ == "__main__":

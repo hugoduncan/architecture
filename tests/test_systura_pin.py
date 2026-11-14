@@ -102,6 +102,13 @@ class PreconditionTests(Repository):
         self.assertReason(("D2", "depends-on", "D1", *CLEAN[3:]), "invalid-pin", "edge")
         self.assertReason(("D1", "depends-on", "D9", *CLEAN[3:]), "unknown-id")
 
+    def test_duplicate_selected_edge_is_rejected(self):
+        line = link("Depends on", "D2", "Store", "decisions", "D2", up=None)
+        duplicated = self.read(D1).replace(line, line + line, 1)
+        self.write(D1, duplicated)
+        self.assertReason(CLEAN, "invalid-catalog")
+        self.assertEqual(duplicated, self.read(D1))
+
     def test_target_must_be_committed_current_revision_and_not_pending(self):
         self.assertReason(("D1", "depends-on", "D2", "--revision", "2", *CLEAN[5:]),
                           "invalid-pin", "target-revision")

@@ -616,22 +616,22 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
 
 ## T13 — Thirteenth test review follow-ups
 
-- [ ] R22: "reject nonexistent or duplicate selected edges and non-reviewable kinds". Pin tests cover
+- [x] R22: "reject nonexistent or duplicate selected edges and non-reviewable kinds". Pin tests cover
       nonexistent (`missing_edge_and_unknown_ids`) and non-reviewable (`affects` usage) but not a duplicate
       selected edge, though acceptance-matrix R22 row 2 cites the pin suite for it. Add a pin leg: D1 with two
       `Depends on` D2 lines → `preview-pin` (CLEAN) exit 2 `invalid-catalog`, D1 bytes unchanged.
-- [ ] init `existing_or_malformed_marker_is_not_repaired` only writes a well-formed `Revision: 2`;
+- [x] init `existing_or_malformed_marker_is_not_repaired` only writes a well-formed `Revision: 2`;
       plan/verification.md `init_marker_bounded_preparation` and plan/authoring.md ("malformed/duplicate
       markers are not repaired") require malformed and duplicate legs. Add `Revision: 01` and a duplicated
       marker (each exit 2 `invalid-catalog`, draft bytes unchanged).
-- [ ] Remaining `plan`-helper maintain tests repeat or lack token-CLI coverage (T5/T11 pattern):
+- [x] Remaining `plan`-helper maintain tests repeat or lack token-CLI coverage (T5/T11 pattern):
       `corrupt_index_cannot_redirect_another_logical_target` ≡ `reindex_prior_ownership_rejected`'s
       `U-record.md → B-record.md` case (uncited) — delete; `reindex_rejects_unnumbered_new_definition` matches
       an internal `ValueError` with no CLI equivalent — move to `assert_reindex_rejected('working',
       'missing revision marker')`; `reindex_repairs_authoritative_title_and_new_definitions` repeats
       `reindex_manual_title_preparation` — delete it and extend `reindex_numbered_unindexed_addition` to apply
       the valid addition (N index row, `Revision: 1` kept) before its rejection leg.
-- [ ] authoring `CanonicalTests` unit-tests internal `publish.canonical`/`strict_load`; the canonical form is
+- [x] authoring `CanonicalTests` unit-tests internal `publish.canonical`/`strict_load`; the canonical form is
       now checked independently by the round-trip token, and strict parsing by
       `malformed_saved_response_is_usage` (duplicate key, `1.0`). Delete it and add a `NaN` leg to
       `malformed_saved_response_is_usage`.
