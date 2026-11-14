@@ -38,9 +38,7 @@ separate policy question; retirement must not silently exclude these relationshi
 - Do not infer requirement satisfaction, decision invalidity, replacement, or
   transitive review completion from either the trigger or a completed review.
 
-The [review commands](../revision-tooling.md) implement the
-[relation-aware design](../relation-aware-reviews.md), including Addresses judgments
-and direct reconsideration reports. A clean dependency check still does not establish
-that Addresses relationships have been reviewed. Acceptance tests establish bounded
-behavior, not universal satisfaction or semantic truth; retired-source governance
-blocking remains unresolved.
+Apply the [review operations](../revision-tooling.md) and
+[typed review rules](../relation-aware-reviews.md). A clean dependency check does
+not establish that Addresses relationships have been reviewed. Retired-source
+governance blocking remains unspecified; reports must expose that limit.

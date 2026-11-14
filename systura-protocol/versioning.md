@@ -1,9 +1,6 @@
 # Proposition versions and historical references
 
-A logical proposition ID names a continuing requirement, decision, or quality.
-A version identifies one retained state, not merely the logical ID.
-
-## Choose revision or replacement
+## Revision or replacement
 
 | Change | Logical identity | Required action |
 |---|---|---|
@@ -16,115 +13,90 @@ A version identifies one retained state, not merely the logical ID.
 | Unchanged read or separately recorded reassessment | Retain ID | No definition version change |
 
 Unknown resolution combined with a material decision/quality change still requires
-replacement. Do not repurpose IDs for unrelated subjects. Meaning-preserving
-corrections to decisions or qualities may retain logical IDs.
+replacement. Meaning-preserving corrections to decisions or qualities may retain IDs.
+Do not repurpose IDs for unrelated subjects.
 
-## Version identity
+## State and version calculation
 
-Author references as `<ID>@<commit-prefix>`, splitting at the final `@`. The suffix
-is a hexadecimal full SHA or an abbreviation unique among repository Git objects,
-identifying a commit object itself. No fixed seven-character length is required.
-Resolve internally to a full SHA; reject missing, ambiguous, or non-commit objects.
-Do not accept branch/tag names or revision expressions instead of SHA prefixes.
-References are repository-local; specify the repository when outside that context.
+At each commit, read all existing active and archived type indexes and definitions.
+Validate the catalog: unique IDs, required row fields, canonical locations,
+matching headings, regular files, and no unindexed definitions in canonical locations.
+Validate authored relationships against that catalog.
 
-Derive the historical path from the proposition indexes at the resolved commit.
-Do not require authored paths or titles. The commit must contain that definition
-change; unrelated commits do not revise unchanged propositions. No TSV column,
-mandatory version field, or sequential counter is introduced. Never write a commit's
-own SHA into the file being committed.
+A proposition state contains definition content and indexed ID, entity, title,
+type, path, and active/retired status. Evidence attachment content is excluded.
+For a proposition present at a selected commit, walk backwards through first
+parents while its state is identical. Its version is the earliest commit in that
+unchanged run: the commit whose first parent has a different or absent state, or
+the root commit. A merge differing from its first parent creates a version.
+Unrelated and review-only commits do not revise propositions.
 
-An abbreviation may become ambiguous as the repository grows. Lengthen it only using
-verified evidence of the original commit; otherwise report unresolved identity.
-Full SHAs remain permitted. Cached paths are conveniences, never authoritative.
+Current versions use HEAD. Compare staged and working catalogs separately with
+HEAD. Mark an ID pending if either state differs, including additions, deletions,
+metadata, path, or lifecycle changes. A new uncommitted proposition has no committed
+reference. Reject malformed catalogs, unmerged index entries, or missing definitions
+rather than reporting them as clean states. Review operations cannot assess pending
+endpoints. Ignore replacement objects; reject shallow, grafted, unavailable, or
+inconsistent history.
 
-Preserve cited states in reachable Git history. Uncommitted edits are pending
-versions, not durable assessment bases. Record each distinct state intended for
-review before relying on it; a commit of only the final state cannot preserve an
-intermediate Unknown resolution. History rewrites must not destroy cited states.
+## Compact references and resolution
+
+Use `<ID>@<commit-prefix>`, split at the final `@`. The suffix is a hexadecimal
+prefix unique among Git objects; full SHAs are permitted. Require exactly one
+matching object whose type is commit, not a tag peeled to a commit. Reject branch
+names, revision expressions, missing objects, and ambiguity. References are repository-
+local; identify the adopting repository when citing them elsewhere.
+
+For the resolved commit:
+
+1. Require reachability from retained Git refs or HEAD.
+2. Read all existing `systura/<type>-index.tsv` and
+   `systura/archived/<type>-index.tsv` files there for all three types.
+3. Validate that historical catalog and its relationships. Require exactly one
+   indexed occurrence of the requested ID.
+4. Retrieve the definition from the historical row's path and verify its heading,
+   entity, type, and lifecycle. Never substitute current paths or rename guesses.
+5. Calculate its version at that commit. Require that version commit to equal the
+   resolved commit; a later unrelated commit is not a proposition version citation.
+6. Return the full commit, compact reference, identity, metadata, lifecycle, and
+   historical content when requested.
+
+No fixed abbreviation length remains unique forever. Lengthen an ambiguous reference
+only using verified original-commit evidence; otherwise report unresolved identity.
+Full stored identities verify resolution but must not silently override ambiguity.
+Preserve cited states in reachable history. Do not rewrite history to discard them.
 
 ## Record a change
 
-1. Locate the ID in the active or archived indexes. Inspect its current definition
-   and prior version. Classify the change using the table; do not equate new version
-   with new logical ID.
-2. Edit the authoritative Markdown. Update its index entry only where metadata or
-   location changed. For replacement, allocate an unused repository-wide ID, archive
-   the predecessor and its index entry, and author Replaces in the new definition.
-3. Repair ordinary navigation links when paths/titles change. Preserve historical
-   citations unchanged. Review each reference before redirecting it to a replacement.
-   Commit retirement and restoration separately even when restored text is identical.
-4. Run `python3 scripts/systura_relationships.py build`, then `check`. Review required
-   fields and meaning separately: this checker does not validate versions or currency.
-5. Inspect and stage the intended definitions, indexes, link repairs, and generated
-   output. Commit that coherent state. Respect repository commit authorization;
-   without authorization, leave the change explicitly pending rather than claiming
-   a recorded version.
-6. Capture the version after committing. From the repository root, substituting the
-   actual path and ID:
+1. Locate the ID through active/archived indexes; inspect its definition and version.
+   Classify the change using the table.
+2. Edit the definition and update changed index metadata. For replacement, allocate
+   an unused ID, archive the predecessor and its entry, and declare Replaces.
+3. Repair navigation while preserving intended targets. Redirect replacements only
+   after explicit review. Commit retirement and restoration as separate transitions.
+4. Generate and validate the [relationship index](relationships.md). Review required
+   fields and meaning separately; structural validity does not establish currency.
+5. Stage and commit the coherent definitions, indexes, and navigation repairs with
+   repository authorization. Without authorization, leave the change explicitly pending.
+   Record every distinct state intended for review; committing only a final state
+   does not preserve intermediate Unknown resolutions.
+6. Calculate versions from the committed catalog and first-parent history. Do not
+   use path last-touch alone or embed a commit's own SHA in the definition being committed.
+7. Inspect incoming Depends on and Addresses relationships. Record explicit reviews
+   against committed current endpoints using the [review operations](revision-tooling.md).
 
-```sh
-path='systura/example/requirements/R-example.md'
-sha=$(git log -1 --format=%H -- "$path")
-git cat-file -e "${sha}^{commit}"
-git show "${sha}:${path}"
-prefix=$(git rev-parse --short "$sha")
-printf '%s@%s\n' 'R-example' "$prefix"
-```
+## Review effects and limits
 
-Verify the first-line identity and inspect `git show --format=fuller --name-status
-"$sha"`. Last-touch lookup is not semantic approval; inspect parents for unusual
-merge histories. Uncommitted differences remain pending.
+Review Depends on sources and downstream paths, including removed or retargeted
+edges. Review Addresses directly under the [reconsideration rule](evolution-requirements/decision-reconsideration.md).
+Check active/retired status before claiming support. Missing assessment is unassessed;
+changed endpoints require review; adverse outcomes are not current support.
 
-## Retrieve historical versions
+Store reviews outside the definitions and Relationships sections they assess.
+Reassessing unchanged content does not revise it, clear other reviews, redirect
+references, or prove downstream validity. Retain earlier bases and outcomes.
 
-For a retained reference:
-
-1. Parse the logical ID and hexadecimal suffix. Require exactly one matching Git
-   object and verify its type is commit. Resolve its full SHA. Never guess from
-   an ambiguous prefix, peel a tag, or substitute HEAD.
-2. Read all existing `systura/<type>-index.tsv` and
-   `systura/archived/<type>-index.tsv` files **at that commit**, for requirements,
-   decisions, and qualities. Require exactly one ID-field match across them.
-3. Derive the path from that row and retrieve it with
-   `git show "${resolved_sha}:${derived_path}"`. Verify the definition's first-line
-   ID/title and indexed type/entity/archive location. Missing or inconsistent data
-   is an error, not permission to fall back to today's indexes or rename heuristics.
-
-Retirement, restoration, and renaming do not require path edits to version references.
-Retired files remain editable records; Git supplies exact historical states.
-
-## Review affected dependencies
-
-After regeneration, query incoming edges, substituting the changed ID:
-
-```sh
-awk -F '\t' '$3 == "R-example"' systura/relationships-index.tsv
-```
-
-Review Depends on sources and downstream paths, including old edges removed or
-retargeted. Addresses triggers separate [reconsideration](relation-aware-reviews.md), not validity dependence.
-Check endpoint active/retired status before claiming current support.
-
-An assessment must identify the dependency, both endpoint versions, and an explicit
-outcome. Keep that record outside the Relationships assertion section and outside
-the definitions it assesses, avoiding review-only version churn. Storage is
-provided by immutable JSON events through the [assessment commands](revision-tooling.md);
-do not invent an implicit assessment. Missing evidence is unassessed. Changed bases need review;
-invalid outcomes are not current support. An old assessment stays historical.
-
-Reassess against committed states; retain previous bases and outcomes. Reviewing
-an unchanged source against a new target does not itself revise the source, clear
-other reviews, redirect targets, or prove the downstream chain valid. Expose affected
-paths without declaring every dependent false. New evidence may require review
-without itself choosing a replacement.
-
-## Implementation boundary
-
-Document authority and this Git procedure are adopted. Use the
-[revision and assessment commands](revision-tooling.md) for compact resolution,
-current-version lookup, pending-state checks, durable evidence, and currency reports.
-The experimental ledger is not adopted. [Maintenance commands](navigation-maintenance.md)
-automate bounded navigation/index repairs. Attachment-only changes are excluded; see [attachment rules](attachments.md).
-Normative-support tracking and semantic validation remain separate work. Structural
-relationship checks alone do not validate assessment currency.
+[Maintenance](navigation-maintenance.md) performs bounded navigation repairs.
+[Attachment-only changes](attachments.md) do not revise propositions. Automatic
+normative-support tracking is unspecified; review supporting-specification changes
+explicitly. Structural checks do not establish semantic truth or review currency.

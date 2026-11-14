@@ -1,130 +1,76 @@
-# Revision and review commands
+# Version and review operations
 
-Use Python 3.10+ and Git; no packages or database. These commands use authoritative
-Markdown definitions and Git versions, not the experimental sequential ledger.
-Outputs are JSON; operational errors are JSON on stderr. `--root /absolute/worktree`
-precedes the subcommand and must select a Git worktree root. No command stages,
-commits, changes definitions, or invents judgments.
+These are operation contracts, not executable command lines. An implementation must
+supply its invocation interface; no originating-repository script is required.
+Inputs refer to the adopting Git worktree root. Operations return structured results;
+JSON is the interchange representation. Operational errors must be explicit, not
+empty successful results. No operation automatically stages, commits, changes
+proposition definitions, or invents review judgments.
 
-```sh
-python3 scripts/systura_review.py current R6
-python3 scripts/systura_review.py resolve R6@620c6fd --content
-python3 scripts/systura_review.py history
-python3 scripts/systura_review.py check
-python3 scripts/systura_review.py report
-```
+## Read operations
 
-`resolve` omits the body unless `--content` is supplied. `history` returns original
-event objects, including their original schema and fields.
+- **current(ID):** validate committed, staged, and working catalogs; return identity,
+  metadata, lifecycle, the current committed version/reference (null for a
+  new proposition), and a pending flag. Unknown IDs fail. Displayed committed
+  references never include pending edits.
+- **resolve(reference, include-content=false):** apply the complete
+  [version-resolution procedure](versioning.md); return full commit, compact reference,
+  identity, metadata, and lifecycle. Include historical definition content only when
+  requested.
+- **history:** validate and return original review-event objects, retaining their
+  schemas and fields. Supersession determines ordering, not timestamps; no chronological
+  return order is required.
+- **check** and **report:** follow the [reporting contract](review-reporting.md).
 
-## Versions
+## Assess operation
 
-`resolve ID@prefix` requires a hexadecimal prefix unique among Git objects and a
-commit object itself, not a tag, branch, or revision expression. The final `@`
-separates ID and prefix. Paths come from active/archived indexes at that commit,
-not today's paths. The commit must change the proposition and remain reachable
-from retained refs or HEAD. Ambiguous, unavailable, inconsistent, shallow, or
-grafted history fails closed.
+Inputs are source reference, target reference, explicit outcome, nonblank explanation,
+and relation (default `depends-on`). `depends-on` accepts `valid` or `invalid`;
+`addresses` accepts `appropriate` or `not-appropriate`. Reject unsupported relations
+or incompatible outcomes. Do not infer relation from endpoint types.
 
-`current ID` finds the latest state transition along HEAD's first-parent history.
-State includes definition content and indexed identity, title, path, entity, type,
-and lifecycle. Retirement and identical restoration in separate commits change
-versions. A merge differing from its first parent creates a version; historical
-references may identify changes on another retained branch. Unrelated and
-review-only commits do not revise propositions.
+1. Acquire exclusive cooperating-writer ownership at
+   `systura/assessments/.write-lock` by creating it only if absent. Reject symlinked
+   assessment directories. If the lock exists, fail; inspect interrupted ownership
+   before manually removing a stale lock.
+2. Validate all existing events and their immutable retention using the
+   [event format and integrity rules](review-events.md).
+3. Capture HEAD and committed/staged/working catalogs. Resolve both references.
+   Require current committed versions with no pending endpoint changes. Require the
+   source currently to declare the selected relationship to the target. Retired
+   endpoints are permitted.
+4. Construct a schema-2 event with a fresh unique event ID, both compact references
+   and full commits, supplied relation/outcome/explanation, creation timestamp, and
+   all currently unsuperseded event IDs in that stream as `supersedes`.
+5. Recheck HEAD and catalogs before publication. If they changed, fail and retry
+   from a fresh state; do not publish a review on the captured stale state.
+6. Write complete UTF-8 JSON to a temporary regular file in the assessment directory,
+   flush and synchronize its content, then publish atomically at `<event-id>.json`
+   without overwriting an existing path. Atomic non-overwriting hard-link publication
+   is one permitted mechanism. Remove the temporary file and release owned lock on
+   completion or failure.
+7. Return the new event. Leave it uncommitted and visibly non-durable until an
+   authorized Git commit retains it. Commit additions separately from assessed
+   proposition changes.
 
-Working and staged states are compared with HEAD. `pending: true` means an
-uncommitted definition/index change; new propositions have no committed reference.
-Displayed committed references exclude pending edits. Missing definitions, malformed
-indexes/relationships, and unmerged entries fail rather than become clean states.
-One file per proposition supplies the version boundary; shared-file definitions
-would require a different change-detection mechanism.
+The lock coordinates cooperating review writers only. Use a stable worktree;
+it does not exclude arbitrary editors or Git operations. Filesystem publication
+is not a Git commit. An adverse judgment does not edit, replace, or retire a
+proposition. Corrections append events; never edit/delete committed review bytes.
 
-## Record an explicit review
+## Errors and limits
 
-Inspect current references and definitions before judging. Substitute actual refs:
+Fail on malformed catalogs or relationships, unresolved references, unsupported
+schemas, incompatible outcomes, missing/cross-stream predecessors, cycles,
+immutable-event mutation, concurrent state changes, or publication failures.
+No failure may silently approve a review or return a clean state.
 
-```sh
-python3 scripts/systura_review.py assess SOURCE@prefix TARGET@prefix \
-  --outcome valid --note 'Why this dependency remains valid.'
-python3 scripts/systura_review.py assess DECISION@prefix REQUIREMENT@prefix \
-  --relation addresses --outcome appropriate --note 'Why this choice remains appropriate.'
-```
+If exposed as command-line operations, successful current/resolve/history/assess
+exit 0 and operational failures exit 2. Check and report use their separate exit
+contracts. JSON errors go to stderr; successful results go to stdout.
 
-`--relation` defaults to `depends-on`, with `valid`/`invalid` outcomes. Explicit
-`addresses` accepts `appropriate`/`not-appropriate`. Unsupported relations or
-incompatible outcomes fail before publication; relation is never inferred.
-Both endpoints must be current committed versions without staged/worktree changes.
-The source must currently declare that relation. Retired endpoints are allowed.
-Neither judgment proves satisfaction; neither clears another source or relation.
-
-New immutable files in `systura/assessments/<event-id>.json` use schema 2:
-
-- `schema`, `id`, `relation`, and informational `created` timestamp;
-- `source` and `target`, each with compact `ref` and resolved full `commit`;
-- relation-specific `outcome`, nonempty `note`, and `supersedes` predecessor IDs.
-
-Streams are `(source ID, relation, target ID)`. Schema 1 is read as Depends on
-without rewriting bytes or returned objects. Schema-2 dependency reviews may
-supersede schema-1 tips; Addresses cannot. **Older tools do not support schema-2
-events**; upgrade readers before introducing them. No migration is performed.
-Historical events must match the relation at the recorded source version.
-
-Commit additions separately for durability. Corrections append new events; never
-edit/delete committed evidence. Every event in HEAD ancestry, including merge
-parents, must survive byte-identically. Missing/cross-stream predecessors, cycles,
-rewrites, deletions, canonical mismatches, and merge-dropped evidence fail closed.
-Multiple tips conflict, regardless of timestamps; an explicit new review supersedes
-all observed tips only in its own stream.
-
-Publication is atomic and non-overwriting with an exclusive cooperating-writer
-lock. Inspect `.write-lock` after interruption before removing it. Use a stable
-worktree: locks do not coordinate arbitrary editors or Git commands. Ignored
-untracked reviews are still pending evidence. Full identities verify references;
-later abbreviation ambiguity fails rather than guessing. Automatic abbreviation
-repair remains unresolved.
-
-## Read reports and scoped checks
-
-Both commands read authored relationships, not the cached relationship index.
-Status precedence is:
-
-1. `pending`: either endpoint has uncommitted changes;
-2. `conflicting-assessments`: multiple tips;
-3. `unassessed`: no tip;
-4. changed basis: `needs-review` for Depends on, `needs-reconsideration` for Addresses;
-5. matching basis: `reviewed` for affirmative, `invalid` or `not-appropriate` for adverse.
-
-Either endpoint changing requires review, including requirement wording corrections
-and Unknown resolution. All addressing decisions appear, including retired ones.
-Confirming an unchanged decision requires no definition edit.
-
-`check` retains dependency-only `clean`, labelled `scope: "depends-on"`.
-Exit **0** means dependencies reviewed with committed evidence and no pending
-propositions; **1** means outstanding/pending state; **2** means operational error.
-It still validates all event integrity and evidence durability. Addresses needs
-alone do not affect dependency clean. Clean is not R10 satisfaction or governance approval.
-
-`report` returns `scope: "relation-aware-reviews"`, `head`, `pending`,
-`assessment_count`, `assessment_changes_pending`, `dependencies`, and
-`reconsiderations`. Entries include source/relation/target, `source_status` and
-`target_status`, committed `source_ref` and `target_ref` (null for new endpoints),
-`assessments` tip IDs and `uncommitted_assessments` tip IDs. A matching working-tree
-review is visibly non-durable. Only dependencies carry cycle-safe `affected_paths`;
-Addresses has no transitive impact. Typed triples in `inactive_dependencies` and
-`inactive_reconsiderations` preserve assessed or previously committed relationships.
-Legacy check retains inactive pairs. Use history for complete prior review bases.
-
-Report exits **0** for any valid report, even outstanding needs, **2** for errors.
-There is no global `clean` or exit-1 gate. `retired_source_governance_blocking` is
-`"unresolved"`; visibility does not decide whether retired needs block governance.
-Other successful read/write commands exit **0**, operational failures **2**.
-
-## Limits
-
-Relationship-index validation and [navigation maintenance](navigation-maintenance.md)
-remain separate. No reviewer authentication, semantic approval, undeclared relationships,
-replacement inference, discarded-ancestry audit, or evidence monitoring is supplied.
-[Attachment-only changes](attachments.md) do not revise propositions; adverse evidence
-can still motivate a new review. Normative-support tracking remains unresolved.
-Tests establish bounded behavior, not universal R6/R7/R8/R10 satisfaction or measured benefit.
+No reviewer authentication, undeclared relationship discovery, replacement inference,
+discarded-ancestry audit, or automatic evidence monitoring is provided.
+[Attachment-only changes](attachments.md) do not revise propositions, but adverse
+evidence can require another judgment. Automatic normative-support tracking and
+abbreviation repair are unspecified. Navigation maintenance is a separate operation.

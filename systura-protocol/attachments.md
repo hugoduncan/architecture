@@ -23,7 +23,7 @@ Do not include attachment bytes, hashes, or modification times in proposition ve
 identity. Adding, editing, or removing a separate attachment leaves the proposition
 version unchanged when its definition and index entry remain unchanged. Ordinary Git
 history is allowed; optional source-specific evidence citations are also allowed.
-This is not a request to stop tracking files in Git or delete their earlier content.
+Retain earlier evidence content according to the adopting repository's evidence policy.
 
 ## Definition changes still require versions
 
@@ -35,9 +35,8 @@ apply its version or replacement rule.
 
 A normative supporting specification is not an evidence attachment. For example,
 the relationship grammar supplies authoring rules; it is not merely evidence for
-a decision. Do not relabel such files as attachments to avoid review. The existing
-use of normative supporting files remains; automatic tracking of their effects is
-separate work.
+a decision. Do not relabel such files as attachments to avoid review. Automatic tracking of normative supporting-file effects is unspecified;
+review their changes explicitly.
 
 ## Assessment and evidence
 
@@ -48,7 +47,7 @@ Do not modify or delete the earlier immutable assessment.
 
 A matching-version report means that the recorded review refers to current
 proposition states. It does not prove that evidence is true, available, complete,
-or still sufficient. The checker does not monitor attachment content. Missing or
+or still sufficient. Review operations do not monitor attachment content. Missing or
 contradictory evidence requires reviewer judgment, not automatic replacement of the
 proposition or redirection of its dependencies.
 
@@ -61,6 +60,3 @@ proposition or redirection of its dependencies.
 - Reject the classification of a linked governing specification as evidence-only.
 - Record an adverse evidence judgment as a new assessment when appropriate; do not
   infer continued validity solely from unchanged endpoint versions.
-
-These rules apply to production Git versions. The earlier prototype that snapshots
-supporting files is experimental evidence, not the attachment mechanism.

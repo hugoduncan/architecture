@@ -8,8 +8,11 @@ contains blank lines and one assertion per line, using this exact form:
 ```markdown
 ## Relationships
 
-- Addresses: [R2 — Sip Decision and Requirement Details](../requirements/R2-sip-proposition-details.md)
+- Addresses: [R-example — Example requirement](../requirements/R-example-example-requirement.md)
 ```
+
+The example assumes a decision and requirement in the same hypothetical entity;
+substitute an indexed requirement and its actual relative path.
 
 Use a literal em dash between the target ID and its current title. Paths are
 relative to the source definition; use plain file paths without spaces,
@@ -36,9 +39,9 @@ the same endpoints are allowed. No inverse or transitive edges are inferred.
 
 Addresses also identifies decisions needing reconsideration when the requirement
 changes; no Depends on assertion is needed. Its meaning remains intended contribution,
-not validity dependence or satisfaction. The [relation-aware review design](relation-aware-reviews.md)
-keeps the two review kinds separate. Current commands implement both; an Addresses
-declaration is not a completed review. The check command remains dependency-only.
+not validity dependence or satisfaction. The [typed review specification](relation-aware-reviews.md)
+keeps the two review kinds separate. An Addresses
+declaration is not a completed review. The check operation remains dependency-only.
 
 ## Versioned assessment references
 
@@ -57,8 +60,8 @@ outcome is not current support. Ordinary links still follow logical identity.
 Do not redirect version references on retirement, restoration, or renaming. If an
 abbreviation becomes ambiguous, lengthen it only from verified original-commit
 evidence. No fixed prefix length is guaranteed unique forever.
-Separate revision/assessment tooling records immutable review events and checks
-currency from Git versions. Passing this structural relationship checker alone does
+The [review operations](revision-tooling.md) record immutable events and check
+currency from Git versions. Passing structural relationship validation alone does
 not establish that reviews occurred or that their judgments are sound.
 
 ## Derived index
@@ -86,33 +89,30 @@ both endpoints before using an assertion as current support. Structural validati
 does not establish that the governing propositions are mutually consistent.
 
 Renaming or moving a target requires updating incoming navigation links, including
-those in archived definitions; exact-version citations derive paths from history. Stable IDs preserve identity but do not eliminate this
-maintenance cost. Archives are not frozen snapshots; Git retains earlier text.
+those in archived definitions; exact-version citations derive paths from history. Archives are not frozen snapshots; Git retains earlier text.
 
-## Commands
+## Generation, validation, and discovery
 
-From the repository root, using Python 3.10 or later (standard library only):
+**build** takes an adopting repository root. Read all active and archived type
+indexes and definitions; validate their identity and location against the
+[record rules](../systura.md) and [definition fields](definition-fields.md).
+Parse relationship assertions, validate them, sort triples, and replace the derived
+index only after validation succeeds. A failed validation must not replace the index.
 
-```sh
-python3 scripts/systura_relationships.py build
-python3 scripts/systura_relationships.py check
-python3 -m unittest discover -s tests -p 'test_systura_relationships.py'
-```
+Reject malformed index rows, duplicate or unindexed definitions, missing targets,
+ID/title/path mismatches, unsupported labels, duplicate triples, and malformed
+relationship sections. Addresses must originate from a decision and target a
+requirement. Affects must target a quality. The other labels permit any proposition
+types. Require relative link paths resolving to the indexed target without escaping
+the adopting repository. Do not parse fenced examples as assertions.
 
-Both commands validate proposition indexes, definition identity/location, target
-IDs/titles/paths, supported relation labels and endpoint types, and duplicate
-edges. `build` replaces the derived file only after validation. `check` makes no
-changes and fails if the file is absent or differs from generated output.
-`--root PATH` selects a repository root without changing working directory.
-This is not a full proposition-field or arbitrary-prose-link validator.
+**check** performs the same validation and generation in memory without writes.
+Fail if the existing relationship index is absent or differs from generated output.
+Structural checks cover identity, location, relationship grammar, and endpoint types;
+required type-specific field content and semantic correctness require separate review.
 
-Discover outgoing and incoming assertions without reading definitions:
-
-```sh
-awk -F '\t' '$1 == "D2"' systura/relationships-index.tsv
-awk -F '\t' '$3 == "R2"' systura/relationships-index.tsv
-```
-
-Generation reads definitions; discovery reads the resulting index. Context savings
-are expected, not a measured claim. There is no automatic regeneration hook:
-run `build`, then `check`, after changing definitions or indexes.
+For outgoing discovery, select rows whose source ID matches the requested ID;
+for incoming discovery, select rows whose target ID matches. Retrieve endpoint
+metadata from proposition indexes and read selected definitions as needed. Do not
+infer inverse or transitive assertions. Regenerate and check after definition/index
+changes; do not assume an automatic regeneration hook.

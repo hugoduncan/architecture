@@ -1,88 +1,62 @@
-# Relation-aware review design
+# Typed relationship reviews
 
-Selected design, implemented by the revision commands with real-Git acceptance tests.
-
-Use one review mechanism with distinct relationship kinds. Depends on asks whether
-the source remains valid/applicable under its target; Addresses asks whether a
-decision remains appropriate for a requirement. Neither establishes satisfaction.
+Depends on reviews judge whether a source remains valid/applicable under its target.
+Addresses reviews judge whether a decision remains appropriate for a requirement.
 Use `valid`/`invalid` for Depends on and `appropriate`/`not-appropriate` for Addresses.
-An adverse outcome does not automatically edit, replace, or retire a proposition.
+Neither establishes requirement satisfaction. An adverse outcome does not automatically
+edit, replace, or retire a proposition.
 
-### Versions and authority
+## Versions and review eligibility
 
-Provide Python-standard-library commands for current-version lookup, historical
-resolution, review recording/history, and currency reporting. Retain Markdown
-authority and compact Git references. Resolve historical paths through committed
-indexes; validate identities, locations, and unique commit objects. Reject shallow,
-unavailable, or inconsistent history rather than infer missing states.
+Use authoritative Markdown definitions and [Git versions](versioning.md). Resolve
+historical paths through indexes at the referenced commit. Reject missing, ambiguous,
+non-commit, unreachable, or inconsistent references and incomplete history.
 
-Current version is the latest proposition-state transition along HEAD's first-parent
-history. State includes definition content and indexed identity, title, path, type,
-entity, and active/retired location. A merge differing from its first parent creates
-a version, even when importing branch content. Explicit historical references may
-identify transitions on other retained branches. Unrelated commits do not revise
-propositions. Compare staged and working states with HEAD; pending endpoint changes
-cannot receive current reviews. Both reviewed endpoints must be current committed
-versions, and the source must currently declare the selected relationship.
+Both reviewed endpoints must be current committed versions without staged or working
+changes, and the source must currently declare the selected relationship. Retired
+endpoints are permitted; expose their status. No Depends on assertion is needed to
+review an Addresses relationship.
 
-### Review identity and persistence
+## Identity and persistence
 
-Identify each review stream by `(source ID, relation, target ID)`, not endpoints
-alone. Review events retain both endpoint versions. A review or supersession in
-one stream cannot clear another, including another relation between the same IDs.
+Use one review stream per `(source ID, relation, target ID)`. Record both endpoint
+versions, an explicit outcome and explanation, and predecessor event IDs in the
+[event format](review-events.md). New events use schema 2; read schema 1 as dependency
+reviews without altering bytes or returned objects. Reject unsupported formats.
 
-Store immutable JSON events at `systura/assessments/<event-id>.json`, outside
-proposition definitions/indexes. New events use schema 2: retain schema 1's `id`,
-`source`, `target`, `outcome`, `note`, `created`, and `supersedes` fields; add
-`relation`, restricted to `depends-on` or `addresses`. Endpoint objects retain
-compact `ref` and automatically resolved full `commit`. Require a nonempty explanation
-and a relation-appropriate outcome. Event IDs are not proposition IDs.
+Predecessor links order events. Multiple tips conflict until a new explicit review
+supersedes all observed tips in that stream. Retain predecessors. Neither timestamp
+order nor a review of a different relation resolves the conflict.
 
-Read existing schema-1 events as Depends on only, preserving their bytes and
-valid/invalid meanings. Do not migrate or rewrite them. Schema-2 dependency reviews
-may supersede schema-1 predecessors in the same stream; Addresses reviews cannot.
-Reject unsupported schemas, relation/outcome combinations, and cross-stream predecessors.
-Validate the declared relation at the historical source version.
+Follow the [assess operation](revision-tooling.md) for validation, exclusive writer
+ownership, atomic non-overwriting publication, and concurrent-change rejection.
+Commit new events separately for durability. Never infer outcomes, automatically
+approve reviews, or modify/delete committed evidence. Validate byte retention across
+all HEAD ancestors, including merge parents.
 
-Predecessor links, not timestamps, order reviews. Multiple unsuperseded events in
-one stream are a conflict until an explicit review supersedes all observed tips.
-Retain predecessors; reject missing predecessors and cycles. Publish atomically
-without overwrite using an exclusive cooperating-writer lock. Never automatically
-stage, commit, approve, or infer outcomes. Commit additions separately for durability.
-Validate unchanged retention across all HEAD ancestors and merge parents; correct
-mistakes through new events, not modifications or deletions. Retained full identities
-verify reference resolution; abbreviation recovery remains a separate design gap.
+## Currency
 
-### Currency and reporting
+Read authored relationships and calculate the [report statuses](review-reporting.md).
+No review is unassessed; pending endpoint edits remain pending; changed endpoint
+versions require a new review. Matching adverse judgments remain adverse, not current
+support. Keep uncommitted evidence visibly non-durable.
 
-Read authored relationships, not a potentially stale generated index. Report Depends
-on and Addresses separately, including every edge with active/retired endpoint status.
-For either kind, absent review is unassessed, uncommitted endpoint change is pending,
-and multiple tips are conflicting. A changed source or target version requires new
-review. Thus every new requirement version triggers Addresses reconsideration,
-including wording corrections and Unknown resolution. A matching affirmative event
-is reviewed; a matching adverse event is invalid or not-appropriate respectively.
-Retain earlier bases/outcomes. Reconsideration may confirm an unchanged decision
-without editing its definition or clearing other outstanding reviews.
+Every requirement version change triggers direct Addresses reconsideration, including
+wording corrections and Unknown resolution. Review may confirm an unchanged decision
+without editing its definition. Retain old bases/outcomes and do not clear other
+streams. See the [reconsideration cases](evolution-requirements/decision-reconsideration.md).
 
-Expose indirect affected paths for Depends on only. Addresses review needs are direct;
-do not infer transitive impact or convert them into validity dependencies. Report
-removed/retargeted reviewed relationships separately, preserving their typed identity.
-Uncommitted review evidence must remain visibly pending, not durable reviewed support.
+Expose indirect affected paths for Depends on only. Do not convert Addresses into a
+validity dependency or infer transitive reconsideration. Report removed/retargeted
+relationships separately, preserving their typed identity and earlier evidence.
 
-Keep dependency-only check results explicitly scoped. Do not publish a combined
-current-governance clean verdict until the retired-source blocking policy is decided.
-Unknown: whether outstanding reviews of retired decisions should block that verdict.
-Their reviews must remain visible; do not silently exclude or declare them blocking.
+## Scope
 
+Keep dependency checks explicitly scoped. Do not publish a combined governance-clean
+verdict while retired-source blocking is unspecified. Unknown: whether outstanding
+reviews of retired decisions block such a verdict. Their reviews remain visible.
 
-## Implementation boundary
-
-Current commands write schema 2, read schema 1 unchanged, and support Addresses
-reviews plus a separate report without a combined clean verdict. Older tools do
-not support schema-2 events. See [usage](revision-tooling.md) for invocation,
-status vocabulary, durability, and dependency-only check exits.
-Git and Python 3.10+ remain required, without a database or additional packages.
-Stable-worktree and cooperating-writer limits remain. Discarded ancestry, reviewer
-authentication, undeclared relationships, normative-support tracking, and evidence
-monitoring remain outside scope. Navigation maintenance is separate.
+Stable-worktree and cooperating-writer limits apply. Discarded ancestry, reviewer
+authentication, undeclared relationships, normative-support tracking, and automatic
+evidence monitoring are outside these review operations. [Navigation maintenance](navigation-maintenance.md)
+is separate and must not perform semantic judgments.

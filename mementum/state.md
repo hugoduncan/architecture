@@ -9,17 +9,30 @@ arguments, or development history. The independent
 [protocol constraint](../systura-protocol/standalone-specification.md) mirrors it.
 Adopter proposition rationale fields remain required; Git prerequisites and adopting
 repository history are permitted, but originating scripts/history cannot supply
-missing rules. This adds a requirement, not a completed protocol rewrite or a
-conformance claim. Existing repository-specific commands and historical exposition
-still need review. R17 relates to R5. At the user's explicit request, D9 is now
+missing rules. The protocol rewrite now defines adopting-repository context, first-parent version
+calculation, operation contracts, event schema/integrity, review reporting, and bounded
+maintenance without local script dependencies. See
+[event format](../systura-protocol/review-events.md) and
+[reporting](../systura-protocol/review-reporting.md). Protocol-design rationale and
+history are excluded; the former prototype page is preserved as
+[development evidence](../systura/systura/protocol-prototype-background.md).
+An isolated copy contains 13 Markdown files with 44 resolving internal links, no
+local script paths, and all files below 1,000 words. All 103 existing tests pass;
+131 relationships validate. No independent reimplementation/interoperability test
+was performed. Independent review found recovery-preview and current-content contract
+drift plus a removed maintenance-evaluation obligation; corrected all three, including
+explicit before/after base64/null journal format. Focused independent re-review passed
+with no remaining actionable findings. R17 relates to R5. At the user's explicit request, D9 is now
 updated in place to select the standalone mechanistic protocol/development-reasoning
 boundary and Addresses R17. This extends the recorded choice under the existing ID
 rather than using the normal material-change successor procedure; do not infer a
-general relaxation of replacement rules. No assessments were added. D9's implementation
-status explicitly leaves protocol conformance work outstanding. Indexes regenerated;
-131 relationships validate and 14 structural tests pass. The user authorized committing
-R17, its protocol counterpart, and the D9 update together; no review judgments were
-recorded.
+general relaxation of replacement rules. R17 and that D9 choice were committed in
+`a3a753a`. D9's implementation status now records the protocol rewrite and bounded
+validation, not an appropriateness judgment. The user authorized committing the protocol rewrite and status update together.
+The pre-commit read-only review report showed D9 pending; all 11 assessment events
+remain unchanged with no pending assessment changes. No runtime code or review judgments
+were changed; retired-source governance blocking, normative-support tracking, and
+abbreviation repair remain explicitly unspecified.
 
 Task [010](../munera/closed/010-systura-relation-aware-review-tooling/design.md) is
 accepted and closed at the user’s request on 2026-11-13; implementation commit

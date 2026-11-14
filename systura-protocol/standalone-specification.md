@@ -19,5 +19,5 @@ required rationale fields and their meaning.
 
 Validate this constraint by reading the representation in isolation, checking its
 references and behavioral completeness, and reviewing all exposition for excluded
-content. Existing repository-specific commands and historical material still require
-review; recording this constraint does not establish conformance.
+content. Keep implementation-status reports and development history outside the protocol
+representation. Recording this constraint does not itself establish conformance.

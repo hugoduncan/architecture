@@ -1,7 +1,8 @@
-# Informative prototype background
+# Historical protocol prototype background
 
-This page is informative evidence, not an authoring procedure. Follow the adopted
-[Git version procedure](versioning.md) for requirement changes, Unknown resolution,
+This former protocol background is retained as development evidence, not as part
+of the standalone protocol or an authoring procedure. Follow the adopted
+[Git version procedure](working-with-versions.md) for requirement changes, Unknown resolution,
 and historical assessment references. The production policy uses document authority
 and Git-retained states; it does not use this experiment's JSON fences, sequential
 revision numbers, or ledger. The separate [production commands](revision-tooling.md)

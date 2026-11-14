@@ -70,10 +70,16 @@ description. No packaging format or new tooling implementation is selected here.
 
 ## Implementation status
 
-The standalone constraint is recorded, but the existing protocol still needs review
-and revision of repository-specific commands and historical or rationale-bearing
-exposition. This decision does not claim R17 is satisfied or record a successful
-appropriateness assessment.
+The protocol representation now states adopting-repository prerequisites and paths,
+self-contained version/review/maintenance operations, event persistence, and reporting
+contracts. Script-specific invocations and protocol-design history are excluded;
+the former prototype narrative is retained as development evidence. Required adopter
+rationale fields remain specified.
+
+An isolated-copy check verifies internal document links and the absence of local
+script paths. This is bounded documentation evidence, not an independent implementation
+interoperability test or a successful appropriateness assessment. No runtime behavior
+or existing review judgment was changed.
 
 ## Relationships
 

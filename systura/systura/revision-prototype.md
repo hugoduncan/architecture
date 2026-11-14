@@ -8,6 +8,10 @@ Unknown resolution, not adoption of this prototype ledger. Implementation and
 commands: [usage](../../experiments/systura_revisions/USAGE.md).
 Machine-readable evidence: [comparison](../../experiments/systura_revisions/comparison.json).
 
+The former protocol-side narrative is retained as
+[historical background](protocol-prototype-background.md), outside the standalone
+protocol representation.
+
 ## Do links need revisions?
 
 Not every link. Three meanings must remain distinct:
