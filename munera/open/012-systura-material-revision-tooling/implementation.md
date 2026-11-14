@@ -582,3 +582,7 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
 - Docs: revision-tooling (check payload), navigation-maintenance (preview refusal, recovery result).
 - Suite: `python3 -m unittest discover -s tests -p 'test_systura_*.py'` → 218 OK, 86s. Actual repo:
   `relationships check` exit 0 (95 nodes, 273 edges, 171 reviewable, 46 incomplete); tree unchanged.
+
+## 2026-11-14 — Implementation review 5
+
+- Added 4 R5 steps; suite 218 OK (83s) at `f2304a4`.
