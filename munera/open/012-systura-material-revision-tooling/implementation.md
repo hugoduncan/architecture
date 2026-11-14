@@ -738,3 +738,7 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
   Every module passes standalone (`python3 -m unittest tests.test_systura_<x>`).
 - Dropped the "preview must not write" assertion after the `plan` helper.
 - Suite: `python3 -m unittest discover -s tests -p 'test_systura_*.py'` → 219 OK, 79s.
+
+## 2026-11-14 — Test review 3
+
+- Added 3 T3 steps; suite 219 OK (79s) at `f161179`.
