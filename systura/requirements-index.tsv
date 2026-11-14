@@ -21,7 +21,14 @@ R15	task-010-relation-aware-reviews	Preserve Existing Tooling Contracts	systura/
 R16	task-010-relation-aware-reviews	Demonstrate Review Behavior and Document Limits	systura/task-010-relation-aware-reviews/requirements/R16-demonstrate-review-behavior-and-document-limits.md
 R17	systura	Make Protocol Standalone and Mechanistic	systura/systura/requirements/R17-make-protocol-standalone-and-mechanistic.md
 R18	systura	Preserve Revision Identity Across History Rewrites	systura/systura/requirements/R18-preserve-revision-identity-across-history-rewrites.md
+R19	task-012-material-revision-tooling	Parse Numbered Definitions and Pinned Relationships	systura/task-012-material-revision-tooling/requirements/R19-parse-numbered-definitions-and-pinned-relationships.md
 R2	systura	Sip Decision and Requirement Details	systura/systura/requirements/R2-sip-proposition-details.md
+R20	task-012-material-revision-tooling	Retrieve Material Revisions and Exact Historical Occurrences	systura/task-012-material-revision-tooling/requirements/R20-retrieve-material-revisions-and-exact-historical-occurrences.md
+R21	task-012-material-revision-tooling	Report Direct Pin Freshness Without Approval	systura/task-012-material-revision-tooling/requirements/R21-report-direct-pin-freshness-without-approval.md
+R22	task-012-material-revision-tooling	Record Explicit Revision and Pin Judgments Safely	systura/task-012-material-revision-tooling/requirements/R22-record-explicit-revision-and-pin-judgments-safely.md
+R23	task-012-material-revision-tooling	Preserve Pins Through Navigation and Lifecycle Maintenance	systura/task-012-material-revision-tooling/requirements/R23-preserve-pins-through-navigation-and-lifecycle-maintenance.md
+R24	task-012-material-revision-tooling	Replace SHA and Event Interfaces Without Compatibility Layers	systura/task-012-material-revision-tooling/requirements/R24-replace-sha-and-event-interfaces-without-compatibility-layers.md
+R25	task-012-material-revision-tooling	Demonstrate Protocol Conformance With Real Git Fixtures	systura/task-012-material-revision-tooling/requirements/R25-demonstrate-protocol-conformance-with-real-git-fixtures.md
 R3	systura	Discover Incoming and Outgoing Relationships	systura/systura/requirements/R3-discover-incoming-and-outgoing-relationships.md
 R4	systura	Preserve Relationship Integrity	systura/systura/requirements/R4-preserve-relationship-integrity.md
 R5	systura	Preserve Independent Completeness	systura/systura/requirements/R5-preserve-independent-completeness.md

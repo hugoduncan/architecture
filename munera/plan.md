@@ -1,5 +1,11 @@
 # Plan
 
+## Design ready for review
+
+- [012 — Systura material-revision and pinned-link tooling](open/012-systura-material-revision-tooling/design.md)
+  — task-owned requirements R19–R25 and implementation decisions D25–D30 drafted;
+  implementation planning and execution not started.
+
 ## Awaiting review
 
 - [001 — Browser-based EventStorming viewer](open/001-event-storming-viewer/design.md)

@@ -11,7 +11,13 @@ D21	systura	Use Per-proposition Revision Numbers	systura/systura/decisions/D21-u
 D22	systura	Use Revision-pinned Links for Local Review	systura/systura/decisions/D22-use-revision-pinned-links-for-local-review.md
 D23	systura	Require Proposition Fields and Revision Metadata	systura/systura/decisions/D23-require-proposition-fields-and-revision-metadata.md
 D24	systura	Pin Reviewable Relationship Target Revisions	systura/systura/decisions/D24-pin-reviewable-relationship-target-revisions.md
+D25	task-012-material-revision-tooling	Share One Numbered Catalog and Typed Link Model	systura/task-012-material-revision-tooling/decisions/D25-share-one-numbered-catalog-and-typed-link-model.md
+D26	task-012-material-revision-tooling	Index Retained Numbered Occurrences Per Invocation	systura/task-012-material-revision-tooling/decisions/D26-index-retained-numbered-occurrences-per-invocation.md
+D27	task-012-material-revision-tooling	Expose Freshness Queries and Explicit Authoring Commands	systura/task-012-material-revision-tooling/decisions/D27-expose-freshness-queries-and-explicit-authoring-commands.md
+D28	task-012-material-revision-tooling	Share Guarded Publication Across All Record Writers	systura/task-012-material-revision-tooling/decisions/D28-share-guarded-publication-across-all-record-writers.md
+D29	task-012-material-revision-tooling	Keep Semantic Review Separate From Mechanical Freshness	systura/task-012-material-revision-tooling/decisions/D29-keep-semantic-review-separate-from-mechanical-freshness.md
 D3	systura	Use Markdown for Proposition Definitions	systura/systura/decisions/D3-use-markdown-for-proposition-definitions.md
+D30	task-012-material-revision-tooling	Verify With Real Git and Fault-oriented Acceptance Cases	systura/task-012-material-revision-tooling/decisions/D30-verify-with-real-git-and-fault-oriented-acceptance-cases.md
 D5	systura	Generate Relationship Index from Definitions	systura/systura/decisions/D5-generate-relationship-index-from-definitions.md
 D6	systura	Preserve Repository-wide Proposition Identity	systura/systura/decisions/D6-preserve-repository-wide-proposition-identity.md
 D9	systura	Keep Protocol and Development Description Independent	systura/systura/decisions/D9-keep-protocol-and-development-description-independent.md

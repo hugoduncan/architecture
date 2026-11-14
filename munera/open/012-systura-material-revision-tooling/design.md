@@ -1,0 +1,118 @@
+# Implement Systura material-revision and pinned-link tooling
+
+## Intent
+
+The stored models now use material revision numbers and pinned relationships, but
+Python tooling still treats versions as commit identities and reviews as event streams.
+Readers and authors need correct retrieval, direct freshness diagnostics, and safe
+explicit edits without fabricated approvals, unnecessary cascades, or lost history.
+Success is usable tooling for the current protocol, not compatibility with the retired
+SHA/event interface or proof that recorded judgments are true.
+
+## Governing context and ownership
+
+The governing decisions are D21@1 (material numbers), D22@1 (local review), D23@1
+(metadata), and D24@1 (pinned syntax). They are retained at Git commit
+`cd97456` and retrieved through the indexes below; numbered references do not select
+one exact document. The independent [protocol](../../../systura.md) specifies operations;
+read its fields, relationships, versioning, local review, reporting, recording, and
+maintenance details for implementation. Report discrepancies rather than silently
+letting either representation supply missing obligations to the other.
+
+Task-owned propositions live under `systura/task-012-material-revision-tooling/` and
+are independently indexed. Requirements allocate obligations from D21–D24; decisions
+select this task's implementation approach. They do not replace general decisions or
+rewrite task 010's historical scope. New records start at revision 1. Dependencies on
+committed general decisions are pinned after scoped inspection; Addresses links to
+pending task requirements intentionally remain unassessed until committed/reviewed.
+Task closure does not automatically retire any proposition.
+
+## Task requirements
+
+- [R19 — Parse Numbered Definitions and Pinned Relationships](../../../systura/task-012-material-revision-tooling/requirements/R19-parse-numbered-definitions-and-pinned-relationships.md)
+- [R20 — Retrieve Material Revisions and Exact Historical Occurrences](../../../systura/task-012-material-revision-tooling/requirements/R20-retrieve-material-revisions-and-exact-historical-occurrences.md)
+- [R21 — Report Direct Pin Freshness Without Approval](../../../systura/task-012-material-revision-tooling/requirements/R21-report-direct-pin-freshness-without-approval.md)
+- [R22 — Record Explicit Revision and Pin Judgments Safely](../../../systura/task-012-material-revision-tooling/requirements/R22-record-explicit-revision-and-pin-judgments-safely.md)
+- [R23 — Preserve Pins Through Navigation and Lifecycle Maintenance](../../../systura/task-012-material-revision-tooling/requirements/R23-preserve-pins-through-navigation-and-lifecycle-maintenance.md)
+- [R24 — Replace SHA and Event Interfaces Without Compatibility Layers](../../../systura/task-012-material-revision-tooling/requirements/R24-replace-sha-and-event-interfaces-without-compatibility-layers.md)
+- [R25 — Demonstrate Protocol Conformance With Real Git Fixtures](../../../systura/task-012-material-revision-tooling/requirements/R25-demonstrate-protocol-conformance-with-real-git-fixtures.md)
+
+## Implementation decisions
+
+- [D25 — Share One Numbered Catalog and Typed Link Model](../../../systura/task-012-material-revision-tooling/decisions/D25-share-one-numbered-catalog-and-typed-link-model.md)
+- [D26 — Index Retained Numbered Occurrences Per Invocation](../../../systura/task-012-material-revision-tooling/decisions/D26-index-retained-numbered-occurrences-per-invocation.md)
+- [D27 — Expose Freshness Queries and Explicit Authoring Commands](../../../systura/task-012-material-revision-tooling/decisions/D27-expose-freshness-queries-and-explicit-authoring-commands.md)
+- [D28 — Share Guarded Publication Across All Record Writers](../../../systura/task-012-material-revision-tooling/decisions/D28-share-guarded-publication-across-all-record-writers.md)
+- [D29 — Keep Semantic Review Separate From Mechanical Freshness](../../../systura/task-012-material-revision-tooling/decisions/D29-keep-semantic-review-separate-from-mechanical-freshness.md)
+- [D30 — Verify With Real Git and Fault-oriented Acceptance Cases](../../../systura/task-012-material-revision-tooling/decisions/D30-verify-with-real-git-and-fault-oriented-acceptance-cases.md)
+
+These choices select a shared catalog/edge representation, per-operation retained-Git
+occurrence index, breaking query/authoring commands, one guarded publication mechanism,
+explicit external semantic judgment, and real-Git acceptance. No authoritative graph,
+persistent revision store, event-schema adapter, or semantic classifier is introduced.
+
+## Scope and architecture
+
+The existing Python modules under `scripts/systura_*.py` own relationship parsing,
+Git catalogs/version lookup, old assessment persistence/reports, command dispatch,
+navigation, and recoverable maintenance. Existing suites under `tests/test_systura_*.py`
+cover these boundaries. Implement the task through those responsibilities; planning
+may choose module organization, not duplicate authority or retain obsolete semantics.
+
+- Read current markers and exact staged/worktree state; resolve numbered revisions
+  to retained occurrences and optional full-commit selectors; expose history by ID.
+- Parse pins but keep the derived TSV as logical triples. Missing pins are explicit
+  diagnostics; malformed references and unavailable bases fail closed.
+- Report direct fresh/stale/unassessed/pending edges without approval or automatic
+  transitive staleness. Do not infer source review from matching target numbers.
+- Prepare/record reviewed materiality and pin edits with preview-bound apply, captured
+  inputs, common serialization, and recoverable publication. New definitions, pending
+  source edits, lifecycle advancement, and guarded recovery are in scope.
+- Preserve pins during title/path repair and reindex. Remove the live event-ledger
+  dependency and obsolete command paths; historical JSON remains untouched.
+- Update command help, usage, tests, README, and selected-design implementation status
+  after verification. Protocol clarifications require explicit independent reconciliation.
+
+Source materiality, replacement selection, adverse prose, and outgoing review are
+human/agent judgments. Tools validate syntax, provenance, exact inputs, and allowed
+operations. No read stages/commits/writes; no writer automatically stages or commits.
+A pin update is pending until committed. Same-number exact differences are permitted;
+known material conflicts block affected operations without claiming automated discovery.
+
+## Acceptance and evidence
+
+Every R19–R25 criterion needs a named test or bounded manual check in a completed
+acceptance matrix. [Acceptance scenarios](acceptance-design.md) organize required
+coverage without claiming results. Use real temporary repositories and filesystem/CLI
+checks; retain applicable safety regressions and replace obsolete semantic assertions.
+Include pre-numbering ancestry and numbered corruption, retained refs, merge/rebase/
+squash, lifecycle, staged changes, stale preview input, concurrent writers, and recovery.
+
+Read-only verification on the actual adopted repository must handle all indexed entities
+and unresolved pins without bulk approval. Original adoption had 63 definitions,
+90 pins, and 22 unassessed edges; task records add to these counts. Derive expectations
+from the recorded fixture/snapshot, not permanent magic totals. Record exact commands,
+complete results, limitations, and remaining nonconformance. Structural checks and
+freshness never establish semantic truth, requirement satisfaction, or governance.
+
+## Non-goals
+
+No backward compatibility, general migration framework, re-numbering historical states,
+assessment-data deletion, automatic live reviews, semantic replacement of existing
+choices, independent KAOS reconciliation, external services, database, general Markdown
+parser, authentication, automatic evidence monitoring, inferred relationships, optional
+transitive-path report, or combined retired-source governance policy. The 22 existing
+unresolved/adverse relationships are not to be cleared as implementation work.
+
+## Risks and readiness
+
+Primary risks are treating non-material bytes as conflicts, mistaking unnumbered
+prehistory for corrupt numbered history, accepting stale review inputs, and navigation
+silently advancing pins. D25–D30 address these boundaries without claiming zero risk.
+History enumeration may be costly; no unsupported performance target is selected.
+
+This is design work only. Create plan.md, steps.md, and implementation.md before
+execution. Planning must freeze command spelling/JSON inventory, preview-token and
+known-conflict inputs, and the lineage adoption-detection algorithm with named tests;
+no user intent decision is deferred to arbitrary code behavior. If implementation
+requires a different governing choice, return for explicit design reconciliation.

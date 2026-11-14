@@ -94,6 +94,17 @@ Read the [revision design guide](systura/working-with-versions.md) for the selec
 behavior and the separately labelled [existing commands](systura/revision-tooling.md)
 for current implementation. No new runtime verification or maintenance saving is claimed.
 
+## Task-012 implementation design
+
+[Task 012](../munera/open/012-systura-material-revision-tooling/design.md) allocates
+R19–R25 and D25–D30 under entity `task-012-material-revision-tooling`. These define
+parser/retrieval/freshness, guarded revision/pin writes, maintenance, breaking command
+behavior, and real-Git acceptance. They are new design records, not implemented
+behavior. General D21–D24 dependencies use committed revision-1 pins; Addresses
+links to pending task requirements remain unassessed until committed/reviewed.
+Existing 90 reconciled pins and 22 outstanding bases are unchanged; task records
+add their own edges. No compatibility layer or automatic live review is planned.
+
 ## Continuing requirements and existing implementation
 
 [R6](systura/requirements/R6-detect-outdated-information.md) requires detectable

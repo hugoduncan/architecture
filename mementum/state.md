@@ -9,23 +9,21 @@
 
 Keep execution history and verification evidence in Munera, not this bootloader.
 
-### Material revisions — baseline committed, reviewed pins applied
+### Systura tooling design
 
-Model choice `2abb3e4` and protocol `d2cde4e` select material revision numbers,
-Depends on/Addresses pins, and local review-controlled propagation. Tools remain
-SHA-based and do not accept pins. No backward-compatible adapter is needed.
+Model/protocol select material revisions and local pin review. Stored baseline
+`33f57a7` and pin publication `cd97456` record 63 definitions, 90 pins, and 22
+unresolved/adverse bases; no automated approval or archived reactivation. Tools still
+use SHA/event semantics and must not be treated as pin-aware validators.
 
-All 63 definitions (including seven archives, KAOS and task-010) received a current
-revision-1 baseline in `33f57a7`. The user authorized baseline commit and pin application.
-Targets were rechecked against that clean commit; 90 affirmative edges now have `@1`,
-22 unresolved/adverse edges remain unpinned. No material source change: numbers stay 1.
-[Adoption and review findings](../systura/baseline-adoption/INDEX.md) retain scope and
-reasons. KAOS-D3 and D5/D10/D14 old-contract dependencies remain unresolved; do not
-silently approve, replace, or redirect them. Archived pins do not reactivate choices.
-Assessment JSON, historical meanings, and logical-edge TSV remain unchanged. Reviewed
-pin publication is committed separately from the baseline with user authorization.
-Old tools cannot validate the new pins; use independent protocol-shaped structural
-checks, not old check/report as freshness evidence. Tool implementation is separate.
+[Task 012](../munera/open/012-systura-material-revision-tooling/design.md) now designs
+Python tooling replacement, with task-owned R19–R25 and D25–D30 under
+`systura/task-012-material-revision-tooling/`. No execution plan/code yet. New task
+requirements depend on committed D21–D24@1; task decisions' Addresses targets are
+pending and remain unpinned. Do not silently publish those bases before target commit.
+No backward compatibility, general migration, or live outstanding-issue reconciliation.
+[Adoption findings](../systura/baseline-adoption/INDEX.md) retain existing issue scope.
+The protocol and development description remain independently complete.
 
 ## KAOS view and authoritative model
 
