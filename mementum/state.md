@@ -2,6 +2,18 @@
 
 ## Systura protocol and self-description
 
+Task [010](../munera/open/010-systura-relation-aware-review-tooling/design.md) now
+has a design for implementing D16. Its own indexed propositions live under
+`systura/task-010-relation-aware-reviews/`: R11–R16 implementation requirements,
+D17–D20 implementation decisions. They derive from `D16@d493bf3`, not new generic
+protocol obligations. Choices: one typed internal review model; assess gains an
+explicit relation selector defaulting to Depends on; check retains dependency-only
+semantics; a separate report exposes both kinds without a global clean verdict;
+real-Git acceptance fixtures preserve old event bytes. Retired-source governance
+blocking remains unresolved. Design only: plan/steps/implementation record must be
+prepared before execution. The task design is recorded; no runtime changes or
+assessments accompany it.
+
 [R10](../systura/systura/requirements/R10-identify-decisions-needing-reconsideration.md)
 now requires reconsideration of every explicit Addresses relationship whenever its
 requirement acquires a new version, including wording corrections and Unknown

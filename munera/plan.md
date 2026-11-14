@@ -1,5 +1,11 @@
 # Plan
 
+## Design ready for planning
+
+- [010 — Implement relation-aware Systura reviews](open/010-systura-relation-aware-review-tooling/design.md)
+  — design drafted with task-owned requirements R11–R16 and implementation decisions
+  D17–D20; planning and implementation not started.
+
 ## Awaiting review
 
 - [001 — Browser-based EventStorming viewer](open/001-event-storming-viewer/design.md)

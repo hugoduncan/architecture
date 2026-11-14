@@ -3,7 +3,10 @@
 This directory describes Systura's own development: its requirements, decisions,
 qualities, and their relationships. Start with the [requirements index](requirements-index.tsv),
 [decisions index](decisions-index.tsv), or [qualities index](qualities-index.tsv),
-then read selected definitions. Each index row contains ID, entity, title, and
+then read selected definitions. The `task-010-relation-aware-reviews` entity contains
+implementation requirements R11–R16 and decisions D17–D20 for
+[task 010](../munera/open/010-systura-relation-aware-review-tooling/design.md), separate
+from the general protocol design. Each index row contains ID, entity, title, and
 repository-root-relative path, separated by tabs with no header.
 
 The description is complete without consulting the separately maintained protocol

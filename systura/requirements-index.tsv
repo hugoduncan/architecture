@@ -1,6 +1,12 @@
 R0	systura	Record System Develepmont as First Class Entities	systura/systura/requirements/R0-record-system-develepmont-as-first-class-entities.md
 R1	systura	Relevant Propositions are Discoverable	systura/systura/requirements/R1-relevant-propositions-are-discoverable.md
 R10	systura	Identify Decisions Needing Reconsideration	systura/systura/requirements/R10-identify-decisions-needing-reconsideration.md
+R11	task-010-relation-aware-reviews	Preserve Typed Review Identity	systura/task-010-relation-aware-reviews/requirements/R11-preserve-typed-review-identity.md
+R12	task-010-relation-aware-reviews	Preserve Immutable Review History	systura/task-010-relation-aware-reviews/requirements/R12-preserve-immutable-review-history.md
+R13	task-010-relation-aware-reviews	Detect Relation-specific Review Needs	systura/task-010-relation-aware-reviews/requirements/R13-detect-relation-specific-review-needs.md
+R14	task-010-relation-aware-reviews	Report Without Implied Governance Approval	systura/task-010-relation-aware-reviews/requirements/R14-report-without-implied-governance-approval.md
+R15	task-010-relation-aware-reviews	Preserve Existing Tooling Contracts	systura/task-010-relation-aware-reviews/requirements/R15-preserve-existing-tooling-contracts.md
+R16	task-010-relation-aware-reviews	Demonstrate Review Behavior and Document Limits	systura/task-010-relation-aware-reviews/requirements/R16-demonstrate-review-behavior-and-document-limits.md
 R2	systura	Sip Decision and Requirement Details	systura/systura/requirements/R2-sip-proposition-details.md
 R3	systura	Discover Incoming and Outgoing Relationships	systura/systura/requirements/R3-discover-incoming-and-outgoing-relationships.md
 R4	systura	Preserve Relationship Integrity	systura/systura/requirements/R4-preserve-relationship-integrity.md
