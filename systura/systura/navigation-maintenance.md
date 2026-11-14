@@ -14,16 +14,20 @@ JSON changed-file lists and unified diffs. Inspect before applying; no command s
 commits, chooses replacement targets, or approves assessments.
 
 ```sh
-python3 scripts/systura_maintain.py change R0 --title 'Corrected requirement title'
-python3 scripts/systura_maintain.py --apply change R0 --title 'Corrected requirement title'
-python3 scripts/systura_maintain.py change R0 --path systura/systura/requirements/R0-new-slug.md
+python3 scripts/systura_maintain.py change R0 --title 'Corrected requirement title' --non-material > /tmp/change.json
+TOK=$(python3 -c 'import json; print(json.load(open("/tmp/change.json"))["token"])')
+python3 scripts/systura_maintain.py change R0 --title 'Corrected requirement title' --non-material \
+  --apply --preview /tmp/change.json --token "$TOK"
+python3 scripts/systura_maintain.py change R0 --path systura/systura/requirements/R0-new-slug.md --non-material
 python3 scripts/systura_maintain.py retire R0
 python3 scripts/systura_maintain.py restore R0
-python3 scripts/systura_maintain.py reindex
+python3 scripts/systura_maintain.py reindex --non-material
 ```
 
-These are command examples, not instructions to retire R0. Add `--apply` before the
-subcommand to write. `--root /absolute/worktree` selects another explicit repository.
+These are command examples, not instructions to retire R0. To write, save the preview
+JSON response and repeat the same arguments followed by `--apply --preview FILE --token TOK`;
+apply refuses (`stale-preview`) if arguments, captured inputs or the proposal changed.
+Retire/restore write an allocated lifecycle `Revision:` marker above every retained one. `--root /absolute/worktree` selects another explicit repository.
 Exit 0 means valid preview/apply; exit 2 means a validation or operational error.
 
 ## Authoritative input and scope
@@ -86,7 +90,7 @@ A crash can leave a partial change and the journal. New maintenance is blocked u
 you inspect it and recover:
 
 ```sh
-python3 scripts/systura_maintain.py --apply recover
+python3 scripts/systura_maintain.py recover --apply
 ```
 
 Recovery restores the original bytes only when every touched path still matches a

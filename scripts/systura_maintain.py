@@ -1,9 +1,17 @@
 #!/usr/bin/env python3
-"""Preview-first Systura navigation/index maintenance with recoverable apply."""
+"""Preview-first Systura navigation/index maintenance (Python 3.10+).
 
-import argparse
-import difflib
-import json
+  change ID [--title TITLE] [--path PATH] --non-material
+  retire ID | restore ID          lifecycle move with allocated revision marker
+  reindex --non-material          repair indexes/navigation after working drift
+  recover --apply                 roll back an unfinished maintenance journal
+
+Each operation previews by default; apply with the same arguments plus
+`--apply --preview FILE --token TOK` (FILE = saved preview JSON response).
+Global options precede COMMAND: --root ROOT, --known-conflict FILE (repeatable).
+Output is one JSON object on stdout; success exits 0, every error exits 2.
+"""
+
 import os
 from pathlib import Path, PurePosixPath
 import re
@@ -11,12 +19,18 @@ import subprocess
 import sys
 
 try:
+    from . import systura_authoring as authoring
     from . import systura_catalog as catalog
+    from . import systura_cli as cli
+    from . import systura_conflicts as conflicts
     from . import systura_history as history
     from .systura_navigation import rewrite
     from . import systura_publish as publish
 except ImportError:
+    import systura_authoring as authoring
     import systura_catalog as catalog
+    import systura_cli as cli
+    import systura_conflicts as conflicts
     import systura_history as history
     import systura_publish as publish
     from systura_navigation import rewrite
@@ -139,16 +153,6 @@ def lifecycle_revision(ident, catalogs, retained_numbers):
     return max(set(retained_numbers) | {records['head'].revision}) + 1
 
 
-def allocate(root, ident):
-    """Fresh-capture lifecycle allocation for ROOT's working tree."""
-    root, head = catalog.repository(root)
-    catalogs = {'head': catalog.parse_catalog(catalog.commit_snapshot(root, head)),
-                'index': catalog.parse_catalog(catalog.index_snapshot(root)),
-                'working': catalog.parse_catalog(catalog.working_snapshot(root))}
-    retained = history.load(root, head)
-    return lifecycle_revision(ident, catalogs, {o['revision'] for o in retained.occurrences(ident)})
-
-
 def set_marker(body, number):
     lines = body.split('\n')
     index = 1
@@ -250,50 +254,125 @@ def recover(root):
 transaction_lock = publish.writer_lock
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--root', type=Path, default=Path.cwd())
-    parser.add_argument('--apply', action='store_true')
-    commands = parser.add_subparsers(dest='operation', required=True)
+OPERATION_SCOPE = {'change': 'change', 'retire': 'lifecycle', 'restore': 'lifecycle',
+                   'reindex': 'reindex', 'recover': 'recovery'}
+
+
+def arguments(argv):
+    parser = cli.parser('systura_maintain.py', __doc__)
+    commands = parser.add_subparsers(dest='operation', required=True, parser_class=cli.Parser)
+
+    def token_options(command):
+        command.add_argument('--apply', action='store_true')
+        command.add_argument('--preview', type=Path)
+        command.add_argument('--token')
+
     change = commands.add_parser('change')
     change.add_argument('id')
     change.add_argument('--title')
     change.add_argument('--path')
+    change.add_argument('--non-material', action='store_true', dest='non_material')
+    token_options(change)
     for operation in ('retire', 'restore'):
-        commands.add_parser(operation).add_argument('id')
-    commands.add_parser('reindex')
-    commands.add_parser('recover')
-    args = parser.parse_args()
+        token_options(commands.add_parser(operation))
+        commands.choices[operation].add_argument('id')
+    reindex = commands.add_parser('reindex')
+    reindex.add_argument('--non-material', action='store_true', dest='non_material')
+    token_options(reindex)
+    commands.add_parser('recover').add_argument('--apply', action='store_true')
+    return parser.parse_args(argv)
+
+
+def operation_arguments(args):
+    """Explicitly supplied arguments in request form (plan/publication.md)."""
+    if args.operation in ('change', 'reindex') and not args.non_material:
+        raise cli.Usage(f'{args.operation} requires --non-material')
+    if args.operation == 'change' and args.title is None and args.path is None:
+        raise cli.Usage('change requires --title and/or --path')
+    if not (args.apply and args.preview and args.token) and (args.apply or args.preview or args.token):
+        raise cli.Usage(f'{args.operation} --apply requires --preview FILE and --token TOK')
+    result = {'id': args.id} if args.operation != 'reindex' else {}
+    for key in ('title', 'path'):
+        if getattr(args, key, None) is not None:
+            result[key] = getattr(args, key)
+    if args.operation in ('change', 'reindex'):
+        result['non-material'] = True
+    return result
+
+
+def catalogs_for(root, head, working_files):
+    return {'head': catalog.parse_catalog(catalog.commit_snapshot(root, head)),
+            'index': catalog.parse_catalog(catalog.index_snapshot(root)),
+            'working': catalog.parse_catalog(catalog.Snapshot('working', working_files))}
+
+
+def proposal(root, head, operation):
+    """Fresh capture -> (request, before, after, pending) for a maintenance operation."""
+    name, arguments, paths = operation['name'], operation['arguments'], operation['conflicts']
+    known = conflicts.load(paths)
+    files = snapshot(root)
+    revision, allocations = None, []
+    if name in ('retire', 'restore'):
+        catalogs = catalogs_for(root, head, files)
+        retained = history.load(root, head)
+        ident = arguments['id']
+        revision = lifecycle_revision(ident, catalogs, {o['revision'] for o in retained.occurrences(ident)})
+        allocations = [authoring.allocation(ident, retained, catalogs)]
+    after = plan(files, name, arguments.get('id'), arguments.get('title'), arguments.get('path'), revision)
+    changed = sorted(n for n in files.keys() | after.keys() if files.get(n) != after.get(n))
+    manifest, working = publish.capture(root, head, writes=changed, navigation=sorted(files),
+                                        allocations=allocations, conflicts=known.entries)
+    if any(working.files.get(n) != data for n, data in files.items()):
+        raise catalog.CatalogError('capture-race', 'working tree changed during capture; re-run')
+    before = {n: files.get(n) for n in changed}
+    proposed = {n: after.get(n) for n in changed}
+    request = publish.request(root, operation, manifest, before, proposed)
+    selected = catalogs_for(root, head, after)
+    return request, before, proposed, catalog.pending(selected['head'], selected['index'], selected['working'])
+
+
+def run(argv, context):
+    args = arguments(argv)
+    root, head = catalog.repository(args.root)
+    context.update(root=root, head=head, state='working')
     try:
-        root = args.root.resolve()
-        if Path(git(root, 'rev-parse', '--show-toplevel').strip()).resolve() != root:
-            raise ValueError('--root must be the repository root')
         if args.operation == 'recover':
             if not args.apply:
-                raise ValueError('recovery requires --apply')
-            result = {'recovered': recover(root)}
+                raise cli.Usage('recovery requires recover --apply')
+            context['state'] = 'recovery'
+            result = cli.envelope(root, head, 'recovery', 'recovery', 'recovery')
+            result['recovered'] = recover(root)
+            return result
+        paths = cli.known_conflicts(args)
+        operation = {'name': args.operation, 'arguments': operation_arguments(args), 'conflicts': paths}
+        scope = OPERATION_SCOPE[args.operation]
+        if args.apply:
+            def fresh(paths):
+                req, before, after, _ = proposal(root, head, {**operation, 'conflicts': paths})
+                return req, before, after
+
+            req, before, after = publish.apply(root, args.preview, args.token, operation, fresh)
+            selected = catalogs_for(root, head, snapshot(root))
+            pending = catalog.pending(selected['head'], selected['index'], selected['working'])
+            result = cli.envelope(root, head, 'working', scope, 'write', pending)
+            result.update(publish.presentation(req, before, after, True))
         else:
-            if journal_path(root).exists():
-                raise ValueError('unfinished maintenance journal; inspect and recover first')
-            before = snapshot(root)
-            revision = None
-            if args.operation in ('retire', 'restore'):
-                revision = allocate(root, args.id)
-            after = plan(before, args.operation, getattr(args, 'id', None),
-                         getattr(args, 'title', None), getattr(args, 'path', None), revision)
-            changed = sorted(name for name in before.keys() | after.keys() if before.get(name) != after.get(name))
-            if args.apply:
-                apply(root, before, after)
-            diffs = {name: ''.join(difflib.unified_diff(
-                before.get(name, b'').decode().splitlines(keepends=True),
-                after.get(name, b'').decode().splitlines(keepends=True),
-                fromfile=name, tofile=name)) for name in changed}
-            result = {'applied': args.apply, 'changed': changed, 'diffs': diffs}
-        print(json.dumps(result, indent=2))
-        return 0
-    except (ValueError, OSError, KeyError, UnicodeError) as error:
-        print(json.dumps({'error': str(error)}), file=sys.stderr)
-        return 2
+            if publish.journal_path(root).exists():
+                raise catalog.CatalogError('recovery-required',
+                                           'unfinished maintenance journal; inspect and recover first')
+            operation['conflicts'] = paths or []
+            req, before, after, pending = proposal(root, head, operation)
+            result = cli.envelope(root, head, 'working', scope, 'preview', pending)
+            result.update(publish.presentation(req, before, after, False))
+        return result
+    except catalog.CatalogError:
+        raise
+    except ValueError as problem:
+        raise catalog.CatalogError('invalid-maintenance', str(problem)) from None
+
+
+def main(argv=None):
+    return cli.main(run, __doc__, argv)
 
 
 if __name__ == '__main__':

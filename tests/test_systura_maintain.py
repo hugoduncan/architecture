@@ -257,10 +257,10 @@ class MaintenanceTests(GitFixture):
                    for name in before.keys() | after.keys() if before.get(name) != after.get(name)}
         journal_path(self.root).write_text(json.dumps(payload))
         with transaction_lock(self.root):
-            result = subprocess.run(['python3', str(CLI), '--root', str(self.root), '--apply', 'recover'],
+            result = subprocess.run(['python3', str(CLI), '--root', str(self.root), 'recover', '--apply'],
                                     capture_output=True, text=True)
             self.assertEqual(2, result.returncode)
-            self.assertIn('still active', result.stderr)
+            self.assertEqual('writer-busy', json.loads(result.stdout)['error']['code'])
             self.assertTrue(journal_path(self.root).exists())
         recover(self.root)
         self.assertEqual(before, snapshot(self.root))
@@ -285,40 +285,88 @@ class MaintenanceTests(GitFixture):
                          {'docs/A.md': 'docs/archived/A.md'}, {})
         self.assertIn('[U](../U-record.md)', actual)
 
-    def test_cli_preview_apply_and_idempotent_reindex(self):
-        command = ['python3', str(CLI), '--root', str(self.root)]
-        before = snapshot(self.root)
-        preview = subprocess.run(command + ['change', 'A', '--title', 'New'], capture_output=True, text=True)
-        self.assertEqual(0, preview.returncode, preview.stderr)
-        self.assertFalse(json.loads(preview.stdout)['applied'])
-        self.assertEqual(before, snapshot(self.root))
-        result = subprocess.run(command + ['--apply', 'change', 'A', '--title', 'New'], capture_output=True, text=True)
-        self.assertEqual(0, result.returncode, result.stderr)
-        result = subprocess.run(command + ['reindex'], capture_output=True, text=True)
-        self.assertEqual([], json.loads(result.stdout)['changed'])
+    def run_cli(self, *args):
+        return subprocess.run(['python3', str(CLI), '--root', str(self.root), *args],
+                              capture_output=True, text=True)
+
+    def preview(self, *args):
+        """Run a preview, save its response, return (response, saved path)."""
+        result = self.run_cli(*args)
+        self.assertEqual(0, result.returncode, result.stdout)
+        response = json.loads(result.stdout)
+        saved = self.root.parent / f'preview-{id(response)}.json'
+        saved.write_text(result.stdout)
+        self.addCleanup(saved.unlink, missing_ok=True)
+        return response, saved
+
+    def apply_cli(self, *args):
+        response, saved = self.preview(*args)
+        return self.run_cli(*args, '--apply', '--preview', str(saved), '--token', response['token'])
+
+    def error_code(self, result):
+        self.assertEqual(2, result.returncode, result.stdout)
+        return json.loads(result.stdout)['error']['code']
 
     def commit_records(self):
         self.git('add', '-A')
         self.git('commit', '-q', '--allow-empty', '-m', 'Numbered records')
 
-    def run_cli(self, *args):
-        return subprocess.run(['python3', str(CLI), '--root', str(self.root), *args],
-                              capture_output=True, text=True)
+    def test_cli_preview_apply_and_idempotent_reindex(self):
+        before = snapshot(self.root)
+        response, saved = self.preview('change', 'A', '--title', 'New', '--non-material')
+        self.assertEqual(('preview', False), (response['effect'], response['applied']))
+        self.assertEqual({'id': 'A', 'title': 'New', 'non-material': True},
+                         response['request']['operation']['arguments'])
+        self.assertEqual(before, snapshot(self.root))
+        result = self.run_cli('change', 'A', '--title', 'New', '--non-material',
+                              '--apply', '--preview', str(saved), '--token', response['token'])
+        self.assertEqual(0, result.returncode, result.stdout)
+        self.assertEqual(('write', True), (json.loads(result.stdout)['effect'], json.loads(result.stdout)['applied']))
+        self.assertIn(b'# A New', (self.root / self.path('A')).read_bytes())
+        self.assertEqual([], json.loads(self.run_cli('reindex', '--non-material').stdout)['changed'])
+
+    def test_apply_refuses_changed_inputs_arguments_and_token(self):
+        response, saved = self.preview('change', 'A', '--title', 'New', '--non-material')
+        token = response['token']
+        apply = ['--apply', '--preview', str(saved), '--token']
+        self.assertEqual('stale-preview', self.error_code(
+            self.run_cli('change', 'A', '--title', 'Other', '--non-material', *apply, token)))
+        self.assertEqual('stale-preview', self.error_code(
+            self.run_cli('change', 'A', '--title', 'New', '--non-material', *apply, '0' * 64)))
+        (self.root / 'concurrent.md').write_text('new work')
+        before = snapshot(self.root)
+        self.assertEqual('stale-preview', self.error_code(
+            self.run_cli('change', 'A', '--title', 'New', '--non-material', *apply, token)))
+        self.assertEqual(before, snapshot(self.root))
+        self.assertFalse(journal_path(self.root).exists())
+
+    def test_cli_usage_errors_exit_2_without_writes(self):
+        before = snapshot(self.root)
+        for args in (('change', 'A', '--title', 'New'), ('change', 'A', '--non-material'),
+                     ('reindex',), ('recover',), ('retire', 'A', '--apply'),
+                     ('--apply', 'change', 'A', '--title', 'New', '--non-material')):
+            with self.subTest(args=args):
+                self.assertEqual('usage', self.error_code(self.run_cli(*args)))
+        self.assertEqual('invalid-maintenance', self.error_code(self.run_cli('restore', 'A')))
+        self.assertEqual(before, snapshot(self.root))
 
     def test_retire_and_restore_allocate_lifecycle_revisions_through_commits(self):
         self.commit_records()
         archived = 'systura/example/requirements/archived/A-record.md'
-        result = self.run_cli('--apply', 'retire', 'A')
-        self.assertEqual(0, result.returncode, result.stderr)
+        response, _ = self.preview('retire', 'A')
+        self.assertEqual([{'id': 'A', 'retained': [1], 'index': [1], 'working': [1]}],
+                         response['request']['capture']['allocations'])
+        result = self.apply_cli('retire', 'A')
+        self.assertEqual(0, result.returncode, result.stdout)
         self.assertIn(b'\nRevision: 2\n', (self.root / archived).read_bytes())
         self.assertIn(b'\nRevision: 1\n', (self.root / self.path('B')).read_bytes(),
                       'repaired sources retain their numbers')
         refused = self.run_cli('restore', 'A')
-        self.assertEqual(2, refused.returncode)
-        self.assertIn('commit the pending transition', refused.stderr)
+        self.assertEqual('invalid-maintenance', self.error_code(refused))
+        self.assertIn('commit the pending transition', refused.stdout)
         self.commit_records()
-        result = self.run_cli('--apply', 'restore', 'A')
-        self.assertEqual(0, result.returncode, result.stderr)
+        result = self.apply_cli('restore', 'A')
+        self.assertEqual(0, result.returncode, result.stdout)
         self.assertIn(b'\nRevision: 3\n', (self.root / self.path('A')).read_bytes())
 
     def test_lifecycle_allocation_exceeds_retained_revisions(self):
@@ -329,7 +377,7 @@ class MaintenanceTests(GitFixture):
         p.write_text(p.read_text().replace('Revision: 4', 'Revision: 2'))
         self.commit_records()  # a lower current marker cannot reuse retained 4
         result = self.run_cli('retire', 'A')
-        self.assertEqual(0, result.returncode, result.stderr)
+        self.assertEqual(0, result.returncode, result.stdout)
         self.assertIn('+Revision: 5', ''.join(json.loads(result.stdout)['diffs'].values()))
 
     def test_revision_rejected_for_non_lifecycle_operation(self):

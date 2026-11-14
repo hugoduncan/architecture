@@ -168,7 +168,7 @@ class WriterTests(Repository):
         (self.root / INDEX).write_text("partial\n")
         journal.write_text(json.dumps({INDEX: {"before": publish.encode(b"stale\n"),
                                                "after": publish.encode(b"partial\n")}}))
-        result = self.run_cli(MAINTAIN, "--apply", "recover")
+        result = self.run_cli(MAINTAIN, "recover", "--apply")
         self.assertEqual(b"stale\n", (self.root / INDEX).read_bytes())
         self.assertFalse(journal.exists())
         self.assertIn(INDEX, result["recovered"])
@@ -178,7 +178,8 @@ class WriterTests(Repository):
         (self.root / INDEX).write_text("someone else\n")
         journal.write_text(json.dumps({INDEX: {"before": publish.encode(b"stale\n"),
                                                "after": publish.encode(b"partial\n")}}))
-        self.run_cli(MAINTAIN, "--apply", "recover", code=2)
+        result = self.run_cli(MAINTAIN, "recover", "--apply", code=2)
+        self.assertEqual("unsafe-recovery", result["error"]["code"])
         self.assertTrue(journal.exists())
         self.assertEqual(b"someone else\n", (self.root / INDEX).read_bytes())
 
@@ -272,13 +273,13 @@ class AuthoringWriterTests(pin.Repository):
         entry = {pin.D1: {"before": publish.encode(original.encode()), "after": publish.encode(b"partial\n")}}
         self.write(pin.D1, "partial\n")
         journal.write_text(json.dumps(entry))
-        subprocess.run([sys.executable, MAINTAIN, "--root", self.root, "--apply", "recover"], check=True,
+        subprocess.run([sys.executable, MAINTAIN, "--root", self.root, "recover", "--apply"], check=True,
                        capture_output=True)
         self.assertEqual(original, self.read(pin.D1))
         self.assertFalse(journal.exists())
         self.write(pin.D1, "someone else\n")
         journal.write_text(json.dumps(entry))
-        result = subprocess.run([sys.executable, MAINTAIN, "--root", self.root, "--apply", "recover"],
+        result = subprocess.run([sys.executable, MAINTAIN, "--root", self.root, "recover", "--apply"],
                                 capture_output=True)
         self.assertEqual(2, result.returncode)
         self.assertTrue(journal.exists())

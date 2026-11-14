@@ -108,8 +108,9 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
 - [ ] Follow-up (S5): `systura_maintain.py` accept/validate `--known-conflict` and block
       rewritten-definition/lifecycle-allocation conflicts (still legacy argparse).
 - [x] Route relationship build through same publisher; preserve guarded recovery.
-- [ ] Follow-up (S5): maintenance change/retire/restore/reindex adopt `publish.apply`
+- [x] Follow-up (S5): maintenance change/retire/restore/reindex adopt `publish.apply`
       tokens + JSON envelope (still legacy argparse/stderr and snapshot-equality recheck).
+      Done S5 pass 5 (CLI only; library `apply(root,before,after)` kept for unit tests).
 - [x] Remove live event operations/imports and unused assessment runtime without
       reading/writing historical JSON; reject obsolete CLI paths, no SHA fallback.
 - [ ] Follow-up (S7): `systura/systura/revision-tooling.md` still documents removed
@@ -129,9 +130,12 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
       only remaining users are `test_systura_review.VersionTests`/`GitFixture.ref`.
 - [x] Distinct retire/restore lifecycle allocations (HEAD/index/working agreement,
       above every retained allocation; repaired sources keep numbers).
-- [ ] Preview-bound (token) change/retire/restore/reindex via `publish.apply`; no
-      redirects, source cascades or pin advancement. Test old-index repair,
-      collisions, malformed catalogs, missing old paths, symlinks and idempotence.
+- [x] Preview-bound (token) change/retire/restore/reindex via `publish.apply`; no
+      redirects, source cascades or pin advancement.
+- [ ] Remaining maintenance tests: old-index repair, collisions, malformed catalogs,
+      missing old paths, symlinks and idempotence through the token CLI.
+- [ ] Follow-up (S5): reindex preview `pending` currently uses the proposed (post-repair)
+      catalog; switch to pre-repair inputs with the reindex preparation view.
 - [ ] Implement the reindex preparation-only catalog view in `systura_catalog.py`
       (moved from S1), per [reindex](plan/reindex.md).
 - [ ] Exercise [reindex preparation cases](plan/follow-up-verification.md) through

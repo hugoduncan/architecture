@@ -20,7 +20,7 @@ status entries. Stable error codes include `usage`, `invalid-catalog`, `index-dr
 `unknown-id`, `revision-unavailable`, `history-unavailable`, `exact-mismatch`,
 `known-conflict`, `invalid-conflict`, `capture-race`, `stale-preview`,
 `writer-busy`, `recovery-required`, `unsafe-recovery`, `missing-model`,
-`prepared-revision-required`, `invalid-pin`, `invalid-revision`, `invalid-init` (authoring precondition
+`prepared-revision-required`, `invalid-pin`, `invalid-revision`, `invalid-init`, `invalid-maintenance` (authoring/maintenance precondition
 failures; `detail.reason` names the rule). Details carry specific reasons.
 Missing review pins yield `incomplete-pin`, not errors. No `clean`/approval field.
 

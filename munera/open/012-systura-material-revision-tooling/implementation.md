@@ -322,3 +322,20 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
   token/`publish.apply` adoption item must move it into the proposal's `allocations`.
 - Not yet: `--known-conflict` blocking for lifecycle allocation (existing S5 follow-up).
 - Evidence: maintain 32 OK; all 11 modules 174 tests OK (~47s, PYTHONPATH=..:. from tests/).
+
+## 2026-11-14 — S5 pass 5: token-bound maintenance CLI
+
+- `systura_maintain` CLI now on `systura_cli.main` (JSON stdout, exit 2) with global
+  `--root/--known-conflict`. Subcommand form: `change ID [--title] [--path] --non-material`,
+  `retire|restore ID`, `reindex --non-material`, each with `--apply --preview FILE --token TOK`
+  AFTER its arguments; `recover --apply` (old `--apply recover` is a usage error).
+- `proposal(root, head, operation)`: snapshot → (retire/restore: `lifecycle_revision` +
+  `authoring.allocation` into manifest `allocations`) → `plan` → `publish.capture(writes=changed,
+  navigation=sorted(snapshot))` → byte recheck vs snapshot (`capture-race`) → `publish.request`.
+  Apply = `publish.apply` (stale-preview on args/inputs/token change). `allocate()` removed.
+- Plain `ValueError` from `plan` maps to new stable code `invalid-maintenance` (results.md updated).
+- `--known-conflict` is validated and bound into the capture only; blocking still the S5 follow-up.
+- Reindex preview `pending` uses the proposed catalog (follow-up recorded in steps).
+- Docs: `systura/systura/navigation-maintenance.md` examples updated; its SHA-era
+  "implementation boundary" prose is left for S7.
+- Evidence: maintain 36 OK; all 11 modules 176 tests OK (~50s, PYTHONPATH=..:. from tests/).
