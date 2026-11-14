@@ -18,10 +18,13 @@ cascade. Preserve shared lock, journal/recovery, preview/apply, and no-commit sa
 
 ## Rationale/source
 
+Its pin-preserving repair and lifecycle allocation specialize navigation maintenance.
+
 Task 012 implements the material-revision/pinned-link protocol selected by D21–D24.
 This is a task-owned implementation obligation, not a new general protocol rule.
 The cited committed decision bases were inspected for this allocation; the task
-record itself remains pending until committed. No operational conformance is claimed.
+record is implementation design, not conformance evidence. Changed records remain
+pending until committed; product traceability does not imply parent satisfaction.
 
 ## Satisfaction criterion
 
@@ -38,3 +41,4 @@ record itself remains pending until committed. No operational conformance is cla
 
 - Depends on: [D21@1 — Use Per-proposition Revision Numbers](../../systura/decisions/D21-use-per-proposition-revision-numbers.md)
 - Depends on: [D24@1 — Pin Reviewable Relationship Target Revisions](../../systura/decisions/D24-pin-reviewable-relationship-target-revisions.md)
+- Refines: [CLI-R12 — Maintain Navigation Without Changing Relationship Bases](../../systura-cli/requirements/CLI-R12-maintain-navigation-without-changing-relationship-bases.md)

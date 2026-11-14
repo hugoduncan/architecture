@@ -20,10 +20,13 @@ bases, ignore replacement objects, and never silently choose HEAD or an arbitrar
 
 ## Rationale/source
 
+Its retained-Git occurrence rules specialize CLI historical retrieval.
+
 Task 012 implements the material-revision/pinned-link protocol selected by D21–D24.
 This is a task-owned implementation obligation, not a new general protocol rule.
 The cited committed decision bases were inspected for this allocation; the task
-record itself remains pending until committed. No operational conformance is claimed.
+record is implementation design, not conformance evidence. Changed records remain
+pending until committed; product traceability does not imply parent satisfaction.
 
 ## Satisfaction criterion
 
@@ -40,3 +43,4 @@ record itself remains pending until committed. No operational conformance is cla
 ## Relationships
 
 - Depends on: [D21@1 — Use Per-proposition Revision Numbers](../../systura/decisions/D21-use-per-proposition-revision-numbers.md)
+- Refines: [CLI-R9 — Retrieve Revision History Without Guessing Exact Content](../../systura-cli/requirements/CLI-R9-retrieve-revision-history-without-guessing-exact-content.md)

@@ -19,10 +19,13 @@ No overall clean/approval verdict, transitive staleness, or automatic prose judg
 
 ## Rationale/source
 
+Its concrete status/exit contract specializes direct review-basis reporting.
+
 Task 012 implements the material-revision/pinned-link protocol selected by D21–D24.
 This is a task-owned implementation obligation, not a new general protocol rule.
 The cited committed decision bases were inspected for this allocation; the task
-record itself remains pending until committed. No operational conformance is claimed.
+record is implementation design, not conformance evidence. Changed records remain
+pending until committed; product traceability does not imply parent satisfaction.
 
 ## Satisfaction criterion
 
@@ -40,3 +43,4 @@ record itself remains pending until committed. No operational conformance is cla
 - Depends on: [D21@1 — Use Per-proposition Revision Numbers](../../systura/decisions/D21-use-per-proposition-revision-numbers.md)
 - Depends on: [D22@1 — Use Revision-pinned Links for Local Review](../../systura/decisions/D22-use-revision-pinned-links-for-local-review.md)
 - Depends on: [D24@1 — Pin Reviewable Relationship Target Revisions](../../systura/decisions/D24-pin-reviewable-relationship-target-revisions.md)
+- Refines: [CLI-R13 — Report and Reconcile Direct Relationship Bases](../../systura-cli/requirements/CLI-R13-report-and-reconcile-direct-relationship-bases.md)

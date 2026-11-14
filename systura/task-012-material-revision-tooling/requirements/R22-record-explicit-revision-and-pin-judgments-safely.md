@@ -22,10 +22,13 @@ no staging/commit, event creation, prose editing, or automatic re-review.
 
 ## Rationale/source
 
+Its captured-input publication and explicit pin judgments specialize safe writes and reconciliation.
+
 Task 012 implements the material-revision/pinned-link protocol selected by D21–D24.
 This is a task-owned implementation obligation, not a new general protocol rule.
 The cited committed decision bases were inspected for this allocation; the task
-record itself remains pending until committed. No operational conformance is claimed.
+record is implementation design, not conformance evidence. Changed records remain
+pending until committed; product traceability does not imply parent satisfaction.
 
 ## Satisfaction criterion
 
@@ -46,3 +49,5 @@ record itself remains pending until committed. No operational conformance is cla
 - Depends on: [D22@1 — Use Revision-pinned Links for Local Review](../../systura/decisions/D22-use-revision-pinned-links-for-local-review.md)
 - Depends on: [D23@1 — Require Proposition Fields and Revision Metadata](../../systura/decisions/D23-require-proposition-fields-and-revision-metadata.md)
 - Depends on: [D24@1 — Pin Reviewable Relationship Target Revisions](../../systura/decisions/D24-pin-reviewable-relationship-target-revisions.md)
+- Refines: [CLI-R11 — Apply Explicit Changes Against Reviewed Inputs](../../systura-cli/requirements/CLI-R11-apply-explicit-changes-against-reviewed-inputs.md)
+- Refines: [CLI-R13 — Report and Reconcile Direct Relationship Bases](../../systura-cli/requirements/CLI-R13-report-and-reconcile-direct-relationship-bases.md)

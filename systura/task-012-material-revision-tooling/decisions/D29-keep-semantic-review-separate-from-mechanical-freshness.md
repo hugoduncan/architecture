@@ -34,8 +34,8 @@ The simplification selected local judgment, not an implicit approval system. A m
 Caller mistakes can preserve a number incorrectly; this limitation must be documented and tested without claiming semantic verification. No authentication, undeclared-edge discovery, or automatic evidence monitoring.
 
 These are task-012 implementation choices, not implemented behavior. Addresses links
-to the new task requirements remain unpinned/unassessed until those target definitions
-are committed and non-pending; the intended contribution is explicit, not approval.
+remain unpinned/unassessed until their bases receive explicit review; revised targets
+are pending. Intended contribution is not approval.
 Dependencies on committed general decisions are reconciled within this task's scope.
 
 ## Relationships

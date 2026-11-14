@@ -21,7 +21,7 @@ differences, pending source reviews, numbering collisions, locks and interrupted
 Use deterministic subprocess coordination or bounded fault injection at publication
 boundaries for failure tests, never production auto-approval paths. Acceptance includes
 read-only real-repository smoke checks and byte comparisons for historical evidence.
-Map every R19–R25 criterion to completed evidence. Rewrite incompatible SHA/event tests,
+Map the allocated requirement criteria to completed evidence. Rewrite incompatible SHA/event tests,
 retain applicable safety regressions, and distinguish unsupported historical semantics
 from new protocol failures. Report killed/time-limited suites as incomplete, not passing.
 
@@ -31,11 +31,14 @@ Real repository state and recoverable file operations are the risky boundaries; 
 
 ## Consequences
 
+The existing real-Git/consumer strategy also applies to R26/R27 discovery/export and
+R19's refinement checks. This allocation adds scenarios, not a new testing mechanism.
+
 Fixtures must not leak state or alter live pins. Documentation updates remain independent from protocol rules. No measured performance or maintenance benefit is claimed without a separate evaluation.
 
 These are task-012 implementation choices, not implemented behavior. Addresses links
-to the new task requirements remain unpinned/unassessed until those target definitions
-are committed and non-pending; the intended contribution is explicit, not approval.
+remain unpinned/unassessed until their bases receive explicit review; revised targets
+are pending. Intended contribution is not approval.
 Dependencies on committed general decisions are reconciled within this task's scope.
 
 ## Relationships

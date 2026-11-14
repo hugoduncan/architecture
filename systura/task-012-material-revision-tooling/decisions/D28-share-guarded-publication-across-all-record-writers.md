@@ -37,8 +37,8 @@ Pin reconciliation and lifecycle edits now share authoritative files. One serial
 Arbitrary Git/editor operations remain outside cooperating locks; capture rechecks detect changes but do not provide a universal filesystem transaction. Reject rather than overwrite uncertain state. No automatic staging/commit.
 
 These are task-012 implementation choices, not implemented behavior. Addresses links
-to the new task requirements remain unpinned/unassessed until those target definitions
-are committed and non-pending; the intended contribution is explicit, not approval.
+remain unpinned/unassessed until their bases receive explicit review; revised targets
+are pending. Intended contribution is not approval.
 Dependencies on committed general decisions are reconciled within this task's scope.
 
 ## Relationships

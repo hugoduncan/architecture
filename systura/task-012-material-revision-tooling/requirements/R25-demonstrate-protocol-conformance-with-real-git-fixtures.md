@@ -1,6 +1,6 @@
 # R25 Demonstrate Protocol Conformance With Real Git Fixtures
 
-Revision: 1
+Revision: 2
 
 ## Subject
 
@@ -23,13 +23,17 @@ a passing mechanical suite. Record commands, structured outputs, counts, and lim
 Task 012 implements the material-revision/pinned-link protocol selected by D21–D24.
 This is a task-owned implementation obligation, not a new general protocol rule.
 The cited committed decision bases were inspected for this allocation; the task
-record itself remains pending until committed. No operational conformance is claimed.
+record is implementation design, not conformance evidence. Changed records remain
+pending until committed; product traceability does not imply parent satisfaction.
 
 ## Satisfaction criterion
 
-- Complete acceptance matrix maps R19–R25 criteria to named tests or explicit bounded
+- Complete acceptance matrix maps R19–R27 criteria to named tests or explicit bounded
   manual checks; all selected suites finish successfully, not a killed partial run.
-- Actual repository current/resolve/history/report and structural check work against
+- An independent consumer using only documented JSON can select records, read content
+  and neighbors, and construct the full graph including isolated/retired nodes and
+  Refines edges. Verify coherence, pending-state disclosure, and nonmutation.
+- Actual repository discovery/graph/current/resolve/history/report and structural check work against
   recorded revision-1 history; missing new-task pins are reported honestly.
 - Fixtures cover both material propagation and non-material stopping, source edit/pin
   pending states, old unnumbered ancestry, archived records, and exact occurrences.

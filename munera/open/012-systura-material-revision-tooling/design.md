@@ -11,21 +11,18 @@ SHA/event interface or proof that recorded judgments are true.
 
 ## Governing context and ownership
 
-The governing decisions are D21@1 (material numbers), D22@1 (local review), D23@1
-(metadata), and D24@1 (pinned syntax). They are retained at Git commit
-`cd97456` and retrieved through the indexes below; numbered references do not select
-one exact document. The independent [protocol](../../../systura.md) specifies operations;
-read its fields, relationships, versioning, local review, reporting, recording, and
-maintenance details for implementation. Report discrepancies rather than silently
-letting either representation supply missing obligations to the other.
+Product scope comes from [CLI-R8–CLI-R15](../../../systura/systura-cli/INDEX.md),
+committed at `70ca6a6`; [allocation map](product-allocation.md) records task coverage.
+General constraints are D21–D24@1 and D31@1 (Refines). The independent
+[protocol](../../../systura.md) specifies operation rules. Reconcile discrepancies
+explicitly; neither representation supplies missing meaning to the other.
 
-Task-owned propositions live under `systura/task-012-material-revision-tooling/` and
-are independently indexed. Requirements allocate obligations from D21–D24; decisions
-select this task's implementation approach. They do not replace general decisions or
-rewrite task 010's historical scope. New records start at revision 1. Dependencies on
-committed general decisions are pinned after scoped inspection; Addresses links to
-pending task requirements intentionally remain unassessed until committed/reviewed.
-Task closure does not automatically retire any proposition.
+Task-owned records under `systura/task-012-material-revision-tooling/` refine product
+requirements rather than replace them. R19, R24 and R25 advance to revision 2 for added
+obligations; trace-only changes retain revisions. R26/R27 and D32 start at revision 1.
+Dependencies on unchanged committed choices are pinned after inspection; Addresses
+bases remain unassessed, not automatically approved by this reconciliation. Task closure
+does not retire propositions. No historical task-010 scope is rewritten.
 
 ## Task requirements
 
@@ -37,6 +34,9 @@ Task closure does not automatically retire any proposition.
 - [R24 — Replace SHA and Event Interfaces Without Compatibility Layers](../../../systura/task-012-material-revision-tooling/requirements/R24-replace-sha-and-event-interfaces-without-compatibility-layers.md)
 - [R25 — Demonstrate Protocol Conformance With Real Git Fixtures](../../../systura/task-012-material-revision-tooling/requirements/R25-demonstrate-protocol-conformance-with-real-git-fixtures.md)
 
+- [R26 — Provide Targeted Catalog Discovery](../../../systura/task-012-material-revision-tooling/requirements/R26-provide-targeted-catalog-discovery.md)
+- [R27 — Export the Complete Proposition Graph as Data](../../../systura/task-012-material-revision-tooling/requirements/R27-export-the-complete-proposition-graph-as-data.md)
+
 ## Implementation decisions
 
 - [D25 — Share One Numbered Catalog and Typed Link Model](../../../systura/task-012-material-revision-tooling/decisions/D25-share-one-numbered-catalog-and-typed-link-model.md)
@@ -45,6 +45,8 @@ Task closure does not automatically retire any proposition.
 - [D28 — Share Guarded Publication Across All Record Writers](../../../systura/task-012-material-revision-tooling/decisions/D28-share-guarded-publication-across-all-record-writers.md)
 - [D29 — Keep Semantic Review Separate From Mechanical Freshness](../../../systura/task-012-material-revision-tooling/decisions/D29-keep-semantic-review-separate-from-mechanical-freshness.md)
 - [D30 — Verify With Real Git and Fault-oriented Acceptance Cases](../../../systura/task-012-material-revision-tooling/decisions/D30-verify-with-real-git-and-fault-oriented-acceptance-cases.md)
+
+- [D32 — Project Discovery and Graph Data from Captured Catalogs](../../../systura/task-012-material-revision-tooling/decisions/D32-project-discovery-and-graph-data-from-captured-catalogs.md)
 
 These choices select a shared catalog/edge representation, per-operation retained-Git
 occurrence index, breaking query/authoring commands, one guarded publication mechanism,
@@ -61,8 +63,11 @@ may choose module organization, not duplicate authority or retain obsolete seman
 
 - Read current markers and exact staged/worktree state; resolve numbered revisions
   to retained occurrences and optional full-commit selectors; expose history by ID.
-- Parse pins but keep the derived TSV as logical triples. Missing pins are explicit
+- Parse pins and validate requirement-only acyclic Refines edges; keep TSV logical triples. Missing pins are explicit
   diagnostics; malformed references and unavailable bases fail closed.
+- Add exact-ID/title discovery, selected content/adjacency, and complete JSON graph
+  export from coherent HEAD or explicit working snapshots, including isolated/retired
+  nodes and authored pins/Refines. No consumer-side Markdown parsing or internal imports.
 - Report direct fresh/stale/unassessed/pending edges without approval or automatic
   transitive staleness. Do not infer source review from matching target numbers.
 - Prepare/record reviewed materiality and pin edits with preview-bound apply, captured
@@ -81,7 +86,7 @@ known material conflicts block affected operations without claiming automated di
 
 ## Acceptance and evidence
 
-Every R19–R25 criterion needs a named test or bounded manual check in a completed
+Every R19–R27 criterion needs a named test or bounded manual check in a completed
 acceptance matrix. [Acceptance scenarios](acceptance-design.md) organize required
 coverage without claiming results. Use real temporary repositories and filesystem/CLI
 checks; retain applicable safety regressions and replace obsolete semantic assertions.
@@ -101,18 +106,20 @@ No backward compatibility, general migration framework, re-numbering historical 
 assessment-data deletion, automatic live reviews, semantic replacement of existing
 choices, independent KAOS reconciliation, external services, database, general Markdown
 parser, authentication, automatic evidence monitoring, inferred relationships, optional
-transitive-path report, or combined retired-source governance policy. The 22 existing
+transitive-path report, viewer, filtered/historical graph export, live subscriptions,
+write-back API, or combined retired-source governance policy. The 22 existing
 unresolved/adverse relationships are not to be cleared as implementation work.
 
 ## Risks and readiness
 
 Primary risks are treating non-material bytes as conflicts, mistaking unnumbered
 prehistory for corrupt numbered history, accepting stale review inputs, and navigation
-silently advancing pins. D25–D30 address these boundaries without claiming zero risk.
+silently advancing pins. D25–D30 and D32 address these boundaries without claiming zero risk.
 History enumeration may be costly; no unsupported performance target is selected.
 
 This is design work only. Create plan.md, steps.md, and implementation.md before
 execution. Planning must freeze command spelling/JSON inventory, preview-token and
-known-conflict inputs, and the lineage adoption-detection algorithm with named tests;
+known-conflict inputs, discovery/export JSON contracts and snapshot capture, and
+the lineage adoption-detection algorithm with named tests;
 no user intent decision is deferred to arbitrary code behavior. If implementation
 requires a different governing choice, return for explicit design reconciliation.

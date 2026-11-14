@@ -29,11 +29,15 @@ One grammar prevents the old parser from treating R6@1 as an unknown logical ID 
 
 ## Consequences
 
+D31 extends the shared grammar with requirement-only, acyclic Refines edges; R19
+allocates those checks. D32 adds read-only consumers of this representation without
+changing document authority or introducing another parser.
+
 Pure parsing can be tested without mocking Git. Adapter boundaries and exact bytes avoid accidental normalization of evidence; no promise of parser performance or universal Markdown support.
 
 These are task-012 implementation choices, not implemented behavior. Addresses links
-to the new task requirements remain unpinned/unassessed until those target definitions
-are committed and non-pending; the intended contribution is explicit, not approval.
+remain unpinned/unassessed until their bases receive explicit review; revised targets
+are pending. Intended contribution is not approval.
 Dependencies on committed general decisions are reconciled within this task's scope.
 
 ## Relationships

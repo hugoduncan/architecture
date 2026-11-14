@@ -106,8 +106,8 @@ records contribution, not complete coverage or satisfaction; tools still need su
 ## Task-012 implementation design
 
 [Task 012](../munera/open/012-systura-material-revision-tooling/design.md) allocates
-R19–R25 and D25–D30 under entity `task-012-material-revision-tooling`. These define
-parser/retrieval/freshness, guarded revision/pin writes, maintenance, breaking command
+R19–R27 and D25–D30/D32 under entity `task-012-material-revision-tooling`. These define
+parser/refinement validation, discovery/graph export, guarded writes, maintenance, command
 behavior, and real-Git acceptance. They are new design records, not implemented
 behavior. General D21–D24 dependencies use committed revision-1 pins; Addresses
 links to pending task requirements remain unassessed until committed/reviewed.

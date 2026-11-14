@@ -51,7 +51,7 @@ failed whole-repository validation, and successful isolated structural generatio
 The current CLI cannot generate requirement meaning; these obligations were authored
 from the user intent and inspection. Existing maintenance tooling derives their indexes.
 
-Next review these goal/refinement boundaries with the user before further elaboration
-or selecting CLI implementation decisions. Compare task 012's allocations
-against the accepted product model explicitly rather than silently treating task choices
-as the permanent product architecture. No such reconciliation is performed in this pass.
+[Task-012 allocation](../../munera/open/012-systura-material-revision-tooling/product-allocation.md)
+now maps CLI-R8–CLI-R15 to task obligations, including discovery, graph export and
+Refines validation. It does not replace product requirements or claim satisfaction.
+Review these boundaries before further elaboration; implementation remains pending.

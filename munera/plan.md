@@ -3,7 +3,7 @@
 ## Design ready for review
 
 - [012 — Systura material-revision and pinned-link tooling](open/012-systura-material-revision-tooling/design.md)
-  — task-owned requirements R19–R25 and implementation decisions D25–D30 drafted;
+  — reconciled with CLI product requirements: R19–R27, D25–D30/D32;
   implementation planning and execution not started.
 
 ## Awaiting review

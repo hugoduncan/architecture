@@ -9,32 +9,21 @@
 
 Keep execution history and verification evidence in Munera, not this bootloader.
 
-### Systura tooling design
+### Systura tooling and product model
 
-Model/protocol select material revisions and local pin review. Stored baseline
-`33f57a7` and pin publication `cd97456` record 63 definitions, 90 pins, and 22
-unresolved/adverse bases; no automated approval or archived reactivation. Tools still
-use SHA/event semantics and must not be treated as pin-aware validators.
+Protocol/model use material revisions, pinned local review, and unpinned Refines.
+Current Python tools still reject pins/Refines; don't use old checks as conformance
+proof. [CLI product requirements](../systura/systura-cli/INDEX.md) CLI-R1–CLI-R15
+are committed through `70ca6a6`.
 
-[Task 012](../munera/open/012-systura-material-revision-tooling/design.md) now designs
-Python tooling replacement, with task-owned R19–R25 and D25–D30 under
-`systura/task-012-material-revision-tooling/`. No execution plan/code yet. New task
-requirements depend on committed D21–D24@1; task decisions' Addresses targets are
-pending and remain unpinned. Do not silently publish those bases before target commit.
-No backward compatibility, general migration, or live outstanding-issue reconciliation.
-[Adoption findings](../systura/baseline-adoption/INDEX.md) retain existing issue scope.
-The protocol and development description remain independently complete.
-
-### Systura CLI product model
-
-[systura-cli](../systura/systura-cli/INDEX.md) contains candidate
-requirements CLI-R1–CLI-R7, separate from protocol and task-012 records.
-Current tools cannot generate requirement meaning or parse existing pins. Isolated
-index generation/checks succeeded for the initial goals; no tool code changed.
-See [observations](../systura/systura-cli/tooling-observations.md) for evidence limits.
-D31 adds unpinned child-to-parent Refines edges; protocol/model committed, Python
-support pending. CLI-R8–CLI-R15 are a small pending refinement set, not complete
-coverage. Task-012 reconciliation remains separate.
+[Task 012](../munera/open/012-systura-material-revision-tooling/design.md) now maps
+CLI-R8–CLI-R15 to R19–R27, including discovery, complete read-only graph export and
+Refines validation. R19/R24/R25 advance to revision 2; new R26/R27 and D32 start at 1.
+Other trace-only edits retain revision. D32 adds captured-catalog projections without
+replacing D27's query/authoring roles. Addresses links remain unassessed; don't silently
+pin revised/pending targets. See task product-allocation.md for scope and review.
+No code/plan execution, compatibility adapter, viewer, graph filtering/write-back, or
+live-issue reconciliation. Existing unresolved bases/assessment history are preserved.
 
 ## KAOS view and authoritative model
 
