@@ -2,8 +2,8 @@
 
 ## Modeled subjects
 
-- [KAOS skill](kaos-skill/INDEX.md) — draft self-model of the KAOS-assisted
-  modeling process, with Systura propositions and supporting KAOS analysis.
+- [KAOS skill](kaos-skill/INDEX.md) — authoritative development model of the KAOS-assisted
+  modeling process. Its independent KAOS view is separate; findings need reconciliation.
 - Systura itself — the development description below.
 
 The shared type and relationship indexes include all entities. Filter by entity

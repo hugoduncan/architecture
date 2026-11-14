@@ -1,4 +1,8 @@
-# Verification and open obligations
+# Historical verification of the coupled model
+
+This record describes the earlier coupled representation. It is not validation
+of the independent KAOS view or evidence that its findings were adopted. See
+[reconciliation status](reconciliation-status.md) for the current boundary.
 
 ## Evidence scope
 

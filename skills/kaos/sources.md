@@ -46,3 +46,7 @@ conventions. They do not extend KAOS semantics. Intended-use scoping, evidence
 reporting, and separate verification and validation are broader engineering practice,
 not distinctive KAOS constructs. No improvement in execution quality is claimed
 without comparative evidence.
+
+The [independent output and reconciliation policy](output-boundary.md) is also
+a local workflow convention. It is not a claim that KAOS prescribes Systura or
+that every KAOS analysis is a complete architecture description.

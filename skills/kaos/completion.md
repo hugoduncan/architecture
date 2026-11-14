@@ -5,6 +5,9 @@ to KAOS model semantics or procedures attributed to the cited papers. They use
 broader requirements-engineering practices to separate useful delivery from
 supported conclusions. Use the compact [review records](review-records.md).
 
+Apply the [output boundary](output-boundary.md): analysis produces an independent
+description and findings, not automatic changes to an authoritative model.
+
 ## Set the completion target
 
 Before detailed analysis, record:

@@ -9,24 +9,27 @@
 
 Keep execution history and verification evidence in Munera, not this bootloader.
 
-## KAOS skill self-model
+## KAOS view and authoritative model
 
-[Model entry point](../systura/kaos-skill/INDEX.md) describes the KAOS-assisted
-modeling process using Systura requirements, decisions, and qualities. Supporting
-KAOS tables preserve refinement groups, agents, operations, obstacles, and conflicts;
-Systura relationships do not encode those semantics. The model uses the current
-working skill text and remains draft: boundary confirmation, environmental-owner
-agreement, independent refinement review, and representative execution checks are
-open. Proposition versions derive from their introducing commit; no relationship
-review events are recorded. See its verification record before making evidence claims.
+[Systura model](../systura/kaos-skill/INDEX.md) remains authoritative. The
+[independent KAOS architectural description view](../ramora/kaos-skill-kaos-analysis/INDEX.md)
+contains local goal statements, checks, agents, operations, refinements, obstacles,
+and findings. Neither representation supplies missing meaning to the other.
+The user clarified this separation after the earlier coupled self-model.
 
-The skill now separates [local completion policy](../skills/kaos/completion.md)
-from [informal KAOS reasoning checks](../skills/kaos/reasoning-checks.md).
-[Review records](../skills/kaos/review-records.md) capture independent statuses and
-material gap dispositions. A [five-case evaluation](../skills/kaos/evaluation.md)
-is specified but has not been run as an old/new comparison. R2/R8/R9/R10 have
-model revisions recorded with this change; no improvement or relationship-review
-result is implied.
+Apply the skill's [output boundary](../skills/kaos/output-boundary.md): analyze and
+report candidate findings first; compare and update the authoritative model only
+in a separately requested reconciliation pass. No substantive Systura proposition
+was changed by the separation. KAOS-D3 conflicts with the clarified direction;
+[reconciliation status](../systura/kaos-skill/reconciliation-status.md) identifies
+that issue without silently replacing the decision or adopting other findings.
+The view remains draft: boundary, minimality, owner agreement, and measured skill
+effectiveness remain open. Prior structural results are historical, not new proof.
+
+The skill separates [local completion policy](../skills/kaos/completion.md) from
+[informal reasoning checks](../skills/kaos/reasoning-checks.md). The
+[five-case comparison](../skills/kaos/evaluation.md) remains unexecuted. These are
+local workflow procedures, not additions to KAOS semantics.
 
 ## Skill vocabulary
 

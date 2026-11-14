@@ -11,4 +11,8 @@ question. Each subject has its own index and supporting documents.
   viewer's purpose, context, architectural decisions, implementation, and
   evidence-scoped qualities.
 
+- [KAOS analysis of the KAOS skill](kaos-skill-kaos-analysis/INDEX.md) — independent goal-oriented architectural
+  description view for evaluation. Findings inform a later reconciliation pass;
+  they do not automatically update the authoritative development model.
+
 Add new subjects alongside `system-design/`, with a subject index linked here.

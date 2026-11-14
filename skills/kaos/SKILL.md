@@ -119,9 +119,9 @@ Return:
 - Verification checks, their actual results, and unresolved obligations.
 - Questions and decisions that need stakeholder approval.
 
-Use tables or linked records as the canonical model. A diagram is optional and
-must agree with the records. For a small system, one document is sufficient.
-Split documents by logical section when they exceed 1,000 words.
+Apply the [output boundary](output-boundary.md): deliver independent KAOS records;
+reconcile with an authoritative model only in a later pass. Diagrams must agree
+with records. Split documents over 1,000 words.
 
 ## Completion rule
 
