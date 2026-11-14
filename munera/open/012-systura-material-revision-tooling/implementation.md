@@ -694,3 +694,7 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
 - `systura_navigation.rewrite` uses `catalog.fence_state` (local `FENCE` deleted);
   `History.roots` dropped.
 - Suite: `python3 -m unittest discover -s tests -p 'test_systura_*.py'` → 223 OK, 83s.
+
+## 2026-11-14 — Implementation review 12
+
+- No new steps; suite 223 OK (84s) at `074d8cd`.
