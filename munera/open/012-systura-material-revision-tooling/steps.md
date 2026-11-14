@@ -661,7 +661,7 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
 
 ## T16 — Sixteenth test review follow-ups
 
-- [ ] Last `plan`-helper maintain tests (T5/T11/T13/T15 pattern) take inputs from the test `snapshot`
+- [x] Last `plan`-helper maintain tests (T5/T11/T13/T15 pattern) take inputs from the test `snapshot`
       (`publish.capture`), not production maintenance capture, and have no token-CLI equivalent:
       `move_rebases_self_links_and_preserves_ordinary_label` (cited in acceptance-matrix R23 row 1) and
       `angle_bracket_destination_rejected`. `reference_style_affected_links_fail` (R23 row 4) tests `retire`,
@@ -669,7 +669,7 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
       `change A --path …A-renamed.md --non-material` apply asserts `[Self](A-renamed.md#subject)` and the unchanged
       `[Custom label](…A-renamed.md)` in `notes.md`; `retire A` with `[U](<U-record.md>)` / a reference-style
       `notes.md` definition → `assert_rejected` (exit 2, message `unsupported`/`outside supported`). Update the matrix cites.
-- [ ] `recovery_cannot_interrupt_live_transaction_owner` builds its journal from `snapshot` + `plan`
+- [x] `recovery_cannot_interrupt_live_transaction_owner` builds its journal from `snapshot` + `plan`
       (production capture/propose used to make a fixture) and finishes with in-process `recover`. Hand-write
       the journal (literal before/after bytes, as the authoring recovery tests do) and run the final recovery
       through subprocess `recover --apply`. Then delete the `plan`/`snapshot` helpers and the now-unused

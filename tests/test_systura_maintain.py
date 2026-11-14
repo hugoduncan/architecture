@@ -5,28 +5,11 @@ from pathlib import Path
 import subprocess
 import unittest
 
-from scripts import systura_catalog as catalog
-from scripts.systura_maintain import parse, preparation, propose, recover
-from scripts.systura_publish import capture, journal_path, encode, writer_lock
+from scripts.systura_publish import journal_path, encode, writer_lock
 from scripts.systura_navigation import rewrite
 from tests.systura_fixtures import RecordsFixture
 
 CLI = Path(__file__).resolve().parents[1] / 'scripts' / 'systura_maintain.py'
-
-
-def snapshot(root):
-    """Maintenance's manifest-bound working inputs (path -> exact bytes)."""
-    root, head = catalog.repository(root)
-    navigation = catalog.markdown_paths(root)
-    return capture(root, head, navigation=navigation)[1].files
-
-
-def plan(files, operation, ident=None, title=None, path=None):
-    """Proposed bytes via maintenance's production steps (`proposal` order): strict
-    working parse (not for reindex), preparation view, then `propose`."""
-    if operation != 'reindex':
-        parse(files)
-    return propose(files, preparation(files), operation, ident, title, path)[0]
 
 
 class MaintenanceTests(RecordsFixture):
@@ -77,19 +60,23 @@ class MaintenanceTests(RecordsFixture):
                          'Historical `A@abcdef` stays.\n', external.read_text())
 
     def test_move_rebases_self_links_and_preserves_ordinary_label(self):
-        name = self.path('A')
-        p = self.root / name
+        p = self.root / self.path('A')
         p.write_text(p.read_text() + '\n[Self](A-record.md#subject)\n')
-        (self.root / 'notes.md').write_text('[Custom label](systura/example/requirements/A-record.md)\n')
-        after = plan(snapshot(self.root), 'change', 'A', path='systura/example/requirements/A-renamed.md')
-        self.assertIn(b'[Self](A-renamed.md#subject)', after['systura/example/requirements/A-renamed.md'])
-        self.assertIn(b'[Custom label]', after['notes.md'])
+        notes = self.root / 'notes.md'
+        notes.write_text('[Custom label](systura/example/requirements/A-record.md)\n')
+        result = self.apply_cli('change', 'A', '--path', 'systura/example/requirements/A-renamed.md',
+                                '--non-material')
+        self.assertEqual(0, result.returncode, result.stdout)
+        self.assertFalse(p.exists())
+        moved = (self.root / 'systura/example/requirements/A-renamed.md').read_text()
+        self.assertIn('[Self](A-renamed.md#subject)\n', moved)
+        self.assertIn('Revision: 1\n', moved)
+        self.assertEqual('[Custom label](systura/example/requirements/A-renamed.md)\n', notes.read_text())
 
     def test_reference_style_affected_links_fail(self):
         (self.root / 'notes.md').write_text('[named]: systura/example/requirements/A-record.md\n')
-        before = snapshot(self.root)
-        with self.assertRaisesRegex(ValueError, 'outside supported'):
-            plan(before, 'retire', 'A')
+        self.commit_records()
+        self.assert_rejected(('retire', 'A'), 'invalid-maintenance', 'outside supported')
 
     def test_fenced_inline_code_and_historical_references_are_preserved(self):
         text = ('[A — A](A-record.md)\n`[A — A](A-record.md)`\n'
@@ -180,9 +167,8 @@ class MaintenanceTests(RecordsFixture):
     def test_angle_bracket_destination_rejected(self):
         path = self.root / self.path('A')
         path.write_text(path.read_text() + '\n[U](<U-record.md>)\n')
-        before = snapshot(self.root)
-        with self.assertRaisesRegex(ValueError, 'unsupported'):
-            plan(before, 'retire', 'A')
+        self.commit_records()
+        self.assert_rejected(('retire', 'A'), 'invalid-maintenance', 'unsupported')
 
     def test_multibacktick_code_and_external_fragment_links_stay_literal(self):
         text = '``literal ` [U](U-record.md)``\n[Web](https://example.com) [Section](#subject)\n'
@@ -190,22 +176,23 @@ class MaintenanceTests(RecordsFixture):
         self.assertEqual(text, actual)
 
     def test_recovery_cannot_interrupt_live_transaction_owner(self):
+        target = self.root / self.path('A')
+        original = target.read_bytes()
+        partial = b'# A New\n\nRevision: 1\n\nUnknown: obligation.\n'
+        target.write_bytes(partial)
+        journal = journal_path(self.root)
+        journal.write_text(json.dumps({self.path('A'): {'before': encode(original),
+                                                        'after': encode(partial)}}))
         state = self.tree_state()
-        before = snapshot(self.root)
-        after = plan(before, 'change', 'A', title='New')
-        payload = {name: {'before': encode(before.get(name)), 'after': encode(after.get(name))}
-                   for name in before.keys() | after.keys() if before.get(name) != after.get(name)}
-        journal_path(self.root).write_text(json.dumps(payload))
         with writer_lock(self.root):
-            result = subprocess.run(['python3', str(CLI), '--root', str(self.root), 'recover', '--apply'],
-                                    capture_output=True, text=True)
-            self.assertEqual(2, result.returncode)
-            self.assertEqual('writer-busy', json.loads(result.stdout)['error']['code'])
-            self.assertTrue(journal_path(self.root).exists())
+            result = self.run_cli('recover', '--apply')
+            self.assertEqual('writer-busy', self.error_code(result))
+            self.assertTrue(journal.exists())
             self.assertEqual(state, self.tree_state())
-        recover(self.root)
-        self.assertEqual(state, self.tree_state())
-        self.assertFalse(journal_path(self.root).exists())
+        result = self.run_cli('recover', '--apply')
+        self.assertEqual(0, result.returncode, result.stdout)
+        self.assertEqual(original, target.read_bytes())
+        self.assertFalse(journal.exists())
 
     def test_unsupported_local_destinations_fail_instead_of_changing_meaning(self):
         for destination in ('U-record.md?view=1', '%55-record.md', 'U%2drecord.md'):

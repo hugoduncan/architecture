@@ -963,3 +963,17 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
 ## 2026-11-14 — Test review 16
 
 - Added 2 T16 steps; suite 218 OK (97s) at `e148244`.
+
+## 2026-11-14 — T16 test review follow-ups
+
+- addressed 2 T16 review steps.
+- maintain `move_rebases_self_links_and_preserves_ordinary_label`: token-CLI `change A --path …A-renamed.md
+  --non-material` apply; asserts `[Self](A-renamed.md#subject)`, `Revision: 1` kept, and `notes.md`
+  `[Custom label](…A-renamed.md)` rebased.
+- maintain `reference_style_affected_links_fail` / `angle_bracket_destination_rejected`: commit, then token-CLI
+  `retire A` → `assert_rejected` `invalid-maintenance` (`outside supported` / `unsupported`), no writes.
+- maintain `recovery_cannot_interrupt_live_transaction_owner`: hand-written journal (literal original/partial A
+  bytes); subprocess `recover --apply` refused `writer-busy` under lock, then restores original.
+- Deleted `plan`/`snapshot` helpers and unused `catalog`/`parse`/`preparation`/`propose`/`recover`/`capture`
+  imports. Matrix R22/R23 cites annotated.
+- Suite: `python3 -m unittest discover -s tests -p 'test_systura_*.py'` → 218 OK, 98s.
