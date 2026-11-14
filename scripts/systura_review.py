@@ -1,5 +1,11 @@
 #!/usr/bin/env python3
-"""Read Systura numbered revisions and retained history (Python 3.10+).
+"""Read Systura numbered revisions and retained history; preview/apply authoring (Python 3.10+).
+
+Read-only (no writes): current, resolve, history, status, find, node, graph,
+validate. --state selects HEAD or the working tree; default `head` except
+`status` (default `working`); resolve/history read retained history only.
+Preview commands (preview-*) write nothing; apply-pin, apply-revision and
+init-marker write working-tree files under the shared lock/journal (never stage).
 
   current ID [--state head|working]        selected metadata, committed reference, pending
   resolve ID@N [--commit FULL_SHA] [--content]

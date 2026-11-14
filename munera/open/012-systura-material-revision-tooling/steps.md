@@ -589,26 +589,26 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
 
 ## T12 — Twelfth test review follow-ups
 
-- [ ] R22 "Two writers cannot allocate/publish together": `writer-busy`/`recovery-required` apply
+- [x] R22 "Two writers cannot allocate/publish together": `writer-busy`/`recovery-required` apply
       refusal is tested only for build (`WriterTests.test_contention_and_remaining_journal_refuse_without_writing`)
       and pin (`AuthoringWriterTests`). Allocating writers are untested: `apply-revision`, `init-marker` and
       maintenance `retire`/`change` apply under a held `publish.writer_lock`, and with a remaining journal, must
       exit 2 with that code and leave bytes/index unchanged. Add the legs (one parametrised test is enough) and
       cite them in acceptance-matrix R22 row 1.
-- [ ] R23 row 1: "Rename/move targets with pinned/unpinned active and archived incoming links: preserve pins
+- [x] R23 row 1: "Rename/move targets with pinned/unpinned active and archived incoming links: preserve pins
       … derive correct paths/titles". Pinned-label repair is shown only through in-process `rewrite`
       (`pinned_labels_keep_number_while_title_and_path_are_repaired`, `archived_source_pins_survive_target_rename`);
       the CLI title-change test uses unpinned labels and T8's retire/restore case does not change titles. Add a
       token-CLI `change A --title New --path systura/example/requirements/A-renamed.md --non-material` where an
       active and an archived source pin `A@1`: assert `[A@1 — New](…A-renamed.md)` in both, A keeps `Revision: 1`,
       and after commit `status --all` still reports both edges `fresh`. Cite it in the matrix.
-- [ ] authoring `test_preview_writes_nothing_and_apply_publishes_through_journal` asserts
+- [x] authoring `test_preview_writes_nothing_and_apply_publishes_through_journal` asserts
       `publish.token(request) == result["token"]` (production compared with itself; T3 pattern). plan/publication.md
       freezes TOK = lowercase SHA-256 of `json.dumps(request, sort_keys=True, separators=(",", ":"),
       ensure_ascii=False, allow_nan=False)` UTF-8 and request keys exactly `{version, repository, operation,
       capture, proposal}`. Compute the expected token independently with `hashlib`/`json` and assert the literal
       top-level key set (`version == 1`).
-- [ ] R24 help criterion is recorded as unmet in acceptance-matrix R24 ("Not stated: maintain's selected state
+- [x] R24 help criterion is recorded as unmet in acceptance-matrix R24 ("Not stated: maintain's selected state
       … review reads are not labelled 'no writes'"). Make `systura_maintain.py --help` state that operations read
       and write the working tree (no `--state`), and `systura_review.py --help` mark current/resolve/history/
       status/find/node/graph/validate as read-only (no writes) and state the `--state` default; re-run the manual

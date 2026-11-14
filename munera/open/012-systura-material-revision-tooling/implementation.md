@@ -899,3 +899,19 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
 ## 2026-11-14 — Test review 12
 
 - Added 4 T12 steps; suite 217 OK (91s) at `74e45f0`.
+
+## 2026-11-14 — T12 test review follow-ups
+
+- addressed 4 T12 review steps.
+- authoring: new `allocating_writers_refuse_contention_and_remaining_journal` (apply-revision, init-marker,
+  maintain retire/change apply under held `writer_lock` → `writer-busy`; with remaining journal →
+  `recovery-required`; independent `tree_state` bytes/index unchanged). Matrix R22 row 1 cites it.
+- maintain: new `rename_and_move_repair_pinned_labels_and_keep_edges_fresh` (token-CLI change title+path;
+  active B and archived C `[A@1 — New](…A-renamed.md)`, A `Revision: 1`, both edges `fresh` after commit).
+  Matrix R23 row 1 cites it.
+- authoring round-trip: token computed independently (`hashlib`/`json` per plan/publication.md); literal
+  request key set, `version == 1`.
+- Help: review `--help` lists read-only commands, `--state` defaults, preview/apply effects; maintain
+  `--help` states working-tree-only state and write effects. Manual `--help` (3 scripts, exit 0)
+  re-recorded in matrix R24; no "Not stated" remains.
+- Suite: `python3 -m unittest discover -s tests -p 'test_systura_*.py'` → 219 OK, 92s.

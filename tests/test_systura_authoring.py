@@ -6,6 +6,7 @@ verbatim through `sh`, CLI usage failures (exit 2, JSON envelope) and authoring
 (pin) publication contention.
 """
 
+import hashlib
 import json
 import os
 import subprocess
@@ -14,7 +15,7 @@ import unittest
 
 from scripts import systura_catalog as catalog
 from scripts import systura_publish as publish
-from tests.systura_fixtures import (CLEAN, D1, INDEX, MAINTAIN, RELATIONSHIPS, REVIEW, SCRIPTS,
+from tests.systura_fixtures import (CLEAN, D1, INDEX, R1 as R1_PATH, MAINTAIN, RELATIONSHIPS, REVIEW, SCRIPTS,
                                     BuildRepository as Repository,
                                     PinRepository)
 
@@ -23,7 +24,12 @@ class RoundTripTests(Repository):
     def test_preview_writes_nothing_and_apply_publishes_through_journal(self):
         result, saved = self.preview()
         request = result["request"]
-        self.assertEqual(publish.token(request), result["token"])
+        # plan/publication.md: TOK = lowercase SHA-256 of the frozen canonical JSON of the request.
+        frozen = json.dumps(request, sort_keys=True, separators=(",", ":"),
+                            ensure_ascii=False, allow_nan=False).encode("utf-8")
+        self.assertEqual(hashlib.sha256(frozen).hexdigest(), result["token"])
+        self.assertEqual({"version", "repository", "operation", "capture", "proposal"}, set(request))
+        self.assertEqual(1, request["version"])
         self.assertEqual({"name": "build", "arguments": {}, "conflicts": []}, request["operation"])
         self.assertEqual({"head", "refs", "history_configuration", "index", "files",
                           "directories", "path_sets", "allocations", "conflicts"},
@@ -260,6 +266,48 @@ class AuthoringWriterTests(PinRepository):
         self.assertEqual("recovery-required", self.apply(saved, result["token"], code=2)["error"]["code"])
         self.assertEqual(original, self.read(D1))
 
+    def tree_state(self):
+        """Independent oracle: exact working bytes outside .git plus Git index entries."""
+        files = {str(p.relative_to(self.root)): p.read_bytes()
+                 for p in self.root.rglob("*") if ".git" not in p.parts and p.is_file()}
+        return files, self.git("ls-files", "-s")
+
+    def test_allocating_writers_refuse_contention_and_remaining_journal(self):
+        draft = "systura/example/requirements/R5-new.md"
+        cases = (
+            ("apply-revision", REVIEW, ("preview-revision", "R1", "--material", "--reason",
+                                        "continuing-requirement"), ("apply-revision",), None),
+            ("init-marker", REVIEW, ("preview-init-marker", "R5", "--path", draft),
+             ("init-marker",), draft),
+            ("retire", MAINTAIN, ("retire", "R1"), ("retire", "R1", "--apply"), None),
+            ("change", MAINTAIN, ("change", "D2", "--title", "Other", "--non-material"),
+             ("change", "D2", "--title", "Other", "--non-material", "--apply"), None))
+        journal = publish.journal_path(self.root)
+        for name, script, preview, apply, extra in cases:
+            with self.subTest(writer=name):
+                if extra:
+                    self.write(extra, "# R5 New\n\n## Subject\n\nDraft.\n")
+                result = self.cli(script, *preview)
+                saved = self.outside / f"{name}.json"
+                saved.write_text(json.dumps(result))
+                run = lambda: self.cli(script, *apply, "--preview", saved, "--token", result["token"],
+                                       code=2)["error"]["code"]
+                before = self.tree_state()
+                with publish.writer_lock(self.root):
+                    self.assertEqual("writer-busy", run())
+                self.assertEqual(before, self.tree_state())
+                journal.write_text(json.dumps({R1_PATH: {"before": None, "after": None}}))
+                self.assertEqual("recovery-required", run())
+                self.assertEqual(before, self.tree_state())
+                journal.unlink()
+                if extra:
+                    (self.root / extra).unlink()
+
+    def cli(self, script, *args, code=0):
+        result = subprocess.run([sys.executable, script, "--root", self.root, *args],
+                                capture_output=True, text=True)
+        self.assertEqual(code, result.returncode, result.stdout + result.stderr)
+        return json.loads(result.stdout)
 
 
 class CanonicalTests(unittest.TestCase):

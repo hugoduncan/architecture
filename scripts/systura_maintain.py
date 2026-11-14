@@ -6,7 +6,10 @@
   reindex --non-material          repair indexes/navigation after working drift
   recover --apply                 roll back an unfinished maintenance journal
 
-Each operation previews by default; apply with the same arguments plus
+Selected state: always the working tree (no --state); inputs are read from the
+working tree plus HEAD/index for allocation and pending, and apply writes
+working-tree files only (never stages or commits).
+Each operation previews by default (no writes); apply with the same arguments plus
 `--apply --preview FILE --token TOK` (FILE = saved preview JSON response).
 Global options precede COMMAND: --root ROOT, --known-conflict FILE (repeatable).
 Output is one JSON object on stdout; success exits 0, every error exits 2.

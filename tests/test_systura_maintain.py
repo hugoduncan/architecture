@@ -384,6 +384,30 @@ class MaintenanceTests(RecordsFixture):
                 self.commit_records()
                 self.assertEqual({('B', 'A', 1): 'stale', ('C', 'A', 1): 'stale'}, statuses())
 
+    def test_rename_and_move_repair_pinned_labels_and_keep_edges_fresh(self):
+        self.records['C'] = {'body': 'Archived consumer.', 'depends': ['A'], 'retired': True}
+        self.write_records()
+        for ident in ('B', 'C'):
+            p = self.root / self.path(ident)
+            p.write_text(p.read_text().replace('[A \u2014 A]', '[A@1 \u2014 A]'))
+        self.commit_records()
+        renamed = 'systura/example/requirements/A-renamed.md'
+        result = self.apply_cli('change', 'A', '--title', 'New', '--path', renamed, '--non-material')
+        self.assertEqual(0, result.returncode, result.stdout)
+        self.assertFalse((self.root / self.path('A')).exists())
+        self.assertIn(b'# A New\n\nRevision: 1\n', (self.root / renamed).read_bytes())
+        self.assertIn('- Depends on: [A@1 \u2014 New](A-renamed.md)\n',
+                      (self.root / self.path('B')).read_text())
+        self.assertIn('- Depends on: [A@1 \u2014 New](../A-renamed.md)\n',
+                      (self.root / self.path('C')).read_text())
+        self.commit_records()
+        run = subprocess.run(['python3', str(CLI.parent / 'systura_review.py'), '--root', str(self.root),
+                              'status', '--all'], capture_output=True, text=True)
+        self.assertEqual(0, run.returncode, run.stdout)
+        self.assertEqual({('B', 'A', 1): 'fresh', ('C', 'A', 1): 'fresh'},
+                         {(e['source'], e['target'], e['pin']): e['status']
+                          for e in json.loads(run.stdout)['dependencies']})
+
     def test_lifecycle_allocation_exceeds_retained_revisions(self):
         self.commit_records()
         p = self.root / self.path('A')
