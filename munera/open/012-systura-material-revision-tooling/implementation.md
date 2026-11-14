@@ -790,3 +790,17 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
 ## 2026-11-14 — Test review 6
 
 - Added 4 T6 steps; suite 214 OK (75s) at `9b66278`.
+
+## 2026-11-14 — T6 test review follow-ups
+
+- addressed 4 T6 review steps.
+- graph `refines_cycle_and_unknown_endpoint_fail` gains a subprocess unknown-endpoint leg
+  (committed link to unindexed R7: graph/validate → `invalid-catalog`, head, target R7, no nodes/edges).
+- status: new `committed_retire_allocation_makes_incoming_pins_stale`,
+  `unpinned_edges_with_retired_endpoints_are_unassessed`, `pending_retire_is_pending_until_committed`
+  (retired source/target × stale/unassessed/pending; fresh already covered); matrix R21 cites them.
+  Retire simulated by committing archived + revision N+1 (as history tests do).
+- Deleted maintain `revision_rejected_for_non_lifecycle_operation` and the unreachable guard in
+  `maintain.propose` (only `proposal` calls it, passing a revision for retire/restore only).
+- maintain title-change apply and live-owner recovery now compare independent `tree_state`.
+- Suite: `python3 -m unittest discover -s tests -p 'test_systura_*.py'` → 216 OK, 77s.

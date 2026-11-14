@@ -21,12 +21,12 @@ def snapshot(root):
     return capture(root, head, navigation=navigation)[1].files
 
 
-def plan(files, operation, ident=None, title=None, path=None, revision=None):
+def plan(files, operation, ident=None, title=None, path=None):
     """Proposed bytes via maintenance's production steps (`proposal` order): strict
     working parse (not for reindex), preparation view, then `propose`."""
     if operation != 'reindex':
         parse(files)
-    return propose(files, preparation(files), operation, ident, title, path, revision)[0]
+    return propose(files, preparation(files), operation, ident, title, path)[0]
 
 
 class MaintenanceTests(RecordsFixture):
@@ -39,9 +39,11 @@ class MaintenanceTests(RecordsFixture):
         self.assertIn('[A — New obligation title]'.encode(), after[self.path('B')])
         self.assertEqual(b'A\texample\tNew obligation title\tsystura/example/requirements/A-record.md\n',
                          after['systura/requirements-index.tsv'].splitlines(keepends=True)[0])
+        files, index = self.tree_state()
+        expected = {**files, **{name: data for name, data in after.items() if before.get(name) != data}}
         result = self.apply_cli('change', 'A', '--title', 'New obligation title', '--non-material')
         self.assertEqual(0, result.returncode, result.stdout)
-        self.assertEqual(after, snapshot(self.root))
+        self.assertEqual((expected, index), self.tree_state())
 
     def test_retirement_rebases_incoming_outgoing_and_external_navigation(self):
         self.records['A']['depends'] = ['U']
@@ -209,6 +211,7 @@ class MaintenanceTests(RecordsFixture):
         self.assertEqual(text, actual)
 
     def test_recovery_cannot_interrupt_live_transaction_owner(self):
+        state = self.tree_state()
         before = snapshot(self.root)
         after = plan(before, 'change', 'A', title='New')
         payload = {name: {'before': encode(before.get(name)), 'after': encode(after.get(name))}
@@ -220,8 +223,10 @@ class MaintenanceTests(RecordsFixture):
             self.assertEqual(2, result.returncode)
             self.assertEqual('writer-busy', json.loads(result.stdout)['error']['code'])
             self.assertTrue(journal_path(self.root).exists())
+            self.assertEqual(state, self.tree_state())
         recover(self.root)
-        self.assertEqual(before, snapshot(self.root))
+        self.assertEqual(state, self.tree_state())
+        self.assertFalse(journal_path(self.root).exists())
 
     def test_unsupported_local_destinations_fail_instead_of_changing_meaning(self):
         for destination in ('U-record.md?view=1', '%55-record.md', 'U%2drecord.md'):
@@ -540,10 +545,6 @@ class MaintenanceTests(RecordsFixture):
         self.assertEqual(0, self.apply_cli('retire', 'A').returncode)
         again = json.loads(self.run_cli('reindex', '--non-material').stdout)
         self.assertEqual([], again['changed'])
-
-    def test_revision_rejected_for_non_lifecycle_operation(self):
-        with self.assertRaisesRegex(ValueError, 'only retire/restore'):
-            plan(snapshot(self.root), 'change', 'A', title='New', revision=2)
 
 
     # Remaining maintenance guards exercised only through the token CLI.

@@ -86,11 +86,17 @@ class PropagationTests(Fixture):
 
 
 class KindAndLifecycleTests(Fixture):
-    def records(self, pin="R1@1", archived_source=False, archived_target=False):
-        return {"R1": {"archived": archived_target},
+    def records(self, pin="R1@1", archived_source=False, archived_target=False, target=1, source=1):
+        return {"R1": {"archived": archived_target, "revision": target},
                 "R2": {"links": [("Depends on", pin, "R1")]},
-                "D1": {"kind": "decisions", "archived": archived_source,
+                "D1": {"kind": "decisions", "archived": archived_source, "revision": source,
                        "links": [("Addresses", pin, "R1")]}}
+
+    def lifecycle(self, *args):
+        """(source, status, source_lifecycle, target_lifecycle) per entry."""
+        result = self.status("--all", *args)
+        return [(e["source"], e["status"], e["source_lifecycle"], e["target_lifecycle"])
+                for e in result["dependencies"] + result["addresses"]]
 
     def test_both_kinds_reported_separately(self):
         self.repo.commit("one", self.records())
@@ -114,6 +120,32 @@ class KindAndLifecycleTests(Fixture):
         self.assertEqual({"fresh"}, {e["status"] for e in entries})
         self.assertEqual({"retired"}, {e["target_lifecycle"] for e in entries})
         self.assertEqual("retired", result["addresses"][0]["source_lifecycle"])
+
+    def test_committed_retire_allocation_makes_incoming_pins_stale(self):
+        self.repo.commit("one", self.records())
+        self.repo.commit("retire R1 and D1", self.records(archived_source=True, archived_target=True,
+                                                         target=2, source=2))
+        self.assertEqual([("R2", "stale", "active", "retired"), ("D1", "stale", "retired", "retired")],
+                         self.lifecycle())
+        entry = self.status("R2")["dependencies"][0]
+        self.assertEqual((1, 2, "mismatch"), (entry["pin"], entry["target_committed_revision"],
+                                              entry["comparison"]))
+
+    def test_unpinned_edges_with_retired_endpoints_are_unassessed(self):
+        self.repo.commit("one", self.records(pin="R1", archived_source=True, archived_target=True))
+        self.assertEqual([("R2", "unassessed", "active", "retired"), ("D1", "unassessed", "retired", "retired")],
+                         self.lifecycle())
+
+    def test_pending_retire_is_pending_until_committed(self):
+        self.repo.commit("one", self.records())
+        self.repo.write(self.records(archived_source=True, archived_target=True, target=2, source=2))
+        self.assertEqual([("R2", "pending", "active", "retired"), ("D1", "pending", "retired", "retired")],
+                         self.lifecycle())
+        self.assertEqual([("R2", "pending", "active", "active"), ("D1", "pending", "active", "active")],
+                         self.lifecycle("--state", "head"))
+        entry = self.status("D1")["addresses"][0]
+        self.assertEqual((True, True, 1), (entry["source_pending"], entry["target_pending"],
+                                           entry["target_committed_revision"]))
 
     def test_new_uncommitted_endpoints_are_pending(self):
         self.repo.commit("one", self.records())

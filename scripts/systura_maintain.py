@@ -90,7 +90,8 @@ def lifecycle_revision(ident, catalogs, retained_numbers):
 
 def propose(files, prior, operation, ident=None, title=None, path=None, revision=None):
     """-> (proposed bytes, proposed catalog). FILES are already validated as a strict
-    working catalog unless OPERATION is reindex; PRIOR is their preparation view."""
+    working catalog unless OPERATION is reindex; PRIOR is their preparation view;
+    REVISION is the retire/restore lifecycle allocation (None otherwise)."""
     before, old_rows = prior.definitions, prior.rows
     if operation != 'reindex':
         if ident not in before:
@@ -122,8 +123,6 @@ def propose(files, prior, operation, ident=None, title=None, path=None, revision
         if title is not None:
             body = body.replace(f'# {ident} {record.title}', f'# {ident} {title}', 1)
         if revision is not None:
-            if operation not in ('retire', 'restore'):
-                raise ValueError('only retire/restore allocate a lifecycle revision')
             body = authoring.set_marker(body, revision)
         del modified[record.path]
         modified[path or record.path] = body.encode()

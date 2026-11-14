@@ -108,6 +108,16 @@ class GraphExportTests(Fixture):
         self.repo.commit("cycle", cyclic)
         self.assertEqual("invalid-catalog", self.error("graph")["code"])
         self.assertIn("Refines cycle", self.error("validate")["message"])
+        self.repo.commit("model", model())
+        path = "systura/ex/decisions/D1-record.md"
+        text = (self.repo.root / path).read_text()
+        self.repo.put(path, text + "- Depends on: [R7@1 — Ghost](../requirements/R7-record.md)\n")
+        self.repo.commit("unknown endpoint")
+        for command in ("graph", "validate"):
+            error = self.error(command)
+            self.assertEqual(("invalid-catalog", "head", "R7"),
+                             (error["code"], error["detail"]["input_state"], error["detail"]["target"]))
+            self.assertIn("unknown target ID R7", error["message"])
 
     def test_selected_state_never_mixes_pending_content(self):
         self.repo.commit("model", model())
