@@ -35,6 +35,9 @@ Tests above supplement rather than replace each R19–R27 satisfaction criterion
 The completed S7 acceptance matrix must map individual criteria to actual test names
 and results; if names change, update this mapping, not claim planned names ran.
 
+Additional [reconciled-plan follow-up cases](follow-up-verification.md) freeze retained
+pending-context assertions. These also require real-Git subprocess execution.
+
 ## Actual-repository smoke matrix (S7)
 
 After code/test/doc commits, select one clean actual-repository snapshot H. Record full

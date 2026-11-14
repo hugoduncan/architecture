@@ -2,7 +2,7 @@
 
 The original 11 attributed plan-review follow-ups are resolved as planning changes in
 [plan.md](plan.md) and the checked P1 section of [steps.md](steps.md).
-Two additional ambiguity follow-ups below remain open.
+The retained-read follow-up below is resolved; reindex preparation remains open.
 Implementation S1–S7 remains unchecked; no runtime success is implied.
 
 - [Plan ambiguity review — 6 completed items](design-steps/plan-ambiguity.md)
@@ -13,7 +13,7 @@ combined file exceeded 1,000 words; this index preserves its entry path.
 
 ## Reconciled-plan ambiguity review — 2026-11-13
 
-- [ ] Define pending-context capture and validation for retained-history reads
+- [x] Define pending-context capture and validation for retained-history reads
       (plan/results.md, plan/snapshots.md; S2; R20/R24). The envelope requires
       `pending`, and every successful read promises pending context, but snapshot
       rules say historical retrieval validates retained catalogs separately without

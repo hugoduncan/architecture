@@ -29,7 +29,7 @@ Read these together; each owns the indicated boundary, without duplicate schemas
 - [History](plan/history.md): retained provenance, catalog-level DAG adoption,
   numbered resolution versus exact selection, replacement-object handling.
 - [Snapshots](plan/snapshots.md): HEAD/index/working capture, file discovery,
-  byte rechecks and pending-state projection.
+  byte rechecks and repository-wide pending context, including retained reads.
 - [Verification](plan/verification.md): named contract tests and actual-repository
   smoke matrix. These are planned assertions, not results.
 

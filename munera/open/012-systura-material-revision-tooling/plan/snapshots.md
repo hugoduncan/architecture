@@ -7,7 +7,8 @@ Selected graph/discovery state is HEAD (default) or working; staged data is only
 validation/pending context, never substituted into the selected graph. Current and
 status validate all three catalogs as required by the protocol. Discovery/export also
 validate pending context before making pending claims, even when selecting HEAD.
-Historical retrieval validates retained catalogs separately, not a working graph export.
+Historical retrieval validates retained catalogs separately AND validates current pending
+context as specified below; it never substitutes a working graph for retained content.
 
 Model input universe: six possible active/archive type-index paths, relationship TSV,
 all definition paths named by those indexes, and ALL canonical definition locations
@@ -59,6 +60,26 @@ HEAD move, even with unchanged H-tree content, fail rather than mix captures. A 
 working node never leaks into HEAD nodes. Staged-only edits still set pending; a new
 working ID has selected revision 1 and no committed revision/reference. Record-only
 pending changes are not durable review. Node/result field details live in results.md.
+
+## Retained reads: required current context
+
+`resolve` (with or without exact selection/content) and `history` run steps 1–6 over
+HEAD/index/working plus captured retained refs and history configuration. Pending is
+repository-wide: the sorted union of IDs differing in index↔HEAD or working↔HEAD,
+including unrelated/new/deleted IDs, not only the requested ID or returned occurrences.
+A staged-only edit therefore appears even when working bytes equal HEAD. Empty pending
+on success means all three catalogs were validated and no definition/metadata differs.
+
+Validate current context before retained lookup; malformed unrelated working/staged
+input fails the whole command, even with a valid selected historical occurrence.
+Use `invalid-catalog` (or `missing-model` for absent current model), with
+`error.detail.input_state: head|index|working` and offending ID/path diagnostics.
+No occurrence payload is returned. These are not `history-unavailable`: unavailable
+objects/provenance use that code; invalid retained catalogs use `invalid-catalog` with
+`input_state: retained` and commit diagnostics. Error `pending: []` makes no absence
+claim. Recheck HEAD/symbolic target, index storage/entries, working inventory/bytes,
+refs, history configuration and conflict inputs before success; observed movement is
+`capture-race`, never successful history with uninspected pending context.
 
 ## Publication and limits
 

@@ -29,6 +29,12 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
 - [x] Add actual-repository current/resolve/history and recorded revision-1 smoke:
       [verification](plan/verification.md).
 
+## P2 — Reconciled-plan ambiguity follow-ups
+
+- [x] Freeze retained-read current validation, repository-wide pending scope, error
+      attribution and recapture in [snapshots](plan/snapshots.md); add named real-Git
+      subprocess cases in [follow-up verification](plan/follow-up-verification.md).
+
 ## S1 — Shared catalog/link model + parsing (R19, D25)
 
 - [ ] Create `scripts/systura_catalog.py` over explicit committed/staged/working bytes:
@@ -54,6 +60,9 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
       pending/null committed references, known-conflict resolution, structured exits.
 - [ ] Add `tests/test_systura_history.py`: same-number multiple states, rebase/cherry-pick/
       merge, squash retained/lost refs, unknown/absent/mismatched exact selections.
+- [ ] Exercise retained-read pending/context/error/race subprocess cases in
+      [follow-up verification](plan/follow-up-verification.md), without substituting
+      current bytes into retained occurrences.
 - [ ] Run S2 tests completely, append evidence, commit.
 
 ## S3 — Freshness status (R21, D29)

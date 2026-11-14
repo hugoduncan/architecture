@@ -21,6 +21,10 @@ not current substitutions or assessment events. Current always uses HEAD's marke
 not maximum retained allocation. Distinguish unknown ID, absent numbered revision,
 unavailable history and exact mismatch. Number suffixes never fall back to SHA syntax.
 
+Resolve/history also require the independently validated current pending context in
+[snapshots](snapshots.md#retained-reads-required-current-context). Valid retained content
+does not bypass malformed current input; current context never changes occurrence bytes.
+
 ## Catalog-level lineage classification
 
 Process the captured commit DAG parents-before-child (topological order; timestamps

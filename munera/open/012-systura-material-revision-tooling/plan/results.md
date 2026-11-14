@@ -38,7 +38,11 @@ Edge: `{source, target, kind, pin, reviewable}`. All six kinds are exactly `addr
 only addresses/depends-on are reviewable. Refines points child→parent. Arrays sort
 nodes by ID and edges by `(source, kind, target)`; no inferred inverse/transitive edges.
 
-Pending IDs include new/deleted IDs from the union of validated states. A selected
+Pending IDs include new/deleted IDs from the union of validated states. This is
+repository-wide even for resolve/history; occurrences remain purely historical.
+[Retained-read capture](snapshots.md#retained-reads-required-current-context) defines
+required current validation, error attribution and rechecks. On errors `pending: []`
+is an unverified placeholder, never a cleanliness claim; no partial result is returned. A selected
 state does not acquire nodes from another state. If `current ID --state head` names
 an ID existing only in index/working, return `node: null`, `committed_revision: null`,
 `committed_reference: null`, `pending: [ID,…]`, and `pending_record` from working
