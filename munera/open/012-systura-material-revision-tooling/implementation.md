@@ -521,3 +521,7 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
 - Suite: `python3 -m unittest discover -s tests -p 'test_systura_*.py'` → 213 OK, 77s. Actual repo:
   validate 95 nodes/273 edges/46 incomplete; relationships check exit 0; status --all 72/99 (0.7s);
   reindex preview changed [].
+
+## 2026-11-14 — Implementation review 2
+
+- Added 2 R2 steps; suite 213 OK (78s) at `7fa854c`.
