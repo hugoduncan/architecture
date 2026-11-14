@@ -63,6 +63,7 @@ proposition or redirection of its dependencies.
   infer continued validity solely from unchanged endpoint versions.
 
 The attachment boundary is unchanged by D21/D22: attachment-only edits do not
-advance numbered proposition revisions. Production tools still use the earlier
-SHA-based versions. The prototype that snapshots supporting files is experimental
-evidence, not the attachment mechanism.
+advance numbered proposition revisions. The bundled Python tools implement numbered
+revisions (acceptance pending) and never assign revisions to attachments. The
+prototype that snapshots supporting files is experimental evidence, not the
+attachment mechanism.

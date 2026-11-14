@@ -318,10 +318,10 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
 
 ## R9 — Ninth implementation review follow-ups
 
-- [ ] Non-proposition docs still state the tools are SHA/event-based: `systura/systura/glossary.md:40-44`
+- [x] Non-proposition docs still state the tools are SHA/event-based: `systura/systura/glossary.md:40-44`
       ("legacy version / assessment": "existing Python tools identify first-parent … not yet
       implemented by these tools") and `systura/systura/attachments.md:65-67` ("Production tools
       still use the earlier SHA-based versions"). Rewrite for the numbered CLI ("acceptance pending").
-- [ ] `systure-README.md:66-70` names only R10 and D22 as propositions with stale tool-status prose;
+- [x] `systure-README.md:66-70` names only R10 and D22 as propositions with stale tool-status prose;
       D10 (`:64`), D15 (`:38`), D23 (`:68`) and D24 (`:74`) carry the same "Python tools still
       implement …" text. List them too (explicit revision judgment still required; bodies untouched).

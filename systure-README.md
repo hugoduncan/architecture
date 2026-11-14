@@ -63,8 +63,13 @@ usage errors. Historical `systura/assessments/*.json` bytes are preserved as leg
 evidence and never read or written. There is no SHA-reference fallback, event-schema
 adapter or general migration path; no external adopters require backward compatibility.
 
-Proposition bodies [R10](systura/systura/requirements/R10-identify-decisions-needing-reconsideration.md)
-and [D22](systura/systura/decisions/D22-use-revision-pinned-links-for-local-review.md)
+Proposition bodies [R10](systura/systura/requirements/R10-identify-decisions-needing-reconsideration.md),
+[D10](systura/systura/decisions/D10-maintain-document-authority.md),
+[D15](systura/systura/decisions/D15-treat-attachments-as-unversioned-supporting-evidence.md),
+[D21](systura/systura/decisions/D21-use-per-proposition-revision-numbers.md),
+[D22](systura/systura/decisions/D22-use-revision-pinned-links-for-local-review.md),
+[D23](systura/systura/decisions/D23-require-proposition-fields-and-revision-metadata.md)
+and [D24](systura/systura/decisions/D24-pin-reviewable-relationship-target-revisions.md)
 still describe the earlier SHA-based tool status. Updating them is a proposition change
 that needs an explicit revision judgment; until then this boundary supersedes that
 status prose only, not their requirements or choices.

@@ -657,3 +657,11 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
 ## 2026-11-14 — Implementation review 9
 
 - Added 2 R9 steps; suite 221 OK (83s) at `e3429b6`.
+
+## 2026-11-14 — R9 review follow-ups
+
+- addressed 2 R9 review steps (docs only; no code/tests changed).
+- `glossary.md` "legacy version / assessment" and `attachments.md` boundary rewritten for the
+  numbered CLI ("acceptance pending"; attachments never assigned revisions).
+- `systure-README.md` stale-tool-status list now R10, D10, D15, D21, D22, D23, D24 (D21:99
+  "Python tools still use D12/D16's format" found too); proposition bodies untouched.
