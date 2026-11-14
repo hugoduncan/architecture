@@ -895,3 +895,7 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
 - Help: manual `--help` check recorded as matrix R24 row (gaps: maintain selected state implicit; review
   reads not labelled "no writes").
 - Suite: `python3 -m unittest discover -s tests -p 'test_systura_*.py'` → 217 OK, 91s.
+
+## 2026-11-14 — Test review 12
+
+- Added 4 T12 steps; suite 217 OK (91s) at `74e45f0`.
