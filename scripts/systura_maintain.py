@@ -11,15 +11,16 @@ import subprocess
 import sys
 
 try:
-    from . import systura_relationships as relationships
-    from .systura_versions import parse_catalog, dependencies, INDEXES, KINDS
+    from . import systura_catalog as catalog
     from .systura_navigation import rewrite
     from . import systura_publish as publish
 except ImportError:
+    import systura_catalog as catalog
     import systura_publish as publish
-    import systura_relationships as relationships
-    from systura_versions import parse_catalog, dependencies, INDEXES, KINDS
     from systura_navigation import rewrite
+
+INDEXES = catalog.INDEXES
+KINDS = catalog.KINDS
 
 
 def git(root, *args):
@@ -82,19 +83,17 @@ def index_files(files):
     for index, values in rows.items():
         if values or index in files:
             result[index] = ''.join(values).encode()
-    parse_catalog(result, lambda path: result[path].decode())
     return result
 
 
+def parse(files):
+    """Strict numbered working catalog over exact bytes (shared S1 grammar)."""
+    return catalog.parse_catalog(catalog.Snapshot('working', files))
+
+
 def validate_output(files):
-    records = parse_catalog(files, lambda path: files[path].decode())
-    dependencies(records)
-    edges = []
-    for ident, record in records.items():
-        for _, relation, target, _, _ in relationships.assertions(record['body'], record['path']):
-            edges.append((ident, relation, target))
     result = dict(files)
-    result['systura/relationships-index.tsv'] = ''.join('\t'.join(edge) + '\n' for edge in sorted(edges)).encode()
+    result[catalog.RELATIONSHIP_INDEX] = parse(files).tsv()
     return result
 
 
@@ -127,8 +126,7 @@ def plan(files, operation, ident=None, title=None, path=None):
     before = definitions(files)
     old_rows = old_index_records(files)
     if operation != 'reindex':
-        parse_catalog(files, lambda name: files[name].decode())
-        dependencies(parse_catalog(files, lambda name: files[name].decode()))
+        parse(files)
         if ident not in before:
             raise ValueError(f'unknown proposition {ident}')
         record = before[ident]

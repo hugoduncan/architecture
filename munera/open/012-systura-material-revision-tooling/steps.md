@@ -123,8 +123,10 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
 
 - [x] Navigation rewrite: pinned/unpinned canonical labels (title repaired, N kept),
       archived sources, custom labels/examples/exact citations; unsupported syntax fails.
-- [ ] Follow-up (S5): maintenance fixtures still unnumbered/legacy `systura_versions`
+- [x] Follow-up (S5): maintenance fixtures still unnumbered/legacy `systura_versions`
       parse; migrate `plan`/`validate_output` to `systura_catalog` with numbered markers.
+- [ ] Follow-up (S5/S7): delete `systura_versions.py` + `relationships.assertions` shim;
+      only remaining users are `test_systura_review.VersionTests`/`GitFixture.ref`.
 - [ ] Implement preview-bound change/reindex and distinct retire/restore allocations;
       no redirects, source cascades or pin advancement. Test old-index repair,
       collisions, malformed catalogs, missing old paths, symlinks and idempotence.

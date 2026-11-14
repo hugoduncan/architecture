@@ -283,3 +283,15 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
 - Evidence: all 11 modules, 181 tests OK (~49s, PYTHONPATH=..:. from tests/).
 - Next: migrate `systura_maintain.plan` off `systura_versions` to numbered catalog, then
   preview-token change/retire/restore with lifecycle revision allocation, then reindex view.
+
+## 2026-11-13 — S5 pass 2: maintenance on shared catalog
+
+- `systura_maintain`: imports `systura_catalog` (INDEXES/KINDS aliased); new `parse(files)` =
+  `catalog.parse_catalog(Snapshot('working', files))`; `validate_output` sets TSV from
+  `Catalog.tsv()`. Non-reindex ops validate the input catalog strictly (markers required).
+- Reindex now rejects unnumbered new definitions (`missing revision marker`) — init-marker is
+  the only marker-insertion path. Still the legacy permissive `definitions()`/`old_index_records`
+  preparation view; the reindex.md preparation view is a later S5 item.
+- Test fixture: `MaintenanceTests.write_records` overrides GitFixture to add `Revision: 1`.
+- Retire/restore still keep the marker unchanged (lifecycle revision allocation not yet done).
+- Evidence: maintain 29 OK; all modules 183 tests OK (~49s, PYTHONPATH=..:. from tests/).

@@ -7,13 +7,21 @@ import unittest
 
 from test_systura_review import GitFixture
 from scripts.systura_maintain import plan, snapshot, apply, recover, journal_path, encode
-from scripts.systura_versions import parse_catalog, dependencies
+from scripts.systura_maintain import parse
 from scripts.systura_navigation import rewrite
 
 CLI = Path(__file__).resolve().parents[1] / 'scripts' / 'systura_maintain.py'
 
 
 class MaintenanceTests(GitFixture):
+    def write_records(self):
+        """Numbered fixture: every definition carries `Revision: 1` below its heading."""
+        super().write_records()
+        for ident in self.records:
+            path = self.root / self.path(ident)
+            heading, rest = path.read_text().split('\n', 1)
+            path.write_text(f'{heading}\n\nRevision: 1\n{rest}')
+
     def test_title_change_repairs_typed_labels_including_retired_sources(self):
         self.records['B']['retired'] = True
         self.write_records()
@@ -58,12 +66,25 @@ class MaintenanceTests(GitFixture):
         path = self.root / self.path('A')
         path.write_text(path.read_text().replace('# A A', '# A Updated'))
         new = self.root / 'systura/example/requirements/N-new.md'
-        new.write_text('# N New\n\nNew obligation.\n')
+        new.write_text('# N New\n\nRevision: 1\n\nNew obligation.\n')
         after = plan(snapshot(self.root), 'reindex')
-        records = parse_catalog(after, lambda path: after[path].decode())
-        self.assertEqual('Updated', records['A']['title'])
-        self.assertIn('N', records)
-        self.assertIn(('B', 'A'), dependencies(records))
+        result = parse(after)
+        self.assertEqual('Updated', result.records['A'].title)
+        self.assertEqual(1, result.records['N'].revision)
+        self.assertIn(b'B\tdepends-on\tA\n', result.tsv())
+
+    def test_reindex_rejects_unnumbered_new_definition(self):
+        (self.root / 'systura/example/requirements/N-new.md').write_text('# N New\n\nDraft.\n')
+        before = snapshot(self.root)
+        with self.assertRaisesRegex(ValueError, 'missing revision marker'):
+            plan(before, 'reindex')
+        self.assertEqual(before, snapshot(self.root))
+
+    def test_change_rejects_malformed_marker_in_input_catalog(self):
+        path = self.root / self.path('U')
+        path.write_text(path.read_text().replace('Revision: 1', 'Revision: 01'))
+        with self.assertRaisesRegex(ValueError, 'malformed revision marker'):
+            plan(snapshot(self.root), 'change', 'A', title='New')
 
     def test_reindex_manual_move_uses_old_index_to_repair_links(self):
         old = self.root / self.path('A')
@@ -150,7 +171,7 @@ class MaintenanceTests(GitFixture):
 
     def test_ignored_canonical_definitions_are_not_silently_omitted(self):
         (self.root / '.gitignore').write_text('systura/example/requirements/N-new.md\n')
-        (self.root / 'systura/example/requirements/N-new.md').write_text('# N New\n')
+        (self.root / 'systura/example/requirements/N-new.md').write_text('# N New\n\nRevision: 1\n')
         after = plan(snapshot(self.root), 'reindex')
         self.assertIn(b'N\texample\tNew', after['systura/requirements-index.tsv'])
 
