@@ -677,3 +677,7 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
   `pin/revision:` label split (`revision: edit_after_preview_is_stale; pin:
   source_edit_after_preview_is_stale`). Scripted check: all 125 cited names resolve to
   `def test_…` in their labelled `tests/test_systura_<file>.py`.
+
+## 2026-11-14 — Implementation review 11
+
+- Added 3 R11 steps; suite 221 OK (88s) at `b935446`.

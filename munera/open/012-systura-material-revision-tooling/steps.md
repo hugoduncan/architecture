@@ -332,3 +332,21 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
       `allocations_cover_side_branches_not_only_head`, which no longer exists (renamed in R1
       `7fa854c` to `test_retained_revisions_cover_side_branches_not_only_head`). Update the
       name and re-check every matrix test name resolves to a `def test_…` in its cited file.
+
+## R11 — Eleventh implementation review follow-ups
+
+- [ ] Read commands validate `--known-conflict` files in one read (`review.run` and
+      `relationships check`: `conflicts.load(paths)`) but fingerprint a second read
+      (`capture.fingerprint` → `catalog.read_optional`), so an edit between the two is never
+      detected and stale validated conflicts are applied (snapshots.md step 5: "Conflict inputs
+      use the same exact-byte before/after validation"). Fingerprint the loaded entries'
+      bytes/sha (as writers bind `known.entries` into the manifest); add a race test that
+      mutates the conflict file before capture.
+- [ ] `systura/systura/working-with-versions.md:11-12` states adoption-time totals as current
+      fact ("All indexed definitions have committed revision-1 baselines; 90 reviewed links …
+      22 … unassessed"); the repo now has 95 definitions (3 at revision 2), 125 pinned and 46
+      unpinned reviewable edges. Scope the sentence to adoption or point to `validate`/
+      `status --all` (design: no permanent magic totals).
+- [ ] Deduplicate small leftovers: `systura_navigation.FENCE` and its fence-closing regex in
+      `rewrite` duplicate `catalog.FENCE`/`catalog.fence_state`; reuse them. `History.roots`
+      is stored but never read; drop it.
