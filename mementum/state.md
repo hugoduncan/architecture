@@ -2,36 +2,37 @@
 
 ## Systura protocol and self-description
 
-New [R17](../systura/systura/requirements/R17-make-protocol-standalone-and-mechanistic.md)
-requires the protocol representation to stand alone outside this repository and
-specify mechanisms without protocol-design rationale, alternatives, trade-off
-arguments, or development history. The independent
-[protocol constraint](../systura-protocol/standalone-specification.md) mirrors it.
-Adopter proposition rationale fields remain required; Git prerequisites and adopting
-repository history are permitted, but originating scripts/history cannot supply
-missing rules. The protocol rewrite now defines adopting-repository context, first-parent version
-calculation, operation contracts, event schema/integrity, review reporting, and bounded
-maintenance without local script dependencies. See
-[event format](../systura-protocol/review-events.md) and
-[reporting](../systura-protocol/review-reporting.md). Protocol-design rationale and
-history are excluded; the former prototype page is preserved as
-[development evidence](../systura/systura/protocol-prototype-background.md).
-An isolated copy contains 13 Markdown files with 44 resolving internal links, no
-local script paths, and all files below 1,000 words. All 103 existing tests pass;
-131 relationships validate. No independent reimplementation/interoperability test
-was performed. Independent review found recovery-preview and current-content contract
-drift plus a removed maintenance-evaluation obligation; corrected all three, including
-explicit before/after base64/null journal format. Focused independent re-review passed
-with no remaining actionable findings. R17 relates to R5. At the user's explicit request, D9 is now
-updated in place to select the standalone mechanistic protocol/development-reasoning
-boundary and Addresses R17. This extends the recorded choice under the existing ID
-rather than using the normal material-change successor procedure; do not infer a
-general relaxation of replacement rules. R17 and that D9 choice were committed in
-`a3a753a`. D9's implementation status now records the protocol rewrite and bounded
-validation, not an appropriateness judgment. The user authorized committing the protocol rewrite and status update together.
-The pre-commit read-only review report showed D9 pending; all 11 assessment events
-remain unchanged with no pending assessment changes. No runtime code or review judgments
-were changed; retired-source governance blocking, normative-support tracking, and
+The user clarified the README/protocol boundary after the standalone rewrite
+(`5ceebb3`). [systure-README.md](../systure-README.md) (exact requested spelling)
+now holds adoption, orientation, optional tooling, maturity/AI disclosure, and Systura
+evaluation guidance. It is outside the protocol and must not supply operational rules.
+[R17](../systura/systura/requirements/R17-make-protocol-standalone-and-mechanistic.md)
+and [D9](../systura/systura/decisions/D9-keep-protocol-and-development-description-independent.md)
+now explicitly require adopter-only operational content and context-efficient,
+task-directed loading. This clarifies the documentation boundary, not runtime behavior.
+
+[systura.md](../systura.md) is now a short record/discovery entry point with operation
+links. [Lifecycle](../systura-protocol/lifecycle.md) holds lifecycle/authority detail.
+Fields, attachments, relationships, and reviews are condensed without dropping
+operational obligations. Removed protocol-maintainer standalone-specification and
+evolution-requirements overview pages; README retains maintainer/evaluation guidance,
+and version/review/maintenance rules retain operational obligations. D9's implementation
+status reflects this clarification. Protocol word count falls from 7,726 to 5,381;
+entry point from 808 to 295. These are word counts, not measured LLM token savings.
+Isolated-copy validation: 12 files, 45 resolving internal links, all below 1,000 words,
+no README/script dependencies. 131 relationships and 14 structural tests pass; fresh
+adopting-repository smoke test passes build/check/current/report/reindex using copied
+protocol and six modules only. Pre-commit report showed D9/R17 pending, 11 unchanged events,
+and no pending assessment changes. Independent review found one ambiguity: attachment
+editing must remain permitted; immutability applies to committed review events. Fixed
+that wording; reviewer found no other concrete operational omissions or isolation gaps.
+
+The prior standalone rewrite passed 103 tests, 131 relationship checks, and independent
+review after fixing recovery/current-result drift and restoring evaluation measures.
+Its prototype history remains [development evidence](../systura/systura/protocol-prototype-background.md).
+The user authorized committing the README/context pass, which changes no runtime code
+or assessment events. R17 and D9 will need review against committed versions; no
+judgments were authored. Retired-source governance blocking, normative-support tracking, and
 abbreviation repair remain explicitly unspecified.
 
 Task [010](../munera/closed/010-systura-relation-aware-review-tooling/design.md) is

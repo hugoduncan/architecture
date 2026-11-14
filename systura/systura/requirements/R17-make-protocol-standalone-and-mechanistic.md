@@ -28,6 +28,17 @@ The exclusion of protocol-design rationale does not remove rationale fields from
 the proposition format: the protocol must still specify required fields and their
 meaning, including fields used to record an adopter's own design rationale.
 
+Keep adoption instructions and descriptive orientation in `systure-README.md`,
+outside the protocol. Protocol content must be needed to operate Systura in an
+adopting repository; exclude instructions for maintaining or evaluating Systura's
+own specification and descriptions of its project or implementation maturity.
+
+Minimize LLM context consumed by the protocol without weakening or omitting rules.
+Use a compact entry point, task-directed loading, concise operational language, and
+one primary location per rule instead of repeated explanations. The README must not
+supply missing operational meaning. Selective loading does not make applicable rules
+optional. Do not claim measured token savings from document word counts alone.
+
 ## Rationale/source
 
 The user requires a protocol that stands alone outside this repository and
@@ -51,6 +62,14 @@ expository content rather than the content of adopting projects' propositions.
   alternatives, trade-offs, or development history.
 - Required proposition rationale fields remain specified. Their presence is not
   treated as permission to include rationale for the protocol's own mechanisms.
+
+- Read the protocol during ordinary repository work without the README. No adoption
+  narrative or protocol-maintainer guidance is needed or loaded to complete the work.
+- Each detail document has an operation-specific load trigger; the entry point routes
+  selective reads rather than requiring the entire protocol on every task.
+- Review compressed wording and relocated material for preserved obligations,
+  formats, failure behavior, and safety limits. Compare context only for equally
+  adequate task results; do not remove required meaning to reduce size.
 
 These are content-review criteria. Recording this requirement does not establish
 that the existing protocol satisfies it.

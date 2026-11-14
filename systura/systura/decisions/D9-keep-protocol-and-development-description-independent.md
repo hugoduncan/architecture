@@ -35,6 +35,17 @@ description, not in the protocol representation. Continue to specify proposition
 rationale fields: this boundary excludes rationale for the protocol's mechanisms,
 not rationale recorded by adopters in their own propositions.
 
+Separate adoption and descriptive orientation into `systure-README.md`, not the
+protocol. The README is not a third authority for operational rules. Keep only rules
+needed by the adopting repository in `systura.md` and its detail documents; exclude
+protocol-maintainer instructions, implementation status, and design-evaluation material.
+
+Use a short operational entry point with task-specific detail links. State rules
+concisely in one primary location and load details only when applicable. Preserve
+all required meanings and safeguards; do not use cryptic compression or move required
+behavior into the README. This clarifies the existing mechanistic boundary rather
+than selecting a different record, version, or review mechanism.
+
 Neither representation takes precedence over the other. Review changes in both
 and reconcile discrepancies explicitly rather than inheriting content silently.
 Independence is completeness of each representation, not permission to describe
@@ -70,16 +81,15 @@ description. No packaging format or new tooling implementation is selected here.
 
 ## Implementation status
 
-The protocol representation now states adopting-repository prerequisites and paths,
-self-contained version/review/maintenance operations, event persistence, and reporting
-contracts. Script-specific invocations and protocol-design history are excluded;
-the former prototype narrative is retained as development evidence. Required adopter
-rationale fields remain specified.
+`systure-README.md` now contains adoption, orientation, implementation guidance,
+maturity, and evaluation guidance. The protocol entry point routes operation-specific
+reads; definitions, evidence, review guidance, and relationship rules are condensed.
+Protocol-maintainer exposition and repeated acceptance narratives are excluded;
+operational rules remain within the protocol. Required adopter rationale fields remain.
 
-An isolated-copy check verifies internal document links and the absence of local
-script paths. This is bounded documentation evidence, not an independent implementation
-interoperability test or a successful appropriateness assessment. No runtime behavior
-or existing review judgment was changed.
+Word counts and isolated link checks measure document size and packaging only, not
+LLM token savings, independent interoperability, or a successful appropriateness
+assessment. No runtime behavior or existing review judgment was changed.
 
 ## Relationships
 

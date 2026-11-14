@@ -1,9 +1,7 @@
 # Version and review operations
 
-These are operation contracts, not executable command lines. An implementation must
-supply its invocation interface; no originating-repository script is required.
-Inputs refer to the adopting Git worktree root. Operations return structured results;
-JSON is the interchange representation. Operational errors must be explicit, not
+Inputs refer to this Git worktree root; apply [version prerequisites](versioning.md).
+Return structured JSON results. Operational errors must be explicit, not
 empty successful results. No operation automatically stages, commits, changes
 proposition definitions, or invents review judgments.
 

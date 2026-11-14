@@ -1,44 +1,17 @@
-# Identify decisions needing reconsideration
+# Decision reconsideration
 
-When a requirement acquires a new recorded version, identify every decision that
-explicitly Addresses it as needing reconsideration against the changed requirement.
-No additional Depends on assertion is necessary. This applies to every new
-requirement version, including Unknown resolution and wording corrections.
+Every new requirement version triggers reconsideration of every explicit Addresses
+source, including retired decisions, wording corrections, and Unknown resolutions.
+No Depends on assertion is required. Expose endpoint lifecycle status.
 
-Record the reconsideration outcome and the decision and requirement versions
-considered. An earlier review must not silently establish that the decision remains
-appropriate for the changed requirement. Without a recorded review basis, report
-the relationship as unassessed rather than assuming it has been reviewed.
+Retain reviewed decision/requirement versions and explicit appropriate/not-appropriate
+outcomes. Missing basis is unassessed; earlier reviews do not establish appropriateness
+against a changed version. An unchanged decision may be confirmed without editing it.
 
-Reconsideration may confirm the decision without changing its definition. A review
-trigger does not establish that the decision is invalid, that the requirement is
-satisfied, or that the decision must be replaced. Preserve earlier review bases and
-outcomes; completing one review must not silently clear other outstanding reviews.
+Preserve earlier bases/outcomes. Do not infer satisfaction, invalidity, replacement,
+transitive impact, or completion of other reviews. Changes to unrelated requirements
+do not trigger this edge. Retirement never silently excludes it. Whether retired
+reviews block combined governance remains unspecified.
 
-This concerns direct, explicit Addresses relationships, not inferred or transitive
-impact. Addresses retains its meaning of intended contribution to satisfying a
-requirement; it does not become a validity dependency. Include every such
-relationship and expose endpoint lifecycle status. Unknown: whether outstanding
-reviews of retired decisions should block a current-governance check remains a
-separate policy question; retirement must not silently exclude these relationships.
-
-## Acceptance cases
-
-- Given D addresses R and a review against R's current version, change R. Identify
-  D as needing reconsideration even without a Depends on relationship.
-- Separately resolve an Unknown and correct wording in R. Each new recorded
-  requirement version triggers reconsideration.
-- If several decisions address R, identify each one, including retired decisions,
-  with endpoint lifecycle status visible; do not infer the unresolved blocking policy.
-- Without a recorded review basis, report the Addresses relationship as unassessed.
-- Record that unchanged D remains appropriate against the new R version without
-  rewriting D or clearing other outstanding reviews. Retain the reviewed endpoint
-  versions, outcome, and earlier review history.
-- Changing an unrelated requirement does not trigger reconsideration of D.
-- Do not infer requirement satisfaction, decision invalidity, replacement, or
-  transitive review completion from either the trigger or a completed review.
-
-Apply the [review operations](../revision-tooling.md) and
-[typed review rules](../relation-aware-reviews.md). A clean dependency check does
-not establish that Addresses relationships have been reviewed. Retired-source
-governance blocking remains unspecified; reports must expose that limit.
+Use [assess](../revision-tooling.md) and [reports](../review-reporting.md).
+Dependency-only clean does not establish Addresses review completion.

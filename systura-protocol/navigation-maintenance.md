@@ -1,12 +1,15 @@
 # Navigation and index maintenance
 
-These operation contracts take an adopting Git worktree root and explicit change
-inputs. They do not require a particular script or language. Change, retire, restore,
+Operations take this Git worktree root and explicit change inputs. Change, retire, restore,
 and reindex preview by default: return a JSON changed-file list and unified diffs
 without modifying files. Require explicit apply authorization to write; recovery
 also requires explicit apply. No operation stages, commits, chooses
 replacement targets, or approves assessments. If exposed as commands, exit 0 for
 valid preview/apply and 2 for validation or operational errors.
+
+Derive repeated metadata and unchanged logical references from the authored change;
+do not require manual per-reference bookkeeping or exhaustive unrelated-definition
+reads to discover review needs. Reject unsupported affected syntax instead of guessing.
 
 ## Operations
 

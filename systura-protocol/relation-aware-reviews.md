@@ -1,62 +1,32 @@
-# Typed relationship reviews
+# Reviews
 
-Depends on reviews judge whether a source remains valid/applicable under its target.
-Addresses reviews judge whether a decision remains appropriate for a requirement.
-Use `valid`/`invalid` for Depends on and `appropriate`/`not-appropriate` for Addresses.
-Neither establishes requirement satisfaction. An adverse outcome does not automatically
-edit, replace, or retire a proposition.
+| Relation | Judgment | Outcomes |
+|---|---|---|
+| Depends on | Source validity/applicability under target | `valid`, `invalid` |
+| Addresses | Decision appropriateness for requirement | `appropriate`, `not-appropriate` |
 
-## Versions and review eligibility
+Neither proves satisfaction; adverse outcomes do not automatically edit, replace,
+or retire records. Addresses needs no Depends on assertion.
 
-Use authoritative Markdown definitions and [Git versions](versioning.md). Resolve
-historical paths through indexes at the referenced commit. Reject missing, ambiguous,
-non-commit, unreachable, or inconsistent references and incomplete history.
+Review each declared edge when either endpoint version changes, including wording
+corrections, Unknown resolution, and lifecycle changes. No basis means unassessed;
+changed bases require review. Include retired endpoints. Review of an unchanged
+source does not require a definition edit or clear other relationships' reviews.
 
-Both reviewed endpoints must be current committed versions without staged or working
-changes, and the source must currently declare the selected relationship. Retired
-endpoints are permitted; expose their status. No Depends on assertion is needed to
-review an Addresses relationship.
+1. Resolve current committed endpoints using [versions](versioning.md).
+2. Judge explicitly; record relation, both endpoint versions, outcome, and explanation
+   through [assess](revision-tooling.md). Pending endpoints cannot be assessed.
+3. Retain events under the [event schema/integrity rules](review-events.md), including
+   previous bases and outcomes. Commit new events separately for durability.
+4. Inspect [reports](review-reporting.md) for conflicts, pending evidence, outstanding
+   reviews, lifecycle, and removed relationships.
 
-## Identity and persistence
+Depends on permits downstream investigation paths, not inferred invalidity. Addresses
+reconsideration is direct, never transitive or a validity dependency. Outstanding
+reviews prevent unqualified downstream-currency claims. Related to alone asserts no
+validity dependence. [Reconsideration rules](evolution-requirements/decision-reconsideration.md)
+apply to every requirement version.
 
-Use one review stream per `(source ID, relation, target ID)`. Record both endpoint
-versions, an explicit outcome and explanation, and predecessor event IDs in the
-[event format](review-events.md). New events use schema 2; read schema 1 as dependency
-reviews without altering bytes or returned objects. Reject unsupported formats.
-
-Predecessor links order events. Multiple tips conflict until a new explicit review
-supersedes all observed tips in that stream. Retain predecessors. Neither timestamp
-order nor a review of a different relation resolves the conflict.
-
-Follow the [assess operation](revision-tooling.md) for validation, exclusive writer
-ownership, atomic non-overwriting publication, and concurrent-change rejection.
-Commit new events separately for durability. Never infer outcomes, automatically
-approve reviews, or modify/delete committed evidence. Validate byte retention across
-all HEAD ancestors, including merge parents.
-
-## Currency
-
-Read authored relationships and calculate the [report statuses](review-reporting.md).
-No review is unassessed; pending endpoint edits remain pending; changed endpoint
-versions require a new review. Matching adverse judgments remain adverse, not current
-support. Keep uncommitted evidence visibly non-durable.
-
-Every requirement version change triggers direct Addresses reconsideration, including
-wording corrections and Unknown resolution. Review may confirm an unchanged decision
-without editing its definition. Retain old bases/outcomes and do not clear other
-streams. See the [reconsideration cases](evolution-requirements/decision-reconsideration.md).
-
-Expose indirect affected paths for Depends on only. Do not convert Addresses into a
-validity dependency or infer transitive reconsideration. Report removed/retargeted
-relationships separately, preserving their typed identity and earlier evidence.
-
-## Scope
-
-Keep dependency checks explicitly scoped. Do not publish a combined governance-clean
-verdict while retired-source blocking is unspecified. Unknown: whether outstanding
-reviews of retired decisions block such a verdict. Their reviews remain visible.
-
-Stable-worktree and cooperating-writer limits apply. Discarded ancestry, reviewer
-authentication, undeclared relationships, normative-support tracking, and automatic
-evidence monitoring are outside these review operations. [Navigation maintenance](navigation-maintenance.md)
-is separate and must not perform semantic judgments.
+Dependency check is not governance approval. Retired-source blocking for a combined
+verdict is unspecified; keep those edges visible. Undeclared relationships, discarded
+history, authentication, and automatic evidence monitoring remain outside review scope.

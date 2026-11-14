@@ -1,62 +1,28 @@
 # Evidence attachments
 
-## Requirement
-
-Keep supporting evidence separate from governing proposition meaning. Changing an
-attachment alone must not create a proposition version or require attachment versions
-in dependency assessments. A proposition must state its meaning without requiring
-its evidence attachments to supply missing rules or required fields.
-
-## Authoring rules
-
-An attachment is a separate report, measurement, example, image, or other evidence
-artifact. It supplies supporting evidence only, not an obligation, choice,
+An attachment is a separate evidence artifact, not an obligation, choice,
 applicability condition, satisfaction criterion, assessment method, or dependency.
+Definitions must state governing meaning without attachments supplying missing fields.
 
-Store attachments outside canonical definition locations, for example
-`systura/<entity>/attachments/`. Link to them with ordinary Markdown links outside
-`## Relationships`. No special manifest or link syntax is required. Attachments do
-not receive Systura proposition IDs, version counters, or assessment endpoints merely
-because they are attached.
+Store attachments outside canonical definition locations, e.g.
+`systura/<entity>/attachments/`. Use ordinary Markdown links outside Relationships;
+no special manifest is required. Attachments receive no Systura IDs, versions, or
+assessment endpoints merely by being attached.
 
-Do not include attachment bytes, hashes, or modification times in proposition version
-identity. Adding, editing, or removing a separate attachment leaves the proposition
-version unchanged when its definition and index entry remain unchanged. Ordinary Git
-history is allowed; optional source-specific evidence citations are also allowed.
-Retain earlier evidence content according to the adopting repository's evidence policy.
+Exclude attachment bytes, hashes, and modification times from proposition versions.
+Attachment-only changes leave versions and dependency endpoints unchanged when the
+definition and index entry are unchanged. Git history and source-specific evidence
+citations are permitted; apply the repository's evidence-retention policy.
 
-## Definition changes still require versions
+Editing evidence text or links *inside a definition* is a definition change; apply
+[version rules](versioning.md). Normative supporting specifications supply governing
+rules and are not evidence attachments. Their automatic change tracking is unspecified;
+review changes explicitly rather than relabelling them as evidence.
 
-Changing an attachment link or evidence text inside a definition is a definition
-edit. The normal version rules apply, including every requirement-definition change
-and every Unknown resolution. There is no excluded evidence section within a
-proposition file. If evidence changes governing meaning, edit the definition and
-apply its version or replacement rule.
+Attachment changes neither renew nor automatically invalidate reviews. Contradictory
+new evidence may require an explicit adverse judgment even with unchanged endpoints.
+Append a [review event](revision-tooling.md); never modify or delete earlier committed
+review events. If meaning changes, edit the definition under revision/replacement rules.
 
-A normative supporting specification is not an evidence attachment. For example,
-the relationship grammar supplies authoring rules; it is not merely evidence for
-a decision. Do not relabel such files as attachments to avoid review. Automatic tracking of normative supporting-file effects is unspecified;
-review their changes explicitly.
-
-## Assessment and evidence
-
-Attachment changes do not automatically invalidate or renew dependency assessments.
-New evidence may nevertheless undermine a previous judgment. Record a new outcome
-and explanation when that occurs, even if both endpoint versions remain unchanged.
-Do not modify or delete the earlier immutable assessment.
-
-A matching-version report means that the recorded review refers to current
-proposition states. It does not prove that evidence is true, available, complete,
-or still sufficient. Review operations do not monitor attachment content. Missing or
-contradictory evidence requires reviewer judgment, not automatic replacement of the
-proposition or redirection of its dependencies.
-
-## Checks
-
-- Add, edit, or remove a separate attachment while keeping the definition/index fixed:
-  no proposition version or dependency endpoint changes.
-- Change the requirement or resolve an Unknown in the definition because of new
-  evidence: a new proposition version is required.
-- Reject the classification of a linked governing specification as evidence-only.
-- Record an adverse evidence judgment as a new assessment when appropriate; do not
-  infer continued validity solely from unchanged endpoint versions.
+Matching-version reviews do not prove evidence true, available, complete, or sufficient.
+Review operations do not monitor attachment content or choose replacements from it.

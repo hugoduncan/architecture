@@ -16,6 +16,12 @@ Unknown resolution combined with a material decision/quality change still requir
 replacement. Meaning-preserving corrections to decisions or qualities may retain IDs.
 Do not repurpose IDs for unrelated subjects.
 
+## Prerequisites
+
+Use an initialized Git worktree with HEAD and complete relevant history. Require
+UTF-8 regular-file definitions/indexes and a stable worktree for writes. Reject
+shallow/grafted history; ignore replacement objects. Do not discard cited states.
+
 ## State and version calculation
 
 At each commit, read all existing active and archived type indexes and definitions.
@@ -72,7 +78,7 @@ Preserve cited states in reachable history. Do not rewrite history to discard th
    Classify the change using the table.
 2. Edit the definition and update changed index metadata. For replacement, allocate
    an unused ID, archive the predecessor and its entry, and declare Replaces.
-3. Repair navigation while preserving intended targets. Redirect replacements only
+3. Apply [lifecycle rules](lifecycle.md) and repair navigation while preserving intended targets. Redirect replacements only
    after explicit review. Commit retirement and restoration as separate transitions.
 4. Generate and validate the [relationship index](relationships.md). Review required
    fields and meaning separately; structural validity does not establish currency.

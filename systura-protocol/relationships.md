@@ -43,26 +43,11 @@ not validity dependence or satisfaction. The [typed review specification](relati
 keeps the two review kinds separate. An Addresses
 declaration is not a completed review. The check operation remains dependency-only.
 
-## Versioned assessment references
+## Versioned reviews
 
-A Depends on assertion identifies a dependency, not a successful assessment.
-Keep exact-version citations and review outcomes outside the Relationships section.
-Identify each assessed endpoint as `<ID>@<commit-prefix>` and record an explicit
-outcome. Require a hexadecimal SHA prefix uniquely identifying a commit object;
-full SHAs are permitted. Resolve internally, then derive the historical path from
-the active/archived proposition indexes at that commit and verify the definition.
-Reject ambiguous, missing, non-commit, or inconsistent references; never substitute
-today's index or path. Split references at the final `@` if the ID contains one.
-
-When either endpoint changes, retain the old basis and review against the new
-versions. Missing assessment is unassessed; changed bases need review; an invalid
-outcome is not current support. Ordinary links still follow logical identity.
-Do not redirect version references on retirement, restoration, or renaming. If an
-abbreviation becomes ambiguous, lengthen it only from verified original-commit
-evidence. No fixed prefix length is guaranteed unique forever.
-The [review operations](revision-tooling.md) record immutable events and check
-currency from Git versions. Passing structural relationship validation alone does
-not establish that reviews occurred or that their judgments are sound.
+Relationship links identify logical targets, not reviewed versions. Keep exact-version
+citations and judgments outside Relationships. Use [version references](versioning.md)
+and [typed reviews](relation-aware-reviews.md); declarations never imply assessment.
 
 ## Derived index
 
@@ -83,13 +68,9 @@ consult the active/archived proposition indexes before making status-sensitive
 claims. Retirement/restoration requires updating Markdown links and proposition
 index paths, then regenerating this index. Edges keep their original IDs.
 
-An active source depending on a retired target requires applicability review;
-it is not automatically retired, invalid, or redirected to a replacement. Check
-both endpoints before using an assertion as current support. Structural validation
-does not establish that the governing propositions are mutually consistent.
-
-Renaming or moving a target requires updating incoming navigation links, including
-those in archived definitions; exact-version citations derive paths from history. Archives are not frozen snapshots; Git retains earlier text.
+An active source depending on a retired target requires applicability review, not
+automatic invalidation, retirement, or redirection. Follow [lifecycle rules](lifecycle.md)
+for path/title repair and preservation of historical targets.
 
 ## Generation, validation, and discovery
 
