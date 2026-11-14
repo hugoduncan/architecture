@@ -308,10 +308,10 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
 
 ## R8 — Eighth implementation review follow-ups
 
-- [ ] `systura/systura/navigation-maintenance.md` still carries SHA/event-era guidance that
+- [x] `systura/systura/navigation-maintenance.md` still carries SHA/event-era guidance that
       contradicts its own boundary section: "Changed source definitions nevertheless acquire
       new versions when committed; run the review checker afterwards and reassess" (non-material
       edits retain the revision; lifecycle allocates one) and "New review events are separate
       authored evidence". Rewrite for numbered revisions/pins (point to `status` for freshness).
-- [ ] `authoring.pin_proposal`/`revision_proposal` recompute `catalog.pending(head, index, working)`
+- [x] `authoring.pin_proposal`/`revision_proposal` recompute `catalog.pending(head, index, working)`
       inline instead of the R5 shared `capture.pending(catalogs)`; use the helper.

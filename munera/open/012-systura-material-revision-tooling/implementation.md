@@ -642,3 +642,14 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
 ## 2026-11-14 — Implementation review 8
 
 - Added 2 R8 steps; suite 221 OK (88s) at `ad278b8`.
+
+## 2026-11-14 — R8 review follow-ups
+
+- addressed 2 R8 review steps.
+- `navigation-maintenance.md`: SHA/event-era "acquire new versions … reassess" and "New review
+  events" prose replaced with numbered-revision/pin guidance (non-material keeps revision/pins,
+  retire/restore allocate; `status --all`, explicit `preview-pin`/`apply-pin`); post-apply checks
+  named (`systura_relationships.py check`, `systura_review.py validate`/`status --all`).
+- `authoring.pin_proposal`/`revision_proposal` use `capture.pending(catalogs)` (init keeps its
+  proposal-based pending).
+- Suite: `python3 -m unittest discover -s tests -p 'test_systura_*.py'` → 221 OK, 85s.

@@ -49,8 +49,10 @@ from validated typed assertions, not independently edited.
 Commands repair supported incoming navigation links, including from archived sources,
 and rebase outgoing links in moved definitions. Canonical `ID — Title` labels are
 updated; other labels are preserved. Version references and assessment JSON are not
-touched. Changed source definitions nevertheless acquire new versions when committed;
-run the review checker afterwards and reassess affected dependencies explicitly.
+touched. Non-material repairs keep each source's `Revision:` number and every pin;
+only retire/restore allocate a new revision. Afterwards run
+`python3 scripts/systura_review.py status --all` to see which pins are now stale, and
+re-pin only after an explicit review (`preview-pin`/`apply-pin`).
 
 ## Markdown boundary
 
@@ -100,7 +102,8 @@ do not blindly delete the journal or reset the worktree. Retain the journal unti
 recovery is complete. The lock coordinates this tool only, not arbitrary Git/editor
 operations. Empty directories left after moves are harmless.
 
-After applying, inspect `git diff`, run both structural and revision checks, and
+After applying, inspect `git diff`, run `systura_relationships.py check` and
+`systura_review.py validate`/`status --all`, and
 commit only with authorization. Commit retirement and restoration separately when
-both lifecycle states must remain inspectable. New review events are separate authored
-evidence, not automatically generated consequences of maintenance.
+both lifecycle states must remain inspectable. Pin advancement is separate authored
+review (`preview-pin`/`apply-pin`), never an automatic consequence of maintenance.

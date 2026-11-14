@@ -130,7 +130,7 @@ def pin_proposal(root, head, arguments, paths):
     request = publish.bound_request(root, head, operation, working.files, before, after,
                                     writes=(edge.path,), allocations=allocations,
                                     conflicts=known.entries)
-    pending = catalog.pending(catalogs["head"], catalogs["index"], selected)
+    pending = capture.pending(catalogs)
     return request, before, after, proposal, pending
 
 
@@ -233,7 +233,7 @@ def revision_proposal(root, head, arguments, paths):
                                     writes=(record.path,),
                                     allocations=[allocation(ident, retained, catalogs)],
                                     conflicts=known.entries)
-    pending = catalog.pending(catalogs["head"], catalogs["index"], catalogs["working"])
+    pending = capture.pending(catalogs)
     return request, before, after, proposal, pending
 
 
