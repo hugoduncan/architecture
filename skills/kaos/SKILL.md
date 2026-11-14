@@ -19,6 +19,9 @@ Read [method.md](method.md) for model semantics and analysis checks. Use
 [templates.md](templates.md) for output records and a small example. Consult
 [sources.md](sources.md) for the two requested references and source limits.
 These files define a practical workflow, not a new formal KAOS notation.
+Apply the [local completion policy](completion.md) to set the intended use, scope,
+critical concerns, evidence needs, and decision owner. Mark missing agreement
+explicitly; exploratory work need not wait for a separate approval exchange.
 
 ## Inputs and scope
 
@@ -102,6 +105,11 @@ Review coverage in both directions: every operation must serve a goal, and every
 selected leaf requirement must have an owner and a verification method. Review
 environmental expectations with their owners; assignment alone is not agreement.
 
+Apply the [reasoning challenges](reasoning-checks.md) to important refinements,
+operations, and expectations. Record concrete arguments, counterexamples, and
+unchecked obligations, not only trace links. These are informal ways to apply
+KAOS obligations; review selection and reporting are local policy.
+
 Return:
 
 - Scope, sources, glossary, domain properties, and open assumptions.
@@ -120,5 +128,8 @@ Split documents by logical section when they exceed 1,000 words.
 Call the result a **draft** while material goals, refinements, expectations,
 assignments, or conflicts remain unresolved. Distinguish checks performed from
 checks proposed. Never claim completeness, stakeholder approval, consistency,
-or formal proof without the corresponding evidence. End with the most important
-remaining decision and its effect on the model.
+or formal proof without the corresponding evidence. Use the local
+[completion records](review-records.md) to separate delivery, requirements
+verification, intent validation, and external agreement. State each material gap’s
+blocked conclusion, permitted work, and resolution path. Apply the bounded stopping
+rule in [completion.md](completion.md); end with the most important remaining decision.

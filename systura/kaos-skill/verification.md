@@ -7,6 +7,11 @@ KAOS skill and the local Systura protocol. It is not a runtime implementation
 test, independent requirements validation, paper-conformance assessment, or proof.
 The author also performed the checks; no independent reviewer is implied.
 
+The inspection and mechanical results below describe the initial self-model, before
+the skill changes. For the current change review, see
+[skill update review](attachments/skill-update-review.md). The original source
+digests are historical evidence, not assertions about the revised skill.
+
 ## Semantic inspection performed
 
 | Object / reference | Method and actual result | Limit |

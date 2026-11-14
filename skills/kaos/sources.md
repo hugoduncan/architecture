@@ -32,3 +32,17 @@ technique to KAOS or every later KAOS practice to the 1993 paper.
 For a source-critical or formal application, obtain authorized full-text copies
 and check the relevant definitions, refinement rules, and notation before
 claiming exact correspondence. State any remaining source limits in the report.
+
+## Method and local policy boundary
+
+The refinement, allocation, operationalization, and obstacle obligations are KAOS
+concepts as summarized in this skill. The concrete questions in
+[reasoning checks](reasoning-checks.md) are informal procedures to apply them;
+their exact form has not been checked against the full papers.
+
+The [completion policy](completion.md), [review records](review-records.md), and
+[skill evaluation](evaluation.md) are local engineering and assistant-workflow
+conventions. They do not extend KAOS semantics. Intended-use scoping, evidence
+reporting, and separate verification and validation are broader engineering practice,
+not distinctive KAOS constructs. No improvement in execution quality is claimed
+without comparative evidence.

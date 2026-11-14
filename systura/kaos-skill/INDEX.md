@@ -14,7 +14,9 @@ current instructions. It does not establish that an assistant always follows the
 - [Obstacles and conflicts](obstacles-and-conflicts.md): failure witnesses,
   possible responses, and unresolved decisions.
 - [Verification](verification.md): checks performed and remaining obligations.
-- [Source observation](attachments/source-snapshot.md): inspected source bytes
+- [Skill update review](attachments/skill-update-review.md): current change scope,
+  checks, and remaining evaluation needs.
+- [Source observation](attachments/source-snapshot.md): original inspected source bytes
   and source limits; evidence only.
 
 ## Systura propositions
@@ -49,7 +51,12 @@ current instructions; they are not evidence of an approved historical decision.
 D3 records the representation choice for this request. No stakeholder acceptance,
 formal proof, measured quality result, or reviewed Systura relationship is claimed.
 
-Proposition versions derive from the commit that introduces these definitions;
+R2, R8, R9, and R10 are revised for the requested skill improvements.
+They add a completion target, substantive reasoning checks, separate maturity
+statuses, and bounded stopping. Existing decisions remain unchanged; their
+appropriateness is not inferred from the requirement edits.
+
+Proposition versions derive from commits that change their states;
 resolve them with the Systura current operation rather than embedding a self-reference.
 No relationship review events have been recorded.
 The user’s existing skill and `AGENTS.md` edits are preserved. No task, runtime

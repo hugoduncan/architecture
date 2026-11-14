@@ -2,7 +2,8 @@
 
 These Markdown records are local conventions, not an official KAOS exchange
 format. Keep stable IDs when statements change. Link by ID, not just by title.
-Omit empty tables in small models, but report missing information explicitly.
+Omit empty tables in small models; report gaps explicitly.
+Add [completion and challenge records](review-records.md).
 
 ## Model header
 

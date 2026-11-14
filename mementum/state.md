@@ -20,6 +20,14 @@ agreement, independent refinement review, and representative execution checks ar
 open. Proposition versions derive from their introducing commit; no relationship
 review events are recorded. See its verification record before making evidence claims.
 
+The skill now separates [local completion policy](../skills/kaos/completion.md)
+from [informal KAOS reasoning checks](../skills/kaos/reasoning-checks.md).
+[Review records](../skills/kaos/review-records.md) capture independent statuses and
+material gap dispositions. A [five-case evaluation](../skills/kaos/evaluation.md)
+is specified but has not been run as an old/new comparison. R2/R8/R9/R10 have
+model revisions recorded with this change; no improvement or relationship-review
+result is implied.
+
 ## Skill vocabulary
 
 The six non-ISO skills now apply the local ISO 29148:2018 and DIS 42024

@@ -103,11 +103,20 @@ For conflicts, record the involved goals and a feasible boundary condition `B`
 under which `D ∧ B ∧ G1 ∧ ... ∧ Gn` is unsatisfiable. Do not confuse this with a
 mere preference for a cheaper design. Obtain approval for priorities and changes.
 
+## Applying the obligations
+
+Use [reasoning checks](reasoning-checks.md) for concrete refinement counterexamples,
+operation-contribution traces, and expectation-failure scenarios. Keep cross-cutting
+constraints and design choices distinct from refinement groups. These procedures
+are informal applications of the obligations above, not formal proof or new KAOS
+notation. Record scenarios and limits, not just a verdict.
+
 ## Review gate
 
 Check for orphan goals, undefined terms, hidden environmental dependencies,
 unsupported domain claims, unselected alternatives, circular refinements,
 unassigned leaves, missing operations, and absent verification links. Review
-high-impact obstacles before minor refinements. Stop expanding when the agreed
-scope has actionable leaves and visible remaining obligations, not when every
-conceivable failure has been listed.
+high-impact obstacles before minor refinements. Apply the separate
+[local completion policy](completion.md) for review selection, gap disposition,
+delivery status, and stopping conditions. That policy does not discharge unchecked
+KAOS obligations or establish stakeholder approval.

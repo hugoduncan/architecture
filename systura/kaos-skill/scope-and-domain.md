@@ -30,7 +30,11 @@ Primary instructions: [SKILL.md](../../skills/kaos/SKILL.md),
 [source limits](../../skills/kaos/sources.md), [method vocabulary](../../skills/kaos/terminology.md),
 and [shared vocabulary](../../skills/terminology.md). The
 [source observation](attachments/source-snapshot.md) records the inspected state.
-The user's request selects KAOS analysis and Systura storage. Existing code is
+The user's request selects KAOS analysis and Systura storage.
+The revised skill adds [local completion policy](../../skills/kaos/completion.md),
+[reasoning procedures](../../skills/kaos/reasoning-checks.md), and
+[review records](../../skills/kaos/review-records.md). These procedures do not extend
+KAOS semantics; their exact form is not attributed to the cited papers. Existing code is
 not used as authority for desired stakeholder behavior.
 
 Current observations concern the written instructions. Requirement statements
