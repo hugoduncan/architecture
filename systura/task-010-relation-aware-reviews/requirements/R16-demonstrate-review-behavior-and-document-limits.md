@@ -28,5 +28,5 @@ allocated to task 010, not a new general Systura protocol rule.
 
 ## Relationships
 
-- Depends on: [D16 — Provide Relation-aware Review Tooling](../../systura/decisions/D16-provide-relation-aware-review-tooling.md)
+- Depends on: [D16 — Provide Relation-aware Review Tooling](../../systura/decisions/archived/D16-provide-relation-aware-review-tooling.md)
 - Related to: [R10 — Identify Decisions Needing Reconsideration](../../systura/requirements/R10-identify-decisions-needing-reconsideration.md)

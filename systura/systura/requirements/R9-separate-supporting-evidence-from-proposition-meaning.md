@@ -34,8 +34,11 @@ changes and repeated dependency reviews when supporting material changes.
   evaluation meaning remains stated; required fields are not supplied by attachments.
 - Evidence contradicts a prior assessment. Record the new judgment explicitly; an
   unchanged version must not be presented as proof that the evidence remains valid.
-- Evidence leads to a changed requirement or Unknown resolution in its definition.
-  The normal new-version obligation still applies.
+- Evidence leads to a requirement edit or Unknown resolution in its definition.
+  Review materiality: changes to governing meaning require revision or replacement;
+  non-material wording or non-governing metadata completion may retain the revision.
+  Document adverse judgments even without a revision change; a separate assessment
+  event is not mandatory under the selected local-review design.
 - A file that supplies governing rules is not classified as an evidence attachment
   merely because it is linked from a proposition.
 

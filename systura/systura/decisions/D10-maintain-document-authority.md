@@ -51,11 +51,17 @@ Tools must validate structured dependency declarations and preserve authoritativ
 content rather than maintain competing copies.
 
 At selection, revision identity and persistence were open.
-[D12](D12-use-compact-git-version-references.md) now specifies
-Git-retained versions for requirement changes and Unknown resolution. Assessment
-storage and automated dependency review detection were supplied by D13.
-[D16](D16-provide-relation-aware-review-tooling.md) selects relation-aware reviews;
-task 010 implements its extensions. D14 supplies bounded navigation maintenance.
+[D21](D21-use-per-proposition-revision-numbers.md) now selects per-proposition
+revision numbers with historical states retained in Git, superseding D12.
+[D22](D22-use-revision-pinned-links-for-local-review.md) selects numbered
+target pins and local materiality-controlled review, superseding D16; D23 adds
+revision metadata and D24 selects pinned typed-link syntax. Existing assessment
+evidence remains retained, but D22 does not require a ledger for freshness detection.
+The dependency on retired D4 records the original grammar context; reconciliation
+with D24 must preserve document authority, not silently redirect historical meaning.
+The protocol and tools still implement D12/D16, including task 010 extensions;
+numbered revisions and legacy compatibility require separate implementation.
+D14 supplies bounded navigation maintenance.
 Selecting authority alone does not remove path/title/index coupling. Assess
 maintenance and retrieval performance before claiming improvements. Revisit this
 choice only with evidence that another authority model warrants its migration and
@@ -66,6 +72,6 @@ ongoing costs; a material change requires explicit replacement of this decision.
 - Addresses: [R7 — Minimize Mechanical Maintenance](../requirements/R7-minimize-mechanical-maintenance.md)
 - Depends on: [D2 — Use Separate File for each Proposition](D2-use-separate-file-for-each-item.md)
 - Depends on: [D3 — Use Markdown for Proposition Definitions](D3-use-markdown-for-proposition-definitions.md)
-- Depends on: [D4 — Author Typed Relationships in Definitions](D4-author-typed-relationships-in-definitions.md)
+- Depends on: [D4 — Author Typed Relationships in Definitions](archived/D4-author-typed-relationships-in-definitions.md)
 - Affects: [Q1 — LLM Context Usage](../qualities/Q1-llm-context-usage.md)
 - Affects: [Q2 — Maintenance Cost](../qualities/Q2-maintenance-cost.md)

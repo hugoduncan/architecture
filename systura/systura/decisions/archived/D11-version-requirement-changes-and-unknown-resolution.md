@@ -1,6 +1,6 @@
 # D11 Version Requirement Changes and Unknown Resolution
 
-Retired: replaced by [D12](../D12-use-compact-git-version-references.md).
+Retired: replaced by [D12](D12-use-compact-git-version-references.md).
 The reference encoding below is historical, not current policy.
 
 ## Subject

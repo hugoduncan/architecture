@@ -33,10 +33,15 @@ read only the edge index. Historical edges remain available; consumers must look
 up endpoint status before treating an assertion as current support. Python 3.10+
 is required for these commands. Context savings remain unmeasured.
 
+D24 replaces D4 with target revision pins. This implemented decision retains its
+D4 dependency pending parser compatibility review. The three-column logical-edge
+index does not contain pins and cannot alone determine freshness; use authoritative
+definitions in the selected design. No index schema migration is selected here.
+
 ## Relationships
 
 - Addresses: [R3 — Discover Incoming and Outgoing Relationships](../requirements/R3-discover-incoming-and-outgoing-relationships.md)
 - Addresses: [R4 — Preserve Relationship Integrity](../requirements/R4-preserve-relationship-integrity.md)
-- Depends on: [D4 — Author Typed Relationships in Definitions](D4-author-typed-relationships-in-definitions.md)
+- Depends on: [D4 — Author Typed Relationships in Definitions](archived/D4-author-typed-relationships-in-definitions.md)
 - Affects: [Q1 — LLM Context Usage](../qualities/Q1-llm-context-usage.md)
 - Affects: [Q2 — Maintenance Cost](../qualities/Q2-maintenance-cost.md)

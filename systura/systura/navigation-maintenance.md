@@ -1,5 +1,14 @@
 # Navigation and index maintenance
 
+## Implementation boundary
+
+This describes existing SHA-based tooling under D14 and retired D12/D16/D4.
+D21/D22/D24 select material revisions and target pins, not yet implemented. Future
+maintenance must preserve target numbers and logical identities, never update a pin
+as if a review occurred. Non-material navigation edits may retain source revision
+in the selected design. Current commands instead have every-edit SHA-version effects
+and do not allocate/validate numbered revisions or support pinned syntax.
+
 Use Python 3.10+ and Git on Unix (including macOS/Linux) from the worktree root. Commands preview by default, returning
 JSON changed-file lists and unified diffs. Inspect before applying; no command stages,
 commits, chooses replacement targets, or approves assessments.

@@ -107,16 +107,16 @@ can increase review work; no measured maintenance saving is claimed.
 Task 010 implements schema-2 writing/loading with schema-1 read compatibility,
 Addresses reviews, and separate reports, verified with real-Git acceptance fixtures.
 Dependency check remains scoped; no combined governance verdict is implemented.
-Commands, durability limits, and exit status are documented in [usage](../revision-tooling.md).
+Commands, durability limits, and exit status are documented in [usage](../../revision-tooling.md).
 
 ## Relationships
 
-- Replaces: [D13 — Provide Git-backed Assessment Tooling](archived/D13-provide-git-backed-assessment-tooling.md)
-- Addresses: [R6 — Detect Outdated Information](../requirements/R6-detect-outdated-information.md)
-- Addresses: [R7 — Minimize Mechanical Maintenance](../requirements/R7-minimize-mechanical-maintenance.md)
-- Addresses: [R8 — Keep References Compact](../requirements/R8-keep-references-compact.md)
-- Addresses: [R10 — Identify Decisions Needing Reconsideration](../requirements/R10-identify-decisions-needing-reconsideration.md)
+- Replaces: [D13 — Provide Git-backed Assessment Tooling](D13-provide-git-backed-assessment-tooling.md)
+- Addresses: [R6 — Detect Outdated Information](../../requirements/R6-detect-outdated-information.md)
+- Addresses: [R7 — Minimize Mechanical Maintenance](../../requirements/R7-minimize-mechanical-maintenance.md)
+- Addresses: [R8 — Keep References Compact](../../requirements/R8-keep-references-compact.md)
+- Addresses: [R10 — Identify Decisions Needing Reconsideration](../../requirements/R10-identify-decisions-needing-reconsideration.md)
 - Depends on: [D12 — Use Compact Git Version References](D12-use-compact-git-version-references.md)
-- Depends on: [D10 — Maintain Document Authority](D10-maintain-document-authority.md)
-- Affects: [Q1 — LLM Context Usage](../qualities/Q1-llm-context-usage.md)
-- Affects: [Q2 — Maintenance Cost](../qualities/Q2-maintenance-cost.md)
+- Depends on: [D10 — Maintain Document Authority](../D10-maintain-document-authority.md)
+- Affects: [Q1 — LLM Context Usage](../../qualities/Q1-llm-context-usage.md)
+- Affects: [Q2 — Maintenance Cost](../../qualities/Q2-maintenance-cost.md)

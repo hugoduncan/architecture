@@ -9,6 +9,24 @@
 
 Keep execution history and verification evidence in Munera, not this bootloader.
 
+### Material revisions and local review — model only
+
+The user selected per-proposition `Revision: N` and target-pinned Depends on/Addresses
+links. D21 identifies materially unchanged meaning, not exact bytes; Git retains exact
+states. D22 makes mismatches trigger local review: update the pin without cascading
+unless the source materially changes. Matching pins mean freshness, not approval;
+source edits still require outgoing review. Lifecycle transitions always revise.
+D23 adds metadata; D24 replaces D4's grammar. D4/D8/D12/D16 are archived; D21–D23
+were refined in place as uncommitted choices. No mandatory new assessment ledger.
+
+Protocol/tools, actual assertion formats, and legacy event bytes remain unchanged.
+No auto-pinning, bulk numbering, or numeric-SHA reinterpretation. Open: allocation,
+material conflicts, publication, migration, and reports. D5/D10/D14 retain explicit
+old dependencies pending reconciliation. Task-010 scope is preserved. Start at the
+[development index](../systura/INDEX.md) and
+[revision guide](../systura/systura/working-with-versions.md). The user authorized committing
+these model changes; protocol/tool implementation remains separate work.
+
 ## KAOS view and authoritative model
 
 [Systura model](../systura/kaos-skill/INDEX.md) remains authoritative. The

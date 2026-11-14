@@ -41,8 +41,9 @@ expensive. Automate repeated bookkeeping, not the judgment that makes it correct
 - When a reference may need to change to a replacement, require an explicit semantic
   choice. A mechanical operation must not treat every old reference as a reference
   to the replacement or mark pending dependency reviews as successful.
-- Record a successful reassessment without rewriting unchanged proposition content
-  or manually propagating identical review metadata into multiple records.
+- Record a successful reassessment by updating the source relationship basis without
+  changing otherwise unchanged governing content or its material revision. Do not
+  propagate identical review metadata or stale its incoming links solely for that edit.
 - Compare equally correct candidate implementations using Q2's time, authored edits,
   generated changes, validation failures, and repair iterations. Report unsuccessful
   runs as failures. Qualitative design estimates are not measured cost savings.

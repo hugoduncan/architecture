@@ -1,67 +1,81 @@
 # Proposition relationships
 
+## Selected design and implementation boundary
+
+[D24](systura/decisions/D24-pin-reviewable-relationship-target-revisions.md) replaces
+D4's unversioned link grammar; [D22](systura/decisions/D22-use-revision-pinned-links-for-local-review.md)
+selects local review with materiality-controlled propagation. The protocol, current
+model assertions, parser, and tools still use the legacy unversioned grammar and
+SHA-based assessment events. The following pin syntax is selected design, not
+accepted input for the existing commands. No bulk pin/number migration is performed.
+
 ## Authoring
 
-Definitions are the source of truth. An optional `## Relationships` section
-contains blank lines and one assertion per line, using this exact form:
+Definitions are authoritative. Use one `## Relationships` section with blank lines
+and one typed assertion per line; it ends at the next level-one or level-two heading.
+Keep explanations outside it. Code-fenced examples do not declare relationships.
+For Depends on and Addresses, pin the target material revision:
 
 ```markdown
-## Relationships
-
-- Addresses: [R2 — Sip Decision and Requirement Details](../requirements/R2-sip-proposition-details.md)
+- Addresses: [R6@2 — Detect Outdated Information](../requirements/R6-detect-outdated-information.md)
 ```
 
-Use a literal em dash between the target ID and its current title. Paths are
-relative to the source definition; use plain file paths without spaces,
-parentheses, query strings, or fragments. The link must resolve to the indexed
-definition of that ID and its title must match. These are logical-target navigation
-links, not citations of assessed versions. Do not add commit SHAs to this grammar. Put explanations outside this
-section, for example under `## Rationale`. The section ends at the next level-one
-or level-two heading. Only one Relationships section is allowed per definition.
-Code-fenced examples outside the section do not assert relationships.
+For Affects, Replaces, and Related to, retain unpinned logical targets:
+
+```markdown
+- Related to: [R6 — Detect Outdated Information](../requirements/R6-detect-outdated-information.md)
+```
+
+Use a literal em dash and matching current indexed title. Paths are plain relative
+paths to the current active/archived definition, without spaces, parentheses, query
+strings, or fragments. The title/path navigate by logical ID, not to a historical
+snapshot. The pin identifies its historical material basis; a newer current target
+is a review need, not an invalid logical link. Parse pins at the final `@`; the
+number is positive decimal without leading zeroes. Missing reviewable pins are
+unassessed/incomplete, not implicitly current. Malformed pins, unknown IDs, unavailable
+revisions, or materially conflicting identities cannot yield verified freshness.
 
 | Label | Index value | Meaning |
 |---|---|---|
-| Addresses | addresses | A decision is intended to help satisfy a requirement; not evidence of satisfaction |
-| Affects | affects | A proposition has implications for a quality; not necessarily an improvement |
-| Depends on | depends-on | Applicability or validity depends on the target proposition |
-| Replaces | replaces | The source supersedes the target; does not itself move or retire either record |
-| Related to | related-to | A connection is asserted without a stronger meaning |
+| Addresses | addresses | Intended contribution to a requirement; target-pinned, not satisfaction |
+| Depends on | depends-on | Validity/applicability depends on target; target-pinned |
+| Affects | affects | Implications for a quality; not necessarily improvement |
+| Replaces | replaces | Supersedes target; does not itself retire it or redirect links |
+| Related to | related-to | Connection without stronger semantics |
 
-All relationships are directed from the containing proposition to the linked
-proposition. Do not add inverse assertions merely to supply backlinks. `Related
-to` is discoverable from either endpoint without storing a reverse edge. Repeating
-the same source/relation/target triple is an error; distinct relations between
-the same endpoints are allowed. No inverse or transitive edges are inferred.
+The containing definition is the source. Record one assertion per source/relation/
+logical-target triple; different pins do not create distinct edges. Distinct relation
+types remain separate. Do not author inverse backlinks or infer undeclared edges.
+Addresses requires no Depends on assertion and is not a validity dependency.
 
-Addresses also identifies decisions needing reconsideration when the requirement
-changes; no Depends on assertion is needed. Its meaning remains intended contribution,
-not validity dependence or satisfaction. The [relation-aware review design](systura/decisions/D16-provide-relation-aware-review-tooling.md)
-keeps the two review kinds separate. Current commands implement both; an Addresses
-declaration is not a completed review. The check command remains dependency-only.
+## Local review and propagation
 
-## Versioned assessment references
+Compare the pinned target revision with its current marker. A mismatch requires
+local source review. An affirmative reconciliation updates the pin; the reviewer
+retains the source revision if its meaning is unchanged. A material source change
+advances its revision or requires replacement under D21, making incoming links need
+review in turn. Basis-only edits do not automatically cascade. Do not update a pin
+for unresolved/adverse judgments; retain the outstanding basis and explanatory prose.
 
-A Depends on assertion identifies a dependency, not a successful assessment.
-Keep exact-version citations and review outcomes outside the Relationships section.
-Identify each assessed endpoint as `<ID>@<commit-prefix>` and record an explicit
-outcome. Require a hexadecimal SHA prefix uniquely identifying a commit object;
-full SHAs are permitted. Resolve internally, then derive the historical path from
-the active/archived proposition indexes at that commit and verify the definition.
-Reject ambiguous, missing, non-commit, or inconsistent references; never substitute
-today's index or path. Split references at the final `@` if the ID contains one.
+Review outgoing relationships when the source changes, even if target pins match.
+New adverse evidence can also require judgment without a version mismatch. Freshness
+is not proof of source review, approval, validity, satisfaction, or governance.
+Possible downstream paths aid investigation, not transitive staleness inference.
+Include retired endpoints; retired-source governance blocking remains unresolved.
 
-When either endpoint changes, retain the old basis and review against the new
-versions. Missing assessment is unassessed; changed bases need review; an invalid
-outcome is not current support. Ordinary links still follow logical identity.
-Do not redirect version references on retirement, restoration, or renaming. If an
-abbreviation becomes ambiguous, lengthen it only from verified original-commit
-evidence. No fixed prefix length is guaranteed unique forever.
-Separate revision/assessment tooling records immutable review events and checks
-currency from Git versions. Passing this structural relationship checker alone does
-not establish that reviews occurred or that their judgments are sound.
+No separate assessment ledger is required for detecting stale pins. Git retains exact
+basis updates, including multiple exact documents within one material revision.
+For exact historical content, expose retained occurrences or request commit provenance;
+`ID@N` alone is not a unique snapshot. Preserve existing legacy assessment bytes and
+meanings. Migration, pin publication, reporting contracts, and legacy interpretation
+remain open. Never infer numbered identities from numeric SHA-prefix characters.
 
-## Derived index
+Navigation maintenance preserves pins and logical targets when repairing titles/paths.
+Reindexing must not fill absent pins or advance stale ones. A logical-edge index alone
+does not contain enough information for freshness: read definitions or a specified
+derived pin view. No new mandatory TSV schema is adopted here.
+
+## Existing logical-edge index
 
 `systura/relationships-index.tsv` is generated, never independently edited.
 It contains three literal-tab-separated columns, no header:
@@ -89,7 +103,7 @@ Renaming or moving a target requires updating incoming navigation links, includi
 those in archived definitions; exact-version citations derive paths from history. Stable IDs preserve identity but do not eliminate this
 maintenance cost. Archives are not frozen snapshots; Git retains earlier text.
 
-## Commands
+## Existing commands — unversioned grammar only
 
 From the repository root, using Python 3.10 or later (standard library only):
 

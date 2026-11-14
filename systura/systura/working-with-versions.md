@@ -1,130 +1,80 @@
-# Proposition versions and historical references
+# Material revisions and local review
 
-A logical proposition ID names a continuing requirement, decision, or quality.
-A version identifies one retained state, not merely the logical ID.
+## Selected design — not implemented
 
-## Choose revision or replacement
+[D21](decisions/D21-use-per-proposition-revision-numbers.md) selects per-proposition
+material revision numbers, [D22](decisions/D22-use-revision-pinned-links-for-local-review.md)
+local review, [D23](decisions/D23-require-proposition-fields-and-revision-metadata.md)
+the metadata field, and [D24](decisions/D24-pin-reviewable-relationship-target-revisions.md)
+pinned relationship syntax. The protocol and [existing commands](revision-tooling.md)
+still use SHA versions, unversioned links, and separate assessment events. Do not
+bulk-number definitions, insert operational pins, or reinterpret legacy references yet.
 
-| Change | Logical identity | Required action |
-|---|---|---|
-| Any continuing requirement-definition content change, including wording, rationale, relationships, or satisfaction criteria | Retain ID | Record new version |
-| Resolve any Unknown in any proposition type or field | Retain ID | Record new version |
-| Material change to an established decision choice, scope, or applicability | New ID | Retire predecessor; record Replaces |
-| Material change to a quality characteristic or assessment meaning | New ID | Retire predecessor; record Replaces |
-| Introduce a different requirement as a replacement | New ID | Retire predecessor; record Replaces |
-| Retire or restore the same proposition | Retain ID | Record distinct lifecycle version |
-| Unchanged read or separately recorded reassessment | Retain ID | No definition version change |
+## Classify changes through review
 
-Unknown resolution combined with a material decision/quality change still requires
-replacement. Do not repurpose IDs for unrelated subjects. Meaning-preserving
-corrections to decisions or qualities may retain logical IDs.
+| Change | Selected action |
+|---|---|
+| Material change to a continuing requirement | Retain logical ID, advance revision |
+| Completion of an Unknown governing value | Material revision, unless replacement rules apply |
+| Material established decision choice/scope/applicability or quality meaning change | New logical ID, Replaces, retire predecessor |
+| Different requirement replacing an earlier one | New logical ID, Replaces, retire predecessor |
+| Non-material wording, metadata, navigation, or reconciled target-pin update | May retain revision after review |
+| Retirement or restoration | Distinct new lifecycle revision, even for restored identical text |
+| Unchanged read, ancestry-only rewrite, attachment-only edit | No automatic material revision |
 
-## Version identity
+Review changes to relationships and Unknowns, not just wording. Do not disguise changed
+meaning as metadata. Retain logical identity for completing an initially Unknown choice;
+material change to an established choice still requires replacement. Restoration does
+not automatically retire replacements. Review source changes' outgoing relationships
+even when every target pin matches. Tooling cannot prove materiality judgment occurred.
 
-Author references as `<ID>@<commit-prefix>`, splitting at the final `@`. The suffix
-is a hexadecimal full SHA or an abbreviation unique among repository Git objects,
-identifying a commit object itself. No fixed seven-character length is required.
-Resolve internally to a full SHA; reject missing, ambiguous, or non-commit objects.
-Do not accept branch/tag names or revision expressions instead of SHA prefixes.
-References are repository-local; specify the repository when outside that context.
+## Store and allocate
 
-Derive the historical path from the proposition indexes at the resolved commit.
-Do not require authored paths or titles. The commit must contain that definition
-change; unrelated commits do not revise unchanged propositions. No TSV column,
-mandatory version field, or sequential counter is introduced. Never write a commit's
-own SHA into the file being committed.
+Use `Revision: N` below `# ID Title`, blank-line-separated, with positive decimal N
+and no leading zeroes. New propositions start at 1; cite `ID@N`. Tooling allocates
+successive numbers following the reviewer's decision, not on every edit/read/reindex.
+Gaps are harmless. Never reuse a number for materially different meaning. Consider
+retained allocations; the current definition selects currency, not the highest number.
 
-An abbreviation may become ambiguous as the repository grows. Lengthen it only using
-verified evidence of the original commit; otherwise report unresolved identity.
-Full SHAs remain permitted. Cached paths are conveniences, never authoritative.
+A material revision may contain multiple exact document states and review-basis edits.
+Git retains those states; no separate snapshot store or authoritative ledger is needed.
+An exact-content or historical-basis lookup must expose retained occurrences or request
+Git provenance rather than silently choose one. Exact citations derive paths from
+historical indexes. Required history must remain reachable; stable numbers cannot
+recover discarded states after squashing. Missing history fails explicitly.
 
-Preserve cited states in reachable Git history. Uncommitted edits are pending
-versions, not durable assessment bases. Record each distinct state intended for
-review before relying on it; a commit of only the final state cannot preserve an
-intermediate Unknown resolution. History rewrites must not destroy cited states.
+## Review local mismatches
 
-## Record a change
+Suppose D4 revision 5 declares Addresses R6@2, and R6 advances to 3:
 
-1. Locate the ID in the active or archived indexes. Inspect its current definition
-   and prior version. Classify the change using the table; do not equate new version
-   with new logical ID.
-2. Edit the authoritative Markdown. Update its index entry only where metadata or
-   location changed. For replacement, allocate an unused repository-wide ID, archive
-   the predecessor and its index entry, and author Replaces in the new definition.
-3. Repair ordinary navigation links when paths/titles change. Preserve historical
-   citations unchanged. Review each reference before redirecting it to a replacement.
-   Commit retirement and restoration separately even when restored text is identical.
-4. Run `python3 scripts/systura_relationships.py build`, then `check`. Review required
-   fields and meaning separately: this checker does not validate versions or currency.
-5. Inspect and stage the intended definitions, indexes, link repairs, and generated
-   output. Commit that coherent state. Respect repository commit authorization;
-   without authorization, leave the change explicitly pending rather than claiming
-   a recorded version.
-6. Capture the version after committing. From the repository root, substituting the
-   actual path and ID:
+- Tooling flags that direct pin mismatch, not every incoming link to D4.
+- Review D4 against R6@3. If still suitable without material change, update its pin
+  and retain D4 revision 5. Propagation stops; Git records the exact edit.
+- If D4 materially changes, revise or replace it under the identity rules. Incoming
+  links then need review or explicit replacement handling. Review D4's outgoing edges.
+- If unresolved or adverse, retain the outstanding basis and document the issue in
+  ordinary review prose. Do not copy 3 into the link to manufacture freshness.
 
-```sh
-path='systura/example/requirements/R-example.md'
-sha=$(git log -1 --format=%H -- "$path")
-git cat-file -e "${sha}^{commit}"
-git show "${sha}:${path}"
-prefix=$(git rev-parse --short "$sha")
-printf '%s@%s\n' 'R-example' "$prefix"
-```
+Depends on asks validity/applicability; Addresses asks appropriateness, not satisfaction.
+Both pin targets. Related to, Affects, and Replaces remain logical-ID links without
+these review semantics. Missing pins are unassessed. Invalid/missing identities and
+pending edits cannot support durable freshness claims. Matching pins are only fresh,
+not approved: independent source changes or adverse evidence still require review.
 
-Verify the first-line identity and inspect `git show --format=fuller --name-status
-"$sha"`. Last-touch lookup is not semantic approval; inspect parents for unusual
-merge histories. Uncommitted differences remain pending.
+Possible dependency paths aid investigation; only material intermediate changes
+propagate staleness further. Addresses is not transitive. Retired endpoints stay visible;
+combined retired-source governance blocking remains unresolved. Cycles do not justify
+automatic approval or guarantee review termination.
 
-## Retrieve historical versions
+## History and open implementation work
 
-For a retained reference:
+Basic detection needs pins and target revisions, not a new both-endpoint review-event
+schema or supersession ledger. Optional evidence/explanations can document judgments;
+retain existing immutable assessment events as legacy evidence, never rewrite them.
 
-1. Parse the logical ID and hexadecimal suffix. Require exactly one matching Git
-   object and verify its type is commit. Resolve its full SHA. Never guess from
-   an ambiguous prefix, peel a tag, or substitute HEAD.
-2. Read all existing `systura/<type>-index.tsv` and
-   `systura/archived/<type>-index.tsv` files **at that commit**, for requirements,
-   decisions, and qualities. Require exactly one ID-field match across them.
-3. Derive the path from that row and retrieve it with
-   `git show "${resolved_sha}:${derived_path}"`. Verify the definition's first-line
-   ID/title and indexed type/entity/archive location. Missing or inconsistent data
-   is an error, not permission to fall back to today's indexes or rename heuristics.
-
-Retirement, restoration, and renaming do not require path edits to version references.
-Retired files remain editable records; Git supplies exact historical states.
-
-## Review affected dependencies
-
-After regeneration, query incoming edges, substituting the changed ID:
-
-```sh
-awk -F '\t' '$3 == "R-example"' systura/relationships-index.tsv
-```
-
-Review Depends on sources and downstream paths, including old edges removed or
-retargeted. Addresses triggers separate [reconsideration](decisions/D16-provide-relation-aware-review-tooling.md), not validity dependence.
-Check endpoint active/retired status before claiming current support.
-
-An assessment must identify the dependency, both endpoint versions, and an explicit
-outcome. Keep that record outside the Relationships assertion section and outside
-the definitions it assesses, avoiding review-only version churn. Storage is
-provided by immutable JSON events through the [assessment commands](revision-tooling.md);
-do not invent an implicit assessment. Missing evidence is unassessed. Changed bases need review;
-invalid outcomes are not current support. An old assessment stays historical.
-
-Reassess against committed states; retain previous bases and outcomes. Reviewing
-an unchanged source against a new target does not itself revise the source, clear
-other reviews, redirect targets, or prove the downstream chain valid. Expose affected
-paths without declaring every dependent false. New evidence may require review
-without itself choosing a replacement.
-
-## Implementation boundary
-
-Document authority and this Git procedure are adopted. Use the
-[revision and assessment commands](revision-tooling.md) for compact resolution,
-current-version lookup, pending-state checks, durable evidence, and currency reports.
-The experimental ledger is not adopted. [Maintenance commands](navigation-maintenance.md)
-automate bounded navigation/index repairs. Attachment-only changes are excluded; see [attachment rules](attachments.md).
-Normative-support tracking and semantic validation remain separate work. Structural
-relationship checks alone do not validate assessment currency.
+Unknown: allocation/recording transaction, concurrent collision resolution, exact
+pin-update publication and pending-state integration, initial numbering, legacy
+interpretation/migration, and reporting format. Numeric SHA prefixes overlap numbered
+syntax. Multiple non-material exact states are not themselves identity collisions;
+material disagreement needs review. No standalone Systura review workflow, new runtime
+behavior, or measured maintenance reduction is implemented by this model change.

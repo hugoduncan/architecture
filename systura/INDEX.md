@@ -37,64 +37,89 @@ its protocol counterpart is maintained separately. The
 [relationship index](relationships-index.tsv) contains source ID, relation, and
 target ID. [D1](systura/decisions/D1-use-TSV-for-index-files.md) and
 [D2](systura/decisions/D2-use-separate-file-for-each-item.md) describe storage,
-[D12](systura/decisions/D12-use-compact-git-version-references.md)
-describes lifecycle and mandatory versions for requirement changes and Unknown
-resolution with compact Git references, replacing retired D11, and
-[D8](systura/decisions/D8-require-minimum-proposition-fields.md) records all required
-fields. See the [glossary](systura/glossary.md) for core terms.
+[D21](systura/decisions/D21-use-per-proposition-revision-numbers.md) selects revision
+identity and lifecycle rules, and
+[D23](systura/decisions/D23-require-proposition-fields-and-revision-metadata.md)
+selects required fields with revision metadata. See the [glossary](systura/glossary.md).
 
 This describes recorded development information, not guaranteed capture of every
 concern, semantic relevance, or consistent decisions across sessions. Assessment
 methods are defined; benefits remain unmeasured unless evidence states otherwise.
 
-## Evolution under evaluation
+## Selected material revisions and local review — not yet implemented
 
-[R10](systura/requirements/R10-identify-decisions-needing-reconsideration.md)
-requires reconsideration of every explicit Addresses relationship after a new
-requirement version, retaining reviewed endpoint versions and outcomes. No Depends
-on assertion is needed. Task 010 implements these reviews and their direct reports;
-whether retired decisions' reviews block a current-governance check remains open.
+[R18](systura/requirements/R18-preserve-revision-identity-across-history-rewrites.md)
+requires identity and review currency to survive ancestry-only rewrites. The user
+selected human-readable per-proposition sequence numbers rather than opaque IDs.
+
+- **D21 replaces D12:** `Revision: N` identifies materially unchanged proposition
+  meaning, not byte-identical content. Review decides materiality; wording, navigation,
+  and reconciled target-basis edits may retain the number. Git retains exact states.
+  Lifecycle transitions always revise; established material replacement rules remain.
+- **[D22](systura/decisions/D22-use-revision-pinned-links-for-local-review.md)
+  replaces D16:** compare relationship target pins with current target numbers. Review
+  locally; only material source changes propagate. No mandatory separate ledger for
+  freshness detection. Matching pins are not approval or evidence of source review.
+- **D23 replaces D8:** retain substantive fields and add revision metadata.
+- **[D24](systura/decisions/D24-pin-reviewable-relationship-target-revisions.md)
+  replaces D4:** pin Depends on and Addresses targets, e.g. `R6@2`; retain unpinned
+  Affects, Replaces, and Related to. Reindex/maintenance must not manufacture bases.
+
+D4, D8, D12, and D16 are retired in the model. D21–D23 were uncommitted design work
+and are refined in place, not treated as implemented intermediate releases. Existing
+protocol/tools still use unversioned links, every-edit SHA versions, and review events.
+No definitions, links, or assessment events have been migrated; even these new model
+records retain the existing operational format until migration is selected. The model
+must not silently supply missing meaning to the independent protocol.
+
+Open: recording/allocation and pin-publication transactions, concurrent material-revision
+collision resolution, initial numbering, legacy compatibility, detailed reports, and
+implementation/acceptance work. Numeric SHA prefixes overlap numbered syntax. Non-material
+exact states can share a revision; exact audit retrieval needs occurrence/provenance,
+not an arbitrary representative. Required history must remain retained in Git.
+D5/D10's original D4 dependencies and D14's D12 dependency remain explicit pending
+reconciliation of parser/maintenance and authority contracts, not automatic redirection.
+
+Read the [revision design guide](systura/working-with-versions.md) for the selected
+behavior and the separately labelled [existing commands](systura/revision-tooling.md)
+for current implementation. No new runtime verification or maintenance saving is claimed.
+
+## Continuing requirements and existing implementation
 
 [R6](systura/requirements/R6-detect-outdated-information.md) requires detectable
 outdated information and dependency reassessment needs.
 [R7](systura/requirements/R7-minimize-mechanical-maintenance.md) requires eliminating
-manual repeated bookkeeping. The current design does not yet meet these requirements.
-The [evaluation](systura/evolution-evaluation.md) compares current rules, new IDs,
-revision-aware documents, and an authoritative data graph. It recommends a
-revision-aware prototype, not an adopted replacement of D6–D8.
+manual repeated bookkeeping. [R8](systura/requirements/R8-keep-references-compact.md)
+requires compact, unambiguous references without redundant metadata.
+[R10](systura/requirements/R10-identify-decisions-needing-reconsideration.md)
+requires direct reconsideration of every explicit Addresses edge after a new
+material requirement revision. Non-material wording/basis edits may retain the
+revision; resolving an Unknown governing value is material. Source changes also
+require outgoing relationship review, which matching target pins cannot prove. No full satisfaction claim is made.
 
-The [revision prototype results](systura/revision-prototype.md) distinguish current
-navigation from revision-pinned assessment references and compare both authority
-forms. [D10](systura/decisions/D10-maintain-document-authority.md) now selects
-maintaining document authority, with derived graphs and navigation views. Production
-dependency machinery implements retired D13; D16 selects its successor. D12 preserves the obligation for Git-retained versions for
-requirement changes and Unknown resolution while preserving continuing logical IDs.
-
-Follow the [Git version procedure](systura/working-with-versions.md) to classify
-changes, record reviewable states, retrieve historical content, and inspect affected
-dependencies. The procedure does not adopt the prototype ledger or imply automatic
-currency validation.
-
-[R8](systura/requirements/R8-keep-references-compact.md) requires compact references
-without redundant metadata. D12 selects `<ID>@<commit-prefix>`, resolved to a full
-SHA internally, with paths derived from indexes at that commit. Missing or ambiguous
-references fail explicitly; full SHAs remain permitted. Commands supply resolution and typed reviews.
-
-[D16](systura/decisions/D16-provide-relation-aware-review-tooling.md) replaces D13
-with relation-aware review streams and distinct dependency-validity and requirement-
-appropriateness judgments. It preserves first-parent versions and immutable history;
-schema-1 events remain dependency reviews without rewriting. Schema-2 and Addresses
-support are implemented with real-Git tests. The [commands](systura/revision-tooling.md)
-provide a separate relation-aware report; check remains dependency-only and
-retired-source governance blocking policy remains open.
+Task 010 implements retired D16's typed streams, schema-2 events, and separate
+relation-aware reports over SHA versions. Its R11–R16/D17–D20 records retain that
+earlier scope and historical references; they are not silently rewritten to specify
+D22. Schema-1 events remain dependency reviews without rewriting. Dependency check
+is not governance approval; retired-source governance blocking remains open.
 
 [D14](systura/decisions/D14-automate-navigation-and-index-maintenance.md) provides
-[preview-first maintenance](systura/navigation-maintenance.md) for definition titles,
-paths, lifecycle, and derived indexes. Supported navigation repairs preserve targets
-and historical evidence; no automatic semantic redirects or reassessments occur.
+[preview-first maintenance](systura/navigation-maintenance.md) for titles, paths,
+lifecycle, and derived indexes. Supported repairs preserve targets and historical
+evidence; no automatic semantic redirects or reassessments occur. Current maintenance
+does not allocate numbered revisions.
 
 [R9](systura/requirements/R9-separate-supporting-evidence-from-proposition-meaning.md)
-requires separation of evidence and governing meaning.
-[D15](systura/decisions/D15-treat-attachments-as-unversioned-supporting-evidence.md)
-selects [evidence-only attachments](systura/attachments.md), excluded from proposition
-versions. Definition edits still follow version rules; new evidence can require review.
+and [D15](systura/decisions/D15-treat-attachments-as-unversioned-supporting-evidence.md)
+retain [evidence-only attachments](systura/attachments.md), excluded from proposition
+versions. Definition edits need materiality review; new evidence can require review
+without a target-number mismatch.
+
+## Earlier evaluation evidence
+
+The [evaluation](systura/evolution-evaluation.md) compares the earlier identity rules,
+new IDs, revision-aware documents, and graph authority. The
+[prototype results](systura/revision-prototype.md) compare document and graph forms.
+[D10](systura/decisions/D10-maintain-document-authority.md) retains document authority
+with derived graphs and navigation. These historical experiments do not establish
+production support for D21/D22 or adopt their experimental ledger/snapshot mechanism.

@@ -10,7 +10,11 @@ published discovery index.
 Relationship discovery must reflect authoritative definitions. Invalid links,
 duplicate assertions, and stale derived output must be detectable. Retirement
 and restoration must preserve relationships by ID while allowing status-sensitive
-interpretation through proposition indexes.
+interpretation through proposition indexes. Selected reviewable links also retain
+their explicit target revision basis. Navigation/index maintenance must not silently
+advance that basis or turn an absent pin into an apparent completed review. A stale
+known pin differs from an invalid logical target; the discovery index alone need
+not carry review bases or establish freshness.
 
 ## Rationale/source
 

@@ -2,63 +2,59 @@
 
 ## Subject
 
-Review of decisions after changes to requirements they explicitly address.
+Local decision review after material changes to requirements explicitly addressed.
 
 ## Required outcome or constraint
 
-When a requirement acquires a new recorded version, identify every decision that
-explicitly Addresses it as needing reconsideration against the changed requirement.
-No additional Depends on assertion is necessary. This applies to every new
-requirement version, including Unknown resolution and wording corrections.
+When a requirement advances its material revision, identify each Addresses
+relationship still based on an earlier revision as needing reconsideration. No
+additional Depends on assertion is necessary. Requirement changes are reviewed for
+materiality; wording corrections and non-material metadata completion need not
+advance the revision. Unknown resolution that supplies governing meaning is material.
+Ancestry-only rewrites do not trigger reconsideration.
 
-Record the reconsideration outcome and the decision and requirement versions
-considered. An earlier review must not silently establish that the decision remains
-appropriate for the changed requirement. Without a recorded review basis, report
-the relationship as unassessed rather than assuming it has been reviewed.
+The decision review determines whether the decision remains appropriate. Confirmation
+may update its target basis while retaining its own revision. Only material changes
+to the decision propagate through its incoming links, using revision or replacement
+rules as applicable. An unresolved or adverse review must not be disguised by updating
+the pin. A missing basis is unassessed; matching revision numbers establish freshness,
+not approval, requirement satisfaction, or completed semantic review.
 
-Reconsideration may confirm the decision without changing its definition. A review
-trigger does not establish that the decision is invalid, that the requirement is
-satisfied, or that the decision must be replaced. Preserve earlier review bases and
-outcomes; completing one review must not silently clear other outstanding reviews.
+Review a changed decision's outgoing relationships even when target pins match.
+Retain prior bases and exact edits in Git; separate review events are not mandatory.
+Optional review explanations may record reasoning. Do not silently clear other links,
+infer transitive Addresses effects, or redirect references to replacement decisions.
 
-This concerns direct, explicit Addresses relationships, not inferred or transitive
-impact. Addresses retains its meaning of intended contribution to satisfying a
-requirement; it does not become a validity dependency. Include every such
-relationship and expose endpoint lifecycle status. Unknown: whether outstanding
-reviews of retired decisions should block a current-governance check remains a
-separate policy question; retirement must not silently exclude these relationships.
+Include retired endpoints and show lifecycle. Unknown: whether outstanding retired-
+source reviews should block a combined governance verdict; freshness alone supplies
+no such verdict. Addresses remains intended contribution, not validity dependence.
 
 ## Rationale/source
 
-The user selected every explicit Addresses relationship as a reconsideration trigger.
-A decision may remain compatible with its dependencies while no longer being
-appropriate for the requirement it was intended to address. Depends on assessment
-alone does not expose this different review need. The trigger is automatic; the
-judgment remains explicit.
+The user selected every explicit Addresses edge for direct reconsideration, then
+selected local materiality judgment to stop bookkeeping-only propagation. The target
+pin identifies the reconciled basis without requiring a separate assessment ledger.
 
 ## Satisfaction criterion
 
-- Given D addresses R and a review against R's current version, change R. Identify
-  D as needing reconsideration even without a Depends on relationship.
-- Separately resolve an Unknown and correct wording in R. Each new recorded
-  requirement version triggers reconsideration.
-- If several decisions address R, identify each one, including retired decisions,
-  with endpoint lifecycle status visible; do not infer the unresolved blocking policy.
-- Without a recorded review basis, report the Addresses relationship as unassessed.
-- Record that unchanged D remains appropriate against the new R version without
-  rewriting D or clearing other outstanding reviews. Retain the reviewed endpoint
-  versions, outcome, and earlier review history.
-- Changing an unrelated requirement does not trigger reconsideration of D.
-- Do not infer requirement satisfaction, decision invalidity, replacement, or
-  transitive review completion from either the trigger or a completed review.
+- Given D addresses R@2, materially revise R to 3. Flag that edge without requiring
+  a Depends on relationship; include all such decisions and their lifecycle status.
+- Confirm unchanged D against R@3. Update the pin without advancing D's revision or
+  making incoming links to D stale. Retain the exact basis update in Git.
+- If D materially changes, apply revision/replacement rules and expose incoming
+  review needs. Do not infer invalidity or satisfaction from that trigger.
+- Correct non-material wording in R: permit retaining its revision after review.
+  Separately resolve a governing Unknown: advance R and flag old Addresses bases.
+- Leave unresolved/adverse reviews visible; do not update pins as if reconciled.
+  Missing pins are unassessed, and matching pins do not prove source review occurred.
+- Changes to unrelated requirements do not trigger this decision's reconsideration.
 
 ## Implementation boundary
 
-The [review commands](../revision-tooling.md) implement D16's relation-aware design,
-including Addresses judgments and direct reconsideration reports. A clean dependency
-check still does not establish that Addresses relationships have been reviewed.
-Task 010 records bounded acceptance evidence, not universal satisfaction or semantic
-truth; retired-source governance blocking remains unresolved.
+D21/D22 select material revisions and pinned-link freshness. The protocol and
+[existing commands](../revision-tooling.md) still implement retired D16's SHA-based,
+both-endpoint review-event design, including every-edit triggers. Task 010 records
+that earlier scope, not evidence that the new design is implemented.
 
 ## Relationships
 

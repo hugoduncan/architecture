@@ -57,6 +57,6 @@ does not validate these type-specific fields. No approval workflow is introduced
 
 ## Relationships
 
-- Addresses: [R0 — Record System Develepmont as First Class Entities](../requirements/R0-record-system-develepmont-as-first-class-entities.md)
-- Affects: [Q1 — LLM Context Usage](../qualities/Q1-llm-context-usage.md)
-- Affects: [Q2 — Maintenance Cost](../qualities/Q2-maintenance-cost.md)
+- Addresses: [R0 — Record System Develepmont as First Class Entities](../../requirements/R0-record-system-develepmont-as-first-class-entities.md)
+- Affects: [Q1 — LLM Context Usage](../../qualities/Q1-llm-context-usage.md)
+- Affects: [Q2 — Maintenance Cost](../../qualities/Q2-maintenance-cost.md)

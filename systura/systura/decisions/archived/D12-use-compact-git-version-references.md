@@ -105,17 +105,17 @@ its implemented Git resolution and dependency assessments while selecting separa
 Addresses reviews implemented by task 010. Version identity is unchanged. No
 full R6/R7/R8 satisfaction or measured cost reduction is claimed. Current relationship
 link grammar remains unchanged, so navigation metadata duplication remains a gap.
-See the self-description's [Git version procedure](../working-with-versions.md).
+See the self-description's [Git version procedure](../../working-with-versions.md).
 
 ## Relationships
 
-- Replaces: [D11 — Version Requirement Changes and Unknown Resolution](archived/D11-version-requirement-changes-and-unknown-resolution.md)
-- Addresses: [R8 — Keep References Compact](../requirements/R8-keep-references-compact.md)
-- Addresses: [R6 — Detect Outdated Information](../requirements/R6-detect-outdated-information.md)
-- Addresses: [R7 — Minimize Mechanical Maintenance](../requirements/R7-minimize-mechanical-maintenance.md)
-- Addresses: [R1 — Relevant Propositions are Discoverable](../requirements/R1-relevant-propositions-are-discoverable.md)
-- Addresses: [R4 — Preserve Relationship Integrity](../requirements/R4-preserve-relationship-integrity.md)
-- Depends on: [D2 — Use Separate File for each Proposition](D2-use-separate-file-for-each-item.md)
-- Depends on: [D6 — Preserve Repository-wide Proposition Identity](D6-preserve-repository-wide-proposition-identity.md)
-- Depends on: [D10 — Maintain Document Authority](D10-maintain-document-authority.md)
-- Affects: [Q2 — Maintenance Cost](../qualities/Q2-maintenance-cost.md)
+- Replaces: [D11 — Version Requirement Changes and Unknown Resolution](D11-version-requirement-changes-and-unknown-resolution.md)
+- Addresses: [R8 — Keep References Compact](../../requirements/R8-keep-references-compact.md)
+- Addresses: [R6 — Detect Outdated Information](../../requirements/R6-detect-outdated-information.md)
+- Addresses: [R7 — Minimize Mechanical Maintenance](../../requirements/R7-minimize-mechanical-maintenance.md)
+- Addresses: [R1 — Relevant Propositions are Discoverable](../../requirements/R1-relevant-propositions-are-discoverable.md)
+- Addresses: [R4 — Preserve Relationship Integrity](../../requirements/R4-preserve-relationship-integrity.md)
+- Depends on: [D2 — Use Separate File for each Proposition](../D2-use-separate-file-for-each-item.md)
+- Depends on: [D6 — Preserve Repository-wide Proposition Identity](../D6-preserve-repository-wide-proposition-identity.md)
+- Depends on: [D10 — Maintain Document Authority](../D10-maintain-document-authority.md)
+- Affects: [Q2 — Maintenance Cost](../../qualities/Q2-maintenance-cost.md)

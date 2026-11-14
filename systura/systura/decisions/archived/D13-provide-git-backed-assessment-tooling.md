@@ -1,6 +1,6 @@
 # D13 Provide Git-backed Assessment Tooling
 
-Retired: replaced by [D16](../D16-provide-relation-aware-review-tooling.md).
+Retired: replaced by [D16](D16-provide-relation-aware-review-tooling.md).
 This records the historical dependency-only design. D16 selects the relation-aware
 successor implemented by task 010; existing schema-1 evidence remains unchanged.
 
@@ -77,7 +77,7 @@ measured maintenance savings. See [tooling usage](../../revision-tooling.md).
 - Addresses: [R6 — Detect Outdated Information](../../requirements/R6-detect-outdated-information.md)
 - Addresses: [R7 — Minimize Mechanical Maintenance](../../requirements/R7-minimize-mechanical-maintenance.md)
 - Addresses: [R8 — Keep References Compact](../../requirements/R8-keep-references-compact.md)
-- Depends on: [D12 — Use Compact Git Version References](../D12-use-compact-git-version-references.md)
+- Depends on: [D12 — Use Compact Git Version References](D12-use-compact-git-version-references.md)
 - Depends on: [D10 — Maintain Document Authority](../D10-maintain-document-authority.md)
 - Affects: [Q1 — LLM Context Usage](../../qualities/Q1-llm-context-usage.md)
 - Affects: [Q2 — Maintenance Cost](../../qualities/Q2-maintenance-cost.md)

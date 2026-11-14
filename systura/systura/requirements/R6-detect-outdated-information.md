@@ -2,57 +2,63 @@
 
 ## Subject
 
-Currency of recorded Systura information and assessments of its dependencies.
+Currency of declared dependency bases and review-controlled propagation of material changes.
 
 ## Required outcome or constraint
 
-Readers must be able to distinguish superseded information from current records
-and identify dependent records that need reassessment after recorded information
-changes. Every substantive change must have a distinguishable information state,
-including resolution of an Unknown and changes to established requirements,
-choices, applicability, or assessment methods. This does not prescribe whether
-logical proposition IDs change.
+Readers must distinguish superseded material revisions from current propositions
+and identify direct dependencies whose recorded target basis differs from the
+current target revision. A missing basis is unassessed, not current. Invalid or
+unavailable identities must not be reported as fresh. Detect lifecycle changes,
+including restoration of identical text, without silently redirecting replacements.
 
-For each declared dependency, retain which states of the source and target were
-assessed together. Missing assessment is unassessed, not current. A changed
-endpoint, changed dependency, retirement, replacement, or restoration must not
-silently inherit a previous assessment. Record reassessment outcomes, including
-continued validity without rewriting an otherwise unchanged dependent proposition.
+Review determines whether the source changes materially. Confirming a source
+against a new target may update its recorded basis without advancing the source
+revision; incoming links to that unchanged source must not become stale solely
+because its basis was updated. If review materially revises the source, its incoming
+dependencies require review in turn. A different logical replacement needs explicit
+relationship handling, not automatic redirection.
 
-Expose the affected dependency paths so readers can investigate indirect effects.
-A dependency awaiting reassessment prevents an unqualified claim of currency for
-its downstream dependency chain. It does not automatically make every dependent
-false or require changing its content. Ordinary Related to links do not imply
-validity dependencies.
+Material changes include governing obligations, applicability, choices, and assessment
+meaning. Review Unknown resolution and wording edits for materiality rather than
+requiring every edit to propagate. Source changes require review of outgoing
+relationships even when their target revisions match; that obligation cannot be
+proved by target-version comparison alone. Preserve prior exact edits and bases in Git.
 
-The guarantee concerns declared dependencies and recorded changes, not missing
-relationships or unobserved changes in the outside world. Current assessment means
-reviewed against identified information states, not proven true or satisfied.
+Expose direct stale bases and, where useful, possible downstream investigation paths.
+Paths do not imply automatic transitive staleness or invalidity. Matching bases mean
+freshness only: they do not prove review completion, semantic validity, or satisfaction.
+Unresolved/adverse judgments must remain visible, not be cleared by mechanical updates.
+No separate both-endpoint assessment-event store is required for basic detection.
+
+This concerns declared dependencies and recorded changes, not undeclared relationships,
+automatic evidence monitoring, or unobserved outside changes. Related to is not a
+validity dependency. Ancestry-only rewrites do not change material revision identity.
 
 ## Rationale/source
 
-The user requested a requirement for determining when information is outdated,
-rather than choosing identity-preservation rules arbitrarily. Unknown resolution
-can invalidate an earlier assumption just as a changed established value can.
-Stable references alone do not establish continuing validity.
+The user requested detection of outdated information, then selected revision-pinned
+links with local review deciding whether consequences are material enough to propagate.
+Bookkeeping updates should not create review cascades by themselves.
 
 ## Satisfaction criterion
 
-Use hypothetical records B depending on A and C depending on B:
+Given B depends on A and C depends on B:
 
-- Record an assessment of B against A. Resolve an Unknown in A, then separately
-  test changing an established obligation. In both cases, identify B as needing
-  reassessment and expose the path to C; the old assessment remains inspectable.
-- Without a recorded assessment, report B as unassessed. An unchanged ID or a
-  passing structural check must not report it as current.
-- Reassess B against the new A state as still valid. Clear that direct review need
-  without requiring B's meaning to change; retain the assessment basis and outcome.
-  Do not silently clear other outstanding dependency reviews.
-- Change B's meaning or its dependency target. Its previous assessment cannot
-  establish currency for the changed source or dependency.
-- Retire, replace, and restore A in separate cases. Preserve historical targets
-  and detect the changed lifecycle state, including restoration of identical text.
-- Change an unrelated record. Do not flag B solely because the repository changed.
+- Materially revise A. Identify B's old target basis as stale, not C's link to B
+  automatically. An investigation path to C is not a claim that C is already stale.
+- Confirm unchanged B against the new A revision and update its basis. Keep B's
+  revision and C's freshness unchanged; retain the exact edit in Git.
+- Separately change B materially during review. Advance its revision or replace it
+  under the identity rules, and expose the consequences for C without guessing a redirect.
+- Correct wording without changing meaning: reviewer may retain the revision. Resolve
+  an Unknown governing obligation: classify as material and expose direct review needs.
+- Edit B independently. Review outgoing relationships even if target pins still match;
+  do not claim mechanical target checks prove that source review occurred.
+- Missing, invalid, pending, or unavailable bases cannot yield unqualified freshness.
+  An unresolved/adverse review must not be cleared by merely copying a target number.
+- Retire, replace, and restore A separately. Detect lifecycle revisions, preserve old
+  bases, and require explicit replacement choice. Unrelated edits do not stale B.
 
 ## Relationships
 

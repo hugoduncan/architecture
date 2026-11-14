@@ -9,7 +9,7 @@ interface implementing D16 and demonstrating the task requirements below.
 
 ## Governing context and ownership
 
-[D16](../../../systura/systura/decisions/D16-provide-relation-aware-review-tooling.md)
+[D16](../../../systura/systura/decisions/archived/D16-provide-relation-aware-review-tooling.md)
 (`D16@d493bf3`) selects typed streams, schema-2 events, and separate judgments;
 [R10](../../../systura/systura/requirements/R10-identify-decisions-needing-reconsideration.md)
 requires reconsideration for every Addresses edge. D12's Git version policy and

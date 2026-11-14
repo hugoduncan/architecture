@@ -40,4 +40,4 @@ These are task-010 implementation choices, not claims of implemented behavior.
 - Addresses: [R12 — Preserve Immutable Review History](../requirements/R12-preserve-immutable-review-history.md)
 - Addresses: [R13 — Detect Relation-specific Review Needs](../requirements/R13-detect-relation-specific-review-needs.md)
 - Addresses: [R15 — Preserve Existing Tooling Contracts](../requirements/R15-preserve-existing-tooling-contracts.md)
-- Depends on: [D16 — Provide Relation-aware Review Tooling](../../systura/decisions/D16-provide-relation-aware-review-tooling.md)
+- Depends on: [D16 — Provide Relation-aware Review Tooling](../../systura/decisions/archived/D16-provide-relation-aware-review-tooling.md)

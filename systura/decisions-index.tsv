@@ -1,19 +1,19 @@
 D1	systura	Use TSV for index files	systura/systura/decisions/D1-use-TSV-for-index-files.md
 D10	systura	Maintain Document Authority	systura/systura/decisions/D10-maintain-document-authority.md
-D12	systura	Use Compact Git Version References	systura/systura/decisions/D12-use-compact-git-version-references.md
 D14	systura	Automate Navigation and Index Maintenance	systura/systura/decisions/D14-automate-navigation-and-index-maintenance.md
 D15	systura	Treat Attachments as Unversioned Supporting Evidence	systura/systura/decisions/D15-treat-attachments-as-unversioned-supporting-evidence.md
-D16	systura	Provide Relation-aware Review Tooling	systura/systura/decisions/D16-provide-relation-aware-review-tooling.md
 D17	task-010-relation-aware-reviews	Normalize Typed Streams Without Migrating Events	systura/task-010-relation-aware-reviews/decisions/D17-normalize-typed-streams-without-migrating-events.md
 D18	task-010-relation-aware-reviews	Extend Assess With Explicit Relation Selection	systura/task-010-relation-aware-reviews/decisions/D18-extend-assess-with-explicit-relation-selection.md
 D19	task-010-relation-aware-reviews	Separate Review Report From Dependency Check	systura/task-010-relation-aware-reviews/decisions/D19-separate-review-report-from-dependency-check.md
 D2	systura	Use Separate File for each Proposition	systura/systura/decisions/D2-use-separate-file-for-each-item.md
 D20	task-010-relation-aware-reviews	Verify With Real Git Acceptance Fixtures	systura/task-010-relation-aware-reviews/decisions/D20-verify-with-real-git-acceptance-fixtures.md
+D21	systura	Use Per-proposition Revision Numbers	systura/systura/decisions/D21-use-per-proposition-revision-numbers.md
+D22	systura	Use Revision-pinned Links for Local Review	systura/systura/decisions/D22-use-revision-pinned-links-for-local-review.md
+D23	systura	Require Proposition Fields and Revision Metadata	systura/systura/decisions/D23-require-proposition-fields-and-revision-metadata.md
+D24	systura	Pin Reviewable Relationship Target Revisions	systura/systura/decisions/D24-pin-reviewable-relationship-target-revisions.md
 D3	systura	Use Markdown for Proposition Definitions	systura/systura/decisions/D3-use-markdown-for-proposition-definitions.md
-D4	systura	Author Typed Relationships in Definitions	systura/systura/decisions/D4-author-typed-relationships-in-definitions.md
 D5	systura	Generate Relationship Index from Definitions	systura/systura/decisions/D5-generate-relationship-index-from-definitions.md
 D6	systura	Preserve Repository-wide Proposition Identity	systura/systura/decisions/D6-preserve-repository-wide-proposition-identity.md
-D8	systura	Require Minimum Proposition Fields	systura/systura/decisions/D8-require-minimum-proposition-fields.md
 D9	systura	Keep Protocol and Development Description Independent	systura/systura/decisions/D9-keep-protocol-and-development-description-independent.md
 KAOS-D1	kaos-skill	Use Explicit Goal Groups and Single-agent Leaves	systura/kaos-skill/decisions/KAOS-D1-use-explicit-goal-groups-and-single-agent-leaves.md
 KAOS-D2	kaos-skill	Keep Unresolved Models Explicitly Draft	systura/kaos-skill/decisions/KAOS-D2-keep-unresolved-models-explicitly-draft.md

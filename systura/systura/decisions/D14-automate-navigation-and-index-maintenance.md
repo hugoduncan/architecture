@@ -61,6 +61,14 @@ Git commands, or assessment writers. Interrupted operations require inspection.
 Mechanical link edits create new definition versions, potentially requiring review;
 the tool does not disguise that cost or certify meaning-preserving changes.
 
+D21/D22 now select material revisions and pinned-link local review; D24 changes
+relationship syntax. Selected behavior permits non-material navigation/basis edits
+to retain source revision, unlike the every-edit SHA version behavior above. Future
+maintenance must preserve pins, never advance them as mechanical title/path repair. This decision's dependency on
+retired D12 records its implemented version contract; applicability to the new
+record-revision operation requires explicit review, not automatic redirection.
+Current maintenance does not allocate revision numbers.
+
 No automatic hook is installed. Unsupported syntax and out-of-repository references
 still require human attention. Complete R7 satisfaction and measured maintenance
 savings are not claimed. See [maintenance usage](../navigation-maintenance.md).
@@ -70,5 +78,5 @@ savings are not claimed. See [maintenance usage](../navigation-maintenance.md).
 - Addresses: [R7 — Minimize Mechanical Maintenance](../requirements/R7-minimize-mechanical-maintenance.md)
 - Addresses: [R4 — Preserve Relationship Integrity](../requirements/R4-preserve-relationship-integrity.md)
 - Depends on: [D10 — Maintain Document Authority](D10-maintain-document-authority.md)
-- Depends on: [D12 — Use Compact Git Version References](D12-use-compact-git-version-references.md)
+- Depends on: [D12 — Use Compact Git Version References](archived/D12-use-compact-git-version-references.md)
 - Affects: [Q2 — Maintenance Cost](../qualities/Q2-maintenance-cost.md)

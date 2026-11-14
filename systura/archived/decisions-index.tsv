@@ -1,3 +1,7 @@
 D11	systura	Version Requirement Changes and Unknown Resolution	systura/systura/decisions/archived/D11-version-requirement-changes-and-unknown-resolution.md
+D12	systura	Use Compact Git Version References	systura/systura/decisions/archived/D12-use-compact-git-version-references.md
 D13	systura	Provide Git-backed Assessment Tooling	systura/systura/decisions/archived/D13-provide-git-backed-assessment-tooling.md
+D16	systura	Provide Relation-aware Review Tooling	systura/systura/decisions/archived/D16-provide-relation-aware-review-tooling.md
+D4	systura	Author Typed Relationships in Definitions	systura/systura/decisions/archived/D4-author-typed-relationships-in-definitions.md
 D7	systura	Retain Retired Propositions and Replace Material Changes	systura/systura/decisions/archived/D7-retain-retired-propositions-and-replace-material-changes.md
+D8	systura	Require Minimum Proposition Fields	systura/systura/decisions/archived/D8-require-minimum-proposition-fields.md
