@@ -1,5 +1,7 @@
 # D23 Require Proposition Fields and Revision Metadata
 
+Revision: 1
+
 ## Subject
 
 The minimum content and identity convention of proposition definitions.
@@ -62,14 +64,20 @@ a separately authored ledger while separating revision identity from Git commits
 ## Consequences
 
 This replaces D8 while preserving its substantive type-specific fields. Existing
-records still need internal adoption of revision metadata; no bulk numbering or
-claim of record conformance is made here. The protocol specifies this format; Python
-tools still implement D8/D12/D16. No backward compatibility or general migration
+definitions now carry initial revision-1 metadata as a pending current-state baseline,
+not historical renumbering. Reviewable links remain explicitly unassessed until targets
+are committed and pins reviewed/published. Python tools still implement D8/D12/D16. No backward compatibility or general migration
 path is required for this repository's internal use. Explicit unknowns expose
 incompleteness but
 do not resolve it. Additional headings and explanations increase record size.
 Field presence alone does not establish content quality; the relationship checker
 does not validate these type-specific fields. No approval workflow is introduced.
+
+## Baseline review status
+
+Initial numbered baseline, not historical renumbering. Links are unassessed without
+pins pending committed targets. See [review findings](../../baseline-adoption/INDEX.md).
+No approval or current support is inferred, including for archived assertions.
 
 ## Relationships
 

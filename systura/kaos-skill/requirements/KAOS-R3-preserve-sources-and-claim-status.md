@@ -1,5 +1,7 @@
 # KAOS-R3 Preserve Sources and Claim Status
 
+Revision: 1
+
 ## Status and allocation
 
 Draft interpretation of the current skill; not stakeholder-approved. KAOS requirement; software leaf assigned to A1.

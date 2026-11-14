@@ -1,5 +1,7 @@
 # KAOS-D1 Use Explicit Goal Groups and Single-agent Leaves
 
+Revision: 1
+
 ## Status
 
 Recorded current instruction or local representation choice, as stated below. No claim of stakeholder acceptance or assessed appropriateness.
@@ -23,6 +25,12 @@ The current skill prescribes explicit goal groups, capability-based allocation, 
 ## Consequences
 
 Expected: clearer reasoning and allocation. Cost: refinement and capability review. Prose arguments do not establish formal proof or runtime enforcement.
+
+## Baseline review status
+
+Initial numbered baseline, not historical renumbering. Links are unassessed without
+pins pending committed targets. See [review findings](../../baseline-adoption/INDEX.md).
+No approval or current support is inferred, including for archived assertions.
 
 ## Relationships
 

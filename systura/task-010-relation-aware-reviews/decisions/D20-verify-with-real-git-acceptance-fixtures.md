@@ -1,5 +1,7 @@
 # D20 Verify With Real Git Acceptance Fixtures
 
+Revision: 1
+
 ## Subject
 
 Task validation and evidence ownership.
@@ -33,6 +35,12 @@ The critical risks are historical identity, relation confusion, and durable evid
 Tests cost more than mocked unit tests and require Git availability. They establish bounded behavior, not semantic truth or measured maintenance benefit.
 
 These are task-010 implementation choices, not claims of implemented behavior.
+
+## Baseline review status
+
+Initial numbered baseline, not historical renumbering. Links are unassessed without
+pins pending committed targets. See [review findings](../../baseline-adoption/INDEX.md).
+No approval or current support is inferred, including for archived assertions.
 
 ## Relationships
 

@@ -1,5 +1,7 @@
 # R12 Preserve Immutable Review History
 
+Revision: 1
+
 ## Subject
 
 Persistence and compatibility of mixed-schema review history.
@@ -14,7 +16,8 @@ and unchanged retention across all HEAD ancestors including merge parents.
 
 ## Rationale/source
 
-Task 010 operationalizes the selected D16 design (`D16@d493bf3`) for R10,
+Task 010 operationalizes the selected D16 design (D16 at Git commit `d493bf33810c2a7fa7dbdfccc39491dcdc1e5e0a`;
+this predates numbered revisions) for R10,
 without changing its governing semantics. This is an implementation obligation
 allocated to task 010, not a new general Systura protocol rule.
 
@@ -26,6 +29,12 @@ allocated to task 010, not a new general Systura protocol rule.
 - Rewritten/deleted committed events and merge-dropped evidence fail closed.
 - Interrupted publication cannot overwrite a prior event; contention fails safely.
 - Reading, reporting, and recording do not migrate old events or stage/commit anything.
+
+## Baseline review status
+
+Initial numbered baseline, not historical renumbering. Links are unassessed without
+pins pending committed targets. See [review findings](../../baseline-adoption/INDEX.md).
+No approval or current support is inferred, including for archived assertions.
 
 ## Relationships
 

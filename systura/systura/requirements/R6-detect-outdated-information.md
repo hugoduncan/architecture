@@ -1,5 +1,7 @@
 # R6 Detect Outdated Information
 
+Revision: 1
+
 ## Subject
 
 Currency of declared dependency bases and review-controlled propagation of material changes.

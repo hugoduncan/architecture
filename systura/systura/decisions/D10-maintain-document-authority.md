@@ -1,5 +1,7 @@
 # D10 Maintain Document Authority
 
+Revision: 1
+
 ## Subject
 
 Authority for Systura proposition content and declared relationships as dependency
@@ -67,6 +69,12 @@ Selecting authority alone does not remove path/title/index coupling. Assess
 maintenance and retrieval performance before claiming improvements. Revisit this
 choice only with evidence that another authority model warrants its migration and
 ongoing costs; a material change requires explicit replacement of this decision.
+
+## Baseline review status
+
+Initial numbered baseline, not historical renumbering. Links are unassessed without
+pins pending committed targets. See [review findings](../../baseline-adoption/INDEX.md).
+No approval or current support is inferred, including for archived assertions.
 
 ## Relationships
 

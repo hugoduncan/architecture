@@ -1,5 +1,7 @@
 # R14 Report Without Implied Governance Approval
 
+Revision: 1
+
 ## Subject
 
 Reporting boundaries and treatment of unresolved lifecycle policy.
@@ -14,7 +16,8 @@ verdict or silently exclude retired sources. Make evidence durability explicit.
 
 ## Rationale/source
 
-Task 010 operationalizes the selected D16 design (`D16@d493bf3`) for R10,
+Task 010 operationalizes the selected D16 design (D16 at Git commit `d493bf33810c2a7fa7dbdfccc39491dcdc1e5e0a`;
+this predates numbered revisions) for R10,
 without changing its governing semantics. This is an implementation obligation
 allocated to task 010, not a new general Systura protocol rule.
 
@@ -26,6 +29,12 @@ allocated to task 010, not a new general Systura protocol rule.
 - A working-tree review addition is visibly non-durable even if its endpoints match.
 - Retired-source needs remain visible without deciding whether they block governance.
 - A dependency-only success is labelled as such and cannot be mistaken for R10 satisfaction.
+
+## Baseline review status
+
+Initial numbered baseline, not historical renumbering. Links are unassessed without
+pins pending committed targets. See [review findings](../../baseline-adoption/INDEX.md).
+No approval or current support is inferred, including for archived assertions.
 
 ## Relationships
 

@@ -7,9 +7,11 @@ material revision numbers, [D22](decisions/D22-use-revision-pinned-links-for-loc
 local review, [D23](decisions/D23-require-proposition-fields-and-revision-metadata.md)
 the metadata field, and [D24](decisions/D24-pin-reviewable-relationship-target-revisions.md)
 pinned relationship syntax. The independent protocol now specifies these operations.
-[Existing commands](revision-tooling.md) and stored records still use SHA versions,
-unversioned links, and assessment events. Internal tool/record adoption is separate;
-no backward compatibility or general migration path is required.
+[Existing commands](revision-tooling.md) still use SHA versions, unversioned links,
+and assessment events. All indexed definitions now have a pending revision-1 baseline;
+reviewable links remain explicitly unassessed pending committed target revisions and
+reviewed pin publication. See [adoption](../baseline-adoption/INDEX.md). No backward
+compatibility or general migration path is required.
 
 ## Classify changes through review
 

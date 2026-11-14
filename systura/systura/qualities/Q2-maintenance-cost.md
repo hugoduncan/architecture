@@ -1,5 +1,7 @@
 # Q2 Maintenance Cost
 
+Revision: 1
+
 ## Subject
 
 Maintaining Systura definitions, indexes, and repository references as recorded

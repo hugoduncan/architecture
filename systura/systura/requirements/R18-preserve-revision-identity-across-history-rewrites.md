@@ -1,5 +1,7 @@
 # R18 Preserve Revision Identity Across History Rewrites
 
+Revision: 1
+
 ## Subject
 
 Material revision identity, historical retrieval, and relationship bases across Git rewrites.

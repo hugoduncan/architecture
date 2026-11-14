@@ -1,5 +1,7 @@
 # KAOS-R12 Review Domain Evidence and External Responsibilities
 
+Revision: 1
+
 ## Status and allocation
 
 Draft interpretation of the current skill; not stakeholder-approved. KAOS expectation; environment leaf assigned to A3, identity and agreement unconfirmed.

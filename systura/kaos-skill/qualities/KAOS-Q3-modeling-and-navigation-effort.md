@@ -1,5 +1,7 @@
 # KAOS-Q3 Modeling and Navigation Effort
 
+Revision: 1
+
 ## Subject
 
 Use and maintenance of this skill and its model.

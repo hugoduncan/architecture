@@ -1,5 +1,7 @@
 # D19 Separate Review Report From Dependency Check
 
+Revision: 1
+
 ## Subject
 
 Observable report shape, command scope, and exit policy.
@@ -46,6 +48,12 @@ Separate observation from gating so all R10 review needs are visible without sil
 Consumers must inspect report entries rather than treat exit 0 as review completion. The legacy check still validates all evidence integrity; malformed Addresses evidence can cause an operational error, not a new governance policy.
 
 These are task-010 implementation choices, not claims of implemented behavior.
+
+## Baseline review status
+
+Initial numbered baseline, not historical renumbering. Links are unassessed without
+pins pending committed targets. See [review findings](../../baseline-adoption/INDEX.md).
+No approval or current support is inferred, including for archived assertions.
 
 ## Relationships
 

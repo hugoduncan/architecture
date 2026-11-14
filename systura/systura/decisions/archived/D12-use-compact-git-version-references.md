@@ -1,5 +1,7 @@
 # D12 Use Compact Git Version References
 
+Revision: 1
+
 ## Subject
 
 Proposition versions, logical identity, and lifecycle during recorded development.
@@ -106,6 +108,11 @@ Addresses reviews implemented by task 010. Version identity is unchanged. No
 full R6/R7/R8 satisfaction or measured cost reduction is claimed. Current relationship
 link grammar remains unchanged, so navigation metadata duplication remains a gap.
 See the self-description's [Git version procedure](../../working-with-versions.md).
+
+## Baseline review status
+
+Unassessed: target baselines await commit. [Review findings](../../../baseline-adoption/INDEX.md).
+No historical renumbering or approval.
 
 ## Relationships
 

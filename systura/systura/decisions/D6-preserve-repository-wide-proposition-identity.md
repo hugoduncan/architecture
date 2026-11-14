@@ -1,5 +1,7 @@
 # D6 Preserve Repository-wide Proposition Identity
 
+Revision: 1
+
 ## Subject
 
 Identity of propositions across entities, types, and retirement/restoration.
@@ -27,6 +29,12 @@ concurrent allocation collisions. IDs do not eliminate path/title maintenance
 or define whether a changed proposition retains its meaning;
 [D21](D21-use-per-proposition-revision-numbers.md) supplies that
 boundary. No distributed allocation mechanism is introduced.
+
+## Baseline review status
+
+Initial numbered baseline, not historical renumbering. Links are unassessed without
+pins pending committed targets. See [review findings](../../baseline-adoption/INDEX.md).
+No approval or current support is inferred, including for archived assertions.
 
 ## Relationships
 

@@ -1,5 +1,7 @@
 # R13 Detect Relation-specific Review Needs
 
+Revision: 1
+
 ## Subject
 
 Current review eligibility and currency for every authored reviewable relationship.
@@ -14,7 +16,8 @@ cached edge index. Preserve review history and lifecycle visibility.
 
 ## Rationale/source
 
-Task 010 operationalizes the selected D16 design (`D16@d493bf3`) for R10,
+Task 010 operationalizes the selected D16 design (D16 at Git commit `d493bf33810c2a7fa7dbdfccc39491dcdc1e5e0a`;
+this predates numbered revisions) for R10,
 without changing its governing semantics. This is an implementation obligation
 allocated to task 010, not a new general Systura protocol rule.
 
@@ -27,6 +30,12 @@ allocated to task 010, not a new general Systura protocol rule.
 - Confirm an unchanged decision against a changed requirement without rewriting it or clearing other reviews.
 - New, dirty, staged, deleted, or structurally malformed endpoint states cannot receive a current review.
 - Removed or retargeted relationships retain separately discoverable typed history.
+
+## Baseline review status
+
+Initial numbered baseline, not historical renumbering. Links are unassessed without
+pins pending committed targets. See [review findings](../../baseline-adoption/INDEX.md).
+No approval or current support is inferred, including for archived assertions.
 
 ## Relationships
 

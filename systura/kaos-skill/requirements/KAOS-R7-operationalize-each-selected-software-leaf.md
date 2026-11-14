@@ -1,5 +1,7 @@
 # KAOS-R7 Operationalize Each Selected Software Leaf
 
+Revision: 1
+
 ## Status and allocation
 
 Draft interpretation of the current skill; not stakeholder-approved. KAOS requirement; software leaf assigned to A1.

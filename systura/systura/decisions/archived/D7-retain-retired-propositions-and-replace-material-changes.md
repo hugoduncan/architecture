@@ -1,5 +1,7 @@
 # D7 Retain Retired Propositions and Replace Material Changes
 
+Revision: 1
+
 Retired: superseded by
 [D11](D11-version-requirement-changes-and-unknown-resolution.md). The choice below
 is retained as historical rationale, not current governing version policy.
@@ -54,6 +56,12 @@ Git, not archive text, preserves exact historical snapshots. Active does not mea
 settled, applicable, or satisfied. Dependencies on retired targets require human
 or agent review, not automatic invalidation or redirection. The meaning-change
 boundary requires judgment; structural checks cannot establish consistency.
+
+## Baseline review status
+
+Initial numbered baseline, not historical renumbering. Links are unassessed without
+pins pending committed targets. See [review findings](../../../baseline-adoption/INDEX.md).
+No approval or current support is inferred, including for archived assertions.
 
 ## Relationships
 

@@ -1,5 +1,7 @@
 # KAOS-R1 Provide a Reviewable Goal-oriented Model
 
+Revision: 1
+
 ## Status and allocation
 
 Draft interpretation of the current skill; not stakeholder-approved. Composite system goal; not a KAOS software leaf.

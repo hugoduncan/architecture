@@ -1,5 +1,7 @@
 # R15 Preserve Existing Tooling Contracts
 
+Revision: 1
+
 ## Subject
 
 Compatibility and operational boundaries of the expanded command surface.
@@ -14,7 +16,8 @@ retained-history, lock, or pending-state checks to accommodate the new review ki
 
 ## Rationale/source
 
-Task 010 operationalizes the selected D16 design (`D16@d493bf3`) for R10,
+Task 010 operationalizes the selected D16 design (D16 at Git commit `d493bf33810c2a7fa7dbdfccc39491dcdc1e5e0a`;
+this predates numbered revisions) for R10,
 without changing its governing semantics. This is an implementation obligation
 allocated to task 010, not a new general Systura protocol rule.
 
@@ -26,6 +29,12 @@ allocated to task 010, not a new general Systura protocol rule.
 - Invalid schema/relation/outcome requests fail before publishing an event.
 - current/resolve continue rejecting ambiguous/non-commit references and unavailable/inconsistent history.
 - No new dependency package, database, automatic hook, stage, commit, or approval is introduced.
+
+## Baseline review status
+
+Initial numbered baseline, not historical renumbering. Links are unassessed without
+pins pending committed targets. See [review findings](../../baseline-adoption/INDEX.md).
+No approval or current support is inferred, including for archived assertions.
 
 ## Relationships
 

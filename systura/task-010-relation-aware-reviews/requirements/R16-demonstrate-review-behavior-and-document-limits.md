@@ -1,5 +1,7 @@
 # R16 Demonstrate Review Behavior and Document Limits
 
+Revision: 1
+
 ## Subject
 
 Acceptance evidence and independent documentation for task 010.
@@ -13,7 +15,8 @@ Do not populate the live repository with invented successful reviews to make rep
 
 ## Rationale/source
 
-Task 010 operationalizes the selected D16 design (`D16@d493bf3`) for R10,
+Task 010 operationalizes the selected D16 design (D16 at Git commit `d493bf33810c2a7fa7dbdfccc39491dcdc1e5e0a`;
+this predates numbered revisions) for R10,
 without changing its governing semantics. This is an implementation obligation
 allocated to task 010, not a new general Systura protocol rule.
 
@@ -25,6 +28,12 @@ allocated to task 010, not a new general Systura protocol rule.
 - Both representations describe relations, schema compatibility, invocation, statuses, durability, and exit scope without relying on the other.
 - Links, indexes, and relationship output validate; each Markdown document stays below 1,000 words.
 - Completion leaves retired-source blocking, normative-support tracking, and abbreviation repair explicitly unresolved; no universal R6/R7/R8/R10 or measured-benefit claim follows solely from tests.
+
+## Baseline review status
+
+Initial numbered baseline, not historical renumbering. Links are unassessed without
+pins pending committed targets. See [review findings](../../baseline-adoption/INDEX.md).
+No approval or current support is inferred, including for archived assertions.
 
 ## Relationships
 

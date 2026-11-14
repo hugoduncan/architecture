@@ -50,9 +50,11 @@ neither is needed in the adopting repository's routine LLM context.
 
 The existing Python 3.10+ tools implement the earlier SHA-based versions, unversioned
 relationships, and assessment-event store. They do **not** yet support `Revision: N`,
-pinned link syntax, or materiality-controlled propagation. Current stored records
-also remain in that earlier format. Do not use a successful old check/report as
-proof of current-protocol conformance, and do not feed pins to the old parser.
+pinned link syntax, or materiality-controlled propagation. Stored definitions now
+carry an initial numbered baseline, pending commit. Reviewable links remain explicitly
+unassessed without pins until numbered targets are committed and review bases published.
+See the [adoption status](systura/baseline-adoption/INDEX.md). Do not use an old check/report
+as proof of current-protocol conformance, or feed pins to the old parser.
 
 [Existing command documentation](systura/systura/revision-tooling.md) describes that
 implementation for inspection; it is not the current protocol's operation contract.

@@ -1,5 +1,7 @@
 # R8 Keep References Compact
 
+Revision: 1
+
 ## Subject
 
 Authored references to propositions, material revisions, and exact historical states.

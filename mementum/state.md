@@ -9,24 +9,24 @@
 
 Keep execution history and verification evidence in Munera, not this bootloader.
 
-### Material revisions and pinned links — protocol updated, tools pending
+### Material revisions — stored baseline pending
 
-D21–D24 select material `Revision: N`, pins on Depends on/Addresses, local review,
-and propagation only after material source changes. Non-material basis edits may
-retain revision; Git retains exact states. Matching pins are freshness, not approval.
-D4/D8/D12/D16 are archived. The model change was committed as `2abb3e4`.
+Model choice `2abb3e4` and protocol `d2cde4e` select material revision numbers,
+Depends on/Addresses pins, and local review-controlled propagation. Tools remain
+SHA-based and do not accept pins. No backward-compatible adapter/general migration
+is needed; only internal use exists.
 
-The user then requested protocol alignment and waived backward compatibility/general
-migration: use is internal only. `systura.md` and `systura-protocol/` now specify markers,
-pins, materiality, local review, serialized recording, pending states, exact retrieval,
-and freshness reports; mandatory event-schema rules were removed. No compatibility
-adapter or SHA fallback. README and development status distinguish the updated protocol
-from still-unmodified Python tools and stored records. Those require separate internal
-adoption; do not feed pins to old parsers or claim their tests verify new behavior.
-Existing assessment evidence was not deleted. D5/D10/D14 old dependencies remain pending
-explicit reconciliation. Start at [development index](../systura/INDEX.md) and
-[revision guide](../systura/systura/working-with-versions.md). The user authorized committing
-the protocol update; tool and stored-record adoption remain separate work.
+The user requested stored-model adoption. All 63 indexed definitions (including seven
+archives, KAOS, task-010) now carry initial `Revision: 1` metadata, pending commit.
+Earlier history is not renumbered. All 112 reviewable links remain explicitly
+unassessed: protocol pin publication requires committed, non-pending target revisions.
+[Baseline adoption](../systura/baseline-adoption/INDEX.md) records provisional review:
+90 affirmative candidates, 22 unresolved/adverse. Commit the baseline with user
+authorization, recheck inputs, then publish only reconciled pins in follow-up.
+KAOS-D3 remains adverse/unresolved; D5/D10/D14 dependencies on old contracts remain
+unresolved. Do not auto-pin or replace them. Exact assessment JSON and historical
+scope remain unchanged; task-010 D16 citations explicitly identify pre-numbering Git
+provenance. No tool code or protocol changes accompany the stored baseline.
 
 ## KAOS view and authoritative model
 

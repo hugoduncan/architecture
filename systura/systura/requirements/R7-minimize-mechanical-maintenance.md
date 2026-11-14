@@ -1,5 +1,7 @@
 # R7 Minimize Mechanical Maintenance
 
+Revision: 1
+
 ## Subject
 
 Author effort required to keep Systura records, references, and derived views correct.

@@ -1,5 +1,7 @@
 # D22 Use Revision-pinned Links for Local Review
 
+Revision: 1
+
 ## Subject
 
 Detection of stale relationship bases and reviewer-controlled propagation of changes.
@@ -95,8 +97,15 @@ evidence. Do not delete them, reinterpret them as pins, or claim old judgments t
 automatically. Current use is internal; no backward-compatible event reader or general
 migration path is required. Historical evidence need not become a live input to pin
 freshness. The protocol specifies explicit reviewed pin publication, pending states,
-and freshness reports. Python tools/stored records remain SHA- and ledger-based;
-task-010 retains its historical scope. Internal adoption is separate work.
+and freshness reports. Definitions now have a pending revision-1 baseline; reviewed
+pins await committed targets. Python tools remain SHA- and ledger-based. Task-010
+retains its historical scope; baseline adoption is not implementation conformance.
+
+## Baseline review status
+
+Initial numbered baseline, not historical renumbering. Links are unassessed without
+pins pending committed targets. See [review findings](../../baseline-adoption/INDEX.md).
+No approval or current support is inferred, including for archived assertions.
 
 ## Relationships
 

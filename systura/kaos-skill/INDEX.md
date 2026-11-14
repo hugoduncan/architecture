@@ -25,6 +25,14 @@ Definitions retain their IDs and governing meaning. No proposition was revised,
 retired, or replaced during separation of the analysis. Their existing evidence
 and approval limits remain. No relationship review event was added.
 
+## Stored representation baseline
+
+All indexed KAOS definitions now have initial revision-1 metadata, pending commit.
+This does not resolve KAOS-D3 or adopt independent-view findings. Reviewable links
+remain unassessed without pins; [scoped findings](../baseline-adoption/kaos-task-010.md)
+retain its three unresolved/adverse relationships. The separation history above
+predates this representation-only adoption.
+
 ## Separate description and later reconciliation
 
 The [KAOS architectural description view](../../ramora/kaos-skill-kaos-analysis/INDEX.md) has

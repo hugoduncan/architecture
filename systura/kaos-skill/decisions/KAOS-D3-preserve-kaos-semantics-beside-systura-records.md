@@ -1,5 +1,7 @@
 # KAOS-D3 Preserve KAOS Semantics Beside Systura Records
 
+Revision: 1
+
 ## Status
 
 Recorded current instruction or local representation choice, as stated below. No claim of stakeholder acceptance or assessed appropriateness.
@@ -23,6 +25,12 @@ The user requested a Systura model using the KAOS skill. Systura has three propo
 ## Consequences
 
 Systura requirements include a composite goal and environment expectations as explicitly classified records; not every requirement record is a KAOS software leaf. Qualities define evaluation, not achieved scores. Supporting model tables are not evidence attachments; changes need explicit semantic review because Systura does not version them as proposition endpoints. Cross-representation consistency requires checks.
+
+## Baseline review status
+
+Initial numbered baseline, not historical renumbering. Links are unassessed without
+pins pending committed targets. See [review findings](../../baseline-adoption/INDEX.md).
+No approval or current support is inferred, including for archived assertions.
 
 ## Relationships
 

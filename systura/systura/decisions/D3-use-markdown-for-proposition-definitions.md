@@ -1,5 +1,7 @@
 # D3 Use Markdown for Proposition Definitions
 
+Revision: 1
+
 ## Subject
 
 The authoring format for Systura proposition definitions.
@@ -27,6 +29,12 @@ Definitions remain readable as plain text. Flexible prose needs explicit field
 conventions and separate validation; valid Markdown alone does not establish
 protocol conformance. Formatting and explanatory prose consume context, with no
 comparative token measurements yet.
+
+## Baseline review status
+
+Initial numbered baseline, not historical renumbering. Links are unassessed without
+pins pending committed targets. See [review findings](../../baseline-adoption/INDEX.md).
+No approval or current support is inferred, including for archived assertions.
 
 ## Relationships
 

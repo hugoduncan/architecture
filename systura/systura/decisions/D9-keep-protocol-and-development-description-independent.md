@@ -1,5 +1,7 @@
 # D9 Keep Protocol and Development Description Independent
 
+Revision: 1
+
 ## Subject
 
 Independent completeness and content boundaries of the Systura protocol and its
@@ -90,6 +92,12 @@ operational rules remain within the protocol. Required adopter rationale fields 
 Word counts and isolated link checks measure document size and packaging only, not
 LLM token savings, independent interoperability, or a successful appropriateness
 assessment. No runtime behavior or existing review judgment was changed.
+
+## Baseline review status
+
+Initial numbered baseline, not historical renumbering. Links are unassessed without
+pins pending committed targets. See [review findings](../../baseline-adoption/INDEX.md).
+No approval or current support is inferred, including for archived assertions.
 
 ## Relationships
 

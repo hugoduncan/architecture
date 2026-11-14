@@ -1,5 +1,7 @@
 # D8 Require Minimum Proposition Fields
 
+Revision: 1
+
 ## Subject
 
 The minimum content and identity convention of proposition definitions.
@@ -54,6 +56,12 @@ Older records need field migration. Explicit unknowns expose incompleteness but
 do not resolve it. Additional headings and explanations increase record size.
 Field presence alone does not establish content quality; the relationship checker
 does not validate these type-specific fields. No approval workflow is introduced.
+
+## Baseline review status
+
+Initial numbered baseline, not historical renumbering. Links are unassessed without
+pins pending committed targets. See [review findings](../../../baseline-adoption/INDEX.md).
+No approval or current support is inferred, including for archived assertions.
 
 ## Relationships
 

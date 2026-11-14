@@ -1,5 +1,7 @@
 # R17 Make Protocol Standalone and Mechanistic
 
+Revision: 1
+
 ## Subject
 
 The protocol representation in `systura.md` and `systura-protocol/`.

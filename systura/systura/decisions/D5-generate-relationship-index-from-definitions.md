@@ -1,5 +1,7 @@
 # D5 Generate Relationship Index from Definitions
 
+Revision: 1
+
 ## Subject
 
 Low-context discovery and validation of explicit proposition relationships.
@@ -37,6 +39,12 @@ D24 replaces D4 with target revision pins. This implemented decision retains its
 D4 dependency pending parser compatibility review. The three-column logical-edge
 index does not contain pins and cannot alone determine freshness; use authoritative
 definitions in the selected design. No index schema migration is selected here.
+
+## Baseline review status
+
+Initial numbered baseline, not historical renumbering. Links are unassessed without
+pins pending committed targets. See [review findings](../../baseline-adoption/INDEX.md).
+No approval or current support is inferred, including for archived assertions.
 
 ## Relationships
 

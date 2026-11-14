@@ -1,5 +1,7 @@
 # D2 Use Separate File for each Proposition
 
+Revision: 1
+
 ## Subject
 
 The retrieval unit for Systura proposition definitions.
@@ -35,6 +37,12 @@ Medium.
 ## Confidence
 
 High for independent retrieval, not a measured context-efficiency claim.
+
+## Baseline review status
+
+Initial numbered baseline, not historical renumbering. Links are unassessed without
+pins pending committed targets. See [review findings](../../baseline-adoption/INDEX.md).
+No approval or current support is inferred, including for archived assertions.
 
 ## Relationships
 

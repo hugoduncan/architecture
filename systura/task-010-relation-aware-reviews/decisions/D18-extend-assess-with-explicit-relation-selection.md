@@ -1,5 +1,7 @@
 # D18 Extend Assess With Explicit Relation Selection
 
+Revision: 1
+
 ## Subject
 
 Review authoring interface and compatibility.
@@ -30,6 +32,12 @@ Explicit selection prevents an appropriateness judgment from silently entering t
 Old clients can still author dependency reviews, but consumers must accept schema-2 output for newly written events. Unknown or mismatched outcomes are errors, not conversions.
 
 These are task-010 implementation choices, not claims of implemented behavior.
+
+## Baseline review status
+
+Initial numbered baseline, not historical renumbering. Links are unassessed without
+pins pending committed targets. See [review findings](../../baseline-adoption/INDEX.md).
+No approval or current support is inferred, including for archived assertions.
 
 ## Relationships
 

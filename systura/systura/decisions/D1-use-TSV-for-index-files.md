@@ -1,5 +1,7 @@
 # D1 Use TSV for index files
 
+Revision: 1
+
 ## Subject
 
 Serialization of Systura proposition indexes.
@@ -29,6 +31,12 @@ comparative claim of maximal compactness or parsing efficiency is established.
 Fields cannot contain tabs or newlines. Headerless rows require readers to know
 the schema, and manual edits can break column alignment. Low syntax overhead is
 expected to help context use, but token savings have not been measured.
+
+## Baseline review status
+
+Initial numbered baseline, not historical renumbering. Links are unassessed without
+pins pending committed targets. See [review findings](../../baseline-adoption/INDEX.md).
+No approval or current support is inferred, including for archived assertions.
 
 ## Relationships
 

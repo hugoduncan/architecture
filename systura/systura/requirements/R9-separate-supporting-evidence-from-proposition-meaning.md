@@ -1,5 +1,7 @@
 # R9 Separate Supporting Evidence from Proposition Meaning
 
+Revision: 1
+
 ## Subject
 
 The boundary between a proposition and its evidence attachments.

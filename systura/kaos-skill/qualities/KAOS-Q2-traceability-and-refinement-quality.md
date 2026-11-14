@@ -1,5 +1,7 @@
 # KAOS-Q2 Traceability and Refinement Quality
 
+Revision: 1
+
 ## Subject
 
 Goal graphs and operationalization produced by the skill.

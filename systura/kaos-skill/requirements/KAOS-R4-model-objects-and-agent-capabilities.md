@@ -1,5 +1,7 @@
 # KAOS-R4 Model Objects and Agent Capabilities
 
+Revision: 1
+
 ## Status and allocation
 
 Draft interpretation of the current skill; not stakeholder-approved. KAOS requirement; software leaf assigned to A1.

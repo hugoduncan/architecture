@@ -1,5 +1,7 @@
 # KAOS-R8 Check Coverage and Separate Verification from Validation
 
+Revision: 1
+
 ## Status and allocation
 
 Draft interpretation of the current skill; not stakeholder-approved. KAOS requirement; software leaf assigned to A1.

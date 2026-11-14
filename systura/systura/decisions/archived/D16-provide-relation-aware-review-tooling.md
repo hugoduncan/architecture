@@ -1,5 +1,7 @@
 # D16 Provide Relation-aware Review Tooling
 
+Revision: 1
+
 ## Subject
 
 Git-backed version resolution and durable, relation-specific review of Depends on
@@ -108,6 +110,12 @@ Task 010 implements schema-2 writing/loading with schema-1 read compatibility,
 Addresses reviews, and separate reports, verified with real-Git acceptance fixtures.
 Dependency check remains scoped; no combined governance verdict is implemented.
 Commands, durability limits, and exit status are documented in [usage](../../revision-tooling.md).
+
+## Baseline review status
+
+Initial numbered baseline, not historical renumbering. Links are unassessed without
+pins pending committed targets. See [review findings](../../../baseline-adoption/INDEX.md).
+No approval or current support is inferred, including for archived assertions.
 
 ## Relationships
 

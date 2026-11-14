@@ -1,5 +1,7 @@
 # D24 Pin Reviewable Relationship Target Revisions
 
+Revision: 1
+
 ## Subject
 
 Authoritative relationship representation with explicit local review bases.
@@ -68,11 +70,18 @@ approve relationships. Document authority, bounded Markdown parsing, and retaine
 history remain; no measured context or maintenance benefit is claimed.
 
 The protocol now specifies pinned syntax, local review, and explicit pin publication.
-Current stored definitions, parser, and tools still use unversioned grammar and SHA
-assessments; internal adoption remains separate work. No backward-compatible parser
+Definitions now carry a pending numbered baseline; reviewable links remain explicitly
+unassessed without pins until targets are committed. Parser/tools still use unversioned
+grammar and SHA assessments; pin publication and tool updates remain separate work. No backward-compatible parser
 or general migration path is required: current use is internal to this repository.
 Existing assessment events retain historical meaning and bytes, not authority over
 freshness. Do not claim operational pin support until tools/records are updated.
+
+## Baseline review status
+
+Initial numbered baseline, not historical renumbering. Links are unassessed without
+pins pending committed targets. See [review findings](../../baseline-adoption/INDEX.md).
+No approval or current support is inferred, including for archived assertions.
 
 ## Relationships
 

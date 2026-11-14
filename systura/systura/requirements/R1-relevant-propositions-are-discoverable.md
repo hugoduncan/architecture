@@ -1,5 +1,7 @@
 # R1 Relevant Propositions are Discoverable
 
+Revision: 1
+
 ## Subject
 
 Discovery of Systura propositions through indexes and definition paths.

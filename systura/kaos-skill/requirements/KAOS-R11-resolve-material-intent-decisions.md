@@ -1,5 +1,7 @@
 # KAOS-R11 Resolve Material Intent Decisions
 
+Revision: 1
+
 ## Status and allocation
 
 Draft interpretation of the current skill; not stakeholder-approved. KAOS expectation; environment leaf assigned to A2, agreement unconfirmed.

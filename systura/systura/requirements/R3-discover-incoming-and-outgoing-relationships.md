@@ -1,5 +1,7 @@
 # R3 Discover Incoming and Outgoing Relationships
 
+Revision: 1
+
 ## Subject
 
 Discovery of explicit relationships between Systura propositions.

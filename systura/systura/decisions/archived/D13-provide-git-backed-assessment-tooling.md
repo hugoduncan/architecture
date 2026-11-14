@@ -1,5 +1,7 @@
 # D13 Provide Git-backed Assessment Tooling
 
+Revision: 1
+
 Retired: replaced by [D16](D16-provide-relation-aware-review-tooling.md).
 This records the historical dependency-only design. D16 selects the relation-aware
 successor implemented by task 010; existing schema-1 evidence remains unchanged.
@@ -71,6 +73,12 @@ leave a lock requiring inspection. History rewrites that discard ancestors, unde
 solved by this tool. Navigation-link maintenance remains manual. R6/R7/R8 satisfaction
 is limited to recorded dependency/version behavior, not universal correctness or
 measured maintenance savings. See [tooling usage](../../revision-tooling.md).
+
+## Baseline review status
+
+Initial numbered baseline, not historical renumbering. Links are unassessed without
+pins pending committed targets. See [review findings](../../../baseline-adoption/INDEX.md).
+No approval or current support is inferred, including for archived assertions.
 
 ## Relationships
 
