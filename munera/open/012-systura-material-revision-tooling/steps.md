@@ -688,3 +688,30 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
       as `invalid-catalog` "unindexed definitions: …A-new.md" (the new file is an unindexed canonical definition),
       not through a publication overwrite guard. Assert that code and `location`, and rename it to say so (e.g.
       `destination_created_after_preview_is_rejected_as_unindexed_definition`).
+
+## T19 — Nineteenth test review follow-ups
+
+- [ ] Nonmutation oracles differ by module, and some are weak. history `test_reads_do_not_mutate_repository`
+      dirties R1 and then compares `git status --porcelain` plus raw `.git/index`. A read that rewrote R1 would
+      still show ` M`, so the check would not catch it. catalog `GitCliTests.tree_state`, status
+      `adverse_prose_is_not_interpreted_and_no_mutation` and review `ObsoleteCommandTests` also use porcelain.
+      maintain and authoring each define their own `tree_state` (bytes plus `ls-files -s`), and graph defines
+      `fingerprint`. Put one independent `tree_state(root)` (exact bytes outside `.git`, symlinks as link text,
+      plus `git ls-files -s`) in `systura_fixtures` and use it everywhere.
+- [ ] `test_systura_maintain.MaintenanceTests` is one class with 47 tests and helpers mixed in among them
+      (`run_cli`/`preview`/`tree_state`/`assert_rejected` sit mid-class; the "Remaining maintenance guards …"
+      comment is stale). The 8 pure `systura_navigation.rewrite` tests inherit `RecordsFixture` (git init plus
+      commit per test) but never touch the repo. Move them to a plain `TestCase` (e.g.
+      `tests/test_systura_navigation.py`). Split the rest by concern (change/lifecycle, reindex, recovery,
+      conflicts) over one base that holds the helpers. Three tests hand-roll the same `systura_review.py`
+      subprocess (`statuses()` twice, inline once, plus `validate()`); replace them with one helper.
+- [ ] maintain `test_reindex_capture_and_idempotence` uses `subTest(mutate=<lambda>)`, so a failure reports
+      only `<function <lambda>>`. The mutations also pile up across iterations. Name the cases (`index-row`,
+      `working-edit`, `staged`, `ref-moves`) and reset the tree between them.
+- [ ] graph `test_selected_state_never_mixes_pending_content` builds `staged_only`, which equals `changed`
+      (`model()` already has Q1 with the same spec), and rewrites the same bytes. The name suggests a
+      staged-versus-working difference that does not exist. Drop it; the real difference is the Q1 `put`.
+- [ ] catalog `InitPreparationTests` now holds only `ordinary_reads_reject_unnumbered_draft`, and it asserts
+      only the exception type. Move it into `GrammarTests` (or rename the class) and assert `invalid-catalog`
+      plus the specific reason for each leg: unindexed → `unindexed definitions`, indexed →
+      `missing revision marker`.
