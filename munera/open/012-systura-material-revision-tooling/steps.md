@@ -283,13 +283,13 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
 
 ## R6 — Sixth implementation review follow-ups
 
-- [ ] Maintenance `change`/`retire`/`restore` previews report post-write pending
+- [x] Maintenance `change`/`retire`/`restore` previews report post-write pending
       (`maintain.proposal`: `catalogs_for(root, head, after)` → `catalog.pending`), contrary to
       results.md ("pending describes post-write state, not preview's pre-write state"); on a
       clean committed fixture `change A --title New` and `retire A` previews return `['A','B']`
       instead of `[]`. Use the captured pre-write working catalog (reindex keeps its pre-repair
       view, init its complete proposal); add a CLI test asserting preview vs apply pending.
-- [ ] `maintain.proposal` builds HEAD/index catalogs twice per call (`catalogs_for(root, head[, files])`
+- [x] `maintain.proposal` builds HEAD/index catalogs twice per call (`catalogs_for(root, head[, files])`
       then `catalogs_for(root, head, after)`), ×2 per apply (fresh + recheck), and keeps a third
       first-capture variant (`maintain.capture` + `catalogs_for`) beside `authoring.capture_inputs`
       and relationship build's `publish.capture` → `capture.current_state`. Share one first-capture

@@ -604,3 +604,19 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
 ## 2026-11-14 — Implementation review 6
 
 - Added 2 R6 steps; suite 219 OK (83s) at `cf87051`.
+
+## 2026-11-14 — R6 review follow-ups
+
+- addressed 2 R6 review steps.
+- New `capture.first_capture(root, head, conflicts, navigation=, writes=, parse_working=)` →
+  (working Snapshot, catalogs): the one writer first capture (`publish.capture` + `current_catalogs`),
+  used by authoring (pin/revision/init; `authoring.capture_inputs` deleted), maintenance
+  (navigation-aware; `maintain.capture`/`catalogs_for` deleted) and relationship build. Plus
+  `capture.pending(catalogs)`.
+- `maintain.proposal`: HEAD/index parsed once per call; working parsed pre-write except reindex
+  (drift; keeps pre-repair `reindex_pending`); proposed bytes parsed once for diagnostics.
+  Preview pending is now pre-write (results.md). Test
+  `test_preview_reports_pre_write_pending_and_apply_post_write` (change/retire: preview [] vs
+  apply ['A','B']; fails on prior code). Test `snapshot` helper uses `publish.capture` directly.
+- Suite: `python3 -m unittest discover -s tests -p 'test_systura_*.py'` → 220 OK, 84s. Actual repo:
+  reindex/build previews exit 0, pending [], changed [], 46 diagnostics; tree unchanged.

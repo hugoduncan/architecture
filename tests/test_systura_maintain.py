@@ -7,9 +7,8 @@ import unittest
 
 from test_systura_review import GitFixture
 from scripts import systura_catalog as catalog
-from scripts import systura_conflicts as conflicts
-from scripts.systura_maintain import capture, plan, recover, parse
-from scripts.systura_publish import journal_path, encode, writer_lock
+from scripts.systura_maintain import plan, recover, parse
+from scripts.systura_publish import capture, journal_path, encode, writer_lock
 from scripts.systura_navigation import rewrite
 
 CLI = Path(__file__).resolve().parents[1] / 'scripts' / 'systura_maintain.py'
@@ -18,7 +17,8 @@ CLI = Path(__file__).resolve().parents[1] / 'scripts' / 'systura_maintain.py'
 def snapshot(root):
     """Maintenance's manifest-bound working inputs (path -> exact bytes)."""
     root, head = catalog.repository(root)
-    return capture(root, head, conflicts.load([]))[1]
+    navigation = catalog.markdown_paths(root)
+    return capture(root, head, navigation=navigation)[1].files
 
 
 class MaintenanceTests(GitFixture):
@@ -352,6 +352,19 @@ class MaintenanceTests(GitFixture):
                               '--apply', '--preview', str(saved), '--token', response['token'])
         self.assertEqual(0, result.returncode, result.stdout)
         self.assertEqual(validate(), json.loads(result.stdout)['diagnostics'])
+
+    def test_preview_reports_pre_write_pending_and_apply_post_write(self):
+        self.commit_records()
+        for args in (('change', 'A', '--title', 'New', '--non-material'), ('retire', 'A')):
+            with self.subTest(args=args):
+                response, saved = self.preview(*args)
+                self.assertEqual([], response['pending'])
+                result = self.run_cli(*args, '--apply', '--preview', str(saved),
+                                      '--token', response['token'])
+                self.assertEqual(0, result.returncode, result.stdout)
+                self.assertEqual(['A', 'B'], json.loads(result.stdout)['pending'])
+                self.git('reset', '-q', '--hard')
+                self.git('clean', '-qfd')
 
     def test_apply_refuses_changed_inputs_arguments_and_token(self):
         response, saved = self.preview('change', 'A', '--title', 'New', '--non-material')

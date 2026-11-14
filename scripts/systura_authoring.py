@@ -8,11 +8,13 @@ working catalog, pending). Nothing here writes; publication is the caller's
 """
 
 try:
+    from . import systura_capture as capture
     from . import systura_catalog as catalog
     from . import systura_conflicts as conflicts
     from . import systura_history as history
     from . import systura_publish as publish
 except ImportError:
+    import systura_capture as capture
     import systura_catalog as catalog
     import systura_conflicts as conflicts
     import systura_history as history
@@ -41,16 +43,6 @@ def allocation(ident, retained, catalogs):
                                    if ident in catalogs[state].records else [])
     return {"id": ident, "retained": sorted(retained.revisions(ident)),
             "index": numbers("index"), "working": numbers("working")}
-
-
-# ---------------------------------------------------------------- shared capture
-
-def capture_inputs(root, head, known, parse_working=True):
-    """First capture: manifest-bound working bytes plus validated HEAD/index
-    (and, unless PARSE_WORKING is false, working) catalogs."""
-    _, working = publish.capture(root, head, conflicts=known.entries)
-    _, catalogs = catalog.current_catalogs(root, head, working if parse_working else None)
-    return working, catalogs
 
 
 def pinned_line(edge, revision):
@@ -113,7 +105,7 @@ def pin_proposal(root, head, arguments, paths):
     source, kind, target = arguments["source"], arguments["kind"], arguments["target"]
     revision = arguments["revision"]
     classification = arguments["source-classification"]
-    working, catalogs = capture_inputs(root, head, known)
+    working, catalogs = capture.first_capture(root, head, known.entries)
     selected = catalogs["working"]
     for ident in (source, target):
         if ident not in selected.records:
@@ -223,7 +215,7 @@ def revision_proposal(root, head, arguments, paths):
     """Compute a preview-revision proposal from fresh inputs; raises before any preview."""
     known = conflicts.load(paths)
     ident = arguments["id"]
-    working, catalogs = capture_inputs(root, head, known)
+    working, catalogs = capture.first_capture(root, head, known.entries)
     record = catalogs["working"].records.get(ident)
     if record is None:
         raise catalog.CatalogError("unknown-id", f"{ident}: not in the working catalog",
@@ -289,7 +281,7 @@ def init_proposal(root, head, arguments, paths):
     blocked = known.revisions(ident)
     if blocked:  # init blocks ANY conflict for the selected ID
         raise conflicts.error(ident, blocked[0], input_state="working", location=path)
-    working, catalogs = capture_inputs(root, head, known, parse_working=False)
+    working, catalogs = capture.first_capture(root, head, known.entries, parse_working=False)
     if ident in catalogs["head"].records:
         raise invalid_init("committed", f"{ident}: already committed; init is new-ID only", **where)
     retained = history.load(root, head)

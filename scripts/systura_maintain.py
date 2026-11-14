@@ -38,14 +38,6 @@ INDEXES = catalog.INDEXES
 KINDS = catalog.KINDS
 
 
-def capture(root, head, known):
-    """First capture: manifest-bound working bytes (catalog model plus every
-    tracked/untracked-unignored Markdown navigation file) -> (navigation, files)."""
-    navigation = catalog.markdown_paths(root)
-    _, working = publish.capture(root, head, navigation=navigation, conflicts=known.entries)
-    return navigation, working.files
-
-
 def preparation(files):
     """Shared reindex preparation view (definitions + prior index rows) over FILES."""
     return catalog.prepare_reindex(catalog.Snapshot('working', files))
@@ -203,12 +195,6 @@ def operation_arguments(args):
     return result
 
 
-def catalogs_for(root, head, working_files=None):
-    """Validated HEAD/index (and, given WORKING_FILES, working) catalogs."""
-    working = None if working_files is None else catalog.Snapshot('working', working_files)
-    return catalog.current_catalogs(root, head, working)[1]
-
-
 def reindex_admission(head, prepared, retained):
     """Admit only bounded drift (plan/reindex.md step 3); RETAINED is a History."""
     definitions, rows = prepared.definitions, prepared.rows
@@ -258,18 +244,23 @@ def block_conflicts(name, ident, files, after, changed, known):
 
 def proposal(root, head, operation):
     """Fresh capture -> (request, before, after, pending, diagnostics) for a maintenance
-    operation; diagnostics are the proposed working catalog's (like authoring previews)."""
+    operation. Pending is pre-write preview context (results.md): the captured working
+    catalog, or for reindex the pre-repair preparation view. Diagnostics are the proposed
+    working catalog's (like authoring previews)."""
     name, arguments, paths = operation['name'], operation['arguments'], operation['conflicts']
     known = conflicts.load(paths)
-    navigation, files = capture(root, head, known)
-    revision, allocations, preview_pending = None, [], None
+    navigation = catalog.markdown_paths(root)
+    working, catalogs = capture_state.first_capture(root, head, known.entries, navigation=navigation,
+                                                    parse_working=name != 'reindex')
+    files = working.files
+    revision, allocations = None, []
     if name == 'reindex':
-        selected = catalogs_for(root, head)
         prepared = preparation(files)
-        reindex_admission(selected['head'], prepared, history.load(root, head))
-        preview_pending = catalog.reindex_pending(selected['head'], selected['index'], prepared)
+        reindex_admission(catalogs['head'], prepared, history.load(root, head))
+        preview_pending = catalog.reindex_pending(catalogs['head'], catalogs['index'], prepared)
+    else:
+        preview_pending = capture_state.pending(catalogs)
     if name in ('retire', 'restore'):
-        catalogs = catalogs_for(root, head, files)
         retained = history.load(root, head)
         ident = arguments['id']
         revision = lifecycle_revision(ident, catalogs, retained.revisions(ident))
@@ -282,10 +273,7 @@ def proposal(root, head, operation):
     request = publish.bound_request(root, head, operation, files, before, proposed, writes=changed,
                                     navigation=navigation, allocations=allocations,
                                     conflicts=known.entries)
-    selected = catalogs_for(root, head, after)
-    if preview_pending is None:
-        preview_pending = catalog.pending(selected['head'], selected['index'], selected['working'])
-    return request, before, proposed, preview_pending, selected['working'].diagnostics
+    return request, before, proposed, preview_pending, parse(after).diagnostics
 
 
 def run(argv, context):

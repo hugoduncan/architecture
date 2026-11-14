@@ -2,7 +2,8 @@
 
 Non-CLI module used by every entry point: review reads and `relationships check`
 capture through `read_capture` and finish with `recheck` (plan/snapshots.md
-step 5); post-write results project `current_state`.
+step 5); writers (authoring, maintenance, relationship build) start from
+`first_capture`; post-write results project `current_state`.
 """
 
 import os
@@ -11,9 +12,11 @@ import subprocess
 try:
     from . import systura_catalog as catalog
     from . import systura_history as history
+    from . import systura_publish as publish
 except ImportError:
     import systura_catalog as catalog
     import systura_history as history
+    import systura_publish as publish
 
 
 def current_state(root, head, working=None):
@@ -24,7 +27,25 @@ def current_state(root, head, working=None):
     """
     working = catalog.working_snapshot(root) if working is None else working
     snapshots, catalogs = catalog.current_catalogs(root, head, working)
-    return snapshots, catalogs, catalog.pending(catalogs["head"], catalogs["index"], catalogs["working"])
+    return snapshots, catalogs, pending(catalogs)
+
+
+def pending(catalogs):
+    """Pending IDs over validated HEAD/index/working CATALOGS."""
+    return catalog.pending(catalogs["head"], catalogs["index"], catalogs["working"])
+
+
+def first_capture(root, head, conflicts=(), navigation=(), writes=(), parse_working=True):
+    """Writer first capture: manifest-bound working bytes (`publish.capture`, binding
+    NAVIGATION and WRITES) plus validated HEAD/index and, unless PARSE_WORKING is
+    false, working catalogs over exactly those bytes.
+
+    Returns (working Snapshot, catalogs). CONFLICTS are validated
+    `systura_conflicts` entries. Writers parse only their proposed bytes afterwards.
+    """
+    _, working = publish.capture(root, head, writes=writes, navigation=navigation, conflicts=conflicts)
+    _, catalogs = catalog.current_catalogs(root, head, working if parse_working else None)
+    return working, catalogs
 
 
 def fingerprint(root, working, conflict_paths=()):

@@ -78,8 +78,8 @@ def run(argv, context):
         # bound into the capture, never resolved against identities.
         entries = conflicts.load(paths).entries
         writes = (catalog.RELATIONSHIP_INDEX,)
-        _, working = publish.capture(root, head, writes=writes, conflicts=entries)
-        _, catalogs, pending = capture.current_state(root, head, working)
+        working, catalogs = capture.first_capture(root, head, entries, writes=writes)
+        pending = capture.pending(catalogs)
         selected = catalogs["working"]
         before = {catalog.RELATIONSHIP_INDEX: working.files.get(catalog.RELATIONSHIP_INDEX)}
         after = {catalog.RELATIONSHIP_INDEX: selected.tsv()}
