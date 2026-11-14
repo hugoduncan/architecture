@@ -804,3 +804,7 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
   `maintain.propose` (only `proposal` calls it, passing a revision for retire/restore only).
 - maintain title-change apply and live-owner recovery now compare independent `tree_state`.
 - Suite: `python3 -m unittest discover -s tests -p 'test_systura_*.py'` → 216 OK, 77s.
+
+## 2026-11-14 — Test review 7
+
+- Added 5 T7 steps; suite 216 OK (77s) at `0d70418`.
