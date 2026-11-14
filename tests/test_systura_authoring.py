@@ -25,7 +25,9 @@ class RoundTripTests(Repository):
         request = result["request"]
         self.assertEqual(publish.token(request), result["token"])
         self.assertEqual({"name": "build", "arguments": {}, "conflicts": []}, request["operation"])
-        self.assertEqual(set(publish.MANIFEST_KEYS), set(request["capture"]))
+        self.assertEqual({"head", "refs", "history_configuration", "index", "files",
+                          "directories", "path_sets", "allocations", "conflicts"},
+                         set(request["capture"]))
         self.assertEqual([INDEX], [p["path"] for p in request["proposal"]])
         self.assertEqual(b"stale\n", (self.root / INDEX).read_bytes())
         self.assertFalse(publish.journal_path(self.root).exists())

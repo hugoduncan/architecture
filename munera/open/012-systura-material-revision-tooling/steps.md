@@ -396,20 +396,20 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
 
 ## T3 — Third test review follow-ups
 
-- [ ] Vacuous nonmutation assertions remain after the pure `plan` test helper (T2 fixed one):
+- [x] Vacuous nonmutation assertions remain after the pure `plan` test helper (T2 fixed one):
       `test_systura_maintain` `test_reindex_rejects_unnumbered_new_definition`,
       `test_reference_style_affected_links_fail_without_writing`,
       `test_corrupt_index_cannot_redirect_another_logical_target` and
       `test_angle_bracket_destination_rejected_without_corruption` assert
       `before == snapshot(self.root)` although `plan` cannot write. Drop those assertions
       (token-CLI rejection nonmutation is covered by `assert_rejected`/`assert_reindex_rejected`).
-- [ ] `test_systura_history.AllocationTests.test_retained_revisions_cover_side_branches_not_only_head`
+- [x] `test_systura_history.AllocationTests.test_retained_revisions_cover_side_branches_not_only_head`
       drives in-process `history.load` and asserts the memoized `History.revisions` equals
       `occurrences` (an R1 implementation choice), yet acceptance-matrix R20 cites it for "Current
       from definition despite higher allocation elsewhere", which it never checks. Replace with
       subprocess `current R1` (committed revision 1) plus `history R1` (side-branch revision 3
       listed); update the matrix cite.
-- [ ] `test_systura_authoring.RoundTripTests.test_preview_writes_nothing_and_apply_publishes_through_journal`
+- [x] `test_systura_authoring.RoundTripTests.test_preview_writes_nothing_and_apply_publishes_through_journal`
       asserts `set(publish.MANIFEST_KEYS) == set(request["capture"])`: production compared with
       itself. Assert the literal key set frozen in plan/publication.md (`head, refs,
       history_configuration, index, files, directories, path_sets, allocations, conflicts`).

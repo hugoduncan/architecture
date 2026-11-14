@@ -742,3 +742,16 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
 ## 2026-11-14 — Test review 3
 
 - Added 3 T3 steps; suite 219 OK (79s) at `f161179`.
+
+## 2026-11-14 — T3 test review follow-ups
+
+- addressed 3 T3 review steps.
+- Dropped vacuous `before == snapshot` asserts after the pure `plan` helper in 4 maintain
+  tests; renamed `…_fail_without_writing` → `test_reference_style_affected_links_fail`,
+  `…_rejected_without_corruption` → `test_angle_bracket_destination_rejected` (matrix R23 cite updated).
+- History: replaced in-process `retained_revisions_cover_side_branches_not_only_head` with
+  subprocess `test_current_from_definition_despite_higher_side_branch_allocation`
+  (`current R1` → `R1@1`; `history R1` lists side-branch revision 3); matrix R20 cite updated;
+  all matrix test names resolve.
+- Authoring round trip asserts the literal plan/publication.md manifest key set.
+- Suite: `python3 -m unittest discover -s tests -p 'test_systura_*.py'` → 219 OK, 86s.

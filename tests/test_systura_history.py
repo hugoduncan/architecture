@@ -7,8 +7,6 @@ import subprocess
 import sys
 import unittest
 
-from scripts import systura_catalog as catalog
-from scripts import systura_history as history
 from tests.systura_fixtures import REVIEW, RepoFixture, numbered
 
 
@@ -208,18 +206,16 @@ class AdoptionTests(Fixture):
 
 
 class AllocationTests(Fixture):
-    def test_retained_revisions_cover_side_branches_not_only_head(self):
-        self.repo.commit("one", numbered(R1=1, R2=1))
+    def test_current_from_definition_despite_higher_side_branch_allocation(self):
+        first = self.repo.commit("one", numbered(R1=1, R2=1))
         self.repo.git("checkout", "-q", "-b", "side")
-        self.repo.commit("side revision", numbered(R1=3, R2=1))
+        side = self.repo.commit("side revision", numbered(R1=3, R2=1))
         self.repo.git("checkout", "-q", "main")
-        root, head = catalog.repository(self.repo.root)
-        retained = history.load(root, head)
-        self.assertEqual(({1, 3}, {1}, frozenset()),
-                         (retained.revisions("R1"), retained.revisions("R2"), retained.revisions("R9")))
-        for ident in ("R1", "R2"):
-            self.assertEqual(retained.revisions(ident),
-                             {o["revision"] for o in retained.occurrences(ident)})
+        current = self.repo.cli("current", "R1")
+        self.assertEqual((1, "R1@1"), (current["committed_revision"], current["committed_reference"]))
+        retained = self.repo.cli("history", "R1")["occurrences"]
+        self.assertEqual([(1, [first]), (3, [side])],
+                         [(o["revision"], o["commits"]) for o in retained])
 
 
 class ProvenanceTests(Fixture):
