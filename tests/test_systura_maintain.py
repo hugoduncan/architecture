@@ -178,6 +178,26 @@ class MaintenanceTests(GitFixture):
         self.assertTrue(actual.startswith('[A@abcdef](A-record.md)'))
         self.assertIn('[A](archived/A-record.md)', actual)
 
+    def test_pinned_labels_keep_number_while_title_and_path_are_repaired(self):
+        moves = {'docs/A-record.md': 'docs/archived/A-record.md'}
+        titles = {'docs/A-record.md': ('A', 'New')}
+        text = ('- Depends on: [A@3 — Old](A-record.md)\n'
+                '- Depends on: [A — Old](A-record.md)\n'
+                '[A@3](A-record.md) and [Custom](A-record.md#x)\n'
+                '[AB@3 — Old](A-record.md)\n')
+        actual = rewrite(text, 'docs/B.md', 'docs/B.md', moves, titles)
+        self.assertEqual('- Depends on: [A@3 — New](archived/A-record.md)\n'
+                         '- Depends on: [A — New](archived/A-record.md)\n'
+                         '[A@3](A-record.md) and [Custom](archived/A-record.md#x)\n'
+                         '[AB@3 — Old](archived/A-record.md)\n', actual)
+
+    def test_archived_source_pins_survive_target_rename(self):
+        actual = rewrite('- Depends on: [A@2 — Old](../A-record.md)\n',
+                         'docs/archived/B.md', 'docs/archived/B.md',
+                         {'docs/A-record.md': 'docs/A-renamed.md'},
+                         {'docs/A-record.md': ('A', 'New')})
+        self.assertEqual('- Depends on: [A@2 — New](../A-renamed.md)\n', actual)
+
     def test_recovery_rejects_absolute_and_git_metadata_paths(self):
         for name in (str(self.root / 'notes.md'), '.git/config'):
             with self.subTest(name=name):

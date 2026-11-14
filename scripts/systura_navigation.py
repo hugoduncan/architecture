@@ -57,8 +57,10 @@ def prose(text, source, destination, moves, titles):
             new_path = moves.get(path, path)
             if path in titles:
                 ident, title = titles[path]
-                if label.startswith(ident + ' — '):
-                    label = ident + ' — ' + title
+                canonical = re.fullmatch(re.escape(ident) + r'(@[1-9][0-9]*)? — .+', label)
+                if canonical:
+                    # Pins are logical bases: repair the title, never the number.
+                    label = ident + (canonical[1] or '') + ' — ' + title
             if new_path != path or source != destination:
                 link = posixpath.relpath(new_path, posixpath.dirname(destination)) + fragment
             return f'[{label}]({link})'

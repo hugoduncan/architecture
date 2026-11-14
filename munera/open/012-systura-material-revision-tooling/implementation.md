@@ -272,3 +272,14 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
 - Examples for init-marker/maintain reindex are not in the sh script (reindex is S5).
 - Evidence: authoring 17 OK; all 11 modules, 179 tests OK (~48s, PYTHONPATH=..:. from tests/).
 - Open S4 follow-ups remain on S5 (maintain conflicts/tokens) and S7 (revision-tooling.md).
+
+## 2026-11-13 — S5 pass 1: pin-aware navigation labels
+
+- `systura_navigation.prose`: canonical label regex `ID(@N)? — title` (N positive, no leading
+  zero); title repair keeps `@N` verbatim. Prefix-collision guarded (`AB@3 — …` not repaired as A).
+  Bare `[ID@N](link)` / `[ID@sha](link)` stay fully literal (exact citation; link not rebased).
+- Tests: `test_pinned_labels_keep_number_while_title_and_path_are_repaired`,
+  `test_archived_source_pins_survive_target_rename` (pure `rewrite`, no fixture).
+- Evidence: all 11 modules, 181 tests OK (~49s, PYTHONPATH=..:. from tests/).
+- Next: migrate `systura_maintain.plan` off `systura_versions` to numbered catalog, then
+  preview-token change/retire/restore with lifecycle revision allocation, then reindex view.

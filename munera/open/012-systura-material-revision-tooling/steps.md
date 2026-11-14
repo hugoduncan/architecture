@@ -121,8 +121,10 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
 
 ## S5 — Navigation/lifecycle preservation (R23)
 
-- [ ] Update navigation/maintenance: supported pinned/unpinned labels, archives,
-      custom labels/examples/exact citations; preserve pins, reject unsupported syntax.
+- [x] Navigation rewrite: pinned/unpinned canonical labels (title repaired, N kept),
+      archived sources, custom labels/examples/exact citations; unsupported syntax fails.
+- [ ] Follow-up (S5): maintenance fixtures still unnumbered/legacy `systura_versions`
+      parse; migrate `plan`/`validate_output` to `systura_catalog` with numbered markers.
 - [ ] Implement preview-bound change/reindex and distinct retire/restore allocations;
       no redirects, source cascades or pin advancement. Test old-index repair,
       collisions, malformed catalogs, missing old paths, symlinks and idempotence.
