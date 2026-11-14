@@ -24,7 +24,10 @@ replacing D27's query/authoring roles. Addresses links remain unassessed; don't 
 pin revised/pending targets. See task product-allocation.md for scope and review.
 [Plan contracts](../munera/open/012-systura-material-revision-tooling/plan.md) now
 resolve all 11 attributed plan-review follow-ups; P1 is checked, implementation S1–S7
-remains unchecked. No tooling implementation or runtime conformance claim yet.
+remains unchecked. A subsequent ambiguity review added two open follow-ups in
+[design-steps](../munera/open/012-systura-material-revision-tooling/design-steps.md):
+retained-read pending context and reindex pre-repair validation/pending projection.
+No tooling implementation or runtime conformance claim yet.
 No compatibility adapter, viewer, graph filtering/write-back, or live-issue
 reconciliation. Existing unresolved bases/assessment history are preserved.
 

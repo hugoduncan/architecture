@@ -110,3 +110,15 @@
   checked; design.md, acceptance-design.md and product-allocation.md byte-identical
   to starting HEAD. `git diff --check` passed. No real-Git runtime suite or repository
   CLI smoke was run: this pass changes planning, not the incompatible old tools.
+
+## 2026-11-13 — Reconciled-plan ambiguity review
+
+- Ambiguity review added 2 new unchecked design steps against clean HEAD `4268833`.
+  Reviewed plan contracts/steps, prior findings, governing task/product records,
+  relevant protocol and existing retrieval/maintenance code/tests. Plan and steps
+  unchanged; no implementation or runtime verification.
+- Handoff: retained-read pending context and reindex's pre-repair validation boundary
+  are unspecified cross-contract behavior, not requests for new product scope.
+  Existing maintenance tests explicitly repair manual title/path drift and add
+  unindexed definitions; preserve that intent with numbered fixtures. The prior
+  11 findings remain resolved; these two are additional boundary cases.
