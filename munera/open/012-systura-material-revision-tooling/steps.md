@@ -110,8 +110,10 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
 - [x] Route relationship build through same publisher; preserve guarded recovery.
 - [ ] Follow-up (S5): maintenance change/retire/restore/reindex adopt `publish.apply`
       tokens + JSON envelope (still legacy argparse/stderr and snapshot-equality recheck).
-- [ ] Remove live event operations/imports and unused assessment runtime without
+- [x] Remove live event operations/imports and unused assessment runtime without
       reading/writing historical JSON; reject obsolete CLI paths, no SHA fallback.
+- [ ] Follow-up (S7): `systura/systura/revision-tooling.md` still documents removed
+      `check`/`report`/`assess` commands; rewrite with the help/usage update.
 - [ ] Add `tests/test_systura_authoring.py`: named publication/authoring/CLI cases,
       contention, failed complete validation, interrupted writes, later-edit recovery
       refusal and byte-identical old events; subprocess examples/errors exit 2.

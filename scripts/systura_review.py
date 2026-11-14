@@ -25,9 +25,9 @@ Global options precede COMMAND: --root ROOT (worktree top level, default cwd),
 ID@N identities fail `known-conflict`, exit 2).
 Output is one JSON object on stdout; success exits 0, every error exits 2.
 
-Legacy event commands `assess`, `check` and `report` remain only until task 012
-S4 removes the assessment runtime; argument-less event `history` and SHA
-references are rejected.
+Former event commands (`assess`, `check`, `report`, argument-less `history`)
+and SHA references are rejected as usage errors; historical assessment JSON is
+never read or written.
 """
 
 import json
@@ -48,9 +48,6 @@ except ImportError:
     import systura_cli as cli
     import systura_history as history
     import systura_publish as publish
-
-LEGACY = ("assess", "check", "report")
-
 
 def arguments(argv):
     parser = cli.parser("systura_review.py", __doc__)
@@ -268,8 +265,6 @@ def freshness(args, catalogs, pending_ids, retained, known):
 
 
 def run(argv, context):
-    if argv and argv[0] in LEGACY or "--root" in argv[:1] and len(argv) > 2 and argv[2] in LEGACY:
-        raise LegacyCommand()
     args = arguments(argv)
     root, head = catalog.repository(args.root)
     context.update(root=root, head=head)
@@ -362,55 +357,9 @@ def author(args, root, head):
     return result
 
 
-class LegacyCommand(Exception):
-    pass
-
-
-def legacy(argv):
-    """Pre-S4 event commands; removed with the assessment runtime."""
-    import argparse
-    from pathlib import Path
-    try:
-        from .systura_versions import Repository
-        from . import systura_assessments as assessments
-    except ImportError:
-        from systura_versions import Repository
-        import systura_assessments as assessments
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--root", type=Path, default=Path.cwd())
-    commands = parser.add_subparsers(dest="operation", required=True)
-    assess = commands.add_parser("assess")
-    assess.add_argument("source")
-    assess.add_argument("target")
-    assess.add_argument("--relation", default="depends-on")
-    assess.add_argument("--outcome", required=True)
-    assess.add_argument("--note", required=True)
-    commands.add_parser("check")
-    commands.add_parser("report")
-    args = parser.parse_args(argv)
-    try:
-        repo = Repository(args.root)
-        code = 0
-        if args.operation == "assess":
-            result = assessments.record(repo, args.source, args.target, args.outcome, args.note, args.relation)
-        elif args.operation == "report":
-            result = assessments.relation_report(repo)
-        else:
-            result = assessments.report(repo)
-            code = 0 if result["clean"] else 1
-        print(json.dumps(result, indent=2, sort_keys=True))
-        return code
-    except (ValueError, OSError, KeyError, TypeError) as error:
-        print(json.dumps({"error": str(error)}, sort_keys=True), file=sys.stderr)
-        return 2
-
-
 def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
-    try:
-        return cli.main(run, __doc__, argv)
-    except LegacyCommand:
-        return legacy(argv)
+    return cli.main(run, __doc__, argv)
 
 
 if __name__ == "__main__":

@@ -248,3 +248,15 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
   `prepare_init`. Decision: init also regenerates `relationships-index.tsv` from the proposed
   catalog (plan: "derive ... relationship TSV"), so writes = definition, type index, TSV.
 - Evidence: init 11 OK; all 12 `tests/test_systura_*.py` modules, 210 tests OK (~2m29s).
+
+## 2026-11-13 — S4 pass 6: remove event runtime
+
+- Deleted `scripts/systura_assessments.py`, `tests/test_systura_typed_reviews.py`,
+  `AssessmentTests` + fixture `assess/report/status` helpers; `systura_review.py` lost
+  `LEGACY`/`LegacyCommand`/`legacy()`. Old commands now fall through argparse → `usage`, exit 2.
+- `systura_versions.py` kept: still imported by `systura_maintain.py` and `VersionTests`
+  (remove in S5 with the maintenance migration). `GitFixture.ref` still uses its `Repository`.
+- New `ObsoleteCommandTests`: assess/check/report/bare history/SHA resolve exit 2 with
+  committed malformed `systura/assessments/old.json` byte-identical and git status unchanged.
+- Evidence: 11 modules, 175 tests OK (~46s, PYTHONPATH=..:. from tests/; count fell from 210
+  by removed event tests).
