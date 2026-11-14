@@ -56,3 +56,15 @@
 - For the following inconsistency pass, distinguish incomplete contracts recorded
   here from direct contradictions still to review: error exits, report lifecycle/
   status representation, and retained-occurrence resolution versus exact selection.
+
+## 2026-11-13 — Plan inconsistency review
+
+- Inconsistency review added 5 new unchecked design steps: error exits, freshness
+  representation, numbered resolution, replacement-object handling, and actual-repo
+  history smoke coverage. Reused the ambiguity pass context with targeted checks;
+  its 6 follow-ups remain unchanged. No plan/steps edits or runtime verification.
+- Reconciliation handoff: D27 delegates command spelling, not operation semantics;
+  `show`/`status` names alone are not defects. R20's rejection of synthetic replacement
+  provenance must be read with its explicit requirement to ignore replacement objects,
+  not as blanket refusal of repositories containing replace refs. Correct the plan
+  to the selected contracts; no new product scope or live relationship review is needed.
