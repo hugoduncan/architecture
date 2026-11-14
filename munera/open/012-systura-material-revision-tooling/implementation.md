@@ -820,3 +820,7 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
 - Literal expectations in catalog `check_both_states_is_read_only` (3/2/1/0) and authoring
   round-trip TSV; review obsolete commands assert `usage` exactly; conflict-binding comment fixed.
 - Suite: `python3 -m unittest discover -s tests -p 'test_systura_*.py'` → 217 OK, 78s.
+
+## 2026-11-14 — Test review 8
+
+- Added 2 T8 steps; suite 217 OK (78s) at `de4f046`.
