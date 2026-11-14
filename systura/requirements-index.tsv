@@ -1,3 +1,10 @@
+CLI-R1	systura-cli	Operate Systura Models Reliably from the Command Line	systura/systura-cli/requirements/CLI-R1-operate-systura-models-reliably-from-the-command-line.md
+CLI-R2	systura-cli	Make Relevant Model Information Accessible	systura/systura-cli/requirements/CLI-R2-make-relevant-model-information-accessible.md
+CLI-R3	systura-cli	Expose Structural Defects Without Damaging the Model	systura/systura-cli/requirements/CLI-R3-expose-structural-defects-without-damaging-the-model.md
+CLI-R4	systura-cli	Make Authorized Model Maintenance Safe and Low Effort	systura/systura-cli/requirements/CLI-R4-make-authorized-model-maintenance-safe-and-low-effort.md
+CLI-R5	systura-cli	Direct Review Attention Without Making the Judgment	systura/systura-cli/requirements/CLI-R5-direct-review-attention-without-making-the-judgment.md
+CLI-R6	systura-cli	Provide Predictable Interfaces for People and Automation	systura/systura-cli/requirements/CLI-R6-provide-predictable-interfaces-for-people-and-automation.md
+CLI-R7	systura-cli	Expose the Proposition Graph as Reusable Data	systura/systura-cli/requirements/CLI-R7-expose-the-proposition-graph-as-reusable-data.md
 KAOS-R1	kaos-skill	Provide a Reviewable Goal-oriented Model	systura/kaos-skill/requirements/KAOS-R1-provide-a-reviewable-goal-oriented-model.md
 KAOS-R10	kaos-skill	Respect the Authorized Modeling Scope	systura/kaos-skill/requirements/KAOS-R10-respect-the-authorized-modeling-scope.md
 KAOS-R11	kaos-skill	Resolve Material Intent Decisions	systura/kaos-skill/requirements/KAOS-R11-resolve-material-intent-decisions.md

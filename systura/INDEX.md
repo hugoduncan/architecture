@@ -2,6 +2,10 @@
 
 ## Modeled subjects
 
+- [Systura CLI](systura-cli/INDEX.md) — candidate product-level goals for command-line
+  tooling, elicited from current commands and intended protocol outcomes. Separate
+  from task-012 implementation requirements/decisions; no task reallocation implied.
+
 - [KAOS skill](kaos-skill/INDEX.md) — authoritative development model of the KAOS-assisted
   modeling process. Its independent KAOS view is separate; findings need reconciliation.
 - Systura itself — the development description below.

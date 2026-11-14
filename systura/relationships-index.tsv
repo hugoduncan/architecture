@@ -1,3 +1,11 @@
+CLI-R2	related-to	CLI-R1
+CLI-R3	related-to	CLI-R1
+CLI-R4	related-to	CLI-R1
+CLI-R5	related-to	CLI-R1
+CLI-R6	related-to	CLI-R1
+CLI-R7	related-to	CLI-R1
+CLI-R7	related-to	CLI-R2
+CLI-R7	related-to	CLI-R6
 D1	addresses	R1
 D1	affects	Q1
 D1	affects	Q2

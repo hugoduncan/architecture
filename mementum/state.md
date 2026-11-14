@@ -25,6 +25,16 @@ No backward compatibility, general migration, or live outstanding-issue reconcil
 [Adoption findings](../systura/baseline-adoption/INDEX.md) retain existing issue scope.
 The protocol and development description remain independently complete.
 
+### Systura CLI product model
+
+[systura-cli](../systura/systura-cli/INDEX.md) contains candidate
+requirements CLI-R1–CLI-R7, separate from protocol and task-012 records.
+Current command/source inspection informed goals; the CLI cannot generate requirement
+meaning and real-root reindex/check still reject `D16@1`. Existing tools generated and
+checked this new entity's indexes in an isolated repository; only its catalog and Related to rows were merged. No pins, task choices, or tool code changed.
+See [observations](../systura/systura-cli/tooling-observations.md) for evidence limits.
+Review these product goals before detailed refinement or task-012 reconciliation.
+
 ## KAOS view and authoritative model
 
 [Systura model](../systura/kaos-skill/INDEX.md) remains authoritative. The
