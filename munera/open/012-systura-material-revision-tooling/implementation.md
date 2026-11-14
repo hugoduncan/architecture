@@ -771,3 +771,7 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
   `test_unchanged_conflict_file_rechecks_cleanly`, and `Repo.cli`'s unused `env`.
 - History shallow/grafts legs assert exit 2 + `history-unavailable`.
 - Suite: `python3 -m unittest discover -s tests -p 'test_systura_*.py'` → 219 OK, 79s.
+
+## 2026-11-14 — Test review 5
+
+- Added 3 T5 steps; suite 219 OK (80s) at `a2bac75`.

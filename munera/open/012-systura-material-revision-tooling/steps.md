@@ -429,3 +429,27 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
 - [x] history `test_shallow_and_grafted_history_are_unavailable` checks only `detail.reason`: the
       shallow leg ignores the exit code, and neither leg asserts `history-unavailable` (the code the
       R20 matrix row relies on). Assert exit 2 + code for both.
+
+## T5 — Fifth test review follow-ups
+
+- [ ] `test_systura_maintain` checks nonmutation with its `snapshot` helper, which is production
+      `publish.capture(..., navigation=markdown_paths)`: the code under test is its own oracle, and it
+      sees only model/index/navigation `.md` bytes (not the Git index or other files). Used in
+      `assert_reindex_rejected`, `test_apply_refuses_changed_inputs_arguments_and_token`,
+      `test_cli_usage_errors_exit_2_without_writes`, `test_cli_preview_apply_and_idempotent_reindex`,
+      `test_reindex_capture_and_idempotence` and `test_reindex_complete_proposal_required`. Use the
+      independent `tree_state` (filesystem bytes + `git ls-files -s`) there, as `assert_rejected` does.
+- [ ] Recovery/later-edit refusal is tested four times over hand-written journals, even though
+      `recover` does not care which writer wrote the journal: authoring
+      `test_interrupted_build_is_recovered_by_maintenance_recover` and
+      `test_later_edit_refuses_recovery_and_keeps_journal` (subprocess), authoring
+      `test_interrupted_pin_recovers_and_later_edit_refuses` (the same with a different path), and maintain
+      `test_recovery_restores_partial_transaction_but_refuses_later_edits` (in-process `recover`).
+      Keep the subprocess pair. Delete the pin copy and the maintain copy, and update the R22/R23 rows
+      in acceptance-matrix.md (lines 45, 54).
+- [ ] Some maintain tests that go through the pure `plan` helper repeat token-CLI cases:
+      `test_reindex_manual_move_uses_old_index_to_repair_links` repeats `test_reindex_manual_move_preparation`
+      and `test_cli_old_index_repair_rebases_links_and_is_idempotent`;
+      `test_change_rejects_malformed_marker_in_input_catalog` repeats `test_cli_malformed_catalog_rejected`;
+      `test_index_cannot_silently_drop_deleted_ids` repeats `test_cli_missing_old_path_rejected`. Delete
+      these three (none is cited in the matrix).
