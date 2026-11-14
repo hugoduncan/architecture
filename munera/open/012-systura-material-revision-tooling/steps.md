@@ -173,9 +173,9 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
 - [ ] Verify historical assessment JSON and preexisting unresolved/adverse links/prose
       preserved; no new/revised Addresses cleared for acceptance.
 - [ ] Update help/usage/README and selected implementation-status docs after verification.
-      Done: `revision-tooling.md` rewritten, `navigation-maintenance.md` boundary.
-      Remaining: `working-with-versions.md`, `systura/INDEX.md`, `systura/relationships.md`,
-      `protocol-prototype-background.md` status links (R10 text is a proposition:
-      edit only with explicit revision judgment).
+      Done: `revision-tooling.md`, `navigation-maintenance.md`, `working-with-versions.md`,
+      `systura/INDEX.md`, `protocol-prototype-background.md` status text ("acceptance
+      pending"). R10 body untouched (proposition: needs explicit revision judgment).
+      After acceptance: drop "acceptance pending" wording.
 - [ ] Successfully review implementation before knowledge extraction; record limits
       and evidence, commit. Leave task open awaiting human acceptance.

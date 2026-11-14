@@ -6,7 +6,7 @@ of the standalone protocol or an authoring procedure. Follow the adopted
 and historical assessment references. The production policy uses document authority
 and Git-retained states; it does not use this experiment's JSON fences, sequential
 revision numbers, or ledger. The separate [production commands](revision-tooling.md)
-now implement Git-backed dependency currency checks and assessment storage.
+implement numbered revision markers, pinned links and freshness reports (task 012).
 
 ## Distinguish navigation, dependency, and evidence
 

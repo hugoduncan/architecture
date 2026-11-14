@@ -81,8 +81,8 @@ Following explicit review and target rechecks, 90 reviewable links now carry `@1
 Basis-only edits retain source revision 1; pin publication is recorded separately from
 the baseline. Matching pins are not approval, satisfaction, or archived reactivation.
 
-Python tools still implement SHA versions/unversioned links and assessment events.
-Existing evidence is unchanged. Current use is internal: no compatibility adapter or
+Task-012 Python tools implement numbered revisions, pinned links and freshness; old
+SHA/assessment-event commands are removed, pending acceptance review. Existing evidence is unchanged. Current use is internal: no compatibility adapter or
 general migration path is needed. Do not treat old tool output as numbered-revision
 conformance evidence or feed pinned syntax to the old parser.
 
@@ -95,13 +95,13 @@ remain explicit pending parser/maintenance reconciliation, not automatic redirec
 
 Read the [revision design guide](systura/working-with-versions.md) for the selected
 behavior and the separately labelled [existing commands](systura/revision-tooling.md)
-for current implementation. No new runtime verification or maintenance saving is claimed.
+for the task-012 commands. No new runtime verification or maintenance saving is claimed.
 
 ## Requirement refinement
 
 [D31](systura/decisions/D31-express-requirement-refinement-explicitly.md) adds unpinned
 Refines edges from more specific requirements to broader requirements. The relation
-records contribution, not complete coverage or satisfaction; tools still need support.
+records contribution, not complete coverage or satisfaction; task-012 tools validate it.
 
 ## Task-012 implementation design
 
@@ -137,7 +137,7 @@ is not governance approval; retired-source governance blocking remains open.
 [preview-first maintenance](systura/navigation-maintenance.md) for titles, paths,
 lifecycle, and derived indexes. Supported repairs preserve targets and historical
 evidence; no automatic semantic redirects or reassessments occur. Current maintenance
-does not allocate numbered revisions.
+allocates distinct numbered lifecycle revisions for retire/restore (task 012).
 
 [R9](systura/requirements/R9-separate-supporting-evidence-from-proposition-meaning.md)
 and [D15](systura/decisions/D15-treat-attachments-as-unversioned-supporting-evidence.md)

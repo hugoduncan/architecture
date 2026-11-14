@@ -1,14 +1,14 @@
 # Material revisions and local review
 
-## Protocol specified — tools and records pending
+## Protocol specified — tools implemented, acceptance pending
 
 [D21](decisions/D21-use-per-proposition-revision-numbers.md) selects per-proposition
 material revision numbers, [D22](decisions/D22-use-revision-pinned-links-for-local-review.md)
 local review, [D23](decisions/D23-require-proposition-fields-and-revision-metadata.md)
 the metadata field, and [D24](decisions/D24-pin-reviewable-relationship-target-revisions.md)
 pinned relationship syntax. The independent protocol now specifies these operations.
-[Existing commands](revision-tooling.md) still use SHA versions, unversioned links,
-and assessment events. All indexed definitions have committed revision-1 baselines;
+[Task-012 commands](revision-tooling.md) implement numbered markers, pins, freshness
+and guarded authoring; acceptance review is pending. Old SHA/event commands are removed. All indexed definitions have committed revision-1 baselines;
 90 reviewed links now carry pins and 22 unresolved/adverse links remain unassessed.
 Pin publication is recorded separately from the baseline. See [adoption](../baseline-adoption/INDEX.md). No backward
 compatibility or general migration path is required.

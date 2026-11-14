@@ -444,3 +444,11 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
   R10 body mentions retired tooling — it is a proposition; editing it needs a revision
   judgment, so left untouched.
 - Evidence: `python3 -m unittest discover -s tests -p 'test_systura_*.py'` → 209 OK, 71s.
+
+## 2026-11-14 — S7 pass 2: status docs
+
+- Replaced stale "tools still use SHA/assessment events" claims in `systura/INDEX.md`,
+  `working-with-versions.md`, `protocol-prototype-background.md` with task-012 status,
+  explicitly "acceptance pending". `systura/relationships.md` does not exist (step text was wrong).
+- Prose-only edits; `systura_review.py validate --state working` and
+  `systura_relationships.py check` exit 0. Remaining S7: matrix, full suite, smoke, review.
