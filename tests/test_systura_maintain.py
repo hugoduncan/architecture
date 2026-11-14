@@ -621,6 +621,12 @@ class MaintenanceTests(RecordsFixture):
         blocked = self.conflict_file('A', 1)
         self.assert_rejected(('--known-conflict', blocked, 'change', 'A', '--title', 'New',
                               '--non-material'), 'known-conflict')
+        # B is rewritten only by label repair; its identity B@1 blocks the change of A.
+        repaired = ('--known-conflict', self.conflict_file('B', 1), 'change', 'A', '--title', 'New',
+                    '--non-material')
+        self.assert_rejected(repaired, 'known-conflict')
+        detail = json.loads(self.run_cli(*repaired).stdout)['error']['detail']
+        self.assertEqual(('B', 1, self.path('B')), (detail['id'], detail['revision'], detail['location']))
         other = self.conflict_file('A', 2)
         result = self.run_cli('--known-conflict', other, 'change', 'A', '--title', 'New',
                               '--non-material')

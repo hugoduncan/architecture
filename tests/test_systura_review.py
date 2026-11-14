@@ -24,7 +24,7 @@ class ObsoleteCommandTests(RecordsFixture):
                 run = subprocess.run(['python3', str(CLI), '--root', str(self.root), *argv],
                                      capture_output=True, text=True)
                 self.assertEqual(2, run.returncode, run.stdout)
-                self.assertIn(json.loads(run.stdout)['error']['code'], ('usage', 'invalid-reference'))
+                self.assertEqual('usage', json.loads(run.stdout)['error']['code'])
                 self.assertEqual(b'{"malformed": historical\n', old.read_bytes())
                 self.assertEqual(['old.json'], sorted(p.name for p in events.iterdir()))
                 self.assertEqual(before, self.git('status', '--porcelain', '--untracked-files=all'))

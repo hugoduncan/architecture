@@ -257,13 +257,11 @@ class GitCliTests(unittest.TestCase):
         before = self.tree_state()
         for state in ("head", "working"):
             result = self.cli("check", "--state", state)
-            parsed = base().parse()
             self.assertEqual((state, "relationship-index", "read", [], True),
                              (result["state"], result["scope"], result["effect"],
                               result["pending"], result["index_matches"]))
-            self.assertEqual({"node_count": len(parsed.records), "edge_count": len(parsed.edges),
-                              "reviewable_count": sum(1 for e in parsed.edges if e.reviewable),
-                              "incomplete_count": len(parsed.diagnostics)},
+            self.assertEqual({"node_count": 3, "edge_count": 2, "reviewable_count": 1,
+                              "incomplete_count": 0},
                              {k: result[k] for k in ("node_count", "edge_count", "reviewable_count",
                                                      "incomplete_count")})
             self.assertNotIn("relationships", result)

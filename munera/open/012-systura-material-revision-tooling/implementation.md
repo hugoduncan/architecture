@@ -808,3 +808,15 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
 ## 2026-11-14 — Test review 7
 
 - Added 5 T7 steps; suite 216 OK (77s) at `0d70418`.
+
+## 2026-11-14 — T7 test review follow-ups
+
+- addressed 5 T7 review steps.
+- pin `source_target_and_prior_pin_identities_block` gains a repin leg (committed `D2@1` pin,
+  D2 at 2: conflict `D2@1` blocks `preview-pin … --revision 2`; unrelated conflict passes).
+- conflicts: new `status_blocks_pin_identity_distinct_from_current_target` (conflict `A@1` blocks
+  `status --all --state head` where B pins A@1 and A is 2; working, pinning A@2, succeeds); matrix R21 cite.
+  maintain rewritten-definition test: conflict `B@1` blocks `change A --title New` (label repair only).
+- Literal expectations in catalog `check_both_states_is_read_only` (3/2/1/0) and authoring
+  round-trip TSV; review obsolete commands assert `usage` exactly; conflict-binding comment fixed.
+- Suite: `python3 -m unittest discover -s tests -p 'test_systura_*.py'` → 217 OK, 78s.

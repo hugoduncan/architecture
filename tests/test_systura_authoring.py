@@ -16,7 +16,7 @@ from scripts import systura_catalog as catalog
 from scripts import systura_publish as publish
 from tests.systura_fixtures import (CLEAN, D1, INDEX, MAINTAIN, RELATIONSHIPS, REVIEW, SCRIPTS,
                                     BuildRepository as Repository,
-                                    PinRepository, base)
+                                    PinRepository)
 
 
 class RoundTripTests(Repository):
@@ -34,7 +34,7 @@ class RoundTripTests(Repository):
         applied = self.apply(saved, result["token"])
         self.assertEqual(("write", True, [INDEX], result["token"]),
                          (applied["effect"], applied["applied"], applied["changed"], applied["token"]))
-        self.assertEqual(base().parse().tsv(), (self.root / INDEX).read_bytes())
+        self.assertEqual(b"D1\taddresses\tR1\nD1\taffects\tQ1\n", (self.root / INDEX).read_bytes())
         self.assertFalse(publish.journal_path(self.root).exists())
         self.run_cli(RELATIONSHIPS, "check")
 

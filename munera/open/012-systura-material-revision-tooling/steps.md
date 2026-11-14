@@ -478,22 +478,22 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
 
 ## T7 — Seventh test review follow-ups
 
-- [ ] pin `test_source_target_and_prior_pin_identities_block` has no prior pin: CLEAN's
+- [x] pin `test_source_target_and_prior_pin_identities_block` has no prior pin: CLEAN's
       D1 → D2 edge is unpinned, so the `edge.pin` block in `authoring.check_target` (plan/authoring.md
       "target current/pin identities") is untested, yet acceptance-matrix R22 cites the name for it.
       Add a repin leg (committed `D2@1` pin, D2 advanced to 2, conflict on D2@1 blocks
       `preview-pin … --revision 2`), or rename and fix the matrix cite.
-- [ ] Conflict legs missing for identities that differ from the edited/current one:
+- [x] Conflict legs missing for identities that differ from the edited/current one:
       conflicts `test_status_reports_edge_identifying_error_before_pending` never has a pin that
       differs from the current target (e.g. conflict `A@1` blocks `status --all --state head`
       where B pins A@1 and A is 2, but not the working state pinning A@2); maintain
       `test_cli_change_and_reindex_block_rewritten_definition_conflicts` never blocks on a
       definition rewritten only by label repair (conflict `B@1` must block `change A --title New`).
-- [ ] Production computes expected values: catalog `test_check_both_states_is_read_only` derives
+- [x] Production computes expected values: catalog `test_check_both_states_is_read_only` derives
       counts from `base().parse()` and authoring `test_preview_writes_nothing_and_apply_publishes_through_journal`
       expects `base().parse().tsv()`. Use literals (3/2/1/0; `b"D1\taddresses\tR1\nD1\taffects\tQ1\n"`),
       as graph `test_validate_counts_and_incomplete_pins` does.
-- [ ] review `ObsoleteCommandTests` accepts `('usage', 'invalid-reference')`; `invalid-reference`
+- [x] review `ObsoleteCommandTests` accepts `('usage', 'invalid-reference')`; `invalid-reference`
       exists nowhere in scripts or plan. Assert `usage` exactly.
-- [ ] conflicts `test_build_binds_conflict_paths_and_digests` comment says rewritten conflict bytes
+- [x] conflicts `test_build_binds_conflict_paths_and_digests` comment says rewritten conflict bytes
       "re-bind stat identity"; conflict manifest entries carry only path/digest. Fix the comment.

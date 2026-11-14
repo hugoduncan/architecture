@@ -123,6 +123,16 @@ class ReadBlockingTests(Fixture):
         result = self.repo.cli(*self.flags(("Q", 1)), "status", "--all")
         self.assertEqual(["pending", "pending"], [e["status"] for e in result["dependencies"]])
 
+    def test_status_blocks_pin_identity_distinct_from_current_target(self):
+        # HEAD: B pins A@1 while A is 2; working: B pins A@2.
+        self.repo.write(chain(a=2, pin_b="A@2"))
+        error = self.code(*self.flags(("A", 1)), "status", "--all", "--state", "head")
+        self.assertEqual(("known-conflict", "B", "A", "A", 1),
+                         (error["code"], error["detail"]["source"], error["detail"]["target"],
+                          error["detail"]["id"], error["detail"]["revision"]))
+        result = self.repo.cli(*self.flags(("A", 1)), "status", "--all", "--state", "working")
+        self.assertEqual(["pending", "pending"], [e["status"] for e in result["dependencies"]])
+
 
 class UnresolvedCommandTests(Fixture):
     """find/node/graph/validate and recovery validate conflict input but never resolve identities."""
@@ -191,8 +201,8 @@ class BuildBindingTests(Repository):
         error = self.run_cli(RELATIONSHIPS, "--known-conflict", other, *apply, code=2)["error"]
         self.assertEqual(("stale-preview", "operation"), (error["code"], error["detail"]["reason"]))
         self.conflict(document(("R1", 1)))
-        # Rewritten conflict bytes re-bind stat identity; a fresh preview applies
-        # with --known-conflict omitted because saved paths stay mandatory.
+        # Conflict manifest entries bind only path and digest: a fresh preview over the
+        # rewritten file applies with --known-conflict omitted (saved paths stay mandatory).
         result = self.run_cli(RELATIONSHIPS, *flag, "build")
         saved.write_text(json.dumps(result))
         applied = self.run_cli(RELATIONSHIPS, "build", "--apply", "--preview", saved, "--token", result["token"])

@@ -155,6 +155,16 @@ class ConflictTests(Repository):
                                      code=2)["error"]
                 self.assertEqual(("known-conflict", ident), (error["code"], error["detail"]["id"]))
         self.run_cli("--known-conflict", self.conflict("R1", 7), "preview-pin", *CLEAN)
+        # Repin: committed D2@1 pin, D2 advanced to 2; the prior pin identity D2@1 blocks.
+        self.write(D1, self.read(D1).replace("[D2 — Store]", "[D2@1 — Store]"))
+        self.bump(D2, 1, 2)
+        self.commit()
+        repin = ("D1", "depends-on", "D2", "--revision", "2", *CLEAN[5:])
+        error = self.run_cli("--known-conflict", self.conflict("D2", 1), "preview-pin", *repin,
+                             code=2)["error"]
+        self.assertEqual(("known-conflict", "D2", 1),
+                         (error["code"], error["detail"]["id"], error["detail"]["revision"]))
+        self.run_cli("--known-conflict", self.conflict("R1", 7), "preview-pin", *repin)
 
     def test_prepared_number_blocks(self):
         self.bump(D1, 1, 2)
