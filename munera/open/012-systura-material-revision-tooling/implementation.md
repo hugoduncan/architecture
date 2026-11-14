@@ -42,3 +42,17 @@
   all delegated contract details are now frozen in plan.md rather than deferred
   to code behavior. No inconsistencies found between design.md,
   acceptance-design.md, product-allocation.md, and R19–R27/D25–D30/D32.
+
+## 2026-11-13 — Plan ambiguity review
+
+- Ambiguity review added 6 new unchecked design steps. Reviewed plan/steps at
+  `3040363` against design, acceptance/allocation, R19–R27, D25–D30/D32,
+  CLI-R8–CLI-R15, D21–D24/D31, relevant protocol, existing CLI/publication code
+  and safety tests. No plan/steps edits, implementation or runtime verification.
+- Publication handoff: `systura_maintain.py` already owns the worktree Git-path
+  journal, nonblocking advisory lock and before/after rollback; its CLI currently
+  recomputes on `--apply`, rather than consuming an earlier preview token. Preserve
+  its recovery safety tests while extending that boundary, not its old CLI semantics.
+- For the following inconsistency pass, distinguish incomplete contracts recorded
+  here from direct contradictions still to review: error exits, report lifecycle/
+  status representation, and retained-occurrence resolution versus exact selection.
