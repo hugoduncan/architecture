@@ -34,9 +34,11 @@ strings, or fragments in paths. Paths must not escape the repository.
 | Affects | affects | Unpinned | Implications for a quality, not necessarily improvement |
 | Replaces | replaces | Unpinned | Supersedes target; does not itself retire it or redirect references |
 | Related to | related-to | Unpinned | Connection without stronger semantics |
+| Refines | refines | Unpinned | More specific child requirement contributes to broader parent requirement |
 
 The containing definition is the source. Addresses requires a decision source and
-requirement target; Affects requires a quality target. Other kinds permit any types.
+requirement target; Affects requires a quality target. Refines requires requirement
+source and target. Other kinds permit any types.
 Record each source/relation/logical-target triple once: two pins for the same triple
 are duplicates, not different edges. Distinct kinds are separate. Do not author
 inverse backlinks or infer inverse/transitive assertions.
@@ -47,6 +49,19 @@ number or use `@Unknown`. Malformed pins and pins on unreviewable kinds are erro
 A known old revision is a valid basis needing review, not an invalid logical link.
 Follow [local review](relation-aware-reviews.md) and [freshness reporting](review-reporting.md).
 Matching pins establish neither approval nor completion of source review.
+
+## Requirement refinement
+
+Author `Refines: [PARENT-ID — Parent title](relative-path.md)` from child to parent.
+The child must state a more concrete obligation contributing to the parent; explain
+that contribution in its rationale or a refinement map. Reject self-links and cycles
+in the Refines subgraph, including archived records and cross-entity links. Multiple
+parents are permitted; each asserted contribution needs justification.
+
+Refines is unpinned and has no automatic freshness stream. It asserts neither complete
+parent coverage nor individual/joint satisfaction, AND/OR grouping, inheritance, or
+approval. Do not infer or store transitive/inverse assertions. Review adequacy when
+meanings change; a separate Depends on assertion is needed for validity dependence.
 
 ## Derived index
 

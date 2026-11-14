@@ -29,11 +29,11 @@ The protocol and development description remain independently complete.
 
 [systura-cli](../systura/systura-cli/INDEX.md) contains candidate
 requirements CLI-R1–CLI-R7, separate from protocol and task-012 records.
-Current command/source inspection informed goals; the CLI cannot generate requirement
-meaning and real-root reindex/check still reject `D16@1`. Existing tools generated and
-checked this new entity's indexes in an isolated repository; only its catalog and Related to rows were merged. No pins, task choices, or tool code changed.
+Current tools cannot generate requirement meaning or parse existing pins. Isolated
+index generation/checks succeeded for the initial goals; no tool code changed.
 See [observations](../systura/systura-cli/tooling-observations.md) for evidence limits.
-Review these product goals before detailed refinement or task-012 reconciliation.
+D31 adds unpinned child-to-parent Refines edges; protocol/model updated, Python
+support pending. Task-012 reconciliation remains separate.
 
 ## KAOS view and authoritative model
 

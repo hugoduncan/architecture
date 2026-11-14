@@ -22,7 +22,7 @@ For Depends on and Addresses, pin the target material revision:
 - Addresses: [R6@2 — Detect Outdated Information](../requirements/R6-detect-outdated-information.md)
 ```
 
-For Affects, Replaces, and Related to, retain unpinned logical targets:
+For Affects, Replaces, Related to, and Refines, retain unpinned logical targets:
 
 ```markdown
 - Related to: [R6 — Detect Outdated Information](../requirements/R6-detect-outdated-information.md)
@@ -44,11 +44,24 @@ revisions, or materially conflicting identities cannot yield verified freshness.
 | Affects | affects | Implications for a quality; not necessarily improvement |
 | Replaces | replaces | Supersedes target; does not itself retire it or redirect links |
 | Related to | related-to | Connection without stronger semantics |
+| Refines | refines | More specific child requirement contributes to broader parent; unpinned |
 
 The containing definition is the source. Record one assertion per source/relation/
 logical-target triple; different pins do not create distinct edges. Distinct relation
 types remain separate. Do not author inverse backlinks or infer undeclared edges.
 Addresses requires no Depends on assertion and is not a validity dependency.
+
+## Requirement refinement
+
+[D31](systura/decisions/D31-express-requirement-refinement-explicitly.md) adds Refines
+from child requirement to parent requirement, using an unpinned logical target.
+Both endpoints must be requirements. Reject self-links and cycles in the refinement
+subgraph, including archived and cross-entity records. Multiple parents are allowed
+with explicit contribution rationale. The link does not imply complete coverage,
+individual/joint satisfaction, AND/OR grouping, inheritance, or approval. Do not infer
+inverse/transitive assertions. Review adequacy when meaning changes; Refines does
+not create a validity dependency or automatic freshness stream. Python support remains
+unimplemented alongside pin support.
 
 ## Local review and propagation
 
@@ -106,30 +119,14 @@ Renaming or moving a target requires updating incoming navigation links, includi
 those in archived definitions; exact-version citations derive paths from history. Stable IDs preserve identity but do not eliminate this
 maintenance cost. Archives are not frozen snapshots; Git retains earlier text.
 
-## Existing commands — unversioned grammar only
+## Existing commands — older grammar only
 
-From the repository root, using Python 3.10 or later (standard library only):
+The current `scripts/systura_relationships.py build|check` commands validate the older
+unversioned grammar, not pins or Refines. Do not use their success as current-protocol
+conformance. Tool changes are separate work; [existing usage](systura/revision-tooling.md)
+records the implementation boundary. Structural validation never establishes semantic
+refinement, approval, or review completion.
 
-```sh
-python3 scripts/systura_relationships.py build
-python3 scripts/systura_relationships.py check
-python3 -m unittest discover -s tests -p 'test_systura_relationships.py'
-```
-
-Both commands validate proposition indexes, definition identity/location, target
-IDs/titles/paths, supported relation labels and endpoint types, and duplicate
-edges. `build` replaces the derived file only after validation. `check` makes no
-changes and fails if the file is absent or differs from generated output.
-`--root PATH` selects a repository root without changing working directory.
-This is not a full proposition-field or arbitrary-prose-link validator.
-
-Discover outgoing and incoming assertions without reading definitions:
-
-```sh
-awk -F '\t' '$1 == "D2"' systura/relationships-index.tsv
-awk -F '\t' '$3 == "R2"' systura/relationships-index.tsv
-```
-
-Generation reads definitions; discovery reads the resulting index. Context savings
-are expected, not a measured claim. There is no automatic regeneration hook:
-run `build`, then `check`, after changing definitions or indexes.
+For discovery, filter the logical-edge TSV by source/target ID, then retrieve selected
+definitions through proposition indexes. Generation must read authoritative definitions;
+no automatic regeneration hook is assumed. Context savings remain unmeasured.

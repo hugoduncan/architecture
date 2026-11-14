@@ -6,7 +6,7 @@
 | Addresses | Is this decision appropriate for this requirement revision? |
 
 Neither proves satisfaction. Addresses needs no Depends on assertion. Related to,
-Affects, and Replaces have no target-pin review stream.
+Affects, Replaces, and Refines have no target-pin review stream.
 
 ## Triggers
 

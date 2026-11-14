@@ -153,6 +153,8 @@ D30	depends-on	D21
 D30	depends-on	D22
 D30	depends-on	D23
 D30	depends-on	D24
+D31	addresses	R3
+D31	related-to	D24
 D4	addresses	R3
 D4	addresses	R4
 D4	affects	Q2

@@ -98,6 +98,12 @@ Read the [revision design guide](systura/working-with-versions.md) for the selec
 behavior and the separately labelled [existing commands](systura/revision-tooling.md)
 for current implementation. No new runtime verification or maintenance saving is claimed.
 
+## Requirement refinement
+
+[D31](systura/decisions/D31-express-requirement-refinement-explicitly.md) adds unpinned
+Refines edges from more specific requirements to broader requirements. The relation
+records contribution, not complete coverage or satisfaction; tools still need support.
+
 ## Task-012 implementation design
 
 [Task 012](../munera/open/012-systura-material-revision-tooling/design.md) allocates
