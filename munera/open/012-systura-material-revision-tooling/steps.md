@@ -644,3 +644,17 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
       (`staged_target_change_is_pending`, `bump`). Add a pin leg: `preview-pin` CLEAN, then edit D2 working
       prose (marker unchanged), `apply-pin` → exit 2 with the refusal code (currently `invalid-pin`
       `target-pending`) and D1 bytes unchanged (no `D2@1`). Cite it in acceptance-matrix R22 row 1.
+
+## T15 — Fifteenth test review follow-ups
+
+- [ ] maintain `test_retirement_rebases_incoming_outgoing_and_external_navigation` drives `retire`/`restore`
+      through the `plan` helper, which calls `propose` without the lifecycle `revision` production always
+      passes (`proposal` → `lifecycle_revision`), and asserts restore returns A byte-identical — unreachable
+      (production gives `Revision: 2` then `3`; T6 pattern). Its unique legs (archived A's outgoing link
+      rebased to `../U-record.md`, external `notes.md` fragment link rebased, literal `A@abcdef` kept) have
+      no CLI coverage. Rewrite as token-CLI `retire A` → commit → `restore A`, asserting those bytes and
+      A's revision markers; delete the `plan` version.
+- [ ] maintain `test_ignored_canonical_definitions_are_not_silently_omitted` gets its inputs from the test
+      `snapshot` (`publish.capture`), not the production maintenance capture (`capture.first_capture`), so
+      it does not show that `reindex` finds gitignored canonical definitions. Drive it through token-CLI
+      `reindex --non-material` (preview lists the N index row; apply writes it) and drop the `plan` leg.

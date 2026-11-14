@@ -945,3 +945,7 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
 - pin: new `target_edit_after_preview_is_refused` (preview CLEAN, edit D2 prose, `apply-pin` → exit 2
   `invalid-pin` `target-pending`, D1 unchanged); matrix R22 row 1 cites it.
 - Suite: `python3 -m unittest discover -s tests -p 'test_systura_*.py'` → 218 OK, 95s.
+
+## 2026-11-14 — Test review 15
+
+- Added 2 T15 steps; suite 218 OK (97s) at `69e8b4b`.
