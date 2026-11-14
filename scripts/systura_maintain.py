@@ -17,6 +17,7 @@ import sys
 
 try:
     from . import systura_authoring as authoring
+    from . import systura_capture as capture_state
     from . import systura_catalog as catalog
     from . import systura_cli as cli
     from . import systura_conflicts as conflicts
@@ -25,6 +26,7 @@ try:
     from . import systura_publish as publish
 except ImportError:
     import systura_authoring as authoring
+    import systura_capture as capture_state
     import systura_catalog as catalog
     import systura_cli as cli
     import systura_conflicts as conflicts
@@ -255,7 +257,8 @@ def block_conflicts(name, ident, files, after, changed, known):
 
 
 def proposal(root, head, operation):
-    """Fresh capture -> (request, before, after, pending) for a maintenance operation."""
+    """Fresh capture -> (request, before, after, pending, diagnostics) for a maintenance
+    operation; diagnostics are the proposed working catalog's (like authoring previews)."""
     name, arguments, paths = operation['name'], operation['arguments'], operation['conflicts']
     known = conflicts.load(paths)
     navigation, files = capture(root, head, known)
@@ -279,10 +282,10 @@ def proposal(root, head, operation):
     request = publish.bound_request(root, head, operation, files, before, proposed, writes=changed,
                                     navigation=navigation, allocations=allocations,
                                     conflicts=known.entries)
+    selected = catalogs_for(root, head, after)
     if preview_pending is None:
-        selected = catalogs_for(root, head, after)
         preview_pending = catalog.pending(selected['head'], selected['index'], selected['working'])
-    return request, before, proposed, preview_pending
+    return request, before, proposed, preview_pending, selected['working'].diagnostics
 
 
 def run(argv, context):
@@ -302,19 +305,18 @@ def run(argv, context):
         scope = OPERATION_SCOPE[args.operation]
         if args.apply:
             def fresh(paths):
-                req, before, after, _ = proposal(root, head, {**operation, 'conflicts': paths})
-                return req, before, after
+                return proposal(root, head, {**operation, 'conflicts': paths})[:3]
 
             req, before, after = publish.apply(root, args.preview, args.token, operation, fresh)
-            selected = catalog.current_catalogs(root, head, catalog.working_snapshot(root))[1]
-            pending = catalog.pending(selected['head'], selected['index'], selected['working'])
-            result = cli.envelope(root, head, 'working', scope, 'write', pending)
+            _, selected, pending = capture_state.current_state(root, head)
+            result = cli.envelope(root, head, 'working', scope, 'write', pending,
+                                  selected['working'].diagnostics)
             result.update(publish.presentation(req, before, after, True))
         else:
             publish.refuse_journal(root)
             operation['conflicts'] = paths or []
-            req, before, after, pending = proposal(root, head, operation)
-            result = cli.envelope(root, head, 'working', scope, 'preview', pending)
+            req, before, after, pending, diagnostics = proposal(root, head, operation)
+            result = cli.envelope(root, head, 'working', scope, 'preview', pending, diagnostics)
             result.update(publish.presentation(req, before, after, False))
         return result
     except catalog.CatalogError:

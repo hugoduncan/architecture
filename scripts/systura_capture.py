@@ -1,0 +1,75 @@
+"""Shared read capture boundary and current-state projection (Python 3.10+).
+
+Non-CLI module used by every entry point: review reads and `relationships check`
+capture through `read_capture` and finish with `recheck` (plan/snapshots.md
+step 5); post-write results project `current_state`.
+"""
+
+import os
+import subprocess
+
+try:
+    from . import systura_catalog as catalog
+    from . import systura_history as history
+except ImportError:
+    import systura_catalog as catalog
+    import systura_history as history
+
+
+def current_state(root, head, working=None):
+    """Validated HEAD/index/working catalogs over one working capture.
+
+    WORKING defaults to a fresh `catalog.working_snapshot(root)`.
+    Returns (snapshots, catalogs, pending_ids).
+    """
+    working = catalog.working_snapshot(root) if working is None else working
+    snapshots, catalogs = catalog.current_catalogs(root, head, working)
+    return snapshots, catalogs, catalog.pending(catalogs["head"], catalogs["index"], catalogs["working"])
+
+
+def fingerprint(root, working, conflict_paths=()):
+    """Inputs rechecked before success; any movement is a capture race.
+
+    Covers the shared repository observation (`catalog.observe_repository`:
+    HEAD commit and symbolic target, raw index and split-index backing files,
+    staged entries, shallow/graft configuration), retained roots, known-conflict
+    bytes and the working capture (exact bytes, symlinks, and the lstat/listing
+    inventory recorded by `catalog.working_snapshot`).
+    """
+    observed = catalog.observe_repository(root)
+    return {**observed, "roots": history.retained_roots(root, observed["head"]["oid"]),
+            "conflicts": tuple((path, catalog.read_optional(path)) for path in conflict_paths),
+            "working": (working.files, working.symlinks, working.inventory)}
+
+
+CAPTURE_HOOK = "SYSTURA_CAPTURE_HOOK"
+
+
+def capture_boundary(root):
+    """Deterministic test coordination point between projection and recheck.
+
+    When SYSTURA_CAPTURE_HOOK names an executable it runs (cwd ROOT) and may
+    mutate the repository; read commands must then fail `capture-race`.
+    """
+    hook = os.environ.get(CAPTURE_HOOK)
+    if hook:
+        subprocess.run([hook], cwd=root, check=True)
+
+
+def recheck(root, before, conflict_paths=()):
+    capture_boundary(root)
+    if fingerprint(root, catalog.working_snapshot(root), conflict_paths) != before:
+        raise catalog.CatalogError("capture-race", "repository inputs changed during capture; re-run")
+
+
+def read_capture(root, head, conflict_paths=()):
+    """One working capture, fingerprinted and validated with HEAD/index catalogs.
+
+    Returns (before, snapshots, catalogs, pending_ids); callers project, then `recheck`
+    (snapshots.md step 5) before returning success.
+    """
+    working = catalog.working_snapshot(root)
+    before = fingerprint(root, working, conflict_paths)
+    if before["head"]["oid"] != head:
+        raise catalog.CatalogError("capture-race", "HEAD moved during capture; re-run")
+    return (before, *current_state(root, head, working))

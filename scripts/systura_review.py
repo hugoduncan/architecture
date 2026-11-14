@@ -35,13 +35,11 @@ and SHA references are rejected as usage errors; historical assessment JSON is
 never read or written.
 """
 
-import json
-import os
-import subprocess
 import sys
 
 try:
     from . import systura_authoring as authoring
+    from . import systura_capture as capture
     from . import systura_catalog as catalog
     from . import systura_cli as cli
     from . import systura_conflicts as conflicts
@@ -50,6 +48,7 @@ try:
     from . import systura_publish as publish
 except ImportError:
     import systura_authoring as authoring
+    import systura_capture as capture
     import systura_conflicts as conflicts
     import systura_catalog as catalog
     import systura_cli as cli
@@ -128,57 +127,6 @@ def positive(value):
     if catalog.POSITIVE.fullmatch(value) is None:
         raise cli.Usage(f"{value!r}: expected a positive decimal revision without leading zeroes")
     return int(value)
-
-
-# ---------------------------------------------------------------- capture boundary
-
-def fingerprint(root, working, conflict_paths=()):
-    """Inputs rechecked before success; any movement is a capture race.
-
-    Covers the shared repository observation (`catalog.observe_repository`:
-    HEAD commit and symbolic target, raw index and split-index backing files,
-    staged entries, shallow/graft configuration), retained roots, known-conflict
-    bytes and the working capture (exact bytes, symlinks, and the lstat/listing
-    inventory recorded by `catalog.working_snapshot`).
-    """
-    observed = catalog.observe_repository(root)
-    return {**observed, "roots": history.retained_roots(root, observed["head"]["oid"]),
-            "conflicts": tuple((path, catalog.read_optional(path)) for path in conflict_paths),
-            "working": (working.files, working.symlinks, working.inventory)}
-
-
-CAPTURE_HOOK = "SYSTURA_CAPTURE_HOOK"
-
-
-def capture_boundary(root):
-    """Deterministic test coordination point between projection and recheck.
-
-    When SYSTURA_CAPTURE_HOOK names an executable it runs (cwd ROOT) and may
-    mutate the repository; read commands must then fail `capture-race`.
-    """
-    hook = os.environ.get(CAPTURE_HOOK)
-    if hook:
-        subprocess.run([hook], cwd=root, check=True)
-
-
-def recheck(root, before, conflict_paths=()):
-    capture_boundary(root)
-    if fingerprint(root, catalog.working_snapshot(root), conflict_paths) != before:
-        raise catalog.CatalogError("capture-race", "repository inputs changed during capture; re-run")
-
-
-def read_capture(root, head, conflict_paths=()):
-    """One working capture, fingerprinted and validated with HEAD/index catalogs.
-
-    Returns (before, snapshots, catalogs, pending_ids); callers project, then `recheck`
-    (snapshots.md step 5) before returning success.
-    """
-    working = catalog.working_snapshot(root)
-    before = fingerprint(root, working, conflict_paths)
-    if before["head"]["oid"] != head:
-        raise catalog.CatalogError("capture-race", "HEAD moved during capture; re-run")
-    snapshots, catalogs = catalog.current_catalogs(root, head, working)
-    return before, snapshots, catalogs, catalog.pending(catalogs["head"], catalogs["index"], catalogs["working"])
 
 
 # ---------------------------------------------------------------- commands
@@ -296,7 +244,7 @@ def run(argv, context):
     known = conflicts.load(conflict_paths)
     if args.command == "resolve":
         ident, revision = history.parse_reference(args.reference)
-    before, _, catalogs, pending_ids = read_capture(root, head, conflict_paths)
+    before, _, catalogs, pending_ids = capture.read_capture(root, head, conflict_paths)
     current_ids = set().union(*(c.records for c in catalogs.values()))
     if args.command == "current":
         result = cli.envelope(root, head, args.state, "current", "read", pending_ids)
@@ -334,7 +282,7 @@ def run(argv, context):
                 if known.blocked(args.id, number):
                     raise conflicts.error(args.id, number, input_state="retained")
             result.update(id=args.id, occurrences=occurrences, pre_numbering_commits=pre)
-    recheck(root, before, conflict_paths)
+    capture.recheck(root, before, conflict_paths)
     return result
 
 
@@ -383,8 +331,7 @@ def author(args, root, head):
         return proposal_of(root, head, saved["arguments"], paths)[:3]
 
     req, before, after = publish.apply(root, args.preview, args.token, operation, fresh)
-    _, catalogs = catalog.current_catalogs(root, head, catalog.working_snapshot(root))
-    pending_ids = catalog.pending(catalogs["head"], catalogs["index"], catalogs["working"])
+    _, catalogs, pending_ids = capture.current_state(root, head)
     result = cli.envelope(root, head, "working", scope, "write", pending_ids, catalogs["working"].diagnostics)
     result.update(publish.presentation(req, before, after, True))
     return result

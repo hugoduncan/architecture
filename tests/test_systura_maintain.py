@@ -334,6 +334,25 @@ class MaintenanceTests(GitFixture):
         self.assertIn(b'# A New', (self.root / self.path('A')).read_bytes())
         self.assertEqual([], json.loads(self.run_cli('reindex', '--non-material').stdout)['changed'])
 
+    def test_preview_and_apply_emit_working_catalog_diagnostics(self):
+        review = CLI.parent / 'systura_review.py'
+
+        def validate():
+            run = subprocess.run(['python3', str(review), '--root', str(self.root),
+                                  'validate', '--state', 'working'], capture_output=True, text=True)
+            self.assertEqual(0, run.returncode, run.stdout)
+            return json.loads(run.stdout)['diagnostics']
+
+        expected = validate()
+        self.assertEqual(['incomplete-pin'] * 2, [d['code'] for d in expected])
+        response, saved = self.preview('change', 'A', '--title', 'New', '--non-material')
+        self.assertEqual(expected, response['diagnostics'])
+        self.assertEqual(expected, self.preview('reindex', '--non-material')[0]['diagnostics'])
+        result = self.run_cli('change', 'A', '--title', 'New', '--non-material',
+                              '--apply', '--preview', str(saved), '--token', response['token'])
+        self.assertEqual(0, result.returncode, result.stdout)
+        self.assertEqual(validate(), json.loads(result.stdout)['diagnostics'])
+
     def test_apply_refuses_changed_inputs_arguments_and_token(self):
         response, saved = self.preview('change', 'A', '--title', 'New', '--non-material')
         token = response['token']

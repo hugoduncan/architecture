@@ -266,17 +266,17 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
 
 ## R5 — Fifth implementation review follow-ups
 
-- [ ] Build preview/apply add an undocumented `relationships` field outside results.md's
+- [x] Build preview/apply add an undocumented `relationships` field outside results.md's
       preview/apply schema (`systura_relationships.py:112`; asserted at
       `test_systura_catalog.py:362`). Remove it, or freeze it in results.md and the usage guide.
-- [ ] Maintenance preview/apply envelopes always emit `diagnostics: []` (`systura_maintain.py`
+- [x] Maintenance preview/apply envelopes always emit `diagnostics: []` (`systura_maintain.py`
       `cli.envelope(..., pending)`), while build/authoring emit working-catalog diagnostics
       (actual repo: reindex preview 0 vs build/preview-revision 46 `incomplete-pin`). Emit the
       selected working catalog's diagnostics consistently; test.
-- [ ] `systura_relationships.py` now imports the `systura_review` entry point (and transitively
+- [x] `systura_relationships.py` now imports the `systura_review` entry point (and transitively
       authoring/publish/graph/history) just for `read_capture`/`recheck`. Move the read capture
       boundary (`fingerprint`, `capture_boundary`, `recheck`, `read_capture`) into a shared
       non-CLI module so entry points do not depend on each other.
-- [ ] Post-write state is rebuilt by three copies of `current_catalogs(working_snapshot)` →
+- [x] Post-write state is rebuilt by three copies of `current_catalogs(working_snapshot)` →
       `pending` (`relationships.capture`, maintain apply, `review.author` apply), beside
       `read_capture`'s same projection. Use one helper returning snapshots/catalogs/pending.

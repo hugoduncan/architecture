@@ -91,5 +91,7 @@ Unknown IDs absent from all three states fail.
   state recovery. Missing journal is an explicit error, not invented success.
 
 All successful read/preview results expose pending context; write results describe
-post-write pending context. JSON object keys are sorted; diagnostic arrays sort by
+post-write pending context. Every preview (build, authoring, maintenance) emits the
+proposed working catalog's diagnostics; every apply emits the post-write working
+catalog's. JSON object keys are sorted; diagnostic arrays sort by
 location/line/code/edge, treating null as empty for ordering.

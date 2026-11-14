@@ -17,19 +17,19 @@ from pathlib import Path
 import sys
 
 try:
+    from . import systura_capture as capture
     from . import systura_catalog as catalog
     from . import systura_cli as cli
     from . import systura_conflicts as conflicts
     from . import systura_graph as graph
     from . import systura_publish as publish
-    from . import systura_review as review
 except ImportError:
+    import systura_capture as capture
+    import systura_catalog as catalog
+    import systura_cli as cli
     import systura_conflicts as conflicts
     import systura_graph as graph
     import systura_publish as publish
-    import systura_review as review
-    import systura_catalog as catalog
-    import systura_cli as cli
 
 
 KINDS = catalog.KINDS
@@ -47,12 +47,6 @@ def arguments(argv):
     return parser.parse_args(argv)
 
 
-def capture(root, head):
-    """Validate HEAD, staged and working catalogs; return (catalogs, snapshots, pending)."""
-    snapshots, catalogs = catalog.current_catalogs(root, head, catalog.working_snapshot(root))
-    return catalogs, snapshots, catalog.pending(catalogs["head"], catalogs["index"], catalogs["working"])
-
-
 def run(argv, context):
     args = arguments(argv)
     root, head = catalog.repository(args.root)
@@ -63,7 +57,7 @@ def run(argv, context):
     if args.command == "check":
         # Same capture boundary as review reads (plan/snapshots.md step 5).
         conflicts.load(paths)
-        before, snapshots, catalogs, pending = review.read_capture(root, head, paths)
+        before, snapshots, catalogs, pending = capture.read_capture(root, head, paths)
         selected = catalogs[args.state]
         actual = snapshots[args.state].files.get(catalog.RELATIONSHIP_INDEX)
         if actual != selected.tsv():
@@ -73,7 +67,7 @@ def run(argv, context):
                 location=catalog.RELATIONSHIP_INDEX, input_state=args.state)
         result = cli.envelope(root, head, args.state, "relationship-index", "read", pending, selected.diagnostics)
         result.update(graph.validate(selected), index_matches=True)
-        review.recheck(root, before, paths)
+        capture.recheck(root, before, paths)
         return result
     if not (args.apply and args.preview and args.token) and (args.apply or args.preview or args.token):
         raise cli.Usage("build --apply requires --preview FILE and --token TOK")
@@ -85,9 +79,8 @@ def run(argv, context):
         entries = conflicts.load(paths).entries
         writes = (catalog.RELATIONSHIP_INDEX,)
         _, working = publish.capture(root, head, writes=writes, conflicts=entries)
-        _, catalogs = catalog.current_catalogs(root, head, working)
+        _, catalogs, pending = capture.current_state(root, head, working)
         selected = catalogs["working"]
-        pending = catalog.pending(catalogs["head"], catalogs["index"], selected)
         before = {catalog.RELATIONSHIP_INDEX: working.files.get(catalog.RELATIONSHIP_INDEX)}
         after = {catalog.RELATIONSHIP_INDEX: selected.tsv()}
         request = publish.bound_request(root, head, {**operation, "conflicts": paths}, working.files,
@@ -100,7 +93,7 @@ def run(argv, context):
             return req, before, after
 
         req, before, after = publish.apply(root, args.preview, args.token, operation, fresh)
-        catalogs, _, pending = capture(root, head)
+        _, catalogs, pending = capture.current_state(root, head)
         selected = catalogs["working"]
         result = cli.envelope(root, head, "working", "build", "write", pending, selected.diagnostics)
         result.update(publish.presentation(req, before, after, True))
@@ -109,7 +102,6 @@ def run(argv, context):
         req, before, after, selected, pending = compute(operation["conflicts"])
         result = cli.envelope(root, head, "working", "build", "preview", pending, selected.diagnostics)
         result.update(publish.presentation(req, before, after, False))
-    result["relationships"] = len(after[catalog.RELATIONSHIP_INDEX].splitlines())
     return result
 
 

@@ -586,3 +586,17 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
 ## 2026-11-14 — Implementation review 5
 
 - Added 4 R5 steps; suite 218 OK (83s) at `f2304a4`.
+
+## 2026-11-14 — R5 review follow-ups
+
+- addressed 4 R5 review steps.
+- Build preview/apply no longer emit `relationships` (removed, not frozen); test asserts absence.
+- New non-CLI `scripts/systura_capture.py`: `fingerprint`, `CAPTURE_HOOK`, `capture_boundary`,
+  `recheck`, `read_capture`, plus `current_state(root, head, working=None)` → (snapshots, catalogs,
+  pending). `systura_relationships.py` no longer imports `systura_review`; build compute, build/
+  maintain/authoring apply and `read_capture` all use `current_state`.
+- Maintenance preview emits the proposed working catalog's diagnostics (`proposal` returns them);
+  apply emits post-write working diagnostics. Frozen in plan/results.md for all previews/applies.
+  Test `test_preview_and_apply_emit_working_catalog_diagnostics`.
+- Suite: `python3 -m unittest discover -s tests -p 'test_systura_*.py'` → 219 OK, 84s. Actual repo:
+  relationships check/build and reindex preview exit 0, 46 diagnostics each, changed []; tree unchanged.
