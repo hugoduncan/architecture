@@ -127,6 +127,16 @@ class RoundTripTests(Repository):
         self.assertEqual(("stale-preview", "inputs"), (error["code"], error["detail"]["reason"]))
         self.assertNotIn("D2@1", self.read(D1))
 
+    def test_definition_file_added_after_preview_is_stale(self):
+        result, saved = self.preview(*CLEAN)
+        added = model()
+        path = added.add("R9", "requirements", "Late arrival")
+        for name in (path, "systura/requirements-index.tsv"):
+            self.write(name, added.files[name])
+        error = self.apply(saved, result["token"], code=2)["error"]
+        self.assertEqual(("stale-preview", "inputs"), (error["code"], error["detail"]["reason"]))
+        self.assertNotIn("D2@1", self.read(D1))
+
     def test_apply_rejects_non_pin_preview(self):
         result, saved = self.preview(*CLEAN)
         result["request"]["operation"]["name"] = "build"

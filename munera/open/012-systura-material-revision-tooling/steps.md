@@ -158,9 +158,12 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
       search misses vs unknown/invalid/missing model, valid empty graph, nonmutation.
 - [x] `snapshot_races_both_states` in `tests/test_systura_graph.py` (needs hook above).
 - [x] Run S6 tests completely, append evidence, commit.
-- [ ] Follow-up (S7): authoring/maintenance previews still use `publish.capture`'s own
+- [x] Follow-up (S7): authoring/maintenance previews still use `publish.capture`'s own
       manifest (lstat+sha per file); consider reusing `catalog.working_snapshot.inventory`
       for directory listings so preview file-set additions are bound identically.
+      Resolved without reuse: `apply` recomputes the whole manifest, whose
+      `path_sets.model` comes from rediscovery; regression
+      `test_definition_file_added_after_preview_is_stale` (S7 pass 6).
 
 ## S7 — Acceptance, implementation review and handoff (R25, D30)
 

@@ -489,3 +489,13 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
 - Suite: `python3 -m unittest discover -s tests -p 'test_systura_*.py'` → 210 OK, 73.8s, exit 0.
 - Stdlib-only verified by grep of script imports (fcntl = Unix lock, allowed by R24).
 - Remaining S7: S6 publish.capture follow-up (optional), implementation review, drop "acceptance pending" after human acceptance.
+
+## 2026-11-14 — S7 pass 6: S6 capture follow-up closed
+
+- Decision: no `inventory` reuse in `publish.capture`. Apply recomputes the full manifest under the
+  lock and compares to the saved one; `path_sets.model` derives from `catalog.working_snapshot`
+  discovery, so added indexed definition files already invalidate previews (`stale-preview`/`inputs`).
+  Unindexed additions fail earlier as `invalid-catalog` (no `reason`).
+- Added `test_systura_pin.RoundTripTests.test_definition_file_added_after_preview_is_stale`.
+- Suite: `python3 -m unittest discover -s tests -p 'test_systura_*.py'` → 211 OK, 80.4s.
+- Remaining: implementation review; drop "acceptance pending" wording only after human acceptance.
