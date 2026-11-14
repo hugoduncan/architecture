@@ -1,134 +1,116 @@
 # Steps
 
+## P1 — Reconcile attributed plan-review follow-ups
+
+The checked items below complete planning only. [Design follow-ups](design-steps.md)
+retain review attribution; [contracts](plan.md) and named future tests define execution.
+
+- [x] Executable cross-process preview/apply and complete captured-input manifest:
+      [publication](plan/publication.md); caller-carried request, canonical token,
+      same lock/journal, source/ref/index/conflict rechecks.
+- [x] Explicit authoring invocation, bounded init preparation and repeated pending
+      revision handling: [CLI](plan/cli.md), [authoring](plan/authoring.md).
+- [x] Known-conflict ID/revision identity, schema, applicability and apply rechecking:
+      [authoring](plan/authoring.md).
+- [x] Catalog-level DAG adoption, sibling/merge/multiple-root and historical paths:
+      [history](plan/history.md).
+- [x] HEAD/working path-set, exact-byte and pending capture boundaries:
+      [snapshots](plan/snapshots.md).
+- [x] Complete command/JSON inventory and real entry-point mapping:
+      [CLI](plan/cli.md), [results](plan/results.md).
+- [x] Align all errors to exit 2; successful outstanding reports exit 0:
+      [CLI](plan/cli.md).
+- [x] Restore four freshness statuses, separate lifecycle and edge-identifying errors:
+      [results](plan/results.md).
+- [x] Restore all-occurrence numbered resolution and distinct full-commit selection:
+      [history](plan/history.md).
+- [x] Ignore replacement objects while retaining original provenance; reject shallow/
+      grafted history and synthetic-only selectors: [history](plan/history.md).
+- [x] Add actual-repository current/resolve/history and recorded revision-1 smoke:
+      [verification](plan/verification.md).
+
 ## S1 — Shared catalog/link model + parsing (R19, D25)
 
-- [ ] Create `scripts/systura_catalog.py`: numbered-catalog model — definition records
-      (id, entity, type, title, revision, lifecycle, location) parsed from committed,
-      staged, or worktree state; exactly-one `Revision: N` marker validation
-      (reject zero/negative/leading-zero/nondecimal/duplicate/missing in numbered catalogs).
-- [ ] Add typed-edge model: Depends on/Addresses with optional final-@ pin split
-      (IDs containing @ split at final @), logical ID kept separate from pin;
-      unpinned edges explicit as `pin: null`; unpinned requirement-only Refines kind.
-- [ ] Rewrite `scripts/systura_relationships.py` on the shared model: reject malformed
-      pins, wrong endpoint kinds, invalid targets/titles/paths/types, duplicate logical
-      triples (even with differing pins), symlinks, unindexed definitions, fenced
-      pseudo-assertions as live edges.
-- [ ] Implement Refines validation: requirement→requirement only; reject pins,
-      self-links, and cycles in the Refines subgraph including archived/cross-entity
-      records; allow multiple parents without inferring transitive edges.
-- [ ] Keep sorted three-column relationship TSV as pin-free logical projection;
-      structural build/check emits incomplete-link (missing pin) diagnostics and
-      never authors pins.
-- [ ] Write `tests/test_systura_catalog.py` covering the Catalog/grammar acceptance
-      family (marker variants, final-@ split, mixed pinned/unpinned, invalid inputs,
-      duplicates, fenced examples, symlinks, old-index drift, Refines cases) with
-      real temporary Git repos.
-- [ ] Run S1 tests to completion; append S1 record to implementation.md; commit.
+- [ ] Create `scripts/systura_catalog.py` over explicit committed/staged/working bytes:
+      exactly one positive canonical marker; shared definition/typed-edge model.
+- [ ] Rewrite `scripts/systura_relationships.py`: final-@ pins, six kinds, explicit
+      missing bases; reject malformed pins/markers, duplicate logical triples,
+      wrong endpoints/titles/paths/types, symlinks, unindexed definitions, live fenced
+      pseudo-assertions; requirement-only acyclic Refines across archives/entities.
+- [ ] Preserve sorted logical three-column TSV; validate before build; check detects
+      drift without writes. Build publication lands on shared boundary in S4.
+- [ ] Test Catalog/grammar family in `tests/test_systura_catalog.py`, including
+      multiple Refines parents vs dependency cycles; bounded init parsing exception.
+- [ ] Run S1 tests completely, append evidence, commit.
 
 ## S2 — Retained-occurrence history (R20, D26)
 
-- [ ] Rewrite `scripts/systura_versions.py`: per-invocation retained-occurrence index
-      over `git rev-list --all` with per-commit tree lookup, grouping exact states
-      per (id, revision); record historical paths.
-- [ ] Implement frozen adoption-boundary algorithm: pre-numbering ancestry reported
-      and excluded without error; post-boundary missing/malformed marker fails closed
-      naming the commit; shallow/grafted/replace objects → `history-unavailable` error.
-- [ ] Implement `current <ID> --state`, `history <ID>`, `show <ID> --revision N
-      [--commit SHA]` per frozen JSON contracts; multiple exact states at one number
-      require `--commit`; no guessed representative, no SHA fallback.
-- [ ] Write `tests/test_systura_history.py`: Retained occurrences, History boundary,
-      and Rewritten topology families (rebase/cherry-pick/merge unchanged revision,
-      squash retaining vs losing refs, stable identity, unavailable history fails).
-- [ ] Run S2 tests to completion; append S2 record; commit.
+- [ ] Rewrite `scripts/systura_versions.py`: captured refs plus HEAD, all parents,
+      historical indexes, grouped exact states retaining every commit, allocations.
+- [ ] Implement DAG adoption and named branch/merge/corruption/move fixtures in
+      [verification](plan/verification.md); ignore replace objects/roots, preserve
+      original history; reject shallow/grafts/unavailable provenance.
+- [ ] Implement current/resolve/history contracts, optional exact full commit/content,
+      pending/null committed references, known-conflict resolution, structured exits.
+- [ ] Add `tests/test_systura_history.py`: same-number multiple states, rebase/cherry-pick/
+      merge, squash retained/lost refs, unknown/absent/mismatched exact selections.
+- [ ] Run S2 tests completely, append evidence, commit.
 
 ## S3 — Freshness status (R21, D29)
 
-- [ ] Implement `status <ID>` / `status --all`: direct edge statuses
-      fresh/stale/unassessed/pending/unavailable/invalid/retired-endpoint with
-      precedence per `systura-protocol/review-reporting.md`; no transitive staleness,
-      no approval, no inference of source review from matching target numbers.
-- [ ] Write `tests/test_systura_status.py`: Current/pending, Local propagation
-      (A→B→C basis-only stop, material intermediate change, higher-but-not-current pin,
-      cycles without inferred approval) and Report honesty families (precedence,
-      retired endpoints, adverse prose with matching pins, no event dependence).
-- [ ] Run S3 tests to completion; append S3 record; commit.
+- [ ] Implement status ID/all with explicit selected state; dependencies/addresses
+      arrays, all endpoint revisions/lifecycle/pending fields. Errors precede pending,
+      then unassessed/stale/fresh; no retired status, approval or transitive inference.
+- [ ] Add `tests/test_systura_status.py`: A→B→C propagation/stopping, higher valid pin,
+      current rollback, both kinds, all missing pins, source/target pending, retired
+      endpoint states, unavailable/conflicted basis precedence and adverse prose.
+- [ ] Run S3 tests completely, append evidence, commit.
 
-## S4 — Guarded authoring/publication + interface break (R22, R24, D27, D28)
+## S4 — Guarded authoring/publication + interface break (R22/R24)
 
-- [ ] Implement shared publication helper: stateless preview token
-      `sha256(head + "\0" + index-hash + "\0" + canonical_json(op))`; apply recomputes
-      all inputs and refuses on any change (`stale-preview` error); atomic write with
-      interrupted-write recovery journal.
-- [ ] Implement `--known-conflict FILE` input (frozen JSON shape); matching
-      (source, kind, target) blocks the operation with `known-conflict` error;
-      no automated conflict discovery.
-- [ ] Implement `preview-pin`/`apply-pin`: explicit current committed non-pending
-      target and caller affirmation required; dirty-target refusal; pending until
-      user commits; replacement never inferred.
-- [ ] Implement `preview-revision`/`apply-revision` (caller-supplied materiality) and
-      `init-marker` for new definitions; pending reviewed-source edits supported.
-- [ ] Implement `recover`: guarded recovery of interrupted publication; refuse when
-      later edits touched affected files.
-- [ ] Remove live event-ledger reads/writes and old `assess`/event-`check`/SHA
-      `resolve` command paths; old commands exit 2 with usage error; historical
-      assessment JSON untouched byte-for-byte and never parsed as live state.
-- [ ] Update `scripts/systura_assessments.py` scope accordingly (historical JSON
-      read-only preservation; no live writes).
-- [ ] Write `tests/test_systura_authoring.py`: Explicit authoring and Publication
-      families (preview nonmutation, token/HEAD/refs/index rechecks, two concurrent
-      writers, failed validation, interrupted writes, recovery refusal after later
-      edits) plus Breaking interface family (old commands rejected, structured
-      errors/exits, history requires ID, old events untouched/ignored).
-- [ ] Run S4 tests to completion; append S4 record; commit.
+- [ ] Extend/extract the existing maintenance publisher, one lock/journal; implement
+      complete request/manifest/token round trip and revalidation before every write.
+- [ ] Implement known-conflict schema/coverage; explicit pin affirmation/source
+      classification; material/non-material/prepared revision and bounded init flows.
+- [ ] Route relationship build through same publisher; preserve guarded recovery.
+- [ ] Remove live event operations/imports and unused assessment runtime without
+      reading/writing historical JSON; reject obsolete CLI paths, no SHA fallback.
+- [ ] Add `tests/test_systura_authoring.py`: named publication/authoring/CLI cases,
+      contention, failed complete validation, interrupted writes, later-edit recovery
+      refusal and byte-identical old events; subprocess examples/errors exit 2.
+- [ ] Run S4 tests completely, append evidence, commit.
 
 ## S5 — Navigation/lifecycle preservation (R23)
 
-- [ ] Update `scripts/systura_navigation.py` and `scripts/systura_maintain.py`:
-      pin-preserving title/path repair and reindex; pinned/unpinned incoming labels;
-      archives, custom labels, examples, exact citations; unsupported syntax errors;
-      separate retire/restore revision allocation; no automatic redirects or pin
-      advancement; ledger-free.
-- [ ] Update `tests/test_systura_maintain.py`: Navigation/lifecycle family; assert
-      source pin bytes unchanged through repair/reindex.
-- [ ] Run S5 tests to completion; append S5 record; commit.
+- [ ] Update navigation/maintenance: supported pinned/unpinned labels, archives,
+      custom labels/examples/exact citations; preserve pins, reject unsupported syntax.
+- [ ] Implement preview-bound change/reindex and distinct retire/restore allocations;
+      no redirects, source cascades or pin advancement. Test old-index repair,
+      collisions, malformed catalogs, missing old paths, symlinks and idempotence.
+- [ ] Update/run `tests/test_systura_maintain.py` completely, preserve existing
+      lock/journal safety coverage, append evidence, commit.
 
-## S6 — Discovery + graph export (R26, R27, D32)
+## S6 — Discovery + graph export (R26/R27, D32)
 
-- [ ] Create `scripts/systura_graph.py`: snapshot capture per frozen plan (HEAD via
-      `git show`/`ls-tree` only; working state with pre/post HEAD+index-listing+file-stat
-      recheck; `capture-race` error on change; pending IDs from HEAD/index/worktree
-      comparison without mixing staged bytes).
-- [ ] Implement `find` (exact `--id` lookup; literal case-insensitive title substring;
-      miss = empty success; unknown exact ID / invalid catalog = error; no mutation).
-- [ ] Implement `node <ID> [--content]`: metadata, optional content, incoming/outgoing
-      typed edges with kind, pin, Refines direction, isolated/retired included.
-- [ ] Implement `graph`: complete export per frozen envelope/node/edge contracts,
-      deterministic sorting, `reviewable_kinds`, empty-valid vs failure distinction,
-      never silent omission.
-- [ ] Write `tests/test_systura_graph.py`: Discovery and Graph data families plus the
-      Independent consumer scenario — a test consumer parsing documented JSON from a
-      subprocess only (no internal imports, no Markdown parsing) renders node labels,
-      typed adjacency, definition navigation, identifies pending scope, asserts no
-      approval claims.
-- [ ] Run S6 tests to completion; append S6 record; commit.
+- [ ] Create `scripts/systura_graph.py` over shared captures; implement full path-set/
+      bytes/index/HEAD rechecks for both states, without mixing staged graph content.
+- [ ] Implement find/node/graph/validate JSON contracts, exact content/adjacency,
+      deterministic complete export, isolated/retired nodes and all kinds.
+- [ ] Add `tests/test_systura_graph.py`: named capture races/pending separation;
+      independent subprocess JSON consumer, search misses vs unknown/invalid/missing
+      model and valid empty graph; no Markdown parsing/internal imports or mutation.
+- [ ] Run S6 tests completely, append evidence, commit.
 
-## S7 — Acceptance matrix, real-repo smoke, docs (R25, D30)
+## S7 — Acceptance, implementation review and handoff (R25, D30)
 
-- [ ] Build the acceptance matrix in the task dir (`acceptance-matrix.md`): every
-      R19–R27 satisfaction criterion mapped to a named test or bounded manual check;
-      no killed/interrupted suite cited as passing.
-- [ ] Run all `tests/test_systura_*.py` suites to completion; record exact commands,
-      complete results, failures and re-run evidence, measured runtime (no
-      performance claim) in implementation.md.
-- [ ] Read-only smoke checks on the actual repository: assert clean `git status`
-      before/after; run `validate`, `status --all`, `find`, `graph`; verify all
-      indexed entities handled, unresolved pins reported without bulk approval;
-      derive expected counts from the recorded snapshot (63 definitions + 90 pins +
-      22 unassessed edges at adoption, plus task-012 additions), not magic totals;
-      capture commit, cleanliness, platform/Python/Git versions.
-- [ ] Verify the 22 preexisting unresolved/adverse relationships remain uncleared and
-      historical assessment JSON is byte-identical.
-- [ ] Update command help/usage text, README, and implementation status in selected
-      task-owned design records (after verification only); no protocol edits.
-- [ ] Final implementation.md record: outcomes, limitations, explicitly unsupported
-      cases, remaining nonconformance; commit. Leave task open for human acceptance.
+- [ ] Complete per-criterion R19–R27 acceptance matrix with actual evidence.
+- [ ] Run ALL `tests/test_systura_*.py` to completion; record exact commands, counts,
+      runtime, exits, failures/re-runs. Killed suites and old parser are not success.
+- [ ] Run full [actual-repo smoke matrix](plan/verification.md) on one clean H,
+      including current/resolve/history of revision 1; record SHAs/paths/outputs,
+      environment, dynamic counts and byte/index/status nonmutation.
+- [ ] Verify historical assessment JSON and preexisting unresolved/adverse links/prose
+      preserved; no new/revised Addresses cleared for acceptance.
+- [ ] Update help/usage/README and selected implementation-status docs after verification.
+- [ ] Successfully review implementation before knowledge extraction; record limits
+      and evidence, commit. Leave task open awaiting human acceptance.

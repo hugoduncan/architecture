@@ -22,8 +22,11 @@ Refines validation. R19/R24/R25 advance to revision 2; new R26/R27 and D32 start
 Other trace-only edits retain revision. D32 adds captured-catalog projections without
 replacing D27's query/authoring roles. Addresses links remain unassessed; don't silently
 pin revised/pending targets. See task product-allocation.md for scope and review.
-No code/plan execution, compatibility adapter, viewer, graph filtering/write-back, or
-live-issue reconciliation. Existing unresolved bases/assessment history are preserved.
+[Plan contracts](../munera/open/012-systura-material-revision-tooling/plan.md) now
+resolve all 11 attributed plan-review follow-ups; P1 is checked, implementation S1–S7
+remains unchecked. No tooling implementation or runtime conformance claim yet.
+No compatibility adapter, viewer, graph filtering/write-back, or live-issue
+reconciliation. Existing unresolved bases/assessment history are preserved.
 
 ## KAOS view and authoritative model
 
