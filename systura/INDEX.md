@@ -1,5 +1,17 @@
 # Systura development description
 
+## Modeled subjects
+
+- [KAOS skill](kaos-skill/INDEX.md) — draft self-model of the KAOS-assisted
+  modeling process, with Systura propositions and supporting KAOS analysis.
+- Systura itself — the development description below.
+
+The shared type and relationship indexes include all entities. Filter by entity
+when reading one subject. The independence rules below concern Systura's own
+protocol and development description, not the KAOS skill model.
+
+## Systura itself
+
 This directory describes Systura's own development: its requirements, decisions,
 qualities, and their relationships. Start with the [requirements index](requirements-index.tsv),
 [decisions index](decisions-index.tsv), or [qualities index](qualities-index.tsv),

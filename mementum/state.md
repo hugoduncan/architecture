@@ -9,6 +9,17 @@
 
 Keep execution history and verification evidence in Munera, not this bootloader.
 
+## KAOS skill self-model
+
+[Model entry point](../systura/kaos-skill/INDEX.md) describes the KAOS-assisted
+modeling process using Systura requirements, decisions, and qualities. Supporting
+KAOS tables preserve refinement groups, agents, operations, obstacles, and conflicts;
+Systura relationships do not encode those semantics. The model uses the current
+working skill text and remains draft: boundary confirmation, environmental-owner
+agreement, independent refinement review, and representative execution checks are
+open. Proposition versions derive from their introducing commit; no relationship
+review events are recorded. See its verification record before making evidence claims.
+
 ## Skill vocabulary
 
 The six non-ISO skills now apply the local ISO 29148:2018 and DIS 42024

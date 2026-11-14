@@ -1,3 +1,15 @@
+KAOS-R1	kaos-skill	Provide a Reviewable Goal-oriented Model	systura/kaos-skill/requirements/KAOS-R1-provide-a-reviewable-goal-oriented-model.md
+KAOS-R10	kaos-skill	Respect the Authorized Modeling Scope	systura/kaos-skill/requirements/KAOS-R10-respect-the-authorized-modeling-scope.md
+KAOS-R11	kaos-skill	Resolve Material Intent Decisions	systura/kaos-skill/requirements/KAOS-R11-resolve-material-intent-decisions.md
+KAOS-R12	kaos-skill	Review Domain Evidence and External Responsibilities	systura/kaos-skill/requirements/KAOS-R12-review-domain-evidence-and-external-responsibilities.md
+KAOS-R2	kaos-skill	Define Scope Before Refinement	systura/kaos-skill/requirements/KAOS-R2-define-scope-before-refinement.md
+KAOS-R3	kaos-skill	Preserve Sources and Claim Status	systura/kaos-skill/requirements/KAOS-R3-preserve-sources-and-claim-status.md
+KAOS-R4	kaos-skill	Model Objects and Agent Capabilities	systura/kaos-skill/requirements/KAOS-R4-model-objects-and-agent-capabilities.md
+KAOS-R5	kaos-skill	Refine and Allocate Goals Explicitly	systura/kaos-skill/requirements/KAOS-R5-refine-and-allocate-goals-explicitly.md
+KAOS-R6	kaos-skill	Analyze Obstacles and Conditional Conflicts	systura/kaos-skill/requirements/KAOS-R6-analyze-obstacles-and-conditional-conflicts.md
+KAOS-R7	kaos-skill	Operationalize Each Selected Software Leaf	systura/kaos-skill/requirements/KAOS-R7-operationalize-each-selected-software-leaf.md
+KAOS-R8	kaos-skill	Check Coverage and Separate Verification from Validation	systura/kaos-skill/requirements/KAOS-R8-check-coverage-and-separate-verification-from-validation.md
+KAOS-R9	kaos-skill	Report Maturity and the Remaining Decision	systura/kaos-skill/requirements/KAOS-R9-report-maturity-and-the-remaining-decision.md
 R0	systura	Record System Develepmont as First Class Entities	systura/systura/requirements/R0-record-system-develepmont-as-first-class-entities.md
 R1	systura	Relevant Propositions are Discoverable	systura/systura/requirements/R1-relevant-propositions-are-discoverable.md
 R10	systura	Identify Decisions Needing Reconsideration	systura/systura/requirements/R10-identify-decisions-needing-reconsideration.md
