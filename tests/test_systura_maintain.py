@@ -92,21 +92,6 @@ class MaintenanceTests(RecordsFixture):
         with self.assertRaisesRegex(ValueError, 'missing revision marker'):
             plan(before, 'reindex')
 
-    def test_invalid_destinations_titles_and_collisions_are_rejected(self):
-        before = snapshot(self.root)
-        for path in ('../escape.md', 'systura/other/requirements/A-record.md',
-                     'systura/example/decisions/A-record.md',
-                     'systura/example/requirements/archived/A-record.md'):
-            with self.subTest(path=path), self.assertRaises(ValueError):
-                plan(before, 'change', 'A', path=path)
-        for title in ('', 'bad\ttitle', '[unsafe]'):
-            with self.subTest(title=title), self.assertRaises(ValueError):
-                plan(before, 'change', 'A', title=title)
-        duplicate = dict(before)
-        duplicate['systura/example/requirements/A-other.md'] = b'# Z Another\n'
-        with self.assertRaises(ValueError):
-            plan(duplicate, 'change', 'A', path='systura/example/requirements/A-other.md')
-
     def test_reference_style_affected_links_fail(self):
         (self.root / 'notes.md').write_text('[named]: systura/example/requirements/A-record.md\n')
         before = snapshot(self.root)
@@ -178,12 +163,20 @@ class MaintenanceTests(RecordsFixture):
         self.assertEqual('- Depends on: [A@2 — New](../A-renamed.md)\n', actual)
 
     def test_recovery_rejects_absolute_and_git_metadata_paths(self):
+        (self.root / 'notes.md').write_text('Notes.\n')
+        protected = (self.root / 'notes.md', self.root / '.git' / 'config')
+        before = [path.read_bytes() for path in protected]
         for name in (str(self.root / 'notes.md'), '.git/config'):
             with self.subTest(name=name):
-                journal_path(self.root).write_text(json.dumps({name: {'before': None, 'after': None}}))
-                with self.assertRaisesRegex(ValueError, 'unsafe'):
-                    recover(self.root)
-                journal_path(self.root).unlink()
+                journal = journal_path(self.root)
+                journal.write_text(json.dumps({name: {'before': None, 'after': None}}))
+                content = journal.read_bytes()
+                result = self.run_cli('recover', '--apply')
+                self.assertEqual('unsafe-recovery', self.error_code(result))
+                self.assertEqual(name, json.loads(result.stdout)['error']['detail']['location'])
+                self.assertEqual(content, journal.read_bytes())
+                self.assertEqual(before, [path.read_bytes() for path in protected])
+                journal.unlink()
 
     def test_corrupt_index_cannot_redirect_another_logical_target(self):
         index = self.root / 'systura/requirements-index.tsv'
@@ -608,10 +601,22 @@ class MaintenanceTests(RecordsFixture):
 
     def test_cli_change_rejects_collisions_and_invalid_destinations(self):
         for path in (self.path('B'), '../escape.md',
-                     'systura/example/decisions/A-record.md'):
+                     'systura/example/decisions/A-record.md',
+                     'systura/other/requirements/A-record.md',
+                     'systura/example/requirements/archived/A-record.md'):
             with self.subTest(path=path):
                 self.assert_rejected(('change', 'A', '--path', path, '--non-material'),
                                      'invalid-maintenance')
+        for title in ('', 'bad\ttitle', '[unsafe]'):
+            with self.subTest(title=title):
+                self.assert_rejected(('change', 'A', '--title', title, '--non-material'),
+                                     'invalid-maintenance')
+        # A destination file already owned by another (unindexed) ID fails catalog validation
+        # before any destination check.
+        other = self.root / 'systura/example/requirements/A-other.md'
+        other.write_text('# Z Another\n')
+        self.assert_rejected(('change', 'A', '--path', 'systura/example/requirements/A-other.md',
+                              '--non-material'), 'invalid-catalog')
 
     def test_cli_malformed_catalog_rejected(self):
         self.edit('A', 'Revision: 1', 'Revision: one')

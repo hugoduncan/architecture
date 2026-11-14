@@ -173,9 +173,29 @@ class BoundaryTests(Fixture):
         before = (self.repo.git("status", "--porcelain=v1", "--untracked-files=all"),
                   (self.repo.root / ".git" / "index").read_bytes())
         self.assertEqual("fresh", self.status("C")["dependencies"][0]["status"])
-        self.assertFalse((self.repo.root / "systura" / "assessments").exists())
         self.assertEqual(before, (self.repo.git("status", "--porcelain=v1", "--untracked-files=all"),
                                   (self.repo.root / ".git" / "index").read_bytes()))
+
+    def test_historical_event_files_do_not_affect_freshness(self):
+        self.repo.commit("one", chain())
+        self.repo.commit("advance A", chain(a=2))
+        self.repo.write(chain(a=2, b=2))
+
+        def without_head(*args):
+            return {k: v for k, v in self.status(*args).items() if k != "head"}
+
+        states = (("--all", "--state", "head"), ("--all", "--state", "working"))
+        expected = [without_head(*args) for args in states]
+        event = self.repo.root / "systura" / "assessments" / "old.json"
+        event.parent.mkdir(parents=True)
+        content = b'{"assessment": "fresh", "source": "B", "target": [unterminated\n'
+        event.write_bytes(content)
+        self.repo.git("add", "systura/assessments/old.json")
+        self.repo.git("commit", "-q", "-m", "malformed historical event")
+        self.assertEqual(expected, [without_head(*args) for args in states])
+        self.assertEqual(content, event.read_bytes())
+        self.assertEqual("", self.repo.git("status", "--porcelain=v1", "--untracked-files=all",
+                                           "systura/assessments"))
 
     def test_usage_and_unknown_errors_exit_2(self):
         self.repo.commit("one", chain())

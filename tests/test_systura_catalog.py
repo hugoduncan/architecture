@@ -205,25 +205,6 @@ class InitPreparationTests(unittest.TestCase):
             with self.assertRaises(catalog.CatalogError):
                 model.parse()
 
-    def test_bounded_preparation_yields_complete_valid_proposal(self):
-        for indexed in (False, True):
-            with self.subTest(indexed=indexed):
-                model, path = self.draft_model(indexed)
-                proposal = catalog.prepare_init(snapshot(model.files), "R5", path)
-                parsed = catalog.parse_catalog(proposal)
-                self.assertEqual(1, parsed.records["R5"].revision)
-                self.assertEqual(b"# R5 New thing\n\nRevision: 1\n\n## Subject\n\nDraft.\n", proposal.files[path])
-
-    def test_preparation_rejects_extra_draft_and_existing_marker(self):
-        model, path = self.draft_model()
-        model.files["systura/example/requirements/R6-other.md"] = "# R6 Other\n\nText.\n"
-        with self.assertRaises(catalog.CatalogError):
-            catalog.prepare_init(snapshot(model.files), "R5", path)
-        model, path = self.draft_model()
-        model.files[path] = "# R5 New thing\n\nRevision: 01\n"
-        with self.assertRaises(catalog.CatalogError):
-            catalog.prepare_init(snapshot(model.files), "R5", path)
-
 
 class GitCliTests(unittest.TestCase):
     """Real temporary repositories exercised through the subprocess CLI."""

@@ -558,7 +558,7 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
 
 ## T11 — Eleventh test review follow-ups
 
-- [ ] R24: "Old event files, absent event directory, or malformed historical event JSON do not
+- [x] R24: "Old event files, absent event directory, or malformed historical event JSON do not
       affect new freshness results" (acceptance-design "Report honesty": no event dependence). No
       test runs `status` with event files present: review `ObsoleteCommandTests` runs only rejected
       commands, and status `adverse_prose_is_not_interpreted_and_no_mutation` merely asserts the
@@ -566,22 +566,22 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
       leg: commit malformed `systura/assessments/old.json`; `status --all` (head and working) equals
       the result without it and the JSON bytes are unchanged. Drop the vacuous absence assertion;
       cite the test in acceptance-matrix R21 ("No mutation/assessment access") and R24 ("Event files").
-- [ ] catalog `InitPreparationTests` drives internal `catalog.prepare_init` for cases the init
+- [x] catalog `InitPreparationTests` drives internal `catalog.prepare_init` for cases the init
       subprocess suite already covers (T5 pattern): `bounded_preparation_yields_complete_valid_proposal`
       ≡ init `preview_writes_nothing_and_apply_initializes_revision_one` + `preindexed_draft_row_is_accepted`;
       `preparation_rejects_extra_draft_and_existing_marker` ≡ init `second_unindexed_draft_is_rejected`
       + `existing_or_malformed_marker_is_not_repaired`. Delete those two (neither is cited in the matrix);
       keep `ordinary_reads_reject_unnumbered_draft`.
-- [ ] maintain `test_invalid_destinations_titles_and_collisions_are_rejected` goes through the `plan`
+- [x] maintain `test_invalid_destinations_titles_and_collisions_are_rejected` goes through the `plan`
       helper and repeats CLI legs of `test_cli_change_rejects_collisions_and_invalid_destinations`
       (`../escape.md`, decisions destination); its unique legs (other-entity and archived destinations,
       empty/tab/`[unsafe]` titles, destination file owned by another ID) have no CLI coverage. Move the
       unique legs into the CLI test (`assert_rejected(..., 'invalid-maintenance')`) and delete the plan test.
-- [ ] maintain `test_recovery_rejects_absolute_and_git_metadata_paths` calls in-process `recover` and
+- [x] maintain `test_recovery_rejects_absolute_and_git_metadata_paths` calls in-process `recover` and
       matches only a `ValueError` message. Drive `recover --apply` by subprocess instead: exit 2
       `unsafe-recovery` with the offending `location`, journal retained, and `notes.md`/`.git/config`
       bytes unchanged (the journal's `before: null` would otherwise delete them).
-- [ ] R24 "Help … identify repository, selected state, scope, and read/preview/write effects" has no
+- [x] R24 "Help … identify repository, selected state, scope, and read/preview/write effects" has no
       evidence row in acceptance-matrix.md (the "Envelope" row cites JSON results only). Record a
       bounded manual check of `--help` for `systura_review.py`, `systura_relationships.py` and
       `systura_maintain.py` (exit 0; `--root`, `--state`, preview/apply effects listed), noting any

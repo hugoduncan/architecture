@@ -877,3 +877,21 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
 ## 2026-11-14 — Test review 11
 
 - Added 5 T11 steps.
+
+## 2026-11-14 — T11 test review follow-ups
+
+- addressed 5 T11 review steps.
+- status: new `historical_event_files_do_not_affect_freshness` (committed malformed
+  `systura/assessments/old.json`; `status --all` head/working equal pre-event results, bytes unchanged);
+  vacuous assessments-absence assertion dropped. Matrix R21/R24 cite it.
+- catalog: deleted `bounded_preparation_yields_complete_valid_proposal`,
+  `preparation_rejects_extra_draft_and_existing_marker` (init subprocess suite covers them).
+- maintain: `plan`-driven `invalid_destinations_titles_and_collisions_are_rejected` deleted; its unique
+  legs moved into `cli_change_rejects_collisions_and_invalid_destinations` (other-entity/archived
+  destinations, empty/tab/`[unsafe]` titles → `invalid-maintenance`; unindexed destination file owned by
+  another ID → `invalid-catalog`, catalog validation precedes destination checks).
+- maintain `recovery_rejects_absolute_and_git_metadata_paths` now subprocess `recover --apply`: exit 2
+  `unsafe-recovery`, `location`, journal retained, `notes.md`/`.git/config` unchanged. Matrix R23 cites it.
+- Help: manual `--help` check recorded as matrix R24 row (gaps: maintain selected state implicit; review
+  reads not labelled "no writes").
+- Suite: `python3 -m unittest discover -s tests -p 'test_systura_*.py'` → 217 OK, 91s.
