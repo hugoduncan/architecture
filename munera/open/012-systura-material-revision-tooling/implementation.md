@@ -356,4 +356,4 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
   (staged drift → `input_state: index`).
 - `plan()`'s legacy `old_index_records`/`definitions` remain for rebasing (duplicated
   checks; could be folded onto `Preparation` later).
-- Evidence: maintain 41 OK; all modules 184 tests OK (~54s, PYTHONPATH=..:. from tests/).
+- Evidence: maintain 42 OK; all modules 184 tests OK (~54s, PYTHONPATH=..:. from tests/).
