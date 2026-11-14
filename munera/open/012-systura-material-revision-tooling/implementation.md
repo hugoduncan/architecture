@@ -64,3 +64,11 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
   ambiguity-review context and checked cross-contract retained-read/reindex rules;
   no new design steps or plan/steps edits. No runtime verification or implementation
   acceptance is implied; S1–S7 remain pending and the task remains open.
+
+## 2026-11-13 — Review-to-implementation handoff
+
+- `tests/test_systura_maintain.py::test_recovery_cannot_interrupt_live_transaction_owner`
+  currently invokes `--apply recover` and checks stderr. When carrying this safety
+  regression forward, use the frozen `recover --apply` invocation and JSON stdout
+  error contract; retain the real held-lock and unchanged-journal assertions. An
+  obsolete CLI usage failure must not masquerade as evidence of lock exclusion.
