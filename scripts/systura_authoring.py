@@ -102,12 +102,9 @@ def check_source(edge, classification, prepared, catalogs, retained, known):
     else:
         if known.blocked(ident, prepared):
             raise conflicts.error(ident, prepared, input_state="working")
-        allocated = max(retained_numbers | {committed.revision})
-        if (working.revision != prepared or prepared <= allocated
-                or (staged is not None and staged.revision > prepared)):
-            raise invalid_pin("classification", f"{ident}: --prepared-revision {prepared} must equal the "
-                              f"working marker ({working.revision}), exceed every retained allocation "
-                              f"({allocated}) and not be below the staged marker", **where)
+        problem = prepared_problem(ident, prepared, working, committed, staged, retained_numbers)
+        if problem:
+            raise invalid_pin("classification", problem, **where)
 
 
 def pin_proposal(root, head, arguments, paths):
@@ -166,12 +163,25 @@ def revision_arguments(ident, material, reason=None, prepared=None):
     return arguments
 
 
-def marker_index(lines):
-    """Line index of the canonical marker (already validated by parse_catalog)."""
+def set_marker(text, number):
+    """TEXT with its canonical marker (already validated by parse_catalog) set to NUMBER."""
+    lines = text.split("\n")
     index = 1
     while not lines[index].strip():
         index += 1
-    return index
+    lines[index] = f"Revision: {number}"
+    return "\n".join(lines)
+
+
+def prepared_problem(ident, prepared, working, committed, staged, retained_numbers):
+    """Why PREPARED is not a valid prepared-material allocation, or None."""
+    allocated = max(retained_numbers | {committed.revision})
+    if (working.revision != prepared or prepared <= allocated
+            or (staged is not None and staged.revision > prepared)):
+        return (f"{ident}: --prepared-revision {prepared} must equal the working marker "
+                f"({working.revision}), exceed every retained allocation ({allocated}) "
+                "and not be below the staged marker")
+    return None
 
 
 def revision_target(ident, arguments, catalogs, retained, known):
@@ -203,12 +213,9 @@ def revision_target(ident, arguments, catalogs, retained, known):
         if staged is not None:
             allocated.add(staged.revision)
         return max(allocated) + 1
-    allocated = max(retained_numbers | {committed.revision})
-    if (working.revision != prepared or prepared <= allocated
-            or (staged is not None and staged.revision > prepared)):
-        raise invalid_revision("prepared", f"{ident}: --prepared-revision {prepared} must equal the working "
-                               f"marker ({working.revision}), exceed every retained allocation "
-                               f"({allocated}) and not be below the staged marker", **where)
+    problem = prepared_problem(ident, prepared, working, committed, staged, retained_numbers)
+    if problem:
+        raise invalid_revision("prepared", problem, **where)
     return prepared
 
 
@@ -223,10 +230,8 @@ def revision_proposal(root, head, arguments, paths):
                                    id=ident, input_state="working")
     retained = history.load(root, head)
     number = revision_target(ident, arguments, catalogs, retained, known)
-    lines = working.files[record.path].decode("utf-8").split("\n")
-    lines[marker_index(lines)] = f"Revision: {number}"
     proposed = dict(working.files)
-    proposed[record.path] = "\n".join(lines).encode("utf-8")
+    proposed[record.path] = set_marker(working.files[record.path].decode("utf-8"), number).encode("utf-8")
     proposal = catalog.parse_catalog(catalog.Snapshot("working", proposed))
     changed = proposed[record.path] != working.files[record.path]
     before = {record.path: working.files[record.path]} if changed else {}

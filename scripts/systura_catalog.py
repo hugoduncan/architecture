@@ -560,7 +560,8 @@ def commit_snapshot(root, commit):
     return Snapshot("head", files, symlinks, commit)
 
 
-def index_snapshot(root):
+def index_entries(root):
+    """Sorted stage-0 (path, mode, oid) index entries; unmerged entries are invalid."""
     entries = []
     for item in git(root, "ls-files", "-s", "-z").split(b"\0"):
         if item:
@@ -570,8 +571,54 @@ def index_snapshot(root):
                 raise CatalogError("invalid-catalog", f"{path}: unmerged index entry",
                                    location=path, input_state="index")
             entries.append((path, mode, oid))
-    files, symlinks = read_blobs(root, entries)
+    return sorted(entries)
+
+
+def index_snapshot(root):
+    files, symlinks = read_blobs(root, index_entries(root))
     return Snapshot("index", files, symlinks)
+
+
+# ---------------------------------------------------------------- repository observer
+# The single observer of non-tree repository state, shared by publication
+# manifests (systura_publish), read rechecks (systura_review) and retained
+# provenance admission (systura_history).
+
+def git_path(root, name):
+    value = Path(git(root, "rev-parse", "--git-path", name).decode().strip())
+    return value if value.is_absolute() else Path(root) / value
+
+
+def read_optional(path):
+    try:
+        return Path(path).read_bytes()
+    except (FileNotFoundError, NotADirectoryError):
+        return None
+
+
+def observe_head(root):
+    """{"oid": HEAD commit, "symbolic": full ref name, or None when detached}."""
+    oid = git(root, "rev-parse", "--verify", "HEAD^{commit}").decode().strip()
+    name = git(root, "rev-parse", "--symbolic-full-name", "HEAD").decode().strip()
+    return {"oid": oid, "symbolic": None if name in ("", "HEAD") else name}
+
+
+def observe_history(root):
+    """{"shallow": bool, "grafts": raw info/grafts bytes or None}."""
+    shallow = git(root, "rev-parse", "--is-shallow-repository").decode().strip() == "true"
+    return {"shallow": shallow, "grafts": read_optional(git_path(root, "info/grafts"))}
+
+
+def observe_index(root):
+    """{"storage": [(path, raw bytes or None)] for the index and split-index
+    backing files, "entries": stage-0 (path, mode, oid) entries}."""
+    raw = git_path(root, "index")
+    storage = [raw] + sorted(raw.parent.glob("sharedindex.*"))
+    return {"storage": [(str(p), read_optional(p)) for p in storage], "entries": index_entries(root)}
+
+
+def observe_repository(root):
+    return {"head": observe_head(root), "history": observe_history(root), "index": observe_index(root)}
 
 
 def _observed(info):
@@ -654,6 +701,12 @@ def working_snapshot(root):
                 if len(fields) == 4 and fields[3] not in files and not posixpath.isabs(fields[3]):
                     capture(fields[3])
     return Snapshot("working", files, frozenset(symlinks), inventory=tuple(inventory))
+
+
+def markdown_paths(root):
+    """Sorted tracked and untracked-unignored `.md` paths (maintenance navigation set)."""
+    output = git(root, "ls-files", "-z", "--cached", "--others", "--exclude-standard")
+    return sorted({p for p in output.decode("utf-8").split("\0") if p.endswith(".md")})
 
 
 def current_catalogs(root, head, working=None):

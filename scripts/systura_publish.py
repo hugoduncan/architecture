@@ -19,7 +19,6 @@ import json
 import os
 from pathlib import Path, PurePosixPath
 import stat
-import subprocess
 import tempfile
 
 try:
@@ -78,19 +77,16 @@ def _git(root, *args):
     return catalog.git(root, "--no-replace-objects", *args)
 
 
-def git_path(root, name):
-    value = Path(_git(root, "rev-parse", "--git-path", name).decode().strip())
-    return value if value.is_absolute() else Path(root) / value
+git_path = catalog.git_path
 
 
 def _head(root, head):
     """Re-read HEAD (commit and symbolic target); movement from the caller's HEAD races."""
-    oid = _git(root, "rev-parse", "--verify", "HEAD^{commit}").decode().strip()
-    if oid != head:
-        raise error("capture-race", f"HEAD moved during capture ({head} -> {oid}); re-run", input_state="head")
-    result = subprocess.run(["git", "symbolic-ref", "-q", "HEAD"], cwd=root, capture_output=True,
-                            env={**os.environ, "GIT_OPTIONAL_LOCKS": "0"})
-    return {"oid": oid, "symbolic": result.stdout.decode().strip() or None}
+    observed = catalog.observe_head(root)
+    if observed["oid"] != head:
+        raise error("capture-race", f"HEAD moved during capture ({head} -> {observed['oid']}); re-run",
+                    input_state="head")
+    return observed
 
 
 def _refs(root):
@@ -101,25 +97,15 @@ def _refs(root):
 
 
 def _history_configuration(root):
-    shallow = _git(root, "rev-parse", "--is-shallow-repository").decode().strip() == "true"
-    grafts = git_path(root, "info/grafts")
-    return {"shallow": shallow, "grafts_sha256": sha256(grafts.read_bytes()) if grafts.is_file() else None}
+    observed = catalog.observe_history(root)
+    return {"shallow": observed["shallow"], "grafts_sha256": sha256(observed["grafts"])}
 
 
 def _index(root):
-    raw = git_path(root, "index")
-    storage = [raw] + sorted(raw.parent.glob("sharedindex.*"))
-    entries = []
-    for item in _git(root, "ls-files", "-s", "-z").split(b"\0"):
-        if item:
-            meta, path = item.decode("utf-8").split("\t", 1)
-            mode, oid, stage = meta.split()
-            if stage != "0":
-                raise error("invalid-catalog", f"{path}: unmerged index entry", location=path, input_state="index")
-            entries.append({"path": path, "mode": mode, "oid": oid, "stage": int(stage)})
-    return {"storage": [{"path": str(p), "sha256": sha256(p.read_bytes()) if p.is_file() else None}
-                        for p in storage],
-            "entries": sorted(entries, key=lambda e: e["path"])}
+    observed = catalog.observe_index(root)
+    return {"storage": [{"path": path, "sha256": sha256(data)} for path, data in observed["storage"]],
+            "entries": [{"path": path, "mode": mode, "oid": oid, "stage": 0}
+                        for path, mode, oid in observed["entries"]]}
 
 
 def _stat(info):

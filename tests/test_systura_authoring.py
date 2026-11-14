@@ -155,6 +155,15 @@ class TamperTests(Repository):
             publish.capture(self.root, head)
         self.assertEqual("capture-race", raised.exception.code)
 
+    def test_bound_request_rejects_working_change_since_first_capture(self):
+        head = self.git("rev-parse", "HEAD").strip()
+        _, working = publish.capture(self.root, head, writes=(INDEX,))
+        (self.root / INDEX).write_text("moved\n")
+        operation = {"name": "build", "arguments": {}, "conflicts": []}
+        with self.assertRaises(catalog.CatalogError) as raised:
+            publish.bound_request(self.root, head, operation, working.files, {}, {}, writes=(INDEX,))
+        self.assertEqual("capture-race", raised.exception.code)
+
     def test_detached_head_movement_before_publication_writes_nothing(self):
         self.git("checkout", "-q", "--detach")
         head = self.git("rev-parse", "HEAD").strip()

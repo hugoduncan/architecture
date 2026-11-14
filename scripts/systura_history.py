@@ -9,7 +9,6 @@ commits contribute occurrences. Nothing here writes.
 
 from dataclasses import dataclass
 from functools import cached_property
-from pathlib import Path
 import re
 
 try:
@@ -36,11 +35,13 @@ def git(root, *args, data=None):
 
 def history_configuration(root):
     """Shallow/graft state; either makes original provenance unavailable."""
-    if git(root, "rev-parse", "--is-shallow-repository").decode().strip() == "true":
+    try:
+        observed = catalog.observe_history(root)
+    except CatalogError as error:
+        raise unavailable(str(error)) from None
+    if observed["shallow"]:
         raise unavailable("shallow repository cannot establish retained provenance", reason="shallow")
-    grafts = Path(git(root, "rev-parse", "--git-path", "info/grafts").decode().strip())
-    grafts = grafts if grafts.is_absolute() else Path(root) / grafts
-    if grafts.exists() and grafts.read_bytes().strip():
+    if observed["grafts"] is not None and observed["grafts"].strip():
         raise unavailable("Git grafts cannot establish original provenance", reason="grafts")
 
 

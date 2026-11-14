@@ -135,31 +135,15 @@ def positive(value):
 def fingerprint(root, working, conflict_paths=()):
     """Inputs rechecked before success; any movement is a capture race.
 
-    Covers HEAD (raw symbolic target and commit), retained roots, raw index and
-    split-index backing files, staged entries, shallow/graft configuration,
-    known-conflict bytes and the working capture (exact bytes, symlinks, and
-    the lstat/listing inventory recorded by `catalog.working_snapshot`).
+    Covers the shared repository observation (`catalog.observe_repository`:
+    HEAD commit and symbolic target, raw index and split-index backing files,
+    staged entries, shallow/graft configuration), retained roots, known-conflict
+    bytes and the working capture (exact bytes, symlinks, and the lstat/listing
+    inventory recorded by `catalog.working_snapshot`).
     """
-    def git_path(name):
-        return os.path.join(root, catalog.git(root, "rev-parse", "--git-path", name).decode().strip())
-
-    def raw(path):
-        try:
-            with open(path, "rb") as handle:
-                return handle.read()
-        except (FileNotFoundError, NotADirectoryError):
-            return None
-
-    git_dir = os.path.dirname(git_path("index"))
-    backing = tuple(sorted((name, raw(os.path.join(git_dir, name)))
-                           for name in os.listdir(git_dir) if name.startswith("sharedindex.")))
-    head = catalog.git(root, "rev-parse", "--verify", "HEAD^{commit}").decode().strip()
-    return {"symbolic-head": raw(git_path("HEAD")), "head": head,
-            "roots": history.retained_roots(root, head),
-            "index": raw(git_path("index")), "backing": backing,
-            "staged": catalog.git(root, "ls-files", "-s", "-z"),
-            "shallow": raw(git_path("shallow")), "grafts": raw(git_path("info/grafts")),
-            "conflicts": tuple((path, raw(path)) for path in conflict_paths),
+    observed = catalog.observe_repository(root)
+    return {**observed, "roots": history.retained_roots(root, observed["head"]["oid"]),
+            "conflicts": tuple((path, catalog.read_optional(path)) for path in conflict_paths),
             "working": (working.files, working.symlinks, working.inventory)}
 
 
@@ -301,7 +285,7 @@ def run(argv, context):
     if args.command == "resolve":
         ident, revision = history.parse_reference(args.reference)
     before = fingerprint(root, catalog.working_snapshot(root), conflict_paths)
-    if before["head"] != head:
+    if before["head"]["oid"] != head:
         raise catalog.CatalogError("capture-race", "HEAD moved during capture; re-run")
     snapshots, catalogs = catalog.current_catalogs(root, head, catalog.working_snapshot(root))
     pending_ids = catalog.pending(catalogs["head"], catalogs["index"], catalogs["working"])

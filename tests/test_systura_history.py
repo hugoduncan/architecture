@@ -135,7 +135,8 @@ class NumberedResolutionTests(Fixture):
         self.assertEqual("history-unavailable", self.error("resolve", "R1@2", "--commit", unretained)["code"])
         for bad in (first[:12], "HEAD", first.upper()):
             self.assertEqual("usage", self.error("resolve", "R1@1", "--commit", bad)["code"])
-        for bad in ("R1@01", "R1@0", f"R1@{first[:7]}", "R1"):
+        # A SHA-like suffix with a hex letter: an all-digit abbreviation is a valid N.
+        for bad in ("R1@01", "R1@0", "R1@1a2b3c4", "R1"):
             self.assertEqual("usage", self.error("resolve", bad)["code"])
         self.assertEqual("usage", self.error("history")["code"])
         self.assertEqual(2, [o["revision"] for o in self.repo.cli("history", "R1")["occurrences"]][-1])

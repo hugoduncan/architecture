@@ -6,11 +6,19 @@ import subprocess
 import unittest
 
 from test_systura_review import GitFixture
-from scripts.systura_maintain import plan, snapshot, recover, parse
+from scripts import systura_catalog as catalog
+from scripts import systura_conflicts as conflicts
+from scripts.systura_maintain import capture, plan, recover, parse
 from scripts.systura_publish import journal_path, encode, writer_lock
 from scripts.systura_navigation import rewrite
 
 CLI = Path(__file__).resolve().parents[1] / 'scripts' / 'systura_maintain.py'
+
+
+def snapshot(root):
+    """Maintenance's manifest-bound working inputs (path -> exact bytes)."""
+    root, head = catalog.repository(root)
+    return capture(root, head, conflicts.load([]))[1]
 
 
 class MaintenanceTests(GitFixture):

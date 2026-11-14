@@ -226,19 +226,19 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
 
 ## R3 — Third implementation review follow-ups
 
-- [ ] `systura_relationships.build`'s `compute` still hand-rolls `publish.capture` →
+- [x] `systura_relationships.build`'s `compute` still hand-rolls `publish.capture` →
       `publish.request` (no recapture/`capture-race` compare) and parses the working
       catalog twice (`capture()` → `current_catalogs` working, discarded, then
       `parse_catalog(working)`). Route it through `publish.bound_request` like the
       other writers and build HEAD/index catalogs without the extra working parse.
-- [ ] `maintain.snapshot` is a fourth working-file discovery (own `git ls-files` helper,
+- [x] `maintain.snapshot` is a fourth working-file discovery (own `git ls-files` helper,
       globs, symlink check, plain reads without lstat rechecks) beside
       `catalog.working_snapshot`/`publish.capture`. Derive maintenance inputs from
       `catalog.working_snapshot` plus the navigation `.md` set; delete `maintain.git`.
-- [ ] Consolidate the repository-state observers: `review.fingerprint` re-implements
+- [x] Consolidate the repository-state observers: `review.fingerprint` re-implements
       raw HEAD/index/split-index backing/shallow/grafts reads that `publish._head`/
       `_index`/`_history_configuration` already capture, and `history.history_configuration`
       duplicates `publish._history_configuration`'s shallow/graft lookup. One shared observer.
-- [ ] Deduplicate small helpers: `maintain.set_marker` ≡ `authoring.marker_index` + rewrite;
+- [x] Deduplicate small helpers: `maintain.set_marker` ≡ `authoring.marker_index` + rewrite;
       the prepared-revision allocation check is repeated verbatim in
       `authoring.check_source` and `authoring.revision_target`.

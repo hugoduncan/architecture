@@ -12,9 +12,7 @@ Global options precede COMMAND: --root ROOT, --known-conflict FILE (repeatable).
 Output is one JSON object on stdout; success exits 0, every error exits 2.
 """
 
-import os
 from pathlib import Path, PurePosixPath
-import subprocess
 import sys
 
 try:
@@ -38,33 +36,12 @@ INDEXES = catalog.INDEXES
 KINDS = catalog.KINDS
 
 
-def git(root, *args):
-    result = subprocess.run(['git', '-C', str(root), *args], capture_output=True, text=True)
-    if result.returncode:
-        raise ValueError(result.stderr.strip())
-    return result.stdout
-
-
-def snapshot(root):
-    root = Path(root).resolve()
-    names = git(root, 'ls-files', '-z', '--cached', '--others', '--exclude-standard').split('\0')
-    # Indexed metadata is always part of the precondition, even if missing/ignored.
-    names += list(INDEXES) + ['systura/relationships-index.tsv']
-    # Canonical definitions must not disappear from derivation because Git ignores them.
-    for kind in KINDS:
-        for pattern in (f'*/{kind}/*.md', f'*/{kind}/archived/*.md'):
-            names += [str(p.relative_to(root)) for p in (root / 'systura').glob(pattern)]
-    result = {}
-    for name in sorted(set(names) - {''}):
-        if not (name.endswith('.md') or name in INDEXES or name == 'systura/relationships-index.tsv'):
-            continue
-        path = root / name
-        if path.is_symlink() or not path.resolve().is_relative_to(root):
-            raise catalog.CatalogError('invalid-catalog', f'unsafe symlink/path: {name}',
-                                       location=name, input_state='working')
-        if path.is_file():
-            result[name] = path.read_bytes()
-    return result
+def capture(root, head, known):
+    """First capture: manifest-bound working bytes (catalog model plus every
+    tracked/untracked-unignored Markdown navigation file) -> (navigation, files)."""
+    navigation = catalog.markdown_paths(root)
+    _, working = publish.capture(root, head, navigation=navigation, conflicts=known.entries)
+    return navigation, working.files
 
 
 def preparation(files):
@@ -112,15 +89,6 @@ def lifecycle_revision(ident, catalogs, retained_numbers):
     return max(set(retained_numbers) | {records['head'].revision}) + 1
 
 
-def set_marker(body, number):
-    lines = body.split('\n')
-    index = 1
-    while not lines[index].strip():
-        index += 1
-    lines[index] = f'Revision: {number}'
-    return '\n'.join(lines)
-
-
 def plan(files, operation, ident=None, title=None, path=None, revision=None):
     """Pure proposal. REVISION (retire/restore only) is the allocated marker."""
     prior = preparation(files)
@@ -158,7 +126,7 @@ def plan(files, operation, ident=None, title=None, path=None, revision=None):
         if revision is not None:
             if operation not in ('retire', 'restore'):
                 raise ValueError('only retire/restore allocate a lifecycle revision')
-            body = set_marker(body, revision)
+            body = authoring.set_marker(body, revision)
         del modified[record.path]
         modified[path or record.path] = body.encode()
     else:
@@ -290,7 +258,7 @@ def proposal(root, head, operation):
     """Fresh capture -> (request, before, after, pending) for a maintenance operation."""
     name, arguments, paths = operation['name'], operation['arguments'], operation['conflicts']
     known = conflicts.load(paths)
-    files = snapshot(root)
+    navigation, files = capture(root, head, known)
     revision, allocations, preview_pending = None, [], None
     if name == 'reindex':
         selected = catalogs_for(root, head)
@@ -309,7 +277,7 @@ def proposal(root, head, operation):
     before = {n: files.get(n) for n in changed}
     proposed = {n: after.get(n) for n in changed}
     request = publish.bound_request(root, head, operation, files, before, proposed, writes=changed,
-                                    navigation=sorted(files), allocations=allocations,
+                                    navigation=navigation, allocations=allocations,
                                     conflicts=known.entries)
     if preview_pending is None:
         selected = catalogs_for(root, head, after)
@@ -338,7 +306,7 @@ def run(argv, context):
                 return req, before, after
 
             req, before, after = publish.apply(root, args.preview, args.token, operation, fresh)
-            selected = catalogs_for(root, head, snapshot(root))
+            selected = catalog.current_catalogs(root, head, catalog.working_snapshot(root))[1]
             pending = catalog.pending(selected['head'], selected['index'], selected['working'])
             result = cli.envelope(root, head, 'working', scope, 'write', pending)
             result.update(publish.presentation(req, before, after, True))

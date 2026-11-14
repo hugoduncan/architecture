@@ -56,9 +56,9 @@ def run(argv, context):
     paths = cli.known_conflicts(args)
     if args.command == "check" or not args.apply:
         paths = paths or []
-        conflicts.load(paths)
-    catalogs, snapshots, pending = capture(root, head)
     if args.command == "check":
+        conflicts.load(paths)
+        catalogs, snapshots, pending = capture(root, head)
         selected, snapshot = catalogs[args.state], snapshots[args.state]
         expected = selected.tsv()
         actual = snapshot.files.get(catalog.RELATIONSHIP_INDEX)
@@ -78,14 +78,15 @@ def run(argv, context):
         # Build exposes authored structure only: conflicts are validated and
         # bound into the capture, never resolved against identities.
         entries = conflicts.load(paths).entries
-        catalogs, _, _ = capture(root, head)
-        manifest, working = publish.capture(root, head, writes=(catalog.RELATIONSHIP_INDEX,),
-                                            conflicts=entries)
-        selected = catalog.parse_catalog(working)
+        writes = (catalog.RELATIONSHIP_INDEX,)
+        _, working = publish.capture(root, head, writes=writes, conflicts=entries)
+        _, catalogs = catalog.current_catalogs(root, head, working)
+        selected = catalogs["working"]
         pending = catalog.pending(catalogs["head"], catalogs["index"], selected)
         before = {catalog.RELATIONSHIP_INDEX: working.files.get(catalog.RELATIONSHIP_INDEX)}
         after = {catalog.RELATIONSHIP_INDEX: selected.tsv()}
-        request = publish.request(root, {**operation, "conflicts": paths}, manifest, before, after)
+        request = publish.bound_request(root, head, {**operation, "conflicts": paths}, working.files,
+                                        before, after, writes=writes, conflicts=entries)
         return request, before, after, selected, pending
 
     if args.apply:

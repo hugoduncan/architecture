@@ -539,3 +539,24 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
 ## 2026-11-14 — Implementation review 3
 
 - Added 4 R3 steps; suite 213 OK (74s) at `b00f3b8`.
+
+## 2026-11-14 — R3 review follow-ups
+
+- addressed 4 R3 review steps.
+- Relationship build `compute`: first `publish.capture` → one `current_catalogs` (single working
+  parse) → `publish.bound_request`; top-level capture now only for `check`. Test
+  `test_bound_request_rejects_working_change_since_first_capture`.
+- `maintain.snapshot`/`maintain.git` deleted; `maintain.capture` = `publish.capture(navigation=
+  catalog.markdown_paths(root))` (lstat-bracketed bytes over `working_snapshot` + `.md` set); same
+  navigation list bound into `bound_request`. Post-apply pending uses `catalog.working_snapshot`.
+- Shared observer in `systura_catalog`: `git_path`, `read_optional`, `observe_head` (symbolic via
+  `rev-parse --symbolic-full-name`), `observe_history`, `observe_index` (+ `index_entries`, also
+  used by `index_snapshot`), `observe_repository`. `publish._head/_index/_history_configuration`
+  project it to manifest JSON; `review.fingerprint` = observation + roots + conflicts + working;
+  `history.history_configuration` checks it (errors still `history-unavailable`).
+- `authoring.set_marker` (replaces `marker_index` and `maintain.set_marker`); `authoring.prepared_problem`
+  shared by `check_source`/`revision_target` (each keeps its own error code/reason).
+- Fixed pre-existing flake: `test_error_codes_remain_distinct` used `R1@{sha[:7]}`, a valid N when
+  all digits; now `R1@1a2b3c4`.
+- Suite: `python3 -m unittest discover -s tests -p 'test_systura_*.py'` → 214 OK, 80s. Actual repo:
+  validate/relationships check exit 0 (273); build and reindex previews changed []; tree unchanged.
