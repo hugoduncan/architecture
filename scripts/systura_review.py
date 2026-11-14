@@ -16,6 +16,9 @@
                                            preview the working revision marker
   apply-revision --preview FILE --token TOK
                                            publish a saved revision preview
+  preview-init-marker ID --path PATH       preview bounded new-definition initialization
+                                           at revision 1 (index row + relationship TSV)
+  init-marker --preview FILE --token TOK   publish a saved init preview
 
 Global options precede COMMAND: --root ROOT (worktree top level, default cwd),
 --known-conflict FILE (repeatable systura-conflicts/1 caller assertions; matching
@@ -87,6 +90,12 @@ def arguments(argv):
     apply_revision = commands.add_parser("apply-revision")
     apply_revision.add_argument("--preview", required=True)
     apply_revision.add_argument("--token", required=True)
+    init = commands.add_parser("preview-init-marker")
+    init.add_argument("id")
+    init.add_argument("--path", required=True)
+    apply_init = commands.add_parser("init-marker")
+    apply_init.add_argument("--preview", required=True)
+    apply_init.add_argument("--token", required=True)
     args = parser.parse_args(argv)
     if args.command == "preview-revision" and (args.reason is None) == args.material:
         raise cli.Usage("--reason is required exactly with --material")
@@ -313,10 +322,18 @@ def revision_request(args, root, head, paths):
     return authoring.revision_proposal(root, head, arguments, paths)
 
 
+def init_request(args, root, head, paths):
+    return authoring.init_proposal(root, head, authoring.init_arguments(args.id, args.path), paths)
+
+
 # scope -> (preview command, preview builder from args, proposal from saved arguments)
 FAMILIES = {"pin": ("preview-pin", pin_request, authoring.pin_proposal),
-            "revision": ("preview-revision", revision_request, authoring.revision_proposal)}
-AUTHORING = {f"{verb}-{scope}": scope for scope in FAMILIES for verb in ("preview", "apply")}
+            "revision": ("preview-revision", revision_request, authoring.revision_proposal),
+            "init-marker": ("preview-init-marker", init_request, authoring.init_proposal)}
+# init has no `apply-` prefix: `init-marker` is its explicit write (plan/cli.md).
+AUTHORING = {"preview-pin": "pin", "apply-pin": "pin",
+             "preview-revision": "revision", "apply-revision": "revision",
+             "preview-init-marker": "init-marker", "init-marker": "init-marker"}
 
 
 def author(args, root, head):

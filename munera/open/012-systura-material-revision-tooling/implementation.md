@@ -235,3 +235,16 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
   saved-arguments proposal). Init-marker should register there as `init-marker`.
 - Evidence: revision 12 OK; all 11 `tests/test_systura_*.py` modules OK (PYTHONPATH=.:tests,
   ~2m15s). Actual repo `preview-revision R6 --non-material`: changed [], pending [].
+
+## 2026-11-13 — S4 pass 5: preview-init-marker / init-marker
+
+- `authoring.init_arguments/init_files/init_proposal`; `systura_review` FAMILIES scope
+  `init-marker` (AUTHORING is now an explicit map: write command is `init-marker`, no `apply-`).
+- New code `invalid-init`, `detail.reason` ∈ `committed | retained | staged | marker`. Draft
+  shape errors (heading, existing/malformed marker, extra unindexed draft, unresolved refs,
+  staged unnumbered draft via normal index parse) stay `invalid-catalog`.
+- Order: ANY conflict for ID blocks first (before capture); then HEAD, retained, staged (omit or
+  rev 1 at PATH). Working that already parses with ID active rev 1 at PATH → no-op; otherwise
+  `prepare_init`. Decision: init also regenerates `relationships-index.tsv` from the proposed
+  catalog (plan: "derive ... relationship TSV"), so writes = definition, type index, TSV.
+- Evidence: init 11 OK; all 12 `tests/test_systura_*.py` modules, 210 tests OK (~2m29s).

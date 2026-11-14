@@ -239,3 +239,77 @@ def revision_proposal(root, head, arguments, paths):
     request = publish.request(root, operation, manifest, before, after)
     pending = catalog.pending(catalogs["head"], catalogs["index"], catalogs["working"])
     return request, before, after, proposal, pending
+
+
+# ---------------------------------------------------------------- bounded init
+
+def invalid_init(reason, message, **detail):
+    return catalog.CatalogError("invalid-init", message, reason=reason, input_state="working", **detail)
+
+
+def init_arguments(ident, path):
+    """Request `arguments` for preview-init-marker (plan/publication.md naming)."""
+    return {"id": ident, "path": path}
+
+
+def init_files(working, ident, path):
+    """Proposed working files for a new ID: already-initialized no-op or prepared draft.
+
+    An already initialized pending ID at revision 1 at PATH is an explicit no-op;
+    any other marker fails. Otherwise the bounded preparation inserts
+    `Revision: 1`, derives the type-index row and regenerates the relationship TSV.
+    """
+    where = dict(id=ident, location=path)
+    try:
+        parsed = catalog.parse_catalog(working)
+    except catalog.CatalogError:
+        parsed = None
+    if parsed is not None and ident in parsed.records:
+        record = parsed.records[ident]
+        if record.path != path or record.revision != 1 or record.lifecycle != "active":
+            raise invalid_init("marker", f"{ident}: already initialized as {record.path} revision "
+                               f"{record.revision}; only a pending active revision-1 definition at "
+                               f"{path} is a no-op", **where)
+        return dict(working.files)
+    proposed = catalog.prepare_init(working, ident, path)
+    files = dict(proposed.files)
+    files[catalog.RELATIONSHIP_INDEX] = catalog.parse_catalog(proposed).tsv()
+    return files
+
+
+def init_proposal(root, head, arguments, paths):
+    """Compute a preview-init-marker proposal from fresh inputs; raises before any preview."""
+    known = conflicts.load(paths)
+    ident, path = arguments["id"], arguments["path"]
+    where = dict(id=ident, location=path)
+    blocked = known.revisions(ident)
+    if blocked:  # init blocks ANY conflict for the selected ID
+        raise conflicts.error(ident, blocked[0], input_state="working", location=path)
+    _, working = publish.capture(root, head, conflicts=known.entries)
+    catalogs = {"head": catalog.parse_catalog(catalog.commit_snapshot(root, head)),
+                "index": catalog.parse_catalog(catalog.index_snapshot(root))}
+    if ident in catalogs["head"].records:
+        raise invalid_init("committed", f"{ident}: already committed; init is new-ID only", **where)
+    retained = history.load(root, head)
+    if retained.known(ident):
+        raise invalid_init("retained", f"{ident}: has retained history; init is not migration", **where)
+    staged = catalogs["index"].records.get(ident)
+    if staged is not None and (staged.revision != 1 or staged.path != path):
+        raise invalid_init("staged", f"{ident}: staged definition must be omitted or revision 1 at "
+                           f"{path}", **where)
+    proposed = init_files(working, ident, path)
+    proposal = catalog.parse_catalog(catalog.Snapshot("working", proposed))
+    catalogs["working"] = proposal
+    changed = sorted(p for p in proposed if proposed[p] != working.files.get(p))
+    before = {p: working.files.get(p) for p in changed}
+    after = {p: proposed[p] for p in changed}
+    writes = (path, f"systura/{catalog.definition_location(path)[1]}-index.tsv", catalog.RELATIONSHIP_INDEX)
+    manifest, recaptured = publish.capture(root, head, writes=writes,
+                                           allocations=[allocation(ident, retained, catalogs)],
+                                           conflicts=known.entries)
+    if recaptured.files != working.files:
+        raise catalog.CatalogError("capture-race", "working catalog changed during capture; re-run")
+    operation = {"name": "preview-init-marker", "arguments": arguments, "conflicts": paths}
+    request = publish.request(root, operation, manifest, before, after)
+    pending = catalog.pending(catalogs["head"], catalogs["index"], proposal)
+    return request, before, after, proposal, pending

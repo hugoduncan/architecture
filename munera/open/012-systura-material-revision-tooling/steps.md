@@ -103,7 +103,8 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
       (`scripts/systura_authoring.py`, `tests/test_systura_pin.py`).
 - [x] Material/non-material/prepared revision flow (`preview-revision`/`apply-revision`),
       blocking ANY known conflict for the allocated ID (`tests/test_systura_revision.py`).
-- [ ] Bounded init flow (`preview-init-marker`/`init-marker`) over `catalog.prepare_init`.
+- [x] Bounded init flow (`preview-init-marker`/`init-marker`) over `catalog.prepare_init`
+      (`tests/test_systura_init.py`).
 - [ ] Follow-up (S5): `systura_maintain.py` accept/validate `--known-conflict` and block
       rewritten-definition/lifecycle-allocation conflicts (still legacy argparse).
 - [x] Route relationship build through same publisher; preserve guarded recovery.
