@@ -959,3 +959,7 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
 - maintain `ignored_canonical_definitions_are_not_silently_omitted`: token-CLI `reindex --non-material`
   (preview diff adds the N row; apply writes it). `plan` leg deleted. Neither test is cited in the matrix.
 - Suite: `python3 -m unittest discover -s tests -p 'test_systura_*.py'` → 218 OK, 98s.
+
+## 2026-11-14 — Test review 16
+
+- Added 2 T16 steps; suite 218 OK (97s) at `e148244`.
