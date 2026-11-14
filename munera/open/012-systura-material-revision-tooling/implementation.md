@@ -714,3 +714,7 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
   entries unchanged; diagnostics are exactly the `incomplete-pin` set of unpinned
   reviewable edges (no count thresholds); skips on `CatalogError` (invalid uncommitted edits).
 - Suite: `python3 -m unittest discover -s tests -p 'test_systura_*.py'` → 222 OK, 83s.
+
+## 2026-11-14 — Test review 2
+
+- Added 5 T2 steps; suite 222 OK (83s) at `44a621c`.
