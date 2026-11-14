@@ -9,6 +9,30 @@
 
 Keep execution history and verification evidence in Munera, not this bootloader.
 
+### Systura viewer — proposed requirements
+
+[Viewer model](../systura/systura-viewer/INDEX.md) adds VIEW-R1–R13 at revision 1,
+with 12 unpinned Refines edges. Separate from the CLI and EventStorming viewer.
+Scope: graph/list/detail exploration, structural and direct-freshness inspection,
+and explicit no-source-change reconciliation of one stale Depends on/Addresses pin.
+Initial confirmation requires committed non-pending endpoints, an affirmative local
+judgment, preview/apply, and a separately authorized commit for durability.
+Semantic-UI principles govern context, representation, priority, accessibility,
+loading/failure states, and capability boundaries. Deployment, coherent cross-command
+capture, authorization design, and review-prose authoring remain open.
+No viewer code, decisions, implementation task, or acceptance claim. The user authorized
+committing this requirement proposal; this does not establish requirement satisfaction.
+
+Verification: working catalog validates (108 nodes, 285 edges); relationship index
+matches; viewer has 13 nodes/12 edges and no diagnostics. Existing 46 incomplete-pin
+diagnostics remain. All 30 local links in the 14 new Markdown files resolve.
+
+Current CLI inspection supersedes the older tooling-pending statements below:
+`systura_review.py graph` exists and successfully exported HEAD (95 nodes/273 edges)
+before this addition; working export includes the new viewer records. Graph contains
+no freshness, so viewer review needs separate coherent evidence. See current
+[commands](../systura/systura/revision-tooling.md); this is not a new full conformance claim.
+
 ### Systura tooling and product model
 
 Protocol/model use material revisions, pinned local review, and unpinned Refines.

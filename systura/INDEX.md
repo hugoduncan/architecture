@@ -2,6 +2,10 @@
 
 ## Modeled subjects
 
+- [Systura viewer](systura-viewer/INDEX.md) — proposed requirements for model and link
+  exploration, consistency inspection, and explicitly authorized no-source-change
+  link reconciliation. Separate from the CLI and EventStorming viewer models.
+
 - [Systura CLI](systura-cli/INDEX.md) — candidate product-level goals for command-line
   tooling, elicited from current commands and intended protocol outcomes. Separate
   from task-012 implementation requirements/decisions; no task reallocation implied.
