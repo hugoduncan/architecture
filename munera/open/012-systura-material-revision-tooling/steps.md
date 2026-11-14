@@ -533,3 +533,24 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
       pinning the capture structure. Assert the observable property instead: make the outside path
       unreadable (mode 000 or a FIFO) and require subprocess `check` to fail promptly with
       `invalid-catalog` (not an OS error/hang); drop the in-process snapshot assertions.
+
+## T10 — Tenth test review follow-ups
+
+- [ ] R20 satisfaction: "fail when its only state is lost" after squash. history
+      `squash_retains_only_reachable_states` only shows the intermediate commit vanishing from the
+      `resolve D1@1` groups; D1@1 still resolves through the squashed commit, so nothing fails. Add a
+      leg where the deleted branch held the only state (e.g. `resolve D1@1 --commit <intermediate>`
+      → exit 2 `history-unavailable` reason `not-retained`, and/or a revision committed only on the
+      deleted branch → `revision-unavailable`). Matrix R20 already cites the test.
+- [ ] maintain `test_reindex_refuses_type_reassignment` drives the `plan` helper, which skips
+      `reindex_admission`; it hits `propose`'s `entity/type` ValueError, unreachable in production
+      (admission rejects first as `invalid-catalog`; `change` destinations already preserve
+      entity/type). No CLI test covers reassignment, though plan/follow-up-verification.md lists it
+      under `reindex_prior_ownership_rejected`. Add a leg there (`assert_reindex_rejected('working',
+      'entity/type')`), delete the `plan` test, and delete `propose`'s unreachable `entity/type` and
+      "indexed definitions disappeared" guards (admission/strict parse cover them).
+- [ ] R22: "Non-material source edits and pin updates can retain N"; "a pending source is allowed only
+      as the exact proposed state explicitly reviewed" (plan/verification.md `explicit_source_review`:
+      "pending exact non-material … source supported"). Every non-material pin test uses a clean
+      source. Add a pin case: edit D1 prose (marker unchanged), `preview-pin … non-material` succeeds,
+      apply keeps the edited prose, `Revision: 1` and adds `[D2@1 — Store]`.

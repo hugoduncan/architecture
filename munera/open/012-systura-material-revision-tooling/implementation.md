@@ -851,3 +851,7 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
 - catalog `index_rows_outside_canonical_locations_are_never_read`: outside path is a FIFO; subprocess
   `check` must exit 2 `invalid-catalog` within a timeout; in-process snapshot assertions dropped.
 - Suite: `python3 -m unittest discover -s tests -p 'test_systura_*.py'` → 219 OK, 81s.
+
+## 2026-11-14 — Test review 10
+
+- Added 3 T10 steps; suite 219 OK (79s) at `2ad4b83`.
