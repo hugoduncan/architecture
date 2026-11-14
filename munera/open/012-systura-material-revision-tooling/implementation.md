@@ -915,3 +915,7 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
   `--help` states working-tree-only state and write effects. Manual `--help` (3 scripts, exit 0)
   re-recorded in matrix R24; no "Not stated" remains.
 - Suite: `python3 -m unittest discover -s tests -p 'test_systura_*.py'` → 219 OK, 92s.
+
+## 2026-11-14 — Test review 13
+
+- Added 4 T13 steps; suite 219 OK (92s) at `6bdc88d`.
