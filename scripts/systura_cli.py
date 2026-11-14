@@ -27,7 +27,19 @@ class Parser(argparse.ArgumentParser):
 def parser(prog, doc):
     result = Parser(prog=prog, description=doc, formatter_class=argparse.RawDescriptionHelpFormatter)
     result.add_argument("--root", type=Path, default=Path.cwd())
+    result.add_argument("--known-conflict", action="append", dest="known_conflict", metavar="FILE")
     return result
+
+
+def known_conflicts(args):
+    """Absolute sorted --known-conflict paths, or None when the option was omitted."""
+    if args.known_conflict is None:
+        return None
+    try:
+        from . import systura_conflicts as conflicts
+    except ImportError:
+        import systura_conflicts as conflicts
+    return conflicts.absolute(args.known_conflict)
 
 
 def envelope(root=None, head=None, state=None, scope=None, effect="read", pending=(), diagnostics=()):

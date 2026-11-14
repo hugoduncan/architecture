@@ -4,10 +4,13 @@
   check [--state head|working]  require exact relationship-TSV equality (default working)
   build                         preview working relationship-index regeneration
 
-Output is one JSON object on stdout; success exits 0, every error exits 2.
   build --apply --preview FILE --token TOK
                                 publish a saved build preview through the shared
                                 lock/journal publisher (systura_publish.py)
+
+Global options precede COMMAND: --root ROOT, --known-conflict FILE (repeatable;
+validated and bound into build previews, never resolved against identities).
+Output is one JSON object on stdout; success exits 0, every error exits 2.
 """
 
 from pathlib import Path
@@ -16,8 +19,10 @@ import sys
 try:
     from . import systura_catalog as catalog
     from . import systura_cli as cli
+    from . import systura_conflicts as conflicts
     from . import systura_publish as publish
 except ImportError:
+    import systura_conflicts as conflicts
     import systura_publish as publish
     import systura_catalog as catalog
     import systura_cli as cli
@@ -59,6 +64,10 @@ def run(argv, context):
     args = arguments(argv)
     root, head = catalog.repository(args.root)
     context.update(root=root, head=head)
+    paths = cli.known_conflicts(args)
+    if args.command == "check" or not args.apply:
+        paths = paths or []
+        conflicts.load(paths)
     catalogs, snapshots, pending = capture(root, head)
     if args.command == "check":
         selected, snapshot = catalogs[args.state], snapshots[args.state]
@@ -74,20 +83,25 @@ def run(argv, context):
         return result
     if not (args.apply and args.preview and args.token) and (args.apply or args.preview or args.token):
         raise cli.Usage("build --apply requires --preview FILE and --token TOK")
-    operation = {"name": "build", "arguments": {}, "conflicts": []}
+    operation = {"name": "build", "arguments": {}, "conflicts": paths}
 
-    def compute():
+    def compute(paths):
+        # Build exposes authored structure only: conflicts are validated and
+        # bound into the capture, never resolved against identities.
+        entries = conflicts.load(paths).entries
         catalogs, _, _ = capture(root, head)
-        manifest, working = publish.capture(root, head, writes=(catalog.RELATIONSHIP_INDEX,))
+        manifest, working = publish.capture(root, head, writes=(catalog.RELATIONSHIP_INDEX,),
+                                            conflicts=entries)
         selected = catalog.parse_catalog(working)
         pending = catalog.pending(catalogs["head"], catalogs["index"], selected)
         before = {catalog.RELATIONSHIP_INDEX: working.files.get(catalog.RELATIONSHIP_INDEX)}
         after = {catalog.RELATIONSHIP_INDEX: selected.tsv()}
-        return publish.request(root, operation, manifest, before, after), before, after, selected, pending
+        request = publish.request(root, {**operation, "conflicts": paths}, manifest, before, after)
+        return request, before, after, selected, pending
 
     if args.apply:
-        def fresh():
-            req, before, after, *_ = compute()
+        def fresh(paths):
+            req, before, after, *_ = compute(paths)
             return req, before, after
 
         req, before, after = publish.apply(root, args.preview, args.token, operation, fresh)
@@ -96,7 +110,7 @@ def run(argv, context):
         result = cli.envelope(root, head, "working", "build", "write", pending, selected.diagnostics)
         result.update(publish.presentation(req, before, after, True))
     else:
-        req, before, after, selected, pending = compute()
+        req, before, after, selected, pending = compute(operation["conflicts"])
         result = cli.envelope(root, head, "working", "build", "preview", pending, selected.diagnostics)
         result.update(publish.presentation(req, before, after, False))
     result["relationships"] = len(after[catalog.RELATIONSHIP_INDEX].splitlines())

@@ -143,6 +143,9 @@ def _file(root, path):
 def capture(root, head, writes=(), navigation=(), allocations=(), conflicts=()):
     """Return (manifest, working Snapshot) binding every read and intended write.
 
+    `conflicts` are already-validated `systura_conflicts.read` entries, read by
+    the caller in this capture (read once, parse those bytes).
+
     The returned snapshot holds exactly the bytes hashed into the manifest.
     """
     root = Path(root)
@@ -174,14 +177,6 @@ def capture(root, head, writes=(), navigation=(), allocations=(), conflicts=()):
                             input_state="working")
             directories[str(parent)] = {"path": str(parent), "device": info.st_dev,
                                         "inode": info.st_ino, "mode": stat.S_IMODE(info.st_mode)}
-    captured_conflicts = []
-    for path in sorted(conflicts):
-        content = Path(path).read_bytes()
-        try:
-            document = strict_load(content)
-        except ValueError as problem:
-            raise error("invalid-conflict", f"{path}: {problem}", location=path) from None
-        captured_conflicts.append({"path": path, "sha256": sha256(content), "document": document})
     manifest = {
         "head": _head(root, head),
         "refs": _refs(root),
@@ -192,7 +187,7 @@ def capture(root, head, writes=(), navigation=(), allocations=(), conflicts=()):
         "path_sets": {"model": sorted(model - set(absent)), "navigation": sorted(navigation),
                       "absent": absent},
         "allocations": sorted(allocations, key=lambda a: a["id"]),
-        "conflicts": captured_conflicts,
+        "conflicts": sorted(conflicts, key=lambda c: c["path"]),
     }
     return manifest, catalog.Snapshot("working", data)
 
@@ -379,24 +374,29 @@ def recover(root):
 # ---------------------------------------------------------------- round trip
 
 def apply(root, preview_path, supplied, operation, compute):
-    """Apply a saved preview. `compute()` -> (request, before, after) from fresh inputs.
+    """Apply a saved preview. `compute(paths)` -> (request, before, after) from fresh inputs.
 
     `operation` is the {name, arguments, conflicts} object recomputed from this
-    invocation's arguments; it must equal the saved one.
+    invocation's arguments; it must equal the saved one. `conflicts` None means
+    the caller omitted --known-conflict at apply: the saved paths stay mandatory.
+    `compute(conflict_paths)` recaptures those paths.
     """
     saved = load_preview(preview_path, supplied)
+    if operation["conflicts"] is None:
+        operation = {**operation, "conflicts": saved["operation"]["conflicts"]}
+    paths = operation["conflicts"]
     if saved["repository"] != str(root):
         raise error("stale-preview", "preview belongs to a different repository", reason="repository")
     if saved["operation"] != operation:
         raise error("stale-preview", "operation arguments differ from the saved preview", reason="operation")
     with writer_lock(root):
         refuse_journal(root)
-        fresh, before, after = compute()
+        fresh, before, after = compute(paths)
         if fresh != saved:
             raise error("stale-preview", "captured inputs or proposal changed since preview", reason="inputs")
 
         def recheck():
-            if compute()[0] != saved:
+            if compute(paths)[0] != saved:
                 raise error("stale-preview", "inputs changed immediately before publication", reason="inputs")
 
         publish(root, before, after, recheck)

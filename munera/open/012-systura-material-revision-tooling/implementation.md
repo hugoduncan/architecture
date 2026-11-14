@@ -175,3 +175,24 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
   total (PYTHONPATH=repo:tests). Actual repo `build` preview: no change, 273 rels, 102 files.
 - Next S4: known-conflict schema/capture (manifest `conflicts` already supports
   `{path,sha256,document}`), then pin/revision/init authoring via `publish.apply`.
+
+## 2026-11-13 — S4 pass 2: known-conflict input
+
+- `scripts/systura_conflicts.py`: `validate/read/absolute/load/error`; `Conflicts.blocked(id, n)`.
+  Paths resolve against caller cwd (not ROOT); repeated path → `usage`; unreadable/absent,
+  malformed or duplicate ID@N across files → `invalid-conflict` (detail.location = path).
+  ID syntax = `catalog.ID`; revision must be `type(...) is int` (rejects booleans).
+- `cli.parser` adds global `--known-conflict` (append); `cli.known_conflicts(args)` → sorted
+  absolute list or None if omitted (None matters at apply: saved paths stay mandatory).
+- `publish.capture(conflicts=)` now takes pre-validated `conflicts.read` entries (no
+  import cycle: conflicts → publish). `publish.apply` substitutes saved conflict paths when
+  operation.conflicts is None and calls `compute(paths)`; supplied-but-different set →
+  `stale-preview reason: operation`. Callers must build the request operation from `paths`.
+- Review blocking: resolve checks ID@N before lookup (so exact selection too); history
+  any returned revision; current selected or committed record revision (pending_record
+  case not blocked); status per edge source/target selected+committed then pin, raised
+  before revision-unavailable/pending with source/kind/target/location/line/id/revision.
+- Conflict file entries in the manifest carry no stat; but rewriting identical bytes is
+  still harmless there (digest only). Model-file stat binding unchanged.
+- Evidence: all 9 `tests/test_systura_*.py` OK (conflicts 10) ~2m12s, PYTHONPATH=.:tests.
+  Actual repo with empty conflict file: status --all --state head 125 fresh/46 unassessed.

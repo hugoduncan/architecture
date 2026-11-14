@@ -8,7 +8,9 @@
   status (ID|--all) [--state head|working] direct Depends on/Addresses pin freshness
                                            (pending|unassessed|stale|fresh; never approval)
 
-Global options precede COMMAND: --root ROOT (worktree top level, default cwd).
+Global options precede COMMAND: --root ROOT (worktree top level, default cwd),
+--known-conflict FILE (repeatable systura-conflicts/1 caller assertions; matching
+ID@N identities fail `known-conflict`, exit 2).
 Output is one JSON object on stdout; success exits 0, every error exits 2.
 
 Legacy event commands `assess`, `check` and `report` remain only until task 012
@@ -23,8 +25,10 @@ import sys
 try:
     from . import systura_catalog as catalog
     from . import systura_cli as cli
+    from . import systura_conflicts as conflicts
     from . import systura_history as history
 except ImportError:
+    import systura_conflicts as conflicts
     import systura_catalog as catalog
     import systura_cli as cli
     import systura_history as history
@@ -107,12 +111,15 @@ def node(record, catalogs, pending_ids):
 
 # ---------------------------------------------------------------- commands
 
-def current(args, catalogs, pending_ids):
+def current(args, catalogs, pending_ids, known):
     ident = args.id
     if not any(ident in c.records for c in catalogs.values()):
         raise catalog.CatalogError("unknown-id", f"{ident}: unknown ID", id=ident)
     committed = catalogs["head"].records.get(ident)
     selected = catalogs[args.state].records.get(ident)
+    for record in (selected, committed):
+        if record is not None and known.blocked(ident, record.revision):
+            raise conflicts.error(ident, record.revision)
     result = {"node": None, "pending_record": None,
               "committed_revision": committed.revision if committed else None,
               "committed_reference": f"{ident}@{committed.revision}" if committed else None}
@@ -128,7 +135,19 @@ def current(args, catalogs, pending_ids):
     return result
 
 
-def freshness_entry(edge, catalogs, selected, pending_ids, retained):
+def edge_conflict(edge, catalogs, selected, known):
+    """Source/target selected or committed identities, or the pin, under conflict."""
+    committed = catalogs["head"].records
+    for ident, record in ((edge.source, selected.records[edge.source]), (edge.source, committed.get(edge.source)),
+                          (edge.target, selected.records[edge.target]), (edge.target, committed.get(edge.target))):
+        if record is not None and known.blocked(ident, record.revision):
+            return ident, record.revision
+    if known.blocked(edge.target, edge.pin):
+        return edge.target, edge.pin
+    return None
+
+
+def freshness_entry(edge, catalogs, selected, pending_ids, retained, known):
     """One direct reviewable edge; raises an edge-identifying error for a bad basis.
 
     A pin is valid when the target has a retained numbered occurrence at that
@@ -139,6 +158,13 @@ def freshness_entry(edge, catalogs, selected, pending_ids, retained):
     committed = catalogs["head"].records
     source_head, target_head = committed.get(edge.source), committed.get(edge.target)
     source_pending, target_pending = edge.source in pending_ids, edge.target in pending_ids
+    blocked = edge_conflict(edge, catalogs, selected, known)
+    if blocked:
+        raise catalog.CatalogError(
+            "known-conflict", f"{edge.path}:{edge.line}: {edge.source} {edge.kind} {edge.target}: "
+            f"{blocked[0]}@{blocked[1]} is a caller-asserted known conflict", id=blocked[0],
+            revision=blocked[1], source=edge.source, kind=edge.kind, target=edge.target,
+            location=edge.path, line=edge.line, input_state=selected.state)
     if edge.pin is not None:
         retained_numbers = {o["revision"] for o in retained.occurrences(edge.target)}
         prepared = target_pending and edge.pin == target.revision
@@ -171,15 +197,15 @@ def freshness_entry(edge, catalogs, selected, pending_ids, retained):
             "status": status, "comparison": comparison, "reason": reason}
 
 
-def freshness(args, catalogs, pending_ids, retained):
+def freshness(args, catalogs, pending_ids, retained, known):
     selected = catalogs[args.state]
     if args.id is not None and args.id not in selected.records:
-        known = any(args.id in c.records for c in catalogs.values()) or retained.known(args.id)
+        elsewhere = any(args.id in c.records for c in catalogs.values()) or retained.known(args.id)
         raise catalog.CatalogError("unknown-id", f"{args.id}: not in the {args.state} catalog"
-                                   if known else f"{args.id}: unknown ID", id=args.id, input_state=args.state)
+                                   if elsewhere else f"{args.id}: unknown ID", id=args.id, input_state=args.state)
     edges = sorted((e for e in selected.edges if e.reviewable and (args.all or e.source == args.id)),
                    key=lambda e: (e.source, e.kind, e.target))
-    entries = [freshness_entry(e, catalogs, selected, pending_ids, retained) for e in edges]
+    entries = [freshness_entry(e, catalogs, selected, pending_ids, retained, known) for e in edges]
     return {"id": args.id,
             "dependencies": [e for e in entries if e["kind"] == "depends-on"],
             "addresses": [e for e in entries if e["kind"] == "addresses"]}
@@ -191,6 +217,7 @@ def run(argv, context):
     args = arguments(argv)
     root, head = catalog.repository(args.root)
     context.update(root=root, head=head)
+    known = conflicts.load(cli.known_conflicts(args) or [])
     if args.command == "resolve":
         ident, revision = history.parse_reference(args.reference)
     before = fingerprint(root, catalog.working_snapshot(root))
@@ -201,21 +228,26 @@ def run(argv, context):
     current_ids = set().union(*(c.records for c in catalogs.values()))
     if args.command == "current":
         result = cli.envelope(root, head, args.state, "current", "read", pending_ids)
-        result.update(current(args, catalogs, pending_ids))
+        result.update(current(args, catalogs, pending_ids, known))
     elif args.command == "status":
         retained = history.load(root, head)
         result = cli.envelope(root, head, args.state, "relationship-freshness", "read", pending_ids,
                               [d for d in catalogs[args.state].diagnostics
                                if args.all or d["source"] == args.id])
-        result.update(freshness(args, catalogs, pending_ids, retained))
+        result.update(freshness(args, catalogs, pending_ids, retained, known))
     else:
         retained = history.load(root, head)
         result = cli.envelope(root, head, "retained", args.command, "read", pending_ids)
         if args.command == "resolve":
+            if known.blocked(ident, revision):
+                raise conflicts.error(ident, revision, input_state="retained")
             occurrences = history.resolve(retained, ident, revision, args.commit, args.content, current_ids)
             result.update(id=ident, revision=revision, selector_commit=args.commit, occurrences=occurrences)
         else:
             occurrences, pre = history.history_of(retained, args.id, args.content, current_ids)
+            for number in sorted({o["revision"] for o in occurrences}):
+                if known.blocked(args.id, number):
+                    raise conflicts.error(args.id, number, input_state="retained")
             result.update(id=args.id, occurrences=occurrences, pre_numbering_commits=pre)
     recheck(root, before, snapshots["working"])
     return result

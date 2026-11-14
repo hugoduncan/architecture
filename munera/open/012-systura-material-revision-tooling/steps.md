@@ -68,8 +68,8 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
       original history; reject shallow/grafts/unavailable provenance.
 - [x] Implement current/resolve/history contracts, optional exact full commit/content,
       pending/null committed references, structured exits (`systura_review.py`).
-- [ ] Follow-up (S4): known-conflict resolution for resolve/history/current
-      (`--known-conflict` global option + schema are S4-owned; currently a usage error).
+- [x] Follow-up (S4): known-conflict resolution for resolve/history/current
+      (`scripts/systura_conflicts.py`; `tests/test_systura_conflicts.py`).
 - [x] Add `tests/test_systura_history.py`: same-number multiple states, cherry-pick/
       merge, squash retained/lost refs, unknown/absent/mismatched exact selections.
 - [x] Exercise retained-read pending/context/error subprocess cases in
@@ -89,7 +89,7 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
       current rollback, both kinds, all missing pins, source/target pending, retired
       endpoint states, unavailable/conflicted basis precedence and adverse prose.
 - [x] Run S3 tests completely, append evidence, commit.
-- [ ] Follow-up (S4): status must honour `--known-conflict` identities (blocked target
+- [x] Follow-up (S4): status must honour `--known-conflict` identities (blocked target
       revisions → `known-conflict` error) once the S4 schema exists.
 
 ## S4 — Guarded authoring/publication + interface break (R22/R24)
@@ -97,8 +97,12 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
 - [x] Extend/extract the existing maintenance publisher, one lock/journal; implement
       complete request/manifest/token round trip and revalidation before every write.
       `scripts/systura_publish.py`; maintain's legacy apply/recover delegate to it.
-- [ ] Implement known-conflict schema/coverage; explicit pin affirmation/source
-      classification; material/non-material/prepared revision and bounded init flows.
+- [x] Implement known-conflict schema + global option; read blocking (current/resolve/
+      history/status); build validates/binds conflict paths+digests into its capture.
+- [ ] Explicit pin affirmation/source classification; material/non-material/prepared
+      revision and bounded init flows (each blocks conflicts per authoring.md).
+- [ ] Follow-up (S5): `systura_maintain.py` accept/validate `--known-conflict` and block
+      rewritten-definition/lifecycle-allocation conflicts (still legacy argparse).
 - [x] Route relationship build through same publisher; preserve guarded recovery.
 - [ ] Follow-up (S5): maintenance change/retire/restore/reindex adopt `publish.apply`
       tokens + JSON envelope (still legacy argparse/stderr and snapshot-equality recheck).

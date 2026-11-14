@@ -1,0 +1,163 @@
+"""Known-conflict family (task 012 S4): real Git repositories, subprocess CLI, no mocks.
+
+Covers the `--known-conflict FILE` schema (plan/authoring.md#material-conflict-input),
+read blocking for current/resolve/history/status, and capture binding for build.
+"""
+
+import json
+from pathlib import Path
+import tempfile
+import unittest
+
+from tests.test_systura_authoring import RELATIONSHIPS, Repository
+from tests.test_systura_history import Repo
+from tests.test_systura_status import chain
+
+
+def document(*entries):
+    return {"format": "systura-conflicts/1",
+            "conflicts": [{"id": i, "revision": n, "note": "Unresolved meanings"} for i, n in entries]}
+
+
+class Fixture(unittest.TestCase):
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        self.outside = Path(temporary.name)
+        self.repo = Repo(self.outside / "repo")
+        self.repo.commit("one", chain())
+        self.repo.commit("advance A", chain(a=2))
+
+    def conflict(self, name, content):
+        path = self.outside / name
+        path.write_text(content if isinstance(content, str) else json.dumps(content))
+        return path
+
+    def code(self, *args):
+        payload = self.repo.cli(*args, code=2)
+        self.assertEqual([], payload["pending"])
+        return payload["error"]
+
+
+class SchemaTests(Fixture):
+    def test_valid_files_and_empty_array_are_accepted(self):
+        empty = self.conflict("empty.json", {"format": "systura-conflicts/1", "conflicts": []})
+        other = self.conflict("other.json", document(("Z9", 4)))
+        result = self.repo.cli("--known-conflict", str(empty), "--known-conflict", str(other), "history", "A")
+        self.assertEqual([1, 2], [o["revision"] for o in result["occurrences"]])
+
+    def test_relative_paths_resolve_against_caller_cwd(self):
+        self.conflict("rel.json", document(("A", 1)))
+        self.assertEqual("known-conflict", self.code("--known-conflict", "rel.json", "resolve", "A@1")["code"])
+
+    def test_malformed_inputs_are_invalid_conflict(self):
+        entry = {"id": "A", "revision": 1, "note": "n"}
+        cases = {
+            "not-json": "{",
+            "duplicate-key": '{"format":"systura-conflicts/1","format":"x","conflicts":[]}',
+            "float": '{"format":"systura-conflicts/1","conflicts":[{"id":"A","revision":1.0,"note":"n"}]}',
+            "wrong-format": {"format": "systura-conflicts/2", "conflicts": []},
+            "extra-top": {"format": "systura-conflicts/1", "conflicts": [], "x": 1},
+            "not-array": {"format": "systura-conflicts/1", "conflicts": {}},
+            "extra-entry": {"format": "systura-conflicts/1", "conflicts": [entry | {"x": 1}]},
+            "boolean": {"format": "systura-conflicts/1", "conflicts": [entry | {"revision": True}]},
+            "zero": {"format": "systura-conflicts/1", "conflicts": [entry | {"revision": 0}]},
+            "empty-note": {"format": "systura-conflicts/1", "conflicts": [entry | {"note": " "}]},
+            "bad-id": {"format": "systura-conflicts/1", "conflicts": [entry | {"id": "A B"}]},
+            "duplicate-pair": document(("A", 1), ("A", 1)),
+        }
+        for name, content in cases.items():
+            with self.subTest(name):
+                path = self.conflict(f"{name}.json", content)
+                error = self.code("--known-conflict", str(path), "current", "B")
+                self.assertEqual("invalid-conflict", error["code"])
+                self.assertEqual(str(path), error["detail"]["location"])
+
+    def test_duplicate_pair_across_files_and_missing_and_repeated_paths(self):
+        one = self.conflict("one.json", document(("A", 1)))
+        two = self.conflict("two.json", document(("A", 1)))
+        self.assertEqual("invalid-conflict",
+                         self.code("--known-conflict", str(one), "--known-conflict", str(two), "current", "B")["code"])
+        self.assertEqual("invalid-conflict",
+                         self.code("--known-conflict", str(self.outside / "absent.json"), "current", "B")["code"])
+        self.assertEqual("usage",
+                         self.code("--known-conflict", str(one), "--known-conflict", str(one), "current", "B")["code"])
+
+
+class ReadBlockingTests(Fixture):
+    def flags(self, *pairs):
+        return ("--known-conflict", str(self.conflict("c.json", document(*pairs))))
+
+    def test_resolve_blocks_exact_identity_including_exact_selection(self):
+        commit = self.repo.git("rev-parse", "HEAD~1")
+        error = self.code(*self.flags(("A", 1)), "resolve", "A@1", "--commit", commit)
+        self.assertEqual(("known-conflict", "A", 1), (error["code"], error["detail"]["id"], error["detail"]["revision"]))
+        self.assertEqual(2, self.repo.cli(*self.flags(("A", 1)), "resolve", "A@2")["revision"])
+
+    def test_history_blocks_any_returned_revision_only(self):
+        self.assertEqual("known-conflict", self.code(*self.flags(("A", 1)), "history", "A")["code"])
+        self.assertEqual(2, len(self.repo.cli(*self.flags(("A", 7)), "history", "A")["occurrences"]))
+
+    def test_current_blocks_selected_or_committed_identity(self):
+        self.assertEqual("known-conflict", self.code(*self.flags(("A", 2)), "current", "A")["code"])
+        self.repo.write(chain(a=3))
+        self.assertEqual("known-conflict",
+                         self.code(*self.flags(("A", 3)), "current", "A", "--state", "working")["code"])
+        self.assertEqual("known-conflict",
+                         self.code(*self.flags(("A", 2)), "current", "A", "--state", "working")["code"])
+        self.assertEqual(2, self.repo.cli(*self.flags(("A", 1)), "current", "A")["committed_revision"])
+
+    def test_status_reports_edge_identifying_error_before_pending(self):
+        self.repo.write(chain(a=2, pin_b="A@2"))
+        cases = {("A", 2): ("B", "A"), ("B", 1): ("B", "A"), ("C", 1): ("C", "B")}
+        for pair, (source, target) in cases.items():
+            with self.subTest(pair):
+                error = self.code(*self.flags(pair), "status", "--all")
+                self.assertEqual("known-conflict", error["code"])
+                self.assertEqual((source, "depends-on", target),
+                                 (error["detail"]["source"], error["detail"]["kind"], error["detail"]["target"]))
+                self.assertEqual(pair, (error["detail"]["id"], error["detail"]["revision"]))
+        result = self.repo.cli(*self.flags(("Q", 1)), "status", "--all")
+        self.assertEqual(["pending", "pending"], [e["status"] for e in result["dependencies"]])
+
+
+class BuildBindingTests(Repository):
+    def conflict(self, content):
+        path = self.outside / "c.json"
+        path.write_text(json.dumps(content))
+        return path
+
+    def test_build_binds_conflict_paths_and_digests(self):
+        path = self.conflict(document(("R1", 1)))
+        flag = ("--known-conflict", str(path))
+        result = self.run_cli(RELATIONSHIPS, *flag, "build")
+        self.assertEqual([str(path)], result["request"]["operation"]["conflicts"])
+        self.assertEqual([str(path)], [c["path"] for c in result["request"]["capture"]["conflicts"]])
+        saved = self.outside / "build.json"
+        saved.write_text(json.dumps(result))
+        apply = ("build", "--apply", "--preview", saved, "--token", result["token"])
+        self.conflict(document(("R1", 2)))
+        error = self.run_cli(RELATIONSHIPS, *apply, code=2)["error"]
+        self.assertEqual(("stale-preview", "inputs"), (error["code"], error["detail"]["reason"]))
+        path.unlink()
+        self.assertEqual("invalid-conflict", self.run_cli(RELATIONSHIPS, *apply, code=2)["error"]["code"])
+        other = self.outside / "other.json"
+        other.write_text(json.dumps(document()))
+        error = self.run_cli(RELATIONSHIPS, "--known-conflict", other, *apply, code=2)["error"]
+        self.assertEqual(("stale-preview", "operation"), (error["code"], error["detail"]["reason"]))
+        self.conflict(document(("R1", 1)))
+        # Rewritten conflict bytes re-bind stat identity; a fresh preview applies
+        # with --known-conflict omitted because saved paths stay mandatory.
+        result = self.run_cli(RELATIONSHIPS, *flag, "build")
+        saved.write_text(json.dumps(result))
+        applied = self.run_cli(RELATIONSHIPS, "build", "--apply", "--preview", saved, "--token", result["token"])
+        self.assertTrue(applied["applied"])
+
+    def test_check_validates_conflict_input(self):
+        path = self.conflict({"format": "nope", "conflicts": []})
+        error = self.run_cli(RELATIONSHIPS, "--known-conflict", path, "check", code=2)["error"]
+        self.assertEqual("invalid-conflict", error["code"])
+
+
+if __name__ == "__main__":
+    unittest.main()
