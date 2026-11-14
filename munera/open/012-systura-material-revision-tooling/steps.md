@@ -82,13 +82,15 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
 
 ## S3 — Freshness status (R21, D29)
 
-- [ ] Implement status ID/all with explicit selected state; dependencies/addresses
+- [x] Implement status ID/all with explicit selected state; dependencies/addresses
       arrays, all endpoint revisions/lifecycle/pending fields. Errors precede pending,
       then unassessed/stale/fresh; no retired status, approval or transitive inference.
-- [ ] Add `tests/test_systura_status.py`: A→B→C propagation/stopping, higher valid pin,
+- [x] Add `tests/test_systura_status.py`: A→B→C propagation/stopping, higher valid pin,
       current rollback, both kinds, all missing pins, source/target pending, retired
       endpoint states, unavailable/conflicted basis precedence and adverse prose.
-- [ ] Run S3 tests completely, append evidence, commit.
+- [x] Run S3 tests completely, append evidence, commit.
+- [ ] Follow-up (S4): status must honour `--known-conflict` identities (blocked target
+      revisions → `known-conflict` error) once the S4 schema exists.
 
 ## S4 — Guarded authoring/publication + interface break (R22/R24)
 

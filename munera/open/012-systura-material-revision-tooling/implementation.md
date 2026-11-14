@@ -133,3 +133,21 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
   Unknown = absent from all retained and current catalogs. Unnumbered-only → `revision-unavailable`.
 - Evidence: `python3 -m unittest tests.test_systura_history` 22 OK (~9s);
   catalog 26 OK, review OK, revisions OK; typed_reviews 14 OK, maintain OK (tests/ cwd).
+
+## 2026-11-13 — S3 freshness status
+
+- `systura_review.py status (ID|--all) [--state head|working]` (default working); scope
+  `relationship-freshness`, state = selected; diagnostics = selected catalog's
+  `incomplete-pin` entries (filtered to source for ID). Payload `id` (null for --all),
+  `dependencies`, `addresses` per results.md; loads retained history every call.
+- Pin validity: target has a retained numbered occurrence at N, OR target is pending and
+  N equals its selected revision (prepared revision). Otherwise `revision-unavailable`
+  with source/kind/target/location/line/input_state detail — errors precede pending.
+- Pending flags are repository-wide (head ∪ index ∪ working), so `--state head` also
+  reports `pending` when an endpoint has uncommitted changes; comparison still uses the
+  selected pin vs committed target. New target: `no-committed-target` (pinned) or `missing`.
+- Unknown ID in selected state → `unknown-id` (message distinguishes other-state IDs).
+- Known-conflict handling deferred to S4 (follow-up in steps.md).
+- Evidence: `python3 -m unittest tests.test_systura_status` 13 OK (~4s); with history+catalog
+  61 OK; review, revisions, typed_reviews, maintain OK. Actual repo `status --all --state
+  head`: 125 fresh, 46 unassessed, no error.

@@ -5,6 +5,8 @@
   resolve ID@N [--commit FULL_SHA] [--content]
                                            every retained exact state of ID at revision N
   history ID [--content]                   every retained numbered occurrence of ID
+  status (ID|--all) [--state head|working] direct Depends on/Addresses pin freshness
+                                           (pending|unassessed|stale|fresh; never approval)
 
 Global options precede COMMAND: --root ROOT (worktree top level, default cwd).
 Output is one JSON object on stdout; success exits 0, every error exits 2.
@@ -43,7 +45,14 @@ def arguments(argv):
     past = commands.add_parser("history")
     past.add_argument("id")
     past.add_argument("--content", action="store_true")
-    return parser.parse_args(argv)
+    status = commands.add_parser("status")
+    status.add_argument("id", nargs="?")
+    status.add_argument("--all", action="store_true")
+    status.add_argument("--state", choices=("head", "working"), default="working")
+    args = parser.parse_args(argv)
+    if args.command == "status" and (args.id is None) == (not args.all):
+        raise cli.Usage("status requires exactly one of ID or --all")
+    return args
 
 
 # ---------------------------------------------------------------- current context
@@ -119,6 +128,63 @@ def current(args, catalogs, pending_ids):
     return result
 
 
+def freshness_entry(edge, catalogs, selected, pending_ids, retained):
+    """One direct reviewable edge; raises an edge-identifying error for a bad basis.
+
+    A pin is valid when the target has a retained numbered occurrence at that
+    revision, or the target is pending and the pin names its selected revision
+    (a prepared, not-yet-committed target revision).
+    """
+    source, target = selected.records[edge.source], selected.records[edge.target]
+    committed = catalogs["head"].records
+    source_head, target_head = committed.get(edge.source), committed.get(edge.target)
+    source_pending, target_pending = edge.source in pending_ids, edge.target in pending_ids
+    if edge.pin is not None:
+        retained_numbers = {o["revision"] for o in retained.occurrences(edge.target)}
+        prepared = target_pending and edge.pin == target.revision
+        if edge.pin not in retained_numbers and not prepared:
+            raise catalog.CatalogError(
+                "revision-unavailable",
+                f"{edge.path}:{edge.line}: {edge.source} {edge.kind} {edge.target}@{edge.pin}: "
+                "no retained numbered state", source=edge.source, kind=edge.kind, target=edge.target,
+                id=edge.target, location=edge.path, line=edge.line, input_state=selected.state)
+    if target_head is None:
+        comparison = "missing" if edge.pin is None else "no-committed-target"
+    elif edge.pin is None:
+        comparison = "missing"
+    else:
+        comparison = "match" if edge.pin == target_head.revision else "mismatch"
+    if source_pending or target_pending:
+        status, reason = "pending", "endpoint has uncommitted changes"
+    elif edge.pin is None:
+        status, reason = "unassessed", "no revision pin"
+    elif comparison == "mismatch":
+        status, reason = "stale", f"pin {edge.pin} differs from committed target revision {target_head.revision}"
+    else:
+        status, reason = "fresh", f"pin matches committed target revision {target_head.revision}"
+    return {"source": edge.source, "target": edge.target, "kind": edge.kind, "pin": edge.pin,
+            "reviewable": True, "source_revision": source.revision, "target_revision": target.revision,
+            "source_committed_revision": source_head.revision if source_head else None,
+            "target_committed_revision": target_head.revision if target_head else None,
+            "source_lifecycle": source.lifecycle, "target_lifecycle": target.lifecycle,
+            "source_pending": source_pending, "target_pending": target_pending,
+            "status": status, "comparison": comparison, "reason": reason}
+
+
+def freshness(args, catalogs, pending_ids, retained):
+    selected = catalogs[args.state]
+    if args.id is not None and args.id not in selected.records:
+        known = any(args.id in c.records for c in catalogs.values()) or retained.known(args.id)
+        raise catalog.CatalogError("unknown-id", f"{args.id}: not in the {args.state} catalog"
+                                   if known else f"{args.id}: unknown ID", id=args.id, input_state=args.state)
+    edges = sorted((e for e in selected.edges if e.reviewable and (args.all or e.source == args.id)),
+                   key=lambda e: (e.source, e.kind, e.target))
+    entries = [freshness_entry(e, catalogs, selected, pending_ids, retained) for e in edges]
+    return {"id": args.id,
+            "dependencies": [e for e in entries if e["kind"] == "depends-on"],
+            "addresses": [e for e in entries if e["kind"] == "addresses"]}
+
+
 def run(argv, context):
     if argv and argv[0] in LEGACY or "--root" in argv[:1] and len(argv) > 2 and argv[2] in LEGACY:
         raise LegacyCommand()
@@ -136,6 +202,12 @@ def run(argv, context):
     if args.command == "current":
         result = cli.envelope(root, head, args.state, "current", "read", pending_ids)
         result.update(current(args, catalogs, pending_ids))
+    elif args.command == "status":
+        retained = history.load(root, head)
+        result = cli.envelope(root, head, args.state, "relationship-freshness", "read", pending_ids,
+                              [d for d in catalogs[args.state].diagnostics
+                               if args.all or d["source"] == args.id])
+        result.update(freshness(args, catalogs, pending_ids, retained))
     else:
         retained = history.load(root, head)
         result = cli.envelope(root, head, "retained", args.command, "read", pending_ids)
