@@ -635,3 +635,12 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
       now checked independently by the round-trip token, and strict parsing by
       `malformed_saved_response_is_usage` (duplicate key, `1.0`). Delete it and add a `NaN` leg to
       `malformed_saved_response_is_usage`.
+
+## T14 — Fourteenth test review follow-ups
+
+- [ ] R22 "apply refuses changed … files"; plan/verification.md `preview_manifest_stale_inputs` lists
+      "target" bytes, and `explicit_source_review` "dirty target fails". Pin tests change only the source
+      after preview (`source_edit_after_preview_is_stale`) and check target dirtiness only before preview
+      (`staged_target_change_is_pending`, `bump`). Add a pin leg: `preview-pin` CLEAN, then edit D2 working
+      prose (marker unchanged), `apply-pin` → exit 2 with the refusal code (currently `invalid-pin`
+      `target-pending`) and D1 bytes unchanged (no `D2@1`). Cite it in acceptance-matrix R22 row 1.

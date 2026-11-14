@@ -934,3 +934,7 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
   the rejection must precede apply).
 - authoring: deleted `CanonicalTests`; `malformed_saved_response_is_usage` gains a `NaN` leg.
 - Suite: `python3 -m unittest discover -s tests -p 'test_systura_*.py'` → 217 OK, 96s.
+
+## 2026-11-14 — Test review 14
+
+- Added 1 T14 step; suite 217 OK (93s) at `dbdca35`.
