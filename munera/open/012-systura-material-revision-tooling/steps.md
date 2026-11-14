@@ -674,3 +674,17 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
       the journal (literal before/after bytes, as the authoring recovery tests do) and run the final recovery
       through subprocess `recover --apply`. Then delete the `plan`/`snapshot` helpers and the now-unused
       `parse`/`preparation`/`propose`/`recover`/`capture`/`catalog` imports.
+
+## T17 — Seventeenth test review follow-ups
+
+- [ ] R22 "apply refuses changed … refs relevant to allocation" + "Respect allocations on other retained refs":
+      ref movement after preview is tested only for build (authoring `source_only_staged_only_and_ref_only_changes_invalidate`,
+      a tag). No allocating writer is: revision `allocates_above_other_retained_branch` allocates on another
+      branch *before* preview. Add a revision leg: `preview-revision R1 --material …` (would write `Revision: 2`), then
+      create a commit with R1 `Revision: 2` on another ref without touching the worktree (`commit-tree` + `update-ref`);
+      `apply-revision` → exit 2 (`stale-preview` `inputs`), R1 still `Revision: 1`, no journal; a fresh preview then
+      allocates 3. Optionally the same for maintenance `retire` (lifecycle allocation). Cite in acceptance-matrix R22 row 3.
+- [ ] maintain `test_new_destination_appearing_after_plan_is_not_overwritten` asserts only exit 2. It actually fails
+      as `invalid-catalog` "unindexed definitions: …A-new.md" (the new file is an unindexed canonical definition),
+      not through a publication overwrite guard. Assert that code and `location`, and rename it to say so (e.g.
+      `destination_created_after_preview_is_rejected_as_unindexed_definition`).

@@ -977,3 +977,7 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
 - Deleted `plan`/`snapshot` helpers and unused `catalog`/`parse`/`preparation`/`propose`/`recover`/`capture`
   imports. Matrix R22/R23 cites annotated.
 - Suite: `python3 -m unittest discover -s tests -p 'test_systura_*.py'` → 218 OK, 98s.
+
+## 2026-11-14 — Test review 17
+
+- Added 2 T17 steps; suite 218 OK (97s) at `9a1d3d3`.
