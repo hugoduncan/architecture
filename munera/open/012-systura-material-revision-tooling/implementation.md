@@ -295,3 +295,16 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
 - Test fixture: `MaintenanceTests.write_records` overrides GitFixture to add `Revision: 1`.
 - Retire/restore still keep the marker unchanged (lifecycle revision allocation not yet done).
 - Evidence: maintain 29 OK; all modules 183 tests OK (~49s, PYTHONPATH=..:. from tests/).
+
+## 2026-11-14 — S5 pass 3: delete SHA-era version module
+
+- Deleted `scripts/systura_versions.py`, `systura_relationships.assertions` shim,
+  `test_systura_review.VersionTests` and `GitFixture.ref`. Their SHA/compact-reference
+  semantics are retired (R24); safety intents (shallow/grafts, blob/tag/unknown selectors,
+  historical index errors) are covered by `tests/test_systura_history.py`.
+- `GitFixture` (unnumbered records) survives only for `ObsoleteCommandTests` and as the
+  base of `MaintenanceTests` (which overrides `write_records` to add markers).
+- Evidence: all 11 modules, 171 tests OK (~45s, PYTHONPATH=..:. from tests/); 12 fewer
+  than pass 2 = removed VersionTests.
+- Next S5: preview-token change/retire/restore with lifecycle revision allocation, then
+  reindex preparation view and maintain `--known-conflict`.

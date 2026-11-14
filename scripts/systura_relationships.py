@@ -31,14 +31,6 @@ except ImportError:
 KINDS = catalog.KINDS
 
 
-def assertions(text, location):
-    """Legacy tuple view for pre-S2/S5 consumers; removed when they migrate."""
-    for number, label, token, title, link in catalog.section_assertions(text.splitlines(), location):
-        if label not in catalog.LABELS:
-            raise ValueError(f"{location}:{number}: unsupported relationship label {label!r}")
-        yield f"{location}:{number}", catalog.LABELS[label], token.rsplit("@", 1)[0] if "@" in token else token, title, link
-
-
 def arguments(argv):
     parser = cli.parser("systura_relationships.py", __doc__)
     commands = parser.add_subparsers(dest="command", required=True, parser_class=cli.Parser)

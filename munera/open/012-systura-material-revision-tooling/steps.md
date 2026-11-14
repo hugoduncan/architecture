@@ -52,7 +52,7 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
       multiple Refines parents vs dependency cycles; bounded init parsing exception.
       Reindex preparation view moved to S5 (maintenance-owned; see implementation.md).
 - [x] Run S1 tests completely, append evidence, commit.
-- [ ] Follow-up (S2/S5): migrate `systura_versions.py`/`systura_maintain.py` off the
+- [x] Follow-up (S2/S5): migrate `systura_versions.py`/`systura_maintain.py` off the
       legacy `systura_relationships.assertions` tuple shim, then delete the shim.
 - [ ] Follow-up (S6): working-capture lstat/byte rechecks and `capture-race`; S1
       adapters capture exact bytes once without race detection.
@@ -125,7 +125,7 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
       archived sources, custom labels/examples/exact citations; unsupported syntax fails.
 - [x] Follow-up (S5): maintenance fixtures still unnumbered/legacy `systura_versions`
       parse; migrate `plan`/`validate_output` to `systura_catalog` with numbered markers.
-- [ ] Follow-up (S5/S7): delete `systura_versions.py` + `relationships.assertions` shim;
+- [x] Follow-up (S5/S7): delete `systura_versions.py` + `relationships.assertions` shim;
       only remaining users are `test_systura_review.VersionTests`/`GitFixture.ref`.
 - [ ] Implement preview-bound change/reindex and distinct retire/restore allocations;
       no redirects, source cascades or pin advancement. Test old-index repair,
