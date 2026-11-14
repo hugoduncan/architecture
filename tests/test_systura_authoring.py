@@ -1,7 +1,9 @@
 """Shared publication family (task 012 S4): real Git repositories, subprocess CLI, no mocks.
 
 Covers `shared_publication_and_recovery` and `preview_tamper_and_replay` for the
-relationship-build writer; authoring writers extend this family in later S4 passes.
+relationship-build writer, the plan/cli.md cross-process example spellings run
+verbatim through `sh`, CLI usage failures (exit 2, JSON envelope) and authoring
+(pin) publication contention, interruption and later-edit recovery refusal.
 """
 
 import json
@@ -15,6 +17,7 @@ import unittest
 from scripts import systura_catalog as catalog
 from scripts import systura_publish as publish
 from tests.test_systura_catalog import base
+from tests import test_systura_pin as pin
 
 
 SCRIPTS = Path(__file__).resolve().parents[1] / "scripts"
@@ -186,6 +189,104 @@ class WriterTests(Repository):
         self.assertEqual("invalid-catalog", self.apply(saved, result["token"], code=2)["error"]["code"])
         self.assertEqual("invalid-catalog", self.run_cli(RELATIONSHIPS, "build", code=2)["error"]["code"])
         self.assertEqual(b"stale\n", (self.root / INDEX).read_bytes())
+
+
+EXAMPLES = r"""
+set -e
+python3 scripts/systura_review.py --root "$REPO" resolve R1@1 --content > "$OUT/resolve.json"
+python3 scripts/systura_review.py --root "$REPO" history R1 > "$OUT/history.json"
+python3 scripts/systura_review.py --root "$REPO" status --all --state working > "$OUT/status.json"
+python3 scripts/systura_review.py --root "$REPO" preview-pin D1 depends-on D2 \
+  --revision 1 --affirm-reconciled --source-classification non-material > "$OUT/pin.json"
+TOK=$(python3 -c 'import json, sys; print(json.load(open(sys.argv[1]))["token"])' "$OUT/pin.json")
+python3 scripts/systura_review.py --root "$REPO" apply-pin --preview "$OUT/pin.json" --token "$TOK" > "$OUT/applied.json"
+python3 scripts/systura_relationships.py --root "$REPO" check --state head > "$OUT/check.json"
+"""
+
+
+class CrossProcessExampleTests(pin.Repository):
+    """plan/cli.md examples, exact spellings, executed by an independent shell."""
+
+    def test_documented_examples_run_end_to_end(self):
+        out = self.outside / "out"
+        out.mkdir()
+        before = self.git("status", "--porcelain")
+        subprocess.run(["sh", "-c", EXAMPLES], cwd=SCRIPTS.parent, check=True,
+                       env={**os.environ, "REPO": str(self.root), "OUT": str(out)},
+                       capture_output=True, text=True)
+        load = lambda name: json.loads((out / name).read_text())
+        self.assertEqual(1, load("resolve.json")["revision"])
+        self.assertIn("Revision: 1", load("resolve.json")["occurrences"][0]["content"])
+        self.assertEqual("R1", load("history.json")["id"])
+        self.assertIn("dependencies", load("status.json"))
+        self.assertEqual(("write", True), (load("applied.json")["effect"], load("applied.json")["applied"]))
+        self.assertIn("[D2@1 — Store]", self.read(pin.D1))
+        self.assertEqual("", before)
+        self.assertEqual([f" M {pin.D1}"], self.git("status", "--porcelain").splitlines())
+
+
+class CliUsageTests(pin.Repository):
+    def assertUsage(self, *args):
+        result = subprocess.run([sys.executable, pin.REVIEW, "--root", self.root, *args],
+                                capture_output=True, text=True)
+        self.assertEqual(2, result.returncode, result.stdout + result.stderr)
+        self.assertEqual("usage", json.loads(result.stdout)["error"]["code"])
+
+    def test_invalid_state_options_and_missing_inputs_exit_2_with_json(self):
+        for args in (("status", "--all", "--state", "staged"),
+                     ("current", "R1", "--bogus"),
+                     ("preview-pin", "D1", "depends-on", "D2", "--revision", "1", "--affirm-reconciled"),
+                     ("apply-pin", "--token", "0" * 64),
+                     ("apply-revision", "--preview", str(self.outside / "x.json")),
+                     ("preview-revision", "R1"),
+                     ("init-marker", "--preview", str(self.outside / "x.json")),
+                     ("preview-init-marker", "R5")):
+            with self.subTest(args=args):
+                self.assertUsage(*args)
+        self.assertEqual("", self.git("status", "--porcelain"))
+
+
+class AuthoringWriterTests(pin.Repository):
+    def preview(self):
+        result = self.run_cli("preview-pin", *pin.CLEAN)
+        saved = self.outside / "pin.json"
+        saved.write_text(json.dumps(result))
+        return result, saved
+
+    def apply(self, saved, token, code=0):
+        return self.run_cli("apply-pin", "--preview", saved, "--token", token, code=code)
+
+    def test_contention_and_remaining_journal_refuse_pin_without_writing(self):
+        original = self.read(pin.D1)
+        result, saved = self.preview()
+        with publish.writer_lock(self.root):
+            self.assertEqual("writer-busy", self.apply(saved, result["token"], code=2)["error"]["code"])
+        publish.journal_path(self.root).write_text(json.dumps(
+            {pin.D1: {"before": publish.encode(original.encode()), "after": publish.encode(b"partial\n")}}))
+        self.assertEqual("recovery-required", self.apply(saved, result["token"], code=2)["error"]["code"])
+        self.assertEqual(original, self.read(pin.D1))
+
+    def test_interrupted_pin_recovers_and_later_edit_refuses(self):
+        original = self.read(pin.D1)
+        journal = publish.journal_path(self.root)
+        entry = {pin.D1: {"before": publish.encode(original.encode()), "after": publish.encode(b"partial\n")}}
+        self.write(pin.D1, "partial\n")
+        journal.write_text(json.dumps(entry))
+        subprocess.run([sys.executable, MAINTAIN, "--root", self.root, "--apply", "recover"], check=True,
+                       capture_output=True)
+        self.assertEqual(original, self.read(pin.D1))
+        self.assertFalse(journal.exists())
+        self.write(pin.D1, "someone else\n")
+        journal.write_text(json.dumps(entry))
+        result = subprocess.run([sys.executable, MAINTAIN, "--root", self.root, "--apply", "recover"],
+                                capture_output=True)
+        self.assertEqual(2, result.returncode)
+        self.assertTrue(journal.exists())
+        self.assertEqual("someone else\n", self.read(pin.D1))
+        journal.unlink()
+        self.write(pin.D1, original)
+        result, saved = self.preview()  # recovered state publishes normally
+        self.assertTrue(self.apply(saved, result["token"])["applied"])
 
 
 class CanonicalTests(unittest.TestCase):

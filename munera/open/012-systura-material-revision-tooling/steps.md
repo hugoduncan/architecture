@@ -114,10 +114,10 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
       reading/writing historical JSON; reject obsolete CLI paths, no SHA fallback.
 - [ ] Follow-up (S7): `systura/systura/revision-tooling.md` still documents removed
       `check`/`report`/`assess` commands; rewrite with the help/usage update.
-- [ ] Add `tests/test_systura_authoring.py`: named publication/authoring/CLI cases,
+- [x] Add `tests/test_systura_authoring.py`: named publication/authoring/CLI cases,
       contention, failed complete validation, interrupted writes, later-edit recovery
       refusal and byte-identical old events; subprocess examples/errors exit 2.
-- [ ] Run S4 tests completely, append evidence, commit.
+- [x] Run S4 tests completely, append evidence, commit.
 
 ## S5 — Navigation/lifecycle preservation (R23)
 

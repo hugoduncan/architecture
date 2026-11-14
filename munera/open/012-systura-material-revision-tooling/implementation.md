@@ -260,3 +260,15 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
   committed malformed `systura/assessments/old.json` byte-identical and git status unchanged.
 - Evidence: 11 modules, 175 tests OK (~46s, PYTHONPATH=..:. from tests/; count fell from 210
   by removed event tests).
+
+## 2026-11-13 — S4 pass 7: authoring family tests, S4 closed
+
+- `tests/test_systura_authoring.py` extended (reuses `test_systura_pin.Repository`/`CLEAN`):
+  `CrossProcessExampleTests` runs plan/cli.md examples verbatim via `sh` (resolve/history/status/
+  preview-pin → independent-python TOK → apply-pin → relationships check); `CliUsageTests` (bad
+  `--state`, unknown option, missing classification/token/preview/scope args → `usage`, exit 2,
+  JSON); `AuthoringWriterTests` (pin contention, journal refusal, interrupted recovery, later-edit
+  refusal). Note: `resolve --content` puts content in `occurrences[].content`, not top level.
+- Examples for init-marker/maintain reindex are not in the sh script (reindex is S5).
+- Evidence: authoring 17 OK; all 11 modules, 179 tests OK (~48s, PYTHONPATH=..:. from tests/).
+- Open S4 follow-ups remain on S5 (maintain conflicts/tokens) and S7 (revision-tooling.md).
