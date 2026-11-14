@@ -32,12 +32,12 @@ boundary. No distributed allocation mechanism is introduced.
 
 ## Baseline review status
 
-Initial numbered baseline, not historical renumbering. Links are unassessed without
-pins pending committed targets. See [review findings](../../baseline-adoption/INDEX.md).
-No approval or current support is inferred, including for archived assertions.
+Reviewed pins use committed target baseline 1; unpinned reviewable links remain
+unassessed. See [scoped findings](../../baseline-adoption/INDEX.md).
+No material source change or archived-choice reactivation is implied.
 
 ## Relationships
 
-- Addresses: [R1 — Relevant Propositions are Discoverable](../requirements/R1-relevant-propositions-are-discoverable.md)
-- Addresses: [R4 — Preserve Relationship Integrity](../requirements/R4-preserve-relationship-integrity.md)
+- Addresses: [R1@1 — Relevant Propositions are Discoverable](../requirements/R1-relevant-propositions-are-discoverable.md)
+- Addresses: [R4@1 — Preserve Relationship Integrity](../requirements/R4-preserve-relationship-integrity.md)
 - Affects: [Q2 — Maintenance Cost](../qualities/Q2-maintenance-cost.md)

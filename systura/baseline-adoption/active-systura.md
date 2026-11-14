@@ -1,5 +1,15 @@
 # Active Systura provisional review
 
+## Publication status
+
+The findings below record the pre-publication review. Following user authorization,
+targets were rechecked against committed baseline `33f57a7` and affirmative edges
+received `@1` pins. Unresolved/adverse edges remain unpinned. Source revisions stay 1:
+this is non-material basis recording, not new governing meaning or archived reactivation.
+Pin publication is recorded separately; [adoption status](INDEX.md) supplies current scope.
+
+## Original review findings
+
 An independent scoped review inspected all 13 active Systura decisions and all 47
 reviewable edges against the pre-baseline `d2cde4e` meanings. Subsequent metadata,
 status, citation, and baseline-note edits do not change governing choices. Findings

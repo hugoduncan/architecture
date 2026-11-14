@@ -91,17 +91,17 @@ review does not itself create another endpoint version; its storage remains open
 
 ## Baseline review status
 
-Initial numbered baseline, not historical renumbering. Links are unassessed without
-pins pending committed targets. See [review findings](../../../baseline-adoption/INDEX.md).
-No approval or current support is inferred, including for archived assertions.
+Reviewed pins use committed target baseline 1; unpinned reviewable links remain
+unassessed. See [scoped findings](../../../baseline-adoption/INDEX.md).
+No material source change or archived-choice reactivation is implied.
 
 ## Relationships
 
 - Replaces: [D7 — Retain Retired Propositions and Replace Material Changes](D7-retain-retired-propositions-and-replace-material-changes.md)
 - Addresses: [R6 — Detect Outdated Information](../../requirements/R6-detect-outdated-information.md)
 - Addresses: [R7 — Minimize Mechanical Maintenance](../../requirements/R7-minimize-mechanical-maintenance.md)
-- Addresses: [R1 — Relevant Propositions are Discoverable](../../requirements/R1-relevant-propositions-are-discoverable.md)
+- Addresses: [R1@1 — Relevant Propositions are Discoverable](../../requirements/R1-relevant-propositions-are-discoverable.md)
 - Addresses: [R4 — Preserve Relationship Integrity](../../requirements/R4-preserve-relationship-integrity.md)
-- Depends on: [D6 — Preserve Repository-wide Proposition Identity](../D6-preserve-repository-wide-proposition-identity.md)
-- Depends on: [D10 — Maintain Document Authority](../D10-maintain-document-authority.md)
+- Depends on: [D6@1 — Preserve Repository-wide Proposition Identity](../D6-preserve-repository-wide-proposition-identity.md)
+- Depends on: [D10@1 — Maintain Document Authority](../D10-maintain-document-authority.md)
 - Affects: [Q2 — Maintenance Cost](../../qualities/Q2-maintenance-cost.md)

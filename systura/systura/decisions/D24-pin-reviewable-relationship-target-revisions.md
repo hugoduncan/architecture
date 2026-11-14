@@ -70,27 +70,27 @@ approve relationships. Document authority, bounded Markdown parsing, and retaine
 history remain; no measured context or maintenance benefit is claimed.
 
 The protocol now specifies pinned syntax, local review, and explicit pin publication.
-Definitions now carry a pending numbered baseline; reviewable links remain explicitly
-unassessed without pins until targets are committed. Parser/tools still use unversioned
-grammar and SHA assessments; pin publication and tool updates remain separate work. No backward-compatible parser
+Definitions have committed numbered baselines; reviewed links carry pins while
+unresolved/adverse links remain explicitly unassessed. Parser/tools still use unversioned
+grammar and SHA assessments; tool updates remain separate work. No backward-compatible parser
 or general migration path is required: current use is internal to this repository.
 Existing assessment events retain historical meaning and bytes, not authority over
 freshness. Do not claim operational pin support until tools/records are updated.
 
 ## Baseline review status
 
-Initial numbered baseline, not historical renumbering. Links are unassessed without
-pins pending committed targets. See [review findings](../../baseline-adoption/INDEX.md).
-No approval or current support is inferred, including for archived assertions.
+Reviewed pins use committed target baseline 1; unpinned reviewable links remain
+unassessed. See [scoped findings](../../baseline-adoption/INDEX.md).
+No material source change or archived-choice reactivation is implied.
 
 ## Relationships
 
 - Replaces: [D4 — Author Typed Relationships in Definitions](archived/D4-author-typed-relationships-in-definitions.md)
-- Addresses: [R3 — Discover Incoming and Outgoing Relationships](../requirements/R3-discover-incoming-and-outgoing-relationships.md)
-- Addresses: [R4 — Preserve Relationship Integrity](../requirements/R4-preserve-relationship-integrity.md)
-- Addresses: [R6 — Detect Outdated Information](../requirements/R6-detect-outdated-information.md)
-- Addresses: [R10 — Identify Decisions Needing Reconsideration](../requirements/R10-identify-decisions-needing-reconsideration.md)
-- Depends on: [D21 — Use Per-proposition Revision Numbers](D21-use-per-proposition-revision-numbers.md)
-- Depends on: [D22 — Use Revision-pinned Links for Local Review](D22-use-revision-pinned-links-for-local-review.md)
+- Addresses: [R3@1 — Discover Incoming and Outgoing Relationships](../requirements/R3-discover-incoming-and-outgoing-relationships.md)
+- Addresses: [R4@1 — Preserve Relationship Integrity](../requirements/R4-preserve-relationship-integrity.md)
+- Addresses: [R6@1 — Detect Outdated Information](../requirements/R6-detect-outdated-information.md)
+- Addresses: [R10@1 — Identify Decisions Needing Reconsideration](../requirements/R10-identify-decisions-needing-reconsideration.md)
+- Depends on: [D21@1 — Use Per-proposition Revision Numbers](D21-use-per-proposition-revision-numbers.md)
+- Depends on: [D22@1 — Use Revision-pinned Links for Local Review](D22-use-revision-pinned-links-for-local-review.md)
 - Affects: [Q1 — LLM Context Usage](../qualities/Q1-llm-context-usage.md)
 - Affects: [Q2 — Maintenance Cost](../qualities/Q2-maintenance-cost.md)

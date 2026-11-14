@@ -28,13 +28,13 @@ Expected: clearer reasoning and allocation. Cost: refinement and capability revi
 
 ## Baseline review status
 
-Initial numbered baseline, not historical renumbering. Links are unassessed without
-pins pending committed targets. See [review findings](../../baseline-adoption/INDEX.md).
-No approval or current support is inferred, including for archived assertions.
+Reviewed pins use committed target baseline 1; unpinned reviewable links remain
+unassessed. See [scoped findings](../../baseline-adoption/INDEX.md).
+No material source change or archived-choice reactivation is implied.
 
 ## Relationships
 
-- Addresses: [KAOS-R4 — Model Objects and Agent Capabilities](../requirements/KAOS-R4-model-objects-and-agent-capabilities.md)
-- Addresses: [KAOS-R5 — Refine and Allocate Goals Explicitly](../requirements/KAOS-R5-refine-and-allocate-goals-explicitly.md)
-- Addresses: [KAOS-R7 — Operationalize Each Selected Software Leaf](../requirements/KAOS-R7-operationalize-each-selected-software-leaf.md)
+- Addresses: [KAOS-R4@1 — Model Objects and Agent Capabilities](../requirements/KAOS-R4-model-objects-and-agent-capabilities.md)
+- Addresses: [KAOS-R5@1 — Refine and Allocate Goals Explicitly](../requirements/KAOS-R5-refine-and-allocate-goals-explicitly.md)
+- Addresses: [KAOS-R7@1 — Operationalize Each Selected Software Leaf](../requirements/KAOS-R7-operationalize-each-selected-software-leaf.md)
 - Affects: [KAOS-Q2 — Traceability and Refinement Quality](../qualities/KAOS-Q2-traceability-and-refinement-quality.md)

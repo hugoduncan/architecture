@@ -27,10 +27,10 @@ and approval limits remain. No relationship review event was added.
 
 ## Stored representation baseline
 
-All indexed KAOS definitions now have initial revision-1 metadata, pending commit.
-This does not resolve KAOS-D3 or adopt independent-view findings. Reviewable links
-remain unassessed without pins; [scoped findings](../baseline-adoption/kaos-task-010.md)
-retain its three unresolved/adverse relationships. The separation history above
+All indexed KAOS definitions have committed revision-1 baselines. Six affirmative
+relationships now carry target pins; KAOS-D3's three unresolved/adverse edges remain
+unpinned. This does not resolve KAOS-D3 or adopt independent-view findings. See
+[scoped findings](../baseline-adoption/kaos-task-010.md). The separation history above
 predates this representation-only adoption.
 
 ## Separate description and later reconciliation

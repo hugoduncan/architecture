@@ -28,13 +28,13 @@ Expected: usable partial models with bounded claims. Cost: users must resolve op
 
 ## Baseline review status
 
-Initial numbered baseline, not historical renumbering. Links are unassessed without
-pins pending committed targets. See [review findings](../../baseline-adoption/INDEX.md).
-No approval or current support is inferred, including for archived assertions.
+Reviewed pins use committed target baseline 1; unpinned reviewable links remain
+unassessed. See [scoped findings](../../baseline-adoption/INDEX.md).
+No material source change or archived-choice reactivation is implied.
 
 ## Relationships
 
-- Addresses: [KAOS-R3 — Preserve Sources and Claim Status](../requirements/KAOS-R3-preserve-sources-and-claim-status.md)
-- Addresses: [KAOS-R8 — Check Coverage and Separate Verification from Validation](../requirements/KAOS-R8-check-coverage-and-separate-verification-from-validation.md)
-- Addresses: [KAOS-R9 — Report Maturity and the Remaining Decision](../requirements/KAOS-R9-report-maturity-and-the-remaining-decision.md)
+- Addresses: [KAOS-R3@1 — Preserve Sources and Claim Status](../requirements/KAOS-R3-preserve-sources-and-claim-status.md)
+- Addresses: [KAOS-R8@1 — Check Coverage and Separate Verification from Validation](../requirements/KAOS-R8-check-coverage-and-separate-verification-from-validation.md)
+- Addresses: [KAOS-R9@1 — Report Maturity and the Remaining Decision](../requirements/KAOS-R9-report-maturity-and-the-remaining-decision.md)
 - Affects: [KAOS-Q1 — Evidence and Maturity Transparency](../qualities/KAOS-Q1-evidence-and-maturity-transparency.md)

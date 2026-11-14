@@ -15,29 +15,33 @@ than look like numbered revision references. Assessment JSON remains unchanged.
 
 ## Review and pinning boundary
 
-There are 112 reviewable edges (76 Addresses, 36 Depends on). All remain unpinned
-and explicitly unassessed. No numbered target is committed yet. The protocol requires
-a committed, non-pending target for pin publication; working-tree baseline numbers
-are not durable reconciliation. No pins were inferred from old event outcomes or
-copied from current numbers to make a report look complete.
+The revision-1 baseline is committed as
+`33f57a7304326d75f52912302d645035407868df`. The user authorized committing it and
+applying reviewed pins. All target definitions were rechecked against that committed,
+clean baseline before preparing the coherent pin-update batch.
 
-This is a valid incomplete representation, not a fully reconciled model. Every source
-with reviewable links points here. The review findings below are provisional and do
-not override pending state or existing adverse findings. After an authorized baseline
-commit, recheck target/source inputs and publish pins only for explicitly reconciled
-edges. Unresolved edges stay unpinned with their issues visible. Commit pin edits only
-with authorization; non-material basis updates may retain source revision 1.
+Of 112 reviewable edges (76 Addresses, 36 Depends on), 90 affirmative scoped reviews
+are now represented by `@1` pins. The remaining 22 unresolved/adverse edges remain
+unpinned and explicitly unassessed; their reasons are retained below. No target was
+redirected, historical state renumbered, or old assessment outcome automatically
+transferred. Pin publication and status-note edits are non-material; all source
+revision numbers remain 1, including sources also serving as targets in this batch.
+
+Pins cite the committed target baseline; Git retains their exact subsequent basis
+updates. This publication is recorded separately from the baseline. Pin equality
+indicates freshness only, not approval, requirement satisfaction, or reactivation of
+archived choices. Future uncommitted edits remain pending. Tools remain unchanged.
 
 ## Review records
 
 - [Archived decisions](archived-decisions.md): historical choices remain historical;
   current requirement changes prevent blanket affirmation.
-- [Active Systura](active-systura.md): 44 provisionally affirmative, three unresolved.
-- [KAOS and task 010](kaos-task-010.md): 31 provisionally affirmative, three unresolved/adverse.
+- [Active Systura](active-systura.md): 44 affirmative pins, three unresolved.
+- [KAOS and task 010](kaos-task-010.md): 31 affirmative pins, three unresolved/adverse.
 
-Across all 112 edges, 90 are provisional affirmative candidates and 22 remain
-unresolved/adverse. No candidate has been published as a pin. These are scoped
-judgments, not automated transfers of earlier assessments.
+Across all 112 edges, the 90 individually reconciled candidates have pins; 22 remain
+unresolved/adverse. These are scoped judgments, not automated transfers of earlier
+assessments. No missing pin was filled merely to clear a report.
 
 ## Limits
 

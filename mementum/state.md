@@ -9,24 +9,23 @@
 
 Keep execution history and verification evidence in Munera, not this bootloader.
 
-### Material revisions — stored baseline pending
+### Material revisions — baseline committed, reviewed pins applied
 
 Model choice `2abb3e4` and protocol `d2cde4e` select material revision numbers,
 Depends on/Addresses pins, and local review-controlled propagation. Tools remain
-SHA-based and do not accept pins. No backward-compatible adapter/general migration
-is needed; only internal use exists.
+SHA-based and do not accept pins. No backward-compatible adapter is needed.
 
-The user requested stored-model adoption. All 63 indexed definitions (including seven
-archives, KAOS, task-010) now carry initial `Revision: 1` metadata, pending commit.
-Earlier history is not renumbered. All 112 reviewable links remain explicitly
-unassessed: protocol pin publication requires committed, non-pending target revisions.
-[Baseline adoption](../systura/baseline-adoption/INDEX.md) records provisional review:
-90 affirmative candidates, 22 unresolved/adverse. Commit the baseline with user
-authorization, recheck inputs, then publish only reconciled pins in follow-up.
-KAOS-D3 remains adverse/unresolved; D5/D10/D14 dependencies on old contracts remain
-unresolved. Do not auto-pin or replace them. Exact assessment JSON and historical
-scope remain unchanged; task-010 D16 citations explicitly identify pre-numbering Git
-provenance. No tool code or protocol changes accompany the stored baseline.
+All 63 definitions (including seven archives, KAOS and task-010) received a current
+revision-1 baseline in `33f57a7`. The user authorized baseline commit and pin application.
+Targets were rechecked against that clean commit; 90 affirmative edges now have `@1`,
+22 unresolved/adverse edges remain unpinned. No material source change: numbers stay 1.
+[Adoption and review findings](../systura/baseline-adoption/INDEX.md) retain scope and
+reasons. KAOS-D3 and D5/D10/D14 old-contract dependencies remain unresolved; do not
+silently approve, replace, or redirect them. Archived pins do not reactivate choices.
+Assessment JSON, historical meanings, and logical-edge TSV remain unchanged. Reviewed
+pin publication is committed separately from the baseline with user authorization.
+Old tools cannot validate the new pins; use independent protocol-shaped structural
+checks, not old check/report as freshness evidence. Tool implementation is separate.
 
 ## KAOS view and authoritative model
 

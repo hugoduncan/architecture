@@ -111,8 +111,8 @@ See the self-description's [Git version procedure](../../working-with-versions.m
 
 ## Baseline review status
 
-Unassessed: target baselines await commit. [Review findings](../../../baseline-adoption/INDEX.md).
-No historical renumbering or approval.
+Reviewed pins use baseline 1; unpinned edges remain unassessed.
+[Scoped findings](../../../baseline-adoption/archived-decisions.md); no reactivation.
 
 ## Relationships
 
@@ -120,9 +120,9 @@ No historical renumbering or approval.
 - Addresses: [R8 — Keep References Compact](../../requirements/R8-keep-references-compact.md)
 - Addresses: [R6 — Detect Outdated Information](../../requirements/R6-detect-outdated-information.md)
 - Addresses: [R7 — Minimize Mechanical Maintenance](../../requirements/R7-minimize-mechanical-maintenance.md)
-- Addresses: [R1 — Relevant Propositions are Discoverable](../../requirements/R1-relevant-propositions-are-discoverable.md)
+- Addresses: [R1@1 — Relevant Propositions are Discoverable](../../requirements/R1-relevant-propositions-are-discoverable.md)
 - Addresses: [R4 — Preserve Relationship Integrity](../../requirements/R4-preserve-relationship-integrity.md)
-- Depends on: [D2 — Use Separate File for each Proposition](../D2-use-separate-file-for-each-item.md)
-- Depends on: [D6 — Preserve Repository-wide Proposition Identity](../D6-preserve-repository-wide-proposition-identity.md)
-- Depends on: [D10 — Maintain Document Authority](../D10-maintain-document-authority.md)
+- Depends on: [D2@1 — Use Separate File for each Proposition](../D2-use-separate-file-for-each-item.md)
+- Depends on: [D6@1 — Preserve Repository-wide Proposition Identity](../D6-preserve-repository-wide-proposition-identity.md)
+- Depends on: [D10@1 — Maintain Document Authority](../D10-maintain-document-authority.md)
 - Affects: [Q2 — Maintenance Cost](../../qualities/Q2-maintenance-cost.md)

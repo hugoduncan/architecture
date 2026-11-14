@@ -95,27 +95,27 @@ to this repository; no backward-compatible reader or general migration path is r
 Numbered references have only their decimal revision meaning, never SHA fallback.
 
 The protocol now specifies material revisions, allocation from retained numbers,
-serialized writes, and exact-state retrieval. Stored definitions now have a pending
-initial numbered baseline; reviewed pins await committed targets. Python tools still
+serialized writes, and exact-state retrieval. Stored definitions have committed
+revision-1 baselines and reviewed pins; unresolved bases remain unpinned. Python tools still
 use D12/D16's format. Baseline representation does not claim runtime support or
 retroactively assign numbers to older Git states.
 
 ## Baseline review status
 
-Initial numbered baseline, not historical renumbering. Links are unassessed without
-pins pending committed targets. See [review findings](../../baseline-adoption/INDEX.md).
-No approval or current support is inferred, including for archived assertions.
+Reviewed pins use committed target baseline 1; unpinned reviewable links remain
+unassessed. See [scoped findings](../../baseline-adoption/INDEX.md).
+No material source change or archived-choice reactivation is implied.
 
 ## Relationships
 
 - Replaces: [D12 — Use Compact Git Version References](archived/D12-use-compact-git-version-references.md)
-- Addresses: [R18 — Preserve Revision Identity Across History Rewrites](../requirements/R18-preserve-revision-identity-across-history-rewrites.md)
-- Addresses: [R6 — Detect Outdated Information](../requirements/R6-detect-outdated-information.md)
-- Addresses: [R7 — Minimize Mechanical Maintenance](../requirements/R7-minimize-mechanical-maintenance.md)
-- Addresses: [R8 — Keep References Compact](../requirements/R8-keep-references-compact.md)
-- Addresses: [R4 — Preserve Relationship Integrity](../requirements/R4-preserve-relationship-integrity.md)
-- Depends on: [D2 — Use Separate File for each Proposition](D2-use-separate-file-for-each-item.md)
-- Depends on: [D6 — Preserve Repository-wide Proposition Identity](D6-preserve-repository-wide-proposition-identity.md)
-- Depends on: [D10 — Maintain Document Authority](D10-maintain-document-authority.md)
+- Addresses: [R18@1 — Preserve Revision Identity Across History Rewrites](../requirements/R18-preserve-revision-identity-across-history-rewrites.md)
+- Addresses: [R6@1 — Detect Outdated Information](../requirements/R6-detect-outdated-information.md)
+- Addresses: [R7@1 — Minimize Mechanical Maintenance](../requirements/R7-minimize-mechanical-maintenance.md)
+- Addresses: [R8@1 — Keep References Compact](../requirements/R8-keep-references-compact.md)
+- Addresses: [R4@1 — Preserve Relationship Integrity](../requirements/R4-preserve-relationship-integrity.md)
+- Depends on: [D2@1 — Use Separate File for each Proposition](D2-use-separate-file-for-each-item.md)
+- Depends on: [D6@1 — Preserve Repository-wide Proposition Identity](D6-preserve-repository-wide-proposition-identity.md)
+- Depends on: [D10@1 — Maintain Document Authority](D10-maintain-document-authority.md)
 - Affects: [Q1 — LLM Context Usage](../qualities/Q1-llm-context-usage.md)
 - Affects: [Q2 — Maintenance Cost](../qualities/Q2-maintenance-cost.md)

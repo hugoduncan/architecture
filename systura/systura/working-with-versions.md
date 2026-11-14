@@ -8,9 +8,9 @@ local review, [D23](decisions/D23-require-proposition-fields-and-revision-metada
 the metadata field, and [D24](decisions/D24-pin-reviewable-relationship-target-revisions.md)
 pinned relationship syntax. The independent protocol now specifies these operations.
 [Existing commands](revision-tooling.md) still use SHA versions, unversioned links,
-and assessment events. All indexed definitions now have a pending revision-1 baseline;
-reviewable links remain explicitly unassessed pending committed target revisions and
-reviewed pin publication. See [adoption](../baseline-adoption/INDEX.md). No backward
+and assessment events. All indexed definitions have committed revision-1 baselines;
+90 reviewed links now carry pins and 22 unresolved/adverse links remain unassessed.
+Pin publication is recorded separately from the baseline. See [adoption](../baseline-adoption/INDEX.md). No backward
 compatibility or general migration path is required.
 
 ## Classify changes through review

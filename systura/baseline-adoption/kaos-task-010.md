@@ -1,5 +1,15 @@
 # KAOS and task-010 provisional review
 
+## Publication status
+
+The findings below record the pre-publication review. Following user authorization,
+targets were rechecked against committed baseline `33f57a7` and affirmative edges
+received `@1` pins. Unresolved/adverse edges remain unpinned. Source revisions stay 1:
+this is non-material basis recording, not new governing meaning or archived reactivation.
+Pin publication is recorded separately; [adoption status](INDEX.md) supplies current scope.
+
+## Original review findings
+
 An independent scoped review read all 28 definitions (18 KAOS, 10 task-010) and
 all 34 reviewable edges at pre-baseline `d2cde4e`. Historical/current D16 and R10
 were compared, including the original D16 design commit. Representation-only baseline

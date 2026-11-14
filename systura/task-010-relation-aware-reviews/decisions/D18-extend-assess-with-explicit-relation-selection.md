@@ -35,13 +35,13 @@ These are task-010 implementation choices, not claims of implemented behavior.
 
 ## Baseline review status
 
-Initial numbered baseline, not historical renumbering. Links are unassessed without
-pins pending committed targets. See [review findings](../../baseline-adoption/INDEX.md).
-No approval or current support is inferred, including for archived assertions.
+Reviewed pins use committed target baseline 1; unpinned reviewable links remain
+unassessed. See [scoped findings](../../baseline-adoption/INDEX.md).
+No material source change or archived-choice reactivation is implied.
 
 ## Relationships
 
-- Addresses: [R11 — Preserve Typed Review Identity](../requirements/R11-preserve-typed-review-identity.md)
-- Addresses: [R12 — Preserve Immutable Review History](../requirements/R12-preserve-immutable-review-history.md)
-- Addresses: [R15 — Preserve Existing Tooling Contracts](../requirements/R15-preserve-existing-tooling-contracts.md)
-- Depends on: [D16 — Provide Relation-aware Review Tooling](../../systura/decisions/archived/D16-provide-relation-aware-review-tooling.md)
+- Addresses: [R11@1 — Preserve Typed Review Identity](../requirements/R11-preserve-typed-review-identity.md)
+- Addresses: [R12@1 — Preserve Immutable Review History](../requirements/R12-preserve-immutable-review-history.md)
+- Addresses: [R15@1 — Preserve Existing Tooling Contracts](../requirements/R15-preserve-existing-tooling-contracts.md)
+- Depends on: [D16@1 — Provide Relation-aware Review Tooling](../../systura/decisions/archived/D16-provide-relation-aware-review-tooling.md)

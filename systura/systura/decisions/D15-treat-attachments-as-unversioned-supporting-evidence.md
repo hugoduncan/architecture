@@ -71,14 +71,14 @@ maintenance saving is claimed. See [attachment rules](../attachments.md).
 
 ## Baseline review status
 
-Initial numbered baseline, not historical renumbering. Links are unassessed without
-pins pending committed targets. See [review findings](../../baseline-adoption/INDEX.md).
-No approval or current support is inferred, including for archived assertions.
+Reviewed pins use committed target baseline 1; unpinned reviewable links remain
+unassessed. See [scoped findings](../../baseline-adoption/INDEX.md).
+No material source change or archived-choice reactivation is implied.
 
 ## Relationships
 
-- Addresses: [R9 — Separate Supporting Evidence from Proposition Meaning](../requirements/R9-separate-supporting-evidence-from-proposition-meaning.md)
-- Addresses: [R7 — Minimize Mechanical Maintenance](../requirements/R7-minimize-mechanical-maintenance.md)
-- Depends on: [D2 — Use Separate File for each Proposition](D2-use-separate-file-for-each-item.md)
-- Depends on: [D10 — Maintain Document Authority](D10-maintain-document-authority.md)
+- Addresses: [R9@1 — Separate Supporting Evidence from Proposition Meaning](../requirements/R9-separate-supporting-evidence-from-proposition-meaning.md)
+- Addresses: [R7@1 — Minimize Mechanical Maintenance](../requirements/R7-minimize-mechanical-maintenance.md)
+- Depends on: [D2@1 — Use Separate File for each Proposition](D2-use-separate-file-for-each-item.md)
+- Depends on: [D10@1 — Maintain Document Authority](D10-maintain-document-authority.md)
 - Affects: [Q2 — Maintenance Cost](../qualities/Q2-maintenance-cost.md)

@@ -1,5 +1,15 @@
 # Archived-decision provisional review
 
+## Publication status
+
+The findings below record the pre-publication review. Following user authorization,
+targets were rechecked against committed baseline `33f57a7` and affirmative edges
+received `@1` pins. Unresolved/adverse edges remain unpinned. Source revisions stay 1:
+this is non-material basis recording, not new governing meaning or archived reactivation.
+Pin publication is recorded separately; [adoption status](INDEX.md) supplies current scope.
+
+## Original review findings
+
 Review scope: current archived definitions and current target meanings at the initial
 numbered baseline. This does not reactivate a retired choice or establish suitability
 as current policy. All edges remain unpinned until committed target bases exist.

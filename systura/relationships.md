@@ -5,12 +5,11 @@
 [D24](systura/decisions/D24-pin-reviewable-relationship-target-revisions.md) replaces
 D4's unversioned link grammar; [D22](systura/decisions/D22-use-revision-pinned-links-for-local-review.md)
 selects local review with materiality-controlled propagation. The protocol now
-specifies these rules. Stored definitions now have an initial numbered baseline,
-but reviewable assertions remain explicitly unassessed without pins pending committed
-targets. See [baseline adoption](baseline-adoption/INDEX.md). Existing tools still use
+specifies these rules. Stored definitions have committed revision-1 baselines; 90
+reviewed edges now carry pins, while 22 unresolved/adverse edges remain unassessed.
+See [baseline adoption](baseline-adoption/INDEX.md). Existing tools still use
 the unversioned grammar and SHA-based events; they do not accept pins yet. No general
-migration/compatibility layer is required; publishing reviewed pins and updating tools
-remain separate from the pending baseline.
+migration/compatibility layer is required; pin publication is recorded separately from the baseline; tool updates remain separate.
 
 ## Authoring
 

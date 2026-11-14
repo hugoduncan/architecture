@@ -70,13 +70,13 @@ material revision markers, pinned links, local review, pending-state handling, a
 freshness reports without a mandatory review-event schema. D21–D23 were refined
 before their initial commit, not implemented as intermediate releases.
 
-All 63 indexed definitions now carry an initial `Revision: 1` marker, including
-archives and task-010/KAOS models. This current-state baseline is pending commit,
-not a reconstruction of older history. All 112 reviewable links remain explicitly
-unassessed without pins because no numbered target baseline is committed yet.
-[Baseline adoption and scoped review](baseline-adoption/INDEX.md) records provisional
-affirmative and unresolved dispositions; no bulk approval or semantic replacement
-occurred. Commit the baseline with authorization before publishing reviewed pins.
+All 63 indexed definitions carry `Revision: 1`, including archives and task-010/KAOS
+models. Baseline `33f57a7` records current meanings, not reconstructed earlier history.
+Following explicit review and target rechecks, 90 reviewable links now carry `@1`;
+22 unresolved/adverse links remain explicitly unassessed without pins.
+[Baseline adoption and scoped review](baseline-adoption/INDEX.md) retain the reasons.
+Basis-only edits retain source revision 1; pin publication is recorded separately from
+the baseline. Matching pins are not approval, satisfaction, or archived reactivation.
 
 Python tools still implement SHA versions/unversioned links and assessment events.
 Existing evidence is unchanged. Current use is internal: no compatibility adapter or
