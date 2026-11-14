@@ -499,3 +499,7 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
 - Added `test_systura_pin.RoundTripTests.test_definition_file_added_after_preview_is_stale`.
 - Suite: `python3 -m unittest discover -s tests -p 'test_systura_*.py'` → 211 OK, 80.4s.
 - Remaining: implementation review; drop "acceptance pending" wording only after human acceptance.
+
+## 2026-11-14 — Implementation review
+
+- Added 8 R1 steps; suite 211 OK (74s) at `ac71a30`.

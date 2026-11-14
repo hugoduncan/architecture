@@ -183,3 +183,35 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
       After acceptance: drop "acceptance pending" wording.
 - [ ] Successfully review implementation before knowledge extraction; record limits
       and evidence, commit. Leave task open awaiting human acceptance.
+
+## R1 — Implementation review follow-ups
+
+- [ ] `systure-README.md` "Bundled Python tools — not yet conforming" and "Maturity and
+      AI use" still claim SHA/event tooling and unimplemented pins/freshness; rewrite for
+      the numbered CLI ("acceptance pending"). Also list D22 (`…D22-use-revision-pinned-
+      links-for-local-review.md:101`, "Python tools remain SHA-based") beside R10 as a
+      proposition whose stale tool-status prose needs an explicit revision judgment.
+- [ ] `publish._head` records the caller-supplied `head` instead of re-reading HEAD, so
+      apply's in-lock recompute and pre-write `recheck` never recapture HEAD (detached
+      HEAD movement after `catalog.repository` is unbound). Re-read HEAD in capture; test.
+- [ ] Consolidate repeated capture/catalog construction: `review.current_context`,
+      `maintain.catalogs_for` and the three `authoring.*_proposal` functions each rebuild
+      head/index/working catalogs, and the proposals repeat capture → parse → history →
+      recapture → `capture-race` compare. Extract one shared helper.
+- [ ] Fold maintenance's parallel parsers onto the shared catalog (D25):
+      `maintain.definitions`/`old_index_records` duplicate `catalog.prepare_reindex`, and
+      the canonical path-ownership predicate is repeated in `load_records`,
+      `reindex_definitions`, `reindex_rows`, `old_index_records` and `plan`'s destination check.
+- [ ] Remove the legacy library `maintain.apply(root, before, after)` (snapshot-equality
+      recheck) and its `transaction_lock/journal_path/atomic_write/encode/decode` aliases;
+      production uses `publish.apply` tokens only. Port `test_systura_maintain` callers.
+- [ ] Deduplicate small projections: `history.edge_json` ≡ `graph.edge`;
+      `review.node = graph.node` alias; `history.POSITIVE` duplicates `catalog.POSITIVE`.
+- [ ] `History.allocations()` is unused outside tests, while `authoring.allocation`,
+      `maintain.proposal` and `review.freshness_entry` (once per edge) call
+      `occurrences(ident)`, which scans every commit and filters every edge: `status --all`
+      is O(edges × commits × edges). Add a memoized per-ID retained revision set; use it
+      or delete `allocations()`.
+- [ ] `catalog.load_records` re-decodes/splits the whole index for every row
+      (`text(snapshot, index).split("\n")` in the loop) and scans all records for duplicate
+      paths; quadratic per index and repeated for every retained tree. Hoist both.
