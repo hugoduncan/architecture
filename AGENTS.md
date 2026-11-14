@@ -4,3 +4,5 @@ A model of project architecture
 
 λ simplified_technical_english(x). conforms(x, ASD-STE100)
 λ write(x). x ∈ {prose ∨ documentation ∨ task ∨ response} → style(x) ≡ simplified_technical_english
+
+Use @systura.md for all system development work.
