@@ -413,3 +413,19 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
       asserts `set(publish.MANIFEST_KEYS) == set(request["capture"])`: production compared with
       itself. Assert the literal key set frozen in plan/publication.md (`head, refs,
       history_configuration, index, files, directories, path_sets, allocations, conflicts`).
+
+## T4 — Fourth test review follow-ups
+
+- [ ] plan/authoring.md: "All commands accept and validate" `--known-conflict`; find/node/graph/
+      validate "do not resolve identities". No test covers those four commands (malformed file →
+      `invalid-conflict`; matching ID/N still succeeds unblocked), and maintenance `recover --apply`
+      never calls `conflicts.load` (a malformed file is accepted). Validate in recover (or record
+      an explicit exemption in plan/authoring.md) and add subprocess cases for all five.
+- [ ] Remove redundant tests/fixture leftovers: maintain `test_changed_preconditions_abort_apply`
+      (its untracked-file leg is `test_apply_refuses_changed_inputs_arguments_and_token`);
+      conflicts `test_unchanged_conflict_file_rechecks_cleanly` (≡ capture
+      `test_unchanged_repository_rechecks_cleanly`, which also loads a conflict file); the unused
+      `env` parameter of `systura_fixtures.Repo.cli` (deleted capture-hook leftover).
+- [ ] history `test_shallow_and_grafted_history_are_unavailable` checks only `detail.reason`: the
+      shallow leg ignores the exit code, and neither leg asserts `history-unavailable` (the code the
+      R20 matrix row relies on). Assert exit 2 + code for both.

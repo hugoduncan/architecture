@@ -755,3 +755,7 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
   all matrix test names resolve.
 - Authoring round trip asserts the literal plan/publication.md manifest key set.
 - Suite: `python3 -m unittest discover -s tests -p 'test_systura_*.py'` → 219 OK, 86s.
+
+## 2026-11-14 — Test review 4
+
+- Added 3 T4 steps.
