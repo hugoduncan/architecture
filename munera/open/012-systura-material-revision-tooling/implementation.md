@@ -873,3 +873,7 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
 
 - No new steps; suite 219 OK (81s) at `a6d2509`. Actual repo: `validate` 108 nodes/285 edges,
   46 `incomplete-pin`; `status --all` 125 fresh/46 unassessed.
+
+## 2026-11-14 — Test review 11
+
+- Added 5 T11 steps.
