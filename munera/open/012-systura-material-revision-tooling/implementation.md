@@ -24,3 +24,10 @@
   requirements, decisions, allocation, and acceptance artifacts; read the reporting
   protocol to confirm status precedence. No new design steps or scope changes;
   no plan or steps review, implementation verification, or relationship approval.
+
+## 2026-11-13 — Review handoff
+
+- For later validation reviews, distinguish structural pin checks in
+  `systura-protocol/relationships.md` from retained-basis checks and status precedence
+  in `systura-protocol/review-reporting.md`. A structurally valid graph need not prove
+  pin history is available; do not make graph export silently acquire report semantics.
