@@ -564,3 +564,21 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
 ## 2026-11-14 — Implementation review 4
 
 - Added 7 R4 steps; suite 214 OK (80s) at `ebbf81a`.
+
+## 2026-11-14 — R4 review follow-ups
+
+- addressed 7 R4 review steps.
+- `relationships check`: `graph.validate` counts + `index_matches: true` (no `relationships`); runs
+  through new `review.read_capture` (one working capture → fingerprint → catalogs/pending) and
+  `review.recheck` (capture hook) — test `test_check_rechecks_capture_boundary`. Build keeps `relationships`.
+- `review.run` uses `read_capture`: one working capture instead of three; `recheck(root, before, paths)`.
+- Diagnostics sorted once in `cli.main` (`cli.diagnostic_order`: location, line, code, source, kind,
+  target; null → empty/0). Location sort is lexical (D10 < D14 < D5).
+- `recover --apply` adds `journal` = `publish.journal_location` (root-relative Git path, absolute if
+  outside root); `refuse_journal` reports the same location.
+- Journal refusal: uniform `publish.refuse_journal` at every preview entry (authoring `author`, build,
+  maintenance). Not in `bound_request`: apply's in-journal `recheck` calls it.
+- `working_snapshot` reads index-row paths only when `canonical_path(path, id)`; others fail in `load_records`.
+- Docs: revision-tooling (check payload), navigation-maintenance (preview refusal, recovery result).
+- Suite: `python3 -m unittest discover -s tests -p 'test_systura_*.py'` → 218 OK, 86s. Actual repo:
+  `relationships check` exit 0 (95 nodes, 273 edges, 171 reviewable, 46 incomplete); tree unchanged.

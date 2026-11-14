@@ -85,15 +85,16 @@ Apply and recovery share a nonblocking OS advisory lock (`fcntl.flock`) on the
 sibling `.lock` file. A live owner prevents recovery; process exit releases ownership.
 The lock file may remain and must not be deleted while a writer is active.
 Each file replacement is atomic, but multiple files are not one atomic transaction.
-A crash can leave a partial change and the journal. New maintenance is blocked until
-you inspect it and recover:
+A crash can leave a partial change and the journal. Every preview and apply (authoring,
+build and maintenance) fails `recovery-required` until you inspect it and recover:
 
 ```sh
 python3 scripts/systura_maintain.py recover --apply
 ```
 
 Recovery restores the original bytes only when every touched path still matches a
-recorded before/after state. It refuses later edits rather than overwriting them.
+recorded before/after state; its result lists `recovered` paths and the `journal`
+location. It refuses later edits rather than overwriting them.
 A damaged/truncated journal or external concurrent edits need manual reconciliation;
 do not blindly delete the journal or reset the worktree. Retain the journal until
 recovery is complete. The lock coordinates this tool only, not arbitrary Git/editor

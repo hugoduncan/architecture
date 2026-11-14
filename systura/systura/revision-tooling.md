@@ -102,7 +102,8 @@ Tools never discover semantic conflicts.
 ## Related entry points
 
 `systura_relationships.py check [--state head|working]` requires the logical
-three-column relationship TSV to match exactly. `build` previews regeneration, and
+three-column relationship TSV to match exactly; it reports `validate`'s counts plus
+`index_matches: true` and rechecks its capture like other reads. `build` previews regeneration, and
 `build --apply --preview FILE --token TOK` publishes it. For pin-preserving title/path
 changes, retire/restore lifecycle allocation, reindex and `recover --apply`, see
 [navigation maintenance](navigation-maintenance.md) and `systura_maintain.py --help`.

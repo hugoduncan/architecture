@@ -20,10 +20,14 @@ try:
     from . import systura_catalog as catalog
     from . import systura_cli as cli
     from . import systura_conflicts as conflicts
+    from . import systura_graph as graph
     from . import systura_publish as publish
+    from . import systura_review as review
 except ImportError:
     import systura_conflicts as conflicts
+    import systura_graph as graph
     import systura_publish as publish
+    import systura_review as review
     import systura_catalog as catalog
     import systura_cli as cli
 
@@ -57,18 +61,19 @@ def run(argv, context):
     if args.command == "check" or not args.apply:
         paths = paths or []
     if args.command == "check":
+        # Same capture boundary as review reads (plan/snapshots.md step 5).
         conflicts.load(paths)
-        catalogs, snapshots, pending = capture(root, head)
-        selected, snapshot = catalogs[args.state], snapshots[args.state]
-        expected = selected.tsv()
-        actual = snapshot.files.get(catalog.RELATIONSHIP_INDEX)
-        result = cli.envelope(root, head, args.state, "relationship-index", "read", pending, selected.diagnostics)
-        if actual != expected:
+        before, snapshots, catalogs, pending = review.read_capture(root, head, paths)
+        selected = catalogs[args.state]
+        actual = snapshots[args.state].files.get(catalog.RELATIONSHIP_INDEX)
+        if actual != selected.tsv():
             raise catalog.CatalogError(
                 "index-drift", f"{catalog.RELATIONSHIP_INDEX}: "
                 + ("missing" if actual is None else "stale") + " relationship index; run build",
                 location=catalog.RELATIONSHIP_INDEX, input_state=args.state)
-        result["relationships"] = len(expected.splitlines())
+        result = cli.envelope(root, head, args.state, "relationship-index", "read", pending, selected.diagnostics)
+        result.update(graph.validate(selected), index_matches=True)
+        review.recheck(root, before, paths)
         return result
     if not (args.apply and args.preview and args.token) and (args.apply or args.preview or args.token):
         raise cli.Usage("build --apply requires --preview FILE and --token TOK")
@@ -100,6 +105,7 @@ def run(argv, context):
         result = cli.envelope(root, head, "working", "build", "write", pending, selected.diagnostics)
         result.update(publish.presentation(req, before, after, True))
     else:
+        publish.refuse_journal(root)
         req, before, after, selected, pending = compute(operation["conflicts"])
         result = cli.envelope(root, head, "working", "build", "preview", pending, selected.diagnostics)
         result.update(publish.presentation(req, before, after, False))

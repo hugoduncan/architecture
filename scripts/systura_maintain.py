@@ -295,7 +295,7 @@ def run(argv, context):
                 raise cli.Usage('recovery requires recover --apply')
             context['state'] = 'recovery'
             result = cli.envelope(root, head, 'recovery', 'recovery', 'recovery')
-            result['recovered'] = recover(root)
+            result.update(recovered=recover(root), journal=publish.journal_location(root))
             return result
         paths = cli.known_conflicts(args)
         operation = {'name': args.operation, 'arguments': operation_arguments(args), 'conflicts': paths}
@@ -311,9 +311,7 @@ def run(argv, context):
             result = cli.envelope(root, head, 'working', scope, 'write', pending)
             result.update(publish.presentation(req, before, after, True))
         else:
-            if publish.journal_path(root).exists():
-                raise catalog.CatalogError('recovery-required',
-                                           'unfinished maintenance journal; inspect and recover first')
+            publish.refuse_journal(root)
             operation['conflicts'] = paths or []
             req, before, after, pending = proposal(root, head, operation)
             result = cli.envelope(root, head, 'working', scope, 'preview', pending)

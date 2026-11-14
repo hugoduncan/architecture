@@ -698,7 +698,9 @@ def working_snapshot(root):
         if index in files:
             for line in files[index].decode("utf-8", "replace").splitlines():
                 fields = line.split("\t")
-                if len(fields) == 4 and fields[3] not in files and not posixpath.isabs(fields[3]):
+                # Only owned canonical locations are read; other rows still
+                # fail in `load_records`, never reading outside the worktree.
+                if len(fields) == 4 and fields[3] not in files and canonical_path(fields[3], fields[0]):
                     capture(fields[3])
     return Snapshot("working", files, frozenset(symlinks), inventory=tuple(inventory))
 

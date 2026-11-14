@@ -264,10 +264,20 @@ def writer_lock(root):
             fcntl.flock(stream.fileno(), fcntl.LOCK_UN)
 
 
+def journal_location(root):
+    """Journal Git path as reported to callers: root-relative inside ROOT, else absolute."""
+    path = journal_path(root)
+    try:
+        return path.relative_to(root).as_posix()
+    except ValueError:
+        return str(path)
+
+
 def refuse_journal(root):
+    """Every preview and apply refuses an unfinished journal (`recovery-required`)."""
     if journal_path(root).exists():
         raise error("recovery-required", "unfinished maintenance journal; inspect and recover first",
-                    location=str(journal_path(root)))
+                    location=journal_location(root))
 
 
 def atomic_write(path, data):

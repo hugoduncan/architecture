@@ -42,6 +42,13 @@ def known_conflicts(args):
     return conflicts.absolute(args.known_conflict)
 
 
+def diagnostic_order(diagnostic):
+    """results.md order: location, line, code, then edge (source, kind, target); null sorts as empty."""
+    text = lambda key: diagnostic.get(key) or ""
+    return (text("location"), diagnostic.get("line") or 0, text("code"),
+            text("source"), text("kind"), text("target"))
+
+
 def envelope(root=None, head=None, state=None, scope=None, effect="read", pending=(), diagnostics=()):
     return {"format": "systura/1", "repository": str(root) if root else None, "head": head,
             "state": state, "scope": scope, "effect": effect, "pending": list(pending),
@@ -73,5 +80,7 @@ def main(run, doc, argv=None):
         code = 2
     except (OSError, UnicodeDecodeError) as error:
         result, code = error_result(context, "invalid-catalog", str(error)), 2
+    # The single diagnostic sort point for every entry point and error.
+    result["diagnostics"] = sorted(result["diagnostics"], key=diagnostic_order)
     print(json.dumps(result, sort_keys=True))
     return code

@@ -218,6 +218,21 @@ class WriterTests(Repository):
         self.assertEqual(b"stale\n", (self.root / INDEX).read_bytes())
         self.assertFalse(journal.exists())
         self.assertIn(INDEX, result["recovered"])
+        self.assertEqual(".git/systura-maintenance.json", result["journal"])
+        self.assertEqual("recovery", result["state"])
+
+    def test_every_preview_refuses_unfinished_journal_uniformly(self):
+        journal = publish.journal_path(self.root)
+        journal.write_text(json.dumps({INDEX: {"before": publish.encode(b"stale\n"),
+                                               "after": publish.encode(b"partial\n")}}))
+        for script, args in ((RELATIONSHIPS, ("build",)),
+                             (pin.REVIEW, ("preview-revision", "R1", "--non-material")),
+                             (MAINTAIN, ("reindex", "--non-material"))):
+            with self.subTest(args=args):
+                error = self.run_cli(script, *args, code=2)["error"]
+                self.assertEqual(("recovery-required", ".git/systura-maintenance.json"),
+                                 (error["code"], error["detail"].get("location")))
+        self.assertEqual(b"stale\n", (self.root / INDEX).read_bytes())
 
     def test_later_edit_refuses_recovery_and_keeps_journal(self):
         journal = publish.journal_path(self.root)

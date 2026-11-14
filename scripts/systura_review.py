@@ -161,12 +161,24 @@ def capture_boundary(root):
         subprocess.run([hook], cwd=root, check=True)
 
 
-def recheck(root, before, captured, conflict_paths=()):
+def recheck(root, before, conflict_paths=()):
     capture_boundary(root)
-    after = fingerprint(root, catalog.working_snapshot(root), conflict_paths)
-    working = (captured.files, captured.symlinks, captured.inventory)
-    if after != before or working != before["working"]:
+    if fingerprint(root, catalog.working_snapshot(root), conflict_paths) != before:
         raise catalog.CatalogError("capture-race", "repository inputs changed during capture; re-run")
+
+
+def read_capture(root, head, conflict_paths=()):
+    """One working capture, fingerprinted and validated with HEAD/index catalogs.
+
+    Returns (before, snapshots, catalogs, pending_ids); callers project, then `recheck`
+    (snapshots.md step 5) before returning success.
+    """
+    working = catalog.working_snapshot(root)
+    before = fingerprint(root, working, conflict_paths)
+    if before["head"]["oid"] != head:
+        raise catalog.CatalogError("capture-race", "HEAD moved during capture; re-run")
+    snapshots, catalogs = catalog.current_catalogs(root, head, working)
+    return before, snapshots, catalogs, catalog.pending(catalogs["head"], catalogs["index"], catalogs["working"])
 
 
 # ---------------------------------------------------------------- commands
@@ -284,11 +296,7 @@ def run(argv, context):
     known = conflicts.load(conflict_paths)
     if args.command == "resolve":
         ident, revision = history.parse_reference(args.reference)
-    before = fingerprint(root, catalog.working_snapshot(root), conflict_paths)
-    if before["head"]["oid"] != head:
-        raise catalog.CatalogError("capture-race", "HEAD moved during capture; re-run")
-    snapshots, catalogs = catalog.current_catalogs(root, head, catalog.working_snapshot(root))
-    pending_ids = catalog.pending(catalogs["head"], catalogs["index"], catalogs["working"])
+    before, _, catalogs, pending_ids = read_capture(root, head, conflict_paths)
     current_ids = set().union(*(c.records for c in catalogs.values()))
     if args.command == "current":
         result = cli.envelope(root, head, args.state, "current", "read", pending_ids)
@@ -326,7 +334,7 @@ def run(argv, context):
                 if known.blocked(args.id, number):
                     raise conflicts.error(args.id, number, input_state="retained")
             result.update(id=args.id, occurrences=occurrences, pre_numbering_commits=pre)
-    recheck(root, before, snapshots["working"], conflict_paths)
+    recheck(root, before, conflict_paths)
     return result
 
 
@@ -361,6 +369,7 @@ def author(args, root, head):
     name, preview, proposal_of = FAMILIES[scope]
     paths = cli.known_conflicts(args)
     if args.command == name:
+        publish.refuse_journal(root)
         req, before, after, proposal, pending = preview(args, root, head, paths or [])
         result = cli.envelope(root, head, "working", scope, "preview", pending, proposal.diagnostics)
         result.update(publish.presentation(req, before, after, False))

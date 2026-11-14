@@ -304,10 +304,45 @@ class GitCliTests(unittest.TestCase):
         before = self.tree_state()
         for state in ("head", "working"):
             result = self.cli("check", "--state", state)
-            self.assertEqual((state, "relationship-index", "read", [], 2),
+            parsed = base().parse()
+            self.assertEqual((state, "relationship-index", "read", [], True),
                              (result["state"], result["scope"], result["effect"],
-                              result["pending"], result["relationships"]))
+                              result["pending"], result["index_matches"]))
+            self.assertEqual({"node_count": len(parsed.records), "edge_count": len(parsed.edges),
+                              "reviewable_count": sum(1 for e in parsed.edges if e.reviewable),
+                              "incomplete_count": len(parsed.diagnostics)},
+                             {k: result[k] for k in ("node_count", "edge_count", "reviewable_count",
+                                                     "incomplete_count")})
+            self.assertNotIn("relationships", result)
         self.assertEqual(before, self.tree_state())
+
+    def test_check_rechecks_capture_boundary(self):
+        hook = self.root.parent / f"{self.root.name}-hook.sh"
+        hook.write_text("#!/bin/sh\nset -e\ngit commit -q --allow-empty -m moved\n")
+        hook.chmod(0o755)
+        self.addCleanup(hook.unlink)
+        env = {**os.environ, "SYSTURA_CAPTURE_HOOK": str(hook), "GIT_AUTHOR_NAME": "t",
+               "GIT_AUTHOR_EMAIL": "t@t", "GIT_COMMITTER_NAME": "t", "GIT_COMMITTER_EMAIL": "t@t"}
+        result = subprocess.run([sys.executable, SCRIPT, "--root", self.root, "check"],
+                                capture_output=True, text=True, env=env)
+        self.assertEqual(2, result.returncode, result.stdout + result.stderr)
+        payload = json.loads(result.stdout)
+        self.assertEqual("capture-race", payload["error"]["code"])
+        self.assertNotIn("index_matches", payload)
+
+    def test_index_rows_outside_canonical_locations_are_never_read(self):
+        outside = self.root.parent / f"{self.root.name}-R1-outside.md"
+        outside.write_text("# R1 Outside\n")
+        self.addCleanup(outside.unlink)
+        index = next(p for p in catalog.INDEXES if (self.root / p).exists())
+        row = f"R1\texample\tOutside\t../{outside.name}\n"
+        snapshot = catalog.working_snapshot(self.root)
+        (self.root / index).write_text(row)
+        captured = catalog.working_snapshot(self.root)
+        self.assertNotIn(f"../{outside.name}", captured.files)
+        self.assertFalse(any("outside" in str(entry) for entry in captured.inventory))
+        self.assertEqual(set(snapshot.files) - set(catalog.INDEXES), set(captured.files) - set(catalog.INDEXES))
+        self.assertEqual("invalid-catalog", self.cli("check", code=2)["error"]["code"])
 
     def test_check_detects_drift_without_writing(self):
         index = self.root / catalog.RELATIONSHIP_INDEX
@@ -389,6 +424,30 @@ class ActualRepositoryTests(unittest.TestCase):
         pinned = [e for e in parsed.edges if e.pin is not None]
         self.assertGreaterEqual(len(pinned), 90)
         self.assertGreaterEqual(len(parsed.diagnostics), 22)
+
+
+class DiagnosticOrderTests(unittest.TestCase):
+    """cli.main sorts every diagnostic array by location/line/code/edge (results.md)."""
+
+    def test_main_sorts_diagnostics_with_null_as_empty(self):
+        import contextlib
+        import io
+        from scripts import systura_cli as cli
+
+        def d(location, line, code, source=None):
+            return catalog.diagnostic(code, "incomplete", "m", location=location, line=line,
+                                      source=source, kind="addresses" if source else None,
+                                      target="R1" if source else None)
+
+        unsorted = [d("b.md", 2, "x"), d("a.md", 104, "incomplete-pin", "D11"), d(None, None, "z"),
+                    d("a.md", 101, "incomplete-pin", "D11"), d("a.md", 101, "incomplete-pin", "D10"),
+                    d("a.md", 102, "incomplete-pin", "D11")]
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            self.assertEqual(0, cli.main(lambda argv, context: cli.envelope(diagnostics=unsorted), "", []))
+        got = [(x["location"], x["line"], x["source"]) for x in json.loads(out.getvalue())["diagnostics"]]
+        self.assertEqual([(None, None, None), ("a.md", 101, "D10"), ("a.md", 101, "D11"),
+                          ("a.md", 102, "D11"), ("a.md", 104, "D11"), ("b.md", 2, None)], got)
 
 
 if __name__ == "__main__":
