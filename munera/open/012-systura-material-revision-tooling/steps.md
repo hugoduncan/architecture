@@ -325,3 +325,10 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
 - [x] `systure-README.md:66-70` names only R10 and D22 as propositions with stale tool-status prose;
       D10 (`:64`), D15 (`:38`), D23 (`:68`) and D24 (`:74`) carry the same "Python tools still
       implement …" text. List them too (explicit revision judgment still required; bodies untouched).
+
+## R10 — Tenth implementation review follow-ups
+
+- [ ] `acceptance-matrix.md` R20 "Current from definition…" cites history
+      `allocations_cover_side_branches_not_only_head`, which no longer exists (renamed in R1
+      `7fa854c` to `test_retained_revisions_cover_side_branches_not_only_head`). Update the
+      name and re-check every matrix test name resolves to a `def test_…` in its cited file.
