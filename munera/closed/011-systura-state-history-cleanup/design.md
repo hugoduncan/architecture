@@ -23,3 +23,8 @@ No protocol, proposition, runtime, assessment, or task-acceptance changes are in
   existing task history is linked, not recopied wholesale.
 - Non-Systura state content is unchanged and all new/changed links resolve.
 - Cleanup checks are distinguished from imported historical evidence.
+
+## Acceptance outcome
+
+The user requested closure after cleanup commit `5d80da1`. Task 011 is accepted
+and closed; imported historical evidence remains qualified as retrospective.

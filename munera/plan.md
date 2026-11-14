@@ -22,8 +22,3 @@
 
 - [009 — Dependency assessment and navigation maintenance](open/009-systura-navigation-maintenance/design.md)
   — existing dependencies assessed; maintenance implemented and tested, awaiting acceptance.
-
-- [011 — Systura state/history cleanup](open/011-systura-state-history-cleanup/design.md)
-  — navigation-only state; historical evidence preserved in the
-  [implementation record](open/011-systura-state-history-cleanup/implementation.md).
-  Cleanup implemented; awaiting review.

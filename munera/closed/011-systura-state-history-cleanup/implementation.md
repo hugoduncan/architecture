@@ -58,13 +58,13 @@ existing tasks:
 
 Do not duplicate these records:
 
-- [006 implementation](../006-systura-relationship-discovery/implementation.md):
+- [006 implementation](../../open/006-systura-relationship-discovery/implementation.md):
   relationship discovery work.
-- [007 implementation](../007-systura-revision-prototype/implementation.md): prototype
+- [007 implementation](../../open/007-systura-revision-prototype/implementation.md): prototype
   evidence and limitations.
-- [008 implementation](../008-systura-revision-assessment-tooling/implementation.md):
+- [008 implementation](../../open/008-systura-revision-assessment-tooling/implementation.md):
   version/review implementation, review fixes, 62-test final baseline.
-- [009 implementation](../009-systura-navigation-maintenance/implementation.md):
+- [009 implementation](../../open/009-systura-navigation-maintenance/implementation.md):
   assessment/navigation work, review fixes and 87-test baseline. Its uncommitted
   statements are historical; Git records subsequent commits.
 - [010 implementation](../../closed/010-systura-relation-aware-review-tooling/implementation.md)
@@ -90,3 +90,11 @@ no task closure was performed.
 
 The user authorized committing the cleanup and its records. This authorization does
 not close task 011 or approve any Systura assessment stream.
+
+## Closure — cleanup commit 5d80da1
+
+The user explicitly accepted closure of task 011 and authorized the closure commit.
+Moved the task to `munera/closed/` and removed it from `munera/plan.md`. Rebased links
+to open task records; historical evidence and earlier authorization notes remain
+unchanged in meaning. Closure does not approve Systura assessment streams or change
+other tasks. No task-history narrative was added to mementum.
