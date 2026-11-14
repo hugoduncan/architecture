@@ -4,10 +4,17 @@ First line: `# <ID> <Title>`, exactly matching the index. ID contains no whitesp
 or square brackets. Entity comes from the directory path; if repeated in content,
 it must match. Identity fields must be known.
 
+Directly below the heading, separated by blank lines, require exactly one
+`Revision: N` metadata line. N is a positive decimal integer without leading zeroes;
+new propositions start at 1. It identifies a material revision, not byte-identical
+text. Do not treat matching numbers as proof that materiality review occurred.
+[Version rules](versioning.md) govern allocation and change classification.
+
 Use headings or labelled fields. Every field below is required. For an unresolved
 value, write `Unknown` and identify the open question; never silently omit it or
-treat it as settled. Resolving Unknown requires a version under the
-[version rules](versioning.md), not a self-referential SHA or version-counter field.
+treat it as settled. Review Unknown resolution for materiality: supplying governing
+meaning requires revision/replacement; completing non-governing metadata may retain
+the revision. Required identity/revision metadata cannot be Unknown.
 
 | Type | Required fields and meaning |
 |---|---|

@@ -2,18 +2,18 @@
 
 Data paths are relative to this Git repository's root. Definitions are authoritative;
 indexes and navigation are derived. Do not infer satisfaction or approval from record
-presence, structural validity, or review currency.
+presence, structural validity, or pin freshness.
 
 ## Read only what the operation needs
 
 | Operation | Required detail |
 |---|---|
 | Discover/read | Search type indexes below; follow selected definitions and relationship-index rows |
-| Create/edit a definition | [Fields](systura-protocol/definition-fields.md), [versions](systura-protocol/versioning.md) |
+| Create/edit a definition | [Fields](systura-protocol/definition-fields.md), [versions](systura-protocol/versioning.md), [recording operations](systura-protocol/revision-tooling.md) |
 | Author/validate relationships | [Relationships](systura-protocol/relationships.md) |
-| Cite/retrieve historical state | [Versions](systura-protocol/versioning.md) |
-| Review validity/appropriateness | [Reviews](systura-protocol/relation-aware-reviews.md) |
-| Interpret review status | [Reports](systura-protocol/review-reporting.md) |
+| Cite/retrieve historical state | [Versions](systura-protocol/versioning.md), [read operations](systura-protocol/revision-tooling.md) |
+| Review validity/appropriateness | [Reviews](systura-protocol/relation-aware-reviews.md), [pin publication](systura-protocol/revision-tooling.md) |
+| Inspect target-pin freshness | [Reports](systura-protocol/review-reporting.md) |
 | Rename/move/retire/restore/reindex | [Maintenance](systura-protocol/navigation-maintenance.md), [lifecycle](systura-protocol/lifecycle.md) |
 | Attach evidence | [Attachments](systura-protocol/attachments.md) |
 
@@ -27,6 +27,8 @@ Types: `requirements`, `decisions`, `qualities`. Store one UTF-8 Markdown defini
 
 Entity is one path component, not `.` or `..`. Use regular files, not symlinks;
 paths must not escape the repository or contain spaces, parentheses, `?`, or `#`.
+Each definition has `Revision: N` below its heading; see [fields](systura-protocol/definition-fields.md).
+Depends on and Addresses links pin target revisions; see [relationships](systura-protocol/relationships.md).
 The slug is descriptive, not identity. IDs are unique repository-wide across all
 entities, types, and lifecycle states; never reassign an ID to another proposition.
 

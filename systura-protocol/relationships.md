@@ -2,98 +2,80 @@
 
 ## Authoring
 
-Definitions are the source of truth. An optional `## Relationships` section
-contains blank lines and one assertion per line, using this exact form:
+Definitions are authoritative. Use at most one `## Relationships` section, containing
+blank lines and one assertion per line. It ends at the next level-one or level-two
+heading. Keep explanatory prose outside it. Fenced examples do not declare edges.
+
+Pin Depends on and Addresses targets to the material revision last reconciled:
 
 ```markdown
-## Relationships
-
-- Addresses: [R-example — Example requirement](../requirements/R-example-example-requirement.md)
+- Addresses: [R-example@2 — Example requirement](../requirements/R-example-example-requirement.md)
+- Depends on: [D-example@1 — Example decision](../decisions/D-example-example-decision.md)
 ```
 
-The example assumes a decision and requirement in the same hypothetical entity;
-substitute an indexed requirement and its actual relative path.
+Use logical targets without pins for the other kinds:
 
-Use a literal em dash between the target ID and its current title. Paths are
-relative to the source definition; use plain file paths without spaces,
-parentheses, query strings, or fragments. The link must resolve to the indexed
-definition of that ID and its title must match. These are logical-target navigation
-links, not citations of assessed versions. Do not add commit SHAs to this grammar. Put explanations outside this
-section, for example under `## Rationale`. The section ends at the next level-one
-or level-two heading. Only one Relationships section is allowed per definition.
-Code-fenced examples outside the section do not assert relationships.
+```markdown
+- Related to: [R-example — Example requirement](../requirements/R-example-example-requirement.md)
+```
 
-| Label | Index value | Meaning |
-|---|---|---|
-| Addresses | addresses | A decision is intended to help satisfy a requirement; not evidence of satisfaction |
-| Affects | affects | A proposition has implications for a quality; not necessarily an improvement |
-| Depends on | depends-on | Applicability or validity depends on the target proposition |
-| Replaces | replaces | The source supersedes the target; does not itself move or retire either record |
-| Related to | related-to | A connection is asserted without a stronger meaning |
+Examples assume indexed records in the same hypothetical entity; substitute actual
+IDs, titles, revisions, and paths. A pin uses `<ID>@<N>`, split at the final `@`;
+N is positive decimal without leading zeroes. Use a literal em dash before the
+current indexed title. The ordinary relative Markdown path navigates to the current
+active/archived definition of the logical ID, not necessarily the pinned historical
+state. Require matching indexed ID, title, and path; no spaces, parentheses, query
+strings, or fragments in paths. Paths must not escape the repository.
 
-All relationships are directed from the containing proposition to the linked
-proposition. Do not add inverse assertions merely to supply backlinks. `Related
-to` is discoverable from either endpoint without storing a reverse edge. Repeating
-the same source/relation/target triple is an error; distinct relations between
-the same endpoints are allowed. No inverse or transitive edges are inferred.
+| Label | Index value | Target basis | Meaning |
+|---|---|---|---|
+| Addresses | addresses | Pinned | Decision's intended contribution to a requirement, not satisfaction |
+| Depends on | depends-on | Pinned | Source validity/applicability depends on target |
+| Affects | affects | Unpinned | Implications for a quality, not necessarily improvement |
+| Replaces | replaces | Unpinned | Supersedes target; does not itself retire it or redirect references |
+| Related to | related-to | Unpinned | Connection without stronger semantics |
 
-Addresses also identifies decisions needing reconsideration when the requirement
-changes; no Depends on assertion is needed. Its meaning remains intended contribution,
-not validity dependence or satisfaction. The [typed review specification](relation-aware-reviews.md)
-keeps the two review kinds separate. An Addresses
-declaration is not a completed review. The check operation remains dependency-only.
+The containing definition is the source. Addresses requires a decision source and
+requirement target; Affects requires a quality target. Other kinds permit any types.
+Record each source/relation/logical-target triple once: two pins for the same triple
+are duplicates, not different edges. Distinct kinds are separate. Do not author
+inverse backlinks or infer inverse/transitive assertions.
 
-## Versioned reviews
-
-Relationship links identify logical targets, not reviewed versions. Keep exact-version
-citations and judgments outside Relationships. Use [version references](versioning.md)
-and [typed reviews](relation-aware-reviews.md); declarations never imply assessment.
+A missing pin on a reviewable link is incomplete/unassessed, never implicitly current.
+Represent that incomplete link with the unpinned `ID — Title` form; do not invent a
+number or use `@Unknown`. Malformed pins and pins on unreviewable kinds are errors.
+A known old revision is a valid basis needing review, not an invalid logical link.
+Follow [local review](relation-aware-reviews.md) and [freshness reporting](review-reporting.md).
+Matching pins establish neither approval nor completion of source review.
 
 ## Derived index
 
-`systura/relationships-index.tsv` is generated, never independently edited.
-It contains three literal-tab-separated columns, no header:
+Generate `systura/relationships-index.tsv`: no header, three literal-tab-separated
+fields `source-id`, `relation`, `target-id`, sorted lexicographically. Store logical
+IDs without pins. Include active and archived sources/targets; an empty graph has
+no rows. Resolve endpoint metadata/lifecycle through proposition indexes. Never
+independently edit the edge index or infer governance support from an archived edge.
 
-```text
-source-id\trelation\ttarget-id
-```
+The index supports logical incoming/outgoing discovery, not freshness calculation.
+Read authoritative definitions for pins. A cache may accelerate lookup but cannot
+supply missing authority or silently fill/advance pins.
 
-Rows are sorted lexicographically by the three columns. An empty edge set produces
-an empty file. Resolve endpoint titles, paths, entities, and status through the
-proposition indexes rather than duplicating them here.
+## Build and structural check
 
-Include edges from active and archived definitions. An edge from an archived
-source is a historical assertion, not current governing support. Consumers must
-consult the active/archived proposition indexes before making status-sensitive
-claims. Retirement/restoration requires updating Markdown links and proposition
-index paths, then regenerating this index. Edges keep their original IDs.
+Read all active/archived indexes and definitions. Validate catalog identity/location
+under the [record rules](../systura.md), heading/revision metadata under
+[fields](definition-fields.md), relationship syntax, logical endpoints, paths, titles,
+types, and duplicate triples. Reject malformed indexes, duplicate/unindexed definitions,
+missing targets, invalid paths, unsupported labels, or malformed sections/pins.
+Type-specific substantive field content and materiality need separate review.
 
-An active source depending on a retired target requires applicability review, not
-automatic invalidation, retirement, or redirection. Follow [lifecycle rules](lifecycle.md)
-for path/title repair and preservation of historical targets.
+An otherwise valid unpinned reviewable link may be indexed but must be returned as
+an explicit incomplete/unassessed diagnostic. Do not treat successful structural
+validation as pin completeness or freshness. Structural validation does not establish
+historical availability of pins; [reporting](review-reporting.md) checks that separately.
 
-## Generation, validation, and discovery
-
-**build** takes an adopting repository root. Read all active and archived type
-indexes and definitions; validate their identity and location against the
-[record rules](../systura.md) and [definition fields](definition-fields.md).
-Parse relationship assertions, validate them, sort triples, and replace the derived
-index only after validation succeeds. A failed validation must not replace the index.
-
-Reject malformed index rows, duplicate or unindexed definitions, missing targets,
-ID/title/path mismatches, unsupported labels, duplicate triples, and malformed
-relationship sections. Addresses must originate from a decision and target a
-requirement. Affects must target a quality. The other labels permit any proposition
-types. Require relative link paths resolving to the indexed target without escaping
-the adopting repository. Do not parse fenced examples as assertions.
-
-**check** performs the same validation and generation in memory without writes.
-Fail if the existing relationship index is absent or differs from generated output.
-Structural checks cover identity, location, relationship grammar, and endpoint types;
-required type-specific field content and semantic correctness require separate review.
-
-For outgoing discovery, select rows whose source ID matches the requested ID;
-for incoming discovery, select rows whose target ID matches. Retrieve endpoint
-metadata from proposition indexes and read selected definitions as needed. Do not
-infer inverse or transitive assertions. Regenerate and check after definition/index
-changes; do not assume an automatic regeneration hook.
+**build** validates and generates before replacing the index. Failure leaves prior
+output unchanged. **check** computes the same output without writes and fails for
+an absent or stale index. Neither operation sets pins, chooses materiality, or reviews
+relationships. For discovery filter rows by source or target ID, then read selected
+definitions. Regenerate/check after definition/index changes; assume no automatic hook.

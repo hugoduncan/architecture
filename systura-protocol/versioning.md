@@ -1,108 +1,90 @@
-# Proposition versions and historical references
+# Material revisions and historical references
 
-## Revision or replacement
+## Identity and change classification
 
-| Change | Logical identity | Required action |
-|---|---|---|
-| Any continuing requirement-definition content change, including wording, rationale, relationships, or satisfaction criteria | Retain ID | Record new version |
-| Resolve any Unknown in any proposition type or field | Retain ID | Record new version |
-| Material change to an established decision choice, scope, or applicability | New ID | Retire predecessor; record Replaces |
-| Material change to a quality characteristic or assessment meaning | New ID | Retire predecessor; record Replaces |
-| Introduce a different requirement as a replacement | New ID | Retire predecessor; record Replaces |
-| Retire or restore the same proposition | Retain ID | Record distinct lifecycle version |
-| Unchanged read or separately recorded reassessment | Retain ID | No definition version change |
+A logical ID names a continuing proposition. Its positive integer revision number
+identifies materially unchanged meaning, not exact bytes. Store the marker using
+[definition fields](definition-fields.md). The current definition selects the current
+revision; never infer it from the largest number found in history.
 
-Unknown resolution combined with a material decision/quality change still requires
-replacement. Meaning-preserving corrections to decisions or qualities may retain IDs.
-Do not repurpose IDs for unrelated subjects.
+Review edits for changes to governing obligations, choices, scope, applicability,
+criteria, assessment meaning, or substantive relationship meaning. Tooling must not
+infer materiality from byte equality, link edits, or a successful structural check.
 
-## Prerequisites
+| Reviewed change | Action |
+|---|---|
+| Material change to continuing requirement | Keep ID; advance revision |
+| Complete Unknown governing meaning, including an initially Unknown choice | Advance revision; apply replacement rules if also changing an established choice |
+| Material established decision choice/scope/applicability or quality characteristic/assessment meaning | New ID, Replaces, retire predecessor |
+| Different requirement as replacement | New ID, Replaces, retire predecessor |
+| Non-material wording, title/path repair, metadata completion, or successful target-basis update | May retain revision after review |
+| Retire or restore | Keep ID; advance revision, including identical restored text |
+| Unchanged read, ancestry-only rewrite, or attachment-only edit | No automatic revision |
 
-Use an initialized Git worktree with HEAD and complete relevant history. Require
-UTF-8 regular-file definitions/indexes and a stable worktree for writes. Reject
-shallow/grafted history; ignore replacement objects. Do not discard cited states.
+Never hide governing changes as metadata or repurpose logical IDs. Relationship
+addition/removal/retargeting needs materiality review, not an automatic exemption.
+Review outgoing links on source edits even if all target pins match.
 
-## State and version calculation
+## Allocation and recording
 
-At each commit, read all existing active and archived type indexes and definitions.
-Validate the catalog: unique IDs, required row fields, canonical locations,
-matching headings, regular files, and no unindexed definitions in canonical locations.
-Validate authored relationships against that catalog.
+Apply [recording operation safety](revision-tooling.md) before publishing edits.
 
-A proposition state contains definition content and indexed ID, entity, title,
-type, path, and active/retired status. Evidence attachment content is excluded.
-For a proposition present at a selected commit, walk backwards through first
-parents while its state is identical. Its version is the earliest commit in that
-unchanged run: the commit whose first parent has a different or absent state, or
-the root commit. A merge differing from its first parent creates a version.
-Unrelated and review-only commits do not revise propositions.
+New propositions start at 1. For a new material/lifecycle revision, allocate the next
+unused number above all retained allocations for that ID; gaps are harmless. Use
+positive decimal without leading zeroes. Allocate after the review decision, not on
+every save/read/reindex. Never reuse a number for materially different meaning.
 
-Current versions use HEAD. Compare staged and working catalogs separately with
-HEAD. Mark an ID pending if either state differs, including additions, deletions,
-metadata, path, or lifecycle changes. A new uncommitted proposition has no committed
-reference. Reject malformed catalogs, unmerged index entries, or missing definitions
-rather than reporting them as clean states. Review operations cannot assess pending
-endpoints. Ignore replacement objects; reject shallow, grafted, unavailable, or
-inconsistent history.
+Use a stable worktree with HEAD and complete relevant history. Serialize allocation
+and recording for an ID; independently allocating revisions on concurrent branches
+requires explicit collision review before integration. Stop on materially conflicting
+allocations; do not choose by timestamp/branch, silently renumber citations, or claim
+support for unresolved concurrent revisions. Non-material text differences alone are
+not collisions. No automated semantic-equivalence proof is supplied.
 
-## Compact references and resolution
+1. Locate the definition, inspect retained revisions, and classify the intended edit.
+2. Edit the definition and changed metadata. For replacement, allocate an unused
+   logical ID, archive its predecessor, and declare Replaces.
+3. Review outgoing relationships under [local review](relation-aware-reviews.md).
+   Apply the chosen revision/lifecycle action and preserve unresolved issues.
+4. Repair navigation and indexes without altering pins mechanically. Validate
+   structure, meaning, lifecycle, and allocation before recording.
+5. Commit the coherent definitions, metadata, pins, and any review prose only with
+   authorization. Without it, leave changes pending. Retain separate lifecycle and
+   exact intermediate states needed for future review or citations.
+6. Inspect direct incoming reviewable links for mismatches after a revision changes.
+   Do not propagate needs automatically beyond unchanged intermediate revisions.
 
-Use `<ID>@<commit-prefix>`, split at the final `@`. The suffix is a hexadecimal
-prefix unique among Git objects; full SHAs are permitted. Require exactly one
-matching object whose type is commit, not a tag peeled to a commit. Reject branch
-names, revision expressions, missing objects, and ambiguity. References are repository-
-local; identify the adopting repository when citing them elsewhere.
+## Pending state
 
-For the resolved commit:
+Validate committed, staged, and working catalogs separately. Compare exact definitions
+and indexed metadata with HEAD, including revision markers, pins, path, and lifecycle.
+Any difference makes that ID pending, even if its material revision is unchanged.
+New uncommitted definitions have no committed reference. Reject malformed catalogs,
+unmerged entries, symlinks, or missing definitions rather than claim cleanliness.
+A working/staged pin update is not durable reconciliation until committed.
 
-1. Require reachability from retained Git refs or HEAD.
-2. Read all existing `systura/<type>-index.tsv` and
-   `systura/archived/<type>-index.tsv` files there for all three types.
-3. Validate that historical catalog and its relationships. Require exactly one
-   indexed occurrence of the requested ID.
-4. Retrieve the definition from the historical row's path and verify its heading,
-   entity, type, and lifecycle. Never substitute current paths or rename guesses.
-5. Calculate its version at that commit. Require that version commit to equal the
-   resolved commit; a later unrelated commit is not a proposition version citation.
-6. Return the full commit, compact reference, identity, metadata, lifecycle, and
-   historical content when requested.
+## References and historical retrieval
 
-No fixed abbreviation length remains unique forever. Lengthen an ambiguous reference
-only using verified original-commit evidence; otherwise report unresolved identity.
-Full stored identities verify resolution but must not silently override ambiguity.
-Preserve cited states in reachable history. Do not rewrite history to discard them.
+Use `<ID>@<N>`, split at the final `@`. Require a positive decimal revision. References
+are repository-local; identify the repository in external citations. A Git SHA is
+not a revision-number alternative. Git commits may additionally identify exact states.
 
-## Record a change
+To resolve a revision, search retained reachable history for indexed definitions
+with that ID and marker. Validate each relevant historical catalog, headings, metadata,
+and relationship structure; derive paths from indexes at each commit, not today's path.
+Return retained occurrences with commit provenance, metadata, and optional content.
+Identical occurrences may be grouped only if their provenance remains available.
+Do not select a unique exact file merely from `ID@N`: non-material edits and basis
+updates can produce several exact states. Exact-content requests must specify a
+retained commit or inspect the returned occurrences. For exact lookup require a full
+commit object ID, reachability, and matching ID/revision at that commit; reject a
+branch expression, missing state, or mismatch. Never silently substitute HEAD.
 
-1. Locate the ID through active/archived indexes; inspect its definition and version.
-   Classify the change using the table.
-2. Edit the definition and update changed index metadata. For replacement, allocate
-   an unused ID, archive the predecessor and its entry, and declare Replaces.
-3. Apply [lifecycle rules](lifecycle.md) and repair navigation while preserving intended targets. Redirect replacements only
-   after explicit review. Commit retirement and restoration as separate transitions.
-4. Generate and validate the [relationship index](relationships.md). Review required
-   fields and meaning separately; structural validity does not establish currency.
-5. Stage and commit the coherent definitions, indexes, and navigation repairs with
-   repository authorization. Without authorization, leave the change explicitly pending.
-   Record every distinct state intended for review; committing only a final state
-   does not preserve intermediate Unknown resolutions.
-6. Calculate versions from the committed catalog and first-parent history. Do not
-   use path last-touch alone or embed a commit's own SHA in the definition being committed.
-7. Inspect incoming Depends on and Addresses relationships. Record explicit reviews
-   against committed current endpoints using the [review operations](revision-tooling.md).
-
-## Review effects and limits
-
-Review Depends on sources and downstream paths, including removed or retargeted
-edges. Review Addresses directly under the [reconsideration rule](evolution-requirements/decision-reconsideration.md).
-Check active/retired status before claiming support. Missing assessment is unassessed;
-changed endpoints require review; adverse outcomes are not current support.
-
-Store reviews outside the definitions and Relationships sections they assess.
-Reassessing unchanged content does not revise it, clear other reviews, redirect
-references, or prove downstream validity. Retain earlier bases and outcomes.
-
-[Maintenance](navigation-maintenance.md) performs bounded navigation repairs.
-[Attachment-only changes](attachments.md) do not revise propositions. Automatic
-normative-support tracking is unspecified; review supporting-specification changes
-explicitly. Structural checks do not establish semantic truth or review currency.
+Reject shallow/grafted or unavailable relevant history; ignore replacement objects.
+Missing revisions, inconsistent catalogs, and known material identity conflicts are
+errors. Non-material differences require review judgment, not automatic rejection.
+Caches are derived and rebuildable. Retain required states in reachable commits/refs;
+rewrites preserving them preserve revision identities. Squashing can discard exact
+states or entire revisions; stable numbers cannot recover them. Reflogs/unreachable
+objects are not durable retention. Git is the historical store; no duplicate snapshots
+or mandatory assessment ledger is required.

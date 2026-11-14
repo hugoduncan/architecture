@@ -67,11 +67,12 @@ reconciliation before they can support pins. They must not silently strip number
 approve relationships. Document authority, bounded Markdown parsing, and retained Git
 history remain; no measured context or maintenance benefit is claimed.
 
-Model only: current definitions, protocol, parser, tools, and indexes still use the
-unversioned grammar and SHA assessment machinery. Do not insert pins into this model's
-operational assertions until migration and tooling are designed. Exact migration,
-transactional pin publication, and reader compatibility remain Unknown. Existing
-assessment events retain their historical meanings and bytes.
+The protocol now specifies pinned syntax, local review, and explicit pin publication.
+Current stored definitions, parser, and tools still use unversioned grammar and SHA
+assessments; internal adoption remains separate work. No backward-compatible parser
+or general migration path is required: current use is internal to this repository.
+Existing assessment events retain historical meaning and bytes, not authority over
+freshness. Do not claim operational pin support until tools/records are updated.
 
 ## Relationships
 

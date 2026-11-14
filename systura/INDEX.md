@@ -46,7 +46,7 @@ This describes recorded development information, not guaranteed capture of every
 concern, semantic relevance, or consistent decisions across sessions. Assessment
 methods are defined; benefits remain unmeasured unless evidence states otherwise.
 
-## Selected material revisions and local review — not yet implemented
+## Material revisions and local review — protocol specified, tools pending
 
 [R18](systura/requirements/R18-preserve-revision-identity-across-history-rewrites.md)
 requires identity and review currency to survive ancestry-only rewrites. The user
@@ -65,20 +65,24 @@ selected human-readable per-proposition sequence numbers rather than opaque IDs.
   replaces D4:** pin Depends on and Addresses targets, e.g. `R6@2`; retain unpinned
   Affects, Replaces, and Related to. Reindex/maintenance must not manufacture bases.
 
-D4, D8, D12, and D16 are retired in the model. D21–D23 were uncommitted design work
-and are refined in place, not treated as implemented intermediate releases. Existing
-protocol/tools still use unversioned links, every-edit SHA versions, and review events.
-No definitions, links, or assessment events have been migrated; even these new model
-records retain the existing operational format until migration is selected. The model
-must not silently supply missing meaning to the independent protocol.
+D4, D8, D12, and D16 are retired in the model. The independent protocol now specifies
+material revision markers, pinned links, local review, pending-state handling, and
+freshness reports without a mandatory review-event schema. D21–D23 were refined
+before their initial commit, not implemented as intermediate releases.
 
-Open: recording/allocation and pin-publication transactions, concurrent material-revision
-collision resolution, initial numbering, legacy compatibility, detailed reports, and
-implementation/acceptance work. Numeric SHA prefixes overlap numbered syntax. Non-material
-exact states can share a revision; exact audit retrieval needs occurrence/provenance,
-not an arbitrary representative. Required history must remain retained in Git.
-D5/D10's original D4 dependencies and D14's D12 dependency remain explicit pending
-reconciliation of parser/maintenance and authority contracts, not automatic redirection.
+Python tools and stored records still use unversioned links, every-edit SHA versions,
+and assessment events. No stored definitions or events are converted by the protocol
+update. Current use is internal to this repository: no backward compatibility or
+general migration path is required. Internal tool/record adoption remains separate.
+Do not pass pinned syntax to the existing parser or treat old command results as
+conformance evidence for the updated protocol.
+
+Concurrent material identity conflicts still need explicit review; automatic semantic
+classification is not promised. The protocol serializes recording and rechecks input
+states. Non-material exact states can share a revision; exact audit retrieval needs
+occurrence/provenance rather than an arbitrary representative. Required history must
+remain retained in Git. D5/D10's original D4 dependencies and D14's D12 dependency
+remain explicit pending parser/maintenance reconciliation, not automatic redirection.
 
 Read the [revision design guide](systura/working-with-versions.md) for the selected
 behavior and the separately labelled [existing commands](systura/revision-tooling.md)

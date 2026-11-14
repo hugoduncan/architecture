@@ -74,9 +74,9 @@ is retained; exact historical review details need exact-state citations under D2
 
 Reports distinguish stale, missing/unassessed, pending, and invalid/unavailable bases
 from fresh pins. They must not call fresh links approved or publish an overall clean
-review verdict from number equality. Detailed command/status/schema design remains
-Unknown. The existing ledger-based report/check contracts are legacy implementation,
-not prescribed output for the simplified design.
+review verdict from number equality. Reports use fresh/stale/unassessed/pending with explicit invalid/unavailable errors,
+separate dependency/Addresses entries, and no approval verdict. Existing ledger-based
+report/check contracts describe older implementation, not the simplified design.
 
 ## Rationale
 
@@ -92,9 +92,11 @@ are not proven by it. No new standalone review workflow or measured saving is cl
 
 Preserve existing schema-1/schema-2 event bytes and original meanings as legacy
 evidence. Do not delete them, reinterpret them as pins, or claim old judgments transfer
-automatically. Unknown: migration of references, records, and bases; pin publication
-and pending-state integration. Protocol/tools remain SHA- and ledger-based; task-010
-records retain their historical scope. No implementation or migration is performed.
+automatically. Current use is internal; no backward-compatible event reader or general
+migration path is required. Historical evidence need not become a live input to pin
+freshness. The protocol specifies explicit reviewed pin publication, pending states,
+and freshness reports. Python tools/stored records remain SHA- and ledger-based;
+task-010 retains its historical scope. Internal adoption is separate work.
 
 ## Relationships
 

@@ -21,8 +21,10 @@ review changes explicitly rather than relabelling them as evidence.
 
 Attachment changes neither renew nor automatically invalidate reviews. Contradictory
 new evidence may require an explicit adverse judgment even with unchanged endpoints.
-Append a [review event](revision-tooling.md); never modify or delete earlier committed
-review events. If meaning changes, edit the definition under revision/replacement rules.
+Document the issue in ordinary review prose outside Relationships under
+[local review](relation-aware-reviews.md); no separate event is required. If governing
+meaning changes, apply revision/replacement rules. Non-material citation repairs may
+retain the revision after review. Retain required exact judgments and edits in Git.
 
-Matching-version reviews do not prove evidence true, available, complete, or sufficient.
+Matching pins do not prove evidence true, available, complete, sufficient, or approved.
 Review operations do not monitor attachment content or choose replacements from it.

@@ -1,14 +1,15 @@
 # Material revisions and local review
 
-## Selected design — not implemented
+## Protocol specified — tools and records pending
 
 [D21](decisions/D21-use-per-proposition-revision-numbers.md) selects per-proposition
 material revision numbers, [D22](decisions/D22-use-revision-pinned-links-for-local-review.md)
 local review, [D23](decisions/D23-require-proposition-fields-and-revision-metadata.md)
 the metadata field, and [D24](decisions/D24-pin-reviewable-relationship-target-revisions.md)
-pinned relationship syntax. The protocol and [existing commands](revision-tooling.md)
-still use SHA versions, unversioned links, and separate assessment events. Do not
-bulk-number definitions, insert operational pins, or reinterpret legacy references yet.
+pinned relationship syntax. The independent protocol now specifies these operations.
+[Existing commands](revision-tooling.md) and stored records still use SHA versions,
+unversioned links, and assessment events. Internal tool/record adoption is separate;
+no backward compatibility or general migration path is required.
 
 ## Classify changes through review
 
@@ -72,9 +73,9 @@ Basic detection needs pins and target revisions, not a new both-endpoint review-
 schema or supersession ledger. Optional evidence/explanations can document judgments;
 retain existing immutable assessment events as legacy evidence, never rewrite them.
 
-Unknown: allocation/recording transaction, concurrent collision resolution, exact
-pin-update publication and pending-state integration, initial numbering, legacy
-interpretation/migration, and reporting format. Numeric SHA prefixes overlap numbered
-syntax. Multiple non-material exact states are not themselves identity collisions;
-material disagreement needs review. No standalone Systura review workflow, new runtime
-behavior, or measured maintenance reduction is implemented by this model change.
+The protocol specifies serialized allocation from retained numbers, validated pin
+publication with input rechecks, and fresh/stale/unassessed/pending reports. Concurrent
+material identity conflicts require explicit review, not arbitrary renumbering.
+Multiple non-material exact states are not themselves collisions. No backward-compatible
+reader or general migration path is required; existing records/tools need internal
+adoption. No runtime behavior or measured maintenance reduction is claimed here.

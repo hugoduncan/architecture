@@ -7,9 +7,10 @@ These commands implement retired D12/D16. The selected model now uses
 [D22 local review](decisions/D22-use-revision-pinned-links-for-local-review.md), and
 [D24 target pins](decisions/D24-pin-reviewable-relationship-target-revisions.md).
 It no longer requires every edit to revise a proposition or a separate assessment
-ledger for freshness detection. The protocol and tools have not migrated. Do not
+ledger for freshness detection. The protocol is updated; these tools are not. Do not
 pass numbered references to the SHA parser or infer pin support from this guide.
-Existing event bytes and meanings remain; compatibility is undecided. The command
+Existing events remain historical evidence; backward compatibility and a general
+migration path are not required. The command
 contracts below describe legacy behavior, not the selected simplified reports.
 
 Use Python 3.10+ and Git; no packages or database. These commands use authoritative

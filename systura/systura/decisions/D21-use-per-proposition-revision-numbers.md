@@ -88,12 +88,14 @@ semantic-equivalence algorithm, automatic approval, or measured saving is claime
 Unknown: exact recording/allocation transaction and concurrent-number collision
 resolution, including existing citations. Distinguish legitimate non-material edits
 from conflicting material revisions; never silently select a branch or renumber
-cited history. Unknown: initial numbering and legacy SHA-reference interpretation.
-Numeric SHA prefixes overlap numbered syntax; migration must choose an explicit
-boundary rather than guess. Historical document authority remains unchanged.
+cited history. Historical document authority remains unchanged. Current use is internal
+to this repository; no backward-compatible reader or general migration path is required.
+Numbered references have only their decimal revision meaning, never SHA fallback.
 
-Selected model only. Protocol/tools still use D12/D16's SHA-based versions and review
-events; no markers, pinned links, or legacy references are migrated here.
+The protocol now specifies material revisions, allocation from retained numbers,
+serialized writes, and exact-state retrieval. Existing Python tools and stored records
+still use D12/D16's format; updating them is separate internal adoption work. No record
+conversion or runtime support is claimed by the protocol update.
 
 ## Relationships
 

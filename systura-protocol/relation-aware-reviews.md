@@ -1,32 +1,61 @@
-# Reviews
+# Local relationship review
 
-| Relation | Judgment | Outcomes |
-|---|---|---|
-| Depends on | Source validity/applicability under target | `valid`, `invalid` |
-| Addresses | Decision appropriateness for requirement | `appropriate`, `not-appropriate` |
+| Relation | Judgment |
+|---|---|
+| Depends on | Is the source valid/applicable under this target revision? |
+| Addresses | Is this decision appropriate for this requirement revision? |
 
-Neither proves satisfaction; adverse outcomes do not automatically edit, replace,
-or retire records. Addresses needs no Depends on assertion.
+Neither proves satisfaction. Addresses needs no Depends on assertion. Related to,
+Affects, and Replaces have no target-pin review stream.
 
-Review each declared edge when either endpoint version changes, including wording
-corrections, Unknown resolution, and lifecycle changes. No basis means unassessed;
-changed bases require review. Include retired endpoints. Review of an unchanged
-source does not require a definition edit or clear other relationships' reviews.
+## Triggers
 
-1. Resolve current committed endpoints using [versions](versioning.md).
-2. Judge explicitly; record relation, both endpoint versions, outcome, and explanation
-   through [assess](revision-tooling.md). Pending endpoints cannot be assessed.
-3. Retain events under the [event schema/integrity rules](review-events.md), including
-   previous bases and outcomes. Commit new events separately for durability.
-4. Inspect [reports](review-reporting.md) for conflicts, pending evidence, outstanding
-   reviews, lifecycle, and removed relationships.
+Review a direct edge when its target pin differs from the target's current revision
+or is missing. Include retired endpoints and expose lifecycle. Also review outgoing
+relationships when editing their source and when adverse evidence arises, even when
+pins match. Matching numbers cannot prove these process obligations were fulfilled.
 
-Depends on permits downstream investigation paths, not inferred invalidity. Addresses
-reconsideration is direct, never transitive or a validity dependency. Outstanding
-reviews prevent unqualified downstream-currency claims. Related to alone asserts no
-validity dependence. [Reconsideration rules](evolution-requirements/decision-reconsideration.md)
-apply to every requirement version.
+## Procedure
 
-Dependency check is not governance approval. Retired-source blocking for a combined
-verdict is unspecified; keep those edges visible. Undeclared relationships, discarded
-history, authentication, and automatic evidence monitoring remain outside review scope.
+Apply [pin publication safeguards](revision-tooling.md) before writing review edits.
+
+1. Read the source, pinned basis if present, and current target. Validate identities,
+   retained basis, lifecycle, and pending state under [versioning](versioning.md).
+2. Judge explicitly. For reconciliation against an unchanged source, require committed
+   endpoints without pending changes. For a source-edit review, inspect the proposed
+   source as well as committed context; target must be committed and non-pending.
+   Treat the result as provisional until source edits and pins are coherently committed.
+3. If the source remains suitable, set that edge's pin to the reviewed current target
+   revision. Let the review decide whether source edits are material. A basis-only
+   confirmation may retain the source's own revision.
+4. If material source change is needed, apply revision or logical replacement rules,
+   then review the resulting source's outgoing relationships. Its incoming links need
+   review only when its material revision changes or replacement requires explicit action.
+5. If unresolved/adverse, do not advance a pin as if reconciled. Retain the outstanding
+   old or missing basis and record the issue in ordinary prose outside Relationships.
+   If the pin already matches, keep the adverse issue visible; do not manufacture a
+   mismatch or claim that matching pins clear it. Explicit removal, retirement, or
+   replacement may be chosen; none is inferred from a mismatch alone.
+6. Recheck source/target inputs before publishing edits. If changed since inspection,
+   stop and repeat the review; do not apply a stale judgment. Validate and commit with
+   authorization. Uncommitted changes remain pending.
+
+Do not bulk-copy target numbers to clear a report. Reindex and navigation maintenance
+must never supply missing bases, advance pins, or choose replacements. Confirming one
+edge does not reconcile another. Keep relevant exact basis changes and judgments in Git.
+No separate event format, both-endpoint ledger, or supersession graph is required.
+Explanations may document positive judgments; unresolved/adverse issues must be explicit.
+
+## Propagation and limits
+
+For B depends on A and C depends on B, A advancing flags B's old pin. Confirming B and
+updating its pin without material change leaves C's pin fresh. Materially changing B
+advances/replaces it and exposes review needs for C. Dependency paths aid investigation,
+not automatic transitive staleness or invalidity. Addresses is direct, never transitive.
+Cycles need explicit local review; no fixed-point completion is guaranteed.
+
+[Reports](review-reporting.md) measure freshness, not approval, satisfaction, or a
+combined governance verdict. Retired-source governance blocking remains unspecified.
+Undeclared relationships, reviewer authentication, automatic evidence monitoring, and
+lost-history recovery are outside scope. Apply [reconsideration](evolution-requirements/decision-reconsideration.md)
+to material requirement revisions, not every wording or navigation edit.

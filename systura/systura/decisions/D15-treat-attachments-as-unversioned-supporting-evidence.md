@@ -33,7 +33,7 @@ remain normative and must not be silently reclassified to evade change review.
 Changing a definition's attachment link or evidence text is still a definition edit.
 D21's selected rules require review for materiality: governing changes revise or
 replace the proposition, while non-material wording or citation repairs may retain
-its revision. The protocol/tools still use D12's every-edit SHA mechanism. The
+its revision. The Python tools still use D12's every-edit SHA mechanism. The
 attachment exemption concerns changes in separate attachment files, not an
 ignored region of a definition. Moving a citation into an attachment does not permit
 omitting a required field or hiding a governing change.

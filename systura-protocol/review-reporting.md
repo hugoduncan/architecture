@@ -1,80 +1,45 @@
-# Review reporting and dependency checks
+# Relationship freshness reports
 
-Validate all [event integrity and retention rules](review-events.md), catalogs,
-and authored relationships before reporting. Read relationships from definitions,
-not the generated index. Include active and retired sources and targets.
+Read authored definitions, not the logical-edge index, for target pins. Validate the
+current/staged/working catalogs and relationship structure. Include active and retired
+sources and targets. An unavailable or invalid identity is not a successful empty report.
 
 ## Status derivation
 
-For each currently authored Depends on or Addresses edge, compute stream tips and
-current committed endpoint versions. Apply this precedence:
+Report each Depends on and Addresses edge with source ID, relation, target ID, pin
+(or null), current target revision, source revision, both lifecycle states, and pending
+flags. Resolve a present pin against retained history before claiming freshness.
 
-1. Either endpoint pending: `pending`.
-2. Multiple tips: `conflicting-assessments`.
-3. No tip: `unassessed`.
-4. A tip's source or target commit differs from the current version:
-   `needs-review` for Depends on, `needs-reconsideration` for Addresses.
-5. Matching commits: `reviewed` for an affirmative outcome, otherwise `invalid`
-   or `not-appropriate` according to the relation.
+1. Malformed identity/pin/catalog, unavailable target revision/history, or known material
+   identity conflict: error with affected edge and reason; never report it fresh.
+2. Either endpoint pending: `pending`. Show pin comparison separately if available,
+   but do not claim durable freshness for the edge.
+3. No pin: `unassessed`.
+4. Pin differs from the current target revision: `stale` (needs local review).
+5. Matching validated pin: `fresh`.
 
-Keep event durability separate from this status. A matching uncommitted event may
-produce `reviewed`, but its tip ID must appear as uncommitted evidence and cannot
-make a dependency check clean.
+Any nonmatching valid pin is stale, even if numerically higher than the current marker.
+Do not use max-number selection or require every historical pin to match today's marker.
+Fresh means target-revision agreement only. It is not `reviewed`, `approved`, `valid`,
+or `appropriate`, and does not establish that source-originated edits were reviewed.
+Known adverse/unresolved prose must still be read; reports do not automatically interpret
+free-form judgments. Never use fresh status to clear a known adverse judgment.
 
-For each non-reviewed dependency, report `affected_paths` beginning with
-`[source, target]`. Repeatedly prepend sources depending on the path's first ID;
-never repeat an ID within a path. Include active and retired dependency sources.
-Reviewed dependencies have no affected paths. Addresses has no transitive traversal.
-Paths expose investigation scope, not automatic invalidity of every dependent.
+## Output and interpretation
 
-## Relation-aware report
+Return structured results identifying scope as `relationship-freshness`, captured HEAD,
+pending IDs, and separate dependency and Addresses entries with the fields above.
+Return errors explicitly, not as fresh entries or silently omitted edges. No overall
+approval/clean verdict, event counts, review tips, or ledger durability fields are required.
 
-Return an object containing:
+If exposed as a command, report exits 0 for a successfully computed report, including
+stale/unassessed/pending edges, and 2 for validation/retrieval/operational errors. Exit 0
+is not a review gate. A structural relationship check is separately specified in
+[relationships](relationships.md); it does not establish freshness or approval.
 
-- `scope: "relation-aware-reviews"` and `head`: captured full HEAD commit.
-- `pending`: IDs differing between HEAD and staged or working catalogs.
-- `assessment_count`: number of loaded events.
-- `assessment_changes_pending`: true when loaded event IDs differ from committed
-  evidence or the assessment directory has staged, working, or untracked changes;
-  ignored untracked events count too.
-- `dependencies` and `reconsiderations`: current Depends on and Addresses entries.
-- `inactive_dependencies` and `inactive_reconsiderations`: typed
-  `[source, relation, target]` triples no longer asserted, drawn from loaded reviews
-  and every catalog in HEAD ancestry, including never-assessed historical assertions.
-- `retired_source_governance_blocking: "unresolved"`.
-
-Each current entry contains `source`, `relation`, `target`, derived `status`,
-`source_status` and `target_status` (`active`/`retired`), current committed
-`source_ref` and `target_ref` (null for uncommitted new endpoints), `assessments`
-(tip IDs), and `uncommitted_assessments` (tip IDs absent from HEAD evidence).
-Only dependency entries include `affected_paths`. Use history to retrieve prior
-bases and outcomes. Typed inactive entries preserve relation identity.
-
-Report has no global `clean` field or governance approval. If exposed as a command,
-exit 0 for any valid report, including outstanding needs, and 2 for errors. Do not
-use exit 1 as a review-needs gate for this operation.
-
-## Dependency-only check
-
-Return `scope: "depends-on"`, the same common `head`, `pending`, `assessment_count`,
-and `assessment_changes_pending` fields, and dependency entries without `relation`,
-endpoint reference fields, or `uncommitted_assessments`. Retain lifecycle, status,
-tip IDs, and affected paths.
-
-Return `inactive_assessed_or_committed_edges` as source/target pairs from loaded
-dependency reviews or the HEAD catalog that are absent from current authored edges.
-Unlike the relation-aware report, this projection does not enumerate every historical
-never-assessed assertion.
-
-Set `clean` true only if there are no pending propositions, no pending assessment
-changes, and every current dependency has status `reviewed`. Validate all event
-integrity even when events concern Addresses. Addresses needs alone do not change
-this dependency verdict. If exposed as a command, exit 0 for clean, 1 for outstanding
-or pending state, and 2 for operational errors.
-
-## Interpretation
-
-A clean dependency check does not establish Addresses reconsideration, requirement
-satisfaction, semantic truth, or governance approval. Unknown: whether outstanding
-reviews of retired sources should block a combined governance verdict. Keep their
-reviews visible and do not supply that combined verdict under this protocol.
+Optional dependency investigation paths must avoid cycles and be labelled possible
+investigation scope. They must not change downstream edge statuses without direct pin
+mismatches or pending changes. Addresses has no transitive propagation. Retired-source
+blocking in a combined governance verdict is unspecified; show lifecycle without
+inventing such a verdict. Use Git exact-state history for removed relationships and
+previous bases; no mandatory removed-edge ledger is introduced.

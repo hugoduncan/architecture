@@ -17,7 +17,8 @@ definition and entry per ID, never both active and archived. Do not store an act
 flag. Active means not retired, not settled, applicable, or satisfied.
 
 Restore the same proposition by reversing the moves under its original ID. Commit
-retirement and restoration separately, even when restored text is identical.
+retirement and restoration separately, even when restored text is identical. Each
+transition advances the material revision under [version rules](versioning.md).
 Restoration does not retire a replacement: review conflicting active propositions,
 relationships, and applicability explicitly.
 
@@ -28,6 +29,9 @@ unused ID, declares Replaces to its predecessors, and does not reuse their ident
 
 Repair ordinary navigation paths and labels when moving/renaming records. Preserve
 logical targets, including retired ones; redirect to replacements only after explicit
-semantic review. Preserve exact-version citations and derive their paths from indexes
-at the cited commit, not current locations. Use [maintenance](navigation-maintenance.md)
+semantic review. Preserve pinned target numbers when repairing navigation titles/paths;
+a lifecycle move must not automatically reconcile incoming links. Numbered revision
+citations identify material revisions, potentially containing several exact states.
+Exact-state citations derive paths from indexes at the specified commit, not today's
+locations. Use [maintenance](navigation-maintenance.md)
 for mechanical repairs; it must not choose replacements or record judgments.

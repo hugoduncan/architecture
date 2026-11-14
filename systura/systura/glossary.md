@@ -38,7 +38,7 @@ git provenance
   citations may use commits; ordinary material revision identity does not depend on them.
 
 legacy version / assessment
-: The still-operative protocol/tools identify first-parent state-transition commits
+: The existing Python tools identify first-parent state-transition commits
   as versions and use separate immutable both-endpoint review events. D21/D22/D24
-  select a different design, not yet implemented. Numeric SHA prefixes can overlap
-  revision-number syntax; migration must not guess or rewrite historical evidence.
+  specify the new protocol design, not yet implemented by these tools. There is no
+  compatibility fallback: revision references are decimal numbers, not SHA prefixes.

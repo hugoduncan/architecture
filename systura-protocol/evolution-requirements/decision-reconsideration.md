@@ -1,17 +1,18 @@
 # Decision reconsideration
 
-Every new requirement version triggers reconsideration of every explicit Addresses
-source, including retired decisions, wording corrections, and Unknown resolutions.
-No Depends on assertion is required. Expose endpoint lifecycle status.
+When a requirement advances its material revision, each Addresses link pinned to a
+different revision needs local reconsideration. A missing pin is unassessed. Include
+retired endpoints and expose lifecycle; no Depends on assertion is required.
+Non-material wording/metadata edits may retain the requirement revision after review.
+Resolving Unknown governing meaning is material; ancestry-only rewrites are not.
 
-Retain reviewed decision/requirement versions and explicit appropriate/not-appropriate
-outcomes. Missing basis is unassessed; earlier reviews do not establish appropriateness
-against a changed version. An unchanged decision may be confirmed without editing it.
+Follow [local review](../relation-aware-reviews.md). Confirming an unchanged decision
+may update its target pin without advancing its own revision. Material decision
+changes apply revision/replacement rules and expose incoming review needs. Unresolved
+or adverse judgments must remain visible, not be cleared by copying target numbers.
 
-Preserve earlier bases/outcomes. Do not infer satisfaction, invalidity, replacement,
-transitive impact, or completion of other reviews. Changes to unrelated requirements
-do not trigger this edge. Retirement never silently excludes it. Whether retired
-reviews block combined governance remains unspecified.
-
-Use [assess](../revision-tooling.md) and [reports](../review-reporting.md).
-Dependency-only clean does not establish Addresses review completion.
+Retain exact basis edits in Git. Matching pins establish freshness, not appropriateness,
+satisfaction, source-review completion, or a combined governance verdict. Review a
+changed decision's outgoing links even if all target pins match. Do not infer transitive
+Addresses effects or redirect replacements. Retired-source governance blocking remains
+unspecified. Use [freshness reports](../review-reporting.md), not ledger-based approval.

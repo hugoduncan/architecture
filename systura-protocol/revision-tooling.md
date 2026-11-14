@@ -1,74 +1,52 @@
-# Version and review operations
+# Revision and pin operations
 
-Inputs refer to this Git worktree root; apply [version prerequisites](versioning.md).
-Return structured JSON results. Operational errors must be explicit, not
-empty successful results. No operation automatically stages, commits, changes
-proposition definitions, or invents review judgments.
+Operations are relative to this Git worktree root. Return structured results and
+explicit errors. Require validated regular-file catalogs and a stable worktree.
+Read operations never modify definitions. Writes require explicit authorization;
+no operation invents judgments, stages, or commits automatically.
 
 ## Read operations
 
-- **current(ID):** validate committed, staged, and working catalogs; return identity,
-  metadata, lifecycle, the current committed version/reference (null for a
-  new proposition), and a pending flag. Unknown IDs fail. Displayed committed
-  references never include pending edits.
-- **resolve(reference, include-content=false):** apply the complete
-  [version-resolution procedure](versioning.md); return full commit, compact reference,
-  identity, metadata, and lifecycle. Include historical definition content only when
-  requested.
-- **history:** validate and return original review-event objects, retaining their
-  schemas and fields. Supersession determines ordering, not timestamps; no chronological
-  return order is required.
-- **check** and **report:** follow the [reporting contract](review-reporting.md).
+- **current(ID):** validate committed, staged, and working catalogs. Return identity,
+  metadata, lifecycle, current committed revision/reference (null for a new uncommitted
+  definition), and pending flag. Unknown IDs fail. Do not represent a pending marker
+  or pin as a committed basis.
+- **resolve(ID@N, commit?, include-content=false):** follow [historical retrieval](versioning.md).
+  Return retained occurrences with provenance, not a guessed single snapshot. If an
+  exact full commit is supplied, require that occurrence to match ID/N. Include content
+  only when requested. Missing/invalid history fails explicitly.
+- **history(ID):** return retained exact definition occurrences and their material
+  revision markers, indexed metadata, pins, and commit provenance. Do not reconstruct
+  past bases from the current file or assume Git topology orders semantic revisions.
+- **report:** apply [freshness reporting](review-reporting.md).
 
-## Assess operation
+Successful read operations exit 0 when exposed as commands; errors exit 2. A report's
+successful exit does not mean its links are fresh or judgments affirmative.
 
-Inputs are source reference, target reference, explicit outcome, nonblank explanation,
-and relation (default `depends-on`). `depends-on` accepts `valid` or `invalid`;
-`addresses` accepts `appropriate` or `not-appropriate`. Reject unsupported relations
-or incompatible outcomes. Do not infer relation from endpoint types.
+## Recording edits
 
-1. Acquire exclusive cooperating-writer ownership at
-   `systura/assessments/.write-lock` by creating it only if absent. Reject symlinked
-   assessment directories. If the lock exists, fail; inspect interrupted ownership
-   before manually removing a stale lock.
-2. Validate all existing events and their immutable retention using the
-   [event format and integrity rules](review-events.md).
-3. Capture HEAD and committed/staged/working catalogs. Resolve both references.
-   Require current committed versions with no pending endpoint changes. Require the
-   source currently to declare the selected relationship to the target. Retired
-   endpoints are permitted.
-4. Construct a schema-2 event with a fresh unique event ID, both compact references
-   and full commits, supplied relation/outcome/explanation, creation timestamp, and
-   all currently unsuperseded event IDs in that stream as `supersedes`.
-5. Recheck HEAD and catalogs before publication. If they changed, fail and retry
-   from a fresh state; do not publish a review on the captured stale state.
-6. Write complete UTF-8 JSON to a temporary regular file in the assessment directory,
-   flush and synchronize its content, then publish atomically at `<event-id>.json`
-   without overwriting an existing path. Atomic non-overwriting hard-link publication
-   is one permitted mechanism. Remove the temporary file and release owned lock on
-   completion or failure.
-7. Return the new event. Leave it uncommitted and visibly non-durable until an
-   authorized Git commit retains it. Commit additions separately from assessed
-   proposition changes.
+Perform the [recording procedure](versioning.md) after an explicit materiality judgment.
+Tooling may prepare revision/definition/index changes, but must not select materiality
+or replacement identities automatically. Require a stable captured input state; preview
+changed files and diffs and require explicit apply. Validate the complete proposed
+catalog and supported relationship syntax before publication. Preserve unrelated edits.
 
-The lock coordinates cooperating review writers only. Use a stable worktree;
-it does not exclude arbitrary editors or Git operations. Filesystem publication
-is not a Git commit. An adverse judgment does not edit, replace, or retire a
-proposition. Corrections append events; never edit/delete committed review bytes.
+For a pin update identify source ID, relation, target ID, and the reviewed current
+target revision. Accept only Depends on or Addresses and exactly one authored edge.
+Require explicit affirmative reconciliation under [local review](relation-aware-reviews.md),
+not a number copied from a report. A pending source is allowed only as the proposed
+source state explicitly reviewed; the target must be committed and non-pending.
+Changing a pin alone does not allocate a source revision. Material source changes
+must include the revision/replacement action selected by review.
 
-## Errors and limits
+Serialize cooperating writes and allocation. Recheck captured HEAD and exact input
+files/index before publishing; fail and repeat review if they changed. A multi-file
+write must retain recoverable before/after states under the [maintenance journal](navigation-maintenance.md)
+rules; do not leave an unexplained partially applied catalog. Validate after editing,
+inspect the resulting diff, and commit only with authorization. Pending publication
+is not durable reconciliation. Locks do not coordinate arbitrary Git/editor actions.
 
-Fail on malformed catalogs or relationships, unresolved references, unsupported
-schemas, incompatible outcomes, missing/cross-stream predecessors, cycles,
-immutable-event mutation, concurrent state changes, or publication failures.
-No failure may silently approve a review or return a clean state.
-
-If exposed as command-line operations, successful current/resolve/history/assess
-exit 0 and operational failures exit 2. Check and report use their separate exit
-contracts. JSON errors go to stderr; successful results go to stdout.
-
-No reviewer authentication, undeclared relationship discovery, replacement inference,
-discarded-ancestry audit, or automatic evidence monitoring is provided.
-[Attachment-only changes](attachments.md) do not revise propositions, but adverse
-evidence can require another judgment. Automatic normative-support tracking and
-abbreviation repair are unspecified. Navigation maintenance is a separate operation.
+There is no mandatory assess-event operation or event schema. Optional review prose
+and evidence live outside relationship assertions; unresolved/adverse issues must be
+visible. Git retains exact history. Do not infer approval from current/resolve/report,
+rewrite pins during reads, or silently renumber conflicting material revisions.

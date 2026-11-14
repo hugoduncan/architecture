@@ -2,8 +2,9 @@
 
 Systura stores development requirements, decisions, and qualities as individually
 retrievable Markdown records. Indexes support selective reading; Git identifies
-historical states; explicit reviews record dependency validity and decision
-appropriateness. It is intended for projects where people and AI agents need to
+exact historical states. Human-readable revision numbers identify material changes;
+pinned relationships expose stale bases for local review. Only material source
+changes propagate review needs further. It is intended for projects where people and AI agents need to
 retrieve development information without loading an entire design history.
 
 ## Documentation boundary
@@ -38,55 +39,44 @@ rationale fields remain required.
    unique IDs. Do not overwrite or reuse an existing proposition's identity.
 5. Validate and commit the initial coherent records with repository authorization.
    Generated relationship indexes start empty when no relationships are declared.
-6. Supply tools implementing the protocol's operations, or use the implementation
-   below. The protocol specifies behavior, not a required executable distribution.
+6. Supply tools implementing the protocol's operations. The bundled Python tools
+   do not yet implement the current numbered/pinned format; see their boundary below.
+   The protocol specifies behavior, not a required executable distribution.
 
 The README and Systura's development description are optional reference material;
 neither is needed in the adopting repository's routine LLM context.
 
-## Optional Python implementation
+## Bundled Python tools — not yet conforming
 
-The implementation in this repository uses Python 3.10+ and Git without additional
-packages; navigation maintenance requires Unix file locking. To use it elsewhere,
-copy these modules together under `scripts/` without overwriting unrelated files:
+The existing Python 3.10+ tools implement the earlier SHA-based versions, unversioned
+relationships, and assessment-event store. They do **not** yet support `Revision: N`,
+pinned link syntax, or materiality-controlled propagation. Current stored records
+also remain in that earlier format. Do not use a successful old check/report as
+proof of current-protocol conformance, and do not feed pins to the old parser.
 
-```text
-systura_relationships.py  systura_versions.py  systura_assessments.py
-systura_review.py         systura_navigation.py systura_maintain.py
-```
-
-Keep the protocol and implementation from a compatible revision. From the adopting
-repository root:
-
-```sh
-python3 scripts/systura_relationships.py build
-python3 scripts/systura_relationships.py check
-python3 scripts/systura_review.py current YOUR-ID
-python3 scripts/systura_review.py report
-python3 scripts/systura_maintain.py reindex
-```
-
-`YOUR-ID` is a placeholder. Reindex previews changes; `--apply` before the subcommand
-writes them. Tools do not stage or commit. For exact command options use `--help`;
-for behavior read the relevant protocol detail. Review events require explicit
-judgments and current committed endpoint versions. Never bulk-approve to clear a report.
+[Existing command documentation](systura/systura/revision-tooling.md) describes that
+implementation for inspection; it is not the current protocol's operation contract.
+Updating tools and this repository's records is separate internal adoption work.
+There are no external adopters requiring backward compatibility or a general migration
+path. The current protocol contains no SHA-reference fallback or event-schema adapter.
 
 ## Routine use
 
 Search proposition indexes, then read selected definitions and relationships.
-Before editing, load the version rules; for title/path/lifecycle changes, load
-maintenance rules. After committing changed propositions, inspect review needs and
-record justified outcomes. A successful report is not a clean verdict; dependency
-check is not overall governance approval. Record unresolved values as Unknown rather
-than inventing them.
+Before editing, load the version rules and review outgoing relationships. Review
+materiality before advancing a source revision. Reconcile stale target pins explicitly;
+confirming an unchanged source can update its pin without cascading. For title/path/
+lifecycle changes load maintenance rules. Commit coherent edits with authorization.
+A fresh pin is not approval or satisfaction; source changes and adverse evidence still
+need judgment. Record unresolved values as Unknown rather than inventing them.
 
 ## Maturity and AI use
 
-The protocol and Python implementation are evolving; no stable compatibility promise
-is made. The preceding protocol rewrite passed 103 implementation tests, but that
-is bounded evidence, not proof of semantic correctness or independent interoperability.
-Retired-source governance blocking, automatic normative-support tracking, and
-abbreviation recovery remain limited or unspecified as stated in the protocol.
+The protocol is evolving and the bundled implementation currently lags it. Historical
+tests of SHA-based tooling are not verification of the new protocol. Pin parsing,
+recording, freshness reports, and internal record adoption still need implementation
+and acceptance checks. Retired-source governance blocking and automatic normative-
+support/evidence monitoring remain unspecified or outside scope.
 
 AI assists development and documentation. Human review remains necessary for design
 choices, evidence, and approval. Neither generated text nor a mechanically current

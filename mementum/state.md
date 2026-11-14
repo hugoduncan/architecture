@@ -9,23 +9,24 @@
 
 Keep execution history and verification evidence in Munera, not this bootloader.
 
-### Material revisions and local review — model only
+### Material revisions and pinned links — protocol updated, tools pending
 
-The user selected per-proposition `Revision: N` and target-pinned Depends on/Addresses
-links. D21 identifies materially unchanged meaning, not exact bytes; Git retains exact
-states. D22 makes mismatches trigger local review: update the pin without cascading
-unless the source materially changes. Matching pins mean freshness, not approval;
-source edits still require outgoing review. Lifecycle transitions always revise.
-D23 adds metadata; D24 replaces D4's grammar. D4/D8/D12/D16 are archived; D21–D23
-were refined in place as uncommitted choices. No mandatory new assessment ledger.
+D21–D24 select material `Revision: N`, pins on Depends on/Addresses, local review,
+and propagation only after material source changes. Non-material basis edits may
+retain revision; Git retains exact states. Matching pins are freshness, not approval.
+D4/D8/D12/D16 are archived. The model change was committed as `2abb3e4`.
 
-Protocol/tools, actual assertion formats, and legacy event bytes remain unchanged.
-No auto-pinning, bulk numbering, or numeric-SHA reinterpretation. Open: allocation,
-material conflicts, publication, migration, and reports. D5/D10/D14 retain explicit
-old dependencies pending reconciliation. Task-010 scope is preserved. Start at the
-[development index](../systura/INDEX.md) and
+The user then requested protocol alignment and waived backward compatibility/general
+migration: use is internal only. `systura.md` and `systura-protocol/` now specify markers,
+pins, materiality, local review, serialized recording, pending states, exact retrieval,
+and freshness reports; mandatory event-schema rules were removed. No compatibility
+adapter or SHA fallback. README and development status distinguish the updated protocol
+from still-unmodified Python tools and stored records. Those require separate internal
+adoption; do not feed pins to old parsers or claim their tests verify new behavior.
+Existing assessment evidence was not deleted. D5/D10/D14 old dependencies remain pending
+explicit reconciliation. Start at [development index](../systura/INDEX.md) and
 [revision guide](../systura/systura/working-with-versions.md). The user authorized committing
-these model changes; protocol/tool implementation remains separate work.
+the protocol update; tool and stored-record adoption remain separate work.
 
 ## KAOS view and authoritative model
 

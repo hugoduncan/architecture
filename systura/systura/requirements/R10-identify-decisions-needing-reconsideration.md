@@ -51,7 +51,7 @@ pin identifies the reconciled basis without requiring a separate assessment ledg
 
 ## Implementation boundary
 
-D21/D22 select material revisions and pinned-link freshness. The protocol and
+D21/D22 select material revisions and pinned-link freshness. The protocol now specifies that design; the
 [existing commands](../revision-tooling.md) still implement retired D16's SHA-based,
 both-endpoint review-event design, including every-edit triggers. Task 010 records
 that earlier scope, not evidence that the new design is implemented.

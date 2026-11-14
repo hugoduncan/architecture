@@ -4,7 +4,7 @@ Operations take this Git worktree root and explicit change inputs. Change, retir
 and reindex preview by default: return a JSON changed-file list and unified diffs
 without modifying files. Require explicit apply authorization to write; recovery
 also requires explicit apply. No operation stages, commits, chooses
-replacement targets, or approves assessments. If exposed as commands, exit 0 for
+replacement targets, judges materiality, or reconciles relationship pins. If exposed as commands, exit 0 for
 valid preview/apply and 2 for validation or operational errors.
 
 Derive repeated metadata and unchanged logical references from the authored change;
@@ -34,24 +34,29 @@ from validated typed assertions, not independently edited.
   use `retire`/`restore` for lifecycle changes. No exact title-to-slug conversion is
   required, so changing a title need not rename the file.
 - `retire`/`restore` move the definition and index row while preserving logical targets.
-  Replacement choices and conflicting applicability still need explicit review.
+  Each transition advances that proposition's revision under the version allocation
+  rules. Replacement choices and conflicting applicability still need explicit review.
 - `reindex` derives metadata from definitions, repairs links using old index locations,
   and adds new definitions. It refuses missing formerly indexed IDs and entity/type
   reassignment. Do not discard the old index before repairing a manual move.
 
 Operations repair supported incoming navigation links, including from archived sources,
-and rebase outgoing links in moved definitions. Canonical `ID — Title` labels are
-updated; other labels are preserved. Version references and assessment JSON are not
-touched. Changed source definitions nevertheless acquire new versions when committed;
-run the [review operations](revision-tooling.md) afterwards and review affected
-Depends on and Addresses relationships explicitly.
+and rebase outgoing links in moved definitions. Update canonical `ID — Title` and
+`ID@N — Title` navigation labels while preserving logical IDs and pinned numbers.
+Other labels and standalone revision/exact-state citations are preserved. Never fill
+missing pins, advance stale pins, or rewrite optional review evidence. Reindex never
+allocates revisions. Non-material title/path repairs may retain source revisions after
+review; material meaning changes require revision/replacement. Lifecycle operations
+advance only the transitioned proposition automatically, not sources of repaired links.
+Inspect direct incoming pins and review outgoing relationships under
+[local review](relation-aware-reviews.md).
 
 ## Markdown boundary
 
 Automatic navigation covers plain relative inline links `[label](path)` and
 `[label](path#fragment)` in tracked and non-ignored repository Markdown files. Canonical
 Systura definitions are included even if ignored, to avoid silently dropping IDs.
-External URLs, literal fenced/inline-code examples, and compact version references
+External URLs, literal fenced/inline-code examples, and standalone revision citations
 are preserved. Destination fragments are retained, not semantically validated.
 
 Reference-style links, HTML, image links, nested labels, destinations with spaces,
@@ -96,5 +101,5 @@ operations. Empty directories left after moves are harmless.
 
 After applying, inspect `git diff`, run both structural and revision checks, and
 commit only with authorization. Commit retirement and restoration separately when
-both lifecycle states must remain inspectable. New review events are separate authored
-evidence, not automatically generated consequences of maintenance.
+both lifecycle states must remain inspectable. Review judgments and pin reconciliation
+are explicit operations, not automatically generated consequences of maintenance.

@@ -4,10 +4,11 @@
 
 [D24](systura/decisions/D24-pin-reviewable-relationship-target-revisions.md) replaces
 D4's unversioned link grammar; [D22](systura/decisions/D22-use-revision-pinned-links-for-local-review.md)
-selects local review with materiality-controlled propagation. The protocol, current
-model assertions, parser, and tools still use the legacy unversioned grammar and
-SHA-based assessment events. The following pin syntax is selected design, not
-accepted input for the existing commands. No bulk pin/number migration is performed.
+selects local review with materiality-controlled propagation. The protocol now
+specifies these rules. Current stored model assertions, parser, and tools still use
+the unversioned grammar and SHA-based events; the pin syntax below is not accepted
+by those tools yet. Current use is internal: no compatibility reader or general
+migration path is required. Updating tools and stored records is separate work.
 
 ## Authoring
 
@@ -67,8 +68,9 @@ No separate assessment ledger is required for detecting stale pins. Git retains 
 basis updates, including multiple exact documents within one material revision.
 For exact historical content, expose retained occurrences or request commit provenance;
 `ID@N` alone is not a unique snapshot. Preserve existing legacy assessment bytes and
-meanings. Migration, pin publication, reporting contracts, and legacy interpretation
-remain open. Never infer numbered identities from numeric SHA-prefix characters.
+meanings. The protocol specifies reviewed pin publication and freshness reporting;
+no legacy interpretation fallback or general migration path is required. Existing
+events are historical evidence, not required inputs for pin freshness.
 
 Navigation maintenance preserves pins and logical targets when repairing titles/paths.
 Reindexing must not fill absent pins or advance stale ones. A logical-edge index alone

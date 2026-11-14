@@ -59,8 +59,9 @@ revision metadata and D24 selects pinned typed-link syntax. Existing assessment
 evidence remains retained, but D22 does not require a ledger for freshness detection.
 The dependency on retired D4 records the original grammar context; reconciliation
 with D24 must preserve document authority, not silently redirect historical meaning.
-The protocol and tools still implement D12/D16, including task 010 extensions;
-numbered revisions and legacy compatibility require separate implementation.
+The Python tools still implement D12/D16, including task 010 extensions;
+numbered revisions and stored records require separate internal adoption. No backward
+compatibility or general migration path is required for this repository-only use.
 D14 supplies bounded navigation maintenance.
 Selecting authority alone does not remove path/title/index coupling. Assess
 maintenance and retrieval performance before claiming improvements. Revisit this
