@@ -298,7 +298,7 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
 
 ## R7 — Seventh implementation review follow-ups
 
-- [ ] `maintain.proposal` still re-parses inputs it already has, contrary to the R6 note
+- [x] `maintain.proposal` still re-parses inputs it already has, contrary to the R6 note
       ("proposed bytes parsed once"): `plan` re-runs `parse(files)` on the working catalog
       `first_capture` already validated; `validate_output` parses the proposed bytes and
       `proposal` parses `after` again for diagnostics; `preparation(files)` is rebuilt in

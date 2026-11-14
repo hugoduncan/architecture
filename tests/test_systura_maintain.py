@@ -366,6 +366,36 @@ class MaintenanceTests(GitFixture):
                 self.git('reset', '-q', '--hard')
                 self.git('clean', '-qfd')
 
+    def test_proposal_parses_each_working_byte_set_once(self):
+        from scripts import systura_maintain as maintain
+        self.commit_records()
+        root, head = catalog.repository(self.root)
+        parsed, prepared = [], []
+        originals = catalog.parse_catalog, catalog.prepare_reindex
+
+        def parse_catalog(snapshot, *rest, **options):
+            if snapshot.state == 'working':
+                parsed.append(tuple(sorted(snapshot.files.items())))
+            return originals[0](snapshot, *rest, **options)
+
+        def prepare_reindex(snapshot):
+            prepared.append(tuple(sorted(snapshot.files.items())))
+            return originals[1](snapshot)
+
+        catalog.parse_catalog, catalog.prepare_reindex = parse_catalog, prepare_reindex
+        try:
+            for name, arguments in (('change', {'id': 'A', 'title': 'New', 'non-material': True}),
+                                    ('retire', {'id': 'A'}), ('reindex', {'non-material': True})):
+                with self.subTest(operation=name):
+                    parsed.clear()
+                    prepared.clear()
+                    maintain.proposal(root, head, {'name': name, 'arguments': arguments, 'conflicts': []})
+                    self.assertEqual(len(parsed), len(set(parsed)))
+                    self.assertEqual(2 if name != 'reindex' else 1, len(parsed))
+                    self.assertEqual(1, len(prepared))
+        finally:
+            catalog.parse_catalog, catalog.prepare_reindex = originals
+
     def test_apply_refuses_changed_inputs_arguments_and_token(self):
         response, saved = self.preview('change', 'A', '--title', 'New', '--non-material')
         token = response['token']

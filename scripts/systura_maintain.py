@@ -43,10 +43,10 @@ def preparation(files):
     return catalog.prepare_reindex(catalog.Snapshot('working', files))
 
 
-def index_files(files):
-    """FILES with every type index regenerated from the canonical definitions."""
+def index_files(files, definitions):
+    """FILES with every type index regenerated from DEFINITIONS (their canonical records)."""
     rows = {name: [] for name in INDEXES}
-    for ident, record in sorted(catalog.reindex_definitions(catalog.Snapshot('working', files)).items()):
+    for ident, record in sorted(definitions.items()):
         archive = 'archived/' if record.lifecycle == 'retired' else ''
         index = f'systura/{archive}{record.type}-index.tsv'
         rows[index].append('\t'.join((ident, record.entity, record.title, record.path)) + '\n')
@@ -63,9 +63,14 @@ def parse(files):
 
 
 def validate_output(files):
+    """(FILES with the relationship index projected, their strict catalog).
+
+    The relationship TSV is a projection of the parsed catalog and is not an input
+    to it, so the one parse of FILES also describes the returned bytes."""
+    proposed = parse(files)
     result = dict(files)
-    result[catalog.RELATIONSHIP_INDEX] = parse(files).tsv()
-    return result
+    result[catalog.RELATIONSHIP_INDEX] = proposed.tsv()
+    return result, proposed
 
 
 def lifecycle_revision(ident, catalogs, retained_numbers):
@@ -84,11 +89,18 @@ def lifecycle_revision(ident, catalogs, retained_numbers):
 
 
 def plan(files, operation, ident=None, title=None, path=None, revision=None):
-    """Pure proposal. REVISION (retire/restore only) is the allocated marker."""
-    prior = preparation(files)
-    before, old_rows = prior.definitions, prior.rows
+    """Pure proposal over unvalidated FILES -> proposed bytes. REVISION (retire/restore
+    only) is the allocated marker."""
     if operation != 'reindex':
         parse(files)
+    return propose(files, preparation(files), operation, ident, title, path, revision)[0]
+
+
+def propose(files, prior, operation, ident=None, title=None, path=None, revision=None):
+    """-> (proposed bytes, proposed catalog). FILES are already validated as a strict
+    working catalog unless OPERATION is reindex; PRIOR is their preparation view."""
+    before, old_rows = prior.definitions, prior.rows
+    if operation != 'reindex':
         if ident not in before:
             raise ValueError(f'unknown proposition {ident}')
         record = before[ident]
@@ -142,7 +154,7 @@ def plan(files, operation, ident=None, title=None, path=None, revision=None):
     for name, content in list(modified.items()):
         if name.endswith('.md'):
             modified[name] = rewrite(content.decode(), origins.get(name, name), name, moves, titles).encode()
-    return validate_output(index_files(modified))
+    return validate_output(index_files(modified, current))
 
 
 def recover(root):
@@ -225,7 +237,7 @@ def reindex_admission(head, prepared, retained):
                                            'Revision: 1', **where)
 
 
-def block_conflicts(name, ident, files, after, changed, known):
+def block_conflicts(name, ident, prior, proposed, changed, known):
     """Lifecycle allocation blocks ANY reported revision for ID; change/reindex block
     the current identity of every definition whose file or index row is rewritten."""
     if name in ('retire', 'restore'):
@@ -234,8 +246,7 @@ def block_conflicts(name, ident, files, after, changed, known):
             raise conflicts.error(ident, blocked[0], input_state='working')
         return
     rewritten = set(changed)
-    prior = preparation(files)
-    rows = catalog.reindex_rows(catalog.Snapshot('working', after))
+    rows = {key: catalog.row_key(record) for key, record in proposed.records.items()}
     for key, record in sorted(prior.definitions.items()):
         touched = record.path in rewritten or prior.rows.get(key) != rows.get(key)
         if touched and known.blocked(key, record.revision):
@@ -246,16 +257,18 @@ def proposal(root, head, operation):
     """Fresh capture -> (request, before, after, pending, diagnostics) for a maintenance
     operation. Pending is pre-write preview context (results.md): the captured working
     catalog, or for reindex the pre-repair preparation view. Diagnostics are the proposed
-    working catalog's (like authoring previews)."""
+    working catalog's (like authoring previews). Each byte set is parsed once: the
+    working catalog by `first_capture` (non-reindex), its preparation view here, and the
+    proposed bytes by `propose`."""
     name, arguments, paths = operation['name'], operation['arguments'], operation['conflicts']
     known = conflicts.load(paths)
     navigation = catalog.markdown_paths(root)
     working, catalogs = capture_state.first_capture(root, head, known.entries, navigation=navigation,
                                                     parse_working=name != 'reindex')
     files = working.files
+    prepared = preparation(files)
     revision, allocations = None, []
     if name == 'reindex':
-        prepared = preparation(files)
         reindex_admission(catalogs['head'], prepared, history.load(root, head))
         preview_pending = catalog.reindex_pending(catalogs['head'], catalogs['index'], prepared)
     else:
@@ -265,15 +278,16 @@ def proposal(root, head, operation):
         ident = arguments['id']
         revision = lifecycle_revision(ident, catalogs, retained.revisions(ident))
         allocations = [authoring.allocation(ident, retained, catalogs)]
-    after = plan(files, name, arguments.get('id'), arguments.get('title'), arguments.get('path'), revision)
+    after, proposed_catalog = propose(files, prepared, name, arguments.get('id'), arguments.get('title'),
+                                      arguments.get('path'), revision)
     changed = sorted(n for n in files.keys() | after.keys() if files.get(n) != after.get(n))
-    block_conflicts(name, arguments.get('id'), files, after, changed, known)
+    block_conflicts(name, arguments.get('id'), prepared, proposed_catalog, changed, known)
     before = {n: files.get(n) for n in changed}
     proposed = {n: after.get(n) for n in changed}
     request = publish.bound_request(root, head, operation, files, before, proposed, writes=changed,
                                     navigation=navigation, allocations=allocations,
                                     conflicts=known.entries)
-    return request, before, proposed, preview_pending, parse(after).diagnostics
+    return request, before, proposed, preview_pending, proposed_catalog.diagnostics
 
 
 def run(argv, context):

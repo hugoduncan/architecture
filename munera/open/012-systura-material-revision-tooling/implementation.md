@@ -624,3 +624,17 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
 ## 2026-11-14 — Implementation review 7
 
 - Added 1 R7 step; suite 220 OK (84s) at `8cf5a00`.
+
+## 2026-11-14 — R7 review follow-ups
+
+- addressed 1 R7 review step.
+- `maintain.propose(files, prior, …)` → (proposed bytes, proposed catalog) over the already
+  validated working catalog and its one preparation view; `plan` is now a thin pure wrapper
+  (validates + prepares, for unit tests). `validate_output` returns (bytes, catalog);
+  `index_files` takes the already-parsed definitions; `block_conflicts` takes the preparation
+  and proposed catalog (`row_key` of its records replaces a `reindex_rows` re-parse).
+  `proposal` prepares once and reuses the proposed catalog's diagnostics.
+- Test `test_proposal_parses_each_working_byte_set_once` (change/retire: 2 working parses,
+  reindex: 1; one preparation each); fails on prior code (4/4/1).
+- Suite: `python3 -m unittest discover -s tests -p 'test_systura_*.py'` → 221 OK, 84s. Actual repo:
+  reindex preview exit 0, pending [], changed [], 46 diagnostics; tree unchanged.
