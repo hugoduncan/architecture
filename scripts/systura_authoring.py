@@ -139,3 +139,103 @@ def pin_proposal(root, head, arguments, paths):
     request = publish.request(root, operation, manifest, before, after)
     pending = catalog.pending(catalogs["head"], catalogs["index"], selected)
     return request, before, after, proposal, pending
+
+
+# ---------------------------------------------------------------- revision markers
+
+REASONS = ("continuing-requirement", "complete-unknown")
+
+
+def invalid_revision(reason, message, **detail):
+    return catalog.CatalogError("invalid-revision", message, reason=reason, input_state="working", **detail)
+
+
+def revision_arguments(ident, material, reason=None, prepared=None):
+    """Request `arguments` for preview-revision (plan/publication.md naming)."""
+    arguments = {"id": ident}
+    if material:
+        arguments.update({"material": True, "reason": reason})
+    else:
+        arguments["non-material"] = True
+    if prepared is not None:
+        arguments["prepared-revision"] = prepared
+    return arguments
+
+
+def marker_index(lines):
+    """Line index of the canonical marker (already validated by parse_catalog)."""
+    index = 1
+    while not lines[index].strip():
+        index += 1
+    return index
+
+
+def revision_target(ident, arguments, catalogs, retained, known):
+    """Validate the explicit judgment; return the proposed working marker number."""
+    working = catalogs["working"].records[ident]
+    committed = catalogs["head"].records.get(ident)
+    staged = catalogs["index"].records.get(ident)
+    where = dict(id=ident, location=working.path)
+    blocked = known.revisions(ident)
+    if blocked:  # allocation scope: ANY reported revision blocks, not just the chosen one
+        raise conflicts.error(ident, blocked[0], input_state="working", location=working.path)
+    if committed is None:
+        raise invalid_revision("uncommitted", f"{ident}: no committed identity; new IDs use "
+                               "preview-init-marker or pinning rules, not revision advancement", **where)
+    material = arguments.get("material", False)
+    if material and arguments["reason"] == "continuing-requirement" and working.type != "requirements":
+        raise invalid_revision("reason", f"{ident}: continuing-requirement applies only to requirements; "
+                               "replace decisions/qualities with a new ID", **where)
+    prepared = arguments.get("prepared-revision")
+    retained_numbers = {o["revision"] for o in retained.occurrences(ident)}
+    if prepared is None:
+        if working.revision != committed.revision:
+            raise catalog.CatalogError(
+                "prepared-revision-required", f"{ident}: working revision {working.revision} differs from "
+                f"committed {committed.revision}; pass --prepared-revision", input_state="working", **where)
+        if not material:
+            return committed.revision
+        allocated = retained_numbers | {committed.revision, working.revision}
+        if staged is not None:
+            allocated.add(staged.revision)
+        return max(allocated) + 1
+    allocated = max(retained_numbers | {committed.revision})
+    if (working.revision != prepared or prepared <= allocated
+            or (staged is not None and staged.revision > prepared)):
+        raise invalid_revision("prepared", f"{ident}: --prepared-revision {prepared} must equal the working "
+                               f"marker ({working.revision}), exceed every retained allocation "
+                               f"({allocated}) and not be below the staged marker", **where)
+    return prepared
+
+
+def revision_proposal(root, head, arguments, paths):
+    """Compute a preview-revision proposal from fresh inputs; raises before any preview."""
+    known = conflicts.load(paths)
+    ident = arguments["id"]
+    _, working = publish.capture(root, head, conflicts=known.entries)
+    catalogs = {"head": catalog.parse_catalog(catalog.commit_snapshot(root, head)),
+                "index": catalog.parse_catalog(catalog.index_snapshot(root)),
+                "working": catalog.parse_catalog(working)}
+    record = catalogs["working"].records.get(ident)
+    if record is None:
+        raise catalog.CatalogError("unknown-id", f"{ident}: not in the working catalog",
+                                   id=ident, input_state="working")
+    retained = history.load(root, head)
+    number = revision_target(ident, arguments, catalogs, retained, known)
+    lines = working.files[record.path].decode("utf-8").split("\n")
+    lines[marker_index(lines)] = f"Revision: {number}"
+    proposed = dict(working.files)
+    proposed[record.path] = "\n".join(lines).encode("utf-8")
+    proposal = catalog.parse_catalog(catalog.Snapshot("working", proposed))
+    changed = proposed[record.path] != working.files[record.path]
+    before = {record.path: working.files[record.path]} if changed else {}
+    after = {record.path: proposed[record.path]} if changed else {}
+    manifest, recaptured = publish.capture(root, head, writes=(record.path,),
+                                           allocations=[allocation(ident, retained, catalogs)],
+                                           conflicts=known.entries)
+    if recaptured.files != working.files:
+        raise catalog.CatalogError("capture-race", "working catalog changed during capture; re-run")
+    operation = {"name": "preview-revision", "arguments": arguments, "conflicts": paths}
+    request = publish.request(root, operation, manifest, before, after)
+    pending = catalog.pending(catalogs["head"], catalogs["index"], catalogs["working"])
+    return request, before, after, proposal, pending

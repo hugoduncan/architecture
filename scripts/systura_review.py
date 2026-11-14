@@ -11,6 +11,11 @@
       --source-classification non-material|prepared-material|new [--prepared-revision N]
                                            preview pinning one depends-on/addresses edge
   apply-pin --preview FILE --token TOK     publish a saved pin preview (shared lock/journal)
+  preview-revision ID (--material --reason continuing-requirement|complete-unknown
+      | --non-material) [--prepared-revision N]
+                                           preview the working revision marker
+  apply-revision --preview FILE --token TOK
+                                           publish a saved revision preview
 
 Global options precede COMMAND: --root ROOT (worktree top level, default cwd),
 --known-conflict FILE (repeatable systura-conflicts/1 caller assertions; matching
@@ -72,7 +77,19 @@ def arguments(argv):
     apply_pin = commands.add_parser("apply-pin")
     apply_pin.add_argument("--preview", required=True)
     apply_pin.add_argument("--token", required=True)
+    revision = commands.add_parser("preview-revision")
+    revision.add_argument("id")
+    judgment = revision.add_mutually_exclusive_group(required=True)
+    judgment.add_argument("--material", action="store_true")
+    judgment.add_argument("--non-material", action="store_true")
+    revision.add_argument("--reason", choices=authoring.REASONS)
+    revision.add_argument("--prepared-revision", type=positive)
+    apply_revision = commands.add_parser("apply-revision")
+    apply_revision.add_argument("--preview", required=True)
+    apply_revision.add_argument("--token", required=True)
     args = parser.parse_args(argv)
+    if args.command == "preview-revision" and (args.reason is None) == args.material:
+        raise cli.Usage("--reason is required exactly with --material")
     if args.command == "preview-pin":
         if not args.affirm_reconciled:
             raise cli.Usage("preview-pin requires --affirm-reconciled")
@@ -247,8 +264,8 @@ def run(argv, context):
     args = arguments(argv)
     root, head = catalog.repository(args.root)
     context.update(root=root, head=head)
-    if args.command in ("preview-pin", "apply-pin"):
-        return pin(args, root, head)
+    if args.command in AUTHORING:
+        return author(args, root, head)
     known = conflicts.load(cli.known_conflicts(args) or [])
     if args.command == "resolve":
         ident, revision = history.parse_reference(args.reference)
@@ -285,28 +302,45 @@ def run(argv, context):
     return result
 
 
-def pin(args, root, head):
-    """preview-pin / apply-pin through the shared publisher (plan/authoring.md)."""
+def pin_request(args, root, head, paths):
+    arguments = authoring.pin_arguments(args.source, args.kind, args.target, args.revision,
+                                        args.source_classification, args.prepared_revision)
+    return authoring.pin_proposal(root, head, arguments, paths)
+
+
+def revision_request(args, root, head, paths):
+    arguments = authoring.revision_arguments(args.id, args.material, args.reason, args.prepared_revision)
+    return authoring.revision_proposal(root, head, arguments, paths)
+
+
+# scope -> (preview command, preview builder from args, proposal from saved arguments)
+FAMILIES = {"pin": ("preview-pin", pin_request, authoring.pin_proposal),
+            "revision": ("preview-revision", revision_request, authoring.revision_proposal)}
+AUTHORING = {f"{verb}-{scope}": scope for scope in FAMILIES for verb in ("preview", "apply")}
+
+
+def author(args, root, head):
+    """Explicit preview/apply authoring through the shared publisher (plan/authoring.md)."""
+    scope = AUTHORING[args.command]
+    name, preview, proposal_of = FAMILIES[scope]
     paths = cli.known_conflicts(args)
-    if args.command == "preview-pin":
-        arguments = authoring.pin_arguments(args.source, args.kind, args.target, args.revision,
-                                            args.source_classification, args.prepared_revision)
-        req, before, after, proposal, pending = authoring.pin_proposal(root, head, arguments, paths or [])
-        result = cli.envelope(root, head, "working", "pin", "preview", pending, proposal.diagnostics)
+    if args.command == name:
+        req, before, after, proposal, pending = preview(args, root, head, paths or [])
+        result = cli.envelope(root, head, "working", scope, "preview", pending, proposal.diagnostics)
         result.update(publish.presentation(req, before, after, False))
         return result
     saved = publish.load_preview(args.preview, args.token)["operation"]
-    if saved["name"] != "preview-pin":
-        raise catalog.CatalogError("stale-preview", "saved preview is not a pin preview", reason="operation")
+    if saved["name"] != name:
+        raise catalog.CatalogError("stale-preview", f"saved preview is not a {scope} preview", reason="operation")
     operation = {**saved, "conflicts": paths}
 
     def fresh(paths):
-        return authoring.pin_proposal(root, head, saved["arguments"], paths)[:3]
+        return proposal_of(root, head, saved["arguments"], paths)[:3]
 
     req, before, after = publish.apply(root, args.preview, args.token, operation, fresh)
     snapshots, catalogs = current_context(root, head)
     pending_ids = catalog.pending(catalogs["head"], catalogs["index"], catalogs["working"])
-    result = cli.envelope(root, head, "working", "pin", "write", pending_ids, catalogs["working"].diagnostics)
+    result = cli.envelope(root, head, "working", scope, "write", pending_ids, catalogs["working"].diagnostics)
     result.update(publish.presentation(req, before, after, True))
     return result
 

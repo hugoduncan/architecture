@@ -217,3 +217,21 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
   `--prepared-revision` required iff prepared-material; `--revision` positive, no leading zero.
 - Evidence: 10 modules / 187 tests OK (~2m20s, PYTHONPATH=.:tests; pin 14). Actual repo
   `preview-pin D10 depends-on D4 --revision 1 ... non-material` previewed one-line diff, no write.
+
+## 2026-11-13 — S4 pass 4: preview-revision / apply-revision
+
+- `authoring.revision_arguments/revision_target/revision_proposal` (same compute shape as pin).
+  Arguments: `{id, material: true, reason}` or `{id, non-material: true}` + optional
+  `prepared-revision`. New code `invalid-revision`, `detail.reason` ∈ `uncommitted | reason |
+  prepared` (results.md now lists `invalid-pin`/`invalid-revision`).
+- Rules: ANY `--known-conflict` entry for ID blocks (`Conflicts.revisions(id)`; error reports
+  the lowest). No HEAD identity → `uncommitted` (init/pin rules). Without the flag, working ≠ HEAD
+  → `prepared-revision-required`; material allocates max(retained ∪ head ∪ index ∪ working)+1;
+  non-material is a no-op. With the flag, same checks as pin's prepared-material, no change.
+  `continuing-requirement` only for type `requirements`.
+- Reusing a consumed revision token fails `prepared-revision-required` (fresh recompute runs
+  before the request comparison), not `stale-preview`; either way no double allocation.
+- `systura_review.author` replaces `pin`: `FAMILIES` scope → (preview command, args builder,
+  saved-arguments proposal). Init-marker should register there as `init-marker`.
+- Evidence: revision 12 OK; all 11 `tests/test_systura_*.py` modules OK (PYTHONPATH=.:tests,
+  ~2m15s). Actual repo `preview-revision R6 --non-material`: changed [], pending [].

@@ -80,6 +80,10 @@ class Conflicts:
     def blocked(self, ident, revision):
         return revision is not None and (ident, revision) in self.pairs
 
+    def revisions(self, ident):
+        """Every caller-reported conflicting revision for ID (allocation scope)."""
+        return sorted(n for i, n in self.pairs if i == ident)
+
 
 def load(paths):
     """Validate every file; reject duplicate ID/revision pairs across all files."""
