@@ -197,8 +197,12 @@ def section_assertions(lines, path):
         yield (number, *match.groups())
 
 
-def load_records(snapshot, draft=None):
-    """Validate indexes, locations and headings; `draft` admits one unnumbered ID."""
+def load_records(snapshot, draft=None, require_markers=True):
+    """Validate indexes, locations and headings; `draft` admits one unnumbered ID.
+
+    `require_markers=False` (retained-history classification) admits absent
+    markers on every definition; malformed/duplicate/misplaced ones still fail.
+    """
     records = {}
     present = [index for index in INDEXES if index in snapshot.files]
     discovered = sorted(p for p in snapshot.files if definition_location(p))
@@ -241,7 +245,7 @@ def load_records(snapshot, draft=None):
             if not lines or lines[0] != f"# {ident} {title}":
                 raise CatalogError("invalid-catalog", f"{path}:1: heading does not match ID/title",
                                    id=ident, location=path, line=1)
-            numbered = not (draft and draft == (ident, path))
+            numbered = require_markers and not (draft and draft == (ident, path))
             revision = revision_marker(lines, path, ident, required=numbered)
             records[ident] = Record(ident, entity, kind, title, revision,
                                     "retired" if archived else "active", path, snapshot.files[path])

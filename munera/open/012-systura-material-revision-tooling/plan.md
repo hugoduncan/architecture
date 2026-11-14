@@ -40,7 +40,7 @@ Read these together; each owns the indicated boundary, without duplicate schemas
 | Slice | Responsibility and location | Basis |
 |---|---|---|
 | S1 | `systura_catalog.py`: shared records/edges over explicit byte snapshots; `systura_relationships.py`: structural parsing and pin-free TSV | R19, D25 |
-| S2 | `systura_versions.py`: retained catalogs, DAG adoption, allocations, current/resolve/history | R20, D26 |
+| S2 | `systura_history.py` (+ `systura_review.py` reads): retained catalogs, DAG adoption, allocations, current/resolve/history | R20, D26 |
 | S3 | `systura_review.py`: direct freshness reporting from authored edges | R21, D29 |
 | S4 | Shared publication helper extracted from `systura_maintain.py`; explicit authoring in `systura_review.py`; remove live assessment imports/runtime | R22/R24, D27/D28 |
 | S5 | `systura_navigation.py` and `systura_maintain.py`: pin-preserving navigation, lifecycle and reindex | R23 |

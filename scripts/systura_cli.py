@@ -1,0 +1,65 @@
+"""Shared JSON envelope and exit-code handling for Systura entry points (Python 3.10+).
+
+Every non-help invocation prints exactly one JSON object on stdout; success
+exits 0 and every tool-produced error exits 2 (plan/cli.md, plan/results.md).
+"""
+
+import argparse
+import json
+from pathlib import Path
+import sys
+
+try:
+    from . import systura_catalog as catalog
+except ImportError:
+    import systura_catalog as catalog
+
+
+class Usage(Exception):
+    pass
+
+
+class Parser(argparse.ArgumentParser):
+    def error(self, message):
+        raise Usage(message)
+
+
+def parser(prog, doc):
+    result = Parser(prog=prog, description=doc, formatter_class=argparse.RawDescriptionHelpFormatter)
+    result.add_argument("--root", type=Path, default=Path.cwd())
+    return result
+
+
+def envelope(root=None, head=None, state=None, scope=None, effect="read", pending=(), diagnostics=()):
+    return {"format": "systura/1", "repository": str(root) if root else None, "head": head,
+            "state": state, "scope": scope, "effect": effect, "pending": list(pending),
+            "diagnostics": list(diagnostics)}
+
+
+def error_result(context, code, message, detail=None, diagnostics=()):
+    detail = {k: v for k, v in (detail or {}).items() if v is not None}
+    state = detail.get("input_state")
+    result = envelope(**{**context, "state": state if state else context.get("state")})
+    result.update(pending=[], diagnostics=list(diagnostics),
+                  error={"code": code, "message": message, "detail": detail})
+    return result
+
+
+def main(run, doc, argv=None):
+    """Run `run(argv, context) -> result`, mapping every tool error to exit 2."""
+    argv = sys.argv[1:] if argv is None else argv
+    if "-h" in argv or "--help" in argv:
+        print(doc)
+        return 0
+    context = {}
+    try:
+        result, code = run(argv, context), 0
+    except Usage as error:
+        result, code = error_result(context, "usage", str(error)), 2
+    except catalog.CatalogError as error:
+        result = error_result(context, error.code, str(error), error.detail, [error.diagnostic()])
+        code = 2
+    except (OSError, UnicodeDecodeError) as error:
+        result, code = error_result(context, "invalid-catalog", str(error)), 2
+    print(json.dumps(result, sort_keys=True))
+    return code

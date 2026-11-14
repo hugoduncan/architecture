@@ -72,7 +72,7 @@ class TypedFixture(GitFixture):
         result = subprocess.run([sys.executable, str(CLI), '--root', str(self.root), *args],
                                 capture_output=True, text=True, cwd=self.temporary.name)
         self.assertEqual(code, result.returncode, result.stdout + result.stderr)
-        return json.loads(result.stderr if code == 2 else result.stdout)
+        return json.loads(result.stdout or result.stderr)
 
 
 class TypedReviewTests(TypedFixture):
@@ -97,7 +97,7 @@ class TypedReviewTests(TypedFixture):
         self.assertEqual('reviewed', self.item()['status'])
         self.assertEqual([address['id']], self.item()['uncommitted_assessments'])
         self.assertTrue(self.typed_report()['assessment_changes_pending'])
-        history = self.cli('history')
+        history = assessments.load(Repository(self.root))
         self.assertEqual(dependency, history[dependency['id']])
         self.assertNotIn('relation', history[dependency['id']])
         self.assertEqual(original, path.read_bytes())
@@ -201,7 +201,7 @@ class TypedReviewTests(TypedFixture):
         self.assertIn(['D', 'addresses', 'A'], report['inactive_reconsiderations'])
         self.assertIn(['E', 'addresses', 'A'], report['inactive_reconsiderations'])
         self.assertEqual('unassessed', self.item(target='U')['status'])
-        self.assertEqual(event, self.cli('history')[event['id']])
+        self.assertEqual(event, assessments.load(Repository(self.root))[event['id']])
         self.records['D']['addresses'] = ['A']
         self.write_records()
         self.commit('Restore relation')
@@ -290,22 +290,21 @@ class TypedReviewTests(TypedFixture):
         self.cli('check', code=2)
 
     def test_cli_all_commands_and_invalid_requests_before_publication(self):
-        current = self.cli('current', 'D')
-        self.assertNotIn('body', current)
-        self.assertIn('body', self.cli('resolve', current['reference'], '--content'))
+        # Event-era SHA current/resolve/history CLI was replaced by numbered reads (task 012 S2).
+        self.cli('history', code=2)
         default = self.cli('assess', self.ref('D'), self.ref('A'), '--outcome', 'valid', '--note', 'Fixture.')
         self.assertEqual((2, 'depends-on'), (default['schema'], default['relation']))
         for outcome in ('appropriate', 'not-appropriate'):
             result = self.cli('assess', self.ref('D'), self.ref('A'), '--relation', 'addresses',
                               '--outcome', outcome, '--note', 'Fixture.')
             self.assertEqual(outcome, result['outcome'])
-        before = self.cli('history')
+        before = assessments.load(Repository(self.root))
         for relation, outcome, target in (('bad', 'valid', 'A'), ('addresses', 'valid', 'A'),
                                           ('depends-on', 'appropriate', 'A'), ('addresses', 'bad', 'A'),
                                           ('addresses', 'appropriate', 'U')):
             self.assertIn('error', self.cli('assess', self.ref('D'), self.ref(target), '--relation', relation,
                                            '--outcome', outcome, '--note', 'Fixture.', code=2))
-        self.assertEqual(before, self.cli('history'))
+        self.assertEqual(before, assessments.load(Repository(self.root)))
         self.cli('resolve', 'D@HEAD', code=2)
 
     def test_addresses_branch_merge_conflict_and_dropped_evidence(self):

@@ -450,7 +450,6 @@ class AssessmentTests(GitFixture):
         def cli(*args):
             return subprocess.run(['python3', str(CLI), '--root', str(self.root), *args],
                                   capture_output=True, text=True)
-        self.assertEqual(0, cli('resolve', self.ref('A'), '--content').returncode)
         pending = cli('check')
         self.assertEqual(1, pending.returncode)
         self.assertFalse(json.loads(pending.stdout)['clean'])
@@ -459,7 +458,7 @@ class AssessmentTests(GitFixture):
         self.assertEqual('valid', json.loads(reviewed.stdout)['outcome'])
         bad = cli('resolve', 'A@HEAD')
         self.assertEqual(2, bad.returncode)
-        self.assertIn('error', json.loads(bad.stderr))
+        self.assertEqual('usage', json.loads(bad.stdout)['error']['code'])
 
 
 if __name__ == '__main__':

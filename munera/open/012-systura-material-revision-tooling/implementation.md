@@ -106,3 +106,30 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
 - Evidence: `python3 -m unittest tests.test_systura_catalog` → 26 OK (~1.3s);
   legacy suites still OK: review, revisions (`python3 -m unittest tests.X`), maintain,
   typed_reviews (need `cd tests && PYTHONPATH=..:. python3 -m unittest X`).
+
+## 2026-11-13 — S2 retained history + numbered reads
+
+- `scripts/systura_history.py`: `load(root, head) -> History(roots, order, catalogs)`.
+  Roots = `for-each-ref` minus `refs/replace/*`, tags peeled to commits, plus HEAD;
+  `rev-list --topo-order --reverse --parents --stdin`; per-commit `systura` subtree OID
+  via one `cat-file --batch-check` and classification cached per subtree
+  (`absent|empty|unnumbered|numbered`). All Git calls add `--no-replace-objects`; Git
+  failures/missing blobs → `history-unavailable`. Any invalid retained commit (malformed
+  marker, partial adoption, unnumbered/absent after numbered ancestry, broken index)
+  fails the whole read: `invalid-catalog`, `input_state: retained`, `commit`.
+  `History.occurrences/pre_numbering_commits/allocations/known`; `resolve`, `history_of`,
+  `parse_reference`. Actual repo: 182 commits (127 absent/30 unnumbered/25 numbered), ~0.5s.
+- `catalog.load_records(..., require_markers=False)` admits absent markers (history only).
+- `scripts/systura_cli.py`: shared `Usage/Parser/parser/envelope/error_result/main`
+  (JSON stdout, exit 2); `systura_relationships.py` now uses it — S4/S5/S6 entry points should too.
+- `systura_review.py`: `current/resolve/history` per results.md. Order: repository →
+  reference syntax → pre-fingerprint → validate head/index/working → retained load →
+  recheck fingerprint (raw HEAD, HEAD sha, roots, raw index, shallow, grafts, working
+  bytes) → `capture-race`. `assess/check/report` still dispatch to the legacy event
+  runtime (old argparse, stderr errors) until S4; event `history`/SHA refs now fail usage.
+  Legacy tests migrated: typed_reviews uses `assessments.load(...)` instead of CLI history.
+- Exact selection codes: non-full-SHA → `usage`; not retained (incl. replacement-only)
+  → `history-unavailable` reason `not-retained`; retained without ID@N → `exact-mismatch`.
+  Unknown = absent from all retained and current catalogs. Unnumbered-only → `revision-unavailable`.
+- Evidence: `python3 -m unittest tests.test_systura_history` 22 OK (~9s);
+  catalog 26 OK, review OK, revisions OK; typed_reviews 14 OK, maintain OK (tests/ cwd).

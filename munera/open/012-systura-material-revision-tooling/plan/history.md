@@ -45,6 +45,9 @@ Inspect revision metadata outside fenced examples. A revision-like line starts w
 `Revision` (case-insensitive, optional indentation) followed by colon, whitespace or
 end-of-line; canonical numbered syntax is still exactly the R19/D23 slot/grammar.
 Count invalid/duplicate/misplaced attempts as malformed numbering, not absence.
+Implementation (S2): revision-like means `Revision` followed by optional spaces and a
+colon (the S1 current-catalog rule), because the whitespace/end-of-line variant
+rejects ordinary wrapped prose such as current R6 lines beginning "revision;".
 Then classify:
 
 1. Any malformed marker attempt: error naming commit/ID/path, even with no numbered

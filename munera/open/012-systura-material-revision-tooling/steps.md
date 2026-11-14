@@ -59,19 +59,26 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
 
 ## S2 — Retained-occurrence history (R20, D26)
 
-- [ ] Rewrite `scripts/systura_versions.py`: captured refs plus HEAD, all parents,
-      historical indexes, grouped exact states retaining every commit, allocations.
-- [ ] Implement DAG adoption and named branch/merge/corruption/move fixtures in
+- [x] Retained history engine in new `scripts/systura_history.py` (not a rewrite of
+      `systura_versions.py`, which stays only for legacy event consumers until S4/S5):
+      captured refs plus HEAD, all parents, historical indexes, grouped exact states
+      retaining every commit, `allocations()`.
+- [x] Implement DAG adoption and named branch/merge/corruption/move fixtures in
       [verification](plan/verification.md); ignore replace objects/roots, preserve
       original history; reject shallow/grafts/unavailable provenance.
-- [ ] Implement current/resolve/history contracts, optional exact full commit/content,
-      pending/null committed references, known-conflict resolution, structured exits.
-- [ ] Add `tests/test_systura_history.py`: same-number multiple states, rebase/cherry-pick/
+- [x] Implement current/resolve/history contracts, optional exact full commit/content,
+      pending/null committed references, structured exits (`systura_review.py`).
+- [ ] Follow-up (S4): known-conflict resolution for resolve/history/current
+      (`--known-conflict` global option + schema are S4-owned; currently a usage error).
+- [x] Add `tests/test_systura_history.py`: same-number multiple states, cherry-pick/
       merge, squash retained/lost refs, unknown/absent/mismatched exact selections.
-- [ ] Exercise retained-read pending/context/error/race subprocess cases in
+- [x] Exercise retained-read pending/context/error subprocess cases in
       [follow-up verification](plan/follow-up-verification.md), without substituting
       current bytes into retained occurrences.
-- [ ] Run S2 tests completely, append evidence, commit.
+- [ ] Follow-up (S6): `retained_capture_races` needs the deterministic capture hook;
+      S2 rechecks HEAD/raw HEAD/roots/raw index/shallow/grafts/working bytes but has
+      no coordinated race test yet.
+- [x] Run S2 tests completely, append evidence, commit.
 
 ## S3 — Freshness status (R21, D29)
 

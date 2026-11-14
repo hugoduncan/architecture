@@ -9,16 +9,16 @@ Output is one JSON object on stdout; success exits 0, every error exits 2.
 publisher (task 012 S4) and is rejected until that publisher exists.
 """
 
-import argparse
 import hashlib
-import json
 from pathlib import Path
 import sys
 
 try:
     from . import systura_catalog as catalog
+    from . import systura_cli as cli
 except ImportError:
     import systura_catalog as catalog
+    import systura_cli as cli
 
 
 KINDS = catalog.KINDS
@@ -32,20 +32,9 @@ def assertions(text, location):
         yield f"{location}:{number}", catalog.LABELS[label], token.rsplit("@", 1)[0] if "@" in token else token, title, link
 
 
-class Usage(Exception):
-    pass
-
-
-class Parser(argparse.ArgumentParser):
-    def error(self, message):
-        raise Usage(message)
-
-
 def arguments(argv):
-    parser = Parser(prog="systura_relationships.py", description=__doc__,
-                    formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--root", type=Path, default=Path.cwd())
-    commands = parser.add_subparsers(dest="command", required=True, parser_class=Parser)
+    parser = cli.parser("systura_relationships.py", __doc__)
+    commands = parser.add_subparsers(dest="command", required=True, parser_class=cli.Parser)
     check = commands.add_parser("check")
     check.add_argument("--state", choices=("head", "working"), default="working")
     build = commands.add_parser("build")
@@ -53,12 +42,6 @@ def arguments(argv):
     build.add_argument("--preview", type=Path)
     build.add_argument("--token")
     return parser.parse_args(argv)
-
-
-def envelope(root=None, head=None, state=None, scope=None, effect="read", pending=(), diagnostics=()):
-    return {"format": "systura/1", "repository": str(root) if root else None, "head": head,
-            "state": state, "scope": scope, "effect": effect, "pending": list(pending),
-            "diagnostics": list(diagnostics)}
 
 
 def capture(root, head):
@@ -79,7 +62,7 @@ def run(argv, context):
         selected, snapshot = catalogs[args.state], snapshots[args.state]
         expected = selected.tsv()
         actual = snapshot.files.get(catalog.RELATIONSHIP_INDEX)
-        result = envelope(root, head, args.state, "relationship-index", "read", pending, selected.diagnostics)
+        result = cli.envelope(root, head, args.state, "relationship-index", "read", pending, selected.diagnostics)
         if actual != expected:
             raise catalog.CatalogError(
                 "index-drift", f"{catalog.RELATIONSHIP_INDEX}: "
@@ -88,11 +71,11 @@ def run(argv, context):
         result["relationships"] = len(expected.splitlines())
         return result
     if args.apply or args.preview or args.token:
-        raise Usage("build --apply requires the shared publisher (task 012 S4); not yet available")
+        raise cli.Usage("build --apply requires the shared publisher (task 012 S4); not yet available")
     selected = catalogs["working"]
     content = selected.tsv()
     current = snapshots["working"].files.get(catalog.RELATIONSHIP_INDEX)
-    result = envelope(root, head, "working", "build", "preview", pending, selected.diagnostics)
+    result = cli.envelope(root, head, "working", "build", "preview", pending, selected.diagnostics)
     result.update(changed=current != content, relationships=len(content.splitlines()),
                   content=content.decode("utf-8"),
                   content_sha256=hashlib.sha256(content).hexdigest())
@@ -100,25 +83,7 @@ def run(argv, context):
 
 
 def main(argv=None):
-    argv = sys.argv[1:] if argv is None else argv
-    if "-h" in argv or "--help" in argv:
-        print(__doc__)
-        return 0
-    context = {}
-    try:
-        result, code = run(argv, context), 0
-    except Usage as error:
-        result, code = envelope(**context) | {"error": {"code": "usage", "message": str(error), "detail": {}}}, 2
-    except catalog.CatalogError as error:
-        detail = {k: v for k, v in error.detail.items() if v is not None}
-        result = envelope(**context, state=detail.get("input_state")) | {
-            "diagnostics": [error.diagnostic()],
-            "error": {"code": error.code, "message": str(error), "detail": detail}}
-        code = 2
-    except (OSError, UnicodeDecodeError) as error:
-        result, code = envelope(**context) | {"error": {"code": "invalid-catalog", "message": str(error), "detail": {}}}, 2
-    print(json.dumps(result, sort_keys=True))
-    return code
+    return cli.main(run, __doc__, argv)
 
 
 if __name__ == "__main__":

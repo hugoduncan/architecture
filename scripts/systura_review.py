@@ -1,63 +1,204 @@
 #!/usr/bin/env python3
-"""Resolve Git versions and record/report typed reviews (JSON output)."""
+"""Read Systura numbered revisions and retained history (Python 3.10+).
 
-import argparse
+  current ID [--state head|working]        selected metadata, committed reference, pending
+  resolve ID@N [--commit FULL_SHA] [--content]
+                                           every retained exact state of ID at revision N
+  history ID [--content]                   every retained numbered occurrence of ID
+
+Global options precede COMMAND: --root ROOT (worktree top level, default cwd).
+Output is one JSON object on stdout; success exits 0, every error exits 2.
+
+Legacy event commands `assess`, `check` and `report` remain only until task 012
+S4 removes the assessment runtime; argument-less event `history` and SHA
+references are rejected.
+"""
+
 import json
-from pathlib import Path
+import os
 import sys
 
 try:
-    from .systura_versions import Repository
-    from . import systura_assessments as assessments
+    from . import systura_catalog as catalog
+    from . import systura_cli as cli
+    from . import systura_history as history
 except ImportError:
-    from systura_versions import Repository
-    import systura_assessments as assessments
+    import systura_catalog as catalog
+    import systura_cli as cli
+    import systura_history as history
+
+LEGACY = ("assess", "check", "report")
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--root', type=Path, default=Path.cwd())
-    commands = parser.add_subparsers(dest='operation', required=True)
-    resolve = commands.add_parser('resolve')
-    resolve.add_argument('reference')
-    resolve.add_argument('--content', action='store_true')
-    current = commands.add_parser('current')
-    current.add_argument('id')
-    assess = commands.add_parser('assess')
-    assess.add_argument('source')
-    assess.add_argument('target')
-    assess.add_argument('--relation', default='depends-on', help='depends-on (default) or addresses')
-    assess.add_argument('--outcome', required=True)
-    assess.add_argument('--note', required=True)
-    commands.add_parser('history')
-    commands.add_parser('check')
-    commands.add_parser('report')
-    args = parser.parse_args()
+def arguments(argv):
+    parser = cli.parser("systura_review.py", __doc__)
+    commands = parser.add_subparsers(dest="command", required=True, parser_class=cli.Parser)
+    current = commands.add_parser("current")
+    current.add_argument("id")
+    current.add_argument("--state", choices=("head", "working"), default="head")
+    resolve = commands.add_parser("resolve")
+    resolve.add_argument("reference")
+    resolve.add_argument("--commit")
+    resolve.add_argument("--content", action="store_true")
+    past = commands.add_parser("history")
+    past.add_argument("id")
+    past.add_argument("--content", action="store_true")
+    return parser.parse_args(argv)
+
+
+# ---------------------------------------------------------------- current context
+
+def current_context(root, head):
+    """Validate HEAD, index and working catalogs (in that order) independently."""
+    snapshots = {"head": catalog.commit_snapshot(root, head),
+                 "index": catalog.index_snapshot(root),
+                 "working": catalog.working_snapshot(root)}
+    catalogs = {state: catalog.parse_catalog(snapshot) for state, snapshot in snapshots.items()}
+    return snapshots, catalogs
+
+
+def fingerprint(root, working):
+    """Inputs rechecked before success; any movement is a capture race.
+
+    Covers HEAD (raw symbolic target and commit), retained roots, raw index,
+    shallow/graft configuration and working model bytes. Full lstat/path-set
+    rechecks belong to the S6 capture boundary.
+    """
+    def raw(name):
+        path = catalog.git(root, "rev-parse", "--git-path", name).decode().strip()
+        try:
+            with open(os.path.join(root, path), "rb") as handle:
+                return handle.read()
+        except FileNotFoundError:
+            return None
+
+    head = catalog.git(root, "rev-parse", "--verify", "HEAD^{commit}").decode().strip()
+    return (raw("HEAD"), head, history.retained_roots(root, head), raw("index"),
+            raw("shallow"), raw("info/grafts"), working.files, working.symlinks)
+
+
+def recheck(root, before, captured):
+    after = fingerprint(root, catalog.working_snapshot(root))
+    if after != before or (captured.files, captured.symlinks) != before[-2:]:
+        raise catalog.CatalogError("capture-race", "repository inputs changed during capture; re-run")
+
+
+def node(record, catalogs, pending_ids):
+    committed = catalogs["head"].records.get(record.id)
+    key = lambda r: r and r.key()
+    states = [s for s in ("index", "working")
+              if key(catalogs[s].records.get(record.id)) != key(committed)]
+    return {"id": record.id, "entity": record.entity, "type": record.type, "title": record.title,
+            "revision": record.revision, "lifecycle": record.lifecycle, "location": record.path,
+            "committed_revision": committed.revision if committed else None,
+            "committed_reference": f"{record.id}@{committed.revision}" if committed else None,
+            "pending": record.id in pending_ids,
+            "pending_states": states}
+
+
+# ---------------------------------------------------------------- commands
+
+def current(args, catalogs, pending_ids):
+    ident = args.id
+    if not any(ident in c.records for c in catalogs.values()):
+        raise catalog.CatalogError("unknown-id", f"{ident}: unknown ID", id=ident)
+    committed = catalogs["head"].records.get(ident)
+    selected = catalogs[args.state].records.get(ident)
+    result = {"node": None, "pending_record": None,
+              "committed_revision": committed.revision if committed else None,
+              "committed_reference": f"{ident}@{committed.revision}" if committed else None}
+    if selected is not None:
+        result["node"] = node(selected, catalogs, pending_ids)
+    elif args.state == "working":
+        raise catalog.CatalogError("unknown-id", f"{ident}: not in the working catalog",
+                                   id=ident, input_state="working")
+    else:
+        state = "working" if ident in catalogs["working"].records else "index"
+        result["pending_record"] = node(catalogs[state].records[ident], catalogs, pending_ids) | {
+            "record_state": state}
+    return result
+
+
+def run(argv, context):
+    if argv and argv[0] in LEGACY or "--root" in argv[:1] and len(argv) > 2 and argv[2] in LEGACY:
+        raise LegacyCommand()
+    args = arguments(argv)
+    root, head = catalog.repository(args.root)
+    context.update(root=root, head=head)
+    if args.command == "resolve":
+        ident, revision = history.parse_reference(args.reference)
+    before = fingerprint(root, catalog.working_snapshot(root))
+    if before[1] != head:
+        raise catalog.CatalogError("capture-race", "HEAD moved during capture; re-run")
+    snapshots, catalogs = current_context(root, head)
+    pending_ids = catalog.pending(catalogs["head"], catalogs["index"], catalogs["working"])
+    current_ids = set().union(*(c.records for c in catalogs.values()))
+    if args.command == "current":
+        result = cli.envelope(root, head, args.state, "current", "read", pending_ids)
+        result.update(current(args, catalogs, pending_ids))
+    else:
+        retained = history.load(root, head)
+        result = cli.envelope(root, head, "retained", args.command, "read", pending_ids)
+        if args.command == "resolve":
+            occurrences = history.resolve(retained, ident, revision, args.commit, args.content, current_ids)
+            result.update(id=ident, revision=revision, selector_commit=args.commit, occurrences=occurrences)
+        else:
+            occurrences, pre = history.history_of(retained, args.id, args.content, current_ids)
+            result.update(id=args.id, occurrences=occurrences, pre_numbering_commits=pre)
+    recheck(root, before, snapshots["working"])
+    return result
+
+
+class LegacyCommand(Exception):
+    pass
+
+
+def legacy(argv):
+    """Pre-S4 event commands; removed with the assessment runtime."""
+    import argparse
+    from pathlib import Path
+    try:
+        from .systura_versions import Repository
+        from . import systura_assessments as assessments
+    except ImportError:
+        from systura_versions import Repository
+        import systura_assessments as assessments
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--root", type=Path, default=Path.cwd())
+    commands = parser.add_subparsers(dest="operation", required=True)
+    assess = commands.add_parser("assess")
+    assess.add_argument("source")
+    assess.add_argument("target")
+    assess.add_argument("--relation", default="depends-on")
+    assess.add_argument("--outcome", required=True)
+    assess.add_argument("--note", required=True)
+    commands.add_parser("check")
+    commands.add_parser("report")
+    args = parser.parse_args(argv)
     try:
         repo = Repository(args.root)
-        exit_code = 0
-        if args.operation == 'resolve':
-            result = repo.resolve(args.reference)
-            if not args.content:
-                result.pop('body')
-        elif args.operation == 'current':
-            result = repo.current(args.id)
-            result.pop('body')
-        elif args.operation == 'assess':
+        code = 0
+        if args.operation == "assess":
             result = assessments.record(repo, args.source, args.target, args.outcome, args.note, args.relation)
-        elif args.operation == 'history':
-            result = assessments.load(repo)
-        elif args.operation == 'report':
+        elif args.operation == "report":
             result = assessments.relation_report(repo)
         else:
             result = assessments.report(repo)
-            exit_code = 0 if result['clean'] else 1
+            code = 0 if result["clean"] else 1
         print(json.dumps(result, indent=2, sort_keys=True))
-        return exit_code
+        return code
     except (ValueError, OSError, KeyError, TypeError) as error:
-        print(json.dumps({'error': str(error)}, sort_keys=True), file=sys.stderr)
+        print(json.dumps({"error": str(error)}, sort_keys=True), file=sys.stderr)
         return 2
 
 
-if __name__ == '__main__':
+def main(argv=None):
+    argv = sys.argv[1:] if argv is None else argv
+    try:
+        return cli.main(run, __doc__, argv)
+    except LegacyCommand:
+        return legacy(argv)
+
+
+if __name__ == "__main__":
     sys.exit(main())
