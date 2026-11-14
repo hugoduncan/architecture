@@ -34,6 +34,9 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
 - [x] Freeze retained-read current validation, repository-wide pending scope, error
       attribution and recapture in [snapshots](plan/snapshots.md); add named real-Git
       subprocess cases in [follow-up verification](plan/follow-up-verification.md).
+- [x] Freeze reindex-only working preparation, strict staged validation, prior-index
+      ownership and pre-/post-repair pending in [reindex](plan/reindex.md); add named
+      manual-title/move/new-ID/staged-drift/malformed-marker subprocess cases.
 
 ## S1 — Shared catalog/link model + parsing (R19, D25)
 
@@ -46,7 +49,8 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
 - [ ] Preserve sorted logical three-column TSV; validate before build; check detects
       drift without writes. Build publication lands on shared boundary in S4.
 - [ ] Test Catalog/grammar family in `tests/test_systura_catalog.py`, including
-      multiple Refines parents vs dependency cycles; bounded init parsing exception.
+      multiple Refines parents vs dependency cycles; bounded init parsing exception
+      and reindex preparation view (not an ordinary valid indexed catalog).
 - [ ] Run S1 tests completely, append evidence, commit.
 
 ## S2 — Retained-occurrence history (R20, D26)
@@ -96,6 +100,9 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
 - [ ] Implement preview-bound change/reindex and distinct retire/restore allocations;
       no redirects, source cascades or pin advancement. Test old-index repair,
       collisions, malformed catalogs, missing old paths, symlinks and idempotence.
+- [ ] Exercise [reindex preparation cases](plan/follow-up-verification.md) through
+      subprocess preview/apply, including pre-repair versus post-write pending and
+      rejection/nonmutation before publication.
 - [ ] Update/run `tests/test_systura_maintain.py` completely, preserve existing
       lock/journal safety coverage, append evidence, commit.
 

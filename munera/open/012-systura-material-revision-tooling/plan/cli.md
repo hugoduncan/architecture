@@ -57,8 +57,10 @@ applies that preview through the shared publisher. No `build-index` spelling.
 preview by default. Each applies with `--apply --preview FILE --token TOK` after
 its ordinary arguments, which must match the saved operation. Working state only.
 Retire/restore explicitly select lifecycle allocation; repaired sources retain numbers.
-Reindex accepts bounded prior-index drift for navigation repair, not corrupt numbered
-metadata. Recovery exists only here: `recover --apply`, using the existing journal,
+Reindex accepts only the working preparation drift enumerated in
+[reindex](reindex.md), never staged drift or corrupt numbered metadata. Its preview
+pending describes captured pre-repair inputs; apply reports validated post-write state.
+Recovery exists only here: `recover --apply`, using the existing journal,
 not a preview token. No `repair` alias or second recovery authority.
 
 ## Cross-process examples (future interface)

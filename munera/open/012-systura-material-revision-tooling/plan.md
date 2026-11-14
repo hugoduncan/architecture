@@ -26,6 +26,8 @@ Read these together; each owns the indicated boundary, without duplicate schemas
   complete input manifest, common writer lock, journal and recovery.
 - [Authoring and conflicts](plan/authoring.md): new-definition exception, explicit
   classification/affirmation, pending allocations and material-conflict coverage.
+- [Reindex preparation](plan/reindex.md): working-only drift admission, prior-row
+  ownership, pre-repair pending projection and complete proposal validation.
 - [History](plan/history.md): retained provenance, catalog-level DAG adoption,
   numbered resolution versus exact selection, replacement-object handling.
 - [Snapshots](plan/snapshots.md): HEAD/index/working capture, file discovery,

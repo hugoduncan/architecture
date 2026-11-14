@@ -2,7 +2,8 @@
 
 The original 11 attributed plan-review follow-ups are resolved as planning changes in
 [plan.md](plan.md) and the checked P1 section of [steps.md](steps.md).
-The retained-read follow-up below is resolved; reindex preparation remains open.
+Both additional ambiguity follow-ups below are resolved in the checked P2 section of
+[steps.md](steps.md); their named subprocess cases remain future implementation work.
 Implementation S1–S7 remains unchecked; no runtime success is implied.
 
 - [Plan ambiguity review — 6 completed items](design-steps/plan-ambiguity.md)
@@ -25,7 +26,7 @@ combined file exceeded 1,000 words; this index preserves its entry path.
       subprocess cases; do not leave callers to interpret an empty pending array as
       either verified absence or context that was never inspected.
 
-- [ ] Define the bounded reindex preparation adapter and pending projection before
+- [x] Define the bounded reindex preparation adapter and pending projection before
       repair (plan/cli.md, plan/snapshots.md, plan/publication.md; S1/S5; R23/D28).
       Reindex explicitly accepts prior-index drift, while shared capture step 4
       requires independently valid committed/staged/working catalogs before

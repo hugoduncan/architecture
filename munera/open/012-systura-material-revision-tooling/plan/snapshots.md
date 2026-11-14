@@ -44,6 +44,10 @@ historical commits are handled separately in [history](history.md).
    pending metadata from exact definitions AND indexed metadata (including path,
    lifecycle, marker and pins). Union differing IDs from index↔H and working↔H.
    Derived relationship TSV drift does not itself create proposition pending status.
+   Preparation-only exceptions: [init-marker](authoring.md#bounded-new-definition-preparation)
+   and [reindex](reindex.md) validate HEAD/staged normally and validate the complete
+   working proposal before success. Reindex computes pre-repair pending through its
+   explicitly bounded definition/prior-row view, not a purported valid input catalog.
 5. After projection, repeat path discovery, absence/type/ancestor checks and read/hash
    EVERY captured working file again. Compare exact bytes, inventories and lstat data;
    size/mtime equality is not sufficient. Additions, deletions, ignored/unindexed new

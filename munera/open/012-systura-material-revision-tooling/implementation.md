@@ -27,3 +27,24 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
   uninspected-context mode or result-schema expansion was introduced.
 - Added planned subprocess cases for staged-only/unrelated edits, malformed current
   input and capture races. No runtime suite or CLI smoke was run; S1–S7 remain pending.
+
+## 2026-11-13 — Reindex plan follow-up
+
+- Reindex's exception is working-only: preserve raw prior rows for navigation and
+  capture, derive definition metadata separately, then strictly validate the repaired
+  proposal. Missing old paths are not missing IDs. Staged edits must already form a
+  complete valid catalog. The old maintenance fixtures must gain numbered markers;
+  their former unnumbered additions are not valid acceptance fixtures for this task.
+- Preview/apply match applies to operation/token/changed/diffs, not pending: repairing
+  stale rows can clear pending, while rewriting incoming definition links can add it.
+  Results/publication/snapshot contracts now make this distinction explicit.
+- Consistency review preserved reindex idempotence after an already coherent lifecycle
+  preparation: compare working lifecycle to prior working rows, not blindly to HEAD.
+  Only reindex's own repair moves must retain lifecycle. Derived TSV drift alone is
+  also not grounds for ordinary structural reads to fail; `check` tests equality.
+- Documentation checks passed: 13 plan/checklist/record Markdown files below 1,000
+  words, 55 local links resolve, both follow-ups checked, S1–S7 unchecked. Design,
+  acceptance-design and product-allocation remain byte-identical to `1785a6c`;
+  implementation.md retains its original prefix. `git diff --check` passed.
+  This is plan follow-up completion only: no tooling/tests/model/protocol/assessment
+  changes, runtime conformance, implementation review or knowledge extraction.

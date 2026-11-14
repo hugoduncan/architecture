@@ -82,7 +82,9 @@ Unknown IDs absent from all three states fail.
   `changed` is sorted root-relative paths; `diffs` maps each to unified UTF-8 diff
   (absent side uses `/dev/null`). Request schema is in [publication](publication.md).
 - Apply: `operation`, `token`, `changed`, `diffs`, `applied: true`; state working.
-  Recomputed output must match preview. No-op proposals return empty changes, still
+  Operation/token/changed/diffs must match preview; pending describes post-write state,
+  not preview's pre-write state (see [reindex](reindex.md) for repair-only differences).
+  No-op proposals return empty changes, still
   recheck inputs; never allocate again implicitly.
 - Recovery: `recovered` (sorted restored paths), `journal` (Git-path location);
   state recovery. Missing journal is an explicit error, not invented success.

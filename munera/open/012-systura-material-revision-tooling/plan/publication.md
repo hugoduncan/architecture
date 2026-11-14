@@ -88,6 +88,8 @@ objects still fail. Preview JSON stored outside scan scope is not an input until
    journal. Recapture all inputs, recompute operation/allocation/proposal and token;
    any difference is `stale-preview` (malformed current input is an explicit error).
 3. Validate complete proposed catalog/indexes/relationships before definition writes.
+   Reindex uses its [bounded working preparation](reindex.md) again, with strictly valid
+   HEAD/staged catalogs; its capture retains raw pre-repair indexes/bytes.
    Recheck inputs immediately before publication; preserve unrelated bytes.
 4. Publish via the existing Git-path `systura-maintenance.json` before/after journal:
    exclusive creation, flush/fsync, base64 bytes/null, atomic per-file replacement.

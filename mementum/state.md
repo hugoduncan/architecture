@@ -27,7 +27,8 @@ resolve all 11 attributed plan-review follow-ups; P1 is checked, implementation 
 remains unchecked. A subsequent ambiguity review added two follow-ups in
 [design-steps](../munera/open/012-systura-material-revision-tooling/design-steps.md):
 retained-read pending context is now frozen (required repository-wide current validation);
-reindex pre-repair validation/pending projection remains open.
+reindex working-only preparation and pre-/post-repair pending are also frozen.
+Both P2 follow-ups are checked; their real-Git cases remain planned, not executed.
 No tooling implementation or runtime conformance claim yet.
 No compatibility adapter, viewer, graph filtering/write-back, or live-issue
 reconciliation. Existing unresolved bases/assessment history are preserved.
