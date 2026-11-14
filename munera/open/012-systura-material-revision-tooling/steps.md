@@ -295,3 +295,13 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
       and relationship build's `publish.capture` → `capture.current_state`. Share one first-capture
       helper (navigation-aware) returning working snapshot + HEAD/index catalogs; parse only the
       proposed working catalog afterwards; delete `catalogs_for`.
+
+## R7 — Seventh implementation review follow-ups
+
+- [ ] `maintain.proposal` still re-parses inputs it already has, contrary to the R6 note
+      ("proposed bytes parsed once"): `plan` re-runs `parse(files)` on the working catalog
+      `first_capture` already validated; `validate_output` parses the proposed bytes and
+      `proposal` parses `after` again for diagnostics; `preparation(files)` is rebuilt in
+      the reindex branch, `plan` and `block_conflicts` (×2 per apply: fresh + recheck).
+      Pass the captured working catalog/preparation in and return the proposed catalog
+      from `plan`/`validate_output` so each byte set is parsed once.

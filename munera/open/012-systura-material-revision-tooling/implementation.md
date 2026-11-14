@@ -620,3 +620,7 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
   apply ['A','B']; fails on prior code). Test `snapshot` helper uses `publish.capture` directly.
 - Suite: `python3 -m unittest discover -s tests -p 'test_systura_*.py'` → 220 OK, 84s. Actual repo:
   reindex/build previews exit 0, pending [], changed [], 46 diagnostics; tree unchanged.
+
+## 2026-11-14 — Implementation review 7
+
+- Added 1 R7 step; suite 220 OK (84s) at `8cf5a00`.
