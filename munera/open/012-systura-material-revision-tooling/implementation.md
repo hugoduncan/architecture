@@ -338,4 +338,4 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
 - Reindex preview `pending` uses the proposed catalog (follow-up recorded in steps).
 - Docs: `systura/systura/navigation-maintenance.md` examples updated; its SHA-era
   "implementation boundary" prose is left for S7.
-- Evidence: maintain 36 OK; all 11 modules 176 tests OK (~50s, PYTHONPATH=..:. from tests/).
+- Evidence: maintain 34 OK; all 11 modules 176 tests OK (~50s, PYTHONPATH=..:. from tests/).
