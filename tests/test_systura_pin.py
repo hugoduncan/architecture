@@ -44,6 +44,16 @@ class RoundTripTests(Repository):
         self.assertEqual([], noop["changed"])
         self.assertEqual([], self.apply(saved, noop["token"])["changed"])
 
+    def test_pending_non_material_source_edit_is_pinned_as_reviewed(self):
+        edited = self.read(D1).replace("Text.", "Edited prose.")
+        self.assertNotEqual(edited, self.read(D1))
+        self.write(D1, edited)
+        result, saved = self.preview(*CLEAN)
+        self.assertEqual([D1], result["changed"])
+        self.apply(saved, result["token"])
+        self.assertEqual(edited.replace("[D2 — Store]", "[D2@1 — Store]"), self.read(D1))
+        self.assertIn("Revision: 1", self.read(D1))
+
     def test_source_edit_after_preview_is_stale(self):
         result, saved = self.preview(*CLEAN)
         self.write(D1, self.read(D1).replace("Text.", "Edited."))

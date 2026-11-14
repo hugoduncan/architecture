@@ -140,14 +140,6 @@ class MaintenanceTests(RecordsFixture):
         after = plan(snapshot(self.root), 'reindex')
         self.assertIn(b'N\texample\tNew', after['systura/requirements-index.tsv'])
 
-    def test_reindex_refuses_type_reassignment(self):
-        old = self.root / self.path('A')
-        new = self.root / 'systura/example/decisions/A-record.md'
-        new.parent.mkdir(parents=True)
-        old.rename(new)
-        with self.assertRaisesRegex(ValueError, 'entity/type'):
-            plan(snapshot(self.root), 'reindex')
-
     def test_new_destination_appearing_after_plan_is_not_overwritten(self):
         name = 'systura/example/requirements/A-new.md'
         response, saved = self.preview('change', 'A', '--path', name, '--non-material')
@@ -491,6 +483,11 @@ class MaintenanceTests(RecordsFixture):
         archived.mkdir()
         (self.root / self.path('U')).rename(archived / 'U-record.md')
         self.assert_reindex_rejected('working', 'use retire/restore')
+        (archived / 'U-record.md').rename(self.root / self.path('U'))
+        moved = self.root / 'systura/example/decisions/A-record.md'
+        moved.parent.mkdir(parents=True)
+        (self.root / self.path('A')).rename(moved)
+        self.assert_reindex_rejected('working', 'entity/type')
 
     def test_reindex_pending_projection(self):
         rows = self.root / 'systura/requirements-index.tsv'

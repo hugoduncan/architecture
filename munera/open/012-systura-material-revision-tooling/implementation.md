@@ -855,3 +855,16 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
 ## 2026-11-14 — Test review 10
 
 - Added 3 T10 steps; suite 219 OK (79s) at `2ad4b83`.
+
+## 2026-11-14 — T10 test review follow-ups
+
+- addressed 3 T10 review steps.
+- history `squash_retains_only_reachable_states`: after branch deletion, `resolve D1@1 --commit
+  <intermediate>` → `history-unavailable`/`not-retained`; R2@2 committed only on a deleted branch →
+  `revision-unavailable`.
+- maintain: `reindex_prior_ownership_rejected` adds an entity/type reassignment leg (CLI, `invalid-catalog`);
+  `plan`-driven `reindex_refuses_type_reassignment` deleted; `propose`'s unreachable `entity/type` and
+  "indexed definitions disappeared" guards removed (admission/strict parse cover them).
+- pin: new `pending_non_material_source_edit_is_pinned_as_reviewed` (edited D1 prose kept, `Revision: 1`,
+  `[D2@1 — Store]`); matrix R22 cites it.
+- Suite: `python3 -m unittest discover -s tests -p 'test_systura_*.py'` → 219 OK, 81s.

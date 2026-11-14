@@ -74,6 +74,17 @@ class NumberedResolutionTests(Fixture):
         self.repo.git("branch", "-q", "-D", "work")
         self.assertNotIn([intermediate], bodies())
         self.assertIn(squashed, sum(bodies(), []))
+        # The deleted branch held the only state of the draft: exact selection fails.
+        lost = self.error("resolve", "D1@1", "--commit", intermediate)
+        self.assertEqual(("history-unavailable", "not-retained"), (lost["code"], lost["detail"]["reason"]))
+        # A revision committed only on a deleted branch is unavailable.
+        self.repo.git("checkout", "-q", "-b", "abandoned")
+        self.repo.commit("revise", {**self.pinned("R1@1", note="Final."),
+                                    "R2": {"title": "Other", "revision": 2}})
+        self.repo.git("checkout", "-q", "main")
+        self.assertEqual(2, self.repo.cli("resolve", "R2@2")["occurrences"][0]["revision"])
+        self.repo.git("branch", "-q", "-D", "abandoned")
+        self.assertEqual("revision-unavailable", self.error("resolve", "R2@2")["code"])
 
     def test_cherry_pick_retains_number_in_same_group(self):
         self.repo.commit("base", self.pinned("R1"))

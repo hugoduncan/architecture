@@ -129,13 +129,9 @@ def propose(files, prior, operation, ident=None, title=None, path=None, revision
     else:
         modified = dict(files)
     current = catalog.reindex_definitions(catalog.Snapshot('working', modified))
-    if set(old_rows) - set(current):
-        raise ValueError('indexed definitions disappeared; restore or retire them, do not drop IDs')
     moves, titles = {}, {}
-    for key, (entity, kind, old_title, old_path, _) in old_rows.items():
+    for key, (_, _, old_title, old_path, _) in old_rows.items():
         new = current[key]
-        if (entity, kind) != (new.entity, new.type):
-            raise ValueError('entity/type changes require explicit semantic migration')
         if old_path != new.path:
             moves[old_path] = new.path
         if old_title != new.title:
