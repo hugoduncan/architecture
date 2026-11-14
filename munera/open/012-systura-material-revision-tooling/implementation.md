@@ -702,3 +702,15 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
 ## 2026-11-14 — Test review
 
 - Added 3 T1 steps.
+
+## 2026-11-14 — T1 test review follow-ups
+
+- addressed 3 T1 review steps.
+- Deleted spy test `test_proposal_parses_each_working_byte_set_once`.
+- Deleted production `systura_maintain.plan`; `test_systura_maintain.plan` is now a test
+  helper composing production `parse` → `preparation` → `propose` (`proposal` order), so
+  no-revision marker cases still fail in the strict parse.
+- `adopted_repository_parses_without_writes`: asserts `systura/` working bytes + index
+  entries unchanged; diagnostics are exactly the `incomplete-pin` set of unpinned
+  reviewable edges (no count thresholds); skips on `CatalogError` (invalid uncommitted edits).
+- Suite: `python3 -m unittest discover -s tests -p 'test_systura_*.py'` → 222 OK, 83s.

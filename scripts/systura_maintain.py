@@ -88,14 +88,6 @@ def lifecycle_revision(ident, catalogs, retained_numbers):
     return max(set(retained_numbers) | {records['head'].revision}) + 1
 
 
-def plan(files, operation, ident=None, title=None, path=None, revision=None):
-    """Pure proposal over unvalidated FILES -> proposed bytes. REVISION (retire/restore
-    only) is the allocated marker."""
-    if operation != 'reindex':
-        parse(files)
-    return propose(files, preparation(files), operation, ident, title, path, revision)[0]
-
-
 def propose(files, prior, operation, ident=None, title=None, path=None, revision=None):
     """-> (proposed bytes, proposed catalog). FILES are already validated as a strict
     working catalog unless OPERATION is reindex; PRIOR is their preparation view."""

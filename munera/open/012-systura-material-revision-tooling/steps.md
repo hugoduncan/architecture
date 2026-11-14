@@ -353,15 +353,15 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
 
 ## T1 — Test review follow-ups
 
-- [ ] `test_systura_maintain.test_proposal_parses_each_working_byte_set_once` monkeypatches
+- [x] `test_systura_maintain.test_proposal_parses_each_working_byte_set_once` monkeypatches
       `catalog.parse_catalog`/`prepare_reindex` (spies) and asserts parse counts (2/2/1): it
       mocks production behaviour and pins an internal structure, not observable behaviour.
       Delete it (R7's refactor stands on its own; no contract states parse counts).
-- [ ] `systura_maintain.plan` is production code called only by tests (~20 calls in
+- [x] `systura_maintain.plan` is production code called only by tests (~20 calls in
       `test_systura_maintain.py`; R7 note: "thin pure wrapper … for unit tests"). Delete it and
       drive those cases through the production path (`parse` + `preparation` + `propose`, or
       the token CLI as in R1's port); keep the no-revision marker cases explicit.
-- [ ] `test_systura_catalog.ActualRepositoryTests.test_adopted_repository_parses_without_writes`
+- [x] `test_systura_catalog.ActualRepositoryTests.test_adopted_repository_parses_without_writes`
       asserts no nonmutation despite its name (cited for "read unchanged" in acceptance-matrix
       R19), and `assertGreaterEqual(len(parsed.diagnostics), 22)` fails once authors legitimately
       pin outstanding edges (design: no permanent magic totals). Assert byte/index nonmutation,

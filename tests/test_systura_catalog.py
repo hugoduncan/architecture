@@ -421,10 +421,28 @@ class GitCliTests(unittest.TestCase):
 class ActualRepositoryTests(unittest.TestCase):
     def test_adopted_repository_parses_without_writes(self):
         root = SCRIPT.parents[1]
-        parsed = catalog.parse_catalog(catalog.working_snapshot(root))
-        pinned = [e for e in parsed.edges if e.pin is not None]
-        self.assertGreaterEqual(len(pinned), 90)
-        self.assertGreaterEqual(len(parsed.diagnostics), 22)
+
+        def state():
+            """Working bytes and index entries of the Systura model."""
+            git = lambda *args: subprocess.run(["git", *args], cwd=root, capture_output=True,
+                                               check=True).stdout
+            files = {p: (root / p).read_bytes() for p in
+                     git("ls-files", "-co", "--exclude-standard", "--", "systura").decode().splitlines()
+                     if (root / p).is_file()}
+            return files, git("ls-files", "-s", "--", "systura")
+
+        before = state()
+        try:
+            parsed = catalog.parse_catalog(catalog.working_snapshot(root))
+        except catalog.CatalogError:
+            self.skipTest("actual repository has invalid uncommitted Systura edits")
+        self.assertEqual(before, state())
+        self.assertTrue(parsed.records)
+        outstanding = {(e.source, e.kind, e.target) for e in parsed.edges
+                       if e.reviewable and e.pin is None}
+        self.assertTrue(all(e.pin is None or e.reviewable for e in parsed.edges))
+        self.assertTrue(all(d["code"] == "incomplete-pin" for d in parsed.diagnostics))
+        self.assertEqual(outstanding, {(d["source"], d["kind"], d["target"]) for d in parsed.diagnostics})
 
 
 class DiagnosticOrderTests(unittest.TestCase):

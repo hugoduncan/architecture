@@ -7,7 +7,7 @@ import unittest
 
 from test_systura_review import GitFixture
 from scripts import systura_catalog as catalog
-from scripts.systura_maintain import plan, recover, parse
+from scripts.systura_maintain import parse, preparation, propose, recover
 from scripts.systura_publish import capture, journal_path, encode, writer_lock
 from scripts.systura_navigation import rewrite
 
@@ -19,6 +19,14 @@ def snapshot(root):
     root, head = catalog.repository(root)
     navigation = catalog.markdown_paths(root)
     return capture(root, head, navigation=navigation)[1].files
+
+
+def plan(files, operation, ident=None, title=None, path=None, revision=None):
+    """Proposed bytes via maintenance's production steps (`proposal` order): strict
+    working parse (not for reindex), preparation view, then `propose`."""
+    if operation != 'reindex':
+        parse(files)
+    return propose(files, preparation(files), operation, ident, title, path, revision)[0]
 
 
 class MaintenanceTests(GitFixture):
@@ -365,36 +373,6 @@ class MaintenanceTests(GitFixture):
                 self.assertEqual(['A', 'B'], json.loads(result.stdout)['pending'])
                 self.git('reset', '-q', '--hard')
                 self.git('clean', '-qfd')
-
-    def test_proposal_parses_each_working_byte_set_once(self):
-        from scripts import systura_maintain as maintain
-        self.commit_records()
-        root, head = catalog.repository(self.root)
-        parsed, prepared = [], []
-        originals = catalog.parse_catalog, catalog.prepare_reindex
-
-        def parse_catalog(snapshot, *rest, **options):
-            if snapshot.state == 'working':
-                parsed.append(tuple(sorted(snapshot.files.items())))
-            return originals[0](snapshot, *rest, **options)
-
-        def prepare_reindex(snapshot):
-            prepared.append(tuple(sorted(snapshot.files.items())))
-            return originals[1](snapshot)
-
-        catalog.parse_catalog, catalog.prepare_reindex = parse_catalog, prepare_reindex
-        try:
-            for name, arguments in (('change', {'id': 'A', 'title': 'New', 'non-material': True}),
-                                    ('retire', {'id': 'A'}), ('reindex', {'non-material': True})):
-                with self.subTest(operation=name):
-                    parsed.clear()
-                    prepared.clear()
-                    maintain.proposal(root, head, {'name': name, 'arguments': arguments, 'conflicts': []})
-                    self.assertEqual(len(parsed), len(set(parsed)))
-                    self.assertEqual(2 if name != 'reindex' else 1, len(parsed))
-                    self.assertEqual(1, len(prepared))
-        finally:
-            catalog.parse_catalog, catalog.prepare_reindex = originals
 
     def test_apply_refuses_changed_inputs_arguments_and_token(self):
         response, saved = self.preview('change', 'A', '--title', 'New', '--non-material')
