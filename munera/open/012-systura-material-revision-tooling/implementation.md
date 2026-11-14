@@ -122,3 +122,5 @@
   Existing maintenance tests explicitly repair manual title/path drift and add
   unindexed definitions; preserve that intent with numbered fixtures. The prior
   11 findings remain resolved; these two are additional boundary cases.
+
+- Inconsistency-review (5e72d67): no feedback.
