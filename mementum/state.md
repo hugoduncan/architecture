@@ -32,8 +32,9 @@ requirements CLI-R1–CLI-R7, separate from protocol and task-012 records.
 Current tools cannot generate requirement meaning or parse existing pins. Isolated
 index generation/checks succeeded for the initial goals; no tool code changed.
 See [observations](../systura/systura-cli/tooling-observations.md) for evidence limits.
-D31 adds unpinned child-to-parent Refines edges; protocol/model updated, Python
-support pending. Task-012 reconciliation remains separate.
+D31 adds unpinned child-to-parent Refines edges; protocol/model committed, Python
+support pending. CLI-R8–CLI-R15 are a small pending refinement set, not complete
+coverage. Task-012 reconciliation remains separate.
 
 ## KAOS view and authoritative model
 

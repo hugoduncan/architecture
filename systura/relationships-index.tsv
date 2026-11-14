@@ -1,3 +1,9 @@
+CLI-R10	refines	CLI-R3
+CLI-R11	refines	CLI-R4
+CLI-R12	refines	CLI-R4
+CLI-R13	refines	CLI-R5
+CLI-R14	refines	CLI-R6
+CLI-R15	refines	CLI-R7
 CLI-R2	related-to	CLI-R1
 CLI-R3	related-to	CLI-R1
 CLI-R4	related-to	CLI-R1
@@ -6,6 +12,8 @@ CLI-R6	related-to	CLI-R1
 CLI-R7	related-to	CLI-R1
 CLI-R7	related-to	CLI-R2
 CLI-R7	related-to	CLI-R6
+CLI-R8	refines	CLI-R2
+CLI-R9	refines	CLI-R2
 D1	addresses	R1
 D1	affects	Q1
 D1	affects	Q2

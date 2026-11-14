@@ -46,9 +46,8 @@ identity and lifecycle rules, and
 [D23](systura/decisions/D23-require-proposition-fields-and-revision-metadata.md)
 selects required fields with revision metadata. See the [glossary](systura/glossary.md).
 
-This describes recorded development information, not guaranteed capture of every
-concern, semantic relevance, or consistent decisions across sessions. Assessment
-methods are defined; benefits remain unmeasured unless evidence states otherwise.
+Recorded propositions do not guarantee completeness or consistency. Benefits remain
+unmeasured unless evidence states otherwise.
 
 ## Material revisions and local review — protocol specified, tools pending
 
@@ -148,9 +147,7 @@ without a target-number mismatch.
 
 ## Earlier evaluation evidence
 
-The [evaluation](systura/evolution-evaluation.md) compares the earlier identity rules,
-new IDs, revision-aware documents, and graph authority. The
-[prototype results](systura/revision-prototype.md) compare document and graph forms.
-[D10](systura/decisions/D10-maintain-document-authority.md) retains document authority
-with derived graphs and navigation. These historical experiments do not establish
-production support for D21/D22 or adopt their experimental ledger/snapshot mechanism.
+[Evaluation](systura/evolution-evaluation.md) and
+[prototype results](systura/revision-prototype.md) compare earlier identity and authority
+choices. D10 retains document authority. These experiments neither demonstrate current
+pin-tool support nor adopt the prototype ledger/snapshot mechanism.

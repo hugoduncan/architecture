@@ -7,7 +7,7 @@ help people and agents accomplish, independently of a particular implementation 
 It is separate from the Systura protocol's general requirements and the task-012
 implementation model. No task records are moved, superseded, or silently reallocated.
 
-This first pass contains candidate high-level requirements only. It does not select
+This model contains candidate high-level goals and a small first refinement set. It does not select
 an executable layout, command spelling, storage architecture, library, or test framework.
 Implementation observations are sources of possible needs, not automatic requirements.
 The protocol's material-revision/pinned-link rules constrain intended behavior; current
@@ -28,6 +28,22 @@ CLI-R2–R7 have Related to links to CLI-R1 for discovery only. These links do n
 assert formal refinement, validity dependence, or requirement satisfaction. No
 review pins are invented between pending requirements.
 
+## First lower-level refinements
+
+| Parent | Child obligations |
+|---|---|
+| CLI-R2 | [CLI-R8 — Retrieve Selected Propositions and Their Neighbors](requirements/CLI-R8-retrieve-selected-propositions-and-their-neighbors.md), [CLI-R9 — Retrieve Revision History Without Guessing Exact Content](requirements/CLI-R9-retrieve-revision-history-without-guessing-exact-content.md) |
+| CLI-R3 | [CLI-R10 — Validate Records and Rebuild Derived Indexes](requirements/CLI-R10-validate-records-and-rebuild-derived-indexes.md) |
+| CLI-R4 | [CLI-R11 — Apply Explicit Changes Against Reviewed Inputs](requirements/CLI-R11-apply-explicit-changes-against-reviewed-inputs.md), [CLI-R12 — Maintain Navigation Without Changing Relationship Bases](requirements/CLI-R12-maintain-navigation-without-changing-relationship-bases.md) |
+| CLI-R5 | [CLI-R13 — Report and Reconcile Direct Relationship Bases](requirements/CLI-R13-report-and-reconcile-direct-relationship-bases.md) |
+| CLI-R6 | [CLI-R14 — Document and Distinguish Operation Results](requirements/CLI-R14-document-and-distinguish-operation-results.md) |
+| CLI-R7 | [CLI-R15 — Export a Coherent Node and Edge Dataset](requirements/CLI-R15-export-a-coherent-node-and-edge-dataset.md) |
+
+Refines points from each child to its broader parent. These are partial contributions,
+not a complete decomposition or proof of parent satisfaction. CLI-R1 remains the overall
+outcome, connected to the goal set by the existing Related to links. No new implementation
+decisions, task reallocations, or review pins are introduced.
+
 ## Evidence and next refinement
 
 [Tooling observations](tooling-observations.md) distinguish inspected commands/source,
@@ -35,7 +51,7 @@ failed whole-repository validation, and successful isolated structural generatio
 The current CLI cannot generate requirement meaning; these obligations were authored
 from the user intent and inspection. Existing maintenance tooling derives their indexes.
 
-Next review the product goal boundaries with the user, then refine concrete operation
-requirements and select CLI implementation decisions. Compare task 012's allocations
+Next review these goal/refinement boundaries with the user before further elaboration
+or selecting CLI implementation decisions. Compare task 012's allocations
 against the accepted product model explicitly rather than silently treating task choices
 as the permanent product architecture. No such reconciliation is performed in this pass.
