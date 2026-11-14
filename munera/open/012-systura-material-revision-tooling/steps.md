@@ -94,11 +94,14 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
 
 ## S4 — Guarded authoring/publication + interface break (R22/R24)
 
-- [ ] Extend/extract the existing maintenance publisher, one lock/journal; implement
+- [x] Extend/extract the existing maintenance publisher, one lock/journal; implement
       complete request/manifest/token round trip and revalidation before every write.
+      `scripts/systura_publish.py`; maintain's legacy apply/recover delegate to it.
 - [ ] Implement known-conflict schema/coverage; explicit pin affirmation/source
       classification; material/non-material/prepared revision and bounded init flows.
-- [ ] Route relationship build through same publisher; preserve guarded recovery.
+- [x] Route relationship build through same publisher; preserve guarded recovery.
+- [ ] Follow-up (S5): maintenance change/retire/restore/reindex adopt `publish.apply`
+      tokens + JSON envelope (still legacy argparse/stderr and snapshot-equality recheck).
 - [ ] Remove live event operations/imports and unused assessment runtime without
       reading/writing historical JSON; reject obsolete CLI paths, no SHA fallback.
 - [ ] Add `tests/test_systura_authoring.py`: named publication/authoring/CLI cases,

@@ -1,0 +1,403 @@
+"""Shared Systura preview/apply publisher (Python 3.10+, task 012 S4, D28).
+
+One caller-carried, stateless round trip (plan/publication.md):
+
+  preview -> {request, token, changed, diffs}; stores nothing, writes nothing
+  apply   -> validate saved response + token, lock, refuse journal, recapture,
+             recompute request, compare, journal, write, verify, drop journal
+
+Every writer (relationship build, maintenance, authoring) uses the same
+nonblocking `systura-maintenance.lock` and `systura-maintenance.json` journal.
+"""
+
+from contextlib import contextmanager
+import base64
+import difflib
+import fcntl
+import hashlib
+import json
+import os
+from pathlib import Path, PurePosixPath
+import stat
+import subprocess
+import tempfile
+
+try:
+    from . import systura_catalog as catalog
+except ImportError:
+    import systura_catalog as catalog
+
+CatalogError = catalog.CatalogError
+OPERATIONS = ("preview-pin", "preview-revision", "preview-init-marker", "build",
+              "change", "retire", "restore", "reindex")
+MANIFEST_KEYS = ("head", "refs", "history_configuration", "index", "files",
+                 "directories", "path_sets", "allocations", "conflicts")
+
+
+def error(code, message, **detail):
+    return CatalogError(code, message, **detail)
+
+
+# ---------------------------------------------------------------- canonical JSON
+
+def _reject_float(value):
+    raise ValueError(f"non-integer number {value!r}")
+
+
+def _unique(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError(f"duplicate JSON key {key!r}")
+        result[key] = value
+    return result
+
+
+def strict_load(data):
+    """Parse JSON allowing only objects/arrays/strings/integers/booleans/null."""
+    return json.loads(data, object_pairs_hook=_unique, parse_float=_reject_float,
+                      parse_constant=_reject_float)
+
+
+def canonical(value):
+    return json.dumps(value, sort_keys=True, separators=(",", ":"),
+                      ensure_ascii=False, allow_nan=False).encode("utf-8")
+
+
+def token(request):
+    return hashlib.sha256(canonical(request)).hexdigest()
+
+
+def sha256(data):
+    return None if data is None else hashlib.sha256(data).hexdigest()
+
+
+# ---------------------------------------------------------------- capture
+
+def _git(root, *args):
+    return catalog.git(root, "--no-replace-objects", *args)
+
+
+def git_path(root, name):
+    value = Path(_git(root, "rev-parse", "--git-path", name).decode().strip())
+    return value if value.is_absolute() else Path(root) / value
+
+
+def _head(root, head):
+    result = subprocess.run(["git", "symbolic-ref", "-q", "HEAD"], cwd=root, capture_output=True,
+                            env={**os.environ, "GIT_OPTIONAL_LOCKS": "0"})
+    return {"oid": head, "symbolic": result.stdout.decode().strip() or None}
+
+
+def _refs(root):
+    output = _git(root, "for-each-ref", "--format=%(refname)%00%(objectname)").decode("utf-8")
+    refs = (line.split("\0") for line in output.splitlines())
+    return [{"name": name, "oid": oid} for name, oid in sorted(refs)
+            if not name.startswith("refs/replace/")]
+
+
+def _history_configuration(root):
+    shallow = _git(root, "rev-parse", "--is-shallow-repository").decode().strip() == "true"
+    grafts = git_path(root, "info/grafts")
+    return {"shallow": shallow, "grafts_sha256": sha256(grafts.read_bytes()) if grafts.is_file() else None}
+
+
+def _index(root):
+    raw = git_path(root, "index")
+    storage = [raw] + sorted(raw.parent.glob("sharedindex.*"))
+    entries = []
+    for item in _git(root, "ls-files", "-s", "-z").split(b"\0"):
+        if item:
+            meta, path = item.decode("utf-8").split("\t", 1)
+            mode, oid, stage = meta.split()
+            if stage != "0":
+                raise error("invalid-catalog", f"{path}: unmerged index entry", location=path, input_state="index")
+            entries.append({"path": path, "mode": mode, "oid": oid, "stage": int(stage)})
+    return {"storage": [{"path": str(p), "sha256": sha256(p.read_bytes()) if p.is_file() else None}
+                        for p in storage],
+            "entries": sorted(entries, key=lambda e: e["path"])}
+
+
+def _stat(info):
+    return {"device": info.st_dev, "inode": info.st_ino, "size": info.st_size,
+            "mtime_ns": info.st_mtime_ns, "ctime_ns": info.st_ctime_ns}
+
+
+def _file(root, path):
+    """Exact bytes between two identical lstat observations, or absence."""
+    full = Path(root) / path
+    try:
+        before = os.lstat(full)
+    except FileNotFoundError:
+        return {"path": path, "kind": "absent", "mode": None, "sha256": None, "stat": None}, None
+    if not stat.S_ISREG(before.st_mode):
+        raise error("invalid-catalog", f"{path}: not a regular file", location=path, input_state="working")
+    data = full.read_bytes()
+    if _stat(os.lstat(full)) != _stat(before):
+        raise error("capture-race", f"{path}: changed while being read", location=path)
+    entry = {"path": path, "kind": "file", "mode": stat.S_IMODE(before.st_mode),
+             "sha256": sha256(data), "stat": _stat(before)}
+    return entry, data
+
+
+def capture(root, head, writes=(), navigation=(), allocations=(), conflicts=()):
+    """Return (manifest, working Snapshot) binding every read and intended write.
+
+    The returned snapshot holds exactly the bytes hashed into the manifest.
+    """
+    root = Path(root)
+    discovered = catalog.working_snapshot(root)
+    if discovered.symlinks:
+        path = sorted(discovered.symlinks)[0]
+        raise error("invalid-catalog", f"{path}: symlinked definition or index",
+                    location=path, input_state="working")
+    model = set(discovered.files) | set(catalog.INDEXES) | {catalog.RELATIONSHIP_INDEX} | set(writes)
+    files, data = [], {}
+    for path in sorted(model | set(navigation)):
+        entry, content = _file(root, path)
+        files.append(entry)
+        if content is not None:
+            data[path] = content
+    for path, content in discovered.files.items():
+        if data.get(path) != content:
+            raise error("capture-race", f"{path}: changed during capture", location=path)
+    directories = {}
+    absent = sorted(e["path"] for e in files if e["kind"] == "absent")
+    for entry in files:
+        for parent in PurePosixPath(entry["path"]).parents:
+            full = root / parent
+            if str(parent) == "." or str(parent) in directories or not full.exists():
+                continue
+            info = os.lstat(full)
+            if stat.S_ISLNK(info.st_mode):
+                raise error("invalid-catalog", f"{parent}: symlinked directory", location=str(parent),
+                            input_state="working")
+            directories[str(parent)] = {"path": str(parent), "device": info.st_dev,
+                                        "inode": info.st_ino, "mode": stat.S_IMODE(info.st_mode)}
+    captured_conflicts = []
+    for path in sorted(conflicts):
+        content = Path(path).read_bytes()
+        try:
+            document = strict_load(content)
+        except ValueError as problem:
+            raise error("invalid-conflict", f"{path}: {problem}", location=path) from None
+        captured_conflicts.append({"path": path, "sha256": sha256(content), "document": document})
+    manifest = {
+        "head": _head(root, head),
+        "refs": _refs(root),
+        "history_configuration": _history_configuration(root),
+        "index": _index(root),
+        "files": files,
+        "directories": [directories[k] for k in sorted(directories)],
+        "path_sets": {"model": sorted(model - set(absent)), "navigation": sorted(navigation),
+                      "absent": absent},
+        "allocations": sorted(allocations, key=lambda a: a["id"]),
+        "conflicts": captured_conflicts,
+    }
+    return manifest, catalog.Snapshot("working", data)
+
+
+# ---------------------------------------------------------------- request/preview
+
+def proposal(before, after):
+    """Sorted changed-path digests between two path->bytes maps."""
+    changed = sorted(p for p in before.keys() | after.keys() if before.get(p) != after.get(p))
+    return [{"path": p, "before": sha256(before.get(p)), "after": sha256(after.get(p))} for p in changed]
+
+
+def request(root, operation, manifest, before, after):
+    return {"version": 1, "repository": str(root), "operation": operation,
+            "capture": manifest, "proposal": proposal(before, after)}
+
+
+def diffs(before, after):
+    def lines(path, data):
+        return [] if data is None else data.decode("utf-8").splitlines(keepends=True)
+    result = {}
+    for item in proposal(before, after):
+        path = item["path"]
+        result[path] = "".join(difflib.unified_diff(
+            lines(path, before.get(path)), lines(path, after.get(path)),
+            fromfile="/dev/null" if item["before"] is None else path,
+            tofile="/dev/null" if item["after"] is None else path))
+    return result
+
+
+def presentation(req, before, after, applied):
+    return {"operation": req["operation"], "request": req, "token": token(req),
+            "changed": [item["path"] for item in req["proposal"]],
+            "diffs": diffs(before, after), "applied": applied}
+
+
+def load_preview(path, supplied):
+    """Validate a saved preview response; return its request."""
+    try:
+        saved = strict_load(Path(path).read_bytes())
+    except (OSError, ValueError, UnicodeDecodeError) as problem:
+        raise error("usage", f"{path}: unreadable preview response: {problem}") from None
+    req = saved.get("request") if isinstance(saved, dict) else None
+    if (not isinstance(req, dict) or set(req) != {"version", "repository", "operation", "capture", "proposal"}
+            or req["version"] != 1 or not isinstance(req["operation"], dict)
+            or set(req["operation"]) != {"name", "arguments", "conflicts"}
+            or req["operation"]["name"] not in OPERATIONS
+            or not isinstance(req["capture"], dict) or set(req["capture"]) != set(MANIFEST_KEYS)):
+        raise error("usage", f"{path}: malformed preview request")
+    if saved.get("token") != supplied or token(req) != supplied:
+        raise error("stale-preview", "token does not match the saved preview request", reason="token")
+    return req
+
+
+# ---------------------------------------------------------------- lock/journal/publication
+
+def journal_path(root):
+    return git_path(root, "systura-maintenance.json")
+
+
+@contextmanager
+def writer_lock(root):
+    """Nonblocking OS lock serializing every writer and recovery."""
+    lock = journal_path(root).with_suffix(".lock")
+    with lock.open("a") as stream:
+        try:
+            fcntl.flock(stream.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            raise error("writer-busy", "maintenance writer/recovery is still active") from None
+        try:
+            yield
+        finally:
+            fcntl.flock(stream.fileno(), fcntl.LOCK_UN)
+
+
+def refuse_journal(root):
+    if journal_path(root).exists():
+        raise error("recovery-required", "unfinished maintenance journal; inspect and recover first",
+                    location=str(journal_path(root)))
+
+
+def atomic_write(path, data):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    mode = path.stat().st_mode & 0o777 if path.exists() else 0o644
+    temporary = None
+    try:
+        with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as stream:
+            temporary = Path(stream.name)
+            stream.write(data)
+            stream.flush()
+            os.fsync(stream.fileno())
+        os.chmod(temporary, mode)
+        os.replace(temporary, path)
+    finally:
+        if temporary:
+            temporary.unlink(missing_ok=True)
+
+
+def encode(data):
+    return None if data is None else base64.b64encode(data).decode()
+
+
+def decode(data):
+    return None if data is None else base64.b64decode(data, validate=True)
+
+
+def safe_path(root, name):
+    pure = PurePosixPath(name)
+    path = Path(root) / name
+    if (pure.is_absolute() or ".." in pure.parts or ".git" in pure.parts or not catalog_writable(name)
+            or path.is_symlink() or not path.resolve().is_relative_to(Path(root).resolve())):
+        raise error("unsafe-recovery", f"{name}: unsafe publication path", location=name)
+    return path
+
+
+def catalog_writable(name):
+    return name.endswith(".md") or name in catalog.INDEXES or name == catalog.RELATIONSHIP_INDEX
+
+
+def publish(root, before, after, recheck=lambda: None):
+    """Journal and write changed paths; caller holds `writer_lock`.
+
+    `recheck` runs after exclusive journal creation, immediately before writes;
+    if it raises, the journal is removed and nothing is written.
+    """
+    root = Path(root)
+    journal = journal_path(root)
+    changed = sorted(p for p in before.keys() | after.keys() if before.get(p) != after.get(p))
+    payload = {p: {"before": encode(before.get(p)), "after": encode(after.get(p))} for p in changed}
+    if not changed:
+        recheck()
+        return changed
+    with journal.open("x", encoding="utf-8") as stream:
+        json.dump(payload, stream, sort_keys=True)
+        stream.flush()
+        os.fsync(stream.fileno())
+    try:
+        recheck()
+        paths = {p: safe_path(root, p) for p in changed}
+    except BaseException:
+        journal.unlink()
+        raise
+    for name in changed:
+        data = after.get(name)
+        if data is None:
+            paths[name].unlink(missing_ok=True)
+        else:
+            atomic_write(paths[name], data)
+    for name in changed:
+        actual = paths[name].read_bytes() if paths[name].exists() else None
+        if actual != after.get(name):
+            raise error("capture-race", f"{name}: published bytes differ; journal retained", location=name)
+    journal.unlink()
+    return changed
+
+
+def recover(root):
+    """Roll back journaled paths when each holds its before or after bytes."""
+    root = Path(root)
+    journal = journal_path(root)
+    with writer_lock(root):
+        if not journal.exists():
+            raise error("unsafe-recovery", "no maintenance journal to recover", reason="no-journal")
+        try:
+            payload = strict_load(journal.read_bytes())
+            states = {name: (decode(s["before"]), decode(s["after"])) for name, s in payload.items()}
+        except (ValueError, KeyError, TypeError, AttributeError) as problem:
+            raise error("unsafe-recovery", f"malformed maintenance journal: {problem}") from None
+        paths = {name: safe_path(root, name) for name in states}
+        for name, (old, new) in states.items():
+            actual = paths[name].read_bytes() if paths[name].exists() else None
+            if actual not in (old, new):
+                raise error("unsafe-recovery", f"{name}: later edits prevent automatic rollback",
+                            location=name, reason="later-edit")
+        for name, (old, _) in states.items():
+            if old is None:
+                paths[name].unlink(missing_ok=True)
+            else:
+                atomic_write(paths[name], old)
+        journal.unlink()
+        return sorted(states)
+
+
+# ---------------------------------------------------------------- round trip
+
+def apply(root, preview_path, supplied, operation, compute):
+    """Apply a saved preview. `compute()` -> (request, before, after) from fresh inputs.
+
+    `operation` is the {name, arguments, conflicts} object recomputed from this
+    invocation's arguments; it must equal the saved one.
+    """
+    saved = load_preview(preview_path, supplied)
+    if saved["repository"] != str(root):
+        raise error("stale-preview", "preview belongs to a different repository", reason="repository")
+    if saved["operation"] != operation:
+        raise error("stale-preview", "operation arguments differ from the saved preview", reason="operation")
+    with writer_lock(root):
+        refuse_journal(root)
+        fresh, before, after = compute()
+        if fresh != saved:
+            raise error("stale-preview", "captured inputs or proposal changed since preview", reason="inputs")
+
+        def recheck():
+            if compute()[0] != saved:
+                raise error("stale-preview", "inputs changed immediately before publication", reason="inputs")
+
+        publish(root, before, after, recheck)
+    return fresh, before, after

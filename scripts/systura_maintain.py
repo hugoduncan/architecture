@@ -2,9 +2,6 @@
 """Preview-first Systura navigation/index maintenance with recoverable apply."""
 
 import argparse
-import base64
-from contextlib import contextmanager
-import fcntl
 import difflib
 import json
 import os
@@ -12,13 +9,14 @@ from pathlib import Path, PurePosixPath
 import re
 import subprocess
 import sys
-import tempfile
 
 try:
     from . import systura_relationships as relationships
     from .systura_versions import parse_catalog, dependencies, INDEXES, KINDS
     from .systura_navigation import rewrite
+    from . import systura_publish as publish
 except ImportError:
+    import systura_publish as publish
     import systura_relationships as relationships
     from systura_versions import parse_catalog, dependencies, INDEXES, KINDS
     from systura_navigation import rewrite
@@ -186,109 +184,31 @@ def plan(files, operation, ident=None, title=None, path=None):
     return validate_output(index_files(modified))
 
 
-def atomic_write(path, data):
-    path.parent.mkdir(parents=True, exist_ok=True)
-    mode = path.stat().st_mode & 0o777 if path.exists() else 0o644
-    temporary = None
-    try:
-        with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as stream:
-            temporary = Path(stream.name)
-            stream.write(data)
-            stream.flush()
-            os.fsync(stream.fileno())
-        os.chmod(temporary, mode)
-        os.replace(temporary, path)
-    finally:
-        if temporary:
-            temporary.unlink(missing_ok=True)
-
-
-def journal_path(root):
-    value = Path(git(root, 'rev-parse', '--git-path', 'systura-maintenance.json').strip())
-    return value if value.is_absolute() else root / value
-
-
-def encode(data):
-    return None if data is None else base64.b64encode(data).decode()
-
-
-def decode(data):
-    return None if data is None else base64.b64decode(data, validate=True)
-
-
-def _apply(root, before, after):
-    root = Path(root).resolve()
-    journal = journal_path(root)
-    changed = sorted(name for name in before.keys() | after.keys() if before.get(name) != after.get(name))
-    payload = {name: {'before': encode(before.get(name)), 'after': encode(after.get(name))} for name in changed}
-    # Exclusive journal creation is the cooperating-writer lock and recovery record.
-    with journal.open('x', encoding='utf-8') as stream:
-        json.dump(payload, stream, sort_keys=True)
-        stream.flush()
-        os.fsync(stream.fileno())
-    if snapshot(root) != before or any((root / name).exists() for name in changed if name not in before):
-        journal.unlink()
-        raise ValueError('worktree changed since preview computation; retry')
-    for name in changed:
-        destination = root / name
-        if destination.is_symlink() or not destination.resolve().is_relative_to(root):
-            raise ValueError('unsafe path appeared during apply; journal retained')
-        data = after.get(name)
-        if data is None:
-            destination.unlink(missing_ok=True)
-        else:
-            atomic_write(destination, data)
-    journal.unlink()
-    return changed
-
-
-def _recover(root):
-    root = Path(root).resolve()
-    journal = journal_path(root)
-    payload = json.loads(journal.read_text())
-    for name, states in payload.items():
-        path = root / name
-        if (PurePosixPath(name).is_absolute() or '..' in PurePosixPath(name).parts
-                or '.git' in PurePosixPath(name).parts
-                or not (name.endswith('.md') or name in INDEXES or name == 'systura/relationships-index.tsv')
-                or path.is_symlink() or not path.resolve().is_relative_to(root)):
-            raise ValueError('unsafe journal path')
-        actual = path.read_bytes() if path.exists() else None
-        if actual not in (decode(states['before']), decode(states['after'])):
-            raise ValueError(f'{name}: later edits prevent automatic rollback')
-    for name, states in payload.items():
-        data = decode(states['before'])
-        if data is None:
-            (root / name).unlink(missing_ok=True)
-        else:
-            atomic_write(root / name, data)
-    journal.unlink()
-    return sorted(payload)
-
-
-@contextmanager
-def transaction_lock(root):
-    """OS lock serializes apply/recover; released on process exit, unlike journal."""
-    lock = journal_path(root).with_suffix('.lock')
-    with lock.open('a') as stream:
-        try:
-            fcntl.flock(stream.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
-        except BlockingIOError:
-            raise ValueError('maintenance writer/recovery is still active') from None
-        try:
-            yield
-        finally:
-            fcntl.flock(stream.fileno(), fcntl.LOCK_UN)
+journal_path = publish.journal_path
+atomic_write = publish.atomic_write
+encode = publish.encode
+decode = publish.decode
 
 
 def apply(root, before, after):
-    with transaction_lock(root):
-        return _apply(root, before, after)
+    """Legacy maintenance apply over the shared lock/journal (S5 adopts tokens)."""
+    root = Path(root).resolve()
+
+    def recheck():
+        changed = [n for n in before.keys() | after.keys() if before.get(n) != after.get(n)]
+        if snapshot(root) != before or any((root / n).exists() for n in changed if n not in before):
+            raise ValueError('worktree changed since preview computation; retry')
+
+    with publish.writer_lock(root):
+        publish.refuse_journal(root)
+        return publish.publish(root, before, after, recheck)
 
 
 def recover(root):
-    with transaction_lock(root):
-        return _recover(root)
+    return publish.recover(Path(root).resolve())
+
+
+transaction_lock = publish.writer_lock
 
 
 def main():

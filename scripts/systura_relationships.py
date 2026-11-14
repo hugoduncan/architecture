@@ -5,18 +5,20 @@
   build                         preview working relationship-index regeneration
 
 Output is one JSON object on stdout; success exits 0, every error exits 2.
-`build --apply --preview FILE --token TOK` publishes through the shared
-publisher (task 012 S4) and is rejected until that publisher exists.
+  build --apply --preview FILE --token TOK
+                                publish a saved build preview through the shared
+                                lock/journal publisher (systura_publish.py)
 """
 
-import hashlib
 from pathlib import Path
 import sys
 
 try:
     from . import systura_catalog as catalog
     from . import systura_cli as cli
+    from . import systura_publish as publish
 except ImportError:
+    import systura_publish as publish
     import systura_catalog as catalog
     import systura_cli as cli
 
@@ -70,15 +72,34 @@ def run(argv, context):
                 location=catalog.RELATIONSHIP_INDEX, input_state=args.state)
         result["relationships"] = len(expected.splitlines())
         return result
-    if args.apply or args.preview or args.token:
-        raise cli.Usage("build --apply requires the shared publisher (task 012 S4); not yet available")
-    selected = catalogs["working"]
-    content = selected.tsv()
-    current = snapshots["working"].files.get(catalog.RELATIONSHIP_INDEX)
-    result = cli.envelope(root, head, "working", "build", "preview", pending, selected.diagnostics)
-    result.update(changed=current != content, relationships=len(content.splitlines()),
-                  content=content.decode("utf-8"),
-                  content_sha256=hashlib.sha256(content).hexdigest())
+    if not (args.apply and args.preview and args.token) and (args.apply or args.preview or args.token):
+        raise cli.Usage("build --apply requires --preview FILE and --token TOK")
+    operation = {"name": "build", "arguments": {}, "conflicts": []}
+
+    def compute():
+        catalogs, _, _ = capture(root, head)
+        manifest, working = publish.capture(root, head, writes=(catalog.RELATIONSHIP_INDEX,))
+        selected = catalog.parse_catalog(working)
+        pending = catalog.pending(catalogs["head"], catalogs["index"], selected)
+        before = {catalog.RELATIONSHIP_INDEX: working.files.get(catalog.RELATIONSHIP_INDEX)}
+        after = {catalog.RELATIONSHIP_INDEX: selected.tsv()}
+        return publish.request(root, operation, manifest, before, after), before, after, selected, pending
+
+    if args.apply:
+        def fresh():
+            req, before, after, *_ = compute()
+            return req, before, after
+
+        req, before, after = publish.apply(root, args.preview, args.token, operation, fresh)
+        catalogs, _, pending = capture(root, head)
+        selected = catalogs["working"]
+        result = cli.envelope(root, head, "working", "build", "write", pending, selected.diagnostics)
+        result.update(publish.presentation(req, before, after, True))
+    else:
+        req, before, after, selected, pending = compute()
+        result = cli.envelope(root, head, "working", "build", "preview", pending, selected.diagnostics)
+        result.update(publish.presentation(req, before, after, False))
+    result["relationships"] = len(after[catalog.RELATIONSHIP_INDEX].splitlines())
     return result
 
 

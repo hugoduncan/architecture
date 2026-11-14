@@ -151,3 +151,27 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
 - Evidence: `python3 -m unittest tests.test_systura_status` 13 OK (~4s); with history+catalog
   61 OK; review, revisions, typed_reviews, maintain OK. Actual repo `status --all --state
   head`: 125 fresh, 46 unassessed, no error.
+
+## 2026-11-13 — S4 pass 1: shared publisher + build apply
+
+- New `scripts/systura_publish.py`: `canonical/token/strict_load` (dup keys, floats, NaN
+  rejected); `capture(root, head, writes, navigation, allocations, conflicts)` →
+  `(manifest, working Snapshot)` with exactly the publication.md manifest keys; the
+  snapshot holds the very bytes hashed (cross-checked against `catalog.working_snapshot`,
+  mismatch → `capture-race`). `request/presentation/load_preview/apply(root, file, tok,
+  operation, compute)`; `compute()` returns `(request, before, after)` from fresh inputs.
+- Apply order: saved token/hash → repository (`reason: repository`) → operation equality
+  (`reason: operation`) → `writer_lock` (`writer-busy`) → `refuse_journal`
+  (`recovery-required`) → recompute+compare (`stale-preview reason: inputs`) → journal →
+  recompute again (recheck) → atomic writes → verify bytes → unlink journal. Empty
+  proposal: recheck only, no journal (repeatable no-op).
+- Lock/journal unchanged on disk (`systura-maintenance.lock/.json` Git paths, base64
+  journal), so maintain `recover --apply` rolls back build journals too. Recovery errors
+  are `unsafe-recovery`; maintain's main still prints them to stderr (S5 migrates).
+- Build preview result changed: `changed` is now the sorted path list (was bool), adds
+  `operation/request/token/diffs/applied`; `content`/`content_sha256` removed.
+- Manifest stat binding means rewriting identical bytes still invalidates (intended).
+- Evidence: all 8 `tests/test_systura_*.py` modules OK (authoring 13, catalog 26), ~2m13s
+  total (PYTHONPATH=repo:tests). Actual repo `build` preview: no change, 273 rels, 102 files.
+- Next S4: known-conflict schema/capture (manifest `conflicts` already supports
+  `{path,sha256,document}`), then pin/revision/init authoring via `publish.apply`.

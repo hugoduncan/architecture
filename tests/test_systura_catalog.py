@@ -323,11 +323,12 @@ class GitCliTests(unittest.TestCase):
         index = self.root / catalog.RELATIONSHIP_INDEX
         index.write_text("stale\n")
         result = self.cli("build")
-        self.assertEqual(("preview", True, "D1\taddresses\tR1\nD1\taffects\tQ1\n"),
-                         (result["effect"], result["changed"], result["content"]))
+        self.assertEqual(("preview", [catalog.RELATIONSHIP_INDEX], False, 2),
+                         (result["effect"], result["changed"], result["applied"], result["relationships"]))
+        self.assertIn("+D1\taddresses\tR1\n", result["diffs"][catalog.RELATIONSHIP_INDEX])
         self.assertEqual(b"stale\n", index.read_bytes())
         index.unlink()
-        self.assertTrue(self.cli("build")["changed"])
+        self.assertEqual([catalog.RELATIONSHIP_INDEX], self.cli("build")["changed"])
         self.assertFalse(index.exists())
         self.assertEqual("usage", self.cli("build", "--apply", code=2)["error"]["code"])
 
