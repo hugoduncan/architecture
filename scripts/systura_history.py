@@ -127,7 +127,6 @@ def classify(snapshot):
 class History:
     """Classified retained DAG: per-commit catalogs plus lineage state."""
 
-    roots: tuple
     order: list                # [(commit, parents)]
     catalogs: dict             # commit -> Classified
 
@@ -209,7 +208,7 @@ def load(root, head):
                                location=classified.records[ident].path)
         numbered_ancestor[commit] = inherited or classified.kind == "numbered"
         catalogs[commit] = classified
-    return History(roots, order, catalogs)
+    return History(order, catalogs)
 
 
 def retained_error(error, commit):

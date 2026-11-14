@@ -8,9 +8,12 @@ local review, [D23](decisions/D23-require-proposition-fields-and-revision-metada
 the metadata field, and [D24](decisions/D24-pin-reviewable-relationship-target-revisions.md)
 pinned relationship syntax. The independent protocol now specifies these operations.
 [Task-012 commands](revision-tooling.md) implement numbered markers, pins, freshness
-and guarded authoring; acceptance review is pending. Old SHA/event commands are removed. All indexed definitions have committed revision-1 baselines;
-90 reviewed links now carry pins and 22 unresolved/adverse links remain unassessed.
-Pin publication is recorded separately from the baseline. See [adoption](../baseline-adoption/INDEX.md). No backward
+and guarded authoring; acceptance review is pending. Old SHA/event commands are removed.
+At adoption every indexed definition received a committed revision-1 baseline and
+reviewed links were pinned, with unresolved/adverse links left unassessed; pin
+publication is recorded separately from the baseline. See [adoption](../baseline-adoption/INDEX.md).
+Current totals are not recorded here: run `python3 scripts/systura_review.py validate`
+(node/edge counts) or `status --all` (per-edge freshness). No backward
 compatibility or general migration path is required.
 
 ## Classify changes through review

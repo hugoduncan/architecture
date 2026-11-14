@@ -56,8 +56,8 @@ def run(argv, context):
         paths = paths or []
     if args.command == "check":
         # Same capture boundary as review reads (plan/snapshots.md step 5).
-        conflicts.load(paths)
-        before, snapshots, catalogs, pending = capture.read_capture(root, head, paths)
+        known = conflicts.load(paths)
+        before, snapshots, catalogs, pending = capture.read_capture(root, head, known.entries)
         selected = catalogs[args.state]
         actual = snapshots[args.state].files.get(catalog.RELATIONSHIP_INDEX)
         if actual != selected.tsv():
@@ -67,7 +67,7 @@ def run(argv, context):
                 location=catalog.RELATIONSHIP_INDEX, input_state=args.state)
         result = cli.envelope(root, head, args.state, "relationship-index", "read", pending, selected.diagnostics)
         result.update(graph.validate(selected), index_matches=True)
-        capture.recheck(root, before, paths)
+        capture.recheck(root, before)
         return result
     if not (args.apply and args.preview and args.token) and (args.apply or args.preview or args.token):
         raise cli.Usage("build --apply requires --preview FILE and --token TOK")

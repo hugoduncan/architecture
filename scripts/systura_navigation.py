@@ -3,8 +3,12 @@
 import posixpath
 import re
 
+try:
+    from .systura_catalog import fence_state
+except ImportError:
+    from systura_catalog import fence_state
+
 INLINE = re.compile(r'(?<!!)\[([^\[\]\n]+)\]\(([^\s()<>]+)\)')
-FENCE = re.compile(r'^ {0,3}(`{3,}|~{3,})')
 REFERENCE = re.compile(r'^ {0,3}\[[^\]]+\]:\s*\S+', re.M)
 
 
@@ -85,21 +89,19 @@ def rewrite(text, source, destination, moves, titles):
     output, block, fence = [], [], None
     for line in text.splitlines(keepends=True):
         if fence:
+            fence, _ = fence_state(fence, line)
             output.append(line)
-            if re.fullmatch(r' {0,3}' + re.escape(fence[0]) + '{' + str(len(fence)) + r',}\s*', line):
-                fence = None
             continue
         if not line.strip():
             output.append(prose(''.join(block), source, destination, moves, titles))
             block = []
             output.append(line)
             continue
-        opening = FENCE.match(line)
-        if opening:
+        fence, inert = fence_state(None, line)
+        if inert:
             output.append(prose(''.join(block), source, destination, moves, titles))
             block = []
             output.append(line)
-            fence = opening[1]
         else:
             block.append(line)
     output.append(prose(''.join(block), source, destination, moves, titles))

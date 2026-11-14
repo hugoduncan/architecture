@@ -9,6 +9,9 @@ from pathlib import Path
 import tempfile
 import unittest
 
+from scripts import systura_capture as capture
+from scripts import systura_catalog as catalog
+from scripts import systura_conflicts as conflicts
 from tests.test_systura_authoring import RELATIONSHIPS, Repository
 from tests.test_systura_history import Repo
 from tests.test_systura_status import chain
@@ -119,6 +122,26 @@ class ReadBlockingTests(Fixture):
                 self.assertEqual(pair, (error["detail"]["id"], error["detail"]["revision"]))
         result = self.repo.cli(*self.flags(("Q", 1)), "status", "--all")
         self.assertEqual(["pending", "pending"], [e["status"] for e in result["dependencies"]])
+
+
+class ReadCaptureBindingTests(Fixture):
+    """snapshots.md step 5: conflict inputs use the same exact-byte before/after validation."""
+
+    def test_conflict_edit_between_validation_and_capture_is_a_race(self):
+        path = self.conflict("c.json", document(("Z9", 1)))
+        root, head = catalog.repository(self.repo.root)
+        known = conflicts.load([str(path)])
+        self.conflict("c.json", document(("A", 2)))  # edited after validation, before capture
+        before, *_ = capture.read_capture(root, head, known.entries)
+        with self.assertRaises(catalog.CatalogError) as raised:
+            capture.recheck(root, before)
+        self.assertEqual("capture-race", raised.exception.code)
+
+    def test_unchanged_conflict_file_rechecks_cleanly(self):
+        path = self.conflict("c.json", document(("Z9", 1)))
+        root, head = catalog.repository(self.repo.root)
+        before, *_ = capture.read_capture(root, head, conflicts.load([str(path)]).entries)
+        capture.recheck(root, before)
 
 
 class BuildBindingTests(Repository):

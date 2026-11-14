@@ -244,7 +244,7 @@ def run(argv, context):
     known = conflicts.load(conflict_paths)
     if args.command == "resolve":
         ident, revision = history.parse_reference(args.reference)
-    before, _, catalogs, pending_ids = capture.read_capture(root, head, conflict_paths)
+    before, _, catalogs, pending_ids = capture.read_capture(root, head, known.entries)
     current_ids = set().union(*(c.records for c in catalogs.values()))
     if args.command == "current":
         result = cli.envelope(root, head, args.state, "current", "read", pending_ids)
@@ -282,7 +282,7 @@ def run(argv, context):
                 if known.blocked(args.id, number):
                     raise conflicts.error(args.id, number, input_state="retained")
             result.update(id=args.id, occurrences=occurrences, pre_numbering_commits=pre)
-    capture.recheck(root, before, conflict_paths)
+    capture.recheck(root, before)
     return result
 
 

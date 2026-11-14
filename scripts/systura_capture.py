@@ -48,19 +48,30 @@ def first_capture(root, head, conflicts=(), navigation=(), writes=(), parse_work
     return working, catalogs
 
 
-def fingerprint(root, working, conflict_paths=()):
+def fingerprint(root, working, conflicts):
     """Inputs rechecked before success; any movement is a capture race.
 
     Covers the shared repository observation (`catalog.observe_repository`:
     HEAD commit and symbolic target, raw index and split-index backing files,
     staged entries, shallow/graft configuration), retained roots, known-conflict
-    bytes and the working capture (exact bytes, symlinks, and the lstat/listing
-    inventory recorded by `catalog.working_snapshot`).
+    digests (CONFLICTS: (path, sha256) pairs) and the working capture (exact
+    bytes, symlinks, and the lstat/listing inventory recorded by
+    `catalog.working_snapshot`).
     """
     observed = catalog.observe_repository(root)
     return {**observed, "roots": history.retained_roots(root, observed["head"]["oid"]),
-            "conflicts": tuple((path, catalog.read_optional(path)) for path in conflict_paths),
+            "conflicts": tuple(conflicts),
             "working": (working.files, working.symlinks, working.inventory)}
+
+
+def conflict_digests(entries):
+    """(path, sha256) of the validated `systura_conflicts` ENTRIES, as loaded."""
+    return tuple((entry["path"], entry["sha256"]) for entry in entries)
+
+
+def reread_digests(digests):
+    """Fresh (path, sha256) for each path of DIGESTS (exact-byte after-validation)."""
+    return tuple((path, publish.sha256(catalog.read_optional(path))) for path, _ in digests)
 
 
 CAPTURE_HOOK = "SYSTURA_CAPTURE_HOOK"
@@ -77,20 +88,24 @@ def capture_boundary(root):
         subprocess.run([hook], cwd=root, check=True)
 
 
-def recheck(root, before, conflict_paths=()):
+def recheck(root, before):
+    """Re-observe every fingerprinted input, re-reading the bound conflict files."""
     capture_boundary(root)
-    if fingerprint(root, catalog.working_snapshot(root), conflict_paths) != before:
+    after = fingerprint(root, catalog.working_snapshot(root), reread_digests(before["conflicts"]))
+    if after != before:
         raise catalog.CatalogError("capture-race", "repository inputs changed during capture; re-run")
 
 
-def read_capture(root, head, conflict_paths=()):
+def read_capture(root, head, known=()):
     """One working capture, fingerprinted and validated with HEAD/index catalogs.
 
-    Returns (before, snapshots, catalogs, pending_ids); callers project, then `recheck`
+    KNOWN are the validated `systura_conflicts` entries the command applies; their
+    loaded digests (not a second read) are fingerprinted, so a conflict file edited
+    after validation fails `recheck` (snapshots.md step 5). Returns (before, snapshots, catalogs, pending_ids); callers project, then `recheck`
     (snapshots.md step 5) before returning success.
     """
     working = catalog.working_snapshot(root)
-    before = fingerprint(root, working, conflict_paths)
+    before = fingerprint(root, working, conflict_digests(known))
     if before["head"]["oid"] != head:
         raise catalog.CatalogError("capture-race", "HEAD moved during capture; re-run")
     return (before, *current_state(root, head, working))

@@ -681,3 +681,16 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
 ## 2026-11-14 — Implementation review 11
 
 - Added 3 R11 steps; suite 221 OK (88s) at `b935446`.
+
+## 2026-11-14 — R11 review follow-ups
+
+- addressed 3 R11 review steps.
+- `capture.read_capture(root, head, known.entries)` fingerprints the loaded entries'
+  `(path, sha256)`; `recheck(root, before)` re-reads those paths and compares digests
+  (no second pre-capture read). Tests: `ReadCaptureBindingTests` in
+  `test_systura_conflicts.py` (edit between `conflicts.load` and capture → `capture-race`).
+- `working-with-versions.md`: adoption-time totals scoped to adoption; current totals via
+  `validate`/`status --all`.
+- `systura_navigation.rewrite` uses `catalog.fence_state` (local `FENCE` deleted);
+  `History.roots` dropped.
+- Suite: `python3 -m unittest discover -s tests -p 'test_systura_*.py'` → 223 OK, 83s.
