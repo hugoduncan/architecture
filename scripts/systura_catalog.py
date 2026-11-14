@@ -1,0 +1,524 @@
+"""Shared Systura numbered catalog and typed-edge model (Python 3.10+, D25).
+
+Parsing is pure: it consumes an explicit byte snapshot and never reads the
+filesystem, writes, or makes semantic judgments. Adapters below capture
+working, staged (index) and commit snapshots as exact bytes.
+"""
+
+from dataclasses import dataclass, field
+import os
+from pathlib import Path
+import posixpath
+import re
+import stat
+import subprocess
+
+
+KINDS = ("requirements", "qualities", "decisions")
+INDEXES = tuple(f"systura/{archive}{kind}-index.tsv"
+                for archive in ("", "archived/") for kind in KINDS)
+RELATIONSHIP_INDEX = "systura/relationships-index.tsv"
+LABELS = {
+    "Addresses": "addresses",
+    "Affects": "affects",
+    "Depends on": "depends-on",
+    "Refines": "refines",
+    "Related to": "related-to",
+    "Replaces": "replaces",
+}
+REVIEWABLE = frozenset({"addresses", "depends-on"})
+ASSERTION = re.compile(r"- ([A-Za-z ]+): \[([^\s\[\]]+) — ([^\[\]\t]+)\]\(([^\s()?#]+)\)")
+FENCE = re.compile(r"^ {0,3}(`{3,}|~{3,})")
+MARKER = re.compile(r"Revision: ([1-9][0-9]*)")
+MARKER_LIKE = re.compile(r"^\s*revision\s*:", re.IGNORECASE)
+POSITIVE = re.compile(r"[1-9][0-9]*")
+ID = re.compile(r"[^\s\[\]]+")
+UNSAFE_PATH = set(" ()?#\t\n")
+
+
+class CatalogError(ValueError):
+    """Structural failure; carries diagnostic fields from the result schema."""
+
+    def __init__(self, code, message, **detail):
+        super().__init__(message)
+        self.code = code
+        self.detail = detail
+
+    def diagnostic(self):
+        return diagnostic(self.code, "error", str(self), **self.detail)
+
+
+def diagnostic(code, severity, message, **fields):
+    keys = ("id", "source", "kind", "target", "location", "line", "commit")
+    return {"code": code, "severity": severity, "message": message,
+            **{key: fields.get(key) for key in keys}}
+
+
+@dataclass(frozen=True)
+class Snapshot:
+    """Root-relative POSIX path -> exact bytes, plus paths observed as symlinks."""
+
+    state: str
+    files: dict
+    symlinks: frozenset = frozenset()
+    commit: str | None = None
+
+
+@dataclass(frozen=True)
+class Record:
+    id: str
+    entity: str
+    type: str
+    title: str
+    revision: int | None
+    lifecycle: str
+    path: str
+    body: bytes = field(repr=False)
+
+    def key(self):
+        """Exact definition and indexed metadata used for pending comparison."""
+        return (self.entity, self.type, self.title, self.revision,
+                self.lifecycle, self.path, self.body)
+
+
+@dataclass(frozen=True)
+class Edge:
+    source: str
+    kind: str
+    target: str
+    pin: int | None
+    path: str
+    line: int
+    title: str
+    link: str
+
+    @property
+    def reviewable(self):
+        return self.kind in REVIEWABLE
+
+
+@dataclass(frozen=True)
+class Catalog:
+    state: str
+    records: dict
+    edges: tuple
+    diagnostics: tuple
+
+    def tsv(self):
+        """Sorted logical three-column projection; pins are never stored."""
+        rows = sorted({(e.source, e.kind, e.target) for e in self.edges})
+        return "".join("\t".join(row) + "\n" for row in rows).encode("utf-8")
+
+
+# ---------------------------------------------------------------- parsing
+
+def definition_location(path):
+    """Return (entity, type, archived) for a canonical definition path, else None."""
+    parts = path.split("/")
+    if (len(parts) in (4, 5) and parts[0] == "systura" and parts[2] in KINDS
+            and parts[-1].endswith(".md") and (len(parts) == 4 or parts[3] == "archived")):
+        return parts[1], parts[2], len(parts) == 5
+    return None
+
+
+def text(snapshot, path):
+    try:
+        return snapshot.files[path].decode("utf-8")
+    except UnicodeDecodeError:
+        raise CatalogError("invalid-catalog", f"{path}: not UTF-8", location=path) from None
+
+
+def revision_marker(lines, path, ident, required=True):
+    """Exactly one canonical positive marker directly below the heading."""
+    canonical = None
+    index = 1
+    while index < len(lines) and not lines[index].strip():
+        index += 1
+    if index > 1 and index < len(lines) and MARKER_LIKE.match(lines[index]):
+        match = MARKER.fullmatch(lines[index])
+        if not match:
+            raise CatalogError("invalid-catalog", f"{path}:{index + 1}: malformed revision marker",
+                               id=ident, location=path, line=index + 1)
+        canonical = index
+    fence = None
+    for number, line in enumerate(lines):
+        fence, inert = fence_state(fence, line)
+        if inert or number == canonical:
+            continue
+        if MARKER_LIKE.match(line):
+            problem = "duplicate" if canonical is not None else "misplaced"
+            raise CatalogError("invalid-catalog", f"{path}:{number + 1}: {problem} revision marker",
+                               id=ident, location=path, line=number + 1)
+    if canonical is None:
+        if not required:
+            return None
+        raise CatalogError("invalid-catalog", f"{path}: missing revision marker below heading",
+                           id=ident, location=path, line=2)
+    return int(lines[canonical].split(":", 1)[1])
+
+
+def fence_state(fence, line):
+    """Advance fenced-block state; return (new_fence, line_is_inert)."""
+    if fence:
+        closing = r" {0,3}" + re.escape(fence[0]) + "{" + str(len(fence)) + r",}\s*"
+        return (None if re.fullmatch(closing, line) else fence), True
+    match = FENCE.match(line)
+    return (match[1], True) if match else (None, False)
+
+
+def section_assertions(lines, path):
+    """Yield (line, label, token, title, link) from the single Relationships section."""
+    active = seen = False
+    fence = None
+    for number, line in enumerate(lines, 1):
+        opening = fence is None and FENCE.match(line)
+        fence, inert = fence_state(fence, line)
+        if opening and active:
+            raise CatalogError("invalid-catalog",
+                               f"{path}:{number}: Relationships permits only assertions and blank lines",
+                               location=path, line=number)
+        if inert:
+            continue
+        if line == "## Relationships":
+            if seen:
+                raise CatalogError("invalid-catalog", f"{path}:{number}: duplicate Relationships section",
+                                   location=path, line=number)
+            seen = active = True
+            continue
+        if re.match(r"^#{1,2} ", line):
+            active = False
+        if not active or not line.strip():
+            continue
+        match = ASSERTION.fullmatch(line)
+        if not match:
+            raise CatalogError("invalid-catalog",
+                               f"{path}:{number}: malformed relationship; expected "
+                               "'- Label: [ID — Title](relative-path)'", location=path, line=number)
+        yield (number, *match.groups())
+
+
+def load_records(snapshot, draft=None):
+    """Validate indexes, locations and headings; `draft` admits one unnumbered ID."""
+    records = {}
+    present = [index for index in INDEXES if index in snapshot.files]
+    discovered = sorted(p for p in snapshot.files if definition_location(p))
+    if not present and not discovered:
+        raise CatalogError("missing-model", "no Systura indexes or definitions")
+    for index in present:
+        kind = index.rsplit("/", 1)[1].removesuffix("-index.tsv")
+        archived = index.startswith("systura/archived/")
+        for number, line in enumerate(text(snapshot, index).split("\n"), 1):
+            if line == "" and number == len(text(snapshot, index).split("\n")):
+                continue
+            where = dict(location=index, line=number)
+            fields = line.split("\t")
+            if len(fields) != 4 or not all(fields):
+                raise CatalogError("invalid-catalog",
+                                   f"{index}:{number}: expected four nonempty tab-separated fields", **where)
+            ident, entity, title, path = fields
+            if ID.fullmatch(ident) is None:
+                raise CatalogError("invalid-catalog", f"{index}:{number}: invalid ID", **where)
+            if ident in records:
+                raise CatalogError("invalid-catalog", f"{index}:{number}: duplicate ID {ident}",
+                                   id=ident, **where)
+            location = definition_location(path)
+            name = path.rsplit("/", 1)[-1]
+            if (location != (entity, kind, archived) or entity in (".", "..")
+                    or UNSAFE_PATH & set(path) or not name.startswith(ident + "-")
+                    or posixpath.normpath(path) != path):
+                raise CatalogError("invalid-catalog",
+                                   f"{index}:{number}: definition path does not match entity/type/archive",
+                                   id=ident, **where)
+            if path in snapshot.symlinks:
+                raise CatalogError("invalid-catalog", f"{path}: symlink definition", id=ident, location=path)
+            if path not in snapshot.files:
+                raise CatalogError("invalid-catalog", f"{index}:{number}: missing definition {path}",
+                                   id=ident, **where)
+            if any(r.path == path for r in records.values()):
+                raise CatalogError("invalid-catalog", f"{index}:{number}: duplicate definition path",
+                                   id=ident, **where)
+            lines = text(snapshot, path).splitlines()
+            if not lines or lines[0] != f"# {ident} {title}":
+                raise CatalogError("invalid-catalog", f"{path}:1: heading does not match ID/title",
+                                   id=ident, location=path, line=1)
+            numbered = not (draft and draft == (ident, path))
+            revision = revision_marker(lines, path, ident, required=numbered)
+            records[ident] = Record(ident, entity, kind, title, revision,
+                                    "retired" if archived else "active", path, snapshot.files[path])
+    indexed = {r.path for r in records.values()}
+    for path in sorted(snapshot.symlinks):
+        if definition_location(path):
+            raise CatalogError("invalid-catalog", f"{path}: symlink definition", location=path)
+    unindexed = [p for p in discovered if p not in indexed]
+    if unindexed:
+        raise CatalogError("invalid-catalog", "unindexed definitions: " + ", ".join(unindexed),
+                           location=unindexed[0])
+    return records
+
+
+def resolve_target(token, kind, records):
+    """Split a reference at its final @; return (target_id, pin) or raise."""
+    if "@" in token:
+        logical, suffix = token.rsplit("@", 1)
+        if kind in REVIEWABLE and not (token in records and logical not in records):
+            if POSITIVE.fullmatch(suffix) is None:
+                return logical, "malformed"
+            return logical, int(suffix)
+        if token not in records and logical in records:
+            return logical, "unreviewable"
+    return token, None
+
+
+def load_edges(records):
+    edges = []
+    triples = set()
+    for source in sorted(records.values(), key=lambda r: r.id):
+        lines = source.body.decode("utf-8").splitlines()
+        for number, label, token, title, link in section_assertions(lines, source.path):
+            where = dict(id=source.id, source=source.id, location=source.path, line=number)
+            here = f"{source.path}:{number}"
+            if label not in LABELS:
+                raise CatalogError("invalid-catalog", f"{here}: unsupported relationship label {label!r}", **where)
+            kind = LABELS[label]
+            target_id, pin = resolve_target(token, kind, records)
+            where.update(kind=kind, target=target_id)
+            if pin == "malformed":
+                raise CatalogError("invalid-catalog", f"{here}: malformed pin {token!r}", **where)
+            if pin == "unreviewable":
+                raise CatalogError("invalid-catalog", f"{here}: {kind} does not permit a pin", **where)
+            target = records.get(target_id)
+            if target is None:
+                raise CatalogError("invalid-catalog", f"{here}: unknown target ID {target_id}", **where)
+            if title != target.title:
+                raise CatalogError("invalid-catalog", f"{here}: target title does not match {target_id}", **where)
+            resolved = posixpath.normpath(posixpath.join(posixpath.dirname(source.path), link))
+            if link.startswith("/") or resolved != target.path:
+                raise CatalogError("invalid-catalog", f"{here}: target path does not match {target_id}", **where)
+            if kind == "addresses" and (source.type != "decisions" or target.type != "requirements"):
+                raise CatalogError("invalid-catalog", f"{here}: Addresses must link a decision to a requirement", **where)
+            if kind == "affects" and target.type != "qualities":
+                raise CatalogError("invalid-catalog", f"{here}: Affects must target a quality", **where)
+            if kind == "refines":
+                if source.type != "requirements" or target.type != "requirements":
+                    raise CatalogError("invalid-catalog", f"{here}: Refines must link requirements", **where)
+                if source.id == target_id:
+                    raise CatalogError("invalid-catalog", f"{here}: Refines self-link", **where)
+            triple = (source.id, kind, target_id)
+            if triple in triples:
+                raise CatalogError("invalid-catalog", f"{here}: duplicate relationship {triple}", **where)
+            triples.add(triple)
+            edges.append(Edge(source.id, kind, target_id, pin, source.path, number, title, link))
+    check_refines_acyclic(edges)
+    return tuple(sorted(edges, key=lambda e: (e.source, e.kind, e.target)))
+
+
+def check_refines_acyclic(edges):
+    parents = {}
+    for edge in edges:
+        if edge.kind == "refines":
+            parents.setdefault(edge.source, []).append(edge)
+    done, visiting = set(), []
+
+    def visit(node):
+        if node in done:
+            return
+        if node in visiting:
+            cycle = visiting[visiting.index(node):] + [node]
+            edge = next(e for e in parents[node])
+            raise CatalogError("invalid-catalog", "Refines cycle: " + " -> ".join(cycle),
+                               id=node, source=node, kind="refines", target=edge.target,
+                               location=edge.path, line=edge.line)
+        visiting.append(node)
+        for edge in parents.get(node, ()):
+            visit(edge.target)
+        visiting.pop()
+        done.add(node)
+
+    for node in sorted(parents):
+        visit(node)
+
+
+def parse_catalog(snapshot, draft=None):
+    """Validate a complete catalog; failures raise CatalogError with input_state."""
+    try:
+        records = load_records(snapshot, draft)
+        edges = load_edges(records)
+    except CatalogError as error:
+        error.detail.setdefault("input_state", snapshot.state)
+        if snapshot.commit:
+            error.detail.setdefault("commit", snapshot.commit)
+        raise
+    diagnostics = tuple(
+        diagnostic("incomplete-pin", "incomplete",
+                   f"{e.path}:{e.line}: {e.kind} {e.target} has no reviewed pin",
+                   id=e.source, source=e.source, kind=e.kind, target=e.target,
+                   location=e.path, line=e.line)
+        for e in edges if e.reviewable and e.pin is None)
+    return Catalog(snapshot.state, records, edges, diagnostics)
+
+
+def prepare_init(snapshot, ident, path):
+    """Bounded new-definition preparation: insert `Revision: 1`, index, validate.
+
+    Returns the complete proposed working snapshot; the caller publishes it.
+    """
+    location = definition_location(path)
+    if location is None or location[2] or path not in snapshot.files:
+        raise CatalogError("invalid-catalog", f"{path}: not an active canonical draft", id=ident, location=path)
+    lines = text(snapshot, path).splitlines(keepends=True)
+    entity, kind, _ = location
+    if not lines or not lines[0].startswith(f"# {ident} "):
+        raise CatalogError("invalid-catalog", f"{path}:1: heading does not match {ident}", id=ident, location=path, line=1)
+    title = lines[0][len(f"# {ident} "):].rstrip("\n")
+    if revision_marker([l.rstrip("\n") for l in lines], path, ident, required=False) is not None:
+        raise CatalogError("invalid-catalog", f"{path}: draft already has a revision marker", id=ident, location=path)
+    index = f"systura/{kind}-index.tsv"
+    row = f"{ident}\t{entity}\t{title}\t{path}\n"
+    rows = text(snapshot, index).splitlines(keepends=True) if index in snapshot.files else []
+    if row not in rows:
+        if any(r.split("\t", 1)[0] == ident for r in rows):
+            raise CatalogError("invalid-catalog", f"{index}: {ident} row does not match draft", id=ident, location=index)
+        rows = sorted(rows + [row])
+    # Validate the bounded preparation view first, then the complete proposal.
+    files = dict(snapshot.files)
+    files[index] = "".join(rows).encode("utf-8")
+    load_records(Snapshot(snapshot.state, files, snapshot.symlinks), draft=(ident, path))
+    body = lines[0] + "\nRevision: 1\n" + ("" if len(lines) > 1 and not lines[1].strip() else "\n") + "".join(lines[1:])
+    files[path] = body.encode("utf-8")
+    proposal = Snapshot(snapshot.state, files, snapshot.symlinks)
+    parse_catalog(proposal)
+    return proposal
+
+
+def pending(head, *others):
+    """Sorted IDs whose exact definition or indexed metadata differs from HEAD."""
+    ids = set()
+    for other in others:
+        for ident in head.records.keys() | other.records.keys():
+            a, b = head.records.get(ident), other.records.get(ident)
+            if a is None or b is None or a.key() != b.key():
+                ids.add(ident)
+    return sorted(ids)
+
+
+# ---------------------------------------------------------------- adapters
+
+def git(root, *args, data=None):
+    result = subprocess.run(
+        ["git", "-c", "core.useReplaceRefs=false", *args], cwd=root, input=data,
+        capture_output=True, env={**os.environ, "GIT_NO_REPLACE_OBJECTS": "1",
+                                  "GIT_OPTIONAL_LOCKS": "0"})
+    if result.returncode:
+        raise CatalogError("invalid-catalog", f"git {args[0]} failed: "
+                           + result.stderr.decode("utf-8", "replace").strip())
+    return result.stdout
+
+
+def relevant(path):
+    return path in INDEXES or path == RELATIONSHIP_INDEX or definition_location(path) is not None
+
+
+def read_blobs(root, entries):
+    """entries: [(path, mode, oid)] -> Snapshot fields via one cat-file batch."""
+    files, symlinks = {}, set()
+    wanted = []
+    for path, mode, oid in entries:
+        if not relevant(path):
+            continue
+        if mode == "120000":
+            symlinks.add(path)
+        elif mode in ("100644", "100755"):
+            wanted.append((path, oid))
+        else:
+            raise CatalogError("invalid-catalog", f"{path}: unsafe mode {mode}", location=path)
+    if wanted:
+        output = git(root, "cat-file", "--batch", data="".join(o + "\n" for _, o in wanted).encode())
+        offset = 0
+        for path, oid in wanted:
+            header_end = output.index(b"\n", offset)
+            size = int(output[offset:header_end].split()[2])
+            files[path] = output[header_end + 1:header_end + 1 + size]
+            offset = header_end + 2 + size
+    return files, frozenset(symlinks)
+
+
+def commit_snapshot(root, commit):
+    entries = []
+    for item in git(root, "ls-tree", "-r", "-z", "--full-tree", commit).split(b"\0"):
+        if item:
+            meta, path = item.decode("utf-8").split("\t", 1)
+            mode, _, oid = meta.split()
+            entries.append((path, mode, oid))
+    files, symlinks = read_blobs(root, entries)
+    return Snapshot("head", files, symlinks, commit)
+
+
+def index_snapshot(root):
+    entries = []
+    for item in git(root, "ls-files", "-s", "-z").split(b"\0"):
+        if item:
+            meta, path = item.decode("utf-8").split("\t", 1)
+            mode, oid, stage = meta.split()
+            if stage != "0":
+                raise CatalogError("invalid-catalog", f"{path}: unmerged index entry",
+                                   location=path, input_state="index")
+            entries.append((path, mode, oid))
+    files, symlinks = read_blobs(root, entries)
+    return Snapshot("index", files, symlinks)
+
+
+def working_snapshot(root):
+    """Capture fixed indexes, indexed paths and all canonical definition locations."""
+    root = Path(root)
+    files, symlinks = {}, set()
+
+    def capture(path):
+        full = root / path
+        try:
+            info = os.lstat(full)
+        except FileNotFoundError:
+            return
+        for parent in Path(path).parents:
+            if parent != Path(".") and os.path.islink(root / parent):
+                raise CatalogError("invalid-catalog", f"{parent}: symlinked directory",
+                                   location=parent.as_posix(), input_state="working")
+        if stat.S_ISLNK(info.st_mode):
+            symlinks.add(path)
+        elif stat.S_ISREG(info.st_mode):
+            files[path] = full.read_bytes()
+
+    for path in (*INDEXES, RELATIONSHIP_INDEX):
+        capture(path)
+    base = root / "systura"
+    if base.is_dir():
+        for entity in sorted(os.listdir(base)):
+            for kind in KINDS:
+                for suffix in ("", "/archived"):
+                    directory = f"systura/{entity}/{kind}{suffix}"
+                    if (root / directory).is_dir():
+                        for name in sorted(os.listdir(root / directory)):
+                            if name.endswith(".md"):
+                                capture(f"{directory}/{name}")
+    for index in INDEXES:
+        if index in files:
+            for line in files[index].decode("utf-8", "replace").splitlines():
+                fields = line.split("\t")
+                if len(fields) == 4 and fields[3] not in files and not posixpath.isabs(fields[3]):
+                    capture(fields[3])
+    return Snapshot("working", files, frozenset(symlinks))
+
+
+def repository(root):
+    """Validate ROOT as a worktree top level; return (root, full HEAD SHA)."""
+    root = Path(root).resolve()
+    try:
+        top = Path(git(root, "rev-parse", "--show-toplevel").decode().strip()).resolve()
+    except (CatalogError, OSError):
+        raise CatalogError("usage", f"{root}: not a Git worktree root") from None
+    if top != root:
+        raise CatalogError("usage", f"{root}: not the worktree top level ({top})")
+    try:
+        head = git(root, "rev-parse", "--verify", "HEAD^{commit}").decode().strip()
+    except CatalogError:
+        raise CatalogError("invalid-catalog", "HEAD does not name a commit", input_state="head") from None
+    return root, head

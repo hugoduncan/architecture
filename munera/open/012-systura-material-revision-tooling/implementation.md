@@ -72,3 +72,37 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
   regression forward, use the frozen `recover --apply` invocation and JSON stdout
   error contract; retain the real held-lock and unchanged-journal assertions. An
   obsolete CLI usage failure must not masquerade as evidence of lock exclusion.
+
+## 2026-11-13 — S1 shared catalog + relationship CLI
+
+- `scripts/systura_catalog.py` (pure, D25): `Snapshot(state, files{path:bytes},
+  symlinks, commit)` → `parse_catalog(snapshot, draft=None)` → `Catalog(records{id:Record},
+  edges(sorted Edge), diagnostics(incomplete-pin))`; `Catalog.tsv()` bytes. Errors are
+  `CatalogError(code, msg, **detail)` (codes `invalid-catalog|missing-model|usage|
+  index-drift`), detail carries result-schema diagnostic fields + `input_state`.
+  Adapters: `commit_snapshot(root, sha)` (ls-tree by SHA + one cat-file batch,
+  mode 120000 → symlink), `index_snapshot` (rejects stage≠0), `working_snapshot`
+  (fixed indexes, TSV, all canonical `systura/*/<type>[/archived]/*.md`, indexed paths;
+  rejects symlinked ancestors), `repository(root)` → (root, full HEAD). Git calls set
+  `core.useReplaceRefs=false`, `GIT_NO_REPLACE_OBJECTS`, `GIT_OPTIONAL_LOCKS=0`.
+  `pending(head, index, working)` compares `Record.key()` (metadata+exact bytes).
+- Decisions: marker = first non-blank line after heading, ≥1 blank line between;
+  any other `revision:`-like line (case-insensitive, outside fences) is duplicate/
+  misplaced. Final-@ split: reviewable kinds split unless the whole token is an
+  indexed ID whose prefix is not; unreviewable kind with `X@N` where X indexed →
+  "does not permit a pin". Refines cycle check is DFS over refines-only edges.
+- `prepare_init(snapshot, id, path)` returns the complete proposed working snapshot
+  (marker inserted after heading, index row added/sorted) after validating the
+  bounded draft view and then the full proposal; publication is S4's job.
+- `systura_relationships.py`: `check [--state head|working]` (default working) and
+  `build` preview (JSON `content`, `content_sha256`, `changed`); `build --apply…`
+  returns `usage` until S4. Every invocation validates head/index/working and reports
+  repository-wide pending. Legacy `assertions()` tuple shim kept only for
+  `systura_versions`/`systura_maintain` until S2/S5.
+- Removed `tests/test_systura_relationships.py` (old API/writes); coverage moved to
+  `tests/test_systura_catalog.py` (26 tests: pure grammar, init prep, real-Git
+  subprocess CLI, actual-repo parse ≥90 pins/≥22 incomplete). Actual repo HEAD check:
+  273 relationships, 46 incomplete-pin diagnostics, pending [] at 0edcf29.
+- Evidence: `python3 -m unittest tests.test_systura_catalog` → 26 OK (~1.3s);
+  legacy suites still OK: review, revisions (`python3 -m unittest tests.X`), maintain,
+  typed_reviews (need `cd tests && PYTHONPATH=..:. python3 -m unittest X`).

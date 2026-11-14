@@ -40,18 +40,22 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
 
 ## S1 — Shared catalog/link model + parsing (R19, D25)
 
-- [ ] Create `scripts/systura_catalog.py` over explicit committed/staged/working bytes:
+- [x] Create `scripts/systura_catalog.py` over explicit committed/staged/working bytes:
       exactly one positive canonical marker; shared definition/typed-edge model.
-- [ ] Rewrite `scripts/systura_relationships.py`: final-@ pins, six kinds, explicit
+- [x] Rewrite `scripts/systura_relationships.py`: final-@ pins, six kinds, explicit
       missing bases; reject malformed pins/markers, duplicate logical triples,
       wrong endpoints/titles/paths/types, symlinks, unindexed definitions, live fenced
       pseudo-assertions; requirement-only acyclic Refines across archives/entities.
-- [ ] Preserve sorted logical three-column TSV; validate before build; check detects
+- [x] Preserve sorted logical three-column TSV; validate before build; check detects
       drift without writes. Build publication lands on shared boundary in S4.
-- [ ] Test Catalog/grammar family in `tests/test_systura_catalog.py`, including
-      multiple Refines parents vs dependency cycles; bounded init parsing exception
-      and reindex preparation view (not an ordinary valid indexed catalog).
-- [ ] Run S1 tests completely, append evidence, commit.
+- [x] Test Catalog/grammar family in `tests/test_systura_catalog.py`, including
+      multiple Refines parents vs dependency cycles; bounded init parsing exception.
+      Reindex preparation view moved to S5 (maintenance-owned; see implementation.md).
+- [x] Run S1 tests completely, append evidence, commit.
+- [ ] Follow-up (S2/S5): migrate `systura_versions.py`/`systura_maintain.py` off the
+      legacy `systura_relationships.assertions` tuple shim, then delete the shim.
+- [ ] Follow-up (S6): working-capture lstat/byte rechecks and `capture-race`; S1
+      adapters capture exact bytes once without race detection.
 
 ## S2 — Retained-occurrence history (R20, D26)
 
@@ -100,6 +104,8 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
 - [ ] Implement preview-bound change/reindex and distinct retire/restore allocations;
       no redirects, source cascades or pin advancement. Test old-index repair,
       collisions, malformed catalogs, missing old paths, symlinks and idempotence.
+- [ ] Implement the reindex preparation-only catalog view in `systura_catalog.py`
+      (moved from S1), per [reindex](plan/reindex.md).
 - [ ] Exercise [reindex preparation cases](plan/follow-up-verification.md) through
       subprocess preview/apply, including pre-repair versus post-write pending and
       rejection/nonmutation before publication.
