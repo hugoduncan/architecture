@@ -99,8 +99,11 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
       `scripts/systura_publish.py`; maintain's legacy apply/recover delegate to it.
 - [x] Implement known-conflict schema + global option; read blocking (current/resolve/
       history/status); build validates/binds conflict paths+digests into its capture.
-- [ ] Explicit pin affirmation/source classification; material/non-material/prepared
-      revision and bounded init flows (each blocks conflicts per authoring.md).
+- [x] Explicit pin affirmation/source classification: `preview-pin`/`apply-pin`
+      (`scripts/systura_authoring.py`, `tests/test_systura_pin.py`).
+- [ ] Material/non-material/prepared revision flow (`preview-revision`/`apply-revision`),
+      blocking ANY known conflict for the allocated ID.
+- [ ] Bounded init flow (`preview-init-marker`/`init-marker`) over `catalog.prepare_init`.
 - [ ] Follow-up (S5): `systura_maintain.py` accept/validate `--known-conflict` and block
       rewritten-definition/lifecycle-allocation conflicts (still legacy argparse).
 - [x] Route relationship build through same publisher; preserve guarded recovery.

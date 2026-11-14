@@ -7,6 +7,10 @@
   history ID [--content]                   every retained numbered occurrence of ID
   status (ID|--all) [--state head|working] direct Depends on/Addresses pin freshness
                                            (pending|unassessed|stale|fresh; never approval)
+  preview-pin SRC KIND TARGET --revision N --affirm-reconciled
+      --source-classification non-material|prepared-material|new [--prepared-revision N]
+                                           preview pinning one depends-on/addresses edge
+  apply-pin --preview FILE --token TOK     publish a saved pin preview (shared lock/journal)
 
 Global options precede COMMAND: --root ROOT (worktree top level, default cwd),
 --known-conflict FILE (repeatable systura-conflicts/1 caller assertions; matching
@@ -23,15 +27,19 @@ import os
 import sys
 
 try:
+    from . import systura_authoring as authoring
     from . import systura_catalog as catalog
     from . import systura_cli as cli
     from . import systura_conflicts as conflicts
     from . import systura_history as history
+    from . import systura_publish as publish
 except ImportError:
+    import systura_authoring as authoring
     import systura_conflicts as conflicts
     import systura_catalog as catalog
     import systura_cli as cli
     import systura_history as history
+    import systura_publish as publish
 
 LEGACY = ("assess", "check", "report")
 
@@ -53,10 +61,32 @@ def arguments(argv):
     status.add_argument("id", nargs="?")
     status.add_argument("--all", action="store_true")
     status.add_argument("--state", choices=("head", "working"), default="working")
+    pin = commands.add_parser("preview-pin")
+    pin.add_argument("source")
+    pin.add_argument("kind", choices=authoring.PIN_KINDS)
+    pin.add_argument("target")
+    pin.add_argument("--revision", type=positive, required=True)
+    pin.add_argument("--affirm-reconciled", action="store_true")
+    pin.add_argument("--source-classification", choices=authoring.CLASSIFICATIONS, required=True)
+    pin.add_argument("--prepared-revision", type=positive)
+    apply_pin = commands.add_parser("apply-pin")
+    apply_pin.add_argument("--preview", required=True)
+    apply_pin.add_argument("--token", required=True)
     args = parser.parse_args(argv)
+    if args.command == "preview-pin":
+        if not args.affirm_reconciled:
+            raise cli.Usage("preview-pin requires --affirm-reconciled")
+        if (args.prepared_revision is None) != (args.source_classification != "prepared-material"):
+            raise cli.Usage("--prepared-revision is required exactly for --source-classification prepared-material")
     if args.command == "status" and (args.id is None) == (not args.all):
         raise cli.Usage("status requires exactly one of ID or --all")
     return args
+
+
+def positive(value):
+    if catalog.POSITIVE.fullmatch(value) is None:
+        raise cli.Usage(f"{value!r}: expected a positive decimal revision without leading zeroes")
+    return int(value)
 
 
 # ---------------------------------------------------------------- current context
@@ -217,6 +247,8 @@ def run(argv, context):
     args = arguments(argv)
     root, head = catalog.repository(args.root)
     context.update(root=root, head=head)
+    if args.command in ("preview-pin", "apply-pin"):
+        return pin(args, root, head)
     known = conflicts.load(cli.known_conflicts(args) or [])
     if args.command == "resolve":
         ident, revision = history.parse_reference(args.reference)
@@ -250,6 +282,32 @@ def run(argv, context):
                     raise conflicts.error(args.id, number, input_state="retained")
             result.update(id=args.id, occurrences=occurrences, pre_numbering_commits=pre)
     recheck(root, before, snapshots["working"])
+    return result
+
+
+def pin(args, root, head):
+    """preview-pin / apply-pin through the shared publisher (plan/authoring.md)."""
+    paths = cli.known_conflicts(args)
+    if args.command == "preview-pin":
+        arguments = authoring.pin_arguments(args.source, args.kind, args.target, args.revision,
+                                            args.source_classification, args.prepared_revision)
+        req, before, after, proposal, pending = authoring.pin_proposal(root, head, arguments, paths or [])
+        result = cli.envelope(root, head, "working", "pin", "preview", pending, proposal.diagnostics)
+        result.update(publish.presentation(req, before, after, False))
+        return result
+    saved = publish.load_preview(args.preview, args.token)["operation"]
+    if saved["name"] != "preview-pin":
+        raise catalog.CatalogError("stale-preview", "saved preview is not a pin preview", reason="operation")
+    operation = {**saved, "conflicts": paths}
+
+    def fresh(paths):
+        return authoring.pin_proposal(root, head, saved["arguments"], paths)[:3]
+
+    req, before, after = publish.apply(root, args.preview, args.token, operation, fresh)
+    snapshots, catalogs = current_context(root, head)
+    pending_ids = catalog.pending(catalogs["head"], catalogs["index"], catalogs["working"])
+    result = cli.envelope(root, head, "working", "pin", "write", pending_ids, catalogs["working"].diagnostics)
+    result.update(publish.presentation(req, before, after, True))
     return result
 
 

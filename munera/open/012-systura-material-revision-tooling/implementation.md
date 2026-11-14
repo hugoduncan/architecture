@@ -196,3 +196,24 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
   still harmless there (digest only). Model-file stat binding unchanged.
 - Evidence: all 9 `tests/test_systura_*.py` OK (conflicts 10) ~2m12s, PYTHONPATH=.:tests.
   Actual repo with empty conflict file: status --all --state head 125 fresh/46 unassessed.
+
+## 2026-11-13 — S4 pass 3: preview-pin / apply-pin
+
+- `scripts/systura_authoring.py`: `pin_arguments` (publication.md key naming, `revision` int,
+  `affirm-reconciled: true`), `pin_proposal(root, head, arguments, paths)` → `(request, before,
+  after, proposed working Catalog, pending)`; reused as the `publish.apply` compute (`[:3]`).
+  Future revision/init proposals belong in the same module with the same shape.
+- New error code `invalid-pin` with `detail.reason` ∈ `edge | target-revision | target-pending |
+  target-provenance | classification`; non-material source whose working marker ≠ HEAD →
+  `prepared-revision-required`; missing source/target → `unknown-id`.
+- Target: HEAD revision == N, index AND working record key == HEAD (staged-only change blocks),
+  retained occurrence at N. Source: `new` = no HEAD/retained identity and working revision 1;
+  `prepared-material` = working marker == P, P > max(retained ∪ HEAD), staged ≤ P.
+  Conflicts block source working/committed, prepared P, target N and the prior pin.
+- Rewrite only the assertion line (`- Label: [T@N — title](link)`), validate the complete
+  proposed working catalog. Manifest `allocations` = `{id,retained,index,working}` for src+tgt.
+- `apply-pin` takes operation from the saved request (no ordinary args); name ≠ preview-pin →
+  `stale-preview reason: operation`. CLI usage: `--affirm-reconciled` required;
+  `--prepared-revision` required iff prepared-material; `--revision` positive, no leading zero.
+- Evidence: 10 modules / 187 tests OK (~2m20s, PYTHONPATH=.:tests; pin 14). Actual repo
+  `preview-pin D10 depends-on D4 --revision 1 ... non-material` previewed one-line diff, no write.
