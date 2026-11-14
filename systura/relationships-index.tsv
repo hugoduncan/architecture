@@ -95,6 +95,7 @@ D8	addresses	R0
 D8	affects	Q1
 D8	affects	Q2
 D9	addresses	R0
+D9	addresses	R17
 D9	addresses	R5
 D9	affects	Q1
 D9	affects	Q2
@@ -113,6 +114,7 @@ R15	depends-on	D16
 R15	related-to	R10
 R16	depends-on	D16
 R16	related-to	R10
+R17	related-to	R5
 R2	affects	Q1
 R3	affects	Q1
 R3	related-to	R1

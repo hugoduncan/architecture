@@ -2,6 +2,25 @@
 
 ## Systura protocol and self-description
 
+New [R17](../systura/systura/requirements/R17-make-protocol-standalone-and-mechanistic.md)
+requires the protocol representation to stand alone outside this repository and
+specify mechanisms without protocol-design rationale, alternatives, trade-off
+arguments, or development history. The independent
+[protocol constraint](../systura-protocol/standalone-specification.md) mirrors it.
+Adopter proposition rationale fields remain required; Git prerequisites and adopting
+repository history are permitted, but originating scripts/history cannot supply
+missing rules. This adds a requirement, not a completed protocol rewrite or a
+conformance claim. Existing repository-specific commands and historical exposition
+still need review. R17 relates to R5. At the user's explicit request, D9 is now
+updated in place to select the standalone mechanistic protocol/development-reasoning
+boundary and Addresses R17. This extends the recorded choice under the existing ID
+rather than using the normal material-change successor procedure; do not infer a
+general relaxation of replacement rules. No assessments were added. D9's implementation
+status explicitly leaves protocol conformance work outstanding. Indexes regenerated;
+131 relationships validate and 14 structural tests pass. The user authorized committing
+R17, its protocol counterpart, and the D9 update together; no review judgments were
+recorded.
+
 Task [010](../munera/closed/010-systura-relation-aware-review-tooling/design.md) is
 accepted and closed at the user’s request on 2026-11-13; implementation commit
 `b250f5d`. No live judgments were authored. [Acceptance matrix](../munera/closed/010-systura-relation-aware-review-tooling/acceptance-matrix.md)

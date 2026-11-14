@@ -10,6 +10,8 @@ independent development description in `systura/`.
 Neither representation incorporates the other by reference or takes precedence
 over it; discrepancies require explicit reconciliation.
 
+Follow the [standalone mechanistic specification constraint](systura-protocol/standalone-specification.md).
+
 ## Document Authority
 
 Maintain individually authored Markdown proposition definitions as the authority

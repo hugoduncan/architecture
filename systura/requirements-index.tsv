@@ -7,6 +7,7 @@ R13	task-010-relation-aware-reviews	Detect Relation-specific Review Needs	systur
 R14	task-010-relation-aware-reviews	Report Without Implied Governance Approval	systura/task-010-relation-aware-reviews/requirements/R14-report-without-implied-governance-approval.md
 R15	task-010-relation-aware-reviews	Preserve Existing Tooling Contracts	systura/task-010-relation-aware-reviews/requirements/R15-preserve-existing-tooling-contracts.md
 R16	task-010-relation-aware-reviews	Demonstrate Review Behavior and Document Limits	systura/task-010-relation-aware-reviews/requirements/R16-demonstrate-review-behavior-and-document-limits.md
+R17	systura	Make Protocol Standalone and Mechanistic	systura/systura/requirements/R17-make-protocol-standalone-and-mechanistic.md
 R2	systura	Sip Decision and Requirement Details	systura/systura/requirements/R2-sip-proposition-details.md
 R3	systura	Discover Incoming and Outgoing Relationships	systura/systura/requirements/R3-discover-incoming-and-outgoing-relationships.md
 R4	systura	Preserve Relationship Integrity	systura/systura/requirements/R4-preserve-relationship-integrity.md
