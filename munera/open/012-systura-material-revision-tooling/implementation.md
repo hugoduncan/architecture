@@ -766,7 +766,7 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
 - `maintain recover --apply` now validates `--known-conflict` (`conflicts.load`) before
   recovering; plan/authoring.md and `revision-tooling.md` state it. New conflicts tests
   `structure_commands_validate_but_do_not_block` (find/node/graph/validate: malformed →
-  `invalid-conflict`; matching ID/N succeeds) and `recover_validates_conflict_input`; matrix R24 cites them.
+  `invalid-conflict`; matching ID/N succeeds) and `recover_validates_conflict_input`; matrix R22 cites them.
 - Deleted maintain `test_changed_preconditions_abort_apply`, conflicts
   `test_unchanged_conflict_file_rechecks_cleanly`, and `Repo.cli`'s unused `env`.
 - History shallow/grafts legs assert exit 2 + `history-unavailable`.
