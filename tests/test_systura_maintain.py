@@ -33,14 +33,17 @@ class MaintenanceTests(RecordsFixture):
     def test_title_change_repairs_typed_labels_including_retired_sources(self):
         self.records['B']['retired'] = True
         self.write_records()
-        before = snapshot(self.root)
-        after = plan(before, 'change', 'A', title='New obligation title')
-        self.assertIn(b'# A New obligation title', after[self.path('A')])
-        self.assertIn('[A — New obligation title]'.encode(), after[self.path('B')])
-        self.assertEqual(b'A\texample\tNew obligation title\tsystura/example/requirements/A-record.md\n',
-                         after['systura/requirements-index.tsv'].splitlines(keepends=True)[0])
         files, index = self.tree_state()
-        expected = {**files, **{name: data for name, data in after.items() if before.get(name) != data}}
+        expected = {**files,
+                    self.path('A'): b'# A New obligation title\n\nRevision: 1\n\nUnknown: obligation.\n',
+                    self.path('B'): ('# B B\n\nRevision: 1\n\nReader.\n\n## Relationships\n\n'
+                                     '- Depends on: [A \u2014 New obligation title](../A-record.md)\n').encode(),
+                    'systura/requirements-index.tsv':
+                        b'A\texample\tNew obligation title\tsystura/example/requirements/A-record.md\n'
+                        b'C\texample\tC\tsystura/example/requirements/C-record.md\n'
+                        b'U\texample\tU\tsystura/example/requirements/U-record.md\n',
+                    # The fixture has no relationships index; apply publishes the built one.
+                    'systura/relationships-index.tsv': b'B\tdepends-on\tA\nC\tdepends-on\tB\n'}
         result = self.apply_cli('change', 'A', '--title', 'New obligation title', '--non-material')
         self.assertEqual(0, result.returncode, result.stdout)
         self.assertEqual((expected, index), self.tree_state())
@@ -363,6 +366,38 @@ class MaintenanceTests(RecordsFixture):
         result = self.apply_cli('restore', 'A')
         self.assertEqual(0, result.returncode, result.stdout)
         self.assertIn(b'\nRevision: 3\n', (self.root / self.path('A')).read_bytes())
+
+    def test_retire_and_restore_leave_incoming_pins_unadvanced_and_stale(self):
+        self.records['C'] = {'body': 'Archived consumer.', 'depends': ['A'], 'retired': True}
+        self.write_records()
+        for ident in ('B', 'C'):
+            p = self.root / self.path(ident)
+            p.write_text(p.read_text().replace('[A \u2014 A]', '[A@1 \u2014 A]'))
+        self.commit_records()
+        review = CLI.parent / 'systura_review.py'
+
+        def statuses():
+            run = subprocess.run(['python3', str(review), '--root', str(self.root), 'status', '--all'],
+                                 capture_output=True, text=True)
+            self.assertEqual(0, run.returncode, run.stdout)
+            return {(e['source'], e['target'], e['pin']): e['status']
+                    for e in json.loads(run.stdout)['dependencies']}
+
+        self.assertEqual({('B', 'A', 1): 'fresh', ('C', 'A', 1): 'fresh'}, statuses())
+        b, c = self.root / self.path('B'), self.root / self.path('C')
+        for operation, revision, b_link, c_link in (
+                ('retire', 2, 'archived/A-record.md', 'A-record.md'),
+                ('restore', 3, 'A-record.md', '../A-record.md')):
+            with self.subTest(operation=operation):
+                result = self.apply_cli(operation, 'A')
+                self.assertEqual(0, result.returncode, result.stdout)
+                retired = operation == 'retire'
+                a = self.root / f"systura/example/requirements/{'archived/' if retired else ''}A-record.md"
+                self.assertIn(f'\nRevision: {revision}\n'.encode(), a.read_bytes())
+                self.assertIn(f'- Depends on: [A@1 \u2014 A]({b_link})\n', b.read_text())
+                self.assertIn(f'- Depends on: [A@1 \u2014 A]({c_link})\n', c.read_text())
+                self.commit_records()
+                self.assertEqual({('B', 'A', 1): 'stale', ('C', 'A', 1): 'stale'}, statuses())
 
     def test_lifecycle_allocation_exceeds_retained_revisions(self):
         self.commit_records()

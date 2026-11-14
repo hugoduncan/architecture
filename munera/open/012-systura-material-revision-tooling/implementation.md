@@ -824,3 +824,13 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
 ## 2026-11-14 — Test review 8
 
 - Added 2 T8 steps; suite 217 OK (78s) at `de4f046`.
+
+## 2026-11-14 — T8 test review follow-ups
+
+- addressed 2 T8 review steps.
+- maintain: new `retire_and_restore_leave_incoming_pins_unadvanced_and_stale` (token CLI; active B
+  and archived C pin `A@1`; retire → A `Revision: 2`, restore → 3; paths repaired, `[A@1 — A]` kept;
+  after each commit `status --all` reports both edges `stale`). Matrix R23 cites it.
+- maintain title-change test asserts literal bytes of the touched files (A, archived B, requirements
+  index, plus the relationships index apply publishes since the fixture has none); `plan` leg dropped.
+- Suite: `python3 -m unittest discover -s tests -p 'test_systura_*.py'` → 218 OK, 79s.

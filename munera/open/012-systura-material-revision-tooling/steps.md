@@ -500,14 +500,14 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
 
 ## T8 — Eighth test review follow-ups
 
-- [ ] R23 satisfaction: "Retire then restore …: incoming pins remain old and become stale, rather
+- [x] R23 satisfaction: "Retire then restore …: incoming pins remain old and become stale, rather
       than being advanced automatically." No maintenance test has a pinned incoming link
       (`RecordsFixture` links are unpinned), and status `committed_retire_allocation_makes_incoming_pins_stale`
       hand-writes the archived revision instead of running `retire`. Add a token-CLI case: B (active)
       and an archived source pin `A@1`; `retire A` apply rewrites their paths but keeps `[A@1 — A]`
       while A becomes `Revision: 2`; after commit, `status --all` reports both edges `stale`; restore
       likewise leaves the pins unchanged. Cite it in acceptance-matrix R23 ("pins not advanced").
-- [ ] maintain `test_title_change_repairs_typed_labels_including_retired_sources` derives the
+- [x] maintain `test_title_change_repairs_typed_labels_including_retired_sources` derives the
       expected post-apply tree from the production `plan` helper (`propose`), the same code the CLI
       apply runs (T7 pattern). Assert the literal expected bytes of the touched files (A heading, B
       label, requirements index row) against the CLI apply result and drop the `plan` leg.
