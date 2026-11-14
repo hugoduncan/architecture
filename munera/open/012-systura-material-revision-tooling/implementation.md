@@ -433,3 +433,14 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
 - Evidence: all 12 modules 209 tests OK (72s). Actual repo graph/graph --state working/history R1
   exit 0, no tree changes.
 - Next: S7 (acceptance matrix, full smoke, docs incl. revision-tooling.md rewrite).
+
+## 2026-11-14 — S7 pass 1: usage guide rewrite
+
+- `systura/systura/revision-tooling.md` rewritten for the numbered/pinned CLI (705 words);
+  `navigation-maintenance.md` boundary paragraph no longer claims SHA tooling. Claims
+  checked against `--help` and `systura_review.freshness_entry` (stale = pin ≠ committed
+  target revision, so higher pins are stale too).
+- Other status docs still say "existing commands use SHA" (see steps S7 docs item).
+  R10 body mentions retired tooling — it is a proposition; editing it needs a revision
+  judgment, so left untouched.
+- Evidence: `python3 -m unittest discover -s tests -p 'test_systura_*.py'` → 209 OK, 71s.

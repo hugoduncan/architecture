@@ -113,7 +113,7 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
       Done S5 pass 5 (CLI only; library `apply(root,before,after)` kept for unit tests).
 - [x] Remove live event operations/imports and unused assessment runtime without
       reading/writing historical JSON; reject obsolete CLI paths, no SHA fallback.
-- [ ] Follow-up (S7): `systura/systura/revision-tooling.md` still documents removed
+- [x] Follow-up (S7): `systura/systura/revision-tooling.md` still documents removed
       `check`/`report`/`assess` commands; rewrite with the help/usage update.
 - [x] Add `tests/test_systura_authoring.py`: named publication/authoring/CLI cases,
       contention, failed complete validation, interrupted writes, later-edit recovery
@@ -173,5 +173,9 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
 - [ ] Verify historical assessment JSON and preexisting unresolved/adverse links/prose
       preserved; no new/revised Addresses cleared for acceptance.
 - [ ] Update help/usage/README and selected implementation-status docs after verification.
+      Done: `revision-tooling.md` rewritten, `navigation-maintenance.md` boundary.
+      Remaining: `working-with-versions.md`, `systura/INDEX.md`, `systura/relationships.md`,
+      `protocol-prototype-background.md` status links (R10 text is a proposition:
+      edit only with explicit revision judgment).
 - [ ] Successfully review implementation before knowledge extraction; record limits
       and evidence, commit. Leave task open awaiting human acceptance.
