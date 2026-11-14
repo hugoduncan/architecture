@@ -397,3 +397,17 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
   `test_cli_change_and_reindex_block_rewritten_definition_conflicts`.
 - Evidence: maintain 53 OK; all modules 195 tests OK (~57s, PYTHONPATH=..:. from tests/).
 - Next: S6 (graph) incl. the deferred capture-race follow-ups in S1/S2.
+
+## 2026-11-14 — S6 pass 1: discovery/graph projections
+
+- `scripts/systura_graph.py`: pure functions over `Catalog`s (`node`, `find`, `neighbourhood`,
+  `graph`, `validate`); `systura_review.node` is now an alias of `graph.node`.
+- CLI: `find QUERY [--id]`, `node ID [--content]`, `graph`, `validate`, all `--state head|working`
+  (default head). Scopes: find/node/validate = command, graph = `complete`. Diagnostics: graph/
+  validate = selected incomplete pins; node = pins whose source is ID; find = none.
+- Known conflicts are loaded/validated but do NOT block projections (plan/authoring.md:89).
+- Same capture path as current/status: all three catalogs validated, then existing
+  `fingerprint` recheck (no lstat yet) — full capture boundary remains the open S6 item.
+- Test helper fix: `Repo.write` (test_systura_history) now emits ONE `## Relationships`
+  section per definition (multiple links previously produced duplicate sections → invalid).
+- Evidence: graph 11 OK; all modules 206 OK (~63s, `cd tests && PYTHONPATH=..:. python3 -m unittest …`).

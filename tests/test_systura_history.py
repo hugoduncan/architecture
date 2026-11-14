@@ -46,12 +46,14 @@ class Repo:
             if marker is not None:
                 text += f"Revision: {marker}\n\n" if isinstance(marker, int) else f"{marker}\n\n"
             text += spec.get("body", "Text.") + "\n"
+            if spec.get("links"):
+                text += "\n## Relationships\n\n"
             for label, token, target in spec.get("links", ()):
                 other = records[target]
                 to = (f"systura/ex/{other.get('kind', 'requirements')}/"
                       f"{'archived/' if other.get('archived') else ''}{target}-record.md")
                 rel = os.path.relpath(to, os.path.dirname(path))
-                text += f"\n## Relationships\n\n- {label}: [{token} — {other.get('title', target)}]({rel})\n"
+                text += f"- {label}: [{token} — {other.get('title', target)}]({rel})\n"
             self.put(path, text)
             index = f"systura/{'archived/' if archived else ''}{kind}-index.tsv"
             rows.setdefault(index, []).append(f"{ident}\tex\t{spec.get('title', ident)}\t{path}\n")

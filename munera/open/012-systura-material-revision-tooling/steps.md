@@ -148,13 +148,15 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
 
 ## S6 — Discovery + graph export (R26/R27, D32)
 
-- [ ] Create `scripts/systura_graph.py` over shared captures; implement full path-set/
-      bytes/index/HEAD rechecks for both states, without mixing staged graph content.
-- [ ] Implement find/node/graph/validate JSON contracts, exact content/adjacency,
+- [x] Create `scripts/systura_graph.py`: pure projections over the shared validated
+      catalogs (no parser); wired as `find`/`node`/`graph`/`validate` in `systura_review.py`.
+- [ ] Full capture boundary for both states: lstat/path-set/directory/raw-index/backing
+      rechecks + deterministic capture hook (`capture-race`); also closes S1/S2 follow-ups.
+- [x] Implement find/node/graph/validate JSON contracts, exact content/adjacency,
       deterministic complete export, isolated/retired nodes and all kinds.
-- [ ] Add `tests/test_systura_graph.py`: named capture races/pending separation;
-      independent subprocess JSON consumer, search misses vs unknown/invalid/missing
-      model and valid empty graph; no Markdown parsing/internal imports or mutation.
+- [x] Add `tests/test_systura_graph.py`: pending separation, independent JSON consumer,
+      search misses vs unknown/invalid/missing model, valid empty graph, nonmutation.
+- [ ] `snapshot_races_both_states` in `tests/test_systura_graph.py` (needs hook above).
 - [ ] Run S6 tests completely, append evidence, commit.
 
 ## S7 — Acceptance, implementation review and handoff (R25, D30)

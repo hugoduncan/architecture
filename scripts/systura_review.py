@@ -7,6 +7,11 @@
   history ID [--content]                   every retained numbered occurrence of ID
   status (ID|--all) [--state head|working] direct Depends on/Addresses pin freshness
                                            (pending|unassessed|stale|fresh; never approval)
+  find QUERY [--id] [--state head|working] literal case-insensitive title search, or exact ID
+  node ID [--content] [--state head|working]
+                                           selected metadata, incoming/outgoing typed edges
+  graph [--state head|working]             complete node/edge export (no freshness/approval)
+  validate [--state head|working]          structural validation counts, incomplete pins
   preview-pin SRC KIND TARGET --revision N --affirm-reconciled
       --source-classification non-material|prepared-material|new [--prepared-revision N]
                                            preview pinning one depends-on/addresses edge
@@ -39,6 +44,7 @@ try:
     from . import systura_catalog as catalog
     from . import systura_cli as cli
     from . import systura_conflicts as conflicts
+    from . import systura_graph as graph
     from . import systura_history as history
     from . import systura_publish as publish
 except ImportError:
@@ -46,6 +52,7 @@ except ImportError:
     import systura_conflicts as conflicts
     import systura_catalog as catalog
     import systura_cli as cli
+    import systura_graph as graph
     import systura_history as history
     import systura_publish as publish
 
@@ -66,6 +73,16 @@ def arguments(argv):
     status.add_argument("id", nargs="?")
     status.add_argument("--all", action="store_true")
     status.add_argument("--state", choices=("head", "working"), default="working")
+    find = commands.add_parser("find")
+    find.add_argument("query")
+    find.add_argument("--id", action="store_true")
+    neighbour = commands.add_parser("node")
+    neighbour.add_argument("id")
+    neighbour.add_argument("--content", action="store_true")
+    for name in ("graph", "validate"):
+        commands.add_parser(name)
+    for sub in (find, neighbour, commands.choices["graph"], commands.choices["validate"]):
+        sub.add_argument("--state", choices=("head", "working"), default="head")
     pin = commands.add_parser("preview-pin")
     pin.add_argument("source")
     pin.add_argument("kind", choices=authoring.PIN_KINDS)
@@ -149,17 +166,7 @@ def recheck(root, before, captured):
         raise catalog.CatalogError("capture-race", "repository inputs changed during capture; re-run")
 
 
-def node(record, catalogs, pending_ids):
-    committed = catalogs["head"].records.get(record.id)
-    key = lambda r: r and r.key()
-    states = [s for s in ("index", "working")
-              if key(catalogs[s].records.get(record.id)) != key(committed)]
-    return {"id": record.id, "entity": record.entity, "type": record.type, "title": record.title,
-            "revision": record.revision, "lifecycle": record.lifecycle, "location": record.path,
-            "committed_revision": committed.revision if committed else None,
-            "committed_reference": f"{record.id}@{committed.revision}" if committed else None,
-            "pending": record.id in pending_ids,
-            "pending_states": states}
+node = graph.node
 
 
 # ---------------------------------------------------------------- commands
@@ -264,6 +271,10 @@ def freshness(args, catalogs, pending_ids, retained, known):
             "addresses": [e for e in entries if e["kind"] == "addresses"]}
 
 
+# Read-only D32 projections of the selected catalog: command -> scope.
+PROJECTIONS = {"find": "find", "node": "node", "graph": "complete", "validate": "validate"}
+
+
 def run(argv, context):
     args = arguments(argv)
     root, head = catalog.repository(args.root)
@@ -282,6 +293,19 @@ def run(argv, context):
     if args.command == "current":
         result = cli.envelope(root, head, args.state, "current", "read", pending_ids)
         result.update(current(args, catalogs, pending_ids, known))
+    elif args.command in PROJECTIONS:
+        selected = catalogs[args.state]
+        result = cli.envelope(root, head, args.state, PROJECTIONS[args.command], "read", pending_ids,
+                              selected.diagnostics if args.command in ("graph", "validate") else ())
+        if args.command == "find":
+            result.update(graph.find(selected, catalogs, pending_ids, args.query, args.id))
+        elif args.command == "node":
+            result.update(graph.neighbourhood(selected, catalogs, pending_ids, args.id, args.content))
+            result["diagnostics"] = [d for d in selected.diagnostics if d["source"] == args.id]
+        elif args.command == "graph":
+            result.update(graph.graph(selected, catalogs, pending_ids))
+        else:
+            result.update(graph.validate(selected))
     elif args.command == "status":
         retained = history.load(root, head)
         result = cli.envelope(root, head, args.state, "relationship-freshness", "read", pending_ids,
