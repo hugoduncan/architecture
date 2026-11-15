@@ -131,11 +131,6 @@ class GraphExportTests(Fixture):
         changed["R7"] = {"title": "Brand new"}
         self.repo.write(changed)
         self.repo.git("add", "--all")
-        staged_only = model()
-        staged_only["R9"] = {"title": "Isolated renamed", "revision": 2}
-        staged_only["R7"] = {"title": "Brand new"}
-        staged_only["Q1"] = {"kind": "qualities", "title": "Speed"}
-        self.repo.write(staged_only)
         self.repo.put("systura/ex/qualities/Q1-record.md", "# Q1 Speed\n\nRevision: 1\n\nWorking edit.\n")
         head = self.read("graph", scope="complete")
         self.assertEqual(["Q1", "R7", "R9"], head["pending"])

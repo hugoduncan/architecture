@@ -708,7 +708,7 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
 - [ ] maintain `test_reindex_capture_and_idempotence` uses `subTest(mutate=<lambda>)`, so a failure reports
       only `<function <lambda>>`. The mutations also pile up across iterations. Name the cases (`index-row`,
       `working-edit`, `staged`, `ref-moves`) and reset the tree between them.
-- [ ] graph `test_selected_state_never_mixes_pending_content` builds `staged_only`, which equals `changed`
+- [x] graph `test_selected_state_never_mixes_pending_content` builds `staged_only`, which equals `changed`
       (`model()` already has Q1 with the same spec), and rewrites the same bytes. The name suggests a
       staged-versus-working difference that does not exist. Drop it; the real difference is the Q1 `put`.
 - [ ] catalog `InitPreparationTests` now holds only `ordinary_reads_reject_unnumbered_draft`, and it asserts

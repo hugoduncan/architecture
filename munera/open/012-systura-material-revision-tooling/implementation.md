@@ -1010,3 +1010,5 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
 - Addressed T19 shared nonmutation oracle, including the existing partial edits.
 - Full Systura unittest discovery: 219 tests passed (see command below).
   `python3 -m unittest discover -s tests -p "test_systura_*.py"`.
+
+- T19: removed the duplicate staged write. Graph module tests passed.
