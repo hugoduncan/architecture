@@ -2,6 +2,11 @@
 
 ## Systura
 
+Task 012 implementation review 32 added one open R32 follow-up: navigation
+repair changes escaped link examples. A real-Git preview/apply case reproduces
+the issue. The existing full suite passes 253 tests. See task steps.md for
+the required correction and regression coverage. Human acceptance remains pending.
+
 Task 012 R31 is complete. Reference definitions inside block quotes and lists
 now trigger unsupported-navigation refusal. Real-Git preview/apply cases cover
 incoming/outgoing references across change, lifecycle and prepared reindex, with

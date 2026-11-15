@@ -1213,3 +1213,7 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
   the gap before the fix; preview/apply refusals now preserve files/index and
   leave no journal across change, lifecycle and reindex. Code examples remain
   unchanged. Full Systura suite: 253 passed (257.654 s). Design unchanged.
+
+## 2026-11-14 — Implementation review 32
+
+- Added 1 step to be addressed.

@@ -1183,3 +1183,28 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
       Baseline verification: `python3 -m unittest discover -s tests -p
       'test_systura_*.py'` — 251 passed in 233.328 s. Both separate
       reproductions still accept the unsupported affected references.
+
+## R32 — Thirty-second implementation review follow-ups
+
+- [ ] Preserve escaped Markdown link openers during navigation repair.
+      `scripts/systura_navigation.py:INLINE` matches `[A](path)` even when its
+      opening bracket is escaped; `prose` then rewrites ordinary literal text.
+      At `4b79c5d`, a real-Git fixture with committed A and tracked `notes.md`
+      containing `Literal \[A](systura/ex/requirements/A-record.md)` reproduces
+      this. Run `systura_maintain.py change A --path
+      systura/ex/requirements/A-renamed.md --non-material`, then apply the saved
+      preview/token. Preview exits 0 and preserves files/index. Apply exits 0
+      and changes the literal text to
+      `Literal \[A](systura/ex/requirements/A-renamed.md)`.
+      Recognize escaped delimiters before consuming supported links or checking
+      unsupported navigation contexts; preserve literal text rather than treating
+      it as navigation. Account for odd/even preceding backslash runs so genuine
+      links after an escaped backslash still receive repair. Add real-Git
+      preview/apply regressions with escaped examples and genuine links together,
+      asserting exact literal-byte preservation and intended link repairs across
+      change, lifecycle and prepared reindex. Basis: R23 preserves examples;
+      the protocol Markdown boundary and R30 preserve Markdown escapes and limit
+      destination checks to navigation syntax. R30's punctuation cases do not
+      cover an escaped opening link delimiter. Baseline verification:
+      `python3 -m unittest discover -s tests -p 'test_systura_*.py'` — 253 passed
+      in 256.406 s; the separate reproduction still changes literal text.
