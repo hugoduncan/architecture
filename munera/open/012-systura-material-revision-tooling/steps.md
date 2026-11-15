@@ -958,3 +958,29 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
       node one parent and do not cover this case. Reproduction preserved files
       and index. Baseline: `python3 -m unittest discover -s tests -p
       'test_systura_*.py'` — 234 passed in 158.434 s, exit 0.
+
+## R24 — Twenty-fourth implementation review follow-ups
+
+- [ ] Use consistent, byte-preserving line boundaries for catalog parsing and
+      authoring. `catalog.load_records`/`load_edges` use `splitlines()`, but
+      `authoring.pin_proposal` and `set_marker` split only on `"\n"`. At `de55267`,
+      a committed D1 definition with CR-only line endings and an Addresses R1
+      edge passes `validate`, but `preview-pin D1 addresses R1 --revision 1
+      --affirm-reconciled --source-classification non-material` and
+      `preview-revision D1 --non-material` both exit 1 with `IndexError` and no
+      JSON. A committed CRLF R1 definition also produces a nonempty
+      `preview-revision R1 --non-material`: `set_marker` changes only the marker
+      terminator from CRLF to LF. Its saved apply writes that change and reports
+      R1 pending despite no requested marker change. Share line-boundary handling
+      with the parser and preserve existing terminators and unrelated bytes;
+      do not merely catch the indexing error. Check init and lifecycle callers
+      of the same marker-editing logic. Add real-Git subprocess coverage for
+      accepted CR-only and CRLF definitions: pin/revision preview and apply,
+      byte-identical no-ops, exact intended edits, and preview nonmutation.
+      Any explicitly unsupported separator must fail with attributed JSON exit 2
+      during shared validation, not pass validation and crash during editing.
+      Basis: R19/R22/R24, D25 exact-byte grammar, plan/authoring.md no-op rules
+      and plan/results.md structured errors. Existing authoring fixtures use LF.
+      Baseline suite: `python3 -m unittest discover -s tests -p
+      'test_systura_*.py'` — 235 passed in 157.202 s, exit 0. The CR-only
+      reproductions left files/index unchanged; the CRLF apply changed bytes.
