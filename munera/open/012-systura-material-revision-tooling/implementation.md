@@ -1224,3 +1224,7 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
   change, lifecycle and prepared reindex. Final verification:
   `python3 -m unittest discover -s tests -p 'test_systura_*.py'` — 255 passed
   in 257.896 s, exit 0. Human acceptance remains pending.
+
+## 2026-11-14 — Implementation review 33
+
+- Added 1 step to be addressed.

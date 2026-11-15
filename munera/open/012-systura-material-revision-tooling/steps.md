@@ -1214,3 +1214,28 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
       incoming/outgoing links across change, retire, restore and prepared reindex.
       Odd/even backslash runs, unsupported literal examples, unchanged preview
       files/index and journal cleanup are covered.
+
+## R33 — Thirty-third implementation review follow-ups
+
+- [ ] Recognize escaped backticks before classifying inline-code spans in
+      `scripts/systura_navigation.py:code_pieces`. It pairs all backtick runs,
+      including escaped openers, before `navigation_text` checks escapes. Thus
+      genuine links between literal backticks are hidden from repair. A real-Git
+      fixture with committed A and tracked `notes.md` containing
+      `\`[A](systura/example/requirements/A-record.md)\`` reproduces the gap.
+      Preview `change A --path systura/example/requirements/A-renamed.md
+      --non-material`, then apply its saved response/token. Preview preserves
+      files/index; apply exits 0, deletes the old definition, creates the new
+      definition, and leaves notes.md unchanged with a broken link. An escaped
+      backtick outside code does not open a code span. Respect odd/even backslash
+      runs when finding openers, while retaining Markdown's literal backslash
+      behavior inside actual code spans. Add pure and real-Git preview/apply
+      regressions for genuine links beside escaped backticks and preserved actual
+      code examples. Check incoming/outgoing repair through change, lifecycle and
+      prepared reindex. Basis: R23 and the protocol Markdown boundary require
+      supported navigation repair and preservation of actual code examples.
+      R32 covers escaped link/HTML delimiters, not code-span classification;
+      existing unmatched/multibacktick tests do not cover escaped openers.
+      Baseline: `python3 -m unittest discover -s tests -p 'test_systura_*.py'`
+      — 255 passed in 259.395 s; the separate reproduction still leaves the link
+      broken after successful apply.

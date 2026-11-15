@@ -2,6 +2,11 @@
 
 ## Systura
 
+Task 012 review 33 added one unchecked R33 follow-up for escaped-backtick
+code-span classification. A real-Git apply leaves a genuine incoming link broken
+after moving its target. Baseline suite: 255 passed. See task steps.md for the
+reproduction and required checks.
+
 Task 012 R32 is complete. Navigation repair preserves escaped delimiters and
 literal examples while repairing genuine links after even backslash runs.
 Real-Git preview/apply tests cover change, lifecycle and prepared reindex,
