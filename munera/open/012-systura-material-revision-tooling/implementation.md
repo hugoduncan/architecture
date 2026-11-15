@@ -1176,3 +1176,11 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
 ## 2026-11-14 — Implementation review 28
 
 - Added 1 step to be addressed.
+
+- R28: addressed 1 review step. Resolve unsupported destination tokens before
+  affected-path comparison. Real-Git tests cover image/reference/HTML dot segments
+  across change, retire, restore and reindex; preview/apply refusals preserve
+  files/index and create no journal. External URLs/code and supported links remain
+  covered. Initial regression run reproduced acceptance (plus one fixture reset
+  defect, corrected). `python3 -m unittest discover -s tests -p 'test_systura_*.py'`:
+  247 passed in 214.933 s, exit 0. Design unchanged; human acceptance pending.

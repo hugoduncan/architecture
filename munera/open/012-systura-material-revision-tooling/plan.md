@@ -87,3 +87,11 @@ so accepted values and the next allocation can be formatted safely. Reject an
 out-of-range allocation during proposal catalog validation, before publication.
 Verify rejection and maximum-value JSON round trips in real-Git subprocesses with
 Python's conversion limit set to 640; do not change the protocol's integer model.
+
+## R28 equivalent navigation paths
+
+Check destination-like tokens left after supported links are removed. Resolve
+local paths with the same dot-segment normalization as supported links, then
+compare them with affected move/title paths. Preserve external URLs and code
+examples. Do not interpret or rewrite unsupported Markdown containers. Verify
+change, retire, restore and prepared reindex through preview and apply revalidation.

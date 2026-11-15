@@ -2,9 +2,11 @@
 
 ## Systura
 
-Task 012 review 28 added one open follow-up: reject unsupported incoming
-navigation with equivalent dot-segment paths before moving its target. See R28
-in the task steps for real-Git reproduction and required regression coverage.
+Task 012 R28 is complete. Unsupported navigation destinations are checked by
+resolved local path, including equivalent dot segments. Real-Git preview/apply
+regressions cover change, retire, restore and reindex without mutation or journals.
+External URLs and code examples remain preserved. Full Systura suite: 247 passed.
+Human acceptance remains pending.
 
 Task 012 R27 is complete. Revision inputs use an explicit 100-digit limit
 across markers, pins, selectors, CLI options, saved requests and conflict entries.

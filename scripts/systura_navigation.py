@@ -10,6 +10,8 @@ except ImportError:
 
 INLINE = re.compile(r'(?<!!)\[([^\[\]\n]+)\]\(([^\s()<>]+)\)')
 HTML = re.compile(r'''<!--.*?-->|<[/!?A-Za-z](?:[^>"']|"[^"]*"|'[^']*')*>''', re.S)
+# Delimiters bound destination-like tokens without interpreting unsupported syntax.
+DESTINATION_TOKEN = re.compile(r'''[^\s<>\[\]()"'=]+''')
 REFERENCE = re.compile(r'^ {0,3}\[[^\]]+\]:\s*\S+', re.M)
 
 
@@ -92,10 +94,19 @@ def prose(text, source, destination, moves, titles):
         remainder = piece
         for start, end in reversed(seen):
             remainder = remainder[:start] + remainder[end:]
-        for old in moves.keys() | titles.keys():
-            old_link = posixpath.relpath(old, posixpath.dirname(source))
-            if old_link in remainder:
-                raise ValueError(f'{source}: affected path outside supported inline link: {old_link}')
+        affected = moves.keys() | titles.keys()
+        for token in DESTINATION_TOKEN.findall(remainder):
+            # Resolve dot segments by the same rule as supported links. Query and
+            # encoded spellings remain unsupported; retain the literal-path guard.
+            try:
+                target = relative_target(source, token)
+            except ValueError:
+                target = None
+                if any(posixpath.relpath(old, posixpath.dirname(source)) in token
+                       for old in affected):
+                    raise ValueError(f'{source}: affected path outside supported inline link: {token}')
+            if target is not None and target[0] in affected:
+                raise ValueError(f'{source}: affected path outside supported inline link: {token}')
         if source != destination and re.search(r'\]\([^)]*\)', remainder):
             raise ValueError(f'{source}: unsupported link syntax in moved definition')
         pieces[number] = changed

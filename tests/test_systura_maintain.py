@@ -185,6 +185,49 @@ class ChangeLifecycleTests(MaintenanceFixture):
                         'invalid-maintenance', 'unsupported|outside supported')
 
 
+    def test_equivalent_unsupported_paths_reject_preview_and_apply(self):
+        renamed = 'systura/example/requirements/A-renamed.md'
+        operations = {
+            'change': ('change', 'A', '--path', renamed, '--non-material'),
+            'retire': ('retire', 'A'),
+            'restore': ('restore', 'A'),
+            'reindex': ('reindex', '--non-material'),
+        }
+        templates = {
+            'image': '![A]({directory}/./A-record.md#subject)',
+            'reference': '[a]: {directory}/../requirements/A-record.md',
+            'html': '<a href="{directory}/./A-record.md">A</a>',
+        }
+        baseline = self.git('rev-parse', 'HEAD').strip()
+        for operation, args in operations.items():
+            for syntax, template in templates.items():
+                with self.subTest(operation=operation, syntax=syntax):
+                    self.git('reset', '--hard', baseline)
+                    (self.root / renamed).unlink(missing_ok=True)
+                    notes = self.root / 'notes.md'
+                    notes.write_text('Navigation notes.\n')
+                    self.commit_records()
+                    directory = 'systura/example/requirements'
+                    if operation == 'restore':
+                        result = self.apply_cli('retire', 'A')
+                        self.assertEqual(0, result.returncode, result.stdout)
+                        self.commit_records()
+                        directory += '/archived'
+                    if operation == 'reindex':
+                        (self.root / self.path('A')).rename(self.root / renamed)
+                    response, saved = self.preview(*args)
+                    # The reference uses a parent segment that returns to its directory.
+                    text = template.format(directory=directory)
+                    if operation == 'restore':
+                        text = text.replace('../requirements/', '../archived/')
+                    notes.write_text(text + '\n')
+                    self.assert_rejected(args, 'invalid-maintenance', 'outside supported')
+                    self.assert_rejected(
+                        (*args, '--apply', '--preview', str(saved),
+                         '--token', response['token']),
+                        'invalid-maintenance', 'outside supported')
+
+
     def test_reference_style_affected_links_fail(self):
         (self.root / 'notes.md').write_text('[named]: systura/example/requirements/A-record.md\n')
         self.commit_records()

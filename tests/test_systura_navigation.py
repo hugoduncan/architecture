@@ -32,6 +32,25 @@ class NavigationTests(unittest.TestCase):
                                  {'docs/A.md': 'docs/new.md'}, {}))
 
 
+    def test_equivalent_paths_preserve_external_links_and_code_examples(self):
+        examples = ('![A](./A.md)', '[a]: nested/../A.md',
+                    '<a href="./A.md">A</a>')
+        for example in examples:
+            with self.subTest(example=example):
+                text = f'`{example}`\n\n```markdown\n{example}\n```\n'
+                text += ('![A](https://example.org/docs/./A.md)\n'
+                         '<a href="//example.org/docs/./A.md">A</a>\n'
+                         '[remote]: https://example.org/docs/../docs/A.md\n'
+                         '[A](nested/../A.md#subject)\n')
+                self.assertEqual(text.replace('[A](nested/../A.md#subject)',
+                                              '[A](new.md#subject)'),
+                                 rewrite(text, 'docs/B.md', 'docs/B.md',
+                                         {'docs/A.md': 'docs/new.md'}, {}))
+        with self.assertRaisesRegex(ValueError, 'outside supported'):
+            rewrite('![A](nested/../A.md)', 'docs/B.md', 'docs/B.md',
+                    {}, {'docs/A.md': ('A', 'New')})
+
+
     def test_title_repair_rejects_affected_unsupported_container(self):
         with self.assertRaisesRegex(ValueError, 'outside supported'):
             rewrite('<span title="[A — Old](A.md)">example</span> [A — Old](A.md)',

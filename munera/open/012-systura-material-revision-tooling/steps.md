@@ -1072,7 +1072,7 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
 
 ## R28 — Twenty-eighth implementation review follow-ups
 
-- [ ] Reject affected unsupported navigation with equivalent relative path
+- [x] Reject affected unsupported navigation with equivalent relative path
       spellings. `scripts/systura_navigation.py:prose` checks the unsupported
       remainder only for the literal `posixpath.relpath` spelling of each old
       path. At `4d9d6a2`, commit numbered A and tracked `notes.md` containing
