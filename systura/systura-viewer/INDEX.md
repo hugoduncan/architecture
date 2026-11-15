@@ -42,6 +42,11 @@ undecided; graph output alone is not complete review evidence.
   committed non-pending endpoints. No general evidence-session mechanism. Keep the
   CLI's exact-input safeguards within publication, not across the full review interval.
 
+- [VIEW-D3 — Use a Request Token and Localhost by Default](decisions/VIEW-D3-use-a-request-token-and-localhost-by-default.md)
+  — protect repository writes with a secret request token; listen only on localhost
+  by default. Token delivery and lifetime remain open. This resolves the mechanism
+  left open in VIEW-D1 without changing its browser/local-service delivery choice.
+
 ## Product maturity
 
 [VIEW-R14 — Maintain Prototype Maturity](requirements/VIEW-R14-maintain-prototype-maturity.md)
@@ -81,7 +86,7 @@ AND/OR grouping, or satisfaction. No reviewed dependency pins are implied.
 
 VIEW-R1 and VIEW-R8 are at revision 3. VIEW-R4, VIEW-R12, VIEW-R13, VIEW-R16,
 and VIEW-R18 are at revision 2. Other viewer requirements are at revision 1.
-VIEW-D1 and VIEW-D2 start at revision 1. VIEW-D2's Addresses links remain unassessed;
+VIEW-D1, VIEW-D2, and VIEW-D3 start at revision 1. VIEW-D2's and VIEW-D3's Addresses links remain unassessed;
 committing their targets does not itself reconcile them or supply reviewed pins.
 
 ## Additional operating context

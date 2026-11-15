@@ -38,7 +38,10 @@ advance to revision 2; VIEW-R8 advances to 3. CLI publication safeguards remain.
 The protocol no longer mandates exact-input checks across review. Public-interface
 binding of the viewer's expected revision/pin checks still needs implementation;
 no viewer conformance claim.
-Framework, transport, service lifecycle, and request protection remain open.
+[VIEW-D3](../systura/systura-viewer/decisions/VIEW-D3-use-a-request-token-and-localhost-by-default.md)
+selects a secret request token for repository writes and localhost-only listening by
+default. Token delivery and lifetime remain open; remote access stays outside scope.
+Framework, transport, and service lifecycle also remain open.
 
 [Task 013](../munera/open/013-systura-cli-operation-lock/design.md) implements
 [CLI-D1](../systura/systura-cli/decisions/CLI-D1-use-one-operation-lock-and-atomic-file-replacement.md):

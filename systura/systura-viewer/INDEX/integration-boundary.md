@@ -30,6 +30,12 @@ The independent protocol now leaves concurrency behavior to implementations unde
 It no longer mandates exact-input rechecks across review. The CLI's operation-level
 safeguards remain; expected revision/pin binding for the viewer is still separate work.
 
+Selected request protection: [VIEW-D3](../decisions/VIEW-D3-use-a-request-token-and-localhost-by-default.md)
+requires a secret request token for repository writes and localhost-only listening by
+default. The service rejects missing or invalid write tokens. Token delivery must not
+disclose the secret to unrelated websites. This token is separate from CLI preview/apply
+tokens; remote access remains outside scope.
+
 Unknown decisions and integration work, to resolve before implementation acceptance:
 
 - Browser/service frameworks, local connection protocol, packaging, startup and shutdown;
@@ -37,9 +43,10 @@ Unknown decisions and integration work, to resolve before implementation accepta
 - Public CLI support for binding expected edge/revision/pin values and non-pending
   endpoint checks to publication, without a general session interface. Preserve the
   CLI's existing write safeguards without claiming that an unrelated read is bound.
-- Local write-boundary implementation and repository selection, including protection
-  against write requests from unrelated websites. This protection is required by the
-  selected browser/service delivery. No separate user or role design is required.
+- Local write-boundary implementation and repository selection, including token
+  generation, delivery, lifetime, renewal, request encoding, and whether reads require
+  the token. Verify protection against write requests from unrelated websites and
+  default loopback-only binding. No separate user or role design is required.
 - How unresolved/adverse review prose is authored and saved without becoming a second
   authoritative review ledger; read access must preserve existing prose regardless.
 - Comparison layout and exact historical-occurrence selection when a revision has
