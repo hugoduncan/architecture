@@ -33,6 +33,23 @@ Indexes were regenerated through preview/apply. Working validation and relations
 check passed at addition: 109 nodes, 286 edges, 46 existing incomplete pins.
 CLI-R16 is committed in `251ece6`.
 
+### Systura viewer — expanded operating context
+
+The user accepted the context-guide proposals, including offline local operation.
+[Viewer index](../systura/systura-viewer/INDEX.md) now includes VIEW-R16–R20 at revision 1:
+CLI model operations, repository authority, coexistence with editors/Git, explicit CLI
+compatibility/availability, and offline operation with repository content kept local.
+VIEW-R1 advances to revision 3 for the explicit editor/terminal workflow obligation;
+VIEW-R5/R7 retain revision 1 after human-responsibility rationale clarification.
+Relationships remain appropriate; no pins advanced or incoming reviewable links to
+VIEW-R1. Supported CLI versions/platforms, model size, and transport remain undecided.
+Integration detail moved to the linked `INDEX/integration-boundary.md` to keep viewer
+documents below 1,000 words. CLI/protocol requirements and runtime code are unchanged.
+Working validation and relationship check pass: 116 nodes, 294 edges, 46 existing
+incomplete pins. All 49 viewer links resolve. The user authorized committing these
+changes; no implementation or satisfaction claim. Earlier count/revision statements
+below describe prior changes.
+
 ### Systura viewer maturity
 
 The user requested **prototype** maturity for the Systura viewer. New requirement

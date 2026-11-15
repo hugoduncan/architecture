@@ -61,7 +61,12 @@ VIEW-R12	systura-viewer	Make Loading and Failure States Explicit	systura/systura
 VIEW-R13	systura-viewer	Keep Local Repository Operations Safe	systura/systura-viewer/requirements/VIEW-R13-keep-local-repository-operations-safe.md
 VIEW-R14	systura-viewer	Maintain Prototype Maturity	systura/systura-viewer/requirements/VIEW-R14-maintain-prototype-maturity.md
 VIEW-R15	systura-viewer	Use the Systura CLI as the Graph Provider	systura/systura-viewer/requirements/VIEW-R15-use-the-systura-cli-as-the-graph-provider.md
+VIEW-R16	systura-viewer	Use the Systura CLI for Model Operations	systura/systura-viewer/requirements/VIEW-R16-use-the-systura-cli-for-model-operations.md
+VIEW-R17	systura-viewer	Keep the Repository Authoritative	systura/systura-viewer/requirements/VIEW-R17-keep-the-repository-authoritative.md
+VIEW-R18	systura-viewer	Coexist with Editors and Git Operations	systura/systura-viewer/requirements/VIEW-R18-coexist-with-editors-and-git-operations.md
+VIEW-R19	systura-viewer	Make CLI Compatibility and Availability Explicit	systura/systura-viewer/requirements/VIEW-R19-make-cli-compatibility-and-availability-explicit.md
 VIEW-R2	systura-viewer	Explore Propositions Without Losing Context	systura/systura-viewer/requirements/VIEW-R2-explore-propositions-without-losing-context.md
+VIEW-R20	systura-viewer	Operate Locally Without Hosted Dependencies	systura/systura-viewer/requirements/VIEW-R20-operate-locally-without-hosted-dependencies.md
 VIEW-R3	systura-viewer	Inspect Directed Typed Relationships	systura/systura-viewer/requirements/VIEW-R3-inspect-directed-typed-relationships.md
 VIEW-R4	systura-viewer	Identify Model State and Evidence Scope	systura/systura-viewer/requirements/VIEW-R4-identify-model-state-and-evidence-scope.md
 VIEW-R5	systura-viewer	Distinguish Consistency Findings from Review Judgments	systura/systura-viewer/requirements/VIEW-R5-distinguish-consistency-findings-from-review-judgments.md

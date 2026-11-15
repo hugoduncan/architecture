@@ -27,6 +27,10 @@ workflow and direct the user to a separate source-edit review.
 
 ## Rationale/source
 
+The developer supplies the code and domain knowledge needed for the local judgment;
+the viewer presents evidence and records the explicit judgment, not its own semantic
+conclusion. The user confirmed this responsibility split.
+
 The user explicitly requested marking outdated links as needing no changes and updating the link version. This refines VIEW-R1 as a target-pin update, not source revision allocation or model approval.
 
 ## Satisfaction criterion

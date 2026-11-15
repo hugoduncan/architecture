@@ -54,17 +54,41 @@ remain in force. This constraint does not claim that a viewer implementation exi
 - [VIEW-R12 — Make Loading and Failure States Explicit](requirements/VIEW-R12-make-loading-and-failure-states-explicit.md)
 - [VIEW-R13 — Keep Local Repository Operations Safe](requirements/VIEW-R13-keep-local-repository-operations-safe.md)
 
-VIEW-R2–R7, VIEW-R9–R13, and VIEW-R15 contribute to VIEW-R1. VIEW-R15 starts at
-revision 1 and has a Related to link to CLI-R15; no reviewed dependency pin is implied.
-VIEW-R8 refines VIEW-R7’s
-publication obligation. These are partial refinements, not proof of complete
-coverage, AND/OR grouping, or satisfaction. VIEW-R1, VIEW-R8, and VIEW-R13 are at
-revision 2: local developer scope, direct apply without built-in diff review, and
-existing repository permissions change their governing obligations. VIEW-R7,
-VIEW-R12, and VIEW-R14 retain revision 1 after non-material terminology alignment;
-link judgment, retry safety, and maturity obligations are unchanged. The outgoing
-Refines/Related to contributions remain appropriate; no pins are advanced. No
-reviewed dependency pins or implementation decisions are invented.
+- [VIEW-R14 — Maintain Prototype Maturity](requirements/VIEW-R14-maintain-prototype-maturity.md)
+- [VIEW-R15 — Use the Systura CLI as the Graph Provider](requirements/VIEW-R15-use-the-systura-cli-as-the-graph-provider.md)
+- [VIEW-R16 — Use the Systura CLI for Model Operations](requirements/VIEW-R16-use-the-systura-cli-for-model-operations.md)
+- [VIEW-R17 — Keep the Repository Authoritative](requirements/VIEW-R17-keep-the-repository-authoritative.md)
+- [VIEW-R18 — Coexist with Editors and Git Operations](requirements/VIEW-R18-coexist-with-editors-and-git-operations.md)
+- [VIEW-R19 — Make CLI Compatibility and Availability Explicit](requirements/VIEW-R19-make-cli-compatibility-and-availability-explicit.md)
+- [VIEW-R20 — Operate Locally Without Hosted Dependencies](requirements/VIEW-R20-operate-locally-without-hosted-dependencies.md)
+
+VIEW-R2–R7, VIEW-R9–R13, and VIEW-R15–R20 contribute to VIEW-R1. VIEW-R8
+refines VIEW-R7's publication obligation. VIEW-R14 relates to VIEW-R1, and VIEW-R15
+relates to CLI-R15. These are partial contributions, not proof of complete coverage,
+AND/OR grouping, or satisfaction. No reviewed dependency pins are implied.
+
+VIEW-R1 is at revision 3: fitting the editor and terminal workflow adds an explicit
+obligation. VIEW-R8 and VIEW-R13 remain at revision 2. VIEW-R16–R20 start at revision 1.
+VIEW-R5 and VIEW-R7 retain revision 1: the added human-context rationale clarifies the
+existing developer-judgment boundary without changing their obligations or checks.
+Existing outgoing relationships remain appropriate; no pins are advanced.
+
+## Additional operating context
+
+Following the [context guide](../../ramora/system-design/context.md), the model separates:
+
+- **Human environment:** the developer supplies code and domain knowledge and uses
+  the viewer alongside an editor, terminal, and Git. The viewer does not replace
+  semantic judgment or require source editing and Git work to move into it.
+- **Interacting systems:** the CLI provides graph data and model operations. Repository
+  definitions remain authoritative, Git retains history, and editors and Git tools
+  may change the worktree while the viewer is open. Caches are disposable.
+- **Constraints:** a compatible local CLI is required. After installation, normal use
+  works without Internet access or hosted services and keeps repository content local.
+  Manual refresh and one documented compatible CLI version can suffice for the prototype.
+
+These constraints do not select a delivery framework, automatic file watcher, separate
+model database, or broad compatibility policy.
 
 ## Meaning of consistency and confirmation
 
@@ -95,32 +119,6 @@ CSS conventions, a component library, a graph layout engine, or a server framewo
 
 ## Integration boundary and open design questions
 
-The existing CLI exposes graph data, definitions/history, validation, direct freshness,
-and preview/apply pin operations. Graph output alone has no freshness or definition
-content. The viewer needs coherent review evidence, not just a graph visualization.
-See [command documentation](../systura/revision-tooling.md) and the independent protocol’s
-[local review](../../systura-protocol/relation-aware-reviews.md) and
-[publication rules](../../systura-protocol/revision-tooling.md) for context. This
-model states its own viewer obligations rather than claiming CLI features satisfy them.
-The CLI's internal preview/apply safety mechanism remains available. It does not
-require a viewer diff display or a second user confirmation. CLI and protocol
-requirements are not changed by this viewer-scope revision.
-
-Unknown decisions, to resolve before implementation:
-
-- Local delivery and connection: desktop application, browser with local service,
-  or another local arrangement; imported-snapshot support beyond read-only inspection.
-- Coherent capture across graph, status, definitions, and history. Existing separate
-  command results do not by themselves establish one shared working snapshot.
-- Local write boundary and repository selection; if a local web service is used,
-  protection against write requests from unrelated websites. No separate user or
-  role design is required.
-- How unresolved/adverse review prose is authored and saved without becoming a second
-  authoritative review ledger; read access must preserve existing prose regardless.
-- Comparison layout and exact historical-occurrence selection when a revision has
-  several retained states; no unique exact review basis is inferred from a pin alone.
-- Supported browsers/devices, representative model sizes, latency targets, and user
-  evaluation conditions. No performance or usability threshold is claimed yet.
-
-A decisions/qualities set and implementation plan can follow requirement review.
-No Munera implementation task or runtime change is included in this proposal.
+See [integration boundary and open design questions](INDEX/integration-boundary.md)
+for CLI/protocol boundaries, evidence coherence, local delivery, supported versions,
+and remaining implementation choices. No implementation or satisfaction is claimed.

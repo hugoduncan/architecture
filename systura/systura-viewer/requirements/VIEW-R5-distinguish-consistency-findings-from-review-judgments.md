@@ -25,6 +25,10 @@ or approval. Do not propagate staleness through an unchanged intermediate revisi
 
 ## Rationale/source
 
+The developer supplies knowledge of the code and its intended behavior. The viewer
+supplies model information and mechanical findings, not a judgment of requirement
+satisfaction or decision appropriateness. The user confirmed this responsibility split.
+
 Consistency inspection refines VIEW-R1 while preserving Systura structural, freshness, and local-review boundaries. “Consistency” is not an automatic proof of compatible meanings.
 
 ## Satisfaction criterion
