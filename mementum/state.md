@@ -2,6 +2,10 @@
 
 ## Systura
 
+Task 012 review R29 found an unsupported encoded/query navigation rejection gap.
+One unchecked follow-up is in steps.md; real-Git preview/apply reproductions
+move the definition while leaving affected image links unchanged.
+
 Task 012 R28 is complete. Unsupported navigation destinations are checked by
 resolved local path, including equivalent dot segments. Real-Git preview/apply
 regressions cover change, retire, restore and reindex without mutation or journals.

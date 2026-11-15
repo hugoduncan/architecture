@@ -1097,3 +1097,31 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
       Baseline verification: `python3 -m unittest discover -s tests -p
       'test_systura_*.py'` — 245 passed in 208.992 s. The passing suite does
       not cover the equivalent-path reproductions above.
+
+## R29 — Twenty-ninth implementation review follow-ups
+
+- [ ] Reject unsupported encoded/query destinations without falling back to
+      literal affected-path matching. In `scripts/systura_navigation.py:prose`,
+      `relative_target` rejects `%` and `?`, but the exception handler suppresses
+      rejection unless the canonical relative path occurs literally in the token.
+      At `94731fd`, two separate real-Git fixtures with committed A and tracked
+      `notes.md` reproduce this with
+      `![A](systura/ex/requirements/%41-record.md)` and
+      `![A](systura/ex/requirements/./A-record.md?view=1)`.
+      Run `systura_maintain.py change A --path
+      systura/ex/requirements/A-renamed.md --non-material`, then apply its saved
+      preview/token. Each preview and apply exits 0; apply removes the old
+      definition but leaves the image destination unchanged. Both previews
+      preserve files/index. Reject these unsupported local destinations rather
+      than silently skipping them or expanding automatic rewriting to them.
+      Preserve external URLs and literal code examples. Add real-Git subprocess
+      regressions for encoded and query-bearing image/reference/HTML destinations,
+      including preview and apply revalidation; require attributed
+      `invalid-maintenance`, exit 2, unchanged files/index and no journal.
+      Check the shared change/lifecycle/reindex boundary. Basis: R23 and the
+      Markdown boundary in `systura-protocol/navigation-maintenance.md`.
+      R28 covers resolvable dot segments, but not this exception-handler branch;
+      existing encoded/query tests cover supported inline-link matching only.
+      Baseline verification: `python3 -m unittest discover -s tests -p
+      'test_systura_*.py'` — 247 passed in 211.578 s. The separate real-Git
+      reproductions above still succeed incorrectly.

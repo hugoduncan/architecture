@@ -1184,3 +1184,7 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
   covered. Initial regression run reproduced acceptance (plus one fixture reset
   defect, corrected). `python3 -m unittest discover -s tests -p 'test_systura_*.py'`:
   247 passed in 214.933 s, exit 0. Design unchanged; human acceptance pending.
+
+## 2026-11-14 — Implementation review 29
+
+- Added 1 step to be addressed.
