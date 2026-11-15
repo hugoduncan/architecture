@@ -1018,3 +1018,5 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
 - T19: named and reset reindex stale-input cases. Focused test passed after correcting the staged case to stage a valid prose edit, not an inconsistent title.
 
 - T19: split maintenance by concern; eight pure rewrite tests use no Git fixture. Shared review subprocess helper. Maintenance/navigation: 47 tests passed.
+
+- R14: lifecycle preview/apply scopes are retire/restore; literal CLI assertions pass. Maintenance: 39 tests passed.

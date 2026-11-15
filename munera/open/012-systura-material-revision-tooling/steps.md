@@ -727,7 +727,7 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
       and nested request fields; reject missing/unknown/invalid fields with a structured exit-2
       error before dispatch. Add subprocess cases for malformed pin/revision/init requests with
       valid recomputed tokens, asserting no file/index changes or journal creation.
-- [ ] Align maintenance lifecycle result scopes with plan/results.md. `systura_maintain.OPERATION_SCOPE`
+- [x] Align maintenance lifecycle result scopes with plan/results.md. `systura_maintain.OPERATION_SCOPE`
       maps both `retire` and `restore` to `lifecycle`; a real-Git `retire R1` preview returns that
       value, but the frozen schema requires the base operation (`retire` or `restore`) for both
       preview and apply. Correct the mapping and add literal scope assertions for both operations

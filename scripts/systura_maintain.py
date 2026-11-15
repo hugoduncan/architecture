@@ -151,7 +151,7 @@ def recover(root):
     return publish.recover(Path(root).resolve())
 
 
-OPERATION_SCOPE = {'change': 'change', 'retire': 'lifecycle', 'restore': 'lifecycle',
+OPERATION_SCOPE = {'change': 'change', 'retire': 'retire', 'restore': 'restore',
                    'reindex': 'reindex', 'recover': 'recovery'}
 
 

@@ -277,7 +277,11 @@ class ChangeLifecycleTests(MaintenanceFixture):
                 ('retire', 2, 'archived/A-record.md', 'A-record.md'),
                 ('restore', 3, 'A-record.md', '../A-record.md')):
             with self.subTest(operation=operation):
-                result = self.apply_cli(operation, 'A')
+                response, saved = self.preview(operation, 'A')
+                self.assertEqual(operation, response['scope'])
+                result = self.run_cli(operation, 'A', '--apply', '--preview', str(saved),
+                                      '--token', response['token'])
+                self.assertEqual(operation, json.loads(result.stdout)['scope'])
                 self.assertEqual(0, result.returncode, result.stdout)
                 retired = operation == 'retire'
                 a = self.root / f"systura/example/requirements/{'archived/' if retired else ''}A-record.md"
