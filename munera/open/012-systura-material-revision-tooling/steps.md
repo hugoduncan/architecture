@@ -1,5 +1,8 @@
 # Steps
 
+Current phase: bounded acceptance review; see [review scope and stopping rule](acceptance-review.md).
+Implementation and R1–R33 follow-ups are complete. Human acceptance is pending.
+
 ## P1 — Reconcile attributed plan-review follow-ups
 
 The checked items below complete planning only. [Design follow-ups](design-steps.md)
@@ -1243,3 +1246,15 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
       R33 verification: 257 Systura tests passed (261.077 s). Pure and real-Git
       cases cover escaped openers, literal backslashes inside code, incoming/
       outgoing repairs, preview nonmutation, unchanged Git index and no journal.
+
+## Bounded acceptance review and handoff
+
+- [x] Record the acceptance baseline, blocker criteria and stopping rule; correct stale status.
+      User direction: stop the unrestricted review cycle; run the remaining three reviews.
+- [x] Run one documentation review against current commands, contracts and evidence.
+- [x] Run one test-shaper review for test clarity, signal, robustness and economy.
+- [x] Run one code-shaper review for simplicity, consistency and robustness.
+- [x] Consolidate blockers, non-blocking findings and known limits for human acceptance.
+      [Results](acceptance-review-results.md): one docs blocker; code/test findings
+      are non-blocking. Full suite: 257 passed. No fixes or re-review started.
+- [ ] Obtain human acceptance before closure and removal of acceptance-pending wording.

@@ -1233,3 +1233,21 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
   parity; closing runs inside code retain literal backslash behavior. Pure and
   real-Git change/lifecycle/reindex regressions pass. Full Systura suite:
   257 passed in 261.077 s. Human acceptance remains pending.
+
+
+## 2026-11-14 — Bounded acceptance review
+
+- User directed an end to unrestricted review cycles and requested the remaining
+  docs, test-shaper and code-shaper reviews. Added acceptance-review.md with the
+  existing R19–R27 baseline, blocker criteria and an explicit human stopping rule.
+  Corrected task/orchestration status and condensed the working-state bootloader.
+  No requirement, proposition or protocol boundary was weakened.
+- Completed one read-only delegated pass for each requested concern. Docs found
+  one R25 blocker: stale model-index implementation status. Test-shaper and
+  code-shaper found no blockers; quality findings are non-blocking. Evidence and
+  exact locations are in acceptance-review-results.md. No fixes were started.
+- Parent full suite: `python3 -m unittest discover -s tests -p 'test_systura_*.py'`
+  completed, 257 tests in 259.509 s, OK. Targeted reviewer checks and the deliberate
+  Git-signing fixture failure are recorded separately in the results.
+- Human decision remains pending on the bounded documentation remedy and acceptance.
+  No production code or test changes; no automatic further review or closure.

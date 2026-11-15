@@ -1,10 +1,11 @@
 # Plan
 
-## Design ready for review
+## Bounded acceptance review
 
-- [012 — Systura material-revision and pinned-link tooling](open/012-systura-material-revision-tooling/design.md)
-  — reconciled with CLI product requirements: R19–R27, D25–D30/D32;
-  implementation planning and execution not started.
+- [012 — Systura material-revision and pinned-link tooling](open/012-systura-material-revision-tooling/acceptance-review.md)
+  — implemented; docs, test-shaper and code-shaper reviews complete.
+  One documentation blocker remains; see the task review results.
+  No automatic fix/review loop; human acceptance pending.
 
 ## Awaiting review
 

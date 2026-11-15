@@ -2,127 +2,20 @@
 
 ## Systura
 
-Task 012 R33 is complete. Inline-code openers respect backslash parity;
-backslashes inside actual code remain literal. Pure and real-Git tests cover
-incoming/outgoing repair and exact code preservation through change, lifecycle
-and prepared reindex. Full Systura suite: 257 passed. Human acceptance remains
-pending.
+Task 012 implementation and R1–R33 follow-ups are complete; human acceptance is
+pending. The user directed a bounded finish after repeated reviews failed to
+converge. All three requested reviews are complete. Docs found one R25 blocker: stale
+model-index implementation status. Test/code-shaper findings are non-blocking.
+See [review results](../munera/open/012-systura-material-revision-tooling/acceptance-review-results.md). Do not start automatic fixes or general re-review.
+[Acceptance review](../munera/open/012-systura-material-revision-tooling/acceptance-review.md)
+owns the baseline and stopping rule. Existing requirements are not waived.
+New parent full-suite run: 257 passed in 259.509 s. No production code or tests
+changed. The bounded documentation remedy awaits authorization.
+Execution history and evidence stay in the task, not this bootloader.
 
-Task 012 R32 is complete. Navigation repair preserves escaped delimiters and
-literal examples while repairing genuine links after even backslash runs.
-Real-Git preview/apply tests cover change, lifecycle and prepared reindex,
-including incoming/outgoing links and exact literal-byte preservation.
-Full Systura suite: 255 passed. Human acceptance remains pending.
-
-Task 012 R31 is complete. Reference definitions inside block quotes and lists
-now trigger unsupported-navigation refusal. Real-Git preview/apply cases cover
-incoming/outgoing references across change, lifecycle and prepared reindex, with
-no mutation or journals on refusal. Code examples remain preserved. Full Systura
-suite: 253 passed. Human acceptance remains pending.
-
-Task 012 R30 is complete. Unsupported-destination checks use navigation contexts,
-not arbitrary prose tokens. Real-Git preview/apply cases preserve punctuation and
-Markdown escapes through title/path change, retire, restore and prepared reindex.
-R28/R29 rejection cases still pass. Full Systura suite: 251 passed. Human
-acceptance remains pending.
-
-Task 012 R29 is complete. Unsupported local encoded/query destination tokens
-now fail without a literal-path fallback. Real-Git image/reference/HTML cases
-cover change, retire, restore and reindex preview/apply revalidation, with no
-mutation or journals. External URLs and code examples remain preserved.
-Full Systura suite: 249 passed. Human acceptance remains pending.
-
-Task 012 R28 is complete. Unsupported navigation destinations are checked by
-resolved local path, including equivalent dot segments. Real-Git preview/apply
-regressions cover change, retire, restore and reindex without mutation or journals.
-External URLs and code examples remain preserved. Full Systura suite: 247 passed.
-Human acceptance remains pending.
-
-Task 012 R27 is complete. Revision inputs use an explicit 100-digit limit
-across markers, pins, selectors, CLI options, saved requests and conflict entries.
-Real-Git subprocess tests verify structured rejection, nonmutation, maximum-value
-JSON output and allocation overflow at Python's minimum conversion limit.
-Full Systura suite: 245 passed. Human acceptance remains pending.
-
-Task 012 R26 is complete. Reindex enforces new-revision and retained-ID checks
-for IDs absent from HEAD even when working index rows exist. Real-Git preview
-and apply revalidation reject both cases without mutation or journals; valid
-new IDs and existing prepared revisions remain supported. Full Systura suite:
-243 passed. Human acceptance remains pending.
-
-Task 012 R25 is complete. Navigation rewriting detects HTML and nested labels
-before consuming embedded links. Real-Git preview/apply revalidation rejects
-affected incoming and moved-definition cases without mutation or journals.
-Supported links and code examples retain their behavior. Full Systura suite:
-240 passed. Human acceptance remains pending.
-
-Task 012 R24 is complete. Pin and marker edits preserve parser-accepted line
-terminators; init preserves the heading line style. Real-Git CLI coverage checks
-all accepted separators, mixed endings, exact edits, no-ops, init and lifecycle.
-Full Systura suite: 237 passed. Human acceptance remains pending.
-
-Task 012 R23 is complete. Refines cycle errors identify the detected closing
-edge. Real-Git multiple-parent tests verify consistent diagnostic attribution,
-no partial graph and nonmutation; deep-chain coverage remains. Full Systura
-suite: 235 passed. Human acceptance remains pending.
-
-Task 012 R22 is complete. Refines cycle validation uses an explicit traversal
-stack and constant-time active membership. Real-Git 1,101-node chain/cycle tests
-verify complete graph export, attributed errors and nonmutation. Full Systura
-suite: 234 passed. Human acceptance remains pending.
-
-
-Task 012 R21 is complete. Git snapshots validate scan-ancestor modes before
-leaf filtering and retained adoption classification. Real-Git regressions cover
-staged, HEAD, repaired retained history and independent roots, with read and
-revision preview/apply refusal without mutation. Full Systura suite: 233 passed.
-Human acceptance remains pending.
-
-Task 012 R20 is complete. Shared validation rejects symlinked model indexes
-before current absence and retained adoption classification. Real-Git regressions
-cover all seven index paths and independent symlink-only retained roots, including
-read and revision preview/apply refusal without mutation. Full Systura suite:
-232 tests passed. Human acceptance remains pending.
-
-Task 012 R19 recovery path-type follow-up is complete. Recovery rejects non-regular
-leaves and symlink/non-directory ancestors before reading journaled files or writing
-rollback bytes; absent-path rollback remains supported. Bounded real-Git regressions
-pass; full Systura suite: 230 tests passed. Human acceptance remains pending.
-
-Both R18 review follow-ups are complete: unavailable current Git blobs return
-attributed errors, and non-regular working model paths/scan ancestors are rejected
-without opening FIFOs. Full Systura suite: 228 tests passed. Human acceptance
-remains pending. See task 012 implementation.md for evidence.
-
-Task 012 review follow-ups T19/R14 are complete. The numbered CLI validates saved
-requests before dispatch; maintenance lifecycle scopes are `retire`/`restore`.
-Independent shared test-state checks and separated maintenance/navigation suites
-cover 220 passing tests. See the task implementation record for evidence.
-Human acceptance remains pending. Older planning/tooling-pending notes below are historical.
-
-Implementation review 15 follow-up R15 is complete: writer requests compare the
-first manifest with the final capture, bind loaded conflict digests, and use
-captured ref object IDs for history. Real-Git boundary regressions cover staged-only,
-ref, conflict-file and same-byte replacement races. The full suite passes 221 tests.
-Human acceptance remains pending.
-
-Implementation review 16 follow-up R16 is complete: captured writer roots reject
-missing/corrupt commit and tag objects with `history-unavailable`; valid blob/tree
-refs remain supported. Real-Git preview/apply regressions verify nonmutation and
-no journal. The full suite passes 223 tests. Human acceptance remains pending.
-
-R17 retained-subtree follow-up is complete: missing/corrupt independent adoption
-roots fail closed for history/preview/apply. Revision/history suites pass 40 tests.
-R17 raw read-ref capture is also complete: reads compare raw ref IDs and load
-history from captured objects. Real-Git tag/blob/tree races are rejected. Full
-Systura suite: 226 passed. Human acceptance remains pending.
-
-- Adoption and orientation: [systure-README.md](../systure-README.md).
-- Operational rules: [systura.md](../systura.md); load task-specific details from there.
-- Requirements, decisions, and qualities: [development index](../systura/INDEX.md).
-- Task status and history: [Munera plan](../munera/plan.md).
-
-Keep execution history and verification evidence in Munera, not this bootloader.
+- Operational rules: [systura.md](../systura.md).
+- Model: [development index](../systura/INDEX.md).
+- Task status: [Munera plan](../munera/plan.md).
 
 ### Systura viewer — proposed requirements
 
@@ -151,26 +44,13 @@ no freshness, so viewer review needs separate coherent evidence. See current
 ### Systura tooling and product model
 
 Protocol/model use material revisions, pinned local review, and unpinned Refines.
-Current Python tools still reject pins/Refines; don't use old checks as conformance
-proof. [CLI product requirements](../systura/systura-cli/INDEX.md) CLI-R1–CLI-R15
-are committed through `70ca6a6`.
-
-[Task 012](../munera/open/012-systura-material-revision-tooling/design.md) now maps
-CLI-R8–CLI-R15 to R19–R27, including discovery, complete read-only graph export and
-Refines validation. R19/R24/R25 advance to revision 2; new R26/R27 and D32 start at 1.
-Other trace-only edits retain revision. D32 adds captured-catalog projections without
-replacing D27's query/authoring roles. Addresses links remain unassessed; don't silently
-pin revised/pending targets. See task product-allocation.md for scope and review.
-[Plan contracts](../munera/open/012-systura-material-revision-tooling/plan.md) now
-resolve all 11 attributed plan-review follow-ups; P1 is checked, implementation S1–S7
-remains unchecked. A subsequent ambiguity review added two follow-ups in
-[design-steps](../munera/open/012-systura-material-revision-tooling/design-steps.md):
-retained-read pending context is now frozen (required repository-wide current validation);
-reindex working-only preparation and pre-/post-repair pending are also frozen.
-Both P2 follow-ups are checked; their real-Git cases remain planned, not executed.
-No tooling implementation or runtime conformance claim yet.
+Task 012 implements these in the Python CLI, including discovery and complete
+read-only graph export. Acceptance is pending, not implementation planning.
+[CLI product requirements](../systura/systura-cli/INDEX.md) allocate to R19–R27;
+see task `product-allocation.md`, `acceptance-matrix.md`, and `implementation.md`.
 No compatibility adapter, viewer, graph filtering/write-back, or live-issue
-reconciliation. Existing unresolved bases/assessment history are preserved.
+reconciliation. Existing unresolved bases and assessment history are preserved;
+structural validity and freshness do not establish approval.
 
 ## KAOS view and authoritative model
 

@@ -3,9 +3,10 @@
 ## Approach and authority
 
 Implement R19–R27 with Python 3.10+ standard library and Git, replacing SHA/event
-semantics rather than adapting them. `design.md` remains read-only. The contracts
-below resolve the attributed plan-review follow-ups; they specify future behavior,
-not implemented capabilities or acceptance evidence.
+semantics rather than adapting them. The contracts below resolve the attributed
+plan-review follow-ups; they specify required behavior, not acceptance evidence. Implementation results are recorded in
+`implementation.md` and `acceptance-matrix.md`. The remaining work follows
+[bounded acceptance review](acceptance-review.md).
 
 Use one shared numbered catalog/typed-edge representation (D25), per-invocation
 retained-occurrence index (D26), common maintenance lock/journal (D28), external

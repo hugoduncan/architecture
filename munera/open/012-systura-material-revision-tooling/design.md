@@ -117,9 +117,8 @@ prehistory for corrupt numbered history, accepting stale review inputs, and navi
 silently advancing pins. D25–D30 and D32 address these boundaries without claiming zero risk.
 History enumeration may be costly; no unsupported performance target is selected.
 
-This is design work only. Create plan.md, steps.md, and implementation.md before
-execution. Planning must freeze command spelling/JSON inventory, preview-token and
-known-conflict inputs, discovery/export JSON contracts and snapshot capture, and
-the lineage adoption-detection algorithm with named tests;
-no user intent decision is deferred to arbitrary code behavior. If implementation
-requires a different governing choice, return for explicit design reconciliation.
+Implementation and the recorded R1–R33 follow-ups are complete. Human acceptance
+remains pending. The remaining work is the bounded review and acceptance process in
+[acceptance review](acceptance-review.md), not another unrestricted implementation
+review. Existing requirements remain in force; this process does not waive them.
+Any narrower Markdown contract or other governing change needs explicit reconciliation.
