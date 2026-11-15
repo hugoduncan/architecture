@@ -988,3 +988,31 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
       R24 verification: 237 Systura tests passed (199.801 s). Real-Git CLI
       tests cover every accepted definition separator, mixed endings, pin and
       revision edits/no-ops, init, lifecycle, and preview nonmutation.
+
+## R25 — Twenty-fifth implementation review follow-ups
+
+- [ ] Reject affected unsupported Markdown containers before rewriting their
+      embedded inline-link text. `scripts/systura_navigation.py:prose` applies
+      `INLINE.sub` inside HTML attributes and nested image/link labels, then
+      removes those matches from the remainder used to detect unsupported syntax.
+      At `4d0d09a`, commit a numbered A and tracked `notes.md` containing
+      `<a title="[A](systura/ex/requirements/A-record.md)">example</a>`.
+      Run `change A --path systura/ex/requirements/A-renamed.md --non-material`
+      through `systura_maintain.py`, then apply its saved preview/token. Both exit
+      0; apply changes the HTML title attribute to contain `A-renamed.md`.
+      This is attribute text, not a supported Markdown navigation link. Preview
+      leaves files/index unchanged, but accepts a proposal outside the documented
+      boundary. The same matcher rewrites the inner text in
+      `![alt [A](A.md)](image.png)` and nested link labels. Detect affected
+      unsupported containers before consuming inner matches; reject rather than
+      partially rewriting or silently skipping affected paths. Keep supported
+      plain links and literal fenced/inline-code examples unchanged in behavior.
+      Add real-Git CLI regressions for HTML attributes and nested image/link
+      labels in incoming documents, plus moved-definition cases. Require
+      `invalid-maintenance`, exit 2, unchanged files/index and no journal;
+      cover preview and apply revalidation. Basis: R23 and
+      `systura-protocol/navigation-maintenance.md` Markdown boundary; existing
+      reference-style and angle-destination tests do not cover embedded matches.
+      Baseline verification: `python3 -m unittest discover -s tests -p
+      'test_systura_*.py'` — 237 passed in 198.859 s. The separate HTML
+      reproduction succeeds incorrectly despite this passing suite.

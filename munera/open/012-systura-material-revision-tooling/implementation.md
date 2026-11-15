@@ -1143,3 +1143,7 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
   terminators; init uses the heading terminator. Real-Git byte checks cover
   preview/apply, no-ops, init and retire/restore. Full suite: 237 passed;
   `git diff --check` clean.
+
+## 2026-11-14 — Implementation review 25
+
+- Added 1 step to be addressed.

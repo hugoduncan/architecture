@@ -2,6 +2,11 @@
 
 ## Systura
 
+Task 012 review 25 adds one open R25 follow-up: navigation rewriting accepts
+embedded inline-link text inside unsupported HTML and nested labels. Real-Git
+preview/apply reproduced an HTML attribute edit. See steps.md for the boundary
+and required regressions.
+
 Task 012 R24 is complete. Pin and marker edits preserve parser-accepted line
 terminators; init preserves the heading line style. Real-Git CLI coverage checks
 all accepted separators, mixed endings, exact edits, no-ops, init and lifecycle.
