@@ -30,7 +30,20 @@ passing tests do not advance maturity. Existing safety obligations remain intact
 No task-012 expansion, runtime change or satisfaction claim. User-facing usage
 alignment remains an obligation, not a completed implementation claim.
 Indexes were regenerated through preview/apply. Working validation and relationship
-check pass: 109 nodes, 286 edges, 46 existing incomplete pins; CLI-R16 is pending.
+check passed at addition: 109 nodes, 286 edges, 46 existing incomplete pins.
+CLI-R16 is committed in `251ece6`.
+
+### Systura viewer maturity
+
+The user requested **prototype** maturity for the Systura viewer. New requirement
+[VIEW-R14](../systura/systura-viewer/requirements/VIEW-R14-maintain-prototype-maturity.md)
+starts at revision 1 and is linked from the viewer product index. Controlled use
+and evaluation do not imply production readiness; existing safety and authorization
+obligations remain intact. No viewer implementation or satisfaction claim is made.
+Indexes were regenerated through preview/apply. Working validation and relationship
+check pass: 110 nodes, 287 edges, 46 existing incomplete pins; VIEW-R14 is pending.
+Changed viewer-document links resolve. Earlier viewer counts below describe its
+initial requirement proposal, not current totals.
 
 ### Systura viewer — proposed requirements
 

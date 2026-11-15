@@ -12,6 +12,14 @@ This is separate from the [CLI product model](../systura-cli/INDEX.md), task-012
 implementation model, and EventStorming viewer. In particular, the EventStorming
 viewer’s read-only product scope does not apply to this new product.
 
+## Product maturity
+
+[VIEW-R14 — Maintain Prototype Maturity](requirements/VIEW-R14-maintain-prototype-maturity.md)
+sets the viewer's maturity to **prototype** for controlled use and evaluation, not
+production readiness or a stable public interface guarantee. Passing tests or task
+acceptance does not advance this maturity. Existing safety and authorization obligations
+remain in force. This constraint does not claim that a viewer implementation exists.
+
 ## Requirement map
 
 - [VIEW-R1 — Explore and Review Systura Models](requirements/VIEW-R1-explore-and-review-systura-models.md)

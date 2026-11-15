@@ -59,6 +59,7 @@ VIEW-R10	systura-viewer	Prioritize Findings Without Hiding Their Meaning	systura
 VIEW-R11	systura-viewer	Support Accessible Exploration and Review	systura/systura-viewer/requirements/VIEW-R11-support-accessible-exploration-and-review.md
 VIEW-R12	systura-viewer	Make Loading and Failure States Explicit	systura/systura-viewer/requirements/VIEW-R12-make-loading-and-failure-states-explicit.md
 VIEW-R13	systura-viewer	Separate Inspection Access from Repository Write Authority	systura/systura-viewer/requirements/VIEW-R13-separate-inspection-access-from-repository-write-authority.md
+VIEW-R14	systura-viewer	Maintain Prototype Maturity	systura/systura-viewer/requirements/VIEW-R14-maintain-prototype-maturity.md
 VIEW-R2	systura-viewer	Explore Propositions Without Losing Context	systura/systura-viewer/requirements/VIEW-R2-explore-propositions-without-losing-context.md
 VIEW-R3	systura-viewer	Inspect Directed Typed Relationships	systura/systura-viewer/requirements/VIEW-R3-inspect-directed-typed-relationships.md
 VIEW-R4	systura-viewer	Identify Model State and Evidence Scope	systura/systura-viewer/requirements/VIEW-R4-identify-model-state-and-evidence-scope.md
