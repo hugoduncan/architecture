@@ -1019,7 +1019,7 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
 
 ## R26 — Twenty-sixth implementation review follow-ups
 
-- [ ] Enforce reindex new-ID and retained-ID admission even when a working
+- [x] Enforce reindex new-ID and retained-ID admission even when a working
       index row already exists. `scripts/systura_maintain.py:reindex_admission`
       runs these checks only when both `committed` and `row` are absent. At
       `df05ba5`, commit A, then add working N with `Revision: 5` and its correct

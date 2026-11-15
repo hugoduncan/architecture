@@ -483,6 +483,65 @@ class ReindexTests(MaintenanceFixture):
         self.assert_reindex_rejected('working', 'retained ID')
 
 
+    def assert_indexed_admission_rejected(self, response, saved, ident, path, message):
+        before = tree_state(self.root)
+        for extra in ((), ('--apply', '--preview', str(saved), '--token', response['token'])):
+            with self.subTest(apply=bool(extra)):
+                result = self.run_cli('reindex', '--non-material', *extra)
+                self.assertEqual('invalid-catalog', self.error_code(result))
+                error = json.loads(result.stdout)['error']
+                self.assertEqual({'id': ident, 'location': path, 'input_state': 'working'},
+                                 error['detail'])
+                self.assertIn(message, error['message'])
+                self.assertEqual(before, tree_state(self.root))
+                self.assertFalse(journal_path(self.root).exists())
+
+
+    def test_reindex_indexed_new_id_requires_revision_one(self):
+        path = 'systura/example/requirements/N-new.md'
+        new = self.root / path
+        new.write_text('# N New\n\nRevision: 1\n\nNew obligation.\n')
+        rows = self.root / 'systura/requirements-index.tsv'
+        rows.write_text(rows.read_text() + f'N\texample\tNew\t{path}\n')
+        response, saved = self.preview('reindex', '--non-material')
+        new.write_text(new.read_text().replace('Revision: 1', 'Revision: 5'))
+        self.assert_indexed_admission_rejected(response, saved, 'N', path,
+                                               'must start at Revision: 1')
+
+
+    def test_reindex_indexed_retained_id_cannot_be_reused(self):
+        path = self.path('U')
+        self.git('rm', '-q', path)
+        rows = self.root / 'systura/requirements-index.tsv'
+        rows.write_text(''.join(line for line in rows.read_text().splitlines(keepends=True)
+                                if not line.startswith('U\t')))
+        self.commit_records()
+        response, saved = self.preview('reindex', '--non-material')
+        (self.root / path).write_text('# U Reused\n\nRevision: 1\n\nOther.\n')
+        rows.write_text(rows.read_text() + f'U\texample\tReused\t{path}\n')
+        self.assert_indexed_admission_rejected(response, saved, 'U', path, 'retained ID')
+
+
+    def test_reindex_preserves_indexed_new_and_existing_prepared_revisions(self):
+        path = 'systura/example/requirements/N-new.md'
+        new = self.root / path
+        new.write_text('# N New\n\nRevision: 1\n\nNew obligation.\n')
+        rows = self.root / 'systura/requirements-index.tsv'
+        rows.write_text(rows.read_text() + f'N\texample\tNew\t{path}\n')
+        self.edit('A', 'Revision: 1', 'Revision: 5')
+        expected = {p: (self.root / p).read_bytes() for p in (path, self.path('A'))}
+        before = tree_state(self.root)
+        response, saved = self.preview('reindex', '--non-material')
+        self.assertEqual(before, tree_state(self.root))
+        self.assertEqual(['A', 'N'], response['pending'])
+        result = self.run_cli('reindex', '--non-material', '--apply', '--preview', str(saved),
+                              '--token', response['token'])
+        self.assertEqual(0, result.returncode, result.stdout)
+        for p, data in expected.items():
+            self.assertEqual(data, (self.root / p).read_bytes())
+        self.assertFalse(journal_path(self.root).exists())
+
+
     def test_reindex_staged_drift_rejected(self):
         self.edit('A', '# A A', '# A Updated')
         self.git('add', self.path('A'))

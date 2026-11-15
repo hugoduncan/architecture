@@ -218,7 +218,7 @@ def reindex_admission(head, prepared, retained):
         if row is not None and row[4] != record.lifecycle:
             raise catalog.CatalogError('invalid-catalog', f'{ident}: lifecycle differs from its index row; '
                                        'use retire/restore', **where)
-        if committed is None and row is None:
+        if committed is None:
             if retained.known(ident):
                 raise catalog.CatalogError('invalid-catalog', f'{ident}: retained ID is not a new addition',
                                            **where)

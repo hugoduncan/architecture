@@ -1157,3 +1157,9 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
 ## 2026-11-14 — Implementation review 26
 
 - Added 1 step to be addressed.
+
+- R26: addressed 1 review step. Reindex checks IDs absent from HEAD regardless
+  of working index rows. Real-Git preview/apply regressions reject invalid new
+  revisions and retained-ID reuse without mutation or journals; valid new IDs
+  and existing prepared revisions remain supported. Full suite: 243 passed
+  (205.882 s); `git diff --check` clean.
