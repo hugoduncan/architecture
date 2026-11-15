@@ -7,7 +7,7 @@ import unittest
 
 from scripts.systura_publish import journal_path, encode, writer_lock
 from scripts.systura_navigation import rewrite
-from tests.systura_fixtures import RecordsFixture
+from tests.systura_fixtures import RecordsFixture, tree_state
 
 CLI = Path(__file__).resolve().parents[1] / 'scripts' / 'systura_maintain.py'
 
@@ -16,7 +16,7 @@ class MaintenanceTests(RecordsFixture):
     def test_title_change_repairs_typed_labels_including_retired_sources(self):
         self.records['B']['retired'] = True
         self.write_records()
-        files, index = self.tree_state()
+        files, index = tree_state(self.root)
         expected = {**files,
                     self.path('A'): b'# A New obligation title\n\nRevision: 1\n\nUnknown: obligation.\n',
                     self.path('B'): ('# B B\n\nRevision: 1\n\nReader.\n\n## Relationships\n\n'
@@ -29,7 +29,7 @@ class MaintenanceTests(RecordsFixture):
                     'systura/relationships-index.tsv': b'B\tdepends-on\tA\nC\tdepends-on\tB\n'}
         result = self.apply_cli('change', 'A', '--title', 'New obligation title', '--non-material')
         self.assertEqual(0, result.returncode, result.stdout)
-        self.assertEqual((expected, index), self.tree_state())
+        self.assertEqual((expected, index), tree_state(self.root))
 
     def test_retirement_rebases_incoming_outgoing_and_external_navigation(self):
         self.records['A']['depends'] = ['U']
@@ -186,12 +186,12 @@ class MaintenanceTests(RecordsFixture):
         journal = journal_path(self.root)
         journal.write_text(json.dumps({self.path('A'): {'before': encode(original),
                                                         'after': encode(partial)}}))
-        state = self.tree_state()
+        state = tree_state(self.root)
         with writer_lock(self.root):
             result = self.run_cli('recover', '--apply')
             self.assertEqual('writer-busy', self.error_code(result))
             self.assertTrue(journal.exists())
-            self.assertEqual(state, self.tree_state())
+            self.assertEqual(state, tree_state(self.root))
         result = self.run_cli('recover', '--apply')
         self.assertEqual(0, result.returncode, result.stdout)
         self.assertEqual(original, target.read_bytes())
@@ -244,12 +244,12 @@ class MaintenanceTests(RecordsFixture):
         self.git('commit', '-q', '--allow-empty', '-m', 'Numbered records')
 
     def test_cli_preview_apply_and_idempotent_reindex(self):
-        before = self.tree_state()
+        before = tree_state(self.root)
         response, saved = self.preview('change', 'A', '--title', 'New', '--non-material')
         self.assertEqual(('preview', False), (response['effect'], response['applied']))
         self.assertEqual({'id': 'A', 'title': 'New', 'non-material': True},
                          response['request']['operation']['arguments'])
-        self.assertEqual(before, self.tree_state())
+        self.assertEqual(before, tree_state(self.root))
         result = self.run_cli('change', 'A', '--title', 'New', '--non-material',
                               '--apply', '--preview', str(saved), '--token', response['token'])
         self.assertEqual(0, result.returncode, result.stdout)
@@ -298,21 +298,21 @@ class MaintenanceTests(RecordsFixture):
         self.assertEqual('stale-preview', self.error_code(
             self.run_cli('change', 'A', '--title', 'New', '--non-material', *apply, '0' * 64)))
         (self.root / 'concurrent.md').write_text('new work')
-        before = self.tree_state()
+        before = tree_state(self.root)
         self.assertEqual('stale-preview', self.error_code(
             self.run_cli('change', 'A', '--title', 'New', '--non-material', *apply, token)))
-        self.assertEqual(before, self.tree_state())
+        self.assertEqual(before, tree_state(self.root))
         self.assertFalse(journal_path(self.root).exists())
 
     def test_cli_usage_errors_exit_2_without_writes(self):
-        before = self.tree_state()
+        before = tree_state(self.root)
         for args in (('change', 'A', '--title', 'New'), ('change', 'A', '--non-material'),
                      ('reindex',), ('recover',), ('retire', 'A', '--apply'),
                      ('--apply', 'change', 'A', '--title', 'New', '--non-material')):
             with self.subTest(args=args):
                 self.assertEqual('usage', self.error_code(self.run_cli(*args)))
         self.assertEqual('invalid-maintenance', self.error_code(self.run_cli('restore', 'A')))
-        self.assertEqual(before, self.tree_state())
+        self.assertEqual(before, tree_state(self.root))
 
     def test_retire_and_restore_allocate_lifecycle_revisions_through_commits(self):
         self.commit_records()
@@ -405,13 +405,13 @@ class MaintenanceTests(RecordsFixture):
         p.write_text(p.read_text().replace(old, new))
 
     def assert_reindex_rejected(self, state, pattern):
-        before = self.tree_state()
+        before = tree_state(self.root)
         result = self.run_cli('reindex', '--non-material')
         self.assertEqual('invalid-catalog', self.error_code(result))
         error = json.loads(result.stdout)['error']
         self.assertEqual(state, error['detail']['input_state'], result.stdout)
         self.assertRegex(error['message'], pattern)
-        self.assertEqual(before, self.tree_state())
+        self.assertEqual(before, tree_state(self.root))
         self.assertFalse(journal_path(self.root).exists())
 
     def test_reindex_manual_title_preparation(self):
@@ -547,11 +547,11 @@ class MaintenanceTests(RecordsFixture):
         notes.write_text('[named]: systura/example/requirements/A-record.md\n')
         old = self.root / self.path('A')
         old.rename(old.with_name('A-renamed.md'))
-        before = self.tree_state()
+        before = tree_state(self.root)
         result = self.run_cli('reindex', '--non-material')
         self.assertRegex(json.loads(result.stdout)['error']['message'], 'outside supported')
         self.assertEqual(2, result.returncode)
-        self.assertEqual(before, self.tree_state())
+        self.assertEqual(before, tree_state(self.root))
 
     def test_reindex_capture_and_idempotence(self):
         self.edit('A', '# A A', '# A Updated')
@@ -566,11 +566,11 @@ class MaintenanceTests(RecordsFixture):
             with self.subTest(mutate=mutate):
                 response, saved = self.preview('reindex', '--non-material')
                 mutate()
-                before = self.tree_state()
+                before = tree_state(self.root)
                 result = self.run_cli('reindex', '--non-material', '--apply', '--preview',
                                       str(saved), '--token', response['token'])
                 self.assertEqual('stale-preview', self.error_code(result))
-                self.assertEqual(before, self.tree_state())
+                self.assertEqual(before, tree_state(self.root))
         (self.root / 'unrelated.txt').write_text('keep')
         index_before = self.git('ls-files', '-s')
         result = self.apply_cli('reindex', '--non-material')
@@ -589,19 +589,13 @@ class MaintenanceTests(RecordsFixture):
 
     # Remaining maintenance guards exercised only through the token CLI.
 
-    def tree_state(self):
-        """Exact working bytes (symlinks as link text) plus index entries."""
-        files = {str(p.relative_to(self.root)): (p.readlink() if p.is_symlink() else p.read_bytes())
-                 for p in self.root.rglob('*') if '.git' not in p.parts and (p.is_symlink() or p.is_file())}
-        return files, self.git('ls-files', '-s')
-
     def assert_rejected(self, args, code, pattern=None):
-        before = self.tree_state()
+        before = tree_state(self.root)
         result = self.run_cli(*args)
         self.assertEqual(code, self.error_code(result))
         if pattern:
             self.assertRegex(json.loads(result.stdout)['error']['message'], pattern)
-        self.assertEqual(before, self.tree_state())
+        self.assertEqual(before, tree_state(self.root))
         self.assertFalse(journal_path(self.root).exists())
 
     def test_cli_old_index_repair_rebases_links_and_is_idempotent(self):

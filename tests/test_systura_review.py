@@ -5,7 +5,7 @@ from pathlib import Path
 import subprocess
 import unittest
 
-from tests.systura_fixtures import RecordsFixture
+from tests.systura_fixtures import RecordsFixture, tree_state
 
 CLI = Path(__file__).resolve().parents[1] / 'scripts' / 'systura_review.py'
 
@@ -17,7 +17,7 @@ class ObsoleteCommandTests(RecordsFixture):
         old = events / 'old.json'
         old.write_bytes(b'{"malformed": historical\n')
         self.commit('Historical event')
-        before = self.git('status', '--porcelain', '--untracked-files=all')
+        before = tree_state(self.root)
         for argv in (['assess', 'B@1', 'A@1', '--outcome', 'valid', '--note', 'n'],
                      ['check'], ['report'], ['history'], ['resolve', f'A@{self.initial}']):
             with self.subTest(argv=argv):
@@ -27,7 +27,7 @@ class ObsoleteCommandTests(RecordsFixture):
                 self.assertEqual('usage', json.loads(run.stdout)['error']['code'])
                 self.assertEqual(b'{"malformed": historical\n', old.read_bytes())
                 self.assertEqual(['old.json'], sorted(p.name for p in events.iterdir()))
-                self.assertEqual(before, self.git('status', '--porcelain', '--untracked-files=all'))
+                self.assertEqual(before, tree_state(self.root))
 
 
 if __name__ == '__main__':

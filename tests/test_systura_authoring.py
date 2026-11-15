@@ -17,7 +17,7 @@ from scripts import systura_catalog as catalog
 from scripts import systura_publish as publish
 from tests.systura_fixtures import (CLEAN, D1, INDEX, R1 as R1_PATH, MAINTAIN, RELATIONSHIPS, REVIEW, SCRIPTS,
                                     BuildRepository as Repository,
-                                    PinRepository)
+                                    PinRepository, tree_state)
 
 
 class RoundTripTests(Repository):
@@ -245,8 +245,9 @@ class CliUsageTests(PinRepository):
                      ("init-marker", "--preview", str(self.outside / "x.json")),
                      ("preview-init-marker", "R5")):
             with self.subTest(args=args):
+                before = tree_state(self.root)
                 self.assertUsage(*args)
-        self.assertEqual("", self.git("status", "--porcelain"))
+                self.assertEqual(before, tree_state(self.root))
 
 
 class AuthoringWriterTests(PinRepository):
@@ -269,12 +270,6 @@ class AuthoringWriterTests(PinRepository):
         self.assertEqual("recovery-required", self.apply(saved, result["token"], code=2)["error"]["code"])
         self.assertEqual(original, self.read(D1))
 
-    def tree_state(self):
-        """Independent oracle: exact working bytes outside .git plus Git index entries."""
-        files = {str(p.relative_to(self.root)): p.read_bytes()
-                 for p in self.root.rglob("*") if ".git" not in p.parts and p.is_file()}
-        return files, self.git("ls-files", "-s")
-
     def test_allocating_writers_refuse_contention_and_remaining_journal(self):
         draft = "systura/example/requirements/R5-new.md"
         cases = (
@@ -295,13 +290,13 @@ class AuthoringWriterTests(PinRepository):
                 saved.write_text(json.dumps(result))
                 run = lambda: self.cli(script, *apply, "--preview", saved, "--token", result["token"],
                                        code=2)["error"]["code"]
-                before = self.tree_state()
+                before = tree_state(self.root)
                 with publish.writer_lock(self.root):
                     self.assertEqual("writer-busy", run())
-                self.assertEqual(before, self.tree_state())
+                self.assertEqual(before, tree_state(self.root))
                 journal.write_text(json.dumps({R1_PATH: {"before": None, "after": None}}))
                 self.assertEqual("recovery-required", run())
-                self.assertEqual(before, self.tree_state())
+                self.assertEqual(before, tree_state(self.root))
                 journal.unlink()
                 if extra:
                     (self.root / extra).unlink()

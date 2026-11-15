@@ -691,7 +691,7 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
 
 ## T19 — Nineteenth test review follow-ups
 
-- [ ] Nonmutation oracles differ by module, and some are weak. history `test_reads_do_not_mutate_repository`
+- [x] Nonmutation oracles differ by module, and some are weak. history `test_reads_do_not_mutate_repository`
       dirties R1 and then compares `git status --porcelain` plus raw `.git/index`. A read that rewrote R1 would
       still show ` M`, so the check would not catch it. catalog `GitCliTests.tree_state`, status
       `adverse_prose_is_not_interpreted_and_no_mutation` and review `ObsoleteCommandTests` also use porcelain.

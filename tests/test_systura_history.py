@@ -7,7 +7,7 @@ import subprocess
 import sys
 import unittest
 
-from tests.systura_fixtures import REVIEW, RepoFixture, numbered
+from tests.systura_fixtures import REVIEW, RepoFixture, numbered, tree_state
 
 
 SCRIPT = REVIEW
@@ -331,11 +331,10 @@ class CurrentContextTests(Fixture):
 
     def test_reads_do_not_mutate_repository(self):
         self.repo.write({"R1": {"revision": 1, "body": "Dirty."}, "R2": {"revision": 1}})
-        before = (self.repo.git("status", "--porcelain=v1"), (self.repo.root / ".git/index").read_bytes())
+        before = tree_state(self.repo.root)
         for args in (("current", "R1"), ("history", "R1", "--content"), ("resolve", "R1@1")):
             self.repo.cli(*args)
-        self.assertEqual(before, (self.repo.git("status", "--porcelain=v1"),
-                                  (self.repo.root / ".git/index").read_bytes()))
+        self.assertEqual(before, tree_state(self.repo.root))
 
 
 class ActualRepositoryTests(unittest.TestCase):

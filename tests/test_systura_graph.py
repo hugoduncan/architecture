@@ -4,10 +4,9 @@ Every assertion reads only the documented JSON on stdout, as an independent
 consumer would: no Markdown parsing and no import of the Systura modules.
 """
 
-import hashlib
 import unittest
 
-from tests.systura_fixtures import RepoFixture
+from tests.systura_fixtures import RepoFixture, tree_state
 
 
 def model():
@@ -42,11 +41,6 @@ class Fixture(RepoFixture):
         self.assertEqual([], payload["pending"])
         return payload["error"]
 
-    def fingerprint(self):
-        """Bytes of every file plus the raw Git index: reads must not change either."""
-        files = {p.relative_to(self.repo.root).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
-                 for p in sorted(self.repo.root.rglob("*")) if p.is_file() and ".git" not in p.parts}
-        return files, (self.repo.root / ".git" / "index").read_bytes()
 
 
 class GraphExportTests(Fixture):
@@ -54,7 +48,7 @@ class GraphExportTests(Fixture):
         records = model()
         records["R3"] = {"title": "Other entity need", "entity": "other", "links": [("Refines", "R1", "R1")]}
         self.repo.commit("model", records)
-        before = self.fingerprint()
+        before = tree_state(self.repo.root)
         result = self.read("graph", scope="complete")
         self.assertEqual(("head", [], ["addresses", "depends-on"]),
                          (result["state"], result["pending"], result["reviewable_kinds"]))
@@ -84,7 +78,7 @@ class GraphExportTests(Fixture):
         self.assertNotIn("content", result["nodes"][0])
         again = self.repo.cli("graph")
         self.assertEqual(result, again)
-        self.assertEqual(before, self.fingerprint())
+        self.assertEqual(before, tree_state(self.repo.root))
 
     def test_empty_valid_model_exports_empty_arrays_but_missing_model_fails(self):
         self.repo.commit("empty", {})

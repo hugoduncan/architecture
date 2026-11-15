@@ -9,7 +9,7 @@ import tempfile
 import unittest
 
 from scripts import systura_catalog as catalog
-from tests.systura_fixtures import REVIEW, Model, base, git_in, link, snapshot, write_model
+from tests.systura_fixtures import REVIEW, Model, base, git_in, link, snapshot, tree_state, write_model
 
 
 SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "systura_relationships.py"
@@ -231,12 +231,8 @@ class GitCliTests(unittest.TestCase):
         self.assertEqual(code, result.returncode, result.stdout + result.stderr)
         return json.loads(result.stdout)
 
-    def tree_state(self):
-        return (self.git("status", "--porcelain", "--untracked-files=all"),
-                (self.root / ".git/index").read_bytes())
-
     def test_check_both_states_is_read_only(self):
-        before = self.tree_state()
+        before = tree_state(self.root)
         for state in ("head", "working"):
             result = self.cli("check", "--state", state)
             self.assertEqual((state, "relationship-index", "read", [], True),
@@ -247,7 +243,7 @@ class GitCliTests(unittest.TestCase):
                              {k: result[k] for k in ("node_count", "edge_count", "reviewable_count",
                                                      "incomplete_count")})
             self.assertNotIn("relationships", result)
-        self.assertEqual(before, self.tree_state())
+        self.assertEqual(before, tree_state(self.root))
 
     def test_index_rows_outside_canonical_locations_are_never_read(self):
         # A FIFO outside the worktree: any open/read of it would block, so a prompt

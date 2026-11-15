@@ -2,7 +2,7 @@
 
 import unittest
 
-from tests.systura_fixtures import RepoFixture, chain
+from tests.systura_fixtures import RepoFixture, chain, tree_state
 
 
 class Fixture(RepoFixture):
@@ -170,11 +170,9 @@ class KindAndLifecycleTests(Fixture):
 class BoundaryTests(Fixture):
     def test_adverse_prose_is_not_interpreted_and_no_mutation(self):
         self.repo.commit("one", chain(note="This conflicts with B; rejected; not approved."))
-        before = (self.repo.git("status", "--porcelain=v1", "--untracked-files=all"),
-                  (self.repo.root / ".git" / "index").read_bytes())
+        before = tree_state(self.repo.root)
         self.assertEqual("fresh", self.status("C")["dependencies"][0]["status"])
-        self.assertEqual(before, (self.repo.git("status", "--porcelain=v1", "--untracked-files=all"),
-                                  (self.repo.root / ".git" / "index").read_bytes()))
+        self.assertEqual(before, tree_state(self.repo.root))
 
     def test_historical_event_files_do_not_affect_freshness(self):
         self.repo.commit("one", chain())
@@ -192,10 +190,10 @@ class BoundaryTests(Fixture):
         event.write_bytes(content)
         self.repo.git("add", "systura/assessments/old.json")
         self.repo.git("commit", "-q", "-m", "malformed historical event")
+        before = tree_state(self.repo.root)
         self.assertEqual(expected, [without_head(*args) for args in states])
         self.assertEqual(content, event.read_bytes())
-        self.assertEqual("", self.repo.git("status", "--porcelain=v1", "--untracked-files=all",
-                                           "systura/assessments"))
+        self.assertEqual(before, tree_state(self.repo.root))
 
     def test_usage_and_unknown_errors_exit_2(self):
         self.repo.commit("one", chain())

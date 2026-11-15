@@ -34,6 +34,25 @@ def git_in(root, *args, extra_env=None, input=None):
                           capture_output=True, text=True).stdout
 
 
+def tree_state(root):
+    """Independent nonmutation oracle: exact bytes of every path outside `.git`
+    (symlinks as link text, not followed) plus the Git index entries (`ls-files -s`)."""
+    root = Path(root)
+    files = {}
+    for directory, dirs, names in os.walk(root):
+        here = Path(directory)
+        if here == root:
+            dirs[:] = [d for d in dirs if d != ".git"]
+        for name in dirs + names:
+            path = here / name
+            relative = path.relative_to(root).as_posix()
+            if path.is_symlink():
+                files[relative] = ("symlink", os.readlink(path))
+            elif path.is_file():
+                files[relative] = path.read_bytes()
+    return files, git_in(root, "ls-files", "-s", extra_env={"GIT_OPTIONAL_LOCKS": "0"})
+
+
 # ---------------------------------------------------------------------------
 # In-memory catalog builder (pure parsing tests and small repositories)
 
