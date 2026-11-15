@@ -143,6 +143,36 @@ class AllocationTests(Revision):
                     finally:
                         path.write_bytes(original)
 
+    def test_unavailable_independent_retained_trees_refuse_reads_and_writes(self):
+        main = self.git("rev-parse", "HEAD").strip()
+        self.bump(R1, 1, 2)
+        self.git("add", ".")
+        tree = self.git("write-tree").strip()
+        # No parent: absence must not be accepted as an independent pre-model root.
+        side = self.git("commit-tree", tree, "-m", "independent adoption").strip()
+        self.git("update-ref", "refs/heads/side", side)
+        subtree = self.git("rev-parse", side + ":systura").strip()
+        self.git("reset", "--hard", main)
+        result, saved = self.preview(*MATERIAL)
+        before = tree_state(self.root)
+        path = self.root / ".git" / "objects" / subtree[:2] / subtree[2:]
+        original = path.read_bytes()
+        for damage in ("missing", "corrupt"):
+            with self.subTest(damage=damage):
+                try:
+                    if damage == "missing":
+                        path.unlink()
+                    else:
+                        path.write_bytes(b"corrupt tree")
+                    for args in (("history", "R1"), ("preview-revision", *MATERIAL),
+                                 ("apply-revision", "--preview", saved, "--token", result["token"])):
+                        response = self.run_cli(*args, code=2)
+                        self.assertEqual("history-unavailable", response["error"]["code"])
+                        self.assertEqual(before, tree_state(self.root))
+                        self.assertFalse(publish.journal_path(self.root).exists())
+                finally:
+                    path.write_bytes(original)
+
     def test_valid_non_commit_refs_do_not_block_allocation(self):
         blob = self.git("rev-parse", "HEAD:" + R1).strip()
         tree = self.git("rev-parse", "HEAD^{tree}").strip()

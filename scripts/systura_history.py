@@ -93,7 +93,16 @@ def systura_trees(root, commits):
     trees = {}
     for commit, line in zip(commits, output.splitlines()):
         words = line.split()
-        trees[commit] = words[0] if len(words) == 2 and words[1] == "tree" else None
+        if len(words) == 2 and words[1] == "tree":
+            trees[commit] = words[0]
+        else:
+            # Batch lookup conflates an absent path with an unavailable object.
+            # Read the parent tree to establish absence, never infer it from a
+            # failed object lookup (including independent adoption roots).
+            entry = git(root, "ls-tree", "-z", commit, "--", "systura")
+            if entry:
+                raise unavailable(f"{commit}: unreadable retained systura tree", commit=commit)
+            trees[commit] = None
     return trees
 
 

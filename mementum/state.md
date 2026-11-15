@@ -19,10 +19,9 @@ missing/corrupt commit and tag objects with `history-unavailable`; valid blob/tr
 refs remain supported. Real-Git preview/apply regressions verify nonmutation and
 no journal. The full suite passes 223 tests. Human acceptance remains pending.
 
-Implementation review 17 added two open R17 follow-ups: unavailable retained
-subtrees can be treated as absent history, and read capture loses raw ref object
-identity. See task 012 steps for real-Git reproductions. Human acceptance remains
-pending.
+R17 retained-subtree follow-up is complete: missing/corrupt independent adoption
+roots fail closed for history/preview/apply. Revision/history suites pass 40 tests.
+The raw read-ref capture follow-up remains open. Human acceptance remains pending.
 
 - Adoption and orientation: [systure-README.md](../systure-README.md).
 - Operational rules: [systura.md](../systura.md); load task-specific details from there.

@@ -777,7 +777,7 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
 
 ## R17 — Seventeenth implementation review follow-ups
 
-- [ ] Reject unavailable retained Systura trees instead of treating them as absent
+- [x] Reject unavailable retained Systura trees instead of treating them as absent
       models. `systura_history.systura_trees` maps every batch-check result other
       than `<oid> tree` to `None`. At `0ddc2db`, a real-Git fixture with R1@1 on
       main and R1@2 on an independent retained orphan branch reproduces this:

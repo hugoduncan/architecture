@@ -1055,3 +1055,8 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
 ## 2026-11-14 — Implementation review 17
 
 - Added 2 steps to be addressed.
+
+- R17: addressed 1 review step. Unavailable retained trees now fail closed;
+  parent-tree inspection distinguishes absent models. Missing/corrupt independent
+  adoption-root tests failed before the fix and pass for history/preview/apply
+  with no file/index changes or journal. Revision/history suites: 40 passed.
