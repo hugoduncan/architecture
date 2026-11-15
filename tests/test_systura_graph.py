@@ -124,6 +124,36 @@ class GraphExportTests(Fixture):
                              (error["code"], error["detail"]["input_state"], error["detail"]["target"]))
             self.assertIn("unknown target ID R7", error["message"])
 
+    def test_deep_refines_chain_and_cycle_are_read_only(self):
+        ids = [f"R{i:04d}" for i in range(1101)]
+        records = {ident: {"links": [("Refines", target, target)]}
+                   for ident, target in zip(ids, ids[1:])}
+        records[ids[-1]] = {}
+        self.repo.commit("deep chain", records)
+        before = tree_state(self.repo.root)
+        result = self.read("validate")
+        self.assertEqual((1101, 1100), (result["node_count"], result["edge_count"]))
+        graph = self.read("graph", scope="complete")
+        self.assertEqual(ids, [node["id"] for node in graph["nodes"]])
+        self.assertEqual([(source, "refines", target) for source, target in zip(ids, ids[1:])],
+                         [(edge["source"], edge["kind"], edge["target"]) for edge in graph["edges"]])
+        self.assertEqual(before, tree_state(self.repo.root))
+
+        records[ids[-1]]["links"] = [("Refines", ids[0], ids[0])]
+        self.repo.commit("close deep cycle", records)
+        before = tree_state(self.repo.root)
+        for command in ("validate", "graph"):
+            with self.subTest(command=command):
+                error = self.error(command)
+                self.assertEqual("invalid-catalog", error["code"])
+                self.assertEqual("Refines cycle: " + " -> ".join(ids + [ids[0]]), error["message"])
+                detail = error["detail"]
+                self.assertEqual(("head", "R0000", "refines", "R0001",
+                                  "systura/ex/requirements/R0000-record.md", 9),
+                                 tuple(detail[key] for key in
+                                       ("input_state", "source", "kind", "target", "location", "line")))
+                self.assertEqual(before, tree_state(self.repo.root))
+
     def test_selected_state_never_mixes_pending_content(self):
         self.repo.commit("model", model())
         changed = model()

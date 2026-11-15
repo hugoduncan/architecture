@@ -1120,3 +1120,8 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
 ## 2026-11-14 — Implementation review 22
 
 - Added 1 step to be addressed.
+
+- 2026-11-14 — addressed 1 review step (R22). Replaced recursive Refines DFS
+  with an explicit stack and constant-time active membership; preserved cycle
+  attribution. Real-Git deep-chain/cycle regressions verify complete export,
+  structured refusal and nonmutation. Full Systura suite: 234 passed (159.540 s).

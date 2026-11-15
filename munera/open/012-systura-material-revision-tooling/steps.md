@@ -913,7 +913,7 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
 
 ## R22 — Twenty-second implementation review follow-ups
 
-- [ ] Remove the Python call-stack limit from Refines cycle validation.
+- [x] Remove the Python call-stack limit from Refines cycle validation.
       `scripts/systura_catalog.py:check_refines_acyclic` uses recursive DFS and
       a list for active-path membership. At `1adb010`, a real Git catalog with
       1,101 numbered requirements (`R0000` through `R1100`) and 1,100 Refines
@@ -932,3 +932,8 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
       Baseline verification: `python3 -m unittest discover -s tests -p
       'test_systura_*.py'` — 233 tests passed in 156.989 s. The deep-chain
       reproduction is not covered by that passing suite.
+
+      R22 verification: explicit DFS stack and constant-time active-path lookup;
+      real-Git 1,101-node chain exports all nodes/edges, and its closing edge
+      returns an attributed cycle error without partial output. Both preserve
+      files/index. Full Systura suite: 234 passed (159.540 s).

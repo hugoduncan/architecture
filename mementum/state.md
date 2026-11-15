@@ -2,9 +2,10 @@
 
 ## Systura
 
-Task 012 implementation review 22 added one open R22 follow-up: recursive
-Refines validation crashes on a valid 1,101-node chain. Full baseline suite:
-233 passed. Reproduction and acceptance checks are in task steps.md.
+Task 012 R22 is complete. Refines cycle validation uses an explicit traversal
+stack and constant-time active membership. Real-Git 1,101-node chain/cycle tests
+verify complete graph export, attributed errors and nonmutation. Full Systura
+suite: 234 passed. Human acceptance remains pending.
 
 
 Task 012 R21 is complete. Git snapshots validate scan-ancestor modes before

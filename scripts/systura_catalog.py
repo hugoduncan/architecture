@@ -345,25 +345,32 @@ def check_refines_acyclic(edges):
     for edge in edges:
         if edge.kind == "refines":
             parents.setdefault(edge.source, []).append(edge)
-    done, visiting = set(), []
-
-    def visit(node):
-        if node in done:
-            return
-        if node in visiting:
-            cycle = visiting[visiting.index(node):] + [node]
-            edge = next(e for e in parents[node])
-            raise CatalogError("invalid-catalog", "Refines cycle: " + " -> ".join(cycle),
-                               id=node, source=node, kind="refines", target=edge.target,
-                               location=edge.path, line=edge.line)
-        visiting.append(node)
-        for edge in parents.get(node, ()):
-            visit(edge.target)
-        visiting.pop()
-        done.add(node)
-
-    for node in sorted(parents):
-        visit(node)
+    done = set()
+    for root in sorted(parents):
+        if root in done:
+            continue
+        path = [root]
+        active = {root: 0}
+        stack = [iter(parents[root])]
+        while stack:
+            edge = next(stack[-1], None)
+            if edge is None:
+                stack.pop()
+                node = path.pop()
+                del active[node]
+                done.add(node)
+                continue
+            node = edge.target
+            if node in active:
+                cycle = path[active[node]:] + [node]
+                first_edge = parents[node][0]
+                raise CatalogError("invalid-catalog", "Refines cycle: " + " -> ".join(cycle),
+                                   id=node, source=node, kind="refines", target=first_edge.target,
+                                   location=first_edge.path, line=first_edge.line)
+            if node not in done:
+                active[node] = len(path)
+                path.append(node)
+                stack.append(iter(parents.get(node, ())))
 
 
 def parse_catalog(snapshot, draft=None):
