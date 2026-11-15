@@ -10,8 +10,11 @@ except ImportError:
 
 INLINE = re.compile(r'(?<!!)\[([^\[\]\n]+)\]\(([^\s()<>]+)\)')
 HTML = re.compile(r'''<!--.*?-->|<[/!?A-Za-z](?:[^>"']|"[^"]*"|'[^']*')*>''', re.S)
-# Delimiters bound destination-like tokens without interpreting unsupported syntax.
-DESTINATION_TOKEN = re.compile(r'''[^\s<>\[\]()"'=]+''')
+# Inspect only destination positions, never arbitrary prose or link labels.
+UNSUPPORTED_INLINE = re.compile(r'\]\(\s*<?([^\s<>)]*)')
+REFERENCE_DESTINATION = re.compile(r'^ {0,3}\[[^\]]+\]:\s*<?([^\s<>]+)', re.M)
+HTML_DESTINATION = re.compile(
+    r"""\b(?:href|src)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))""", re.I)
 REFERENCE = re.compile(r'^ {0,3}\[[^\]]+\]:\s*\S+', re.M)
 
 
@@ -58,6 +61,16 @@ def unsupported_containers(text):
     return spans
 
 
+def unsupported_destinations(text):
+    """Find bounded Markdown destinations and HTML navigation attributes."""
+    for pattern in (UNSUPPORTED_INLINE, REFERENCE_DESTINATION):
+        for match in pattern.finditer(text):
+            yield match[1]
+    for container in HTML.finditer(text):
+        for match in HTML_DESTINATION.finditer(container.group()):
+            yield next(value for value in match.groups() if value is not None)
+
+
 def prose(text, source, destination, moves, titles):
     pieces = code_pieces(text)
     for number in range(0, len(pieces), 2):
@@ -95,7 +108,7 @@ def prose(text, source, destination, moves, titles):
         for start, end in reversed(seen):
             remainder = remainder[:start] + remainder[end:]
         affected = moves.keys() | titles.keys()
-        for token in DESTINATION_TOKEN.findall(remainder):
+        for token in unsupported_destinations(remainder):
             # Use the same rejection boundary as supported inline links. Do not
             # suppress unsupported local encodings or queries based on spelling.
             target = relative_target(source, token)

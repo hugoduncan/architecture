@@ -271,6 +271,63 @@ class ChangeLifecycleTests(MaintenanceFixture):
                         'invalid-maintenance', 'notes.md: unsupported relative destination')
 
 
+    def test_prose_punctuation_survives_navigation_preview_and_apply(self):
+        prose = b'Is this ready?\r\nCoverage is 100%.\r\nUse \\* for a literal asterisk.\r\n'
+        old = self.path('A')
+        renamed = 'systura/example/requirements/A-renamed.md'
+        archived = 'systura/example/requirements/archived/A-record.md'
+        operations = {
+            'title': (('change', 'A', '--title', 'New', '--non-material'), old, 'New', 1),
+            'move': (('change', 'A', '--title', 'New', '--path', renamed,
+                      '--non-material'), renamed, 'New', 1),
+            'retire': (('retire', 'A'), archived, 'A', 2),
+            'restore': (('restore', 'A'), old, 'A', 3),
+            'reindex': (('reindex', '--non-material'), renamed, 'New', 1),
+        }
+        baseline = self.git('rev-parse', 'HEAD').strip()
+        for operation, (args, target, title, revision) in operations.items():
+            with self.subTest(operation=operation):
+                self.git('reset', '--hard', baseline)
+                (self.root / renamed).unlink(missing_ok=True)
+                (self.root / archived).unlink(missing_ok=True)
+                definition = self.root / old
+                definition.write_bytes(definition.read_bytes() + b'\n' + prose)
+                unrelated = self.root / 'unrelated.md'
+                unrelated.write_bytes(prose)
+                notes = self.root / 'notes.md'
+                notes.write_bytes(prose + f'[A — A]({old}#subject)\n'.encode())
+                self.commit_records()
+                source = old
+                if operation == 'restore':
+                    result = self.apply_cli('retire', 'A')
+                    self.assertEqual(0, result.returncode, result.stdout)
+                    self.commit_records()
+                    source = archived
+                original = (self.root / source).read_bytes()
+                if operation == 'reindex':
+                    (self.root / source).rename(self.root / target)
+                    (self.root / target).write_bytes(original.replace(b'# A A\n', b'# A New\n'))
+                before = tree_state(self.root)
+                response, saved = self.preview(*args)
+                self.assertEqual(before, tree_state(self.root))
+                self.assertFalse(journal_path(self.root).exists())
+                result = self.run_cli(*args, '--apply', '--preview', str(saved),
+                                      '--token', response['token'])
+                self.assertEqual(0, result.returncode, result.stdout)
+                expected = original.replace(b'# A A\n', f'# A {title}\n'.encode())
+                previous_revision = 2 if operation == 'restore' else 1
+                expected = expected.replace(f'Revision: {previous_revision}\n'.encode(),
+                                            f'Revision: {revision}\n'.encode())
+                self.assertEqual(expected, (self.root / target).read_bytes())
+                self.assertEqual(prose, unrelated.read_bytes())
+                self.assertEqual(prose + f'[A — {title}]({target}#subject)\n'.encode(),
+                                 notes.read_bytes())
+                self.assertEqual(before[1], tree_state(self.root)[1])
+                self.assertFalse(journal_path(self.root).exists())
+                if source != target:
+                    self.assertFalse((self.root / source).exists())
+
+
     def test_reference_style_affected_links_fail(self):
         (self.root / 'notes.md').write_text('[named]: systura/example/requirements/A-record.md\n')
         self.commit_records()

@@ -66,6 +66,18 @@ class NavigationTests(unittest.TestCase):
                                          {'docs/A.md': 'docs/new.md'}, {}))
 
 
+    def test_only_navigation_destinations_are_validated(self):
+        text = ('Is this ready? Coverage is 100%. Use \\* for a literal asterisk.\n'
+                '[Ready? 100%](other.md)\n'
+                '<span title="Ready? 100%">Text</span>\n'
+                '[a]: other.md "Ready? 100%"\n'
+                '![Ready? 100%](other.md)\n'
+                '[A](A.md)\n')
+        self.assertEqual(text.replace('[A](A.md)', '[A](new.md)'),
+                         rewrite(text, 'docs/B.md', 'docs/B.md',
+                                 {'docs/A.md': 'docs/new.md'}, {}))
+
+
     def test_title_repair_rejects_affected_unsupported_container(self):
         with self.assertRaisesRegex(ValueError, 'outside supported'):
             rewrite('<span title="[A — Old](A.md)">example</span> [A — Old](A.md)',

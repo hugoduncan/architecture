@@ -2,10 +2,11 @@
 
 ## Systura
 
-Task 012 review 30 added one open follow-up (R30): navigation destination
-checks reject ordinary prose punctuation and Markdown escapes. Three real-Git
-reproductions preserve files/index but block valid title changes. Baseline suite:
-249 passed. See task steps.md for the issue and verification requirements.
+Task 012 R30 is complete. Unsupported-destination checks use navigation contexts,
+not arbitrary prose tokens. Real-Git preview/apply cases preserve punctuation and
+Markdown escapes through title/path change, retire, restore and prepared reindex.
+R28/R29 rejection cases still pass. Full Systura suite: 251 passed. Human
+acceptance remains pending.
 
 Task 012 R29 is complete. Unsupported local encoded/query destination tokens
 now fail without a literal-path fallback. Real-Git image/reference/HTML cases

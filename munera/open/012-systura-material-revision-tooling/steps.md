@@ -1127,7 +1127,7 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
       reproductions above still succeed incorrectly.
 ## R30 — Thirtieth implementation review follow-ups
 
-- [ ] Restrict unsupported-destination validation to navigation syntax, not every
+- [x] Restrict unsupported-destination validation to navigation syntax, not every
       prose token. `scripts/systura_navigation.py:prose` passes every token from
       `DESTINATION_TOKEN.findall(remainder)` to `relative_target`, which rejects
       `?`, `%` and backslashes even in ordinary text. At `c6ed00b`, three separate
@@ -1149,3 +1149,9 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
       preservation, but not ordinary prose. Baseline verification:
       `python3 -m unittest discover -s tests -p 'test_systura_*.py'` — 249 passed
       in 228.463 s, exit 0; all three reproductions fail despite that passing suite.
+
+      R30 verification: 251 Systura tests passed (233.619 s). Real-Git
+      preview/apply cases preserve prose and Markdown escapes byte-for-byte
+      through title change, move, retire, restore and prepared reindex. R28/R29
+      rejection cases still pass. Preview and Git index remain unchanged;
+      successful apply leaves no journal.

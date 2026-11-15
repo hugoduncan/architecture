@@ -63,7 +63,8 @@ Reference-style links, HTML, image links, nested labels, destinations with space
 parentheses, percent encoding, or optional Markdown titles are not generally supported.
 Unsupported local query/encoded destinations and affected unsupported path spellings
 cause rejection; moved definitions with unsupported
-navigation also require manual repair. This is a bounded transformer, not a complete
+navigation also require manual repair. Destination checks apply to navigation
+syntax, not ordinary prose punctuation, Markdown escapes, or link labels. This is a bounded transformer, not a complete
 Markdown parser. Ignored non-definition documents and external repositories are outside
 the scan; inspect the preview and search for other consumers before applying a move.
 

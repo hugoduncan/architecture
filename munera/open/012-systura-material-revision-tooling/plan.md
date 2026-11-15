@@ -90,7 +90,7 @@ Python's conversion limit set to 640; do not change the protocol's integer model
 
 ## R28 equivalent navigation paths
 
-Check destination-like tokens left after supported links are removed. Resolve
+Check navigation destinations left after supported links are removed. Resolve
 local paths with the same dot-segment normalization as supported links, then
 compare them with affected move/title paths. Preserve external URLs and code
 examples. Do not interpret or rewrite unsupported Markdown containers. Verify
@@ -103,3 +103,11 @@ of falling back to literal affected-path matching. Do not decode or rewrite them
 Keep external URLs and code examples excluded. Verify image, reference and HTML
 forms through change, retire, restore and reindex preview/apply revalidation,
 including source attribution, unchanged files/index and absence of journals.
+
+## R30 navigation context
+
+Limit unsupported-destination checks to inline destination positions, reference
+definitions, and HTML href/src attributes. Keep embedded inline destinations
+visible inside unsupported containers. Do not validate prose, labels, or unrelated
+HTML attributes as paths. Preserve R28/R29 refusal cases; verify exact prose bytes
+through title change, move, retire, restore and prepared reindex preview/apply.

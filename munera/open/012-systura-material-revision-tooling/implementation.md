@@ -1198,3 +1198,8 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
 ## 2026-11-14 — Implementation review 30
 
 - Added 1 step to be addressed.
+
+- 2026-11-14 R30: addressed 1 review step. Destination validation now checks
+  navigation contexts, not prose tokens. Exact-byte real-Git success cases cover
+  title/path change, lifecycle and prepared reindex; R28/R29 refusals remain.
+  Full Systura suite: 251 passed (233.619 s).
