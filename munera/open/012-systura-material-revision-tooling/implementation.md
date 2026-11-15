@@ -1194,3 +1194,7 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
   reproduced acceptance, then passed preview/apply rejection with source attribution,
   unchanged files/index and no journal. External URLs/code remain preserved.
   Full Systura suite: 249 passed in 229.845 s; `git diff --check` clean.
+
+## 2026-11-14 — Implementation review 30
+
+- Added 1 step to be addressed.

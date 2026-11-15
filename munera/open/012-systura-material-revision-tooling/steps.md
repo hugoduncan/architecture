@@ -1125,3 +1125,27 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
       Baseline verification: `python3 -m unittest discover -s tests -p
       'test_systura_*.py'` — 247 passed in 211.578 s. The separate real-Git
       reproductions above still succeed incorrectly.
+## R30 — Thirtieth implementation review follow-ups
+
+- [ ] Restrict unsupported-destination validation to navigation syntax, not every
+      prose token. `scripts/systura_navigation.py:prose` passes every token from
+      `DESTINATION_TOKEN.findall(remainder)` to `relative_target`, which rejects
+      `?`, `%` and backslashes even in ordinary text. At `c6ed00b`, three separate
+      real-Git fixtures with committed A and tracked `notes.md` containing
+      `Is this ready?`, `Coverage is 100%.`, or `Use \* for a literal asterisk.`
+      each make `change A --title New --non-material` exit 2 with
+      `invalid-maintenance` (unsupported destination `ready?`, `100%.`, or `\*`).
+      None contains a navigation destination; all leave files/index unchanged.
+      Identify bounded navigation contexts before validating destination tokens.
+      Preserve ordinary prose and Markdown escapes without weakening R28/R29
+      rejection of affected dot-segment paths and unsupported local encoded/query
+      destinations. Add real-Git preview/apply success cases with these prose forms
+      in unrelated documents and definition bodies, asserting exact preservation
+      of unrelated bytes and intended title/path repairs. Check change, lifecycle
+      and prepared reindex through the shared transformer. Basis: R23 supported
+      navigation repair and `systura-protocol/navigation-maintenance.md` Markdown
+      boundary; the boundary rejects unsupported destinations, not punctuation in
+      prose. Existing R29 tests cover destination refusal and external/code
+      preservation, but not ordinary prose. Baseline verification:
+      `python3 -m unittest discover -s tests -p 'test_systura_*.py'` — 249 passed
+      in 228.463 s, exit 0; all three reproductions fail despite that passing suite.
