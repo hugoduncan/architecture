@@ -363,10 +363,9 @@ def check_refines_acyclic(edges):
             node = edge.target
             if node in active:
                 cycle = path[active[node]:] + [node]
-                first_edge = parents[node][0]
                 raise CatalogError("invalid-catalog", "Refines cycle: " + " -> ".join(cycle),
-                                   id=node, source=node, kind="refines", target=first_edge.target,
-                                   location=first_edge.path, line=first_edge.line)
+                                   id=edge.source, source=edge.source, kind="refines", target=edge.target,
+                                   location=edge.path, line=edge.line)
             if node not in done:
                 active[node] = len(path)
                 path.append(node)

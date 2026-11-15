@@ -124,6 +124,31 @@ class GraphExportTests(Fixture):
                              (error["code"], error["detail"]["input_state"], error["detail"]["target"]))
             self.assertIn("unknown target ID R7", error["message"])
 
+    def test_refines_cycle_after_acyclic_parent_attributes_closing_edge(self):
+        self.repo.commit("multiple parents with cycle", {
+            "R0": {},
+            "R1": {"links": [("Refines", "R0", "R0"), ("Refines", "R2", "R2")]},
+            "R2": {"links": [("Refines", "R1", "R1")]},
+        })
+        before = tree_state(self.repo.root)
+        for command in ("validate", "graph"):
+            with self.subTest(command=command):
+                result = self.repo.cli(command, code=2)
+                for key in ("nodes", "edges", "results", "node"):
+                    self.assertNotIn(key, result)
+                error = result["error"]
+                self.assertEqual("invalid-catalog", error["code"])
+                self.assertEqual("Refines cycle: R1 -> R2 -> R1", error["message"])
+                expected = {"id": "R2", "source": "R2", "kind": "refines", "target": "R1",
+                            "location": "systura/ex/requirements/R2-record.md", "line": 9}
+                self.assertEqual("head", error["detail"]["input_state"])
+                self.assertEqual(1, len(result["diagnostics"]))
+                for key, value in expected.items():
+                    self.assertEqual(value, error["detail"][key])
+                    self.assertEqual(value, result["diagnostics"][0][key])
+                self.assertEqual(error["message"], result["diagnostics"][0]["message"])
+                self.assertEqual(before, tree_state(self.repo.root))
+
     def test_deep_refines_chain_and_cycle_are_read_only(self):
         ids = [f"R{i:04d}" for i in range(1101)]
         records = {ident: {"links": [("Refines", target, target)]}
@@ -148,8 +173,8 @@ class GraphExportTests(Fixture):
                 self.assertEqual("invalid-catalog", error["code"])
                 self.assertEqual("Refines cycle: " + " -> ".join(ids + [ids[0]]), error["message"])
                 detail = error["detail"]
-                self.assertEqual(("head", "R0000", "refines", "R0001",
-                                  "systura/ex/requirements/R0000-record.md", 9),
+                self.assertEqual(("head", "R1100", "refines", "R0000",
+                                  "systura/ex/requirements/R1100-record.md", 9),
                                  tuple(detail[key] for key in
                                        ("input_state", "source", "kind", "target", "location", "line")))
                 self.assertEqual(before, tree_state(self.repo.root))

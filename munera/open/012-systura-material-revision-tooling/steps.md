@@ -940,7 +940,7 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
 
 ## R23 — Twenty-third implementation review follow-ups
 
-- [ ] Attribute Refines cycle errors to an edge in the reported cycle.
+- [x] Attribute Refines cycle errors to an edge in the reported cycle.
       `scripts/systura_catalog.py:366` selects `parents[node][0]`, which need
       not be the edge followed into the cycle when a requirement has multiple
       parents. At `d169067`, commit three numbered requirements with authored

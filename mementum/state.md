@@ -2,9 +2,10 @@
 
 ## Systura
 
-Task 012 implementation review 23 added one R23 follow-up for Refines cycle
-diagnostic attribution with multiple parents. Full Systura suite: 234 passed;
-the new real-Git reproduction is not covered. See task steps.md.
+Task 012 R23 is complete. Refines cycle errors identify the detected closing
+edge. Real-Git multiple-parent tests verify consistent diagnostic attribution,
+no partial graph and nonmutation; deep-chain coverage remains. Full Systura
+suite: 235 passed. Human acceptance remains pending.
 
 Task 012 R22 is complete. Refines cycle validation uses an explicit traversal
 stack and constant-time active membership. Real-Git 1,101-node chain/cycle tests
