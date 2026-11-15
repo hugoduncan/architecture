@@ -12,10 +12,12 @@ INLINE = re.compile(r'(?<!!)\[([^\[\]\n]+)\]\(([^\s()<>]+)\)')
 HTML = re.compile(r'''<!--.*?-->|<[/!?A-Za-z](?:[^>"']|"[^"]*"|'[^']*')*>''', re.S)
 # Inspect only destination positions, never arbitrary prose or link labels.
 UNSUPPORTED_INLINE = re.compile(r'\]\(\s*<?([^\s<>)]*)')
-REFERENCE_DESTINATION = re.compile(r'^ {0,3}\[[^\]]+\]:\s*<?([^\s<>]+)', re.M)
+# Recognize quote/list prefixes only to reject reference navigation, not rewrite it.
+REFERENCE_PREFIX = r'^(?: {0,3}(?:>[ \t]?|(?:[-+*]|[0-9]{1,9}[.)])[ \t]+))* {0,3}'
+REFERENCE_DESTINATION = re.compile(REFERENCE_PREFIX + r'\[[^\]]+\]:\s*<?([^\s<>]+)', re.M)
 HTML_DESTINATION = re.compile(
     r"""\b(?:href|src)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))""", re.I)
-REFERENCE = re.compile(r'^ {0,3}\[[^\]]+\]:\s*\S+', re.M)
+REFERENCE = re.compile(REFERENCE_PREFIX + r'\[[^\]]+\]:\s*\S+', re.M)
 
 
 def relative_target(source, destination):

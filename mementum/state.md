@@ -2,9 +2,11 @@
 
 ## Systura
 
-Task 012 implementation review 31 found one open navigation issue: reference
-definitions inside block quotes and lists can survive a target move unchanged.
-Real-Git preview/apply reproductions and the R31 follow-up are in task steps.md.
+Task 012 R31 is complete. Reference definitions inside block quotes and lists
+now trigger unsupported-navigation refusal. Real-Git preview/apply cases cover
+incoming/outgoing references across change, lifecycle and prepared reindex, with
+no mutation or journals on refusal. Code examples remain preserved. Full Systura
+suite: 253 passed. Human acceptance remains pending.
 
 Task 012 R30 is complete. Unsupported-destination checks use navigation contexts,
 not arbitrary prose tokens. Real-Git preview/apply cases preserve punctuation and

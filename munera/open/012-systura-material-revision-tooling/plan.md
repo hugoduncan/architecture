@@ -111,3 +111,11 @@ definitions, and HTML href/src attributes. Keep embedded inline destinations
 visible inside unsupported containers. Do not validate prose, labels, or unrelated
 HTML attributes as paths. Preserve R28/R29 refusal cases; verify exact prose bytes
 through title change, move, retire, restore and prepared reindex preview/apply.
+
+## R31 container reference definitions
+
+Recognize repeated block-quote and unordered/ordered list prefixes when detecting
+unsupported reference definitions. Use the same prefix boundary for incoming
+destination checks and moved-definition refusal. Do not rewrite reference links.
+Verify source-attributed preview/apply rejection across change, lifecycle and
+prepared reindex; preserve literal code examples and ordinary prose.

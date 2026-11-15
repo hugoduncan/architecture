@@ -1158,7 +1158,7 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
 
 ## R31 — Thirty-first implementation review follow-ups
 
-- [ ] Reject affected reference-style destinations inside Markdown block quotes
+- [x] Reject affected reference-style destinations inside Markdown block quotes
       and lists. `scripts/systura_navigation.py:REFERENCE_DESTINATION` and
       `REFERENCE` require the opening `[` to follow at most three spaces at the
       start of a line. They miss container prefixes. At `1c90764`, two separate

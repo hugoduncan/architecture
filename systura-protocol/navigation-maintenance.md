@@ -59,7 +59,8 @@ Systura definitions are included even if ignored, to avoid silently dropping IDs
 External URLs, literal fenced/inline-code examples, and standalone revision citations
 are preserved. Destination fragments are retained, not semantically validated.
 
-Reference-style links, HTML, image links, nested labels, destinations with spaces,
+Reference-style links (including definitions in block quotes and lists), HTML,
+image links, nested labels, destinations with spaces,
 parentheses, percent encoding, or optional Markdown titles are not generally supported.
 Unsupported local query/encoded destinations and affected unsupported path spellings
 cause rejection; moved definitions with unsupported

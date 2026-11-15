@@ -78,6 +78,20 @@ class NavigationTests(unittest.TestCase):
                                  {'docs/A.md': 'docs/new.md'}, {}))
 
 
+    def test_reference_container_prefixes_are_detected_without_parsing_prose(self):
+        for prefix in ('> ', '>> ', '- ', '+ ', '* ', '1. ', '2) ', '> - ', '- > ', '  > 1. '):
+            with self.subTest(prefix=prefix):
+                text = prefix + '[a]: ./A.md\n'
+                with self.assertRaisesRegex(ValueError, 'outside supported'):
+                    rewrite(text, 'docs/B.md', 'docs/B.md',
+                            {'docs/A.md': 'docs/new.md'}, {})
+                with self.assertRaisesRegex(ValueError, 'unsupported navigation'):
+                    rewrite(text, 'docs/B.md', 'docs/archived/B.md', {}, {})
+        text = 'Prose > [a]: A.md\nEscaped \\> [a]: A.md\n'
+        self.assertEqual(text, rewrite(text, 'docs/B.md', 'docs/B.md',
+                                       {'docs/A.md': 'docs/new.md'}, {}))
+
+
     def test_title_repair_rejects_affected_unsupported_container(self):
         with self.assertRaisesRegex(ValueError, 'outside supported'):
             rewrite('<span title="[A — Old](A.md)">example</span> [A — Old](A.md)',

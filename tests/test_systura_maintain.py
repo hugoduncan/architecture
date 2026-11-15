@@ -228,6 +228,71 @@ class ChangeLifecycleTests(MaintenanceFixture):
                         'invalid-maintenance', 'outside supported')
 
 
+    def test_container_references_reject_preview_and_apply(self):
+        renamed = 'systura/example/requirements/A-renamed.md'
+        operations = {
+            'change': ('change', 'A', '--path', renamed, '--non-material'),
+            'retire': ('retire', 'A'),
+            'restore': ('restore', 'A'),
+            'reindex': ('reindex', '--non-material'),
+        }
+        templates = {
+            'quote': '> [a]: {path}\n>\n> [A][a]\n',
+            'list': '- [a]: {path}\n\n  [A][a]\n',
+        }
+        baseline = self.git('rev-parse', 'HEAD').strip()
+        for operation, args in operations.items():
+            for syntax, template in templates.items():
+                for location in ('incoming', 'outgoing'):
+                    with self.subTest(operation=operation, syntax=syntax, location=location):
+                        self.git('reset', '--hard', baseline)
+                        (self.root / renamed).unlink(missing_ok=True)
+                        (self.root / 'systura/example/requirements/archived/A-record.md').unlink(missing_ok=True)
+                        notes = self.root / 'notes.md'
+                        notes.write_text('Navigation notes. Is this ready?\n')
+                        self.commit_records()
+                        source = self.path('A')
+                        if operation == 'restore':
+                            result = self.apply_cli('retire', 'A')
+                            self.assertEqual(0, result.returncode, result.stdout)
+                            self.commit_records()
+                            source = 'systura/example/requirements/archived/A-record.md'
+                        document = notes if location == 'incoming' else self.root / source
+                        target = source if location == 'incoming' else (
+                            '../U-record.md' if operation == 'restore' else 'U-record.md')
+                        reference = template.format(path=target)
+                        # Literal examples must remain safe even in moved definitions.
+                        examples = f'\n`{reference.rstrip()}`\n\n```markdown\n{reference}```\n'
+                        document.write_text(document.read_text() + examples)
+                        if operation == 'reindex':
+                            (self.root / source).rename(self.root / renamed)
+                            if location == 'outgoing':
+                                document = self.root / renamed
+                        before = tree_state(self.root)
+                        response, saved = self.preview(*args)
+                        self.assertEqual(before, tree_state(self.root))
+                        original = document.read_bytes()
+                        document.write_bytes(original + b'\n' + reference.encode())
+                        attributed = 'notes.md' if location == 'incoming' else source
+                        pattern = attributed + ': (?:.*outside supported|unsupported navigation)'
+                        self.assert_rejected(args, 'invalid-maintenance', pattern)
+                        self.assert_rejected(
+                            (*args, '--apply', '--preview', str(saved),
+                             '--token', response['token']), 'invalid-maintenance', pattern)
+                        document.write_bytes(original)
+                        response, saved = self.preview(*args)
+                        result = self.run_cli(*args, '--apply', '--preview', str(saved),
+                                              '--token', response['token'])
+                        self.assertEqual(0, result.returncode, result.stdout)
+                        final = notes if location == 'incoming' else self.root / {
+                            'change': renamed, 'reindex': renamed,
+                            'retire': 'systura/example/requirements/archived/A-record.md',
+                            'restore': self.path('A'),
+                        }[operation]
+                        self.assertIn(examples.encode(), final.read_bytes())
+                        self.assertFalse(journal_path(self.root).exists())
+
+
     def test_encoded_query_destinations_reject_preview_and_apply(self):
         renamed = 'systura/example/requirements/A-renamed.md'
         operations = {
