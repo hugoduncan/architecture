@@ -2,6 +2,11 @@
 
 ## Systura
 
+Task 012 review R20 found one open follow-up: Git snapshot validation omits
+symlinked model indexes. Real-Git reads and revision previews accept invalid
+staged/HEAD/retained indexes. See steps.md R20 for reproduction and required
+coverage. Baseline suite: 230 passed. Human acceptance remains pending.
+
 Task 012 R19 recovery path-type follow-up is complete. Recovery rejects non-regular
 leaves and symlink/non-directory ancestors before reading journaled files or writing
 rollback bytes; absent-path rollback remains supported. Bounded real-Git regressions

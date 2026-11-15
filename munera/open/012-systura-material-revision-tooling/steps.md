@@ -854,3 +854,27 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
       which recovery deliberately bypasses. Baseline verification:
       `python3 -m unittest discover -s tests -p 'test_systura_*.py'` — 228 passed,
       104.943 seconds, exit 0; neither reproduced case is covered by that suite.
+
+## R20 — Twentieth implementation review follow-ups
+
+- [ ] Reject symlinked model indexes in HEAD, staged and retained snapshots instead
+      of treating them as absent. `catalog.read_blobs` puts mode-120000 paths in
+      `Snapshot.symlinks`, but `load_records` checks only definition paths there;
+      `history.classify` can also classify a symlink-only model as absent before
+      validation. At `4cd8bda`, commit R1@1, add a symlink
+      `systura/qualities-index.tsv -> requirements-index.tsv` to the Git index,
+      then replace only its working path with an empty regular file. `validate`,
+      `history R1` and `preview-revision R1 --material --reason continuing-requirement`
+      all exit 0 with empty pending despite the invalid staged index. The same
+      commands succeed when the symlink is committed (working path repaired),
+      or exists only in an older retained commit after a committed repair.
+      Reject relevant symlink indexes before missing-model/adoption classification,
+      with `invalid-catalog`, the offending path and input state (plus commit for
+      retained failures). Cover active/archive type indexes and relationship TSV
+      through real-Git read and writer preview/apply cases; require no partial
+      result, file/index changes or journal on refusal. Keep legitimate absent
+      optional indexes supported. Basis: R19/D25 and plan/snapshots.md unsafe-mode
+      rejection; plan/history.md malformed catalogs must not become prehistory.
+      Existing working-path and symlinked-definition tests do not cover this case.
+      Baseline: full Systura suite passed 230 tests in 105.803 s, exit 0;
+      real-Git reproductions left files/index unchanged.

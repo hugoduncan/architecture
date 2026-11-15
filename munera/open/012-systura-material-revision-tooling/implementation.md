@@ -1094,3 +1094,7 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
   symlink leaves/ancestors, dangling links, file ancestors, unchanged bytes/types/
   index, and valid absent-path rollback. Recovery: 4 passed; full Systura suite:
   230 passed (105.388 s). design.md unchanged.
+
+## 2026-11-14 — Implementation review 20
+
+- Added 1 step to be addressed.
