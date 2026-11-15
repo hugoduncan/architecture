@@ -832,3 +832,25 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
       working reads, requiring attributed `invalid-catalog`, exit 2, no partial
       graph and no mutation. Basis: R19/R27 and plan/snapshots.md scope/step 3.
       T9's outside-path FIFO test checks path ownership, not invalid in-scope types.
+
+## R19 — Nineteenth implementation review follow-ups
+
+- [ ] Reject unsafe filesystem types and symlinked ancestors during recovery before
+      reading or restoring any journaled path. `systura_publish.safe_path` checks
+      only the final symlink and resolved containment; `recover` then uses
+      `exists()`/`read_bytes()` without checking file type. At `224dbfa`, a valid
+      before/after journal for `docs/notes.md` with a FIFO at that path makes
+      `recover --apply` exceed a 3-second subprocess timeout. With `docs` instead
+      symlinked to an in-repository `other` directory, and `other/notes.md` holding
+      the journal's after bytes, recovery exits 0, overwrites `other/notes.md`
+      with the before bytes and deletes the journal. Validate each existing
+      ancestor as a real directory and each existing leaf as a regular file;
+      preserve legitimate absent-path rollback. Reject unsafe paths with an
+      attributed `unsafe-recovery` error before any rollback writes, retaining
+      the journal. Add bounded real-Git subprocess regressions for FIFO/directory
+      leaves and symlinked ancestors (including links within the repository),
+      checking unchanged files/types/index and journal retention. Basis: R22/R23,
+      D28 and plan/publication.md guarded recovery. R18 covers model capture,
+      which recovery deliberately bypasses. Baseline verification:
+      `python3 -m unittest discover -s tests -p 'test_systura_*.py'` — 228 passed,
+      104.943 seconds, exit 0; neither reproduced case is covered by that suite.

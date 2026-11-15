@@ -2,6 +2,10 @@
 
 ## Systura
 
+Task 012 implementation review 19 found an open recovery path-type safeguard
+gap. See R19 in the task steps for reproductions and required checks. The full
+suite still passes (228 tests); human acceptance remains pending.
+
 Both R18 review follow-ups are complete: unavailable current Git blobs return
 attributed errors, and non-regular working model paths/scan ancestors are rejected
 without opening FIFOs. Full Systura suite: 228 tests passed. Human acceptance
