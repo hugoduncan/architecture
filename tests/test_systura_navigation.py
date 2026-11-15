@@ -16,6 +16,24 @@ class NavigationTests(unittest.TestCase):
         self.assertTrue(changed.endswith('A@abcdef\n'))
 
 
+    def test_escaped_delimiters_preserve_literals_and_even_runs_allow_links(self):
+        for count in range(5):
+            with self.subTest(backslashes=count):
+                prefix = '\\' * count
+                text = prefix + '[A](A.md)'
+                expected = text if count % 2 else prefix + '[A](new.md)'
+                self.assertEqual(expected, rewrite(text, 'docs/B.md', 'docs/B.md',
+                                                  {'docs/A.md': 'docs/new.md'}, {}))
+        text = r'\![A](A.md)'
+        self.assertEqual(r'\![A](new.md)', rewrite(
+            text, 'docs/B.md', 'docs/B.md', {'docs/A.md': 'docs/new.md'}, {}))
+        for text in (r'!\[A](A.md)', r'\[A](%41.md?view=1)',
+                     r'\[a]: %41.md?view=1', r'\<img src="A.md">'):
+            with self.subTest(literal=text):
+                self.assertEqual(text, rewrite(text, 'docs/B.md', 'docs/archived/B.md',
+                                              {'docs/A.md': 'docs/new.md'}, {}))
+
+
     def test_container_examples_in_code_and_unaffected_html_are_preserved(self):
         examples = ('<a title="[A](A.md)">example</a>',
                     '![alt [A](A.md)](image.png)',

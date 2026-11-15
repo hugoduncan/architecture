@@ -393,6 +393,78 @@ class ChangeLifecycleTests(MaintenanceFixture):
                     self.assertFalse((self.root / source).exists())
 
 
+    def test_escaped_links_survive_navigation_preview_and_apply(self):
+        prose = ''.join(
+            '\\' * count + example + '\r\n'
+            for count in (1, 3)
+            for example in ('[A](systura/example/requirements/A-record.md)',
+                            '[A](%41.md?view=1)', '[a]: %41.md?view=1',
+                            '<img src="%41.md?view=1">')
+        ).encode()
+        old = self.path('A')
+        renamed = 'systura/example/requirements/A-renamed.md'
+        archived = 'systura/example/requirements/archived/A-record.md'
+        operations = {
+            'title': (('change', 'A', '--title', 'New', '--non-material'), old, 'New', 1),
+            'move': (('change', 'A', '--title', 'New', '--path', renamed,
+                      '--non-material'), renamed, 'New', 1),
+            'retire': (('retire', 'A'), archived, 'A', 2),
+            'restore': (('restore', 'A'), old, 'A', 3),
+            'reindex': (('reindex', '--non-material'), renamed, 'New', 1),
+        }
+        baseline = self.git('rev-parse', 'HEAD').strip()
+        for operation, (args, target, title, revision) in operations.items():
+            with self.subTest(operation=operation):
+                self.git('reset', '--hard', baseline)
+                (self.root / renamed).unlink(missing_ok=True)
+                (self.root / archived).unlink(missing_ok=True)
+                definition = self.root / old
+                definition.write_bytes(definition.read_bytes() + b'\n' + prose
+                                       + b'[B](B-record.md)\n')
+                unrelated = self.root / 'unrelated.md'
+                unrelated.write_bytes(prose)
+                notes = self.root / 'notes.md'
+                notes.write_bytes(prose + ''.join(
+                    '\\' * count + f'[A — A]({old}#subject)\n'
+                    for count in (0, 2, 4)).encode())
+                self.commit_records()
+                source = old
+                if operation == 'restore':
+                    result = self.apply_cli('retire', 'A')
+                    self.assertEqual(0, result.returncode, result.stdout)
+                    self.commit_records()
+                    source = archived
+                original = (self.root / source).read_bytes()
+                if operation == 'reindex':
+                    (self.root / source).rename(self.root / target)
+                    (self.root / target).write_bytes(original.replace(b'# A A\n', b'# A New\n'))
+                before = tree_state(self.root)
+                response, saved = self.preview(*args)
+                self.assertEqual(before, tree_state(self.root))
+                self.assertFalse(journal_path(self.root).exists())
+                result = self.run_cli(*args, '--apply', '--preview', str(saved),
+                                      '--token', response['token'])
+                self.assertEqual(0, result.returncode, result.stdout)
+                expected = original.replace(b'# A A\n', f'# A {title}\n'.encode())
+                previous_revision = 2 if operation == 'restore' else 1
+                expected = expected.replace(f'Revision: {previous_revision}\n'.encode(),
+                                            f'Revision: {revision}\n'.encode())
+                if operation == 'retire':
+                    expected = expected.replace(b'[B](B-record.md)', b'[B](../B-record.md)')
+                elif operation == 'restore':
+                    expected = expected.replace(b'[B](../B-record.md)', b'[B](B-record.md)')
+                self.assertEqual(expected, (self.root / target).read_bytes())
+                self.assertEqual(prose, unrelated.read_bytes())
+                self.assertEqual(prose + ''.join(
+                    '\\' * count + f'[A — {title}]({target}#subject)\n'
+                    for count in (0, 2, 4)).encode(),
+                                 notes.read_bytes())
+                self.assertEqual(before[1], tree_state(self.root)[1])
+                self.assertFalse(journal_path(self.root).exists())
+                if source != target:
+                    self.assertFalse((self.root / source).exists())
+
+
     def test_reference_style_affected_links_fail(self):
         (self.root / 'notes.md').write_text('[named]: systura/example/requirements/A-record.md\n')
         self.commit_records()

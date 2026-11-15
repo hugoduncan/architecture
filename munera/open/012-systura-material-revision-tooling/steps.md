@@ -1186,7 +1186,7 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
 
 ## R32 — Thirty-second implementation review follow-ups
 
-- [ ] Preserve escaped Markdown link openers during navigation repair.
+- [x] Preserve escaped Markdown link openers during navigation repair.
       `scripts/systura_navigation.py:INLINE` matches `[A](path)` even when its
       opening bracket is escaped; `prose` then rewrites ordinary literal text.
       At `4b79c5d`, a real-Git fixture with committed A and tracked `notes.md`
@@ -1208,3 +1208,9 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
       cover an escaped opening link delimiter. Baseline verification:
       `python3 -m unittest discover -s tests -p 'test_systura_*.py'` — 253 passed
       in 256.406 s; the separate reproduction still changes literal text.
+
+      R32 verification: 255 Systura tests passed (257.896 s, exit 0).
+      Real-Git preview/apply tests preserve literal bytes and repair genuine
+      incoming/outgoing links across change, retire, restore and prepared reindex.
+      Odd/even backslash runs, unsupported literal examples, unchanged preview
+      files/index and journal cleanup are covered.

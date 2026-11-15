@@ -119,3 +119,11 @@ unsupported reference definitions. Use the same prefix boundary for incoming
 destination checks and moved-definition refusal. Do not rewrite reference links.
 Verify source-attributed preview/apply rejection across change, lifecycle and
 prepared reindex; preserve literal code examples and ordinary prose.
+
+## R32 escaped navigation delimiters
+
+Use an offset-preserving syntax view before link matching and unsupported-context
+checks. Odd backslash runs escape delimiters; even runs leave navigation active.
+Write unchanged spans from the original text, not the syntax view. Verify literal
+bytes and genuine incoming/outgoing link repairs through title/path changes,
+retire, restore and prepared reindex, including preview nonmutation.

@@ -1217,3 +1217,10 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
 ## 2026-11-14 — Implementation review 32
 
 - Added 1 step to be addressed.
+
+- 2026-11-14 R32: addressed 1 review step. Mask escaped delimiters before
+  navigation matching; preserve original bytes and repair links after even
+  backslash runs. Added pure and real-Git preview/apply regressions across
+  change, lifecycle and prepared reindex. Final verification:
+  `python3 -m unittest discover -s tests -p 'test_systura_*.py'` — 255 passed
+  in 257.896 s, exit 0. Human acceptance remains pending.

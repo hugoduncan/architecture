@@ -49,6 +49,27 @@ def code_pieces(text):
     return pieces
 
 
+def navigation_text(text):
+    """Mask escaped syntax without changing offsets into the original prose."""
+    masked = list(text)
+    backslashes = 0
+    brackets = []
+    for index, char in enumerate(text):
+        escaped = backslashes % 2 == 1
+        if escaped and char in '![]<':
+            masked[index] = ' '
+        elif char == '[':
+            brackets.append(index)
+        elif char == ']':
+            if brackets:
+                brackets.pop()
+            else:
+                # An escaped opener does not introduce an inline destination.
+                masked[index] = ' '
+        backslashes = backslashes + 1 if char == '\\' else 0
+    return ''.join(masked)
+
+
 def unsupported_containers(text):
     """Locate HTML and nested labels before any inner link can be consumed."""
     spans = [match.span() for match in HTML.finditer(text)]
@@ -77,23 +98,25 @@ def prose(text, source, destination, moves, titles):
     pieces = code_pieces(text)
     for number in range(0, len(pieces), 2):
         piece = pieces[number]
-        if source != destination and (REFERENCE.search(piece) or '<a ' in piece or '<img ' in piece or '![' in piece):
+        syntax = navigation_text(piece)
+        if source != destination and (REFERENCE.search(syntax) or '<a ' in syntax or '<img ' in syntax or '![' in syntax):
             raise ValueError(f'{source}: unsupported navigation in moved definition')
-        containers = unsupported_containers(piece)
+        containers = unsupported_containers(syntax)
         if source != destination and containers:
             raise ValueError(f'{source}: unsupported navigation in moved definition')
         seen = []
         def transform(match):
             if any(start <= match.start() < end for start, end in containers):
-                return match.group(0)
-            label, link = match.groups()
+                return piece[match.start():match.end()]
+            label, link = (piece[start:end] for start, end in
+                           (match.span(1), match.span(2)))
             if re.fullmatch(r'[^\s]+@[0-9a-fA-F]+', label):
                 seen.append(match.span())
-                return match.group(0)
+                return piece[match.start():match.end()]
             target = relative_target(source, link)
             seen.append(match.span())
             if target is None:
-                return match.group(0)
+                return piece[match.start():match.end()]
             path, fragment = target
             new_path = moves.get(path, path)
             if path in titles:
@@ -105,8 +128,12 @@ def prose(text, source, destination, moves, titles):
             if new_path != path or source != destination:
                 link = posixpath.relpath(new_path, posixpath.dirname(destination)) + fragment
             return f'[{label}]({link})'
-        changed = INLINE.sub(transform, piece)
-        remainder = piece
+        changed, cursor = [], 0
+        for match in INLINE.finditer(syntax):
+            changed.extend((piece[cursor:match.start()], transform(match)))
+            cursor = match.end()
+        changed.append(piece[cursor:])
+        remainder = syntax
         for start, end in reversed(seen):
             remainder = remainder[:start] + remainder[end:]
         affected = moves.keys() | titles.keys()
@@ -118,7 +145,7 @@ def prose(text, source, destination, moves, titles):
                 raise ValueError(f'{source}: affected path outside supported inline link: {token}')
         if source != destination and re.search(r'\]\([^)]*\)', remainder):
             raise ValueError(f'{source}: unsupported link syntax in moved definition')
-        pieces[number] = changed
+        pieces[number] = ''.join(changed)
     return ''.join(pieces)
 
 
