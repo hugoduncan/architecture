@@ -791,7 +791,7 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
       an independent adoption root, with no file/index changes or journal on
       refusal. Preserve valid pre-model history. Basis: R20/R22, D26 and
       plan/history.md. R16 covers missing commit/tag roots, not this subtree case.
-- [ ] Bind read capture to raw retained ref object IDs, not only peeled commit
+- [x] Bind read capture to raw retained ref object IDs, not only peeled commit
       roots. `systura_capture.fingerprint` uses `history.retained_roots`, which
       drops tag object identity and non-commit refs; read-side `history.load`
       also enumerates refs again rather than using captured IDs. Real-Git

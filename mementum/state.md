@@ -21,7 +21,9 @@ no journal. The full suite passes 223 tests. Human acceptance remains pending.
 
 R17 retained-subtree follow-up is complete: missing/corrupt independent adoption
 roots fail closed for history/preview/apply. Revision/history suites pass 40 tests.
-The raw read-ref capture follow-up remains open. Human acceptance remains pending.
+R17 raw read-ref capture is also complete: reads compare raw ref IDs and load
+history from captured objects. Real-Git tag/blob/tree races are rejected. Full
+Systura suite: 226 passed. Human acceptance remains pending.
 
 - Adoption and orientation: [systure-README.md](../systure-README.md).
 - Operational rules: [systura.md](../systura.md); load task-specific details from there.

@@ -269,13 +269,13 @@ def run(argv, context):
         else:
             result.update(graph.validate(selected))
     elif args.command == "status":
-        retained = history.load(root, head)
+        retained = history.load(root, head, before["refs"])
         result = cli.envelope(root, head, args.state, "relationship-freshness", "read", pending_ids,
                               [d for d in catalogs[args.state].diagnostics
                                if args.all or d["source"] == args.id])
         result.update(freshness(args, catalogs, pending_ids, retained, known))
     else:
-        retained = history.load(root, head)
+        retained = history.load(root, head, before["refs"])
         result = cli.envelope(root, head, "retained", args.command, "read", pending_ids)
         if args.command == "resolve":
             if known.blocked(ident, revision):

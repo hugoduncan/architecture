@@ -13,6 +13,8 @@ import unittest
 from scripts import systura_capture as capture
 from scripts import systura_catalog as catalog
 from scripts import systura_conflicts as conflicts
+from scripts import systura_history as history
+from tests.systura_fixtures import tree_state
 from tests.systura_fixtures import RepoFixture, numbered
 
 
@@ -62,6 +64,42 @@ class CaptureRaceTests(RepoFixture):
                 with self.assertRaises(catalog.CatalogError) as raised:
                     capture.recheck(root, before)
                 self.assertEqual("capture-race", raised.exception.code)
+
+    def test_raw_ref_changes_fail_recheck(self):
+        for kind in ("annotated-tag", "blob", "tree"):
+            with self.subTest(kind=kind):
+                self.setUp()
+                repo = self.repo
+                if kind == "annotated-tag":
+                    repo.git("tag", "-a", "kept", "-m", "first")
+                else:
+                    first = repo.git("rev-parse", "HEAD:" + (
+                        "systura/ex/requirements/R1-record.md" if kind == "blob" else "systura"))
+                    repo.git("update-ref", "refs/tags/kept", first)
+                root, before = self.capture()
+                state = tree_state(root)
+                if kind == "annotated-tag":
+                    repo.git("tag", "-f", "-a", "kept", "-m", "second")
+                else:
+                    second = repo.git("rev-parse", "HEAD:" + (
+                        "systura/ex/requirements/R9-record.md" if kind == "blob" else "systura/ex"))
+                    repo.git("update-ref", "refs/tags/kept", second)
+                with self.assertRaises(catalog.CatalogError) as raised:
+                    capture.recheck(root, before)
+                self.assertEqual("capture-race", raised.exception.code)
+                self.assertEqual(state, tree_state(root))
+
+    def test_history_uses_captured_refs_after_branch_moves(self):
+        self.repo.git("checkout", "-qb", "side")
+        self.repo.commit("side allocation", numbered(R1=2, R9=1))
+        self.repo.git("checkout", "main")
+        root, before = self.capture()
+        self.repo.git("branch", "-D", "side")
+        retained = history.load(root, before["head"]["oid"], before["refs"])
+        self.assertEqual(frozenset({1, 2}), retained.revisions("R1"))
+        with self.assertRaises(catalog.CatalogError) as raised:
+            capture.recheck(root, before)
+        self.assertEqual("capture-race", raised.exception.code)
 
     def test_unchanged_repository_rechecks_cleanly(self):
         root, before = self.capture()

@@ -1060,3 +1060,9 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
   parent-tree inspection distinguishes absent models. Missing/corrupt independent
   adoption-root tests failed before the fix and pass for history/preview/apply
   with no file/index changes or journal. Revision/history suites: 40 passed.
+
+- R17: addressed 1 review step. Reads and writers share raw ref observation;
+  read-side history uses captured object IDs. Real-Git tag/blob/tree boundary
+  regressions failed before the fix and now reject changes with capture-race
+  without writes. A removed-branch test confirms captured history roots remain
+  in use. Full Systura suite: 226 passed, 101.192s; git diff --check clean.

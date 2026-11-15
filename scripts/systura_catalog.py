@@ -738,3 +738,12 @@ def repository(root):
     except CatalogError:
         raise CatalogError("invalid-catalog", "HEAD does not name a commit", input_state="head") from None
     return root, head
+
+
+def observe_refs(root):
+    """Raw retained ref identities, excluding replacement interpretation roots."""
+    output = git(root, "--no-replace-objects", "for-each-ref",
+                 "--format=%(refname)%00%(objectname)").decode("utf-8")
+    refs = (line.split("\0") for line in output.splitlines())
+    return [{"name": name, "oid": oid} for name, oid in sorted(refs)
+            if not name.startswith("refs/replace/")]

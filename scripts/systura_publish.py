@@ -87,13 +87,6 @@ def _head(root, head):
     return observed
 
 
-def _refs(root):
-    output = _git(root, "for-each-ref", "--format=%(refname)%00%(objectname)").decode("utf-8")
-    refs = (line.split("\0") for line in output.splitlines())
-    return [{"name": name, "oid": oid} for name, oid in sorted(refs)
-            if not name.startswith("refs/replace/")]
-
-
 def _history_configuration(root):
     observed = catalog.observe_history(root)
     return {"shallow": observed["shallow"], "grafts_sha256": sha256(observed["grafts"])}
@@ -167,7 +160,7 @@ def capture(root, head, writes=(), navigation=(), allocations=(), conflicts=()):
                                         "inode": info.st_ino, "mode": stat.S_IMODE(info.st_mode)}
     manifest = {
         "head": _head(root, head),
-        "refs": _refs(root),
+        "refs": catalog.observe_refs(root),
         "history_configuration": _history_configuration(root),
         "index": _index(root),
         "files": files,

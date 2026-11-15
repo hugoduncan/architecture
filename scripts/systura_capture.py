@@ -8,11 +8,9 @@ step 5); writers (authoring, maintenance, relationship build) start from
 
 try:
     from . import systura_catalog as catalog
-    from . import systura_history as history
     from . import systura_publish as publish
 except ImportError:
     import systura_catalog as catalog
-    import systura_history as history
     import systura_publish as publish
 
 
@@ -50,13 +48,13 @@ def fingerprint(root, working, conflicts):
 
     Covers the shared repository observation (`catalog.observe_repository`:
     HEAD commit and symbolic target, raw index and split-index backing files,
-    staged entries, shallow/graft configuration), retained roots, known-conflict
+    staged entries, shallow/graft configuration), raw retained refs, known-conflict
     digests (CONFLICTS: (path, sha256) pairs) and the working capture (exact
     bytes, symlinks, and the lstat/listing inventory recorded by
     `catalog.working_snapshot`).
     """
     observed = catalog.observe_repository(root)
-    return {**observed, "roots": history.retained_roots(root, observed["head"]["oid"]),
+    return {**observed, "refs": catalog.observe_refs(root),
             "conflicts": tuple(conflicts),
             "working": (working.files, working.symlinks, working.inventory)}
 

@@ -46,19 +46,8 @@ def history_configuration(root):
 
 
 def retained_roots(root, head):
-    """Sorted (refname, commit) pairs: non-replace refs peeled to commits, plus HEAD."""
-    roots = {("HEAD", head)}
-    output = git(root, "for-each-ref", "--format=%(refname)%00%(objectname)%00%(objecttype)"
-                 "%00%(*objectname)%00%(*objecttype)").decode("utf-8")
-    for line in output.splitlines():
-        name, oid, kind, peeled, peeled_kind = line.split("\0")
-        if name.startswith("refs/replace/"):
-            continue
-        if kind == "commit":
-            roots.add((name, oid))
-        elif kind == "tag" and peeled_kind == "commit":
-            roots.add((name, peeled))
-    return tuple(sorted(roots))
+    """Capture raw refs and resolve their immutable object IDs to commit roots."""
+    return captured_roots(root, head, catalog.observe_refs(root))
 
 
 def captured_roots(root, head, refs):
