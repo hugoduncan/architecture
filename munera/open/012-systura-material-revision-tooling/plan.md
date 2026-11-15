@@ -127,3 +127,10 @@ checks. Odd backslash runs escape delimiters; even runs leave navigation active.
 Write unchanged spans from the original text, not the syntax view. Verify literal
 bytes and genuine incoming/outgoing link repairs through title/path changes,
 retire, restore and prepared reindex, including preview nonmutation.
+
+## R33 escaped backtick openers
+
+Apply backslash parity only when selecting an inline-code opener. An escaped
+first backtick is prose; any remaining run can open code. Closing runs inside
+code ignore backslash escapes. Verify exact code bytes and genuine incoming and
+outgoing repairs through change, lifecycle and prepared reindex preview/apply.

@@ -36,13 +36,24 @@ def code_pieces(text):
     pieces, cursor, index = [], 0, 0
     while index < len(runs):
         opening = runs[index]
+        start = opening.start()
+        preceding = start
+        while preceding > 0 and text[preceding - 1] == '\\':
+            preceding -= 1
+        # Outside code, an odd backslash run escapes only the first tick.
+        # Any remaining ticks can open a span. Inside code, escapes do not apply.
+        start += (start - preceding) % 2
+        width = opening.end() - start
+        if not width:
+            index += 1
+            continue
         closing_index = next((j for j in range(index + 1, len(runs))
-                              if len(runs[j].group()) == len(opening.group())), None)
+                              if len(runs[j].group()) == width), None)
         if closing_index is None:
             index += 1
             continue
         closing = runs[closing_index]
-        pieces.extend((text[cursor:opening.start()], text[opening.start():closing.end()]))
+        pieces.extend((text[cursor:start], text[start:closing.end()]))
         cursor = closing.end()
         index = closing_index + 1
     pieces.append(text[cursor:])

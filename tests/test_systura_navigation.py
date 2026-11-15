@@ -34,6 +34,26 @@ class NavigationTests(unittest.TestCase):
                                               {'docs/A.md': 'docs/new.md'}, {}))
 
 
+    def test_escaped_backticks_do_not_hide_navigation(self):
+        for count in range(5):
+            with self.subTest(backslashes=count):
+                prefix = '\\' * count
+                text = prefix + '`[A](A.md)\\`'
+                expected = text.replace('A.md', 'new.md') if count % 2 else text
+                self.assertEqual(expected, rewrite(
+                    text, 'docs/B.md', 'docs/B.md', {'docs/A.md': 'docs/new.md'}, {}))
+        cases = (
+            (r'\`[A](A.md)\`', r'\`[A](new.md)\`'),
+            (r'`code\` [A](A.md) \`', r'`code\` [A](new.md) \`'),
+            (r'\``[A](A.md)`', r'\``[A](A.md)`'),
+            (r'``[A](A.md)\`` [A](A.md)', r'``[A](A.md)\`` [A](new.md)'),
+        )
+        for text, expected in cases:
+            with self.subTest(text=text):
+                self.assertEqual(expected, rewrite(
+                    text, 'docs/B.md', 'docs/B.md', {'docs/A.md': 'docs/new.md'}, {}))
+
+
     def test_container_examples_in_code_and_unaffected_html_are_preserved(self):
         examples = ('<a title="[A](A.md)">example</a>',
                     '![alt [A](A.md)](image.png)',

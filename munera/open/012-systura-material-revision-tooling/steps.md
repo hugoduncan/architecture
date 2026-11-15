@@ -1217,7 +1217,7 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
 
 ## R33 — Thirty-third implementation review follow-ups
 
-- [ ] Recognize escaped backticks before classifying inline-code spans in
+- [x] Recognize escaped backticks before classifying inline-code spans in
       `scripts/systura_navigation.py:code_pieces`. It pairs all backtick runs,
       including escaped openers, before `navigation_text` checks escapes. Thus
       genuine links between literal backticks are hidden from repair. A real-Git
@@ -1239,3 +1239,7 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
       Baseline: `python3 -m unittest discover -s tests -p 'test_systura_*.py'`
       — 255 passed in 259.395 s; the separate reproduction still leaves the link
       broken after successful apply.
+
+      R33 verification: 257 Systura tests passed (261.077 s). Pure and real-Git
+      cases cover escaped openers, literal backslashes inside code, incoming/
+      outgoing repairs, preview nonmutation, unchanged Git index and no journal.

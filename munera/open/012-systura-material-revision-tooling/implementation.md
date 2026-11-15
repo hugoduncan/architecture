@@ -1228,3 +1228,8 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
 ## 2026-11-14 — Implementation review 33
 
 - Added 1 step to be addressed.
+
+- 2026-11-14 R33: addressed 1 review step. Code openers respect backslash
+  parity; closing runs inside code retain literal backslash behavior. Pure and
+  real-Git change/lifecycle/reindex regressions pass. Full Systura suite:
+  257 passed in 261.077 s. Human acceptance remains pending.
