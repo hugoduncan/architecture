@@ -1155,3 +1155,31 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
       through title change, move, retire, restore and prepared reindex. R28/R29
       rejection cases still pass. Preview and Git index remain unchanged;
       successful apply leaves no journal.
+
+## R31 — Thirty-first implementation review follow-ups
+
+- [ ] Reject affected reference-style destinations inside Markdown block quotes
+      and lists. `scripts/systura_navigation.py:REFERENCE_DESTINATION` and
+      `REFERENCE` require the opening `[` to follow at most three spaces at the
+      start of a line. They miss container prefixes. At `1c90764`, two separate
+      real-Git fixtures with committed A and tracked `notes.md` reproduce this:
+      `> [a]: systura/example/requirements/A-record.md` followed by `>` and
+      `> [A][a]`; and `- [a]: systura/example/requirements/A-record.md` followed
+      by a blank line and `  [A][a]`. Run `systura_maintain.py change A --path
+      systura/example/requirements/A-renamed.md --non-material`, then apply
+      the saved preview/token. Both previews preserve files/index. Both applies
+      exit 0, remove the old definition, and leave the reference destination
+      unchanged and broken. Detect these unsupported navigation contexts and
+      reject affected destinations rather than silently skipping them; do not
+      expand automatic rewriting to reference-style links. Add real-Git CLI
+      regressions for block-quote and list reference definitions, including
+      preview and apply revalidation, with attributed `invalid-maintenance`,
+      exit 2, unchanged files/index and no journal. Cover incoming documents
+      and outgoing references in moved definitions across the shared
+      change/lifecycle/reindex boundary. Preserve code examples and ordinary
+      prose. Basis: R23 and `systura-protocol/navigation-maintenance.md` require
+      affected unsupported syntax to fail. R28–R30 cover top-level reference
+      definitions, but not these container-prefixed forms.
+      Baseline verification: `python3 -m unittest discover -s tests -p
+      'test_systura_*.py'` — 251 passed in 233.328 s. Both separate
+      reproductions still accept the unsupported affected references.

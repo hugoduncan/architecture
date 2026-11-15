@@ -1203,3 +1203,7 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
   navigation contexts, not prose tokens. Exact-byte real-Git success cases cover
   title/path change, lifecycle and prepared reindex; R28/R29 refusals remain.
   Full Systura suite: 251 passed (233.619 s).
+
+## 2026-11-14 — Implementation review 31
+
+- Added 1 step to be addressed.
