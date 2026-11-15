@@ -1109,3 +1109,10 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
 ## 2026-11-14 — Implementation review 21
 
 - Added 1 step to be addressed.
+
+- 2026-11-14 — addressed 1 review step (R21). Validate Git scan-ancestor modes
+  before leaf filtering and retained adoption classification; retain tree entries
+  during enumeration and attribute invalid retained modes to their commit.
+  Real-Git symlink, regular-file and gitlink regressions cover current and retained
+  states, preview/apply refusal and nonmutation. Full Systura suite: 233 passed
+  in 157.374 s. Human acceptance remains pending.

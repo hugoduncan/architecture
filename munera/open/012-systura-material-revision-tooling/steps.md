@@ -885,7 +885,7 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
 
 ## R21 — Twenty-first implementation review follow-ups
 
-- [ ] Reject unsafe model directory entries in Git snapshots, not only unsafe
+- [x] Reject unsafe model directory entries in Git snapshots, not only unsafe
       definition and index leaves. `catalog.read_blobs` filters entries through
       `relevant`, which excludes scan-directory paths such as
       `systura/ex/qualities`; `reject_model_symlinks` likewise ignores them.
@@ -906,3 +906,7 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
       paths; R20 covers Git index-file symlinks, not directory entries.
       Baseline: 232 tests passed in 128.033 s, exit 0. All three reproductions
       left files/index unchanged during reads/preview but allowed apply.
+
+      R21 verification: 233 Systura tests passed. Real-Git directory-mode cases
+      cover index, HEAD, repaired retained history and independent adoption roots;
+      read/preview/apply refusals preserve files/index and leave no journal.

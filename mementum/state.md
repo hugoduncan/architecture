@@ -2,10 +2,11 @@
 
 ## Systura
 
-Task 012 review R21 found that Git snapshots omit unsafe model directory
-entries. Reads and revision preview/apply accept staged, HEAD and retained
-directory symlinks when the working path is repaired. One unchecked follow-up
-is in steps.md. Baseline suite: 232 passed; human acceptance remains pending.
+Task 012 R21 is complete. Git snapshots validate scan-ancestor modes before
+leaf filtering and retained adoption classification. Real-Git regressions cover
+staged, HEAD, repaired retained history and independent roots, with read and
+revision preview/apply refusal without mutation. Full Systura suite: 233 passed.
+Human acceptance remains pending.
 
 Task 012 R20 is complete. Shared validation rejects symlinked model indexes
 before current absence and retained adoption classification. Real-Git regressions

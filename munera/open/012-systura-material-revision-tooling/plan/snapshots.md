@@ -30,6 +30,10 @@ historical commits are handled separately in [history](history.md).
 
 1. Resolve ROOT/HEAD once to full immutable H and symbolic HEAD target. Enumerate its
    tree by H and read all committed blobs by H/OID, NEVER repeated `HEAD:path` lookups.
+   Preserve tree entries during enumeration. Validate model scan-ancestor modes
+   before filtering definition/index blobs, including in retained trees before
+   adoption classification. Stage entries at those ancestor paths must also be
+   rejected when they are not directories.
    Capture relevant refs when history or allocation is needed.
 2. Read raw index bytes and split-index backing files, staged entries with mode/OID/
    stage, and immutable staged blobs. No `write-tree`, refresh, temporary index or

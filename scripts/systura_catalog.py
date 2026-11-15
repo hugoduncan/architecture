@@ -533,11 +533,28 @@ def relevant(path):
     return path in INDEXES or path == RELATIONSHIP_INDEX or definition_location(path) is not None
 
 
+def validate_directory_entry(path, mode, input_state):
+    """Validate scan ancestors before leaf filtering; root documents stay allowed."""
+    parts = path.split("/")
+    if parts[0] != "systura":
+        return
+    directory = (len(parts) == 1 or path == "systura/archived"
+                 or (len(parts) in (3, 4) and parts[2] in KINDS
+                     and (len(parts) == 3 or parts[3] == "archived")))
+    # Immediate children can be documents or entity directories. Links and
+    # gitlinks are neither, even when no indexed definition descends from them.
+    unsafe_child = len(parts) == 2 and mode not in ("040000", "100644", "100755")
+    if (directory and mode != "040000") or unsafe_child:
+        raise CatalogError("invalid-catalog", f"{path}: unsafe directory mode {mode}",
+                           location=path, input_state=input_state)
+
+
 def read_blobs(root, entries, input_state="retained"):
     """entries: [(path, mode, oid)] -> Snapshot fields via one cat-file batch."""
     files, symlinks = {}, set()
     wanted = []
     for path, mode, oid in entries:
+        validate_directory_entry(path, mode, input_state)
         if not relevant(path):
             continue
         if mode == "120000":
@@ -577,7 +594,7 @@ def read_blobs(root, entries, input_state="retained"):
 
 def commit_snapshot(root, commit):
     entries = []
-    for item in git(root, "ls-tree", "-r", "-z", "--full-tree", commit).split(b"\0"):
+    for item in git(root, "ls-tree", "-r", "-t", "-z", "--full-tree", commit).split(b"\0"):
         if item:
             meta, path = item.decode("utf-8").split("\t", 1)
             mode, _, oid = meta.split()

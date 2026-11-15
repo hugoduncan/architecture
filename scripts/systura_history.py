@@ -90,6 +90,11 @@ def systura_trees(root, commits):
             # failed object lookup (including independent adoption roots).
             entry = git(root, "ls-tree", "-z", commit, "--", "systura")
             if entry:
+                mode = entry.split(b" ", 1)[0].decode()
+                try:
+                    catalog.validate_directory_entry("systura", mode, "retained")
+                except CatalogError as error:
+                    raise retained_error(error, commit) from None
                 raise unavailable(f"{commit}: unreadable retained systura tree", commit=commit)
             trees[commit] = None
     return trees
@@ -97,14 +102,18 @@ def systura_trees(root, commits):
 
 def tree_snapshot(root, tree, commit):
     entries = []
-    for item in git(root, "ls-tree", "-r", "-z", "--full-tree", tree).split(b"\0"):
+    for item in git(root, "ls-tree", "-r", "-t", "-z", "--full-tree", tree).split(b"\0"):
         if item:
             meta, path = item.decode("utf-8").split("\t", 1)
             mode, _, oid = meta.split()
             entries.append(("systura/" + path, mode, oid))
     try:
         files, symlinks = catalog.read_blobs(root, entries)
-    except (CatalogError, ValueError, IndexError) as error:
+    except CatalogError as error:
+        if error.code == "invalid-catalog":
+            raise
+        raise unavailable(f"{commit}: unreadable retained objects: {error}", commit=commit) from None
+    except (ValueError, IndexError) as error:
         raise unavailable(f"{commit}: unreadable retained objects: {error}", commit=commit) from None
     return catalog.Snapshot("retained", files, symlinks, commit)
 
