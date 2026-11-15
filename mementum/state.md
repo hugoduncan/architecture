@@ -2,6 +2,12 @@
 
 ## Systura
 
+Task 012 review follow-ups T19/R14 are complete. The numbered CLI validates saved
+requests before dispatch; maintenance lifecycle scopes are `retire`/`restore`.
+Independent shared test-state checks and separated maintenance/navigation suites
+cover 220 passing tests. See the task implementation record for evidence.
+Human acceptance remains pending. Older planning/tooling-pending notes below are historical.
+
 - Adoption and orientation: [systure-README.md](../systure-README.md).
 - Operational rules: [systura.md](../systura.md); load task-specific details from there.
 - Requirements, decisions, and qualities: [development index](../systura/INDEX.md).

@@ -6,6 +6,7 @@ verbatim through `sh`, CLI usage failures (exit 2, JSON envelope) and authoring
 (pin) publication contention.
 """
 
+import copy
 import hashlib
 import json
 import os
@@ -83,7 +84,7 @@ class TamperTests(Repository):
         result["request"]["operation"]["arguments"] = {"extra": True}
         result["token"] = publish.token(result["request"])
         saved.write_text(json.dumps(result))
-        self.assertStale(saved, result["token"], "operation")
+        self.assertEqual("usage", self.apply(saved, result["token"], code=2)["error"]["code"])
 
     def test_malformed_saved_response_is_usage(self):
         result, saved = self.preview()
@@ -306,6 +307,67 @@ class AuthoringWriterTests(PinRepository):
                                 capture_output=True, text=True)
         self.assertEqual(code, result.returncode, result.stdout + result.stderr)
         return json.loads(result.stdout)
+
+
+
+class SavedAuthoringRequestTests(PinRepository):
+    def test_malformed_requests_with_valid_tokens_are_usage_without_writes(self):
+        cases = (
+            ('preview-pin', CLEAN, 'apply-pin'),
+            ('preview-revision', ('R1', '--material', '--reason', 'continuing-requirement'), 'apply-revision'),
+            ('preview-init-marker', ('R5', '--path', 'systura/example/requirements/R5-new.md'), 'init-marker'),
+        )
+        for preview, args, apply in cases:
+            if preview == 'preview-init-marker':
+                self.write('systura/example/requirements/R5-new.md', '# R5 Draft\n\nDraft.\n')
+            response = self.run_cli(preview, *args)
+            original = response['request']
+            mutations = {
+                'missing-arguments': lambda r: r['operation'].update(arguments={}),
+                'unknown-argument': lambda r: r['operation']['arguments'].update(extra=True),
+                'wrong-argument-type': lambda r: r['operation']['arguments'].update(
+                    {next(iter(r['operation']['arguments'])): []}),
+                'boolean-version': lambda r: r.update(version=True),
+                'unknown-request-field': lambda r: r.update(extra=True),
+                'bad-operation-name': lambda r: r['operation'].update(name=[]),
+                'bad-conflict-paths': lambda r: r['operation'].update(conflicts=[{}]),
+                'bad-proposal': lambda r: r.update(proposal=[{'path': '../outside'}]),
+                'bad-head': lambda r: r['capture']['head'].update(oid=[]),
+                'bad-index': lambda r: r['capture']['index'].update(entries={}),
+                'unknown-file-field': lambda r: r['capture']['files'][0].update(extra=True),
+                'bad-path-set': lambda r: r['capture']['path_sets'].update(model=[{}]),
+                'bad-allocations': lambda r: r['capture'].update(allocations=[{}]),
+                'bad-conflicts': lambda r: r['capture'].update(conflicts=[{}]),
+            }
+            if preview == 'preview-pin':
+                mutations.update({
+                    'false-affirmation': lambda r: r['operation']['arguments'].update({'affirm-reconciled': False}),
+                    'bad-kind': lambda r: r['operation']['arguments'].update(kind='affects'),
+                    'boolean-revision': lambda r: r['operation']['arguments'].update(revision=True),
+                    'missing-prepared': lambda r: r['operation']['arguments'].update({'source-classification': 'prepared-material'}),
+                    'unexpected-prepared': lambda r: r['operation']['arguments'].update({'prepared-revision': 2}),
+                })
+            if preview == 'preview-revision':
+                mutations.update({
+                    'both-classifications': lambda r: r['operation']['arguments'].update({'non-material': True}),
+                    'false-material': lambda r: r['operation']['arguments'].update(material=False),
+                    'missing-reason': lambda r: r['operation']['arguments'].pop('reason'),
+                    'bad-reason': lambda r: r['operation']['arguments'].update(reason=[]),
+                })
+            for name, mutate in mutations.items():
+                with self.subTest(operation=preview, case=name):
+                    request = copy.deepcopy(original)
+                    mutate(request)
+                    frozen = json.dumps(request, sort_keys=True, separators=(',', ':'),
+                                        ensure_ascii=False, allow_nan=False).encode('utf-8')
+                    token = hashlib.sha256(frozen).hexdigest()
+                    saved = self.outside / 'malformed.json'
+                    saved.write_text(json.dumps({**response, 'request': request, 'token': token}))
+                    before = tree_state(self.root)
+                    result = self.run_cli(apply, '--preview', str(saved), '--token', token, code=2)
+                    self.assertEqual('usage', result['error']['code'])
+                    self.assertEqual(before, tree_state(self.root))
+                    self.assertFalse(publish.journal_path(self.root).exists())
 
 
 if __name__ == "__main__":

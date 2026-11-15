@@ -23,14 +23,12 @@ import tempfile
 
 try:
     from . import systura_catalog as catalog
+    from . import systura_request as request_schema
 except ImportError:
     import systura_catalog as catalog
+    import systura_request as request_schema
 
 CatalogError = catalog.CatalogError
-OPERATIONS = ("preview-pin", "preview-revision", "preview-init-marker", "build",
-              "change", "retire", "restore", "reindex")
-MANIFEST_KEYS = ("head", "refs", "history_configuration", "index", "files",
-                 "directories", "path_sets", "allocations", "conflicts")
 
 
 def error(code, message, **detail):
@@ -232,12 +230,10 @@ def load_preview(path, supplied):
     except (OSError, ValueError, UnicodeDecodeError) as problem:
         raise error("usage", f"{path}: unreadable preview response: {problem}") from None
     req = saved.get("request") if isinstance(saved, dict) else None
-    if (not isinstance(req, dict) or set(req) != {"version", "repository", "operation", "capture", "proposal"}
-            or req["version"] != 1 or not isinstance(req["operation"], dict)
-            or set(req["operation"]) != {"name", "arguments", "conflicts"}
-            or req["operation"]["name"] not in OPERATIONS
-            or not isinstance(req["capture"], dict) or set(req["capture"]) != set(MANIFEST_KEYS)):
-        raise error("usage", f"{path}: malformed preview request")
+    try:
+        request_schema.validate(req)
+    except ValueError:
+        raise error("usage", f"{path}: malformed preview request") from None
     if saved.get("token") != supplied or token(req) != supplied:
         raise error("stale-preview", "token does not match the saved preview request", reason="token")
     return req

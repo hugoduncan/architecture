@@ -718,7 +718,7 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
 
 ## R14 — Fourteenth implementation review follow-ups
 
-- [ ] Validate the complete saved request before authoring dispatch. `systura_publish.load_preview`
+- [x] Validate the complete saved request before authoring dispatch. `systura_publish.load_preview`
       checks only outer key sets; `systura_review.author` passes saved `arguments` directly to the
       proposal function. Reproduction: save a valid pin preview, replace its operation arguments
       with `{}`, recompute the documented token, then run `apply-pin`. It exits 1 with

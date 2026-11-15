@@ -1020,3 +1020,10 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
 - T19: split maintenance by concern; eight pure rewrite tests use no Git fixture. Shared review subprocess helper. Maintenance/navigation: 47 tests passed.
 
 - R14: lifecycle preview/apply scopes are retire/restore; literal CLI assertions pass. Maintenance: 39 tests passed.
+
+## 2026-11-14 — R14 saved request validation
+
+- Addressed the remaining R14 step: complete nested request validation before dispatch, including operation arguments, types, affirmations and classifications. Malformed input returns usage/exit 2.
+- Subprocess pin/revision/init cases use independently recomputed valid tokens; verify exact tree/index nonmutation and no journal. Two older malformed-request expectations were updated to match schema-first refusal.
+- Full suite: `python3 -m unittest discover -s tests -p "test_systura_*.py"` — 220 passed, 94.099 seconds, exit 0. Earlier focused run: 2 expected-code failures, corrected before this full run.
+- Addressed all 7 T19/R14 review steps. Design unchanged; acceptance-dependent S7 item remains unchecked.

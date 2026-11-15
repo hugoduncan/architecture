@@ -83,6 +83,7 @@ class RoundTripTests(Repository):
     def test_apply_rejects_non_pin_preview(self):
         result, saved = self.preview(*CLEAN)
         result["request"]["operation"]["name"] = "build"
+        result["request"]["operation"]["arguments"] = {}
         result["token"] = publish.token(result["request"])
         saved.write_text(json.dumps(result))
         self.assertEqual("stale-preview", self.apply(saved, result["token"], code=2)["error"]["code"])
