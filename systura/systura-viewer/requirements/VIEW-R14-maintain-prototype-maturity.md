@@ -18,7 +18,7 @@ from passing tests, implementation completion, or acceptance of an implementatio
 A later change of maturity requires an explicit product requirement revision;
 it must not follow automatically from task closure.
 
-Prototype maturity does not waive existing data-preservation, explicit-authorization,
+Prototype maturity does not waive existing data-preservation, explicit link-confirmation,
 revision-identity, untrusted-content, or honest-reporting requirements. It does not
 require general-purpose hardening beyond the agreed product scope.
 

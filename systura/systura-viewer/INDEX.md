@@ -12,12 +12,30 @@ This is separate from the [CLI product model](../systura-cli/INDEX.md), task-012
 implementation model, and EventStorming viewer. In particular, the EventStorming
 viewer’s read-only product scope does not apply to this new product.
 
+## Operating scope
+
+A local development tool used by a developer on their working repository, with
+existing operating-system and repository permissions. No viewer-managed users,
+login, roles, or access grants. Remote access and shared multi-user service operation
+are outside scope.
+
+One explicit link confirmation requests the pin update. The viewer shows the
+repository, edge, and old-to-new revision, not a required file-diff preview or a
+second approval step. File diffs, staging, and commits belong in normal Git tooling.
+Local execution safety, stale-input checks, and data preservation remain required.
+
+[VIEW-R15 — Use the Systura CLI as the Graph Provider](requirements/VIEW-R15-use-the-systura-cli-as-the-graph-provider.md)
+defines the operating context: the CLI provides the graph through its public
+machine-readable output; the viewer presents and navigates it. The viewer does not
+reconstruct the authoritative graph from repository files. Local transport remains
+undecided; graph output alone is not complete review evidence.
+
 ## Product maturity
 
 [VIEW-R14 — Maintain Prototype Maturity](requirements/VIEW-R14-maintain-prototype-maturity.md)
 sets the viewer's maturity to **prototype** for controlled use and evaluation, not
 production readiness or a stable public interface guarantee. Passing tests or task
-acceptance does not advance this maturity. Existing safety and authorization obligations
+acceptance does not advance this maturity. Local execution safety and explicit link-confirmation obligations
 remain in force. This constraint does not claim that a viewer implementation exists.
 
 ## Requirement map
@@ -29,17 +47,24 @@ remain in force. This constraint does not claim that a viewer implementation exi
 - [VIEW-R5 — Distinguish Consistency Findings from Review Judgments](requirements/VIEW-R5-distinguish-consistency-findings-from-review-judgments.md)
 - [VIEW-R6 — Inspect the Evidence for a Local Link Review](requirements/VIEW-R6-inspect-the-evidence-for-a-local-link-review.md)
 - [VIEW-R7 — Confirm No Source Change for One Outdated Link](requirements/VIEW-R7-confirm-no-source-change-for-one-outdated-link.md)
-- [VIEW-R8 — Publish Review Updates with Explicit Authorization](requirements/VIEW-R8-publish-review-updates-with-explicit-authorization.md)
+- [VIEW-R8 — Apply Review Updates to the Working Repository](requirements/VIEW-R8-apply-review-updates-to-the-working-repository.md)
 - [VIEW-R9 — Adapt Representation to Semantic Context](requirements/VIEW-R9-adapt-representation-to-semantic-context.md)
 - [VIEW-R10 — Prioritize Findings Without Hiding Their Meaning](requirements/VIEW-R10-prioritize-findings-without-hiding-their-meaning.md)
 - [VIEW-R11 — Support Accessible Exploration and Review](requirements/VIEW-R11-support-accessible-exploration-and-review.md)
 - [VIEW-R12 — Make Loading and Failure States Explicit](requirements/VIEW-R12-make-loading-and-failure-states-explicit.md)
-- [VIEW-R13 — Separate Inspection Access from Repository Write Authority](requirements/VIEW-R13-separate-inspection-access-from-repository-write-authority.md)
+- [VIEW-R13 — Keep Local Repository Operations Safe](requirements/VIEW-R13-keep-local-repository-operations-safe.md)
 
-VIEW-R2–R7 and VIEW-R9–R13 contribute to VIEW-R1. VIEW-R8 refines VIEW-R7’s
+VIEW-R2–R7, VIEW-R9–R13, and VIEW-R15 contribute to VIEW-R1. VIEW-R15 starts at
+revision 1 and has a Related to link to CLI-R15; no reviewed dependency pin is implied.
+VIEW-R8 refines VIEW-R7’s
 publication obligation. These are partial refinements, not proof of complete
-coverage, AND/OR grouping, or satisfaction. New records start at revision 1.
-No reviewed dependency pins or implementation decisions are invented.
+coverage, AND/OR grouping, or satisfaction. VIEW-R1, VIEW-R8, and VIEW-R13 are at
+revision 2: local developer scope, direct apply without built-in diff review, and
+existing repository permissions change their governing obligations. VIEW-R7,
+VIEW-R12, and VIEW-R14 retain revision 1 after non-material terminology alignment;
+link judgment, retry safety, and maturity obligations are unchanged. The outgoing
+Refines/Related to contributions remain appropriate; no pins are advanced. No
+reviewed dependency pins or implementation decisions are invented.
 
 ## Meaning of consistency and confirmation
 
@@ -53,7 +78,7 @@ Addresses edge. It advances that edge’s target pin, not the source’s materia
 The initial workflow requires committed, non-pending endpoints. Source editing,
 materiality changes, missing-basis initialization, and bulk confirmation are outside
 this workflow. Unresolved findings retain the old basis and explicit review prose.
-Applied updates remain pending until a separately authorized commit.
+Applied updates remain pending until the developer commits them with normal Git tooling.
 
 ## Semantic-UI application
 
@@ -62,7 +87,7 @@ Applied updates remain pending until a separately authorized commit.
 | Intent and stable domain identity | VIEW-R2/R3/R9: shared identities across graph, list, detail, and review |
 | Set context high; select representation locally | VIEW-R9: inherited defaults, explicit overrides, bounded vocabulary |
 | Separate representation and emphasis | VIEW-R9/R10: layout and priority do not change domain meaning |
-| Adapt to device, permissions, loading, workflow | VIEW-R11/R12/R13: accessible alternatives, explicit states, real authorization |
+| Adapt to device, permissions, loading, workflow | VIEW-R11/R12/R13: accessible alternatives, explicit states, actual local capabilities |
 | Simple mechanisms and visible fallbacks | VIEW-R9/R12: no unnecessary context machinery or silent blank states |
 
 These principles constrain behavior and composition. They do not select React,
@@ -77,14 +102,19 @@ See [command documentation](../systura/revision-tooling.md) and the independent 
 [local review](../../systura-protocol/relation-aware-reviews.md) and
 [publication rules](../../systura-protocol/revision-tooling.md) for context. This
 model states its own viewer obligations rather than claiming CLI features satisfy them.
+The CLI's internal preview/apply safety mechanism remains available. It does not
+require a viewer diff display or a second user confirmation. CLI and protocol
+requirements are not changed by this viewer-scope revision.
 
 Unknown decisions, to resolve before implementation:
 
-- Delivery and connection: local application, browser with local service, or another
-  arrangement; imported-snapshot support beyond read-only inspection.
+- Local delivery and connection: desktop application, browser with local service,
+  or another local arrangement; imported-snapshot support beyond read-only inspection.
 - Coherent capture across graph, status, definitions, and history. Existing separate
   command results do not by themselves establish one shared working snapshot.
-- Trusted write-service boundary, repository selection, authorization, and deployment.
+- Local write boundary and repository selection; if a local web service is used,
+  protection against write requests from unrelated websites. No separate user or
+  role design is required.
 - How unresolved/adverse review prose is authored and saved without becoming a second
   authoritative review ledger; read access must preserve existing prose regardless.
 - Comparison layout and exact historical-occurrence selection when a revision has

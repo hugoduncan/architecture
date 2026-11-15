@@ -58,13 +58,14 @@ VIEW-R1	systura-viewer	Explore and Review Systura Models	systura/systura-viewer/
 VIEW-R10	systura-viewer	Prioritize Findings Without Hiding Their Meaning	systura/systura-viewer/requirements/VIEW-R10-prioritize-findings-without-hiding-their-meaning.md
 VIEW-R11	systura-viewer	Support Accessible Exploration and Review	systura/systura-viewer/requirements/VIEW-R11-support-accessible-exploration-and-review.md
 VIEW-R12	systura-viewer	Make Loading and Failure States Explicit	systura/systura-viewer/requirements/VIEW-R12-make-loading-and-failure-states-explicit.md
-VIEW-R13	systura-viewer	Separate Inspection Access from Repository Write Authority	systura/systura-viewer/requirements/VIEW-R13-separate-inspection-access-from-repository-write-authority.md
+VIEW-R13	systura-viewer	Keep Local Repository Operations Safe	systura/systura-viewer/requirements/VIEW-R13-keep-local-repository-operations-safe.md
 VIEW-R14	systura-viewer	Maintain Prototype Maturity	systura/systura-viewer/requirements/VIEW-R14-maintain-prototype-maturity.md
+VIEW-R15	systura-viewer	Use the Systura CLI as the Graph Provider	systura/systura-viewer/requirements/VIEW-R15-use-the-systura-cli-as-the-graph-provider.md
 VIEW-R2	systura-viewer	Explore Propositions Without Losing Context	systura/systura-viewer/requirements/VIEW-R2-explore-propositions-without-losing-context.md
 VIEW-R3	systura-viewer	Inspect Directed Typed Relationships	systura/systura-viewer/requirements/VIEW-R3-inspect-directed-typed-relationships.md
 VIEW-R4	systura-viewer	Identify Model State and Evidence Scope	systura/systura-viewer/requirements/VIEW-R4-identify-model-state-and-evidence-scope.md
 VIEW-R5	systura-viewer	Distinguish Consistency Findings from Review Judgments	systura/systura-viewer/requirements/VIEW-R5-distinguish-consistency-findings-from-review-judgments.md
 VIEW-R6	systura-viewer	Inspect the Evidence for a Local Link Review	systura/systura-viewer/requirements/VIEW-R6-inspect-the-evidence-for-a-local-link-review.md
 VIEW-R7	systura-viewer	Confirm No Source Change for One Outdated Link	systura/systura-viewer/requirements/VIEW-R7-confirm-no-source-change-for-one-outdated-link.md
-VIEW-R8	systura-viewer	Publish Review Updates with Explicit Authorization	systura/systura-viewer/requirements/VIEW-R8-publish-review-updates-with-explicit-authorization.md
+VIEW-R8	systura-viewer	Apply Review Updates to the Working Repository	systura/systura-viewer/requirements/VIEW-R8-apply-review-updates-to-the-working-repository.md
 VIEW-R9	systura-viewer	Adapt Representation to Semantic Context	systura/systura-viewer/requirements/VIEW-R9-adapt-representation-to-semantic-context.md

@@ -1,6 +1,6 @@
 # VIEW-R1 Explore and Review Systura Models
 
-Revision: 1
+Revision: 2
 
 ## Subject
 
@@ -8,17 +8,23 @@ The Systura viewer as a user-facing product.
 
 ## Required outcome or constraint
 
-Enable a person to explore a Systura model, inspect its declared links and consistency
+Provide a local development tool for a developer working on their own repository,
+using their existing operating-system and repository permissions. Enable the developer
+to explore a Systura model, inspect its declared links and consistency
 findings, and explicitly confirm that an outdated reviewable link needs no source
 change. Record that confirmation by updating only its reviewed target revision.
-Keep exploration read-only until the person authorizes a specific write.
+Keep exploration read-only until the developer explicitly confirms a selected link
+update. Do not add a separate viewer access-control system. Leave file diffs, staging,
+and commits to normal Git tooling; remote and shared multi-user use are out of scope.
 
 Distinguish structural checks, revision freshness, and human judgments about meaning.
 Do not present any of these alone as model approval or requirement satisfaction.
 
 ## Rationale/source
 
-The user requested a separate systura-viewer model for exploration, consistency inspection, and updating outdated links after a no-change judgment.
+The user requested a separate systura-viewer model for exploration, consistency
+inspection, and updating outdated links after a no-change judgment. The user clarified
+local developer use without separate access management or built-in file-diff review.
 
 ## Satisfaction criterion
 

@@ -277,6 +277,8 @@ VIEW-R11	refines	VIEW-R1
 VIEW-R12	refines	VIEW-R1
 VIEW-R13	refines	VIEW-R1
 VIEW-R14	related-to	VIEW-R1
+VIEW-R15	refines	VIEW-R1
+VIEW-R15	related-to	CLI-R15
 VIEW-R2	refines	VIEW-R1
 VIEW-R3	refines	VIEW-R1
 VIEW-R4	refines	VIEW-R1

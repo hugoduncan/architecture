@@ -38,12 +38,43 @@ CLI-R16 is committed in `251ece6`.
 The user requested **prototype** maturity for the Systura viewer. New requirement
 [VIEW-R14](../systura/systura-viewer/requirements/VIEW-R14-maintain-prototype-maturity.md)
 starts at revision 1 and is linked from the viewer product index. Controlled use
-and evaluation do not imply production readiness; existing safety and authorization
+and evaluation do not imply production readiness; existing local safety and explicit link-confirmation
 obligations remain intact. No viewer implementation or satisfaction claim is made.
 Indexes were regenerated through preview/apply. Working validation and relationship
 check pass: 110 nodes, 287 edges, 46 existing incomplete pins; VIEW-R14 is pending.
 Changed viewer-document links resolve. Earlier viewer counts below describe its
 initial requirement proposal, not current totals.
+
+### Systura viewer — graph provider context
+
+The user requested an explicit context requirement that the Systura CLI provides
+the graph. New [VIEW-R15](../systura/systura-viewer/requirements/VIEW-R15-use-the-systura-cli-as-the-graph-provider.md)
+at revision 1 names the CLI public machine-readable graph output as the viewer's
+source, not independent Markdown/index parsing or private CLI imports. It refines
+VIEW-R1 and relates to CLI-R15 without inventing a reviewed dependency pin. Transport
+remains undecided; graph output alone does not supply complete review evidence.
+Indexes regenerated through preview/apply. Working validation and relationship check
+pass: 111 nodes, 289 edges, 46 existing incomplete pins. Viewer links resolve and
+`git diff --check` is clean. The user authorized committing the viewer requirement
+changes and graph-provider context; no implementation or satisfaction claim.
+
+### Systura viewer — local developer scope
+
+The user clarified local developer use and requested simpler write requirements,
+with file diffs left to normal Git tooling. VIEW-R1, VIEW-R8, and VIEW-R13 now have
+revision 2: no viewer login, roles, access grants, built-in diff-review gate,
+or separate commit-authorization workflow. Existing OS/repository permissions apply;
+remote/shared multi-user operation is outside scope. One explicit link confirmation
+requests the update. Keep stale-input checks, recoverable publication, unrelated-edit
+preservation, repository/path limits, and safe content handling. A local web service,
+if selected, must reject write requests from unrelated websites.
+VIEW-R7/R12/R14 have non-material terminology alignment; their revisions remain 1.
+Refinement contributions remain appropriate; no pins changed. CLI and protocol
+requirements are unchanged. The user authorized committing these changes; no
+implementation or satisfaction is claimed.
+Working validation and relationship check pass: 110 nodes, 287 edges, 46 existing
+incomplete pins. All 32 viewer-document links resolve; `git diff --check` is clean.
+No direct incoming reviewable links target the three materially revised requirements.
 
 ### Systura viewer — proposed requirements
 
@@ -51,11 +82,13 @@ initial requirement proposal, not current totals.
 with 12 unpinned Refines edges. Separate from the CLI and EventStorming viewer.
 Scope: graph/list/detail exploration, structural and direct-freshness inspection,
 and explicit no-source-change reconciliation of one stale Depends on/Addresses pin.
-Initial confirmation requires committed non-pending endpoints, an affirmative local
-judgment, preview/apply, and a separately authorized commit for durability.
+Initial confirmation requires committed non-pending endpoints and an affirmative
+local judgment. The confirmation requests the pin update; file diffs, staging, and
+commits belong in normal Git tooling. Internal CLI preview/apply remains available
+without a viewer diff display or a second approval step.
 Semantic-UI principles govern context, representation, priority, accessibility,
-loading/failure states, and capability boundaries. Deployment, coherent cross-command
-capture, authorization design, and review-prose authoring remain open.
+loading/failure states, and capability boundaries. Local delivery, coherent
+cross-command capture, and review-prose authoring remain open.
 No viewer code, decisions, implementation task, or acceptance claim. The user authorized
 committing this requirement proposal; this does not establish requirement satisfaction.
 

@@ -4,7 +4,7 @@ Revision: 1
 
 ## Subject
 
-The user judgment that authorizes a basis-only pin update.
+The developer judgment that requests a basis-only pin update.
 
 ## Required outcome or constraint
 
