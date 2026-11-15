@@ -2,9 +2,10 @@
 
 ## Systura
 
-Task 012 implementation review 19 found an open recovery path-type safeguard
-gap. See R19 in the task steps for reproductions and required checks. The full
-suite still passes (228 tests); human acceptance remains pending.
+Task 012 R19 recovery path-type follow-up is complete. Recovery rejects non-regular
+leaves and symlink/non-directory ancestors before reading journaled files or writing
+rollback bytes; absent-path rollback remains supported. Bounded real-Git regressions
+pass; full Systura suite: 230 tests passed. Human acceptance remains pending.
 
 Both R18 review follow-ups are complete: unavailable current Git blobs return
 attributed errors, and non-regular working model paths/scan ancestors are rejected

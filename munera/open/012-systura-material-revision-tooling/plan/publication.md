@@ -100,6 +100,10 @@ objects still fail. Preview JSON stored outside scan scope is not an input until
 
 `recover --apply` uses the same lock and existing journal rules, not retained history
 or caller requests. Validate paths and all touched bytes against journal before/after;
-refuse later edits, unsafe paths, malformed journal or live writer. Roll back only
-journaled paths. Conflicts do not forbid safe rollback because it allocates/reconciles
+refuse later edits, unsafe paths, malformed journal or live writer. Before reading
+journaled files or making rollback writes, require every existing path ancestor to
+be a real directory and every existing leaf to be a regular file. Reject symlinks,
+including links within the repository; permit absent leaves and ancestors for
+rollback. Unsafe paths return attributed `unsafe-recovery` and retain the journal.
+Roll back only journaled paths. Conflicts do not forbid safe rollback because it allocates/reconciles
 nothing. Multi-file recovery is recoverable, not globally atomic.

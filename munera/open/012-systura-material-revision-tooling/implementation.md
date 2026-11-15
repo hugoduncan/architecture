@@ -1087,3 +1087,10 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
 ## 2026-11-14 — Implementation review 19
 
 - Added 1 step to be addressed.
+
+- 2026-11-14: Addressed 1 review step (R19). Validate existing ancestors and
+  leaves before recovery reads/writes; reject unsafe types with attributed errors
+  and retain the journal. Bounded real-Git tests cover FIFO/directory leaves,
+  symlink leaves/ancestors, dangling links, file ancestors, unchanged bytes/types/
+  index, and valid absent-path rollback. Recovery: 4 passed; full Systura suite:
+  230 passed (105.388 s). design.md unchanged.

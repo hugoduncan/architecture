@@ -1,6 +1,7 @@
 """Navigation/index maintenance through real files and Git fixtures."""
 
 import json
+import os
 from pathlib import Path
 import subprocess
 import unittest
@@ -12,9 +13,9 @@ CLI = Path(__file__).resolve().parents[1] / 'scripts' / 'systura_maintain.py'
 
 
 class MaintenanceFixture(RecordsFixture):
-    def run_cli(self, *args):
+    def run_cli(self, *args, timeout=None):
         return subprocess.run(['python3', str(CLI), '--root', str(self.root), *args],
-                              capture_output=True, text=True)
+                              capture_output=True, text=True, timeout=timeout)
 
 
     def preview(self, *args):
@@ -614,6 +615,78 @@ class RecoveryTests(MaintenanceFixture):
                 self.assertEqual(content, journal.read_bytes())
                 self.assertEqual(before, [path.read_bytes() for path in protected])
                 journal.unlink()
+
+
+    def test_recovery_rejects_unsafe_types_before_any_rollback(self):
+        safe = self.root / 'first.md'
+        safe.write_bytes(b'after')
+        other = self.root / 'other'
+        other.mkdir()
+        (other / 'notes.md').write_bytes(b'after')
+        for kind in ('fifo', 'directory', 'leaf-symlink', 'ancestor-symlink',
+                     'dangling-ancestor', 'file-ancestor'):
+            with self.subTest(kind=kind):
+                parent = self.root / 'docs'
+                leaf = parent / 'notes.md'
+                if kind == 'ancestor-symlink':
+                    parent.symlink_to(other, target_is_directory=True)
+                elif kind == 'dangling-ancestor':
+                    parent.symlink_to(self.root / 'missing', target_is_directory=True)
+                elif kind == 'file-ancestor':
+                    parent.write_bytes(b'not a directory')
+                else:
+                    parent.mkdir()
+                    if kind == 'fifo':
+                        os.mkfifo(leaf)
+                    elif kind == 'directory':
+                        leaf.mkdir()
+                    else:
+                        leaf.symlink_to(other / 'notes.md')
+                journal = journal_path(self.root)
+                journal.write_text(json.dumps({
+                    'first.md': {'before': encode(b'before'), 'after': encode(b'after')},
+                    'docs/notes.md': {'before': encode(b'before'), 'after': encode(b'after')},
+                }))
+                content = journal.read_bytes()
+                before = tree_state(self.root)
+                protected = parent if kind in ('ancestor-symlink', 'dangling-ancestor',
+                                                'file-ancestor') else leaf
+                identity = protected.lstat()
+                result = self.run_cli('recover', '--apply', timeout=3)
+                self.assertEqual('unsafe-recovery', self.error_code(result))
+                self.assertEqual('docs/notes.md',
+                                 json.loads(result.stdout)['error']['detail']['location'])
+                self.assertEqual(content, journal.read_bytes())
+                self.assertEqual(before, tree_state(self.root))
+                self.assertEqual(identity, protected.lstat())
+                if kind == 'directory':
+                    leaf.rmdir()
+                elif protected == leaf:
+                    leaf.unlink()
+                if protected == parent:
+                    parent.unlink()
+                else:
+                    parent.rmdir()
+                journal.unlink()
+
+
+    def test_recovery_restores_absent_paths_and_removes_created_paths(self):
+        created = self.root / 'created.md'
+        created.write_bytes(b'new')
+        journal = journal_path(self.root)
+        journal.write_text(json.dumps({
+            'missing/docs/notes.md': {'before': encode(b'old'), 'after': None},
+            'created.md': {'before': None, 'after': encode(b'new')},
+            'absent.md': {'before': None, 'after': encode(b'new')},
+        }))
+        index = self.git('ls-files', '-s')
+        result = self.run_cli('recover', '--apply', timeout=3)
+        self.assertEqual(0, result.returncode, result.stdout)
+        self.assertEqual(b'old', (self.root / 'missing/docs/notes.md').read_bytes())
+        self.assertFalse(created.exists())
+        self.assertFalse((self.root / 'absent.md').exists())
+        self.assertFalse(journal.exists())
+        self.assertEqual(index, self.git('ls-files', '-s'))
 
 
     def test_recovery_cannot_interrupt_live_transaction_owner(self):

@@ -315,9 +315,19 @@ def decode(data):
 def safe_path(root, name):
     pure = PurePosixPath(name)
     path = Path(root) / name
-    if (pure.is_absolute() or ".." in pure.parts or ".git" in pure.parts or not catalog_writable(name)
-            or path.is_symlink() or not path.resolve().is_relative_to(Path(root).resolve())):
+    if (pure.is_absolute() or ".." in pure.parts or ".git" in pure.parts
+            or not catalog_writable(name)):
         raise error("unsafe-recovery", f"{name}: unsafe publication path", location=name)
+    current = Path(root)
+    for index, part in enumerate(pure.parts):
+        current = current / part
+        try:
+            mode = current.lstat().st_mode
+        except FileNotFoundError:
+            break  # Missing leaves and ancestors are valid rollback destinations.
+        valid = stat.S_ISREG(mode) if index == len(pure.parts) - 1 else stat.S_ISDIR(mode)
+        if not valid:
+            raise error("unsafe-recovery", f"{name}: unsafe publication path type", location=name)
     return path
 
 

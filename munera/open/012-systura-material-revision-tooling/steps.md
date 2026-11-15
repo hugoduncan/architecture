@@ -835,7 +835,7 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
 
 ## R19 — Nineteenth implementation review follow-ups
 
-- [ ] Reject unsafe filesystem types and symlinked ancestors during recovery before
+- [x] Reject unsafe filesystem types and symlinked ancestors during recovery before
       reading or restoring any journaled path. `systura_publish.safe_path` checks
       only the final symlink and resolved containment; `recover` then uses
       `exists()`/`read_bytes()` without checking file type. At `224dbfa`, a valid
