@@ -90,3 +90,11 @@ validate, find/node/graph only expose authored structure and do not resolve iden
 or confer semantic clearance. Recovery validates the input, then only restores journal bytes. Their successful
 results do not negate supplied conflicts. Apply re-reads saved conflict paths/digests;
 new/deleted/edited conflict input invalidates the preview.
+
+## Definition line boundaries
+
+Authoring uses the same `str.splitlines` boundaries as shared definition parsing.
+Pin and marker replacements preserve each existing terminator and all unrelated
+bytes, including an absent final terminator. Init uses the heading terminator
+for inserted lines (LF if the heading has none). Lifecycle marker edits use the
+same replacement helper. No-op classification must not normalize line endings.

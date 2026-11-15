@@ -961,7 +961,7 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
 
 ## R24 — Twenty-fourth implementation review follow-ups
 
-- [ ] Use consistent, byte-preserving line boundaries for catalog parsing and
+- [x] Use consistent, byte-preserving line boundaries for catalog parsing and
       authoring. `catalog.load_records`/`load_edges` use `splitlines()`, but
       `authoring.pin_proposal` and `set_marker` split only on `"\n"`. At `de55267`,
       a committed D1 definition with CR-only line endings and an Addresses R1
@@ -984,3 +984,7 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
       Baseline suite: `python3 -m unittest discover -s tests -p
       'test_systura_*.py'` — 235 passed in 157.202 s, exit 0. The CR-only
       reproductions left files/index unchanged; the CRLF apply changed bytes.
+
+      R24 verification: 237 Systura tests passed (199.801 s). Real-Git CLI
+      tests cover every accepted definition separator, mixed endings, pin and
+      revision edits/no-ops, init, lifecycle, and preview nonmutation.

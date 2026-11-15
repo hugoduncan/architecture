@@ -2,10 +2,10 @@
 
 ## Systura
 
-Task 012 implementation review 24 added one open follow-up for consistent,
-byte-preserving line handling in catalog parsing and authoring. CR-only inputs
-pass validation but crash previews; CRLF no-op revision apply changes bytes.
-Baseline: 235 tests passed. See task steps.md R24 for reproductions and checks.
+Task 012 R24 is complete. Pin and marker edits preserve parser-accepted line
+terminators; init preserves the heading line style. Real-Git CLI coverage checks
+all accepted separators, mixed endings, exact edits, no-ops, init and lifecycle.
+Full Systura suite: 237 passed. Human acceptance remains pending.
 
 Task 012 R23 is complete. Refines cycle errors identify the detected closing
 edge. Real-Git multiple-parent tests verify consistent diagnostic attribution,

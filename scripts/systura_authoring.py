@@ -118,10 +118,10 @@ def pin_proposal(root, head, arguments, paths):
     retained = history.load(root, head, refs=initial["refs"])
     check_target(edge, revision, catalogs, retained, known)
     check_source(edge, classification, arguments.get("prepared-revision"), catalogs, retained, known)
-    lines = working.files[edge.path].decode("utf-8").split("\n")
-    lines[edge.line - 1] = pinned_line(edge, revision)
+    lines = working.files[edge.path].decode("utf-8").splitlines(keepends=True)
+    catalog.replace_line(lines, edge.line - 1, pinned_line(edge, revision))
     proposed = dict(working.files)
-    proposed[edge.path] = "\n".join(lines).encode("utf-8")
+    proposed[edge.path] = "".join(lines).encode("utf-8")
     proposal = catalog.parse_catalog(catalog.Snapshot("working", proposed))
     before = {edge.path: working.files[edge.path]}
     after = {edge.path: proposed[edge.path]}
@@ -157,12 +157,12 @@ def revision_arguments(ident, material, reason=None, prepared=None):
 
 def set_marker(text, number):
     """TEXT with its canonical marker (already validated by parse_catalog) set to NUMBER."""
-    lines = text.split("\n")
+    lines = text.splitlines(keepends=True)
     index = 1
     while not lines[index].strip():
         index += 1
-    lines[index] = f"Revision: {number}"
-    return "\n".join(lines)
+    catalog.replace_line(lines, index, f"Revision: {number}")
+    return "".join(lines)
 
 
 def prepared_problem(ident, prepared, working, committed, staged, retained_numbers):

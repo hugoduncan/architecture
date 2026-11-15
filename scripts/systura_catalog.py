@@ -147,6 +147,18 @@ def text(snapshot, path):
         raise CatalogError("invalid-catalog", f"{path}: not UTF-8", location=path) from None
 
 
+def line_parts(line):
+    """Content and exact terminator of one str.splitlines(keepends=True) line."""
+    content = line.splitlines()[0] if line else ""
+    return content, line[len(content):]
+
+
+def replace_line(lines, index, content):
+    """Replace only line content; preserve the parser's accepted line boundary."""
+    _, ending = line_parts(lines[index])
+    lines[index] = content + ending
+
+
 def revision_marker(lines, path, ident, required=True):
     """Exactly one canonical positive marker directly below the heading."""
     canonical = None
@@ -403,8 +415,9 @@ def prepare_init(snapshot, ident, path):
     entity, kind, _ = location
     if not lines or not lines[0].startswith(f"# {ident} "):
         raise CatalogError("invalid-catalog", f"{path}:1: heading does not match {ident}", id=ident, location=path, line=1)
-    title = lines[0][len(f"# {ident} "):].rstrip("\n")
-    if revision_marker([l.rstrip("\n") for l in lines], path, ident, required=False) is not None:
+    heading, ending = line_parts(lines[0])
+    title = heading[len(f"# {ident} "):]
+    if revision_marker([line_parts(line)[0] for line in lines], path, ident, required=False) is not None:
         raise CatalogError("invalid-catalog", f"{path}: draft already has a revision marker", id=ident, location=path)
     index = f"systura/{kind}-index.tsv"
     row = f"{ident}\t{entity}\t{title}\t{path}\n"
@@ -417,7 +430,10 @@ def prepare_init(snapshot, ident, path):
     files = dict(snapshot.files)
     files[index] = "".join(rows).encode("utf-8")
     load_records(Snapshot(snapshot.state, files, snapshot.symlinks), draft=(ident, path))
-    body = lines[0] + "\nRevision: 1\n" + ("" if len(lines) > 1 and not lines[1].strip() else "\n") + "".join(lines[1:])
+    ending = ending or "\n"
+    body = (heading + ending + ending + "Revision: 1" + ending
+            + ("" if len(lines) > 1 and not lines[1].strip() else ending)
+            + "".join(lines[1:]))
     files[path] = body.encode("utf-8")
     proposal = Snapshot(snapshot.state, files, snapshot.symlinks)
     parse_catalog(proposal)
