@@ -882,3 +882,27 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
       R20 verification: all seven index paths, HEAD/index/retained states and
       independent symlink-only roots reject reads and revision preview/apply.
       Full Systura suite: 232 tests passed; no file/index changes or journal.
+
+## R21 — Twenty-first implementation review follow-ups
+
+- [ ] Reject unsafe model directory entries in Git snapshots, not only unsafe
+      definition and index leaves. `catalog.read_blobs` filters entries through
+      `relevant`, which excludes scan-directory paths such as
+      `systura/ex/qualities`; `reject_model_symlinks` likewise ignores them.
+      At `fdafc10`, commit R1@1, stage a symlink
+      `systura/ex/qualities -> requirements`, then replace only its working path
+      with an empty real directory. `validate`, `history R1`, and
+      `preview-revision R1 --material --reason continuing-requirement` all
+      succeed with empty pending. Saving the preview and running `apply-revision`
+      succeeds and writes revision 2. The same result occurs with the symlink
+      committed in HEAD (working path repaired), or only in retained history
+      after a committed repair. Preserve and validate relevant Git directory
+      entries before filtering blobs or classifying adoption; reject symlinks
+      and other invalid types at model scan ancestors with attributed errors.
+      Add real-Git staged/HEAD/retained regressions, including independent
+      adoption roots, through reads and writer preview/apply; require exit 2,
+      no partial result, unchanged files/index and no journal. Basis: R19/D25
+      and plan/snapshots.md unsafe ancestor/type rejection. R18 covers working
+      paths; R20 covers Git index-file symlinks, not directory entries.
+      Baseline: 232 tests passed in 128.033 s, exit 0. All three reproductions
+      left files/index unchanged during reads/preview but allowed apply.
