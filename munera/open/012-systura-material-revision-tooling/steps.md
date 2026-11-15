@@ -804,3 +804,31 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
       non-commit ref changes; require `capture-race` without writes. Basis:
       plan/history.md retention and plan/snapshots.md steps 1/5/6. Existing
       read-race tests cover branch creation, not these ref changes.
+
+## R18 — Eighteenth implementation review follow-ups
+
+- [ ] Handle unavailable current Git blobs with structured errors. At `269d057`,
+      commit a valid R1@1 fixture, remove the loose object for
+      `HEAD:systura/ex/requirements/R1-record.md`, then run `history R1`.
+      `catalog.read_blobs` indexes field 3 of Git's `<oid> missing` response and
+      raises `IndexError`; the CLI exits 1 with a traceback and no JSON.
+      The HEAD/index adapters lack the retained adapter's error conversion.
+      Validate batch headers, object types and payload boundaries in the shared
+      blob reader; return an attributed exit-2 error for unavailable HEAD or
+      staged blobs. Add real-Git subprocess cases for missing current and
+      staged-only blobs through reads and writer preview/apply, with no file/index
+      changes or journal on refusal. Basis: R24/D25/D27 and plan/snapshots.md.
+      Existing missing-object tests cover older retained blobs and ref/tree
+      objects, not the current-catalog path that fails before history lookup.
+- [ ] Reject non-regular working model paths rather than omit them.
+      `catalog.working_snapshot.capture` records FIFO/directory modes in its
+      inventory but does not put them in `files` or reject them; `listing` also
+      treats non-directory scan ancestors as absent. At `269d057`, add a FIFO
+      at `systura/ex/requirements/R2-record.md` beside committed R1@1:
+      `validate` exits 0 with one node and empty pending. Reject invalid types
+      at canonical definition/index paths and required scan directories before
+      parsing, without opening FIFOs. Add bounded subprocess tests for FIFO and
+      directory definition paths and non-directory scan ancestors, for HEAD and
+      working reads, requiring attributed `invalid-catalog`, exit 2, no partial
+      graph and no mutation. Basis: R19/R27 and plan/snapshots.md scope/step 3.
+      T9's outside-path FIFO test checks path ownership, not invalid in-scope types.

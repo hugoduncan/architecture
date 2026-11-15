@@ -1066,3 +1066,7 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
   regressions failed before the fix and now reject changes with capture-race
   without writes. A removed-branch test confirms captured history roots remain
   in use. Full Systura suite: 226 passed, 101.192s; git diff --check clean.
+
+## 2026-11-14 — Implementation review 18
+
+- Added 2 steps to be addressed.
