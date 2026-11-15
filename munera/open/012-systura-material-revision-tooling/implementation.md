@@ -1027,3 +1027,7 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
 - Subprocess pin/revision/init cases use independently recomputed valid tokens; verify exact tree/index nonmutation and no journal. Two older malformed-request expectations were updated to match schema-first refusal.
 - Full suite: `python3 -m unittest discover -s tests -p "test_systura_*.py"` — 220 passed, 94.099 seconds, exit 0. Earlier focused run: 2 expected-code failures, corrected before this full run.
 - Addressed all 7 T19/R14 review steps. Design unchanged; acceptance-dependent S7 item remains unchecked.
+
+## 2026-11-14 — Implementation review 15
+
+- Added 1 step to be addressed.

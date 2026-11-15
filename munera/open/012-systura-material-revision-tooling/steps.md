@@ -732,3 +732,26 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
       value, but the frozen schema requires the base operation (`retire` or `restore`) for both
       preview and apply. Correct the mapping and add literal scope assertions for both operations
       through token-CLI preview/apply.
+
+## R15 — Fifteenth implementation review follow-ups
+
+- [ ] Bind writer proposals to the complete first capture, not only its working bytes.
+      `systura_capture.first_capture` discards the initial manifest;
+      `systura_publish.bound_request` compares only `recaptured.files` and puts the
+      later index/refs/configuration into the request. Catalog validation, pending
+      results and retained-allocation checks can therefore describe earlier inputs.
+      Real-Git reproduction: capture a clean R1@1 with `first_capture`; stage an R1
+      prose edit, then restore its working bytes; call `bound_request` with the first
+      working files. It succeeds with the new staged blob in its manifest, while
+      `capture.pending(first_catalogs)` is `[]` and fresh pending is `['R1']`.
+      Preserve and compare the original repository observations, file metadata and
+      inventories, and bind loaded conflict bytes and history roots to those checks.
+      Reject observed changes with `capture-race` before returning a preview rather
+      than replacing the captured inputs. Keep intended output-path/absence capture
+      explicit. Add real-Git boundary regressions for staged-only changes, retained-ref
+      changes, conflict-file edits and same-byte file replacement during proposal
+      construction; require refusal without writes. Existing tests cover working-byte
+      changes during construction and changes after preview, not this gap. Basis:
+      R22/D28 and plan/snapshots.md steps 3–6. Review baseline: `e5a7de7`;
+      `python3 -m unittest discover -s tests -p 'test_systura_*.py'`: 220 passed,
+      93.225 seconds, exit 0; the new boundary reproduction still succeeds incorrectly.
