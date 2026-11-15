@@ -2,6 +2,11 @@
 
 ## Systura
 
+Task 012 implementation review 26 found an open reindex admission issue:
+a working index row bypasses new-revision and retained-ID checks for IDs absent
+from HEAD. Real-Git preview/apply reproductions confirm both cases. See R26 in
+task steps.md. No implementation change was made.
+
 Task 012 R25 is complete. Navigation rewriting detects HTML and nested labels
 before consuming embedded links. Real-Git preview/apply revalidation rejects
 affected incoming and moved-definition cases without mutation or journals.

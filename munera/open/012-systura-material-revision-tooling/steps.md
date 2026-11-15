@@ -1016,3 +1016,27 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
       Baseline verification: `python3 -m unittest discover -s tests -p
       'test_systura_*.py'` — 237 passed in 198.859 s. The separate HTML
       reproduction succeeds incorrectly despite this passing suite.
+
+## R26 — Twenty-sixth implementation review follow-ups
+
+- [ ] Enforce reindex new-ID and retained-ID admission even when a working
+      index row already exists. `scripts/systura_maintain.py:reindex_admission`
+      runs these checks only when both `committed` and `row` are absent. At
+      `df05ba5`, commit A, then add working N with `Revision: 5` and its correct
+      type-index row. `reindex --non-material` preview and saved-token apply
+      both exit 0, preserve N at 5, and publish the relationship TSV. In a
+      second real-Git fixture, commit A and N, commit removal of N and its row,
+      then recreate N with different prose and a matching working row. Preview
+      and apply again exit 0 instead of rejecting retained-ID reuse. Both
+      previews leave files/index unchanged. The presence of derived metadata
+      must not bypass the identity checks for IDs absent from HEAD. Apply the
+      admission rules independently of row presence; preserve valid new IDs at
+      1 and existing prepared revisions. Add real-Git CLI regressions for both
+      indexed cases, including preview and apply revalidation, attributed
+      `invalid-catalog` exit 2, unchanged files/index and no journal. Basis:
+      plan/reindex.md admission step 3 and plan/follow-up-verification.md.
+      Existing `test_reindex_numbered_unindexed_addition` and
+      `test_reindex_rejects_retained_id_reuse` cover only missing-row cases.
+      Baseline verification: `python3 -m unittest discover -s tests -p
+      'test_systura_*.py'` — 240 passed in 204.779 s. The passing suite does
+      not cover either indexed reproduction.
