@@ -120,6 +120,7 @@ class Classified:
 
 def classify(snapshot):
     """Classify one retained catalog; malformed or partial numbering raises."""
+    catalog.reject_model_symlinks(snapshot)
     present = any(index in snapshot.files for index in catalog.INDEXES)
     if not present and not any(catalog.definition_location(p) for p in snapshot.files):
         return Classified("absent", {})

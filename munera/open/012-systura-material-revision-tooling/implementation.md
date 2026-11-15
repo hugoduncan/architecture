@@ -1098,3 +1098,10 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
 ## 2026-11-14 — Implementation review 20
 
 - Added 1 step to be addressed.
+
+- 2026-11-14 — addressed 1 review step (R20). Shared model-symlink validation
+  now runs before current absence and retained adoption classification. Real-Git
+  regressions cover all six type indexes and relationship TSV in staged, HEAD,
+  retained, and independent symlink-only catalogs; errors identify state/path
+  and retained commit, with no partial result, mutation, or journal. Absent
+  optional indexes remain supported. Full Systura suite: 232 passed (127.557 s).

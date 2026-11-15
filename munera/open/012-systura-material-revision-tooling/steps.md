@@ -857,7 +857,7 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
 
 ## R20 — Twentieth implementation review follow-ups
 
-- [ ] Reject symlinked model indexes in HEAD, staged and retained snapshots instead
+- [x] Reject symlinked model indexes in HEAD, staged and retained snapshots instead
       of treating them as absent. `catalog.read_blobs` puts mode-120000 paths in
       `Snapshot.symlinks`, but `load_records` checks only definition paths there;
       `history.classify` can also classify a symlink-only model as absent before
@@ -878,3 +878,7 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
       Existing working-path and symlinked-definition tests do not cover this case.
       Baseline: full Systura suite passed 230 tests in 105.803 s, exit 0;
       real-Git reproductions left files/index unchanged.
+
+      R20 verification: all seven index paths, HEAD/index/retained states and
+      independent symlink-only roots reject reads and revision preview/apply.
+      Full Systura suite: 232 tests passed; no file/index changes or journal.

@@ -216,12 +216,20 @@ def section_assertions(lines, path):
         yield (number, *match.groups())
 
 
+def reject_model_symlinks(snapshot):
+    """Reject unsafe model paths before absence or adoption classification."""
+    for path in sorted(snapshot.symlinks):
+        if path in INDEXES or path == RELATIONSHIP_INDEX or definition_location(path):
+            raise CatalogError("invalid-catalog", f"{path}: symlink model path", location=path)
+
+
 def load_records(snapshot, draft=None, require_markers=True):
     """Validate indexes, locations and headings; `draft` admits one unnumbered ID.
 
     `require_markers=False` (retained-history classification) admits absent
     markers on every definition; malformed/duplicate/misplaced ones still fail.
     """
+    reject_model_symlinks(snapshot)
     records, paths = {}, set()
     present = [index for index in INDEXES if index in snapshot.files]
     discovered = sorted(p for p in snapshot.files if definition_location(p))
