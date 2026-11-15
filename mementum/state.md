@@ -9,8 +9,11 @@ implemented tooling from pending human acceptance. Other findings are non-blocki
 See [review results](../munera/open/012-systura-material-revision-tooling/acceptance-review-results.md). Do not start automatic fixes or general re-review.
 [Acceptance review](../munera/open/012-systura-material-revision-tooling/acceptance-review.md)
 owns the baseline and stopping rule. Existing requirements are not waived.
-New parent full-suite run: 257 passed in 259.509 s. No production code or tests
-changed. The user authorized the documentation remedy; human acceptance is next.
+The user authorized both code-shaper cleanups. Named proposal results now cover
+authoring, maintenance and relationship build; navigation transformations return
+consumed spans explicitly for separate residual validation. Focused tests: 55 passed.
+Full suite: 257 passed in 275.586 s, exit 0; existing tests unchanged. No test-shaper cleanup or
+Markdown scope expansion is authorized by this change. Human acceptance is pending.
 Execution history and evidence stay in the task, not this bootloader.
 
 - Operational rules: [systura.md](../systura.md).

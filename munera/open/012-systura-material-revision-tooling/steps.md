@@ -1261,3 +1261,11 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
       Both indexes distinguish implemented tooling from pending human acceptance
       and historical observations from current status. No runtime changes.
 - [ ] Obtain human acceptance before closure and removal of acceptance-pending wording.
+
+## Authorized code-shaper cleanup
+
+- [x] Use consistent named proposal results and explicit publisher inputs.
+- [x] Separate navigation transformation from residual validation without closure mutation.
+- [x] Run focused regressions and the full suite; record results and remaining limits.
+      Focused: 55 passed. Full suite: 257 passed in 275.586 s, exit 0.
+      Existing tests unchanged; no general re-review or test-shaper fixes.

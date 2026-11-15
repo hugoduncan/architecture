@@ -2,9 +2,9 @@
 
 Each `*_proposal` is a pure-ish compute step for `systura_publish`: it captures
 the complete manifest, validates the explicit caller judgment against HEAD,
-index, working and retained history, and returns (request, before, after,
-working catalog, pending). Nothing here writes; publication is the caller's
-`publish.apply` round trip. No tool proves the caller's semantic judgment.
+index, working and retained history, and returns a named `publish.Proposal`
+with publication inputs, pending IDs and proposed-catalog diagnostics. Nothing here
+writes; publication is the caller's `publish.apply` round trip. No tool proves the caller's semantic judgment.
 """
 
 try:
@@ -131,7 +131,8 @@ def pin_proposal(root, head, arguments, paths):
                                     writes=(edge.path,), allocations=allocations,
                                     conflicts=known.entries)
     pending = capture.pending(catalogs)
-    return request, before, after, proposal, pending
+    return publish.Proposal(request=request, before=before, after=after,
+                            pending=pending, diagnostics=proposal.diagnostics)
 
 
 # ---------------------------------------------------------------- revision markers
@@ -234,7 +235,8 @@ def revision_proposal(root, head, arguments, paths):
                                     allocations=[allocation(ident, retained, catalogs)],
                                     conflicts=known.entries)
     pending = capture.pending(catalogs)
-    return request, before, after, proposal, pending
+    return publish.Proposal(request=request, before=before, after=after,
+                            pending=pending, diagnostics=proposal.diagnostics)
 
 
 # ---------------------------------------------------------------- bounded init
@@ -304,4 +306,5 @@ def init_proposal(root, head, arguments, paths):
                                     allocations=[allocation(ident, retained, catalogs)],
                                     conflicts=known.entries)
     pending = catalog.pending(catalogs["head"], catalogs["index"], proposal)
-    return request, before, after, proposal, pending
+    return publish.Proposal(request=request, before=before, after=after,
+                            pending=pending, diagnostics=proposal.diagnostics)

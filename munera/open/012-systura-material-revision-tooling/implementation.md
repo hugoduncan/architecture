@@ -1265,3 +1265,26 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
   statements are absent; acceptance-pending wording remains. Working validate and
   relationship check both exited 0. `git diff --check` passed. No full-suite rerun
   or general re-review was needed for this documentation-only correction.
+
+
+## 2026-11-14 — Authorized code-shaper cleanup
+
+- User authorized the two recorded code-shaper concerns. Plan and steps were written
+  before edits. No change to requirements, JSON/token contracts or Markdown support.
+- Added keyword-only named `publish.Proposal` results with explicit publication_inputs
+  conversion to the unchanged publisher tuple. Authoring, maintenance and relationship
+  build use the same fields; no positional preview metadata or compatibility shim.
+  Build shared the same tuple issue, so its producer and callers were included.
+- Extracted single-link transformation, inline transformation with explicit consumed
+  spans, and residual validation. Removed closure mutation while preserving original
+  byte slices, masking offsets, container exclusions, refusal messages and order.
+- Before edits: 16 pure navigation tests passed. First focused invocation named a
+  nonexistent tests.test_systura_build module: 55 tests passed plus one loader error.
+  Build cases actually live in test_systura_authoring. Corrected command:
+  `python3 -m unittest tests.test_systura_navigation tests.test_systura_authoring tests.test_systura_pin`
+  — 55 passed in 23.393 s, exit 0. Existing behavior tests needed no changes.
+- All Systura scripts parse with Python 3.10 grammar; diff whitespace check passes.
+  Full suite: `python3 -m unittest discover -s tests -p 'test_systura_*.py'`
+  — 257 passed in 275.586 s, exit 0. Output: /tmp/task012-code-shaper-suite.log.
+  Test-shaper and optional documentation findings remain unchanged; human acceptance
+  remains pending. No further general review was started.

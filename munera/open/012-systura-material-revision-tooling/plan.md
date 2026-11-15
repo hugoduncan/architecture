@@ -135,3 +135,19 @@ Apply backslash parity only when selecting an inline-code opener. An escaped
 first backtick is prose; any remaining run can open code. Closing runs inside
 code ignore backslash escapes. Verify exact code bytes and genuine incoming and
 outgoing repairs through change, lifecycle and prepared reindex preview/apply.
+
+## Authorized code-shaper cleanup
+
+Address only the two recorded code-shaper concerns. Use one named proposal result
+in the existing publisher module for authoring and maintenance preview metadata,
+with an explicit conversion to the unchanged publisher request/before/after tuple.
+Do not change JSON, token, pending or diagnostic semantics.
+
+Separate single-link transformation, inline-span collection and residual validation
+in navigation. Keep original-byte slices distinct from the offset-preserving syntax
+view. Return consumed spans explicitly instead of mutating closure state. Preserve
+all support/refusal rules, code examples and error messages.
+
+Verify with existing pure navigation tests and real-Git authoring/maintenance
+regressions, then the full Systura suite. No general review restart, Markdown scope
+expansion or test-shaper cleanup. Human acceptance remains pending.

@@ -53,7 +53,8 @@ R19–R27/frozen contracts. All modules parsed with Python 3.10 grammar.
 Shared catalog/edge data, common guarded publication, separate allocation/current/
 freshness responsibilities, and exact-byte validation support the intended design.
 
-Optional maintainability concerns, not acceptance conditions:
+The following concerns were optional at review and are now resolved after explicit
+user authorization. They did not become acceptance conditions:
 
 - Proposal tuples have different tail fields/order in `systura_authoring.py:130–134`
   and `systura_maintain.py:246–252,280`; callers such as `systura_review.py:328–338`
@@ -63,6 +64,24 @@ Optional maintainability concerns, not acceptance conditions:
   container refusal, rewriting and residual checks; closure state `seen` connects
   transformation to refusal. Explicit transformation results could reduce that
   reading burden without expanding supported Markdown.
+
+### Authorized code-shaper resolution
+
+Authoring, maintenance and relationship build now return the same keyword-only
+`publish.Proposal` fields: request, before, after, pending and diagnostics. An explicit
+`publication_inputs()` method supplies the unchanged publisher three-value contract.
+Preview callers use named metadata, not tuple tail ordering or slicing.
+
+Navigation now separates `transform_link`, `transform_inline` and
+`validate_remainder`. Inline transformation returns consumed spans explicitly;
+there is no nested transformation closure mutating `seen`. Original text and masked
+syntax remain separate, and unsupported containers remain visible to validation.
+No new Markdown support, CLI contract or refusal behavior was introduced.
+
+Verification: 55 focused tests passed in 23.393 s; all 257 Systura tests passed in
+275.586 s, exit 0. Existing tests were unchanged. All Systura modules parse with
+Python 3.10 grammar; `git diff --check` passed. The implementation record includes
+the initial focused-command loader error and its corrected successful run.
 
 ## Test-shaper — completed; no blocker found
 
@@ -108,8 +127,8 @@ resolved, as did the new steps review link. A first naive scan also matched hist
 inline Markdown examples in steps.md; those are not broken navigation links.
 
 All three requested review passes are complete. B1 was the only identified acceptance
-blocker and is now resolved by the user-authorized documentation correction. No
-production code or test changed and no requirement was waived. Optional code/test
-changes are not prerequisites. The next decision is human acceptance, not another
+blocker and is now resolved by the user-authorized documentation correction. That remedy changed no production code or tests. The later user-authorized
+code-shaper cleanup above is also complete; no requirement was waived. Remaining
+optional test/documentation changes are not prerequisites. The next decision is human acceptance, not another
 general review.
 Human acceptance remains pending. These passes do not prove complete correctness.

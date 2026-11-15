@@ -325,9 +325,10 @@ def author(args, root, head):
     paths = cli.known_conflicts(args)
     if args.command == name:
         publish.refuse_journal(root)
-        req, before, after, proposal, pending = preview(args, root, head, paths or [])
-        result = cli.envelope(root, head, "working", scope, "preview", pending, proposal.diagnostics)
-        result.update(publish.presentation(req, before, after, False))
+        proposal = preview(args, root, head, paths or [])
+        result = cli.envelope(root, head, "working", scope, "preview",
+                              proposal.pending, proposal.diagnostics)
+        result.update(publish.presentation(*proposal.publication_inputs(), False))
         return result
     saved = publish.load_preview(args.preview, args.token)["operation"]
     if saved["name"] != name:
@@ -335,7 +336,7 @@ def author(args, root, head):
     operation = {**saved, "conflicts": paths}
 
     def fresh(paths):
-        return proposal_of(root, head, saved["arguments"], paths)[:3]
+        return proposal_of(root, head, saved["arguments"], paths).publication_inputs()
 
     req, before, after = publish.apply(root, args.preview, args.token, operation, fresh)
     _, catalogs, pending_ids = capture.current_state(root, head)

@@ -4,7 +4,8 @@
 
 - [012 — Systura material-revision and pinned-link tooling](open/012-systura-material-revision-tooling/acceptance-review.md)
   — implemented; docs, test-shaper and code-shaper reviews complete.
-  The sole documentation blocker is resolved; see the task review results.
+  The sole documentation blocker and authorized code-shaper cleanup are resolved;
+  see the task review results.
   No automatic fix/review loop; human acceptance pending.
 
 ## Awaiting review

@@ -244,9 +244,9 @@ def block_conflicts(name, ident, prior, proposed, changed, known):
 
 
 def proposal(root, head, operation):
-    """Fresh capture -> (request, before, after, pending, diagnostics) for a maintenance
-    operation. Pending is pre-write preview context (results.md): the captured working
-    catalog, or for reindex the pre-repair preparation view. Diagnostics are the proposed
+    """Fresh capture -> named publish.Proposal for a maintenance operation.
+
+    Pending is pre-write preview context (results.md): the captured working catalog, or for reindex the pre-repair preparation view. Diagnostics are the proposed
     working catalog's (like authoring previews). Each byte set is parsed once: the
     working catalog by `first_capture` (non-reindex), its preparation view here, and the
     proposed bytes by `propose`."""
@@ -277,7 +277,8 @@ def proposal(root, head, operation):
     request = publish.bound_request(root, head, operation, initial, before, proposed, writes=changed,
                                     navigation=navigation, allocations=allocations,
                                     conflicts=known.entries)
-    return request, before, proposed, preview_pending, proposed_catalog.diagnostics
+    return publish.Proposal(request=request, before=before, after=proposed,
+                            pending=preview_pending, diagnostics=proposed_catalog.diagnostics)
 
 
 def run(argv, context):
@@ -298,7 +299,7 @@ def run(argv, context):
         scope = OPERATION_SCOPE[args.operation]
         if args.apply:
             def fresh(paths):
-                return proposal(root, head, {**operation, 'conflicts': paths})[:3]
+                return proposal(root, head, {**operation, 'conflicts': paths}).publication_inputs()
 
             req, before, after = publish.apply(root, args.preview, args.token, operation, fresh)
             _, selected, pending = capture_state.current_state(root, head)
@@ -308,9 +309,10 @@ def run(argv, context):
         else:
             publish.refuse_journal(root)
             operation['conflicts'] = paths or []
-            req, before, after, pending, diagnostics = proposal(root, head, operation)
-            result = cli.envelope(root, head, 'working', scope, 'preview', pending, diagnostics)
-            result.update(publish.presentation(req, before, after, False))
+            proposed = proposal(root, head, operation)
+            result = cli.envelope(root, head, 'working', scope, 'preview',
+                                  proposed.pending, proposed.diagnostics)
+            result.update(publish.presentation(*proposed.publication_inputs(), False))
         return result
     except catalog.CatalogError:
         raise

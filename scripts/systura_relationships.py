@@ -85,12 +85,12 @@ def run(argv, context):
         after = {catalog.RELATIONSHIP_INDEX: selected.tsv()}
         request = publish.bound_request(root, head, {**operation, "conflicts": paths}, initial,
                                         before, after, writes=writes, conflicts=entries)
-        return request, before, after, selected, pending
+        return publish.Proposal(request=request, before=before, after=after,
+                                pending=pending, diagnostics=selected.diagnostics)
 
     if args.apply:
         def fresh(paths):
-            req, before, after, *_ = compute(paths)
-            return req, before, after
+            return compute(paths).publication_inputs()
 
         req, before, after = publish.apply(root, args.preview, args.token, operation, fresh)
         _, catalogs, pending = capture.current_state(root, head)
@@ -99,9 +99,10 @@ def run(argv, context):
         result.update(publish.presentation(req, before, after, True))
     else:
         publish.refuse_journal(root)
-        req, before, after, selected, pending = compute(operation["conflicts"])
-        result = cli.envelope(root, head, "working", "build", "preview", pending, selected.diagnostics)
-        result.update(publish.presentation(req, before, after, False))
+        proposal = compute(operation["conflicts"])
+        result = cli.envelope(root, head, "working", "build", "preview",
+                              proposal.pending, proposal.diagnostics)
+        result.update(publish.presentation(*proposal.publication_inputs(), False))
     return result
 
 

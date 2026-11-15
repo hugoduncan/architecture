@@ -11,6 +11,7 @@ nonblocking `systura-maintenance.lock` and `systura-maintenance.json` journal.
 """
 
 from contextlib import contextmanager
+from dataclasses import dataclass
 import base64
 import difflib
 import fcntl
@@ -29,6 +30,21 @@ except ImportError:
     import systura_request as request_schema
 
 CatalogError = catalog.CatalogError
+
+
+@dataclass(frozen=True, kw_only=True)
+class Proposal:
+    """Validated writer proposal and its preview context; not a wire schema."""
+
+    request: dict
+    before: dict[str, bytes | None]
+    after: dict[str, bytes | None]
+    pending: list[str]
+    diagnostics: tuple
+
+    def publication_inputs(self):
+        """The publisher's unchanged request/before/after callback contract."""
+        return self.request, self.before, self.after
 
 
 def error(code, message, **detail):

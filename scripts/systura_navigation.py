@@ -105,6 +105,64 @@ def unsupported_destinations(text):
             yield next(value for value in match.groups() if value is not None)
 
 
+def transform_link(original, label, link, source, destination, moves, titles):
+    """Transform one supported link, preserving exact citations and external URLs."""
+    if re.fullmatch(r'[^\s]+@[0-9a-fA-F]+', label):
+        return original
+    target = relative_target(source, link)
+    if target is None:
+        return original
+    path, fragment = target
+    new_path = moves.get(path, path)
+    if path in titles:
+        ident, title = titles[path]
+        canonical = re.fullmatch(re.escape(ident) + r'(@[1-9][0-9]*)? — .+', label)
+        if canonical:
+            # Pins are logical bases: repair the title, never the number.
+            label = ident + (canonical[1] or '') + ' — ' + title
+    if new_path != path or source != destination:
+        link = posixpath.relpath(new_path, posixpath.dirname(destination)) + fragment
+    return f'[{label}]({link})'
+
+
+def transform_inline(piece, syntax, containers, source, destination, moves, titles):
+    """Return changed text and consumed spans in the original offset space.
+
+    Matches inside unsupported containers stay visible to residual validation.
+    Read labels and unchanged text from PIECE, never the masked SYNTAX view.
+    """
+    changed, consumed, cursor = [], [], 0
+    for match in INLINE.finditer(syntax):
+        start, end = match.span()
+        original = piece[start:end]
+        if any(left <= start < right for left, right in containers):
+            replacement = original
+        else:
+            label, link = (piece[left:right] for left, right in
+                           (match.span(1), match.span(2)))
+            replacement = transform_link(original, label, link, source, destination, moves, titles)
+            consumed.append((start, end))
+        changed.extend((piece[cursor:start], replacement))
+        cursor = end
+    changed.append(piece[cursor:])
+    return ''.join(changed), consumed
+
+
+def validate_remainder(syntax, consumed, source, destination, affected):
+    """Reject unsupported affected navigation after removing only consumed spans."""
+    remainder = syntax
+    for start, end in reversed(consumed):
+        remainder = remainder[:start] + remainder[end:]
+    for token in unsupported_destinations(remainder):
+        # Use the same rejection boundary as supported inline links. Do not
+        # suppress unsupported local encodings or queries based on spelling.
+        target = relative_target(source, token)
+        if target is not None and target[0] in affected:
+            raise ValueError(f'{source}: affected path outside supported inline link: {token}')
+    if source != destination and re.search(r'\]\([^)]*\)', remainder):
+        raise ValueError(f'{source}: unsupported link syntax in moved definition')
+
+
 def prose(text, source, destination, moves, titles):
     pieces = code_pieces(text)
     for number in range(0, len(pieces), 2):
@@ -115,48 +173,9 @@ def prose(text, source, destination, moves, titles):
         containers = unsupported_containers(syntax)
         if source != destination and containers:
             raise ValueError(f'{source}: unsupported navigation in moved definition')
-        seen = []
-        def transform(match):
-            if any(start <= match.start() < end for start, end in containers):
-                return piece[match.start():match.end()]
-            label, link = (piece[start:end] for start, end in
-                           (match.span(1), match.span(2)))
-            if re.fullmatch(r'[^\s]+@[0-9a-fA-F]+', label):
-                seen.append(match.span())
-                return piece[match.start():match.end()]
-            target = relative_target(source, link)
-            seen.append(match.span())
-            if target is None:
-                return piece[match.start():match.end()]
-            path, fragment = target
-            new_path = moves.get(path, path)
-            if path in titles:
-                ident, title = titles[path]
-                canonical = re.fullmatch(re.escape(ident) + r'(@[1-9][0-9]*)? — .+', label)
-                if canonical:
-                    # Pins are logical bases: repair the title, never the number.
-                    label = ident + (canonical[1] or '') + ' — ' + title
-            if new_path != path or source != destination:
-                link = posixpath.relpath(new_path, posixpath.dirname(destination)) + fragment
-            return f'[{label}]({link})'
-        changed, cursor = [], 0
-        for match in INLINE.finditer(syntax):
-            changed.extend((piece[cursor:match.start()], transform(match)))
-            cursor = match.end()
-        changed.append(piece[cursor:])
-        remainder = syntax
-        for start, end in reversed(seen):
-            remainder = remainder[:start] + remainder[end:]
-        affected = moves.keys() | titles.keys()
-        for token in unsupported_destinations(remainder):
-            # Use the same rejection boundary as supported inline links. Do not
-            # suppress unsupported local encodings or queries based on spelling.
-            target = relative_target(source, token)
-            if target is not None and target[0] in affected:
-                raise ValueError(f'{source}: affected path outside supported inline link: {token}')
-        if source != destination and re.search(r'\]\([^)]*\)', remainder):
-            raise ValueError(f'{source}: unsupported link syntax in moved definition')
-        pieces[number] = ''.join(changed)
+        changed, consumed = transform_inline(piece, syntax, containers, source, destination, moves, titles)
+        validate_remainder(syntax, consumed, source, destination, moves.keys() | titles.keys())
+        pieces[number] = changed
     return ''.join(pieces)
 
 
