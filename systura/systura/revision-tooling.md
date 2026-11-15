@@ -25,6 +25,24 @@ It keeps decimal conversion and JSON output independent of Python's configurable
 conversion limit. Larger values return structured errors without changing the
 value or repository. Allocation beyond the limit fails before publication.
 
+## Operation coordination
+
+All repository reads, previews, applies, and recovery acquire one exclusive advisory
+lock at `git rev-parse --git-path systura-maintenance.lock`. It is independent of the
+model and journal; never delete or replace the lock file. Contention returns
+`writer-busy` (exit 2), even when the holder is a reader. Help and argument parsing
+need no lock. Reads may create this Git-metadata lock file but do not modify model
+files or the Git index. The lock is released after each invocation, including errors
+or process exit; no human review session holds it.
+
+An unfinished journal blocks all model operations except recovery. Same-directory
+temporary files and atomic replacement prevent partial destination-file contents;
+recoverable journaling handles multi-file updates. See
+[publication and recovery](navigation-maintenance.md#safe-apply-and-recovery).
+Avoid conflicting editor or Git activity during operations. Locks coordinate only
+cooperating tools in one worktree, not arbitrary external writes or other worktrees.
+These are CLI choices, not protocol concurrency requirements.
+
 ## Read revisions and history
 
 ```sh

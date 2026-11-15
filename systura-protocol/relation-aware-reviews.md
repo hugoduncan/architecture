@@ -36,9 +36,11 @@ Apply [pin publication safeguards](revision-tooling.md) before writing review ed
    If the pin already matches, keep the adverse issue visible; do not manufacture a
    mismatch or claim that matching pins clear it. Explicit removal, retirement, or
    replacement may be chosen; none is inferred from a mismatch alone.
-6. Recheck source/target inputs before publishing edits. If changed since inspection,
-   stop and repeat the review; do not apply a stale judgment. Validate and commit with
-   authorization. Uncommitted changes remain pending.
+6. Apply the judgment only to the selected source/relation/target and record its
+   reviewed target revision in the pin. Validate and commit with authorization.
+   Uncommitted changes remain pending. Input-change detection and coordination of
+   publication are implementation concerns; no separate source-state record or
+   review-session mechanism is required.
 
 Do not bulk-copy target numbers to clear a report. Reindex and navigation maintenance
 must never supply missing bases, advance pins, or choose replacements. Confirming one

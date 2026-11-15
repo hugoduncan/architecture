@@ -1,5 +1,11 @@
 # Plan
 
+## Implementation ready for review
+
+- [013 — CLI-owned operation coordination](open/013-systura-cli-operation-lock/design.md)
+  — implemented: one shared operation lock and protocol/CLI boundary separation;
+  263 tests passed, final history/lock regression 30 passed; human acceptance pending.
+
 ## Bounded acceptance review
 
 - [012 — Systura material-revision and pinned-link tooling](open/012-systura-material-revision-tooling/acceptance-review.md)

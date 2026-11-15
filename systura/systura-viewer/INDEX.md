@@ -108,8 +108,8 @@ revisions, relationship kind, and existing pin against those shown. Both endpoin
 must remain committed and non-pending. Committed same-revision edits can pass: matching
 numbers do not guarantee identical text. The viewer uses manual refresh and last-loaded
 observations, not a general shared-snapshot session. CLI publication safeguards remain.
-See the integration boundary for the explicit difference from the protocol's stronger
-review-interval recheck rule.
+The protocol leaves concurrency behavior to implementations. See the integration
+boundary for the remaining CLI expected-value binding work.
 
 ## Semantic-UI application
 

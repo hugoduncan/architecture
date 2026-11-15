@@ -34,12 +34,12 @@ unused number above all retained allocations for that ID; gaps are harmless. Use
 positive decimal without leading zeroes. Allocate after the review decision, not on
 every save/read/reindex. Never reuse a number for materially different meaning.
 
-Use a stable worktree with HEAD and complete relevant history. Serialize allocation
-and recording for an ID; independently allocating revisions on concurrent branches
-requires explicit collision review before integration. Stop on materially conflicting
-allocations; do not choose by timestamp/branch, silently renumber citations, or claim
-support for unresolved concurrent revisions. Non-material text differences alone are
-not collisions. No automated semantic-equivalence proof is supplied.
+Use a worktree with HEAD and complete relevant history. Independently allocated
+revisions, including those on separate branches, require explicit identity-conflict
+review before integration. Stop on materially conflicting allocations; do not choose
+by timestamp/branch or silently renumber citations. Non-material text differences
+alone are not identity conflicts. No automated semantic-equivalence proof is supplied.
+Allocation coordination is an implementation concern, not a protocol rule.
 
 1. Locate the definition, inspect retained revisions, and classify the intended edit.
 2. Edit the definition and changed metadata. For replacement, allocate an unused

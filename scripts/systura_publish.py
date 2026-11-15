@@ -3,11 +3,12 @@
 One caller-carried, stateless round trip (plan/publication.md):
 
   preview -> {request, token, changed, diffs}; stores nothing, writes nothing
-  apply   -> validate saved response + token, lock, refuse journal, recapture,
+  apply   -> under the caller's operation lock: validate token, refuse journal, recapture,
              recompute request, compare, journal, write, verify, drop journal
 
-Every writer (relationship build, maintenance, authoring) uses the same
-nonblocking `systura-maintenance.lock` and `systura-maintenance.json` journal.
+Every CLI operation holds the same nonblocking `systura-maintenance.lock`.
+Writers retain the `systura-maintenance.json` recovery journal. The stable lock
+file is independent of model and journal replacements; never delete or replace it.
 """
 
 from contextlib import contextmanager
@@ -273,14 +274,18 @@ def journal_path(root):
 
 
 @contextmanager
-def writer_lock(root):
-    """Nonblocking OS lock serializing every writer and recovery."""
+def operation_lock(root):
+    """Exclusive nonblocking advisory lock for every CLI repository operation.
+
+    The persistent file is never unlinked. Process exit releases the OS lock.
+    Editors/Git need not cooperate; callers must avoid conflicting external writes.
+    """
     lock = journal_path(root).with_suffix(".lock")
     with lock.open("a") as stream:
         try:
             fcntl.flock(stream.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError:
-            raise error("writer-busy", "maintenance writer/recovery is still active") from None
+            raise error("writer-busy", "another Systura operation is active; retry after it completes") from None
         try:
             yield
         finally:
@@ -297,7 +302,7 @@ def journal_location(root):
 
 
 def refuse_journal(root):
-    """Every preview and apply refuses an unfinished journal (`recovery-required`)."""
+    """Every operation except recovery refuses an unfinished journal."""
     if journal_path(root).exists():
         raise error("recovery-required", "unfinished maintenance journal; inspect and recover first",
                     location=journal_location(root))
@@ -352,7 +357,7 @@ def catalog_writable(name):
 
 
 def publish(root, before, after, recheck=lambda: None):
-    """Journal and write changed paths; caller holds `writer_lock`.
+    """Journal and write changed paths; caller holds `operation_lock`.
 
     `recheck` runs after exclusive journal creation, immediately before writes;
     if it raises, the journal is removed and nothing is written.
@@ -389,36 +394,37 @@ def publish(root, before, after, recheck=lambda: None):
 
 
 def recover(root):
-    """Roll back journaled paths when each holds its before or after bytes."""
+    """Under the caller's operation lock, roll back only before/after journal states."""
     root = Path(root)
     journal = journal_path(root)
-    with writer_lock(root):
-        if not journal.exists():
-            raise error("unsafe-recovery", "no maintenance journal to recover", reason="no-journal")
-        try:
-            payload = strict_load(journal.read_bytes())
-            states = {name: (decode(s["before"]), decode(s["after"])) for name, s in payload.items()}
-        except (ValueError, KeyError, TypeError, AttributeError) as problem:
-            raise error("unsafe-recovery", f"malformed maintenance journal: {problem}") from None
-        paths = {name: safe_path(root, name) for name in states}
-        for name, (old, new) in states.items():
-            actual = paths[name].read_bytes() if paths[name].exists() else None
-            if actual not in (old, new):
-                raise error("unsafe-recovery", f"{name}: later edits prevent automatic rollback",
-                            location=name, reason="later-edit")
-        for name, (old, _) in states.items():
-            if old is None:
-                paths[name].unlink(missing_ok=True)
-            else:
-                atomic_write(paths[name], old)
-        journal.unlink()
-        return sorted(states)
+    if not journal.exists():
+        raise error("unsafe-recovery", "no maintenance journal to recover", reason="no-journal")
+    try:
+        payload = strict_load(journal.read_bytes())
+        states = {name: (decode(s["before"]), decode(s["after"])) for name, s in payload.items()}
+    except (ValueError, KeyError, TypeError, AttributeError) as problem:
+        raise error("unsafe-recovery", f"malformed maintenance journal: {problem}") from None
+    paths = {name: safe_path(root, name) for name in states}
+    for name, (old, new) in states.items():
+        actual = paths[name].read_bytes() if paths[name].exists() else None
+        if actual not in (old, new):
+            raise error("unsafe-recovery", f"{name}: later edits prevent automatic rollback",
+                        location=name, reason="later-edit")
+    for name, (old, _) in states.items():
+        if old is None:
+            paths[name].unlink(missing_ok=True)
+        else:
+            atomic_write(paths[name], old)
+    journal.unlink()
+    return sorted(states)
 
 
 # ---------------------------------------------------------------- round trip
 
 def apply(root, preview_path, supplied, operation, compute):
-    """Apply a saved preview. `compute(paths)` -> (request, before, after) from fresh inputs.
+    """Apply under the caller's operation lock.
+
+    `compute(paths)` -> (request, before, after) from fresh inputs.
 
     `operation` is the {name, arguments, conflicts} object recomputed from this
     invocation's arguments; it must equal the saved one. `conflicts` None means
@@ -433,15 +439,14 @@ def apply(root, preview_path, supplied, operation, compute):
         raise error("stale-preview", "preview belongs to a different repository", reason="repository")
     if saved["operation"] != operation:
         raise error("stale-preview", "operation arguments differ from the saved preview", reason="operation")
-    with writer_lock(root):
-        refuse_journal(root)
-        fresh, before, after = compute(paths)
-        if fresh != saved:
-            raise error("stale-preview", "captured inputs or proposal changed since preview", reason="inputs")
+    refuse_journal(root)
+    fresh, before, after = compute(paths)
+    if fresh != saved:
+        raise error("stale-preview", "captured inputs or proposal changed since preview", reason="inputs")
 
-        def recheck():
-            if compute(paths)[0] != saved:
-                raise error("stale-preview", "inputs changed immediately before publication", reason="inputs")
+    def recheck():
+        if compute(paths)[0] != saved:
+            raise error("stale-preview", "inputs changed immediately before publication", reason="inputs")
 
-        publish(root, before, after, recheck)
+    publish(root, before, after, recheck)
     return fresh, before, after

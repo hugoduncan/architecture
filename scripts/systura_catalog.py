@@ -818,8 +818,8 @@ def current_catalogs(root, head, working=None):
     return snapshots, {state: parse_catalog(snapshot) for state, snapshot in snapshots.items()}
 
 
-def repository(root):
-    """Validate ROOT as a worktree top level; return (root, full HEAD SHA)."""
+def worktree_root(root):
+    """Locate the worktree without capturing HEAD or model inputs."""
     root = Path(root).resolve()
     try:
         top = Path(git(root, "rev-parse", "--show-toplevel").decode().strip()).resolve()
@@ -827,6 +827,12 @@ def repository(root):
         raise CatalogError("usage", f"{root}: not a Git worktree root") from None
     if top != root:
         raise CatalogError("usage", f"{root}: not the worktree top level ({top})")
+    return root
+
+
+def repository(root):
+    """Validate ROOT as a worktree top level; return (root, full HEAD SHA)."""
+    root = worktree_root(root)
     try:
         head = git(root, "rev-parse", "--verify", "HEAD^{commit}").decode().strip()
     except CatalogError:

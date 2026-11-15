@@ -7,8 +7,9 @@ help people and agents accomplish, independently of a particular implementation 
 It is separate from the Systura protocol's general requirements and the task-012
 implementation model. No task records are moved, superseded, or silently reallocated.
 
-This model contains candidate high-level goals and a small first refinement set. It does not select
-an executable layout, command spelling, storage architecture, library, or test framework.
+This model contains candidate high-level goals, refinements, and explicit CLI choices.
+Only recorded decisions select implementation mechanisms; requirements alone do not
+select an executable layout, library, or test framework.
 Implementation observations are sources of possible needs, not automatic requirements.
 The protocol's material-revision/pinned-link rules constrain intended behavior.
 Task-012 Python tools implement material revisions and pinned links; human acceptance
@@ -53,6 +54,17 @@ Refines points from each child to its broader parent. These are partial contribu
 not a complete decomposition or proof of parent satisfaction. CLI-R1 remains the overall
 outcome, connected to the goal set by the existing Related to links. No new implementation
 decisions, task reallocations, or review pins are introduced.
+
+## Operation coordination
+
+[CLI-R17](requirements/CLI-R17-coordinate-local-repository-operations.md) requires
+serialized local repository operations and explicit interruption handling.
+[CLI-D1](decisions/CLI-D1-use-one-operation-lock-and-atomic-file-replacement.md)
+selects one exclusive worktree operation lock, atomic replacement, and retained
+multi-file recovery. It covers reads and previews as well as apply/recovery; this
+is CLI policy, not a protocol concurrency mandate. No lock spans human review.
+[Task 013](../../munera/open/013-systura-cli-operation-lock/design.md) implements this
+extension separately from task 012's historical acceptance scope.
 
 ## Evidence and next refinement
 

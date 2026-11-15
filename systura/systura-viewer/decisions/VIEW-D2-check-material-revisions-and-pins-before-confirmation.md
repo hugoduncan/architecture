@@ -70,10 +70,11 @@ continuously synchronized or atomically captured model state.
   preview/apply support does not by itself prove that all expected-value checks above
   can be bound to that publication. That integration must be verified before acceptance;
   no private parsing or check-then-write race is an acceptable substitute.
-- This is a viewer design choice, not a change to the independently maintained
-  protocol or CLI. The protocol's exact source/target recheck across review is stronger
-  than this viewer contract. That difference needs explicit reconciliation before
-  claiming full protocol conformance; it must not be hidden by creating a fresh preview.
+- This is a viewer design choice. D33 now leaves concurrency behavior to protocol
+  implementations, so the protocol no longer requires exact-input agreement across
+  the review interval. CLI-D1 retains operation-level input checks and publication
+  safeguards. Public-interface binding of the viewer's expected values is still
+  required; a fresh preview alone does not establish that binding.
 
 No implementation, satisfaction, or measured reduction in effort is claimed.
 Addresses links below remain unassessed; committing the revised requirements does

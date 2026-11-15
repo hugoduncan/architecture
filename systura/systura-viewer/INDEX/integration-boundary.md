@@ -25,9 +25,10 @@ does not guarantee exact-text agreement throughout review. Manual refresh suffic
 CLI publication retains its exact-input rechecks and recovery rules. Binding the
 expected revision/pin checks to the state used for publication must be verified through
 public interfaces; existing preview/apply alone is not evidence that this is supported.
-The independent protocol currently asks for source/target input rechecks across review,
-which is stronger. This viewer choice does not amend that protocol. Explicit
-reconciliation is needed before claiming full conformance; no such claim is made here.
+The independent protocol now leaves concurrency behavior to implementations under
+[D33](../../systura/decisions/D33-leave-concurrency-policy-to-implementations.md).
+It no longer mandates exact-input rechecks across review. The CLI's operation-level
+safeguards remain; expected revision/pin binding for the viewer is still separate work.
 
 Unknown decisions and integration work, to resolve before implementation acceptance:
 
@@ -35,7 +36,7 @@ Unknown decisions and integration work, to resolve before implementation accepta
   whether to offer imported snapshots as an additional read-only mode.
 - Public CLI support for binding expected edge/revision/pin values and non-pending
   endpoint checks to publication, without a general session interface. Preserve the
-  CLI's existing write safeguards and resolve the protocol difference above.
+  CLI's existing write safeguards without claiming that an unrelated read is bound.
 - Local write-boundary implementation and repository selection, including protection
   against write requests from unrelated websites. This protection is required by the
   selected browser/service delivery. No separate user or role design is required.

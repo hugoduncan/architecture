@@ -1,3 +1,4 @@
+CLI-D1	systura-cli	Use One Operation Lock and Atomic File Replacement	systura/systura-cli/decisions/CLI-D1-use-one-operation-lock-and-atomic-file-replacement.md
 D1	systura	Use TSV for index files	systura/systura/decisions/D1-use-TSV-for-index-files.md
 D10	systura	Maintain Document Authority	systura/systura/decisions/D10-maintain-document-authority.md
 D14	systura	Automate Navigation and Index Maintenance	systura/systura/decisions/D14-automate-navigation-and-index-maintenance.md
@@ -20,6 +21,7 @@ D3	systura	Use Markdown for Proposition Definitions	systura/systura/decisions/D3
 D30	task-012-material-revision-tooling	Verify With Real Git and Fault-oriented Acceptance Cases	systura/task-012-material-revision-tooling/decisions/D30-verify-with-real-git-and-fault-oriented-acceptance-cases.md
 D31	systura	Express Requirement Refinement Explicitly	systura/systura/decisions/D31-express-requirement-refinement-explicitly.md
 D32	task-012-material-revision-tooling	Project Discovery and Graph Data from Captured Catalogs	systura/task-012-material-revision-tooling/decisions/D32-project-discovery-and-graph-data-from-captured-catalogs.md
+D33	systura	Leave Concurrency Policy to Implementations	systura/systura/decisions/D33-leave-concurrency-policy-to-implementations.md
 D5	systura	Generate Relationship Index from Definitions	systura/systura/decisions/D5-generate-relationship-index-from-definitions.md
 D6	systura	Preserve Repository-wide Proposition Identity	systura/systura/decisions/D6-preserve-repository-wide-proposition-identity.md
 D9	systura	Keep Protocol and Development Description Independent	systura/systura/decisions/D9-keep-protocol-and-development-description-independent.md

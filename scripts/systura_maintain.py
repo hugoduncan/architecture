@@ -13,6 +13,10 @@ Each operation previews by default (no writes); apply with the same arguments pl
 `--apply --preview FILE --token TOK` (FILE = saved preview JSON response).
 Global options precede COMMAND: --root ROOT, --known-conflict FILE (repeatable).
 Output is one JSON object on stdout; success exits 0, every error exits 2.
+All repository operations share one nonblocking worktree lock. Contention returns
+writer-busy (exit 2); an unfinished journal blocks normal reads and writes until
+recovery. Locks do not span invocations or coordinate external editors/Git.
+
 """
 
 from pathlib import Path, PurePosixPath
@@ -177,17 +181,22 @@ def arguments(argv):
     reindex.add_argument('--non-material', action='store_true', dest='non_material')
     token_options(reindex)
     commands.add_parser('recover').add_argument('--apply', action='store_true')
-    return parser.parse_args(argv)
-
-
-def operation_arguments(args):
-    """Explicitly supplied arguments in request form (plan/publication.md)."""
+    args = parser.parse_args(argv)
+    if args.operation == 'recover':
+        if not args.apply:
+            raise cli.Usage('recovery requires recover --apply')
+        return args
     if args.operation in ('change', 'reindex') and not args.non_material:
         raise cli.Usage(f'{args.operation} requires --non-material')
     if args.operation == 'change' and args.title is None and args.path is None:
         raise cli.Usage('change requires --title and/or --path')
     if not (args.apply and args.preview and args.token) and (args.apply or args.preview or args.token):
         raise cli.Usage(f'{args.operation} --apply requires --preview FILE and --token TOK')
+    return args
+
+
+def operation_arguments(args):
+    """Validated arguments in request form (plan/publication.md)."""
     result = {'id': args.id} if args.operation != 'reindex' else {}
     for key in ('title', 'path'):
         if getattr(args, key, None) is not None:
@@ -281,14 +290,12 @@ def proposal(root, head, operation):
                             pending=preview_pending, diagnostics=proposed_catalog.diagnostics)
 
 
-def run(argv, context):
-    args = arguments(argv)
-    root, head = catalog.repository(args.root)
+def run(args, context):
+    """Execute parsed arguments under the shared CLI operation lock."""
+    root, head = context["root"], context["head"]
     context.update(root=root, head=head, state='working')
     try:
         if args.operation == 'recover':
-            if not args.apply:
-                raise cli.Usage('recovery requires recover --apply')
             context['state'] = 'recovery'
             conflicts.load(cli.known_conflicts(args) or ())  # validated; recovery only restores bytes
             result = cli.envelope(root, head, 'recovery', 'recovery', 'recovery')
@@ -321,7 +328,7 @@ def run(argv, context):
 
 
 def main(argv=None):
-    return cli.main(run, __doc__, argv)
+    return cli.main(arguments, run, __doc__, argv)
 
 
 if __name__ == '__main__':

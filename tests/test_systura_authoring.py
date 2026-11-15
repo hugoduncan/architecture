@@ -180,7 +180,7 @@ class TamperTests(Repository):
 class WriterTests(Repository):
     def test_contention_and_remaining_journal_refuse_without_writing(self):
         result, saved = self.preview()
-        with publish.writer_lock(self.root):
+        with publish.operation_lock(self.root):
             self.assertEqual("writer-busy", self.apply(saved, result["token"], code=2)["error"]["code"])
         journal = publish.journal_path(self.root)
         journal.write_text(json.dumps({INDEX: {"before": publish.encode(b"stale\n"),
@@ -301,7 +301,7 @@ class AuthoringWriterTests(PinRepository):
     def test_contention_and_remaining_journal_refuse_pin_without_writing(self):
         original = self.read(D1)
         result, saved = self.preview()
-        with publish.writer_lock(self.root):
+        with publish.operation_lock(self.root):
             self.assertEqual("writer-busy", self.apply(saved, result["token"], code=2)["error"]["code"])
         publish.journal_path(self.root).write_text(json.dumps(
             {D1: {"before": publish.encode(original.encode()), "after": publish.encode(b"partial\n")}}))
@@ -329,7 +329,7 @@ class AuthoringWriterTests(PinRepository):
                 run = lambda: self.cli(script, *apply, "--preview", saved, "--token", result["token"],
                                        code=2)["error"]["code"]
                 before = tree_state(self.root)
-                with publish.writer_lock(self.root):
+                with publish.operation_lock(self.root):
                     self.assertEqual("writer-busy", run())
                 self.assertEqual(before, tree_state(self.root))
                 journal.write_text(json.dumps({R1_PATH: {"before": None, "after": None}}))

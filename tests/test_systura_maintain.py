@@ -6,7 +6,7 @@ from pathlib import Path
 import subprocess
 import unittest
 
-from scripts.systura_publish import journal_path, encode, writer_lock
+from scripts.systura_publish import journal_path, encode, operation_lock
 from tests.systura_fixtures import RecordsFixture, tree_state
 
 CLI = Path(__file__).resolve().parents[1] / 'scripts' / 'systura_maintain.py'
@@ -1136,7 +1136,7 @@ class RecoveryTests(MaintenanceFixture):
         journal.write_text(json.dumps({self.path('A'): {'before': encode(original),
                                                         'after': encode(partial)}}))
         state = tree_state(self.root)
-        with writer_lock(self.root):
+        with operation_lock(self.root):
             result = self.run_cli('recover', '--apply')
             self.assertEqual('writer-busy', self.error_code(result))
             self.assertTrue(journal.exists())

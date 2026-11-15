@@ -2,8 +2,8 @@
 
 Operations take this Git worktree root and explicit change inputs. Change, retire, restore,
 and reindex preview by default: return a JSON changed-file list and unified diffs
-without modifying files. Require explicit apply authorization to write; recovery
-also requires explicit apply. No operation stages, commits, chooses
+without modifying files. Require explicit apply authorization to write. No operation
+stages, commits, chooses
 replacement targets, judges materiality, or reconciles relationship pins. If exposed as commands, exit 0 for
 valid preview/apply and 2 for validation or operational errors.
 
@@ -19,8 +19,6 @@ reads to discover review needs. Reject unsupported affected syntax instead of gu
   active and archived locations, preserving identity and relationship targets.
 - **reindex:** derive indexes from definitions and repair supported navigation using
   the prior index locations.
-- **recover:** restore from an interrupted apply's retained before/after journal
-  under the recovery conditions below. Reject invocation without explicit apply.
 
 ## Authoritative input and scope
 
@@ -69,39 +67,19 @@ syntax, not ordinary prose punctuation, Markdown escapes, or link labels. This i
 Markdown parser. Ignored non-definition documents and external repositories are outside
 the scan; inspect the preview and search for other consumers before applying a move.
 
-## Safe apply and recovery
+## Apply results and implementation boundary
 
-Use a stable worktree. The apply operation validates its proposed indexes and relationship
-endpoints before writing, then verifies the input snapshot still matches. Existing
-paths cannot be overwritten by a move; unsafe symlink destinations are rejected.
-Unrelated working changes are not staged or discarded.
+Validate proposed indexes and relationship endpoints before recording a completed
+change. Existing paths cannot be overwritten by a move; unsafe symlink destinations
+are rejected. Unrelated working changes are not staged or discarded. Report failed
+or incomplete maintenance explicitly, not as successful repair.
 
-Apply retains a before/after byte journal at the Git metadata path returned by:
+The protocol does not prescribe lock files, serialization, input-capture races,
+atomic replacement, transaction journals, or recovery commands. Each implementation
+specifies its coordination and interrupted-operation behavior. A partially applied
+catalog is not a valid completed result merely because the implementation stopped.
 
-```sh
-git rev-parse --git-path systura-maintenance.json
-```
-
-Apply and recovery share an exclusive nonblocking OS advisory lock on the
-sibling `.lock` file. A live owner prevents recovery; process exit releases ownership.
-The lock file may remain and must not be deleted while a writer is active.
-Each file replacement is atomic, but multiple files are not one atomic transaction.
-A crash can leave a partial change and the journal. Block new maintenance while
-a journal remains; inspect it before explicitly applying recovery. Store each touched
-repository-relative path and its original and intended bytes (or absence) in the journal.
-Encode the journal as a JSON object keyed by path, each value containing `before` and
-`after`: base64 strings for bytes, JSON null for absence. Create it exclusively, flush,
-and synchronize it before changing files. Retain it until successful apply or recovery;
-then remove it. Recovery must not require process memory or originating-repository artifacts.
-
-Recovery restores the original bytes only when every touched path still matches a
-recorded before/after state. It refuses later edits rather than overwriting them.
-A damaged/truncated journal or external concurrent edits need manual reconciliation;
-do not blindly delete the journal or reset the worktree. Retain the journal until
-recovery is complete. The lock coordinates cooperating maintenance operations only, not arbitrary Git/editor
-operations. Empty directories left after moves are harmless.
-
-After applying, inspect `git diff`, run both structural and revision checks, and
-commit only with authorization. Commit retirement and restoration separately when
+After applying, inspect the resulting changes and validate structure and revisions.
+Commit only with authorization. Commit retirement and restoration separately when
 both lifecycle states must remain inspectable. Review judgments and pin reconciliation
 are explicit operations, not automatically generated consequences of maintenance.

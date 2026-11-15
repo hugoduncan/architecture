@@ -6,6 +6,7 @@ CLI-R13	systura-cli	Report and Reconcile Direct Relationship Bases	systura/systu
 CLI-R14	systura-cli	Document and Distinguish Operation Results	systura/systura-cli/requirements/CLI-R14-document-and-distinguish-operation-results.md
 CLI-R15	systura-cli	Export a Coherent Node and Edge Dataset	systura/systura-cli/requirements/CLI-R15-export-a-coherent-node-and-edge-dataset.md
 CLI-R16	systura-cli	Maintain Prototype Maturity	systura/systura-cli/requirements/CLI-R16-maintain-prototype-maturity.md
+CLI-R17	systura-cli	Coordinate Local Repository Operations	systura/systura-cli/requirements/CLI-R17-coordinate-local-repository-operations.md
 CLI-R2	systura-cli	Make Relevant Model Information Accessible	systura/systura-cli/requirements/CLI-R2-make-relevant-model-information-accessible.md
 CLI-R3	systura-cli	Expose Structural Defects Without Damaging the Model	systura/systura-cli/requirements/CLI-R3-expose-structural-defects-without-damaging-the-model.md
 CLI-R4	systura-cli	Make Authorized Model Maintenance Safe and Low Effort	systura/systura-cli/requirements/CLI-R4-make-authorized-model-maintenance-safe-and-low-effort.md
@@ -47,6 +48,7 @@ R24	task-012-material-revision-tooling	Replace SHA and Event Interfaces Without 
 R25	task-012-material-revision-tooling	Demonstrate Protocol Conformance With Real Git Fixtures	systura/task-012-material-revision-tooling/requirements/R25-demonstrate-protocol-conformance-with-real-git-fixtures.md
 R26	task-012-material-revision-tooling	Provide Targeted Catalog Discovery	systura/task-012-material-revision-tooling/requirements/R26-provide-targeted-catalog-discovery.md
 R27	task-012-material-revision-tooling	Export the Complete Proposition Graph as Data	systura/task-012-material-revision-tooling/requirements/R27-export-the-complete-proposition-graph-as-data.md
+R28	systura	Scope the Protocol to Single-developer Use	systura/systura/requirements/R28-scope-the-protocol-to-single-developer-use.md
 R3	systura	Discover Incoming and Outgoing Relationships	systura/systura/requirements/R3-discover-incoming-and-outgoing-relationships.md
 R4	systura	Preserve Relationship Integrity	systura/systura/requirements/R4-preserve-relationship-integrity.md
 R5	systura	Preserve Independent Completeness	systura/systura/requirements/R5-preserve-independent-completeness.md

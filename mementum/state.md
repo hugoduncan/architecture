@@ -11,6 +11,13 @@
 
 ## Systura
 
+[R28](../systura/systura/requirements/R28-scope-the-protocol-to-single-developer-use.md)
+adds the protocol model's operating context: one developer on a non-shared computer,
+with no expected multi-user writes. Local editors, Git, and automation may still
+act on the repository. D33 now leaves concurrency behavior to implementations; the
+standalone protocol no longer mandates locks, serialization, exact-input race checks,
+or journals. Identity, review judgments, pending state, and valid-result rules remain.
+
 The [Python CLI](../systura/systura/revision-tooling.md) implements material
 revisions, pinned local review, unpinned Refines links, relationship discovery,
 maintenance, and read-only graph export. Its
@@ -28,9 +35,18 @@ selects revision-and-pin checks instead of a general evidence-session mechanism:
 same repository/worktree and edge, same old pin and endpoint revisions, committed
 non-pending endpoints. Committed same-revision text changes may pass. VIEW-R4/R12/R16/R18
 advance to revision 2; VIEW-R8 advances to 3. CLI publication safeguards remain.
-Public-interface binding of these checks and the stronger protocol review-interval
-recheck rule need explicit reconciliation; no implementation or conformance claim.
+The protocol no longer mandates exact-input checks across review. Public-interface
+binding of the viewer's expected revision/pin checks still needs implementation;
+no viewer conformance claim.
 Framework, transport, service lifecycle, and request protection remain open.
+
+[Task 013](../munera/open/013-systura-cli-operation-lock/design.md) implements
+[CLI-D1](../systura/systura-cli/decisions/CLI-D1-use-one-operation-lock-and-atomic-file-replacement.md):
+all repository CLI operations share the existing stable worktree lock, including
+reads and previews. Busy operations return `writer-busy`; unfinished journals block
+all operations except recovery. Atomic replacement and multi-file recovery remain.
+Locks do not span human review or coordinate editors/Git/other worktrees. Changes
+and test evidence are recorded in the task, not a new protocol concurrency mandate.
 
 ## EventStorming viewer
 

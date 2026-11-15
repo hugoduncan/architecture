@@ -83,12 +83,14 @@ Apply retains a before/after byte journal at the Git metadata path returned by:
 git rev-parse --git-path systura-maintenance.json
 ```
 
-Apply and recovery share a nonblocking OS advisory lock (`fcntl.flock`) on the
-sibling `.lock` file. A live owner prevents recovery; process exit releases ownership.
-The lock file may remain and must not be deleted while a writer is active.
+Every CLI repository operation (read, preview, apply, and recovery) shares one
+exclusive nonblocking OS advisory lock (`fcntl.flock`) on the sibling `.lock` file.
+The file is independent of model and journal updates; never delete or replace it.
+A live operation makes other operations fail with `writer-busy`; process exit
+releases ownership. No lock spans human review or two separate CLI invocations.
 Each file replacement is atomic, but multiple files are not one atomic transaction.
-A crash can leave a partial change and the journal. Every preview and apply (authoring,
-build and maintenance) fails `recovery-required` until you inspect it and recover:
+A crash can leave a partial change and the journal. Every repository operation except
+recovery, including reads, fails `recovery-required` until you inspect it and recover:
 
 ```sh
 python3 scripts/systura_maintain.py recover --apply
@@ -100,7 +102,15 @@ location. It refuses later edits rather than overwriting them.
 A damaged/truncated journal or external concurrent edits need manual reconciliation;
 do not blindly delete the journal or reset the worktree. Retain the journal until
 recovery is complete. The lock coordinates this tool only, not arbitrary Git/editor
-operations. Empty directories left after moves are harmless.
+operations. Avoid conflicting editor/Git/automation changes during an operation.
+Existing input checks remain defensive detection, not a universal filesystem transaction.
+Each linked worktree has its own lock; shared Git history has no cross-worktree lock.
+Empty directories left after moves are harmless.
+
+Updates use a temporary file in the destination directory, flush its data, then
+`os.replace` it. File contents are old or new, not partially written. Multi-file
+publication uses the journal; no multi-file atomicity or power-loss durability guarantee
+is claimed. The detailed journal is CLI implementation policy, not a protocol format.
 
 After applying, inspect `git diff`, run `systura_relationships.py check` and
 `systura_review.py validate`/`status --all`, and

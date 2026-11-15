@@ -11,8 +11,10 @@ import sys
 
 try:
     from . import systura_catalog as catalog
+    from . import systura_publish as publish
 except ImportError:
     import systura_catalog as catalog
+    import systura_publish as publish
 
 
 class Usage(Exception):
@@ -64,15 +66,28 @@ def error_result(context, code, message, detail=None, diagnostics=()):
     return result
 
 
-def main(run, doc, argv=None):
-    """Run `run(argv, context) -> result`, mapping every tool error to exit 2."""
+def main(arguments, run, doc, argv=None):
+    """Parse, lock, capture, and run one repository operation; errors exit 2.
+
+    All three entry points share this boundary. Help/argument parsing need no lock.
+    The lock covers reads, previews, writes, recovery and post-write validation,
+    never human review between invocations. Model reads refuse unfinished journals.
+    """
     argv = sys.argv[1:] if argv is None else argv
     if "-h" in argv or "--help" in argv:
         print(doc)
         return 0
     context = {}
     try:
-        result, code = run(argv, context), 0
+        args = arguments(argv)
+        root = catalog.worktree_root(args.root)
+        context.update(root=root)
+        with publish.operation_lock(root):
+            _, head = catalog.repository(root)
+            context.update(head=head)
+            if getattr(args, "operation", None) != "recover":
+                publish.refuse_journal(root)
+            result, code = run(args, context), 0
     except Usage as error:
         result, code = error_result(context, "usage", str(error)), 2
     except catalog.CatalogError as error:

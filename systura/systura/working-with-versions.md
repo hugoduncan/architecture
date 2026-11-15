@@ -78,9 +78,10 @@ Basic detection needs pins and target revisions, not a new both-endpoint review-
 schema or supersession ledger. Optional evidence/explanations can document judgments;
 retain existing immutable assessment events as legacy evidence, never rewrite them.
 
-The protocol specifies serialized allocation from retained numbers, validated pin
-publication with input rechecks, and fresh/stale/unassessed/pending reports. Concurrent
-material identity conflicts require explicit review, not arbitrary renumbering.
+The protocol specifies allocation from retained numbers and validated pin
+publication and fresh/stale/unassessed/pending reports. The CLI selects operation
+locking and exact-input rechecks; the protocol mandates no concurrency behavior.
+Material identity conflicts require explicit review, not arbitrary renumbering.
 Multiple non-material exact states are not themselves collisions. No backward-compatible
 reader or general migration path is required; existing records/tools need internal
 adoption. No runtime behavior or measured maintenance reduction is claimed here.

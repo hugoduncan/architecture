@@ -11,6 +11,10 @@
 Global options precede COMMAND: --root ROOT, --known-conflict FILE (repeatable;
 validated and bound into build previews, never resolved against identities).
 Output is one JSON object on stdout; success exits 0, every error exits 2.
+All repository operations share one nonblocking worktree lock. Contention returns
+writer-busy (exit 2); an unfinished journal blocks normal reads and writes until
+recovery. Locks do not span invocations or coordinate external editors/Git.
+
 """
 
 from pathlib import Path
@@ -44,12 +48,16 @@ def arguments(argv):
     build.add_argument("--apply", action="store_true")
     build.add_argument("--preview", type=Path)
     build.add_argument("--token")
-    return parser.parse_args(argv)
+    args = parser.parse_args(argv)
+    if args.command == "build":
+        if not (args.apply and args.preview and args.token) and (args.apply or args.preview or args.token):
+            raise cli.Usage("build --apply requires --preview FILE and --token TOK")
+    return args
 
 
-def run(argv, context):
-    args = arguments(argv)
-    root, head = catalog.repository(args.root)
+def run(args, context):
+    """Execute parsed arguments under the shared CLI operation lock."""
+    root, head = context["root"], context["head"]
     context.update(root=root, head=head)
     paths = cli.known_conflicts(args)
     if args.command == "check" or not args.apply:
@@ -69,8 +77,6 @@ def run(argv, context):
         result.update(graph.validate(selected), index_matches=True)
         capture.recheck(root, before)
         return result
-    if not (args.apply and args.preview and args.token) and (args.apply or args.preview or args.token):
-        raise cli.Usage("build --apply requires --preview FILE and --token TOK")
     operation = {"name": "build", "arguments": {}, "conflicts": paths}
 
     def compute(paths):
@@ -107,7 +113,7 @@ def run(argv, context):
 
 
 def main(argv=None):
-    return cli.main(run, __doc__, argv)
+    return cli.main(arguments, run, __doc__, argv)
 
 
 if __name__ == "__main__":

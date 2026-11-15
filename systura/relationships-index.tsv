@@ -1,3 +1,5 @@
+CLI-D1	addresses	CLI-R17
+CLI-D1	related-to	D28
 CLI-R10	refines	CLI-R3
 CLI-R11	refines	CLI-R4
 CLI-R12	refines	CLI-R4
@@ -5,6 +7,8 @@ CLI-R13	refines	CLI-R5
 CLI-R14	refines	CLI-R6
 CLI-R15	refines	CLI-R7
 CLI-R16	related-to	CLI-R1
+CLI-R17	refines	CLI-R4
+CLI-R17	refines	CLI-R6
 CLI-R2	related-to	CLI-R1
 CLI-R3	related-to	CLI-R1
 CLI-R4	related-to	CLI-R1
@@ -169,6 +173,9 @@ D32	addresses	R27
 D32	depends-on	D25
 D32	depends-on	D27
 D32	depends-on	D31
+D33	addresses	R28
+D33	related-to	CLI-D1
+D33	related-to	R5
 D4	addresses	R3
 D4	addresses	R4
 D4	affects	Q2
