@@ -820,7 +820,7 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
       changes or journal on refusal. Basis: R24/D25/D27 and plan/snapshots.md.
       Existing missing-object tests cover older retained blobs and ref/tree
       objects, not the current-catalog path that fails before history lookup.
-- [ ] Reject non-regular working model paths rather than omit them.
+- [x] Reject non-regular working model paths rather than omit them.
       `catalog.working_snapshot.capture` records FIFO/directory modes in its
       inventory but does not put them in `files` or reject them; `listing` also
       treats non-directory scan ancestors as absent. At `269d057`, add a FIFO

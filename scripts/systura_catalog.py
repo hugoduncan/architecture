@@ -659,12 +659,24 @@ def working_snapshot(root):
         return CatalogError("capture-race", f"{path}: changed while being read; re-run",
                             location=path, input_state="working")
 
+    def invalid_type(path, expected):
+        return CatalogError("invalid-catalog", f"{path}: expected {expected}",
+                            location=str(path), input_state="working")
+
+    def check_parents(path):
+        for parent in reversed(Path(path).parents):
+            if parent == Path("."):
+                continue
+            try:
+                info = os.lstat(root / parent)
+            except FileNotFoundError:
+                return
+            if not stat.S_ISDIR(info.st_mode):
+                raise invalid_type(parent.as_posix(), "regular directory")
+
     def capture(path):
         full = root / path
-        for parent in Path(path).parents:
-            if parent != Path(".") and os.path.islink(root / parent):
-                raise CatalogError("invalid-catalog", f"{parent}: symlinked directory",
-                                   location=parent.as_posix(), input_state="working")
+        check_parents(path)
         try:
             info = os.lstat(full)
         except (FileNotFoundError, NotADirectoryError):
@@ -680,10 +692,13 @@ def working_snapshot(root):
                 raise race(path) from None
             if _observed(after) != _observed(info):
                 raise race(path)
+        else:
+            raise invalid_type(path, "regular file")
         inventory.append(("file", path, _observed(info)))
 
     def listing(directory, keep=lambda name: True):
         full = root / directory
+        check_parents(directory)
         try:
             info = os.lstat(full)
         except (FileNotFoundError, NotADirectoryError):
@@ -693,8 +708,7 @@ def working_snapshot(root):
             raise CatalogError("invalid-catalog", f"{directory}: symlinked directory",
                                location=directory, input_state="working")
         if not stat.S_ISDIR(info.st_mode):
-            inventory.append(("file", directory, _observed(info)))
-            return None
+            raise invalid_type(directory, "regular directory")
         names = sorted(n for n in os.listdir(full) if keep(n))
         inventory.append(("dir", directory, info.st_dev, info.st_ino, tuple(names)))
         return names

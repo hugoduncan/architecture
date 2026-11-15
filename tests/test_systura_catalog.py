@@ -2,6 +2,8 @@
 
 import json
 import os
+import shutil
+import stat
 from pathlib import Path
 import subprocess
 import sys
@@ -391,6 +393,60 @@ class DiagnosticOrderTests(unittest.TestCase):
                                  [(g[0], g[3]) for g in got])
                 self.assertEqual({"incomplete-pin"}, {g[2] for g in got})
                 self.assertEqual(sorted(g[1] for g in got[:3]), [g[1] for g in got[:3]])
+
+
+class WorkingPathTypeTests(unittest.TestCase):
+    def test_invalid_model_paths_fail_without_opening_special_files(self):
+        cases = (
+            ("systura/example/requirements/R2-record.md", "fifo"),
+            ("systura/example/requirements/R2-record.md", "directory"),
+            ("systura/requirements-index.tsv", "fifo"),
+            ("systura/requirements-index.tsv", "directory"),
+            ("systura/example/requirements", "fifo"),
+            ("systura/example/requirements/archived", "file"),
+            ("systura/example", "file"),
+            ("systura/archived", "file"),
+            ("systura", "file"),
+        )
+        for location, kind in cases:
+            with self.subTest(location=location, kind=kind), tempfile.TemporaryDirectory() as temp:
+                root = Path(temp)
+                git_in(root, "init", "-q")
+                write_model(root, base())
+                git_in(root, "add", ".")
+                git_in(root, "commit", "-qm", "model")
+                path = root / location
+                if path.is_dir():
+                    shutil.rmtree(path)
+                elif path.exists():
+                    path.unlink()
+                path.parent.mkdir(parents=True, exist_ok=True)
+                if kind == "fifo":
+                    os.mkfifo(path)
+                elif kind == "directory":
+                    path.mkdir()
+                else:
+                    path.write_bytes(b"not a directory")
+                before = tree_state(root)
+                metadata = path.lstat()
+                for state in ("head", "working"):
+                    for command in ("validate", "graph"):
+                        result = subprocess.run(
+                            [sys.executable, str(REVIEW), "--root", str(root),
+                             command, "--state", state],
+                            capture_output=True, text=True, timeout=10)
+                        self.assertEqual(2, result.returncode, result.stdout + result.stderr)
+                        response = json.loads(result.stdout)
+                        self.assertEqual("invalid-catalog", response["error"]["code"])
+                        self.assertEqual("working", response["error"]["detail"]["input_state"])
+                        self.assertEqual(location, response["error"]["detail"]["location"])
+                        self.assertNotIn("nodes", response)
+                        self.assertNotIn("edges", response)
+                        self.assertEqual(before, tree_state(root))
+                        after = path.lstat()
+                        self.assertEqual((stat.S_IFMT(metadata.st_mode), metadata.st_ino,
+                                          metadata.st_mtime_ns),
+                                         (stat.S_IFMT(after.st_mode), after.st_ino, after.st_mtime_ns))
 
 
 if __name__ == "__main__":

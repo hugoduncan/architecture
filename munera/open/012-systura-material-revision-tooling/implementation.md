@@ -1075,3 +1075,11 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
   headers, blob types and payload bounds; HEAD/index failures carry state/path.
   Real-Git missing HEAD/staged-only blob tests cover reads, preview and apply,
   unchanged files/index and no journal. Revision suite: 17 tests passed.
+
+- 2026-11-14: Addressed R18 working-path type review step. Reject non-regular
+  definition/index paths and non-directory scan ancestors with attributed
+  working `invalid-catalog` errors before reads. Bounded real-Git subprocess
+  tests cover FIFO/directory definitions and indexes, invalid ancestors, both
+  HEAD/working validate and graph, no partial graph and unchanged bytes/types/index.
+  Catalog suite: 27 passed. Full Systura suite: 228 passed (105.451 s).
+  Both R18 review steps are complete; design.md unchanged.
