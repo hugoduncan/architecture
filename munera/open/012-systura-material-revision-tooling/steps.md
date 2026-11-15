@@ -711,7 +711,7 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
 - [x] graph `test_selected_state_never_mixes_pending_content` builds `staged_only`, which equals `changed`
       (`model()` already has Q1 with the same spec), and rewrites the same bytes. The name suggests a
       staged-versus-working difference that does not exist. Drop it; the real difference is the Q1 `put`.
-- [ ] catalog `InitPreparationTests` now holds only `ordinary_reads_reject_unnumbered_draft`, and it asserts
+- [x] catalog `InitPreparationTests` now holds only `ordinary_reads_reject_unnumbered_draft`, and it asserts
       only the exception type. Move it into `GrammarTests` (or rename the class) and assert `invalid-catalog`
       plus the specific reason for each leg: unindexed → `unindexed definitions`, indexed →
       `missing revision marker`.

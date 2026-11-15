@@ -1012,3 +1012,5 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
   `python3 -m unittest discover -s tests -p "test_systura_*.py"`.
 
 - T19: removed the duplicate staged write. Graph module tests passed.
+
+- T19: moved draft-read rejection into GrammarTests; assert code and reason. Catalog: 26 tests passed.

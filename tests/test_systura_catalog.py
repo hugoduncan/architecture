@@ -189,8 +189,6 @@ class GrammarTests(unittest.TestCase):
         empty = catalog.parse_catalog(snapshot({"systura/requirements-index.tsv": ""}))
         self.assertEqual(({}, (), b""), (empty.records, empty.edges, empty.tsv()))
 
-
-class InitPreparationTests(unittest.TestCase):
     def draft_model(self, indexed=False):
         model = base()
         path = "systura/example/requirements/R5-new.md"
@@ -202,8 +200,7 @@ class InitPreparationTests(unittest.TestCase):
     def test_ordinary_reads_reject_unnumbered_draft(self):
         for indexed in (False, True):
             model, _ = self.draft_model(indexed)
-            with self.assertRaises(catalog.CatalogError):
-                model.parse()
+            self.assertInvalid(model, "missing revision marker" if indexed else "unindexed definitions")
 
 
 class GitCliTests(unittest.TestCase):
