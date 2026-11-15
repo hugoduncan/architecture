@@ -705,7 +705,7 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
       `tests/test_systura_navigation.py`). Split the rest by concern (change/lifecycle, reindex, recovery,
       conflicts) over one base that holds the helpers. Three tests hand-roll the same `systura_review.py`
       subprocess (`statuses()` twice, inline once, plus `validate()`); replace them with one helper.
-- [ ] maintain `test_reindex_capture_and_idempotence` uses `subTest(mutate=<lambda>)`, so a failure reports
+- [x] maintain `test_reindex_capture_and_idempotence` uses `subTest(mutate=<lambda>)`, so a failure reports
       only `<function <lambda>>`. The mutations also pile up across iterations. Name the cases (`index-row`,
       `working-edit`, `staged`, `ref-moves`) and reset the tree between them.
 - [x] graph `test_selected_state_never_mixes_pending_content` builds `staged_only`, which equals `changed`

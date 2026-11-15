@@ -554,16 +554,19 @@ class MaintenanceTests(RecordsFixture):
         self.assertEqual(before, tree_state(self.root))
 
     def test_reindex_capture_and_idempotence(self):
-        self.edit('A', '# A A', '# A Updated')
+        baseline = self.git('rev-parse', 'HEAD').strip()
         rows = self.root / 'systura/requirements-index.tsv'
         mutations = (
-            lambda: rows.write_text(rows.read_text().replace('U\texample\tU\t', 'U\texample\tX\t')),
-            lambda: self.edit('U', 'Unrelated.', 'Unrelated, again.'),
-            lambda: self.git('add', self.path('U')),
-            lambda: self.git('commit', '-q', '--allow-empty', '-m', 'ref moves'),
+            ('index-row', lambda: rows.write_text(rows.read_text().replace('U\texample\tU\t', 'U\texample\tX\t'))),
+            ('working-edit', lambda: self.edit('U', 'Unrelated.', 'Unrelated, again.')),
+            ('staged', lambda: (self.edit('U', 'Unrelated.', 'Staged edit.'),
+                               self.git('add', self.path('U')))),
+            ('ref-moves', lambda: self.git('commit', '-q', '--allow-empty', '-m', 'ref moves')),
         )
-        for mutate in mutations:
-            with self.subTest(mutate=mutate):
+        for name, mutate in mutations:
+            with self.subTest(case=name):
+                self.git('reset', '--hard', baseline)
+                self.edit('A', '# A A', '# A Updated')
                 response, saved = self.preview('reindex', '--non-material')
                 mutate()
                 before = tree_state(self.root)
