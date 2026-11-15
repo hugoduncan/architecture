@@ -53,7 +53,7 @@ selects required fields with revision metadata. See the [glossary](systura/gloss
 Recorded propositions do not guarantee completeness or consistency. Benefits remain
 unmeasured unless evidence states otherwise.
 
-## Material revisions and local review — protocol specified, tools pending
+## Material revisions and local review — implemented, human acceptance pending
 
 [R18](systura/requirements/R18-preserve-revision-identity-across-history-rewrites.md)
 requires identity and review currency to survive ancestry-only rewrites. The user
@@ -77,16 +77,18 @@ material revision markers, pinned links, local review, pending-state handling, a
 freshness reports without a mandatory review-event schema. D21–D23 were refined
 before their initial commit, not implemented as intermediate releases.
 
-All 63 indexed definitions carry `Revision: 1`, including archives and task-010/KAOS
-models. Baseline `33f57a7` records current meanings, not reconstructed earlier history.
-Following explicit review and target rechecks, 90 reviewable links now carry `@1`;
-22 unresolved/adverse links remain explicitly unassessed without pins.
+At adoption baseline `33f57a7`, all 63 indexed definitions carried `Revision: 1`,
+including archives and task-010/KAOS models. That baseline records meanings at
+adoption, not reconstructed earlier history. Following explicit review and target
+rechecks, 90 reviewable links received `@1`; 22 unresolved/adverse links remained
+unassessed without pins. These are historical adoption counts, not current totals.
 [Baseline adoption and scoped review](baseline-adoption/INDEX.md) retain the reasons.
 Basis-only edits retain source revision 1; pin publication is recorded separately from
 the baseline. Matching pins are not approval, satisfaction, or archived reactivation.
 
 Task-012 Python tools implement numbered revisions, pinned links and freshness; old
-SHA/assessment-event commands are removed, pending acceptance review. Existing evidence is unchanged. Current use is internal: no compatibility adapter or
+SHA/assessment-event commands are removed. Human acceptance remains pending.
+Existing evidence is unchanged. Current use is internal: no compatibility adapter or
 general migration path is needed. Do not treat old tool output as numbered-revision
 conformance evidence or feed pinned syntax to the old parser.
 
@@ -107,15 +109,18 @@ for the task-012 commands. No new runtime verification or maintenance saving is 
 Refines edges from more specific requirements to broader requirements. The relation
 records contribution, not complete coverage or satisfaction; task-012 tools validate it.
 
-## Task-012 implementation design
+## Task-012 implementation status
 
 [Task 012](../munera/open/012-systura-material-revision-tooling/design.md) allocates
 R19–R27 and D25–D30/D32 under entity `task-012-material-revision-tooling`. These define
 parser/refinement validation, discovery/graph export, guarded writes, maintenance, command
-behavior, and real-Git acceptance. They are new design records, not implemented
-behavior. General D21–D24 dependencies use committed revision-1 pins; Addresses
-links to pending task requirements remain unassessed until committed/reviewed.
-Existing 90 reconciled pins and 22 outstanding bases are unchanged; task records
+behavior, and real-Git acceptance. Task-012 implementation and the bounded docs,
+test-shaper and code-shaper reviews are complete; human acceptance remains pending.
+The [review results](../munera/open/012-systura-material-revision-tooling/acceptance-review-results.md)
+record verification, resolved blockers and remaining non-blocking concerns.
+General D21–D24 dependencies use committed revision-1 pins; task Addresses links
+remain unassessed without separate review against committed, non-pending targets.
+The original reconciled pins and outstanding bases are preserved; task records
 add their own edges. No compatibility layer or automatic live review is planned.
 
 ## Continuing requirements and existing implementation

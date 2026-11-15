@@ -4,7 +4,7 @@ Review baseline: HEAD `34101f913480c609f994ce511b3555fc10f557f5` plus the task/s
 documentation changes for bounded acceptance. Production code and tests are unchanged.
 Scope and stopping rule: [acceptance review](acceptance-review.md).
 
-## Documentation — completed; one blocker
+## Documentation — completed; B1 resolved
 
 The reviewer examined current README, usage and model-status documents, task
 contracts and evidence, and corresponding CLI implementation. All three CLI help
@@ -16,14 +16,23 @@ structured usage errors. Eighty actual local links in seven usage/status documen
 resolved. File/index hashes and Git status were unchanged. No apply/recovery or
 suite was run by this reviewer.
 
-**Blocker B1 — contradictory current implementation status (medium).**
+**B1 — contradictory current implementation status (medium), resolved.**
 `systura/systura-cli/INDEX.md:13–14,57` and `systura/INDEX.md:56,115–116`
-still describe delivered material-revision/pin tooling as unimplemented. This
+described delivered material-revision/pin tooling as unimplemented at review. This
 conflicts with current CLI observations and the acceptance record. R25 explicitly
 requires updated model implementation status. Readers cannot distinguish pending
 implementation from pending human acceptance. Smallest remedy: correct these
 status statements to implemented, human acceptance pending; identify historical
 observations as historical. No proposition, pin or runtime change is needed.
+
+The user authorized the bounded remedy. Both indexes now state that implementation
+is complete and human acceptance is pending, link to this evidence, and distinguish
+historical tooling observations/adoption counts from current status. No proposition,
+pin, runtime or test changed. Targeted verification: all 54 local links in both
+indexes resolve; stale B1 statements are absent and acceptance-pending wording
+remains. Working validation and relationship check exited 0; `git diff --check`
+passed. The full suite was not rerun for this documentation-only remedy.
+The non-blocking wording concerns below remain open.
 
 Non-blocking documentation concerns:
 
@@ -98,8 +107,9 @@ Changed-document checks: `git diff --check` passed;
 resolved, as did the new steps review link. A first naive scan also matched historical
 inline Markdown examples in steps.md; those are not broken navigation links.
 
-All three requested review passes are complete. B1 is the only identified acceptance
-blocker. No production code or test changed, no requirement was waived, and no finding
-became an automatic implementation step. The next decision is whether to authorize
-the bounded documentation remedy; optional code/test changes are not prerequisites.
+All three requested review passes are complete. B1 was the only identified acceptance
+blocker and is now resolved by the user-authorized documentation correction. No
+production code or test changed and no requirement was waived. Optional code/test
+changes are not prerequisites. The next decision is human acceptance, not another
+general review.
 Human acceptance remains pending. These passes do not prove complete correctness.

@@ -1251,3 +1251,17 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
   Git-signing fixture failure are recorded separately in the results.
 - Human decision remains pending on the bounded documentation remedy and acceptance.
   No production code or test changes; no automatic further review or closure.
+
+
+## 2026-11-14 — B1 documentation correction
+
+- User authorized fixing the documentation blocker. Corrected current implementation
+  status in systura/INDEX.md and systura/systura-cli/INDEX.md; linked the bounded
+  review evidence and labelled adoption counts/tooling observations as historical.
+- Marked B1 resolved in acceptance records, checklist, orchestration and working state.
+  Human acceptance is still pending. Optional review findings remain unchanged.
+  No proposition, pin, protocol, production code or test was changed.
+- Targeted checks: all 54 local links in the two indexes resolve; identified stale
+  statements are absent; acceptance-pending wording remains. Working validate and
+  relationship check both exited 0. `git diff --check` passed. No full-suite rerun
+  or general re-review was needed for this documentation-only correction.

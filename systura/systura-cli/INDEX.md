@@ -10,8 +10,10 @@ implementation model. No task records are moved, superseded, or silently realloc
 This model contains candidate high-level goals and a small first refinement set. It does not select
 an executable layout, command spelling, storage architecture, library, or test framework.
 Implementation observations are sources of possible needs, not automatic requirements.
-The protocol's material-revision/pinned-link rules constrain intended behavior; current
-tools do not yet implement them. No satisfaction, approval, or performance claim is made.
+The protocol's material-revision/pinned-link rules constrain intended behavior.
+Task-012 Python tools implement material revisions and pinned links; human acceptance
+is pending. Implementation does not establish requirement satisfaction, approval,
+or measured performance.
 
 ## Big-picture goals
 
@@ -46,12 +48,17 @@ decisions, task reallocations, or review pins are introduced.
 
 ## Evidence and next refinement
 
-[Tooling observations](tooling-observations.md) distinguish inspected commands/source,
-failed whole-repository validation, and successful isolated structural generation.
+[Historical tooling observations](tooling-observations.md), recorded at `e0cc082`
+before task-012 implementation, distinguish inspected commands/source, failed
+whole-repository validation, and successful isolated structural generation.
 The current CLI cannot generate requirement meaning; these obligations were authored
 from the user intent and inspection. Existing maintenance tooling derives their indexes.
 
 [Task-012 allocation](../../munera/open/012-systura-material-revision-tooling/product-allocation.md)
 now maps CLI-R8–CLI-R15 to task obligations, including discovery, graph export and
 Refines validation. It does not replace product requirements or claim satisfaction.
-Review these boundaries before further elaboration; implementation remains pending.
+Task-012 implementation and the bounded docs, test-shaper and code-shaper reviews
+are complete; human acceptance remains pending. See the
+[review results](../../munera/open/012-systura-material-revision-tooling/acceptance-review-results.md)
+for evidence, resolved blockers and remaining non-blocking concerns.
+Review the product/task boundaries before further elaboration.

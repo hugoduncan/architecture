@@ -4,13 +4,13 @@
 
 Task 012 implementation and R1–R33 follow-ups are complete; human acceptance is
 pending. The user directed a bounded finish after repeated reviews failed to
-converge. All three requested reviews are complete. Docs found one R25 blocker: stale
-model-index implementation status. Test/code-shaper findings are non-blocking.
+converge. All three requested reviews are complete. The sole R25 documentation blocker is resolved: model indexes now distinguish
+implemented tooling from pending human acceptance. Other findings are non-blocking.
 See [review results](../munera/open/012-systura-material-revision-tooling/acceptance-review-results.md). Do not start automatic fixes or general re-review.
 [Acceptance review](../munera/open/012-systura-material-revision-tooling/acceptance-review.md)
 owns the baseline and stopping rule. Existing requirements are not waived.
 New parent full-suite run: 257 passed in 259.509 s. No production code or tests
-changed. The bounded documentation remedy awaits authorization.
+changed. The user authorized the documentation remedy; human acceptance is next.
 Execution history and evidence stay in the task, not this bootloader.
 
 - Operational rules: [systura.md](../systura.md).

@@ -1255,6 +1255,9 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
 - [x] Run one test-shaper review for test clarity, signal, robustness and economy.
 - [x] Run one code-shaper review for simplicity, consistency and robustness.
 - [x] Consolidate blockers, non-blocking findings and known limits for human acceptance.
-      [Results](acceptance-review-results.md): one docs blocker; code/test findings
-      are non-blocking. Full suite: 257 passed. No fixes or re-review started.
+      [Results](acceptance-review-results.md): B1 documentation blocker resolved;
+      other findings are non-blocking. Recorded full suite: 257 passed.
+- [x] Correct B1 model-index status after explicit user authorization.
+      Both indexes distinguish implemented tooling from pending human acceptance
+      and historical observations from current status. No runtime changes.
 - [ ] Obtain human acceptance before closure and removal of acceptance-pending wording.

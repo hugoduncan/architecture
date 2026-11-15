@@ -13,7 +13,8 @@ are not evidence of completeness: 33 implementation and 19 test reviews have
 already occurred, including passes that produced no new work.
 
 Review results: [completed three-pass review and handoff](acceptance-review-results.md).
-One documentation blocker remains; all requested review passes are complete.
+All requested review passes are complete. The sole documentation blocker, B1,
+is resolved; human acceptance remains pending.
 
 ## Review scope
 
