@@ -12,15 +12,19 @@ The CLI's internal preview/apply safety mechanism remains available. It does not
 require a viewer diff display or a second user confirmation. CLI and protocol
 requirements are not changed by this viewer-scope revision.
 
+Selected delivery: [VIEW-D1 — Use Browser-based Local Delivery](../decisions/VIEW-D1-use-browser-based-local-delivery.md)
+places presentation in a browser and public CLI invocation in a service on the same
+machine. Runtime assets stay local; hosted operation is outside scope.
+
 Unknown decisions, to resolve before implementation:
 
-- Local delivery and connection: desktop application, browser with local service,
-  or another local arrangement; imported-snapshot support beyond read-only inspection.
+- Browser/service frameworks, local connection protocol, packaging, startup and shutdown;
+  whether to offer imported snapshots as an additional read-only mode.
 - Coherent capture across graph, status, definitions, and history. Existing separate
   command results do not by themselves establish one shared working snapshot.
-- Local write boundary and repository selection; if a local web service is used,
-  protection against write requests from unrelated websites. No separate user or
-  role design is required.
+- Local write-boundary implementation and repository selection, including protection
+  against write requests from unrelated websites. This protection is required by the
+  selected browser/service delivery. No separate user or role design is required.
 - How unresolved/adverse review prose is authored and saved without becoming a second
   authoritative review ledger; read access must preserve existing prose regardless.
 - Comparison layout and exact historical-occurrence selection when a revision has
@@ -29,5 +33,5 @@ Unknown decisions, to resolve before implementation:
 - Supported browsers/devices, representative model sizes, latency targets, and user
   evaluation conditions. No performance or usability threshold is claimed yet.
 
-A decisions/qualities set and implementation plan can follow requirement review.
-No Munera implementation task or runtime change is included in this proposal.
+Further decisions, qualities, and an implementation plan can follow. VIEW-D1 selects
+delivery only; no Munera implementation task or runtime change is included.

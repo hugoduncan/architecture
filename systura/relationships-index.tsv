@@ -272,6 +272,9 @@ R8	related-to	R7
 R9	affects	Q2
 R9	related-to	R6
 R9	related-to	R7
+VIEW-D1	related-to	VIEW-R13
+VIEW-D1	related-to	VIEW-R16
+VIEW-D1	related-to	VIEW-R20
 VIEW-R10	refines	VIEW-R1
 VIEW-R11	refines	VIEW-R1
 VIEW-R12	refines	VIEW-R1

@@ -26,3 +26,4 @@ D9	systura	Keep Protocol and Development Description Independent	systura/systura
 KAOS-D1	kaos-skill	Use Explicit Goal Groups and Single-agent Leaves	systura/kaos-skill/decisions/KAOS-D1-use-explicit-goal-groups-and-single-agent-leaves.md
 KAOS-D2	kaos-skill	Keep Unresolved Models Explicitly Draft	systura/kaos-skill/decisions/KAOS-D2-keep-unresolved-models-explicitly-draft.md
 KAOS-D3	kaos-skill	Preserve KAOS Semantics Beside Systura Records	systura/kaos-skill/decisions/KAOS-D3-preserve-kaos-semantics-beside-systura-records.md
+VIEW-D1	systura-viewer	Use Browser-based Local Delivery	systura/systura-viewer/decisions/VIEW-D1-use-browser-based-local-delivery.md

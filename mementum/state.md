@@ -33,6 +33,25 @@ Indexes were regenerated through preview/apply. Working validation and relations
 check passed at addition: 109 nodes, 286 edges, 46 existing incomplete pins.
 CLI-R16 is committed in `251ece6`.
 
+### Systura viewer — browser delivery selected
+
+The user selected browser-based delivery. New
+[VIEW-D1](../systura/systura-viewer/decisions/VIEW-D1-use-browser-based-local-delivery.md)
+at revision 1 records a browser UI connected to a service on the same machine for
+public CLI operations. Assets and repository content stay local. The service must
+reject writes from unrelated websites; no login or roles are added. Frameworks,
+connection protocol, service lifecycle, request protection, and evidence coherence
+remain open. The viewer index and integration questions now reflect this choice.
+No requirement revisions or pins changed; three Related to links make no reviewed
+basis or satisfaction claim. No runtime implementation. The user authorized committing
+this delivery decision and its supporting index and documentation changes.
+
+Initialization used CLI preview/apply. Working validation and relationship check
+pass: 117 nodes, 297 edges, 46 existing incomplete pins. All 54 viewer links resolve,
+viewer documents remain below 1,000 words, and `git diff --check` passes. The init
+command requires a draft without a revision marker; it adds revision 1 and indexes
+when applied. Earlier delivery-open statements below are historical.
+
 ### Systura viewer — expanded operating context
 
 The user accepted the context-guide proposals, including offline local operation.

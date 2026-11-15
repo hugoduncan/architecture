@@ -6,7 +6,8 @@ Proposed requirements for `systura-viewer`: explore a Systura model, its links, 
 its consistency findings; explicitly reconcile an outdated reviewable link when
 no source change is needed. The user requested this model and use of the
 [semantic-UI skill](../../.psi/skills/semantic-ui/SKILL.md) to propose requirements.
-No viewer implementation, approved design, satisfaction, or measured benefit is claimed.
+Browser-based local delivery is selected in VIEW-D1 below. No viewer implementation,
+complete approved design, satisfaction, or measured benefit is claimed.
 
 This is separate from the [CLI product model](../systura-cli/INDEX.md), task-012
 implementation model, and EventStorming viewer. In particular, the EventStorming
@@ -29,6 +30,12 @@ defines the operating context: the CLI provides the graph through its public
 machine-readable output; the viewer presents and navigates it. The viewer does not
 reconstruct the authoritative graph from repository files. Local transport remains
 undecided; graph output alone is not complete review evidence.
+
+## Architecture decisions
+
+- [VIEW-D1 — Use Browser-based Local Delivery](decisions/VIEW-D1-use-browser-based-local-delivery.md)
+  — browser UI connected to a service on the same machine; local assets and public
+  CLI operations, without a hosted service. Frameworks and connection protocol remain open.
 
 ## Product maturity
 
@@ -67,11 +74,8 @@ refines VIEW-R7's publication obligation. VIEW-R14 relates to VIEW-R1, and VIEW-
 relates to CLI-R15. These are partial contributions, not proof of complete coverage,
 AND/OR grouping, or satisfaction. No reviewed dependency pins are implied.
 
-VIEW-R1 is at revision 3: fitting the editor and terminal workflow adds an explicit
-obligation. VIEW-R8 and VIEW-R13 remain at revision 2. VIEW-R16–R20 start at revision 1.
-VIEW-R5 and VIEW-R7 retain revision 1: the added human-context rationale clarifies the
-existing developer-judgment boundary without changing their obligations or checks.
-Existing outgoing relationships remain appropriate; no pins are advanced.
+VIEW-R1 is at revision 3; VIEW-R8 and VIEW-R13 are at revision 2. Other viewer
+requirements are at revision 1. The delivery decision changes no requirement or pin.
 
 ## Additional operating context
 
