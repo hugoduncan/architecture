@@ -18,6 +18,13 @@ including outstanding freshness, exits **0**; every tool-produced error exits **
 `--help` prints usage. No command stages or commits. Only the explicit apply commands
 below write files.
 
+The Python tools accept positive decimal revisions with no leading zeroes and
+at most 100 digits. This implementation limit applies to markers, relationship
+pins, selectors, CLI revision options, saved requests and conflict entries.
+It keeps decimal conversion and JSON output independent of Python's configurable
+conversion limit. Larger values return structured errors without changing the
+value or repository. Allocation beyond the limit fails before publication.
+
 ## Read revisions and history
 
 ```sh

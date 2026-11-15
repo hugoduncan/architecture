@@ -130,9 +130,10 @@ def arguments(argv):
 
 
 def positive(value):
-    if catalog.POSITIVE.fullmatch(value) is None:
-        raise cli.Usage(f"{value!r}: expected a positive decimal revision without leading zeroes")
-    return int(value)
+    try:
+        return catalog.parse_revision(value)
+    except ValueError as error:
+        raise cli.Usage(str(error)) from None
 
 
 # ---------------------------------------------------------------- commands

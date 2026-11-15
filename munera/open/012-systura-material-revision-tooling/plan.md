@@ -76,3 +76,14 @@ repairs. Reject unsupported navigation in moved definitions. Remove supported
 links from these checks by source span so identical unsupported text remains
 visible. Verify incoming and moved-definition cases through real-Git preview and
 apply revalidation; preserve plain links and fenced/inline-code examples.
+
+## R27 decimal boundary
+
+Use one canonical decimal parser with an explicit 100-digit implementation limit
+for markers, pins and selectors, including CLI revision options. Validate integer
+revision fields in saved requests and conflict files against the same range.
+This is below Python's minimum configurable decimal conversion limit (640 digits),
+so accepted values and the next allocation can be formatted safely. Reject an
+out-of-range allocation during proposal catalog validation, before publication.
+Verify rejection and maximum-value JSON round trips in real-Git subprocesses with
+Python's conversion limit set to 640; do not change the protocol's integer model.

@@ -1043,7 +1043,7 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
 
 ## R27 — Twenty-seventh implementation review follow-ups
 
-- [ ] Handle decimal conversion limits consistently at the revision input
+- [x] Handle decimal conversion limits consistently at the revision input
       boundary. At `69f53de` on Python 3.14.6, a working definition with
       `Revision: ` followed by 4,301 nines makes `systura_review.py validate
       --state working` exit 1 with an uncaught `ValueError` and no JSON.
@@ -1063,3 +1063,9 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
       decimal conversion limit. All three reproductions preserved files/index.
       Baseline: `python3 -m unittest discover -s tests -p
       'test_systura_*.py'` — 243 passed in 205.043 s, exit 0.
+
+      R27 verification: 245 Systura tests passed (208.050 s). Real-Git
+      subprocesses reject 101- and 4,301-digit markers, pins, selectors and CLI
+      options with exit 2, no partial result, unchanged files/index and no
+      journal. Maximum supported values round-trip through graph/resolve JSON
+      at Python's 640-digit conversion limit; allocation overflow is rejected.

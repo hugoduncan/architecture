@@ -246,7 +246,10 @@ def parse_reference(reference):
     ident, separator, number = reference.rpartition("@")
     if not separator or not ident or catalog.POSITIVE.fullmatch(number) is None:
         raise CatalogError("usage", f"{reference!r}: expected ID@N with positive decimal N")
-    return ident, int(number)
+    try:
+        return ident, catalog.parse_revision(number)
+    except ValueError as error:
+        raise CatalogError("usage", str(error), id=ident) from None
 
 
 def resolve(history, ident, revision, commit=None, content=False, current_ids=()):

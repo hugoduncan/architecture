@@ -32,6 +32,9 @@ FENCE = re.compile(r"^ {0,3}(`{3,}|~{3,})")
 MARKER = re.compile(r"Revision: ([1-9][0-9]*)")
 MARKER_LIKE = re.compile(r"^\s*revision\s*:", re.IGNORECASE)
 POSITIVE = re.compile(r"[1-9][0-9]*")
+# Keep decimal parsing and JSON output below Python's minimum configurable limit.
+MAX_REVISION_DIGITS = 100
+MAX_REVISION = 10 ** MAX_REVISION_DIGITS - 1
 ID = re.compile(r"[^\s\[\]]+")
 UNSAFE_PATH = set(" ()?#\t\n\\")
 
@@ -46,6 +49,13 @@ class CatalogError(ValueError):
 
     def diagnostic(self):
         return diagnostic(self.code, "error", str(self), **self.detail)
+
+
+def parse_revision(value):
+    """Parse the supported canonical decimal range without interpreter-dependent limits."""
+    if len(value) > MAX_REVISION_DIGITS or POSITIVE.fullmatch(value) is None:
+        raise ValueError(f"expected a positive decimal revision of at most {MAX_REVISION_DIGITS} digits without leading zeroes")
+    return int(value)
 
 
 def diagnostic(code, severity, message, **fields):
@@ -185,7 +195,11 @@ def revision_marker(lines, path, ident, required=True):
             return None
         raise CatalogError("invalid-catalog", f"{path}: missing revision marker below heading",
                            id=ident, location=path, line=2)
-    return int(lines[canonical].split(":", 1)[1])
+    try:
+        return parse_revision(lines[canonical].split(":", 1)[1].strip())
+    except ValueError as error:
+        raise CatalogError("invalid-catalog", f"{path}:{canonical + 1}: {error}",
+                           id=ident, location=path, line=canonical + 1) from None
 
 
 def fence_state(fence, line):
@@ -301,9 +315,10 @@ def resolve_target(token, kind, records):
     if "@" in token:
         logical, suffix = token.rsplit("@", 1)
         if kind in REVIEWABLE and not (token in records and logical not in records):
-            if POSITIVE.fullmatch(suffix) is None:
+            try:
+                return logical, parse_revision(suffix)
+            except ValueError:
                 return logical, "malformed"
-            return logical, int(suffix)
         if token not in records and logical in records:
             return logical, "unreviewable"
     return token, None
@@ -323,7 +338,7 @@ def load_edges(records):
             target_id, pin = resolve_target(token, kind, records)
             where.update(kind=kind, target=target_id)
             if pin == "malformed":
-                raise CatalogError("invalid-catalog", f"{here}: malformed pin {token!r}", **where)
+                raise CatalogError("invalid-catalog", f"{here}: malformed pin {token!r}; revision must be positive canonical decimal of at most {MAX_REVISION_DIGITS} digits", **where)
             if pin == "unreviewable":
                 raise CatalogError("invalid-catalog", f"{here}: {kind} does not permit a pin", **where)
             target = records.get(target_id)

@@ -41,8 +41,8 @@ def validate(document, path):
         ident, revision, note = entry["id"], entry["revision"], entry["note"]
         if not isinstance(ident, str) or catalog.ID.fullmatch(ident) is None:
             raise invalid(path, f"{where}: invalid logical ID {ident!r}")
-        if type(revision) is not int or revision < 1:
-            raise invalid(path, f"{where}: revision must be a positive integer")
+        if type(revision) is not int or not 0 < revision <= catalog.MAX_REVISION:
+            raise invalid(path, f"{where}: revision must be a positive integer of at most {catalog.MAX_REVISION_DIGITS} digits")
         if not isinstance(note, str) or not note.strip():
             raise invalid(path, f"{where}: note must be a nonempty string")
     return entries

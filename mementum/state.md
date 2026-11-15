@@ -2,10 +2,11 @@
 
 ## Systura
 
-Task 012 review 27 added one unchecked R27 follow-up for unhandled decimal
-conversion limits in revision markers, pins and resolve selectors. Real-Git
-reproductions exit 1 without JSON; files/index remain unchanged. Baseline suite:
-243 passed. See task steps.md for evidence and the required correction.
+Task 012 R27 is complete. Revision inputs use an explicit 100-digit limit
+across markers, pins, selectors, CLI options, saved requests and conflict entries.
+Real-Git subprocess tests verify structured rejection, nonmutation, maximum-value
+JSON output and allocation overflow at Python's minimum conversion limit.
+Full Systura suite: 245 passed. Human acceptance remains pending.
 
 Task 012 R26 is complete. Reindex enforces new-revision and retained-ID checks
 for IDs absent from HEAD even when working index rows exist. Real-Git preview
