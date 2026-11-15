@@ -9,6 +9,7 @@ except ImportError:
     from systura_catalog import fence_state
 
 INLINE = re.compile(r'(?<!!)\[([^\[\]\n]+)\]\(([^\s()<>]+)\)')
+HTML = re.compile(r'''<!--.*?-->|<[/!?A-Za-z](?:[^>"']|"[^"]*"|'[^']*')*>''', re.S)
 REFERENCE = re.compile(r'^ {0,3}\[[^\]]+\]:\s*\S+', re.M)
 
 
@@ -41,20 +42,39 @@ def code_pieces(text):
     return pieces
 
 
+def unsupported_containers(text):
+    """Locate HTML and nested labels before any inner link can be consumed."""
+    spans = [match.span() for match in HTML.finditer(text)]
+    stack = []
+    for index, char in enumerate(text):
+        if char == '[':
+            stack.append(index)
+        elif char == ']' and stack:
+            start = stack.pop()
+            if '[' in text[start + 1:index]:
+                spans.append((start, index + 1))
+    return spans
+
+
 def prose(text, source, destination, moves, titles):
     pieces = code_pieces(text)
     for number in range(0, len(pieces), 2):
         piece = pieces[number]
         if source != destination and (REFERENCE.search(piece) or '<a ' in piece or '<img ' in piece or '![' in piece):
             raise ValueError(f'{source}: unsupported navigation in moved definition')
+        containers = unsupported_containers(piece)
+        if source != destination and containers:
+            raise ValueError(f'{source}: unsupported navigation in moved definition')
         seen = []
         def transform(match):
+            if any(start <= match.start() < end for start, end in containers):
+                return match.group(0)
             label, link = match.groups()
             if re.fullmatch(r'[^\s]+@[0-9a-fA-F]+', label):
-                seen.append(match.group(0))
+                seen.append(match.span())
                 return match.group(0)
             target = relative_target(source, link)
-            seen.append(match.group(0))
+            seen.append(match.span())
             if target is None:
                 return match.group(0)
             path, fragment = target
@@ -70,9 +90,9 @@ def prose(text, source, destination, moves, titles):
             return f'[{label}]({link})'
         changed = INLINE.sub(transform, piece)
         remainder = piece
-        for match in seen:
-            remainder = remainder.replace(match, '', 1)
-        for old in moves:
+        for start, end in reversed(seen):
+            remainder = remainder[:start] + remainder[end:]
+        for old in moves.keys() | titles.keys():
             old_link = posixpath.relpath(old, posixpath.dirname(source))
             if old_link in remainder:
                 raise ValueError(f'{source}: affected path outside supported inline link: {old_link}')

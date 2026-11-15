@@ -153,6 +153,38 @@ class ChangeLifecycleTests(MaintenanceFixture):
         self.assertEqual('[Custom label](systura/example/requirements/A-renamed.md)\n', notes.read_text())
 
 
+    def test_embedded_links_in_unsupported_containers_are_rejected(self):
+        args = ('change', 'A', '--path',
+                'systura/example/requirements/A-renamed.md', '--non-material')
+        containers = {
+            'html-attribute': '<a title="[A]({path})">example</a>',
+            'image-label': '![alt [A]({path})](image.png)',
+            'link-label': '[outer [A]({path})](other.md)',
+        }
+        for location in ('incoming', 'moved-definition'):
+            for name, template in containers.items():
+                with self.subTest(location=location, container=name):
+                    self.git('reset', '--hard', 'HEAD')
+                    notes = self.root / 'notes.md'
+                    notes.write_text('Navigation notes.\n')
+                    self.commit_records()
+                    response, saved = self.preview(*args)
+                    if location == 'incoming':
+                        document = notes
+                        target = self.path('A')
+                    else:
+                        document = self.root / self.path('A')
+                        target = 'U-record.md'
+                    document.write_text(document.read_text() + '\n' +
+                                        template.format(path=target) + '\n')
+                    self.assert_rejected(args, 'invalid-maintenance',
+                                         'unsupported|outside supported')
+                    self.assert_rejected(
+                        (*args, '--apply', '--preview', str(saved),
+                         '--token', response['token']),
+                        'invalid-maintenance', 'unsupported|outside supported')
+
+
     def test_reference_style_affected_links_fail(self):
         (self.root / 'notes.md').write_text('[named]: systura/example/requirements/A-record.md\n')
         self.commit_records()

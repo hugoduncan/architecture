@@ -1147,3 +1147,9 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
 ## 2026-11-14 — Implementation review 25
 
 - Added 1 step to be addressed.
+
+- R25: addressed 1 review step. Detect HTML and nested-label containers before
+  consuming inline links; remove supported matches by source span, not text.
+  Real-Git preview/apply revalidation rejects incoming and moved-definition
+  cases without file/index changes or journals. Code examples remain literal.
+  Full Systura suite: 240 passed (206.774 s); `git diff --check` clean.

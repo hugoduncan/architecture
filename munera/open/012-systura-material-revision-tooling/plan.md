@@ -67,3 +67,12 @@ task open for human acceptance; neither execution nor review authorizes task clo
 - No compatibility, general migration, viewer/filtering/subscription/writeback, automatic
   replacement identities, live relationship approval, or protocol changes. Return for
   explicit reconciliation if implementation requires a different governing choice.
+
+## R25 navigation boundary
+
+Detect HTML and nested-label containers before consuming embedded inline links.
+Leave unsupported spans available for affected-path checks, including title-only
+repairs. Reject unsupported navigation in moved definitions. Remove supported
+links from these checks by source span so identical unsupported text remains
+visible. Verify incoming and moved-definition cases through real-Git preview and
+apply revalidation; preserve plain links and fenced/inline-code examples.

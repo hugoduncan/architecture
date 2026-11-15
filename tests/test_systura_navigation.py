@@ -16,6 +16,28 @@ class NavigationTests(unittest.TestCase):
         self.assertTrue(changed.endswith('A@abcdef\n'))
 
 
+    def test_container_examples_in_code_and_unaffected_html_are_preserved(self):
+        examples = ('<a title="[A](A.md)">example</a>',
+                    '![alt [A](A.md)](image.png)',
+                    '[outer [A](A.md)](other.md)')
+        for example in examples:
+            with self.subTest(example=example):
+                text = f'`{example}`\n\n```markdown\n{example}\n```\n[A](A.md)\n'
+                self.assertEqual(text.replace('\n[A](A.md)', '\n[A](new.md)'),
+                                 rewrite(text, 'docs/B.md', 'docs/B.md',
+                                         {'docs/A.md': 'docs/new.md'}, {}))
+        text = '<a title="[Other](other.md)">example</a> [A](A.md)\n'
+        self.assertEqual(text.replace('[A](A.md)', '[A](new.md)'),
+                         rewrite(text, 'docs/B.md', 'docs/B.md',
+                                 {'docs/A.md': 'docs/new.md'}, {}))
+
+
+    def test_title_repair_rejects_affected_unsupported_container(self):
+        with self.assertRaisesRegex(ValueError, 'outside supported'):
+            rewrite('<span title="[A — Old](A.md)">example</span> [A — Old](A.md)',
+                    'docs/B.md', 'docs/B.md', {}, {'docs/A.md': ('A', 'New')})
+
+
     def test_version_pinned_markdown_citation_is_not_retargeted(self):
         text = '[A@abcdef](A-record.md)\n[A](A-record.md)\n'
         actual = rewrite(text, 'docs/B.md', 'docs/B.md',

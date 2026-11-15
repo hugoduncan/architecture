@@ -991,7 +991,7 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
 
 ## R25 — Twenty-fifth implementation review follow-ups
 
-- [ ] Reject affected unsupported Markdown containers before rewriting their
+- [x] Reject affected unsupported Markdown containers before rewriting their
       embedded inline-link text. `scripts/systura_navigation.py:prose` applies
       `INLINE.sub` inside HTML attributes and nested image/link labels, then
       removes those matches from the remainder used to detect unsupported syntax.
