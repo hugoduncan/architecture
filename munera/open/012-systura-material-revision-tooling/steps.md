@@ -715,3 +715,20 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
       only the exception type. Move it into `GrammarTests` (or rename the class) and assert `invalid-catalog`
       plus the specific reason for each leg: unindexed → `unindexed definitions`, indexed →
       `missing revision marker`.
+
+## R14 — Fourteenth implementation review follow-ups
+
+- [ ] Validate the complete saved request before authoring dispatch. `systura_publish.load_preview`
+      checks only outer key sets; `systura_review.author` passes saved `arguments` directly to the
+      proposal function. Reproduction: save a valid pin preview, replace its operation arguments
+      with `{}`, recompute the documented token, then run `apply-pin`. It exits 1 with
+      `KeyError: 'source'` and no JSON, instead of the R24 / plan/publication.md malformed-input
+      refusal. Validate operation-specific keys, value types, required affirmations/classifications,
+      and nested request fields; reject missing/unknown/invalid fields with a structured exit-2
+      error before dispatch. Add subprocess cases for malformed pin/revision/init requests with
+      valid recomputed tokens, asserting no file/index changes or journal creation.
+- [ ] Align maintenance lifecycle result scopes with plan/results.md. `systura_maintain.OPERATION_SCOPE`
+      maps both `retire` and `restore` to `lifecycle`; a real-Git `retire R1` preview returns that
+      value, but the frozen schema requires the base operation (`retire` or `restore`) for both
+      preview and apply. Correct the mapping and add literal scope assertions for both operations
+      through token-CLI preview/apply.
