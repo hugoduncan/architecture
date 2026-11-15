@@ -774,3 +774,33 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
       retain support for valid non-commit refs. Basis: R20/R22, D26/D28 and
       plan/publication.md (missing objects fail). Existing missing-object coverage
       deletes a historical blob and tests only read-side history.
+
+## R17 — Seventeenth implementation review follow-ups
+
+- [ ] Reject unavailable retained Systura trees instead of treating them as absent
+      models. `systura_history.systura_trees` maps every batch-check result other
+      than `<oid> tree` to `None`. At `0ddc2db`, a real-Git fixture with R1@1 on
+      main and R1@2 on an independent retained orphan branch reproduces this:
+      return to main and delete the loose object for `<side>:systura`.
+      `history R1` succeeds but omits revision 2; `preview-revision R1 --material
+      --reason continuing-requirement` reports retained allocations `[1]`, and
+      its saved `apply-revision` succeeds with `Revision: 2`. Distinguish a
+      genuinely absent `systura` entry from a missing/corrupt tree object; fail
+      with `history-unavailable` when the catalog cannot be read. Add real-Git
+      read/preview/apply regressions for missing/corrupt retained trees, including
+      an independent adoption root, with no file/index changes or journal on
+      refusal. Preserve valid pre-model history. Basis: R20/R22, D26 and
+      plan/history.md. R16 covers missing commit/tag roots, not this subtree case.
+- [ ] Bind read capture to raw retained ref object IDs, not only peeled commit
+      roots. `systura_capture.fingerprint` uses `history.retained_roots`, which
+      drops tag object identity and non-commit refs; read-side `history.load`
+      also enumerates refs again rather than using captured IDs. Real-Git
+      boundary reproduction at `0ddc2db`: create annotated tag `kept`, call
+      `read_capture`, replace `kept` with a new annotated tag message at the same
+      commit, then call `recheck`. The tag OID changes but recheck succeeds.
+      Capture and compare all non-replace `{name, oid}` refs, and enumerate
+      history from those captured objects using the shared writer-side pattern.
+      Add boundary regressions for same-commit tag replacement and valid
+      non-commit ref changes; require `capture-race` without writes. Basis:
+      plan/history.md retention and plan/snapshots.md steps 1/5/6. Existing
+      read-race tests cover branch creation, not these ref changes.

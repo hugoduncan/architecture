@@ -1051,3 +1051,7 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
   `python3 -m unittest tests.test_systura_revision`: 15 passed, 9.071s, exit 0;
   `python3 -m unittest discover -s tests -p 'test_systura_*.py'`: 223 passed,
   97.896s, exit 0. Human acceptance remains pending.
+
+## 2026-11-14 — Implementation review 17
+
+- Added 2 steps to be addressed.
