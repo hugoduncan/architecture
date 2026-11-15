@@ -1100,7 +1100,7 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
 
 ## R29 — Twenty-ninth implementation review follow-ups
 
-- [ ] Reject unsupported encoded/query destinations without falling back to
+- [x] Reject unsupported encoded/query destinations without falling back to
       literal affected-path matching. In `scripts/systura_navigation.py:prose`,
       `relative_target` rejects `%` and `?`, but the exception handler suppresses
       rejection unless the canonical relative path occurs literally in the token.

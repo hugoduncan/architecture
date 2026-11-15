@@ -1188,3 +1188,9 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
 ## 2026-11-14 — Implementation review 29
 
 - Added 1 step to be addressed.
+
+- R29: addressed 1 review step. Removed the literal-path fallback for unsupported
+  local encoded/query destinations. All 24 real-Git operation/syntax cases first
+  reproduced acceptance, then passed preview/apply rejection with source attribution,
+  unchanged files/index and no journal. External URLs/code remain preserved.
+  Full Systura suite: 249 passed in 229.845 s; `git diff --check` clean.

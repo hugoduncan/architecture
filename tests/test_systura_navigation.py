@@ -51,6 +51,21 @@ class NavigationTests(unittest.TestCase):
                     {}, {'docs/A.md': ('A', 'New')})
 
 
+    def test_encoded_query_external_urls_and_code_are_preserved(self):
+        for path in ('%41.md', './A.md?view=1'):
+            with self.subTest(path=path):
+                examples = (f'![A]({path})\n[a]: {path}\n'
+                            f'<a href="{path}">A</a>')
+                text = (f'`{examples}`\n\n```markdown\n{examples}\n```\n'
+                        f'![A](https://example.org/{path})\n'
+                        f'[remote]: https://example.org/{path}\n'
+                        f'<a href="//example.org/{path}">A</a>\n'
+                        '[A](A.md)\n')
+                self.assertEqual(text.replace('[A](A.md)', '[A](new.md)'),
+                                 rewrite(text, 'docs/B.md', 'docs/B.md',
+                                         {'docs/A.md': 'docs/new.md'}, {}))
+
+
     def test_title_repair_rejects_affected_unsupported_container(self):
         with self.assertRaisesRegex(ValueError, 'outside supported'):
             rewrite('<span title="[A — Old](A.md)">example</span> [A — Old](A.md)',

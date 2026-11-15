@@ -95,3 +95,11 @@ local paths with the same dot-segment normalization as supported links, then
 compare them with affected move/title paths. Preserve external URLs and code
 examples. Do not interpret or rewrite unsupported Markdown containers. Verify
 change, retire, restore and prepared reindex through preview and apply revalidation.
+
+## R29 unsupported local destinations
+
+Propagate rejection of unsupported local query/encoded destination tokens instead
+of falling back to literal affected-path matching. Do not decode or rewrite them.
+Keep external URLs and code examples excluded. Verify image, reference and HTML
+forms through change, retire, restore and reindex preview/apply revalidation,
+including source attribution, unchanged files/index and absence of journals.

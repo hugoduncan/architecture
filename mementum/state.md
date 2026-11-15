@@ -2,9 +2,11 @@
 
 ## Systura
 
-Task 012 review R29 found an unsupported encoded/query navigation rejection gap.
-One unchecked follow-up is in steps.md; real-Git preview/apply reproductions
-move the definition while leaving affected image links unchanged.
+Task 012 R29 is complete. Unsupported local encoded/query destination tokens
+now fail without a literal-path fallback. Real-Git image/reference/HTML cases
+cover change, retire, restore and reindex preview/apply revalidation, with no
+mutation or journals. External URLs and code examples remain preserved.
+Full Systura suite: 249 passed. Human acceptance remains pending.
 
 Task 012 R28 is complete. Unsupported navigation destinations are checked by
 resolved local path, including equivalent dot segments. Real-Git preview/apply

@@ -96,15 +96,9 @@ def prose(text, source, destination, moves, titles):
             remainder = remainder[:start] + remainder[end:]
         affected = moves.keys() | titles.keys()
         for token in DESTINATION_TOKEN.findall(remainder):
-            # Resolve dot segments by the same rule as supported links. Query and
-            # encoded spellings remain unsupported; retain the literal-path guard.
-            try:
-                target = relative_target(source, token)
-            except ValueError:
-                target = None
-                if any(posixpath.relpath(old, posixpath.dirname(source)) in token
-                       for old in affected):
-                    raise ValueError(f'{source}: affected path outside supported inline link: {token}')
+            # Use the same rejection boundary as supported inline links. Do not
+            # suppress unsupported local encodings or queries based on spelling.
+            target = relative_target(source, token)
             if target is not None and target[0] in affected:
                 raise ValueError(f'{source}: affected path outside supported inline link: {token}')
         if source != destination and re.search(r'\]\([^)]*\)', remainder):
