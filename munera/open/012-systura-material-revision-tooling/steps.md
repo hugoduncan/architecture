@@ -937,3 +937,24 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
       real-Git 1,101-node chain exports all nodes/edges, and its closing edge
       returns an attributed cycle error without partial output. Both preserve
       files/index. Full Systura suite: 234 passed (159.540 s).
+
+## R23 — Twenty-third implementation review follow-ups
+
+- [ ] Attribute Refines cycle errors to an edge in the reported cycle.
+      `scripts/systura_catalog.py:366` selects `parents[node][0]`, which need
+      not be the edge followed into the cycle when a requirement has multiple
+      parents. At `d169067`, commit three numbered requirements with authored
+      edges in this order: `R1 -> R0`, `R1 -> R2`, `R2 -> R1`. Both `validate`
+      and `graph` return exit 2 and message `Refines cycle: R1 -> R2 -> R1`,
+      but their error detail and diagnostic identify `R1 -> R0`, line 9 of
+      `systura/ex/requirements/R1-record.md`. That edge is acyclic; editing it
+      cannot remove the reported cycle. Use the detected closing edge or retain
+      traversal-edge provenance so source, target, location and line identify
+      an actual cycle edge. Add a real-Git CLI regression with an acyclic first
+      parent followed by a cyclic parent; check consistent message/diagnostic
+      attribution, no partial graph, and unchanged files/index. Preserve the
+      iterative deep-chain validation. Basis: R19/R24, D25 edge source locations
+      and plan/results.md attributed diagnostics. Existing R22 tests give each
+      node one parent and do not cover this case. Reproduction preserved files
+      and index. Baseline: `python3 -m unittest discover -s tests -p
+      'test_systura_*.py'` — 234 passed in 158.434 s, exit 0.
