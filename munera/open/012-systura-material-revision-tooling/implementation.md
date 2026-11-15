@@ -1172,3 +1172,7 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
   admission covers text and integer inputs; documented the implementation limit.
   Maximum-value serialization and allocation-overflow checks pass. Full Systura
   suite: 245 passed in 208.050 s; `git diff --check` clean.
+
+## 2026-11-14 — Implementation review 28
+
+- Added 1 step to be addressed.

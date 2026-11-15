@@ -1069,3 +1069,31 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
       options with exit 2, no partial result, unchanged files/index and no
       journal. Maximum supported values round-trip through graph/resolve JSON
       at Python's 640-digit conversion limit; allocation overflow is rejected.
+
+## R28 — Twenty-eighth implementation review follow-ups
+
+- [ ] Reject affected unsupported navigation with equivalent relative path
+      spellings. `scripts/systura_navigation.py:prose` checks the unsupported
+      remainder only for the literal `posixpath.relpath` spelling of each old
+      path. At `4d9d6a2`, commit numbered A and tracked `notes.md` containing
+      `![A](systura/ex/requirements/./A-record.md)`. Run
+      `systura_maintain.py change A --path
+      systura/ex/requirements/A-renamed.md --non-material`, then apply its saved
+      preview/token. Both exit 0. Apply removes the old definition, but leaves
+      the image link unchanged and broken. Preview preserves files/index.
+      Separate real-Git previews also incorrectly accept
+      `[a]: systura/ex/requirements/../requirements/A-record.md` and
+      `<a href="systura/ex/requirements/./A-record.md">A</a>`.
+      Detect affected unsupported destinations by their resolved local path,
+      not only a canonical substring; reject rather than silently skip them.
+      Keep the bounded Markdown scope and preserve external links/code examples.
+      Add real-Git subprocess tests for image, reference-style and HTML links
+      with dot segments, including preview and apply revalidation, with
+      `invalid-maintenance` exit 2, unchanged files/index and no journal.
+      Check the shared change/lifecycle/reindex path-repair boundary.
+      Basis: R23 and `systura-protocol/navigation-maintenance.md` require
+      rejection of affected unsupported syntax. R25's container fix prevents
+      rewriting embedded links but does not detect these equivalent paths.
+      Baseline verification: `python3 -m unittest discover -s tests -p
+      'test_systura_*.py'` — 245 passed in 208.992 s. The passing suite does
+      not cover the equivalent-path reproductions above.
