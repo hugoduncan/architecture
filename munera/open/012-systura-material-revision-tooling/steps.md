@@ -698,7 +698,7 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
       maintain and authoring each define their own `tree_state` (bytes plus `ls-files -s`), and graph defines
       `fingerprint`. Put one independent `tree_state(root)` (exact bytes outside `.git`, symlinks as link text,
       plus `git ls-files -s`) in `systura_fixtures` and use it everywhere.
-- [ ] `test_systura_maintain.MaintenanceTests` is one class with 47 tests and helpers mixed in among them
+- [x] `test_systura_maintain.MaintenanceTests` is one class with 47 tests and helpers mixed in among them
       (`run_cli`/`preview`/`tree_state`/`assert_rejected` sit mid-class; the "Remaining maintenance guards …"
       comment is stale). The 8 pure `systura_navigation.rewrite` tests inherit `RecordsFixture` (git init plus
       commit per test) but never touch the repo. Move them to a plain `TestCase` (e.g.

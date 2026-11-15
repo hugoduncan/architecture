@@ -1,0 +1,80 @@
+"""Pure navigation rewrite cases; no repository setup."""
+
+import unittest
+from scripts.systura_navigation import rewrite
+
+
+class NavigationTests(unittest.TestCase):
+    def test_fenced_inline_code_and_historical_references_are_preserved(self):
+        text = ('[A — A](A-record.md)\n`[A — A](A-record.md)`\n'
+                '```markdown\n[A — A](A-record.md)\n```\nA@abcdef\n')
+        changed = rewrite(text, 'docs/B.md', 'docs/B.md', {'docs/A-record.md': 'docs/archived/A-record.md'},
+                          {'docs/A-record.md': ('A', 'New')})
+        self.assertTrue(changed.startswith('[A — New](archived/A-record.md)'))
+        self.assertIn('`[A — A](A-record.md)`', changed)
+        self.assertIn('```markdown\n[A — A](A-record.md)\n```', changed)
+        self.assertTrue(changed.endswith('A@abcdef\n'))
+
+
+    def test_version_pinned_markdown_citation_is_not_retargeted(self):
+        text = '[A@abcdef](A-record.md)\n[A](A-record.md)\n'
+        actual = rewrite(text, 'docs/B.md', 'docs/B.md',
+                         {'docs/A-record.md': 'docs/archived/A-record.md'}, {})
+        self.assertTrue(actual.startswith('[A@abcdef](A-record.md)'))
+        self.assertIn('[A](archived/A-record.md)', actual)
+
+
+    def test_pinned_labels_keep_number_while_title_and_path_are_repaired(self):
+        moves = {'docs/A-record.md': 'docs/archived/A-record.md'}
+        titles = {'docs/A-record.md': ('A', 'New')}
+        text = ('- Depends on: [A@3 — Old](A-record.md)\n'
+                '- Depends on: [A — Old](A-record.md)\n'
+                '[A@3](A-record.md) and [Custom](A-record.md#x)\n'
+                '[AB@3 — Old](A-record.md)\n')
+        actual = rewrite(text, 'docs/B.md', 'docs/B.md', moves, titles)
+        self.assertEqual('- Depends on: [A@3 — New](archived/A-record.md)\n'
+                         '- Depends on: [A — New](archived/A-record.md)\n'
+                         '[A@3](A-record.md) and [Custom](archived/A-record.md#x)\n'
+                         '[AB@3 — Old](archived/A-record.md)\n', actual)
+
+
+    def test_archived_source_pins_survive_target_rename(self):
+        actual = rewrite('- Depends on: [A@2 — Old](../A-record.md)\n',
+                         'docs/archived/B.md', 'docs/archived/B.md',
+                         {'docs/A-record.md': 'docs/A-renamed.md'},
+                         {'docs/A-record.md': ('A', 'New')})
+        self.assertEqual('- Depends on: [A@2 — New](../A-renamed.md)\n', actual)
+
+
+    def test_multibacktick_code_and_external_fragment_links_stay_literal(self):
+        text = '``literal ` [U](U-record.md)``\n[Web](https://example.com) [Section](#subject)\n'
+        actual = rewrite(text, 'docs/A.md', 'docs/archived/A.md', {'docs/A.md': 'docs/archived/A.md'}, {})
+        self.assertEqual(text, actual)
+
+
+    def test_unsupported_local_destinations_fail_instead_of_changing_meaning(self):
+        for destination in ('U-record.md?view=1', '%55-record.md', 'U%2drecord.md'):
+            with self.subTest(destination=destination), self.assertRaisesRegex(ValueError, 'unsupported relative'):
+                rewrite(f'[U]({destination})\n', 'docs/A.md', 'docs/archived/A.md',
+                        {'docs/A.md': 'docs/archived/A.md'}, {})
+
+
+    def test_unmatched_runs_and_multiline_code_spans_preserve_examples(self):
+        for text in ('`` unmatched `literal [U](U-record.md)`\n',
+                     '`literal\n[U](U-record.md)\n`\n',
+                     '``literal `\n[U](U-record.md)``\n'):
+            with self.subTest(text=text):
+                self.assertEqual(text, rewrite(text, 'docs/A.md', 'docs/archived/A.md',
+                                              {'docs/A.md': 'docs/archived/A.md'}, {}))
+
+
+    def test_backticks_cannot_hide_links_across_paragraph_boundaries(self):
+        text = '`unmatched opener\n\n[U](U-record.md)\n\nunmatched closer`\n'
+        actual = rewrite(text, 'docs/A.md', 'docs/archived/A.md',
+                         {'docs/A.md': 'docs/archived/A.md'}, {})
+        self.assertIn('[U](../U-record.md)', actual)
+
+
+
+if __name__ == "__main__":
+    unittest.main()
