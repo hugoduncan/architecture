@@ -755,3 +755,22 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
       R22/D28 and plan/snapshots.md steps 3–6. Review baseline: `e5a7de7`;
       `python3 -m unittest discover -s tests -p 'test_systura_*.py'`: 220 passed,
       93.225 seconds, exit 0; the new boundary reproduction still succeeds incorrectly.
+
+## R16 — Sixteenth implementation review follow-ups
+
+- [ ] Fail closed when a captured retained ref cannot be resolved because its object
+      is missing or corrupt. `systura_history.captured_roots` silently ignores every
+      failed `rev-parse <oid>^{commit}`; this treats unavailable commit/tag objects
+      like valid non-commit refs. Real-Git reproduction at `175a1ac`: commit R1@1
+      on main, commit R1@2 on side, return to main, then remove the loose side-tip
+      commit object while leaving its ref. `history R1` fails `history-unavailable`,
+      but `preview-revision R1 --material --reason continuing-requirement` succeeds
+      with retained allocations `[1]`; saving that response and running
+      `apply-revision` succeeds and writes `Revision: 2`. Distinguish valid
+      blob/tree refs from unavailable objects and report `history-unavailable`
+      rather than omit uncertain allocations. Add real-Git subprocess coverage
+      for missing retained commit/tag objects through writer preview/apply,
+      requiring exit 2, no definition/index writes and no remaining journal;
+      retain support for valid non-commit refs. Basis: R20/R22, D26/D28 and
+      plan/publication.md (missing objects fail). Existing missing-object coverage
+      deletes a historical blob and tests only read-side history.

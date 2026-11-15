@@ -1038,3 +1038,7 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
   extensions. Real-Git boundary tests reject staged-only, ref, conflict-file and
   same-byte replacement changes without writes or journals. Full suite: 221 tests
   passed (`python3 -m unittest discover -s tests -p 'test_systura_*.py'`).
+
+## 2026-11-14 — Implementation review 16
+
+- Added 1 step to be addressed.
