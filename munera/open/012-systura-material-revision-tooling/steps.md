@@ -758,7 +758,7 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
 
 ## R16 — Sixteenth implementation review follow-ups
 
-- [ ] Fail closed when a captured retained ref cannot be resolved because its object
+- [x] Fail closed when a captured retained ref cannot be resolved because its object
       is missing or corrupt. `systura_history.captured_roots` silently ignores every
       failed `rev-parse <oid>^{commit}`; this treats unavailable commit/tag objects
       like valid non-commit refs. Real-Git reproduction at `175a1ac`: commit R1@1

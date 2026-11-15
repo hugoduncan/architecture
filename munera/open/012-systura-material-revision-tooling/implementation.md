@@ -1042,3 +1042,12 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
 ## 2026-11-14 — Implementation review 16
 
 - Added 1 step to be addressed.
+
+- R16 (2026-11-14): addressed 1 review step. Captured roots peel tags before
+  checking object type; missing/corrupt objects fail with `history-unavailable`,
+  while valid blob/tree refs remain supported. Real-Git subprocess regressions
+  cover preview/apply refusal, unchanged files/index, and no journal. The new
+  regression failed in all four damage cases before the fix. After the fix,
+  `python3 -m unittest tests.test_systura_revision`: 15 passed, 9.071s, exit 0;
+  `python3 -m unittest discover -s tests -p 'test_systura_*.py'`: 223 passed,
+  97.896s, exit 0. Human acceptance remains pending.

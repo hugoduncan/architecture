@@ -14,10 +14,10 @@ captured ref object IDs for history. Real-Git boundary regressions cover staged-
 ref, conflict-file and same-byte replacement races. The full suite passes 221 tests.
 Human acceptance remains pending.
 
-Implementation review 16 adds R16: captured writer history silently skips missing
-ref objects and can reuse an allocation. A real-Git preview/apply reproduction
-confirmed the failure. The existing suite still passes: 221 tests, 95.182 seconds,
-exit 0. See task 012 steps.md for the follow-up.
+Implementation review 16 follow-up R16 is complete: captured writer roots reject
+missing/corrupt commit and tag objects with `history-unavailable`; valid blob/tree
+refs remain supported. Real-Git preview/apply regressions verify nonmutation and
+no journal. The full suite passes 223 tests. Human acceptance remains pending.
 
 - Adoption and orientation: [systure-README.md](../systure-README.md).
 - Operational rules: [systura.md](../systura.md); load task-specific details from there.

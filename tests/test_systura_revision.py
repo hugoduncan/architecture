@@ -10,7 +10,7 @@ revision leg) and allocation-scope known conflicts
 import json
 
 from scripts import systura_publish as publish
-from tests.systura_fixtures import D1, R1, PinRepository as Repository, git_in
+from tests.systura_fixtures import D1, R1, PinRepository as Repository, git_in, tree_state
 
 
 class Revision(Repository):
@@ -113,6 +113,46 @@ class AllocationTests(Revision):
         again, saved = self.preview(*MATERIAL)
         self.apply(saved, again["token"])
         self.assertIn("Revision: 3", self.read(R1))
+
+    def test_unavailable_retained_objects_refuse_preview_and_apply(self):
+        self.git("checkout", "-qb", "other")
+        self.bump(R1, 1, 2)
+        self.commit()
+        commit = self.git("rev-parse", "HEAD").strip()
+        self.git("tag", "-a", "retained", "-m", "retained allocation")
+        tag = self.git("rev-parse", "refs/tags/retained").strip()
+        self.git("checkout", "-q", "-")
+        result, saved = self.preview(*MATERIAL)
+        before = tree_state(self.root)
+        for kind, oid in (("commit", commit), ("tag", tag)):
+            path = self.root / ".git" / "objects" / oid[:2] / oid[2:]
+            original = path.read_bytes()
+            for damage in ("missing", "corrupt"):
+                with self.subTest(kind=kind, damage=damage):
+                    try:
+                        if damage == "missing":
+                            path.unlink()
+                        else:
+                            path.write_bytes(b"corrupt object")
+                        preview = self.run_cli("preview-revision", *MATERIAL, code=2)
+                        applied = self.apply(saved, result["token"], code=2)
+                        for response in (preview, applied):
+                            self.assertEqual("history-unavailable", response["error"]["code"])
+                        self.assertEqual(before, tree_state(self.root))
+                        self.assertFalse(publish.journal_path(self.root).exists())
+                    finally:
+                        path.write_bytes(original)
+
+    def test_valid_non_commit_refs_do_not_block_allocation(self):
+        blob = self.git("rev-parse", "HEAD:" + R1).strip()
+        tree = self.git("rev-parse", "HEAD^{tree}").strip()
+        for kind, oid in (("blob", blob), ("tree", tree)):
+            self.git("update-ref", "refs/tags/" + kind, oid)
+            self.git("tag", "-a", kind + "-annotated", oid, "-m", kind)
+        result, saved = self.preview(*MATERIAL)
+        self.apply(saved, result["token"])
+        self.assertIn("Revision: 2", self.read(R1))
+        self.assertFalse(publish.journal_path(self.root).exists())
 
     def test_prepared_number_cannot_adopt_retained_allocation(self):
         self.git("checkout", "-qb", "other")

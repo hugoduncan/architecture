@@ -7,8 +7,6 @@ lineage carries adoption parents-before-child (plan/history.md). Only numbered
 commits contribute occurrences. Nothing here writes.
 """
 
-import subprocess
-
 from dataclasses import dataclass
 from functools import cached_property
 import re
@@ -67,11 +65,14 @@ def captured_roots(root, head, refs):
     """Peel immutable captured object IDs, not mutable ref names."""
     roots = {("HEAD", head)}
     for ref in refs:
-        result = subprocess.run(["git", "--no-replace-objects", "-C", str(root),
-                                 "rev-parse", "--verify", ref["oid"] + "^{commit}"],
-                                capture_output=True)
-        if result.returncode == 0:
-            roots.add((ref["name"], result.stdout.decode().strip()))
+        # Peel tags to their actual object before testing its type. A failed
+        # commit-only peel cannot distinguish a valid blob/tree from lost history.
+        oid = git(root, "rev-parse", "--verify", ref["oid"] + "^{}").decode().strip()
+        kind = git(root, "cat-file", "-t", oid).decode().strip()
+        if kind == "commit":
+            roots.add((ref["name"], oid))
+        elif kind not in {"blob", "tree"}:
+            raise unavailable(f"{ref['name']}: unsupported retained object type {kind}")
     return tuple(sorted(roots))
 
 
