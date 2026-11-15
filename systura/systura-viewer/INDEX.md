@@ -37,6 +37,11 @@ undecided; graph output alone is not complete review evidence.
   — browser UI connected to a service on the same machine; local assets and public
   CLI operations, without a hosted service. Frameworks and connection protocol remain open.
 
+- [VIEW-D2 — Check Material Revisions and Pins Before Confirmation](decisions/VIEW-D2-check-material-revisions-and-pins-before-confirmation.md)
+  — compare the reviewed edge, stored pin, and endpoint material revisions; require
+  committed non-pending endpoints. No general evidence-session mechanism. Keep the
+  CLI's exact-input safeguards within publication, not across the full review interval.
+
 ## Product maturity
 
 [VIEW-R14 — Maintain Prototype Maturity](requirements/VIEW-R14-maintain-prototype-maturity.md)
@@ -74,25 +79,15 @@ refines VIEW-R7's publication obligation. VIEW-R14 relates to VIEW-R1, and VIEW-
 relates to CLI-R15. These are partial contributions, not proof of complete coverage,
 AND/OR grouping, or satisfaction. No reviewed dependency pins are implied.
 
-VIEW-R1 is at revision 3; VIEW-R8 and VIEW-R13 are at revision 2. Other viewer
-requirements are at revision 1. The delivery decision changes no requirement or pin.
+VIEW-R1 and VIEW-R8 are at revision 3. VIEW-R4, VIEW-R12, VIEW-R13, VIEW-R16,
+and VIEW-R18 are at revision 2. Other viewer requirements are at revision 1.
+VIEW-D1 and VIEW-D2 start at revision 1. VIEW-D2's Addresses links remain unassessed;
+committing their targets does not itself reconcile them or supply reviewed pins.
 
 ## Additional operating context
 
-Following the [context guide](../../ramora/system-design/context.md), the model separates:
-
-- **Human environment:** the developer supplies code and domain knowledge and uses
-  the viewer alongside an editor, terminal, and Git. The viewer does not replace
-  semantic judgment or require source editing and Git work to move into it.
-- **Interacting systems:** the CLI provides graph data and model operations. Repository
-  definitions remain authoritative, Git retains history, and editors and Git tools
-  may change the worktree while the viewer is open. Caches are disposable.
-- **Constraints:** a compatible local CLI is required. After installation, normal use
-  works without Internet access or hosted services and keeps repository content local.
-  Manual refresh and one documented compatible CLI version can suffice for the prototype.
-
-These constraints do not select a delivery framework, automatic file watcher, separate
-model database, or broad compatibility policy.
+See [operating context](INDEX/operating-context.md) for the human environment,
+interacting systems, and prototype constraints.
 
 ## Meaning of consistency and confirmation
 
@@ -107,6 +102,14 @@ The initial workflow requires committed, non-pending endpoints. Source editing,
 materiality changes, missing-basis initialization, and bulk confirmation are outside
 this workflow. Unresolved findings retain the old basis and explicit review prose.
 Applied updates remain pending until the developer commits them with normal Git tooling.
+
+Confirmation checks the repository/worktree, source and target identities and material
+revisions, relationship kind, and existing pin against those shown. Both endpoints
+must remain committed and non-pending. Committed same-revision edits can pass: matching
+numbers do not guarantee identical text. The viewer uses manual refresh and last-loaded
+observations, not a general shared-snapshot session. CLI publication safeguards remain.
+See the integration boundary for the explicit difference from the protocol's stronger
+review-interval recheck rule.
 
 ## Semantic-UI application
 
@@ -124,5 +127,5 @@ CSS conventions, a component library, a graph layout engine, or a server framewo
 ## Integration boundary and open design questions
 
 See [integration boundary and open design questions](INDEX/integration-boundary.md)
-for CLI/protocol boundaries, evidence coherence, local delivery, supported versions,
+for CLI/protocol boundaries, revision-and-pin checks, local delivery, supported versions,
 and remaining implementation choices. No implementation or satisfaction is claimed.

@@ -1,6 +1,6 @@
 # VIEW-R8 Apply Review Updates to the Working Repository
 
-Revision: 2
+Revision: 3
 
 ## Subject
 
@@ -14,11 +14,24 @@ and old-to-new target revision before confirmation. Leave file diffs, staging, a
 commits to the developer's normal Git tooling; do not require an in-viewer diff
 preview or implement a separate commit-authorization workflow.
 
-Bind the write to the reviewed repository, source/target states, selected edge,
-target revision, and captured inputs. Recheck inputs before publication; reject
-changes since review and require renewed inspection and confirmation rather than
-silently retrying. Internal CLI preview/apply operations may prepare and validate
-the write without adding a user-facing diff or approval step.
+Before applying the confirmation, use public CLI operations to check the selected
+repository/worktree and the values retained during review: source ID and material
+revision, relationship kind, target ID, existing pin, and current target material
+revision. Require the same edge with the same pin, matching source and target
+revisions, and both endpoints still committed and non-pending. Unavailable evidence
+or known identity conflicts block the update. On mismatch, refuse the write and ask
+the developer to refresh, inspect, and confirm again; do not silently adopt new values.
+
+If these checks pass and the developer has affirmed reconciliation, update only the
+selected pin to the reviewed target revision. Agreement across the review interval
+is at material-revision and pin level, not exact-text level. Same-revision committed
+edits are not by themselves a reason to reject that agreement.
+
+Keep the CLI's exact-input rechecks, lock, validation, and recovery safeguards for
+the publication operation itself. The agreement check must cover the state used for
+that operation, not an earlier unrelated read. Internal preview/apply operations
+must not add a user-facing diff or second approval step. No viewer session token
+or general snapshot API is required.
 
 Use validated, serialized, recoverable publication that preserves unrelated edits.
 Report validation, write, lock, and recovery failures without claiming success.
@@ -30,16 +43,21 @@ not a repository update.
 
 Safe publication refines VIEW-R7. The user clarified that this is a local development
 tool, not an access-management system, and that diffs belong in normal Git tooling.
-The viewer retains stale-input, data-preservation, recovery, and pending-state
-safeguards without imposing a second review or Git workflow.
+The user selected revision-and-pin agreement for the review interval instead of
+exact captured-input agreement. Publication safeguards remain in force without
+imposing a second review or Git workflow.
 
 ## Satisfaction criterion
 
 - Confirm one eligible link without a separate permission prompt or diff-review step;
   inspect the result with Git and verify only the selected pin changes and unrelated
   edits remain intact. Cancel before confirmation and verify unchanged files.
-- Modify an input after review but before publication; the write fails without
-  publishing the stale judgment.
+- Change the source revision, target revision, selected pin, edge identity, or selected
+  repository after review; refuse the update and request renewed review.
+- Make either endpoint pending, including a staged-only edit; refuse the update.
+- Commit a non-material edit with unchanged endpoint revisions and selected pin;
+  the agreement check passes if other preconditions hold, without claiming text identity.
+- Change an input during CLI publication; retain the CLI's refusal and recovery behavior.
 - Interrupt a write; recovery state is explicit and new writes are blocked until resolved.
 - Applied-but-uncommitted and committed results are visibly different; the viewer
   neither stages nor commits changes.

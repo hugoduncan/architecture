@@ -17,7 +17,7 @@ importing private CLI implementation modules.
 This context requirement assigns graph provision to the CLI and graph presentation
 to the viewer. It does not select a local connection or transport mechanism. Graph
 output alone does not supply definition content, history, or freshness judgments;
-obtain any additional review evidence separately and preserve the coherence rules
+obtain any additional review evidence separately and preserve the revision-agreement and provenance rules
 in VIEW-R4.
 
 ## Rationale/source

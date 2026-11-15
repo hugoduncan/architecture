@@ -275,6 +275,11 @@ R9	related-to	R7
 VIEW-D1	related-to	VIEW-R13
 VIEW-D1	related-to	VIEW-R16
 VIEW-D1	related-to	VIEW-R20
+VIEW-D2	addresses	VIEW-R12
+VIEW-D2	addresses	VIEW-R16
+VIEW-D2	addresses	VIEW-R18
+VIEW-D2	addresses	VIEW-R4
+VIEW-D2	addresses	VIEW-R8
 VIEW-R10	refines	VIEW-R1
 VIEW-R11	refines	VIEW-R1
 VIEW-R12	refines	VIEW-R1

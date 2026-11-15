@@ -23,8 +23,14 @@ implemented. It targets prototype, offline local use through a browser and a
 service on the same machine. It uses public CLI operations and graph output,
 not independent repository parsing. Scope includes exploration and explicit
 stale-pin reconciliation; Git tools retain diff, staging, and commit work.
-Framework, transport, service lifecycle, request protection, and evidence coherence
-remain open.
+[VIEW-D2](../systura/systura-viewer/decisions/VIEW-D2-check-material-revisions-and-pins-before-confirmation.md)
+selects revision-and-pin checks instead of a general evidence-session mechanism:
+same repository/worktree and edge, same old pin and endpoint revisions, committed
+non-pending endpoints. Committed same-revision text changes may pass. VIEW-R4/R12/R16/R18
+advance to revision 2; VIEW-R8 advances to 3. CLI publication safeguards remain.
+Public-interface binding of these checks and the stronger protocol review-interval
+recheck rule need explicit reconciliation; no implementation or conformance claim.
+Framework, transport, service lifecycle, and request protection remain open.
 
 ## EventStorming viewer
 

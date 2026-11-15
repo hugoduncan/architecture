@@ -3,7 +3,7 @@
 VIEW-R15 and VIEW-R16 assign graph and model operations to public CLI interfaces.
 The existing CLI exposes graph data, definitions/history, validation, direct freshness,
 and preview/apply pin operations. Graph output alone has no freshness or definition
-content. The viewer needs coherent review evidence, not just a graph visualization.
+content. The viewer needs revision-matched review evidence, not just a graph visualization.
 See [command documentation](../../systura/revision-tooling.md) and the independent protocol’s
 [local review](../../../systura-protocol/relation-aware-reviews.md) and
 [publication rules](../../../systura-protocol/revision-tooling.md) for context. This
@@ -16,12 +16,26 @@ Selected delivery: [VIEW-D1 — Use Browser-based Local Delivery](../decisions/V
 places presentation in a browser and public CLI invocation in a service on the same
 machine. Runtime assets stay local; hosted operation is outside scope.
 
-Unknown decisions, to resolve before implementation:
+Selected review mechanism: [VIEW-D2](../decisions/VIEW-D2-check-material-revisions-and-pins-before-confirmation.md)
+checks repository/worktree, edge identity, stored pin, and endpoint material revisions
+against those shown, and requires committed non-pending endpoints. Separate reads do
+not need one exact shared snapshot. Committed same-revision edits can pass; the viewer
+does not guarantee exact-text agreement throughout review. Manual refresh suffices.
+
+CLI publication retains its exact-input rechecks and recovery rules. Binding the
+expected revision/pin checks to the state used for publication must be verified through
+public interfaces; existing preview/apply alone is not evidence that this is supported.
+The independent protocol currently asks for source/target input rechecks across review,
+which is stronger. This viewer choice does not amend that protocol. Explicit
+reconciliation is needed before claiming full conformance; no such claim is made here.
+
+Unknown decisions and integration work, to resolve before implementation acceptance:
 
 - Browser/service frameworks, local connection protocol, packaging, startup and shutdown;
   whether to offer imported snapshots as an additional read-only mode.
-- Coherent capture across graph, status, definitions, and history. Existing separate
-  command results do not by themselves establish one shared working snapshot.
+- Public CLI support for binding expected edge/revision/pin values and non-pending
+  endpoint checks to publication, without a general session interface. Preserve the
+  CLI's existing write safeguards and resolve the protocol difference above.
 - Local write-boundary implementation and repository selection, including protection
   against write requests from unrelated websites. This protection is required by the
   selected browser/service delivery. No separate user or role design is required.
