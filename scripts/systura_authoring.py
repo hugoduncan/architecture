@@ -105,7 +105,7 @@ def pin_proposal(root, head, arguments, paths):
     source, kind, target = arguments["source"], arguments["kind"], arguments["target"]
     revision = arguments["revision"]
     classification = arguments["source-classification"]
-    working, catalogs = capture.first_capture(root, head, known.entries)
+    initial, working, catalogs = capture.first_capture(root, head, known.entries)
     selected = catalogs["working"]
     for ident in (source, target):
         if ident not in selected.records:
@@ -115,7 +115,7 @@ def pin_proposal(root, head, arguments, paths):
     if edge is None:
         raise invalid_pin("edge", f"{source} {kind} {target}: no such working relationship",
                           source=source, kind=kind, target=target, id=source)
-    retained = history.load(root, head)
+    retained = history.load(root, head, refs=initial["refs"])
     check_target(edge, revision, catalogs, retained, known)
     check_source(edge, classification, arguments.get("prepared-revision"), catalogs, retained, known)
     lines = working.files[edge.path].decode("utf-8").split("\n")
@@ -127,7 +127,7 @@ def pin_proposal(root, head, arguments, paths):
     after = {edge.path: proposed[edge.path]}
     allocations = [allocation(i, retained, catalogs) for i in sorted({source, target})]
     operation = {"name": "preview-pin", "arguments": arguments, "conflicts": paths}
-    request = publish.bound_request(root, head, operation, working.files, before, after,
+    request = publish.bound_request(root, head, operation, initial, before, after,
                                     writes=(edge.path,), allocations=allocations,
                                     conflicts=known.entries)
     pending = capture.pending(catalogs)
@@ -215,12 +215,12 @@ def revision_proposal(root, head, arguments, paths):
     """Compute a preview-revision proposal from fresh inputs; raises before any preview."""
     known = conflicts.load(paths)
     ident = arguments["id"]
-    working, catalogs = capture.first_capture(root, head, known.entries)
+    initial, working, catalogs = capture.first_capture(root, head, known.entries)
     record = catalogs["working"].records.get(ident)
     if record is None:
         raise catalog.CatalogError("unknown-id", f"{ident}: not in the working catalog",
                                    id=ident, input_state="working")
-    retained = history.load(root, head)
+    retained = history.load(root, head, refs=initial["refs"])
     number = revision_target(ident, arguments, catalogs, retained, known)
     proposed = dict(working.files)
     proposed[record.path] = set_marker(working.files[record.path].decode("utf-8"), number).encode("utf-8")
@@ -229,7 +229,7 @@ def revision_proposal(root, head, arguments, paths):
     before = {record.path: working.files[record.path]} if changed else {}
     after = {record.path: proposed[record.path]} if changed else {}
     operation = {"name": "preview-revision", "arguments": arguments, "conflicts": paths}
-    request = publish.bound_request(root, head, operation, working.files, before, after,
+    request = publish.bound_request(root, head, operation, initial, before, after,
                                     writes=(record.path,),
                                     allocations=[allocation(ident, retained, catalogs)],
                                     conflicts=known.entries)
@@ -281,10 +281,10 @@ def init_proposal(root, head, arguments, paths):
     blocked = known.revisions(ident)
     if blocked:  # init blocks ANY conflict for the selected ID
         raise conflicts.error(ident, blocked[0], input_state="working", location=path)
-    working, catalogs = capture.first_capture(root, head, known.entries, parse_working=False)
+    initial, working, catalogs = capture.first_capture(root, head, known.entries, parse_working=False)
     if ident in catalogs["head"].records:
         raise invalid_init("committed", f"{ident}: already committed; init is new-ID only", **where)
-    retained = history.load(root, head)
+    retained = history.load(root, head, refs=initial["refs"])
     if retained.known(ident):
         raise invalid_init("retained", f"{ident}: has retained history; init is not migration", **where)
     staged = catalogs["index"].records.get(ident)
@@ -299,7 +299,7 @@ def init_proposal(root, head, arguments, paths):
     after = {p: proposed[p] for p in changed}
     writes = (path, f"systura/{catalog.definition_location(path)[1]}-index.tsv", catalog.RELATIONSHIP_INDEX)
     operation = {"name": "preview-init-marker", "arguments": arguments, "conflicts": paths}
-    request = publish.bound_request(root, head, operation, working.files, before, after,
+    request = publish.bound_request(root, head, operation, initial, before, after,
                                     writes=writes,
                                     allocations=[allocation(ident, retained, catalogs)],
                                     conflicts=known.entries)

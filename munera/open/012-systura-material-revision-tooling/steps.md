@@ -735,7 +735,7 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
 
 ## R15 — Fifteenth implementation review follow-ups
 
-- [ ] Bind writer proposals to the complete first capture, not only its working bytes.
+- [x] Bind writer proposals to the complete first capture, not only its working bytes.
       `systura_capture.first_capture` discards the initial manifest;
       `systura_publish.bound_request` compares only `recaptured.files` and puts the
       later index/refs/configuration into the request. Catalog validation, pending

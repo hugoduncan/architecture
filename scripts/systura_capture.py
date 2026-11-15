@@ -37,12 +37,12 @@ def first_capture(root, head, conflicts=(), navigation=(), writes=(), parse_work
     NAVIGATION and WRITES) plus validated HEAD/index and, unless PARSE_WORKING is
     false, working catalogs over exactly those bytes.
 
-    Returns (working Snapshot, catalogs). CONFLICTS are validated
+    Returns (manifest, working Snapshot, catalogs). CONFLICTS are validated
     `systura_conflicts` entries. Writers parse only their proposed bytes afterwards.
     """
-    _, working = publish.capture(root, head, writes=writes, navigation=navigation, conflicts=conflicts)
+    manifest, working = publish.capture(root, head, writes=writes, navigation=navigation, conflicts=conflicts)
     _, catalogs = catalog.current_catalogs(root, head, working if parse_working else None)
-    return working, catalogs
+    return manifest, working, catalogs
 
 
 def fingerprint(root, working, conflicts):

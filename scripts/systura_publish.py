@@ -195,12 +195,30 @@ def request(root, operation, manifest, before, after):
 
 def bound_request(root, head, operation, expected, before, after, writes=(), navigation=(),
                   allocations=(), conflicts=()):
-    """Recapture the complete manifest, require exactly the first capture's
-    path->bytes EXPECTED (else `capture-race`) and return the caller-carried request."""
-    manifest, recaptured = capture(root, head, writes=writes, navigation=navigation,
-                                   allocations=allocations, conflicts=conflicts)
-    if recaptured.files != dict(expected):
-        raise error("capture-race", "working tree changed during capture; re-run")
+    """Check the first capture before binding explicitly added output paths.
+
+    Allocations are computed from the captured catalogs/refs. New destinations
+    may extend the manifest only as absent paths, never as new input bytes.
+    """
+    original_paths = {entry["path"] for entry in expected["files"]}
+    if navigation and sorted(catalog.markdown_paths(root)) != expected["path_sets"]["navigation"]:
+        raise error("capture-race", "navigation inventory changed during capture; re-run")
+    manifest, _ = capture(root, head, writes=(set(expected["path_sets"]["model"]) |
+                                  set(expected["path_sets"]["absent"]) | (set(writes) - set(navigation))),
+                          navigation=navigation, conflicts=conflicts)
+    compared = dict(manifest)
+    compared["files"] = [e for e in manifest["files"] if e["path"] in original_paths]
+    directory_paths = {e["path"] for e in expected["directories"]}
+    compared["directories"] = [e for e in manifest["directories"] if e["path"] in directory_paths]
+    compared["path_sets"] = dict(manifest["path_sets"])
+    extra = set(writes) - original_paths
+    compared["path_sets"]["absent"] = [p for p in manifest["path_sets"]["absent"] if p not in extra]
+    changed_conflicts = any(sha256(catalog.read_optional(e["path"])) != e["sha256"]
+                            for e in expected["conflicts"])
+    if (compared != expected or changed_conflicts
+            or any(e["kind"] != "absent" for e in manifest["files"] if e["path"] in extra)):
+        raise error("capture-race", "repository inputs changed during capture; re-run")
+    manifest["allocations"] = sorted(allocations, key=lambda a: a["id"])
     return request(root, operation, manifest, before, after)
 
 

@@ -8,9 +8,11 @@ Independent shared test-state checks and separated maintenance/navigation suites
 cover 220 passing tests. See the task implementation record for evidence.
 Human acceptance remains pending. Older planning/tooling-pending notes below are historical.
 
-Implementation review 15 added one open R15 follow-up: writer proposals must compare
-the complete first capture with the final capture, not only working bytes. The 220-test
-suite passes; a real-Git staged-only race reproduction exposes the gap. See task steps.
+Implementation review 15 follow-up R15 is complete: writer requests compare the
+first manifest with the final capture, bind loaded conflict digests, and use
+captured ref object IDs for history. Real-Git boundary regressions cover staged-only,
+ref, conflict-file and same-byte replacement races. The full suite passes 221 tests.
+Human acceptance remains pending.
 
 - Adoption and orientation: [systure-README.md](../systure-README.md).
 - Operational rules: [systura.md](../systura.md); load task-specific details from there.

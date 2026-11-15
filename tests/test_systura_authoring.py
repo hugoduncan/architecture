@@ -15,6 +15,8 @@ import sys
 import unittest
 
 from scripts import systura_catalog as catalog
+from scripts import systura_capture as capture
+from scripts import systura_conflicts as conflicts
 from scripts import systura_publish as publish
 from tests.systura_fixtures import (CLEAN, D1, INDEX, R1 as R1_PATH, MAINTAIN, RELATIONSHIPS, REVIEW, SCRIPTS,
                                     BuildRepository as Repository,
@@ -125,12 +127,47 @@ class TamperTests(Repository):
 
     def test_bound_request_rejects_working_change_since_first_capture(self):
         head = self.git("rev-parse", "HEAD").strip()
-        _, working = publish.capture(self.root, head, writes=(INDEX,))
+        initial, _, _ = capture.first_capture(self.root, head, writes=(INDEX,))
         (self.root / INDEX).write_text("moved\n")
         operation = {"name": "build", "arguments": {}, "conflicts": []}
         with self.assertRaises(catalog.CatalogError) as raised:
-            publish.bound_request(self.root, head, operation, working.files, {}, {}, writes=(INDEX,))
+            publish.bound_request(self.root, head, operation, initial, {}, {}, writes=(INDEX,))
         self.assertEqual("capture-race", raised.exception.code)
+
+    def test_proposal_boundary_rejects_changed_inputs_without_writes(self):
+        for change in ("staged-only", "retained-ref", "conflict", "same-byte-replacement"):
+            with self.subTest(change=change):
+                self.git("reset", "--hard", "HEAD")
+                conflict = self.outside / "conflicts.json"
+                conflict.write_text('{"format":"systura-conflicts/1","conflicts":[]}')
+                known = conflicts.load([str(conflict)])
+                head = self.git("rev-parse", "HEAD").strip()
+                initial, working, catalogs = capture.first_capture(
+                    self.root, head, known.entries, writes=(INDEX,))
+                self.assertEqual([], capture.pending(catalogs))
+                path = self.root / "systura/example/requirements/R1-record.md"
+                if change == "staged-only":
+                    blob = subprocess.run(["git", "-C", str(self.root), "hash-object", "-w", "--stdin"],
+                                          input=path.read_bytes() + b"Edited.\n", capture_output=True,
+                                          check=True).stdout.decode().strip()
+                    self.git("update-index", "--cacheinfo", f"100644,{blob},{path.relative_to(self.root)}")
+                    self.assertEqual(["R1"], capture.current_state(self.root, head)[2])
+                elif change == "retained-ref":
+                    self.git("tag", "during-proposal")
+                elif change == "conflict":
+                    conflict.write_text(conflict.read_text() + "\n")
+                else:
+                    replacement = self.outside / "replacement"
+                    replacement.write_bytes(path.read_bytes())
+                    os.replace(replacement, path)
+                before = tree_state(self.root)
+                operation = {"name": "build", "arguments": {}, "conflicts": [str(conflict)]}
+                with self.assertRaises(catalog.CatalogError) as raised:
+                    publish.bound_request(self.root, head, operation, initial, {}, {},
+                                          writes=(INDEX,), conflicts=known.entries)
+                self.assertEqual("capture-race", raised.exception.code)
+                self.assertEqual(before, tree_state(self.root))
+                self.assertFalse(publish.journal_path(self.root).exists())
 
     def test_new_untracked_definition_invalidates(self):
         result, saved = self.preview()

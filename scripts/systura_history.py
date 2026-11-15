@@ -7,6 +7,8 @@ lineage carries adoption parents-before-child (plan/history.md). Only numbered
 commits contribute occurrences. Nothing here writes.
 """
 
+import subprocess
+
 from dataclasses import dataclass
 from functools import cached_property
 import re
@@ -58,6 +60,18 @@ def retained_roots(root, head):
             roots.add((name, oid))
         elif kind == "tag" and peeled_kind == "commit":
             roots.add((name, peeled))
+    return tuple(sorted(roots))
+
+
+def captured_roots(root, head, refs):
+    """Peel immutable captured object IDs, not mutable ref names."""
+    roots = {("HEAD", head)}
+    for ref in refs:
+        result = subprocess.run(["git", "--no-replace-objects", "-C", str(root),
+                                 "rev-parse", "--verify", ref["oid"] + "^{commit}"],
+                                capture_output=True)
+        if result.returncode == 0:
+            roots.add((ref["name"], result.stdout.decode().strip()))
     return tuple(sorted(roots))
 
 
@@ -179,10 +193,10 @@ class History:
         return ident in self._known
 
 
-def load(root, head):
+def load(root, head, refs=None):
     """Capture roots, validate history configuration, classify every retained commit."""
     history_configuration(root)
-    roots = retained_roots(root, head)
+    roots = retained_roots(root, head) if refs is None else captured_roots(root, head, refs)
     order = topological(root, roots)
     trees = systura_trees(root, [c for c, _ in order])
     by_tree, catalogs, numbered_ancestor = {}, {}, {}

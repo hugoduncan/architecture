@@ -253,18 +253,18 @@ def proposal(root, head, operation):
     name, arguments, paths = operation['name'], operation['arguments'], operation['conflicts']
     known = conflicts.load(paths)
     navigation = catalog.markdown_paths(root)
-    working, catalogs = capture_state.first_capture(root, head, known.entries, navigation=navigation,
+    initial, working, catalogs = capture_state.first_capture(root, head, known.entries, navigation=navigation,
                                                     parse_working=name != 'reindex')
     files = working.files
     prepared = preparation(files)
     revision, allocations = None, []
     if name == 'reindex':
-        reindex_admission(catalogs['head'], prepared, history.load(root, head))
+        reindex_admission(catalogs['head'], prepared, history.load(root, head, refs=initial["refs"]))
         preview_pending = catalog.reindex_pending(catalogs['head'], catalogs['index'], prepared)
     else:
         preview_pending = capture_state.pending(catalogs)
     if name in ('retire', 'restore'):
-        retained = history.load(root, head)
+        retained = history.load(root, head, refs=initial["refs"])
         ident = arguments['id']
         revision = lifecycle_revision(ident, catalogs, retained.revisions(ident))
         allocations = [authoring.allocation(ident, retained, catalogs)]
@@ -274,7 +274,7 @@ def proposal(root, head, operation):
     block_conflicts(name, arguments.get('id'), prepared, proposed_catalog, changed, known)
     before = {n: files.get(n) for n in changed}
     proposed = {n: after.get(n) for n in changed}
-    request = publish.bound_request(root, head, operation, files, before, proposed, writes=changed,
+    request = publish.bound_request(root, head, operation, initial, before, proposed, writes=changed,
                                     navigation=navigation, allocations=allocations,
                                     conflicts=known.entries)
     return request, before, proposed, preview_pending, proposed_catalog.diagnostics

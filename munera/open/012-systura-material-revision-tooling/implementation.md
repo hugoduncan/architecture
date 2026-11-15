@@ -1031,3 +1031,10 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
 ## 2026-11-14 — Implementation review 15
 
 - Added 1 step to be addressed.
+
+- 2026-11-14 — addressed 1 review step (R15). Writers retain and compare the
+  first manifest, recheck loaded conflict digests and navigation discovery, and
+  load history from captured ref object IDs. New output paths are explicit absent
+  extensions. Real-Git boundary tests reject staged-only, ref, conflict-file and
+  same-byte replacement changes without writes or journals. Full suite: 221 tests
+  passed (`python3 -m unittest discover -s tests -p 'test_systura_*.py'`).
