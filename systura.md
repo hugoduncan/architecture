@@ -4,14 +4,6 @@ Data paths are relative to this Git repository's root. Definitions are authorita
 indexes and navigation are derived. Do not infer satisfaction or approval from record
 presence, structural validity, or pin freshness.
 
-## Operating context
-
-Use by one developer on a non-shared computer; no multi-user writes are expected.
-Editors, Git, and local automation may access the repository. The protocol specifies
-record meaning and valid operations, not concurrency behavior. Implementations choose
-operation coordination, input-capture checks, atomic file updates, and crash recovery.
-No locking, serialization, or shared-session mechanism is mandated here.
-
 ## Read only what the operation needs
 
 | Operation | Required detail |
