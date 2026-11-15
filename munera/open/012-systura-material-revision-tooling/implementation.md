@@ -1070,3 +1070,8 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
 ## 2026-11-14 — Implementation review 18
 
 - Added 2 steps to be addressed.
+
+- 2026-11-14: Addressed R18 current-blob review step. Shared batch reads validate
+  headers, blob types and payload bounds; HEAD/index failures carry state/path.
+  Real-Git missing HEAD/staged-only blob tests cover reads, preview and apply,
+  unchanged files/index and no journal. Revision suite: 17 tests passed.

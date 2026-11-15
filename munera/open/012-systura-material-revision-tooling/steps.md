@@ -807,7 +807,7 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
 
 ## R18 — Eighteenth implementation review follow-ups
 
-- [ ] Handle unavailable current Git blobs with structured errors. At `269d057`,
+- [x] Handle unavailable current Git blobs with structured errors. At `269d057`,
       commit a valid R1@1 fixture, remove the loose object for
       `HEAD:systura/ex/requirements/R1-record.md`, then run `history R1`.
       `catalog.read_blobs` indexes field 3 of Git's `<oid> missing` response and

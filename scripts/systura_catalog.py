@@ -525,7 +525,7 @@ def relevant(path):
     return path in INDEXES or path == RELATIONSHIP_INDEX or definition_location(path) is not None
 
 
-def read_blobs(root, entries):
+def read_blobs(root, entries, input_state="retained"):
     """entries: [(path, mode, oid)] -> Snapshot fields via one cat-file batch."""
     files, symlinks = {}, set()
     wanted = []
@@ -539,13 +539,31 @@ def read_blobs(root, entries):
         else:
             raise CatalogError("invalid-catalog", f"{path}: unsafe mode {mode}", location=path)
     if wanted:
-        output = git(root, "cat-file", "--batch", data="".join(o + "\n" for _, o in wanted).encode())
+        def unavailable(path):
+            return CatalogError("history-unavailable", f"{path}: Git blob unavailable",
+                                location=path, input_state=input_state)
+
+        try:
+            output = git(root, "cat-file", "--batch",
+                         data="".join(o + "\n" for _, o in wanted).encode())
+        except CatalogError:
+            raise unavailable(wanted[0][0]) from None
         offset = 0
         for path, oid in wanted:
-            header_end = output.index(b"\n", offset)
-            size = int(output[offset:header_end].split()[2])
-            files[path] = output[header_end + 1:header_end + 1 + size]
-            offset = header_end + 2 + size
+            header_end = output.find(b"\n", offset)
+            fields = output[offset:header_end].split() if header_end >= 0 else []
+            if (len(fields) != 3 or fields[0] != oid.encode() or fields[1] != b"blob"
+                    or not fields[2].isdigit()):
+                raise unavailable(path)
+            size = int(fields[2])
+            start = header_end + 1
+            end = start + size
+            if end >= len(output) or output[end:end + 1] != b"\n":
+                raise unavailable(path)
+            files[path] = output[start:end]
+            offset = end + 1
+        if offset != len(output):
+            raise unavailable(wanted[-1][0])
     return files, frozenset(symlinks)
 
 
@@ -556,7 +574,7 @@ def commit_snapshot(root, commit):
             meta, path = item.decode("utf-8").split("\t", 1)
             mode, _, oid = meta.split()
             entries.append((path, mode, oid))
-    files, symlinks = read_blobs(root, entries)
+    files, symlinks = read_blobs(root, entries, "head")
     return Snapshot("head", files, symlinks, commit)
 
 
@@ -575,7 +593,7 @@ def index_entries(root):
 
 
 def index_snapshot(root):
-    files, symlinks = read_blobs(root, index_entries(root))
+    files, symlinks = read_blobs(root, index_entries(root), "index")
     return Snapshot("index", files, symlinks)
 
 

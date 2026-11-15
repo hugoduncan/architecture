@@ -114,6 +114,34 @@ class AllocationTests(Revision):
         self.apply(saved, again["token"])
         self.assertIn("Revision: 3", self.read(R1))
 
+    def test_unavailable_current_blobs_refuse_reads_preview_and_apply(self):
+        for state in ("head", "index"):
+            with self.subTest(state=state):
+                if state == "index":
+                    self.write(R1, self.read(R1) + "\nStaged prose.\n")
+                    self.git("add", R1)
+                    # Keep the staged-only blob distinct from HEAD and working bytes.
+                    self.write(R1, self.git("show", "HEAD:" + R1))
+                result, saved = self.preview(*MATERIAL)
+                oid = self.git("rev-parse", ("HEAD:" if state == "head" else ":") + R1).strip()
+                path = self.root / ".git" / "objects" / oid[:2] / oid[2:]
+                original = path.read_bytes()
+                before = tree_state(self.root)
+                try:
+                    path.unlink()
+                    for args in (("history", "R1"), ("validate", "--state", "working"),
+                                 ("preview-revision", *MATERIAL),
+                                 ("apply-revision", "--preview", saved, "--token", result["token"])):
+                        response = self.run_cli(*args, code=2)
+                        error = response["error"]
+                        self.assertEqual("history-unavailable", error["code"])
+                        self.assertEqual(state, error["detail"]["input_state"])
+                        self.assertEqual(R1, error["detail"]["location"])
+                        self.assertEqual(before, tree_state(self.root))
+                        self.assertFalse(publish.journal_path(self.root).exists())
+                finally:
+                    path.write_bytes(original)
+
     def test_unavailable_retained_objects_refuse_preview_and_apply(self):
         self.git("checkout", "-qb", "other")
         self.bump(R1, 1, 2)

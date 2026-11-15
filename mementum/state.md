@@ -2,9 +2,8 @@
 
 ## Systura
 
-Implementation review 18 added two open R18 follow-ups: structured errors for
-unavailable current Git blobs and rejection of non-regular working model paths.
-See task 012 steps.md for reproductions and required checks.
+R18 current-blob errors are fixed with attributed `history-unavailable` refusals.
+The non-regular working-path follow-up remains open. See task 012 steps.md.
 
 Task 012 review follow-ups T19/R14 are complete. The numbered CLI validates saved
 requests before dispatch; maintenance lifecycle scopes are `retire`/`restore`.
