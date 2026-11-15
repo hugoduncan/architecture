@@ -1116,3 +1116,7 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
   Real-Git symlink, regular-file and gitlink regressions cover current and retained
   states, preview/apply refusal and nonmutation. Full Systura suite: 233 passed
   in 157.374 s. Human acceptance remains pending.
+
+## 2026-11-14 — Implementation review 22
+
+- Added 1 step to be addressed.

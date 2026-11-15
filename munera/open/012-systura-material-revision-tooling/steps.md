@@ -910,3 +910,25 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
       R21 verification: 233 Systura tests passed. Real-Git directory-mode cases
       cover index, HEAD, repaired retained history and independent adoption roots;
       read/preview/apply refusals preserve files/index and leave no journal.
+
+## R22 — Twenty-second implementation review follow-ups
+
+- [ ] Remove the Python call-stack limit from Refines cycle validation.
+      `scripts/systura_catalog.py:check_refines_acyclic` uses recursive DFS and
+      a list for active-path membership. At `1adb010`, a real Git catalog with
+      1,101 numbered requirements (`R0000` through `R1100`) and 1,100 Refines
+      links (`R0000 -> R0001 -> ... -> R1100`) makes both `validate` and `graph`
+      exit 1 with `RecursionError` and no JSON, although the catalog is acyclic.
+      Files and Git index remain unchanged. Use an explicit traversal stack
+      and constant-time active membership, preserving attributed cycle errors.
+      Do not merely catch the exception or increase the recursion limit: valid
+      deep catalogs must remain readable. Add real-Git subprocess regressions
+      above the default recursion limit: the acyclic chain must validate and
+      export every node/edge; a closing Refines edge must return attributed
+      `invalid-catalog`, exit 2, with no partial graph. Check nonmutation in both
+      cases. Basis: R19 refinement validation, R24 JSON/exit contract, R27 complete
+      export, D25 shared validation and D32. Existing refinement tests cover
+      short cycles and multiple parents, not traversal depth.
+      Baseline verification: `python3 -m unittest discover -s tests -p
+      'test_systura_*.py'` — 233 tests passed in 156.989 s. The deep-chain
+      reproduction is not covered by that passing suite.
