@@ -15,6 +15,14 @@ Task-012 Python tools implement material revisions and pinned links; human accep
 is pending. Implementation does not establish requirement satisfaction, approval,
 or measured performance.
 
+## Product maturity
+
+[CLI-R16 — Maintain Prototype Maturity](requirements/CLI-R16-maintain-prototype-maturity.md)
+sets the CLI's maturity to **prototype** for controlled use and evaluation, not
+production readiness or a stable public interface guarantee. Passing tests or task
+acceptance does not advance this maturity. Existing safety obligations remain in force.
+This product constraint does not expand task 012 or claim requirement satisfaction.
+
 ## Big-picture goals
 
 - [CLI-R1 — Operate Systura Models Reliably from the Command Line](requirements/CLI-R1-operate-systura-models-reliably-from-the-command-line.md): overall user outcome.

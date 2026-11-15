@@ -4,6 +4,7 @@ CLI-R12	refines	CLI-R4
 CLI-R13	refines	CLI-R5
 CLI-R14	refines	CLI-R6
 CLI-R15	refines	CLI-R7
+CLI-R16	related-to	CLI-R1
 CLI-R2	related-to	CLI-R1
 CLI-R3	related-to	CLI-R1
 CLI-R4	related-to	CLI-R1

@@ -20,6 +20,18 @@ Execution history and evidence stay in the task, not this bootloader.
 - Model: [development index](../systura/INDEX.md).
 - Task status: [Munera plan](../munera/plan.md).
 
+### Systura CLI maturity
+
+The user requested **prototype** maturity. New product requirement
+[CLI-R16](../systura/systura-cli/requirements/CLI-R16-maintain-prototype-maturity.md)
+starts at revision 1; the CLI product index declares this constraint. Prototype
+means controlled use/evaluation, not production readiness; task acceptance and
+passing tests do not advance maturity. Existing safety obligations remain intact.
+No task-012 expansion, runtime change or satisfaction claim. User-facing usage
+alignment remains an obligation, not a completed implementation claim.
+Indexes were regenerated through preview/apply. Working validation and relationship
+check pass: 109 nodes, 286 edges, 46 existing incomplete pins; CLI-R16 is pending.
+
 ### Systura viewer — proposed requirements
 
 [Viewer model](../systura/systura-viewer/INDEX.md) adds VIEW-R1–R13 at revision 1,

@@ -5,6 +5,7 @@ CLI-R12	systura-cli	Maintain Navigation Without Changing Relationship Bases	syst
 CLI-R13	systura-cli	Report and Reconcile Direct Relationship Bases	systura/systura-cli/requirements/CLI-R13-report-and-reconcile-direct-relationship-bases.md
 CLI-R14	systura-cli	Document and Distinguish Operation Results	systura/systura-cli/requirements/CLI-R14-document-and-distinguish-operation-results.md
 CLI-R15	systura-cli	Export a Coherent Node and Edge Dataset	systura/systura-cli/requirements/CLI-R15-export-a-coherent-node-and-edge-dataset.md
+CLI-R16	systura-cli	Maintain Prototype Maturity	systura/systura-cli/requirements/CLI-R16-maintain-prototype-maturity.md
 CLI-R2	systura-cli	Make Relevant Model Information Accessible	systura/systura-cli/requirements/CLI-R2-make-relevant-model-information-accessible.md
 CLI-R3	systura-cli	Expose Structural Defects Without Damaging the Model	systura/systura-cli/requirements/CLI-R3-expose-structural-defects-without-damaging-the-model.md
 CLI-R4	systura-cli	Make Authorized Model Maintenance Safe and Low Effort	systura/systura-cli/requirements/CLI-R4-make-authorized-model-maintenance-safe-and-low-effort.md
