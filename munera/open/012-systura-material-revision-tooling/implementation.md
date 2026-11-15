@@ -1163,3 +1163,7 @@ Append-only entries are organized below; prior entry text is preserved verbatim.
   revisions and retained-ID reuse without mutation or journals; valid new IDs
   and existing prepared revisions remain supported. Full suite: 243 passed
   (205.882 s); `git diff --check` clean.
+
+## 2026-11-14 — Implementation review 27
+
+- Added 1 step to be addressed.

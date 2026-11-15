@@ -2,6 +2,11 @@
 
 ## Systura
 
+Task 012 review 27 added one unchecked R27 follow-up for unhandled decimal
+conversion limits in revision markers, pins and resolve selectors. Real-Git
+reproductions exit 1 without JSON; files/index remain unchanged. Baseline suite:
+243 passed. See task steps.md for evidence and the required correction.
+
 Task 012 R26 is complete. Reindex enforces new-revision and retained-ID checks
 for IDs absent from HEAD even when working index rows exist. Real-Git preview
 and apply revalidation reject both cases without mutation or journals; valid

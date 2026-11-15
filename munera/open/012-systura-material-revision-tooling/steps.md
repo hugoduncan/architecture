@@ -1040,3 +1040,26 @@ retain review attribution; [contracts](plan.md) and named future tests define ex
       Baseline verification: `python3 -m unittest discover -s tests -p
       'test_systura_*.py'` — 240 passed in 204.779 s. The passing suite does
       not cover either indexed reproduction.
+
+## R27 — Twenty-seventh implementation review follow-ups
+
+- [ ] Handle decimal conversion limits consistently at the revision input
+      boundary. At `69f53de` on Python 3.14.6, a working definition with
+      `Revision: ` followed by 4,301 nines makes `systura_review.py validate
+      --state working` exit 1 with an uncaught `ValueError` and no JSON.
+      A working relationship pin with the same digits makes `graph --state
+      working` fail the same way. In an otherwise valid repository, `resolve
+      A@<4,301 nines>` also exits 1 without JSON. The unchecked conversions are
+      in `catalog.revision_marker`, `catalog.resolve_target`, and
+      `history.parse_reference`; inspect the CLI numeric parser and output
+      conversion boundary as part of the same fix. Return attributed structured
+      errors for unsupported numeric input, or support it consistently through
+      serialization; do not silently change revision values. Any numeric bound
+      must be explicit and consistent across markers, pins and selectors.
+      Add real-Git subprocess regressions for these three cases and check
+      structured exit 2, no partial result, unchanged files/index and no journal
+      when rejecting them. Basis: R19/R24, D25/D27 and plan/results.md's JSON
+      error contract. Existing marker/pin grammar tests do not cover the Python
+      decimal conversion limit. All three reproductions preserved files/index.
+      Baseline: `python3 -m unittest discover -s tests -p
+      'test_systura_*.py'` — 243 passed in 205.043 s, exit 0.
