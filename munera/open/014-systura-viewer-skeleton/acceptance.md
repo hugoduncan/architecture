@@ -525,3 +525,21 @@ belong to 13 TCP sources with remote address `127.0.0.1:51895`. UDP sources
 with no transfer events. No transfer source lacks connection evidence in this
 capture. This narrows the NetLog evidence; it is not proof of absent OS traffic
 or a new isolated run. Supported probe avoidance and final acceptance remain open.
+
+
+## Host-mapping probe boundary (2026-11-16)
+
+Inspected `net/dns/mapped_host_resolver.cc` at snapshot commit
+`122d07be4a4546c1d26c8071680f50b914c814d9`, using the pinned raw GitHub
+source. Both CreateRequest overloads forward rewritten numeric hosts and
+unmatched hosts to the underlying resolver. Only invalid/`^NOTFOUND` mappings
+return a failing request before that resolver. CreateServiceEndpointRequest has
+the same forwarding/failure distinction.
+
+Thus a host-mapping rule that preserves the usable loopback destination does not
+bypass the previously traced reachability check. Mapping that destination to
+`^NOTFOUND` would prevent viewer reads, not establish offline exploration. Do not
+add a host-resolver mapping trial as a probe-suppression fix on this evidence.
+This is a bounded source finding, not proof that all browser configuration gates
+are exhausted. No new capture or acceptance result is claimed. Next: assess other
+supported resolver entry paths or gates without changing the host network.

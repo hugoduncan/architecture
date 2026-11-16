@@ -325,3 +325,9 @@ Request-job summaries retain the explicit URL port (null when omitted), so
 reviewers can distinguish different loopback services. Host/port evidence does
 not by itself establish same-origin or local-only acceptance. No new capture
 or acceptance result is claimed.
+
+
+Host-mapping source review rules out a mapping-only probe fix: usable rewritten
+and unmatched destinations still reach the underlying resolver; early failure
+would also prevent viewer reads. See acceptance.md. No configuration or scope
+changed. Other supported resolver paths/gates and final offline review remain open.

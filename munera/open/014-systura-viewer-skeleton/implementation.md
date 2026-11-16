@@ -1427,3 +1427,16 @@ remain unassessed and no satisfaction or new runtime test evidence is claimed.
   or Clojure changes; both requested skills were read.
 - Next: supported resolver-probe avoidance and final offline evidence review remain
   open. No new isolated capture, acceptance claim, scope change, or human blocker.
+
+
+## 2026-11-16 — Host-mapping probe boundary
+
+- Snapshot-matched MappedHostResolver forwards usable rewritten and unmatched
+  destinations; only failing mappings bypass the underlying resolver. Avoid a
+  mapping-only suppression trial that cannot preserve reads and skip this path.
+- Next: assess other supported resolver paths/gates. No new isolated capture,
+  acceptance claim, runtime change, dependency, host change, or human blocker.
+- Verification: netlog, browser-app, and browser-keyboard unittest modules — 11
+  passed; Node presentation tests — 3 passed. Existing state and real-process
+  tests suffice for this source-only slice; no mocks or new tests. Requested
+  skills read; no Clojure changes. Offline acceptance remains open.

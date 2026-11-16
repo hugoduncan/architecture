@@ -216,3 +216,7 @@ No item below is complete from document review alone.
 
 - [x] Retain explicit request ports in acceptance summaries; test distinct
   loopback ports, IPv6, omitted ports, and exclusion of URL credentials.
+
+- [x] Inspect snapshot host-mapping forwarding before a resolver-rule trial:
+  usable loopback mappings still reach the resolver; early failure is not a
+  working exploration route. No new capture or acceptance claim.
