@@ -280,3 +280,19 @@ a complete packet capture, and resolver results do not prove fresh DNS traffic.
 Applied this report to the retained `aim-repeat-final.json` capture; it exposes
 the previously identified connection/resolver evidence. No new isolated browser
 run is claimed. Next: test speculative QUIC/DNS suppression and capture again.
+
+
+## Speculative transport suppression trial (2026-11-16)
+
+Added `--disable-quic --dns-prefetch-disable` to a temporary copy of the snapshot
+AIM wrapper, under the same outer sandbox. Exploration and preservation pass with
+13 local page requests. NetLog still records non-loopback TCP attempts ending in
+ERR_ACCESS_DENIED and IPv6 UDP probes ending in the same error. These flags do not
+establish local-only traffic; they were not retained in the committed wrapper.
+Raw capture and trial wrapper remain outside Git at
+`/tmp/systura-chromium-1745788/speculation-trial.json` and `speculation-trial.sh`.
+No host network settings or production behavior changed.
+
+Next: trace the remaining preconnect sources and resolver IPv6 probes to their
+configuration gates. Do not equate transport suppression with suppression of the
+request trigger. Full offline acceptance remains open.

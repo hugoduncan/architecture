@@ -148,4 +148,7 @@ No item below is complete from document review alone.
 - [x] Extend acceptance inspection beyond URL request jobs to connection/resolver
   events; retain source identities, phases, endpoints, and errors without inferring
   wire traffic from resolver results. State-based tests and prior-capture inspection pass.
-- [ ] Test suppression of speculative QUIC/DNS activity and repeat isolated capture.
+- [x] Test suppression of speculative QUIC/DNS activity and repeat isolated capture:
+  exploration/preservation pass, but denied external TCP and IPv6 UDP attempts remain.
+- [ ] Trace remaining preconnect sources and resolver IPv6 probes to configuration
+  gates; repeat isolated capture without changing normal viewer behavior.

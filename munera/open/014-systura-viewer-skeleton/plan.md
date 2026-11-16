@@ -217,6 +217,7 @@ or establish local-only acceptance. NetLog
 also reports system resolver results, which do not establish fresh external DNS
 traffic or its absence. It is not an all-process packet capture.
 
-Next: extend acceptance inspection to connection and resolver events, then test
-suppression of speculative QUIC/DNS activity. Keep full offline acceptance open;
-no production settings, host networking, or acceptance scope changed.
+The QUIC/DNS suppression trial still produces denied external TCP attempts and
+IPv6 UDP probes. Trial flags were not retained. Next: trace preconnect sources and
+resolver probe configuration gates; see acceptance.md. Full offline acceptance
+remains open. No production settings, host networking, or scope changed.

@@ -1195,3 +1195,15 @@ remain unassessed and no satisfaction or new runtime test evidence is claimed.
 - Verification: netlog, browser-app, and browser-keyboard unittest modules — 4
   passed; Node presentation tests — 3 passed. State-based tests use event data,
   not mocks. Requested skills read; no Clojure changes.
+
+
+## 2026-11-16 — Speculative transport suppression trial
+
+- Temporary snapshot flags `--disable-quic --dns-prefetch-disable` do not remove
+  external attempts: NetLog shows denied TCP connections and IPv6 UDP probes.
+  Did not retain ineffective flags. Next: trace preconnect and resolver probe gates.
+- Isolated exploration/preservation passes with 13 local page requests and unchanged
+  files/index/HEAD. Full offline acceptance remains open; no scope or host changes.
+- Verification: netlog, browser-app, and browser-keyboard unittest modules — 4 passed;
+  Node presentation tests — 3 passed. Real processes and state assertions, no mocks.
+  Requested skills read; no Clojure changes, dependencies, or human blocker.
