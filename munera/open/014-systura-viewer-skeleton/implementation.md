@@ -318,3 +318,22 @@
   then add browser reads and navigation. The production shell remains unchanged;
   do not mark exploration or safety acceptance complete from renderer checks.
   No scope change, blocker, or Clojure changes. Unrelated edits were preserved.
+
+
+## 2026-11-16 — Slice 3c: browser read boundary
+
+- Added `reads.mjs` and its fixed asset route. Relative GETs disable caching and
+  redirects; errors retain service codes and CLI envelopes, including diagnostics.
+  Numeric strings pass through unchanged. No retries or dependencies added.
+- Real Chromium uses the production service and CLI against a temporary repository.
+  Graph/node reads, 100-digit revision, option-like and URL-delimiter IDs, and
+  unknown-id diagnostics pass; model files, index, and HEAD remain unchanged.
+  The test-only page reports completion over HTTP; DOM dumping did not wait for
+  asynchronous reads. No mocks or Clojure changes.
+- Verification: `python3 -m unittest tests.test_systura_viewer_browser_reads
+  tests.test_systura_viewer_http` — 7 passed; `node --test viewer/tests/*.test.mjs`
+  — 3 passed. Earlier test harness failures were corrected before completion.
+- Next: connect reads and renderers to the shell with selection/navigation state.
+  Disconnection and malformed HTTP response checks remain for failure coverage.
+  Full header-matrix, accessibility, and offline acceptance remain pending.
+  No blocker or scope change. Unrelated working-tree edits were preserved.

@@ -14,6 +14,7 @@ _ASSET_ROOT = Path(__file__).resolve().parent.parent / 'viewer'
 _ASSETS = {
     '/': ('index.html', 'text/html; charset=utf-8'),
     '/viewer.css': ('viewer.css', 'text/css; charset=utf-8'),
+    '/reads.mjs': ('reads.mjs', 'text/javascript; charset=utf-8'),
 }
 
 

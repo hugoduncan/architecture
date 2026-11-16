@@ -124,3 +124,9 @@ strings. A literal DOM renderer now consumes these inputs and has narrow real-Ch
 checks for text safety and native control identity. Neither module is wired to
 the static shell or production asset routes. Browser reads, navigation, refresh,
 and full browser acceptance remain pending.
+
+Slice 3 now also has a fixed same-origin browser read module and an explicit
+asset route. Real Chromium reads pass through the production HTTP service and
+CLI in a temporary Git repository. Exact revisions, literal endpoint IDs, and
+retained CLI error diagnostics are verified. The shell connection remains next;
+this is not full browser safety or exploration acceptance.

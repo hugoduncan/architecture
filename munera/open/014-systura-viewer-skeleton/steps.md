@@ -35,6 +35,7 @@ No item below is complete from document review alone.
 
 - [x] Add pure list/detail presentation inputs and state-based tests for search/counts, observation ownership, exact numbers, and relationship meaning. No DOM or browser acceptance is implied.
 - [x] Add literal DOM rendering for list/detail inputs, with real Chromium checks for hostile text, exact values, provenance, replacement, and native control identity. This is renderer evidence only.
+- [x] Add fixed same-origin browser reads and verify real Chromium graph/node reads, exact revisions, literal missing IDs, and retained CLI errors through the service.
 - [ ] Connect the renderer to the static shell and browser reads; add consumed modules to the fixed asset allowlist.
 
 - [ ] Add packaged list/detail HTML, CSS, and JavaScript with explicit representation inputs, native controls, visible focus, labelled regions, live status, and usable narrow layout.
