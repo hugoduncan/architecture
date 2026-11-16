@@ -10,8 +10,24 @@
   <main>
     <h1>Systura viewer</h1>
     <p>Read-only prototype.</p>
-    <p>The local read service is available. The exploration interface is not yet implemented.</p>
-    <p>This page does not read or change repository data.</p>
+    <button id="refresh" type="button">Refresh</button>
+    <button id="back" type="button" disabled>Back</button>
+    <div class="explorer">
+      <section aria-label="Proposition list">
+        <h2>Propositions</h2>
+        <label for="search">Search ID or title</label>
+        <input id="search" type="search">
+        <button id="clear-search" type="button">Clear search</button>
+        <p id="graph-status" role="status"></p>
+        <div id="list"></div>
+        <details><summary>Graph observation</summary><div id="graph-observation"></div></details>
+      </section>
+      <section aria-label="Selected proposition">
+        <p id="detail-status" role="status">Select a proposition.</p>
+        <div id="detail"></div>
+      </section>
+    </div>
   </main>
+  <script type="module" src="/app.mjs"></script>
 </body>
 </html>

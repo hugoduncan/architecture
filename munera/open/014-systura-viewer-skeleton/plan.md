@@ -121,12 +121,13 @@ evidence are recorded in steps.md and implementation.md.
 Slice 3 now has pure list/detail presentation inputs with Node state-based tests.
 Graph-only search/counts and node-only detail/provenance preserve exact transport
 strings. A literal DOM renderer now consumes these inputs and has narrow real-Chromium
-checks for text safety and native control identity. Neither module is wired to
-the static shell or production asset routes. Browser reads, navigation, refresh,
+checks for text safety and native control identity. Both modules are now wired to
+the application shell and production asset routes. Browser reads, navigation, refresh,
 and full browser acceptance remain pending.
 
 Slice 3 now also has a fixed same-origin browser read module and an explicit
 asset route. Real Chromium reads pass through the production HTTP service and
 CLI in a temporary Git repository. Exact revisions, literal endpoint IDs, and
-retained CLI error diagnostics are verified. The shell connection remains next;
-this is not full browser safety or exploration acceptance.
+retained CLI error diagnostics are verified. The shell now connects reads, search, detail, traversal, Back, and Refresh.
+Real Chromium checks cover these basic paths; full failure, safety, and accessibility
+acceptance remains pending.

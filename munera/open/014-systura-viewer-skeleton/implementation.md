@@ -337,3 +337,21 @@
   Disconnection and malformed HTTP response checks remain for failure coverage.
   Full header-matrix, accessibility, and offline acceptance remain pending.
   No blocker or scope change. Unrelated working-tree edits were preserved.
+
+
+## 2026-11-16 — Slice 3d: connected exploration shell
+
+- The shell now loads fixed modules and uses graph-only search/counts and node-only
+  detail. Native endpoint controls and Back read IDs directly. Refresh reloads graph
+  then the selected ID. Generation guards discard superseded responses; dedicated
+  race/failure tests remain required before Slice 4 completion.
+- Real Chromium through the production service/CLI verifies search, clear, counts,
+  selection, hidden retired endpoint traversal, Back, separate provenance, exact
+  100-digit revision, and selected-detail refresh. Repository/index/HEAD are unchanged.
+- Verification: browser-app, browser-reads, HTTP, and renderer unittest modules —
+  9 passed; Node presentation tests — 3 passed. Expanded traversal/Back browser
+  test also passed separately. No mocks, dependencies, or Clojure changes.
+- Next: graph-absent endpoints and removal, external edits, out-of-order responses,
+  error diagnostics and stale-state coverage. Layout CSS and live regions exist,
+  but keyboard, narrow-layout, and screen-reader acceptance are not established.
+  No scope change or blocker. Unrelated working-tree edits were preserved.

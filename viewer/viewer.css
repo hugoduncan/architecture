@@ -2,3 +2,11 @@
 body { margin: 0; padding: 1rem; }
 main { max-width: 70rem; margin-inline: auto; }
 :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+.explorer { display: grid; grid-template-columns: minmax(15rem, 1fr) minmax(0, 2fr); gap: 2rem; }
+.explorer > section { min-width: 0; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+dd { margin-inline-start: 1rem; overflow-wrap: anywhere; }
+button, input { font: inherit; max-width: 100%; margin-block: .3rem; }
+button { overflow-wrap: anywhere; }
+li { margin-block: .5rem; }
+@media (max-width: 45rem) { .explorer { grid-template-columns: minmax(0, 1fr); } }

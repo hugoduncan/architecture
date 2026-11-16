@@ -36,14 +36,14 @@ No item below is complete from document review alone.
 - [x] Add pure list/detail presentation inputs and state-based tests for search/counts, observation ownership, exact numbers, and relationship meaning. No DOM or browser acceptance is implied.
 - [x] Add literal DOM rendering for list/detail inputs, with real Chromium checks for hostile text, exact values, provenance, replacement, and native control identity. This is renderer evidence only.
 - [x] Add fixed same-origin browser reads and verify real Chromium graph/node reads, exact revisions, literal missing IDs, and retained CLI errors through the service.
-- [ ] Connect the renderer to the static shell and browser reads; add consumed modules to the fixed asset allowlist.
+- [x] Connect the renderer to the static shell and browser reads; add consumed modules to the fixed asset allowlist.
 
 - [ ] Add packaged list/detail HTML, CSS, and JavaScript with explicit representation inputs, native controls, visible focus, labelled regions, live status, and usable narrow layout.
-- [ ] Implement ID/title search, clear-search, visible/total counts, and isolated/retired entries using graph data only.
-- [ ] Implement literal node detail with all supplied identity/state fields, definition text, repository/HEAD/state/scope, last-loaded status, and separate diagnostics.
-- [ ] Implement incoming/outgoing relationships using node data only; show source, target, direction, kind, exact pin, missing-reviewable versus non-reviewable pins, and child-to-parent Refines.
+- [x] Implement ID/title search, clear-search, visible/total counts, and isolated/retired entries using graph data only.
+- [x] Implement literal node detail with all supplied identity/state fields, definition text, repository/HEAD/state/scope, last-loaded status, and separate diagnostics.
+- [x] Implement incoming/outgoing relationships using node data only; show source, target, direction, kind, exact pin, missing-reviewable versus non-reviewable pins, and child-to-parent Refines.
 - [ ] Implement endpoint selection and Back by direct node reads, including search-hidden and graph-absent IDs; preserve list counts and label successful graph-absent detail.
-- [ ] Add browser checks for search, clear-search, counts, selection, traversal, Back, provenance, and exact large-number display.
+- [x] Add browser checks for search, clear-search, counts, selection, traversal, Back, provenance, and exact large-number display.
 - [ ] Test hostile text in titles, definitions, and diagnostics; verify literal display without scripts, active authored links, or external requests.
 
 ## Slice 4 — Refresh and failures
