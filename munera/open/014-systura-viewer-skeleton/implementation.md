@@ -583,3 +583,20 @@
   checks, offline network inspection, usage documentation, decision reconciliation,
   and orientation handoff remain open. A passing regression suite does not establish
   these acceptance results. Unrelated working-tree edits were preserved. No blocker.
+
+
+## 2026-11-16 — Slice 5b: usage documentation
+
+- Added `viewer/README.md` with startup/stop, exploration, distinct errors and
+  explicit retry, the two public operations, lossless numeric transport, local
+  safety limits, and measured evidence. Open acceptance checks remain explicit;
+  no full conformance or CLI-task acceptance is claimed.
+- Verification: `python3 scripts/systura_viewer.py --help` matched the documented
+  flags; `python3 -m unittest tests.test_systura_viewer_launcher
+  tests.test_systura_viewer_http tests.test_systura_viewer_contract` — 17 passed.
+  These real-process/HTTP tests cover documented launch, stop, route, and read
+  contracts without mocks. No runtime dependencies or Clojure files changed.
+- Next: browser HTTP-policy, keyboard/screen-reader, narrow-layout and offline
+  checks, then decision reconciliation and orientation handoff. Documentation
+  links to the task evidence so later acceptance can update its limits. Existing
+  unrelated state/workflow edits were preserved. No blocker or design change.

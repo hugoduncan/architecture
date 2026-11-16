@@ -79,7 +79,7 @@ No item below is complete from document review alone.
 - [ ] Compare model files, Systura indexes, Git index, and HEAD before/after read/safety sessions, excluding deliberate fixture edits; allow only the documented Git-metadata lock creation.
 - [x] Run viewer tests and `python3 -m unittest discover -s tests -p 'test_systura*.py'`; record commands, totals, failures, and unresolved checks.
   - 2026-11-16: 315 Python tests and 3 Node tests passed. Browser HTTP, accessibility, and offline acceptance remain separate unchecked items.
-- [ ] Write usage documentation for startup/stop, prerequisites, two-operation CLI compatibility, numeric transport, prototype limits, errors/retry, and measured test evidence.
+- [x] Write usage documentation for startup/stop, prerequisites, two-operation CLI compatibility, numeric transport, prototype limits, errors/retry, and measured test evidence. See `viewer/README.md`; launcher, HTTP, and contract verification passed (17 tests).
 - [ ] Reconcile all eight project decisions with implementation under their completion rules; discover existing Systura records before allocation and record each resulting ID/path without invented approval or pins.
 - [ ] Validate/rebuild affected Systura indexes under protocol rules after the decision handoff; keep this authoring evidence separate from viewer read-only preservation evidence.
 - [ ] Update current project/task orientation for the implemented feature and document deferred work and incomplete acceptance without claiming full viewer conformance.

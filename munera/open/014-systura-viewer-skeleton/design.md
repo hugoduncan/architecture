@@ -122,5 +122,6 @@ Full regression on 2026-11-16: 315 Python tests passed; 3 Node presentation test
 passed. See implementation.md for commands and environment versions. These results
 do not complete browser HTTP-policy acceptance, keyboard/screen-reader checks,
 narrow-layout checks, or offline network inspection of this repository. Usage
-documentation, project-decision reconciliation, and orientation updates remain.
+documentation is available in [viewer/README.md](../../../viewer/README.md).
+Project-decision reconciliation and orientation updates remain.
 Port-80 rules have parsed-header coverage only. No full viewer conformance is claimed.
