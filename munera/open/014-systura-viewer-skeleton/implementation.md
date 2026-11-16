@@ -1415,3 +1415,15 @@ remain unassessed and no satisfaction or new runtime test evidence is claimed.
   no Clojure, production, dependency, or scope changes.
 - Next: supported resolver-probe avoidance and final offline evidence review remain
   open. No new isolated capture, acceptance claim, or human blocker.
+
+
+## 2026-11-16 — Request authority evidence
+
+- Added `port` to request-job summaries (null when omitted). This prevents host-only
+  inspection from conflating separate loopback services; it is not an origin verdict.
+  State-based tests cover IPv4/IPv6, distinct ports, and credential/path exclusion.
+- Verification: netlog, browser-app, and browser-keyboard unittest modules — 11
+  passed; Node presentation tests — 3 passed. No mocks, runtime changes, dependencies,
+  or Clojure changes; both requested skills were read.
+- Next: supported resolver-probe avoidance and final offline evidence review remain
+  open. No new isolated capture, acceptance claim, scope change, or human blocker.

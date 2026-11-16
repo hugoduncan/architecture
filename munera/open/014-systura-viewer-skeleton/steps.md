@@ -213,3 +213,6 @@ No item below is complete from document review alone.
 
 - [x] Limit connection-report source and dependency metadata to type and ID;
   verify extra metadata is excluded with a state-based regression.
+
+- [x] Retain explicit request ports in acceptance summaries; test distinct
+  loopback ports, IPv6, omitted ports, and exclusion of URL credentials.

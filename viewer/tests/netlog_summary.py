@@ -21,6 +21,7 @@ def summarize(capture):
                 'source_type': source[0], 'source_id': source[1],
                 'scheme': url.scheme,
                 'host': url.hostname,
+                'port': url.port,
                 'outcome': 'unfinished',
             })
         elif event['phase'] == phases['PHASE_END'] and source in jobs:

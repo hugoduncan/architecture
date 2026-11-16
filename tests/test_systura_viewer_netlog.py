@@ -195,3 +195,26 @@ class NetLogSummaryTests(unittest.TestCase):
             'source_dependency': {'type': 5, 'id': 8}})
         self.assertNotIn('private', str(rows))
         self.assertNotIn('secret', str(summarize_transfer_sources(capture)))
+
+    def test_request_ports_distinguish_local_services_without_exposing_credentials(self):
+        capture = {
+            'constants': {'logEventTypes': {'URL_REQUEST_START_JOB': 1},
+                          'logEventPhase': {'PHASE_BEGIN': 1, 'PHASE_END': 2}},
+            'events': [
+                {'type': 1, 'phase': 1, 'source': {'type': 1, 'id': index},
+                 'params': {'url': url}}
+                for index, url in enumerate([
+                    'http://user:secret@127.0.0.1:1234/private?token=hidden',
+                    'http://127.0.0.1:5678/',
+                    'http://[::1]:1234/',
+                    'https://example.org/',
+                ])
+            ],
+        }
+        rows = summarize(capture)
+        self.assertEqual([(row['host'], row['port']) for row in rows], [
+            ('127.0.0.1', 1234), ('127.0.0.1', 5678),
+            ('::1', 1234), ('example.org', None),
+        ])
+        for sensitive in ('user', 'secret', 'private', 'hidden'):
+            self.assertNotIn(sensitive, str(rows))

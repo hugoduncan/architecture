@@ -299,3 +299,8 @@ evidence metadata only; offline acceptance and probe avoidance remain open.
 Connection-summary source and dependency objects retain only type and ID.
 Additional source metadata is excluded from the acceptance report. This preserves
 correlation without copying arbitrary metadata; it supplies no new offline evidence.
+
+Request-job summaries retain the explicit URL port (null when omitted), so
+reviewers can distinguish different loopback services. Host/port evidence does
+not by itself establish same-origin or local-only acceptance. No new capture
+or acceptance result is claimed.
