@@ -156,3 +156,10 @@ No item below is complete from document review alone.
 - [x] Expose HTTP-stream preconnect markers, dependency links, and resolver probe
   cache/results in the acceptance report; verify with state-based tests and the
   retained capture. Browser-level trigger/gate identification remains open.
+
+- [x] Test the additional `--disable-preconnect` switch in isolated snapshot
+  1745788: exploration/preservation pass, but external preconnects and IPv6 probes
+  remain. Do not retain the ineffective switch.
+- [ ] Trace `net.ipv6_reachability_override_enabled` registration and consumer
+  before testing a disposable-profile setting; the binary string is not evidence
+  of supported behavior. Keep the browser preconnect caller investigation open.

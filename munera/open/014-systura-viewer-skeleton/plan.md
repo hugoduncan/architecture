@@ -238,6 +238,9 @@ Applied it to the existing capture; no new isolated run is claimed. Upstream
 probing, not evidence of a usable command-line gate for this snapshot. Do not
 change host interfaces to exercise those branches.
 
-Next: identify the browser caller that schedules the preconnect and a supported
-resolver configuration, then repeat isolated capture. Offline acceptance remains
-open; no runtime or scope change.
+The additional `--disable-preconnect` trial does not suppress Google preconnects
+or IPv6 probes in snapshot 1745788. Exploration and preservation still pass.
+Do not retain this ineffective flag. Next: trace the browser caller and investigate
+the installed `net.ipv6_reachability_override_enabled` preference before another
+configuration trial. The preference string alone does not establish its behavior
+or a supported setting. Offline acceptance remains open; no runtime or scope change.

@@ -1221,3 +1221,18 @@ remain unassessed and no satisfaction or new runtime test evidence is claimed.
   passed; Node presentation tests — 3 passed. Applied the report to retained
   speculation-trial.json; output stays outside Git. State-based tests and real
   browser tests use no mocks. Requested skills read; no Clojure changes.
+
+
+## 2026-11-16 — Preconnect switch verification
+
+- Isolated snapshot trial with `--disable-preconnect` passes repository exploration
+  and preservation (13 local page requests), but external QUIC preconnects and
+  IPv6 UDP probes remain denied with -10. Ineffective flag was not retained.
+- Next: trace the browser caller and the installed IPv6 reachability preference;
+  its string alone establishes neither semantics nor a usable configuration.
+  Raw capture stays outside Git; full offline acceptance remains open.
+- Verification: netlog, browser-app, and browser-keyboard unittest modules — 5
+  passed; Node presentation tests — 3 passed. Existing real-process/state tests
+  suffice for this configuration-only trial; no mocks or new tests. Both requested
+  skills were read; no Clojure, runtime, dependency, scope, or host-network changes.
+  No human blocker.

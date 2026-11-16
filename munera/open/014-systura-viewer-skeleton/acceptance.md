@@ -316,3 +316,19 @@ change host interfaces to exercise those branches.
 Next: identify the browser caller that schedules the preconnect and a supported
 resolver configuration, then repeat isolated capture. Offline acceptance remains
 open; no runtime or scope change.
+
+
+## Preconnect switch trial (2026-11-16)
+
+A temporary snapshot wrapper adds only `--disable-preconnect` to the AIM wrapper.
+The isolated repository check passes with 13 local page requests and unchanged
+working-tree bytes, Git index bytes/entries, and HEAD. NetLog still contains Google
+preconnect controllers, denied external QUIC connections, and denied IPv6 UDP
+reachability probes. This switch does not meet acceptance and was not retained.
+Raw evidence and the wrapper remain outside Git at
+`/tmp/systura-chromium-1745788/preconnect-trial.json` and `preconnect-trial.sh`.
+
+Binary inspection also finds `net.ipv6_reachability_override_enabled`. This is a
+configuration lead, not proof of its semantics or a safe supported setting. Trace
+its registration and consumer, and the browser preconnect caller, before another
+trial. No host interfaces, normal viewer behavior, or acceptance rules changed.
