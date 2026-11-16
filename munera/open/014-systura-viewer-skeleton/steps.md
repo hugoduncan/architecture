@@ -219,3 +219,26 @@ hostile-content external-request safety checks above.
   `systura/systura-viewer/INDEX.md` for the product model. State the read-only
   prototype boundary and deferred review/write operations. Use links rather than
   duplicating the detailed usage guide or authoritative model.
+
+## Code-shaper review follow-ups — 2026-11-16
+
+- [ ] Distinguish service failures from CLI observations in `viewer/reads.mjs`
+  and `viewer/app.mjs`. `read()` puts every error body in `ReadError.result`,
+  including service-only `{error: {code, message}}` responses. Both UI error paths
+  then pass that body to `observation()` and `renderObservation()`, which expect
+  repository, HEAD, state, scope, pending IDs, and diagnostics. An unavailable CLI
+  therefore produces an observation with undefined fields and a new load time,
+  rather than only the service failure. Make the error data shapes explicit and
+  render provenance only when a CLI envelope supplies it. Preserve nullable CLI
+  provenance and retained successful graph observations. Extend failure checks to
+  assert that service-only failures create no observation or diagnostic panel,
+  while CLI failures still display their supplied evidence.
+- [ ] Make the Chrome DevTools pipe reader UTF-8 safe and share its transport
+  implementation across `viewer/tests/keyboard.mjs`, `hostile-network.mjs`, and
+  `repository-offline.mjs`. Each currently calls `chunk.toString()` before joining
+  pipe chunks. Pipe boundaries can split a UTF-8 character; splitting the bytes of
+  `λ` this way produces `��` in an otherwise valid JSON result. Buffer bytes until
+  a complete NUL-delimited message is available, or use a streaming UTF-8 decoder.
+  Keep scenario assertions separate from the shared framing/request transport.
+  Add deterministic checks for split multibyte characters, split messages, and
+  multiple messages in one chunk, then rerun the three real-browser scenarios.

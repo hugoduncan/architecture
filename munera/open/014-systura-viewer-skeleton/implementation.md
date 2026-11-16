@@ -1810,3 +1810,7 @@ remain unassessed and no satisfaction or new runtime test evidence is claimed.
 
 - No new actionable findings. Documentation links and anchors pass; 17 launcher,
   contract, and HTTP-policy tests and 3 Node presentation tests passed.
+
+## 2026-11-16 — Code-shaper review
+
+- Added 2 steps to be addressed.
