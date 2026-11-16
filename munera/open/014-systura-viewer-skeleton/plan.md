@@ -368,3 +368,9 @@ proxy results are DIRECT; the two socket-open events correlate with the known
 denied IPv6 probes, not additional sockets. See acceptance.md. This supplies no
 new isolation or all-process capture evidence. Supported probe avoidance and
 final offline acceptance remain open; no design or runtime change is required.
+
+
+Snapshot probe-cache review excludes cache warming as full-startup evidence:
+the initial null timestamp requires a probe, and cached results expire after
+1,000 ms. The exposed seed method is test-only, not a supported profile setting.
+See acceptance.md. No runtime or scope change; offline acceptance stays open.

@@ -249,3 +249,7 @@ No item below is complete from document review alone.
 - [x] Review the retained capture's known-event inventory beyond the connection
   filter: all 13 proxy results are DIRECT; both socket-open sources correlate
   with known denied IPv6 probes. Do not infer complete capture or acceptance.
+
+- [x] Check snapshot reachability-cache initialization and lifetime before a
+  cache-warming trial: initial probe and fixed 1,000 ms expiry prevent a complete
+  startup bypass. Do not seed through test-only APIs or omit startup capture.

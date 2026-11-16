@@ -617,3 +617,19 @@ This inventory review does not establish all-process coverage or remove the two
 external connection attempts. No new isolated run is claimed. Final offline
 acceptance stays open; next assess supported resolver-probe avoidance rather than
 adding more summary fields without an identified evidence need.
+
+
+## Resolver probe-cache boundary (2026-11-16)
+
+Inspected `net/dns/host_resolver_manager.h` and `.cc` at snapshot commit
+`122d07be4a4546c1d26c8071680f50b914c814d9`. The reachability cache is
+in-memory manager state, initially with a null probe time. StartIPv6ReachabilityCheck
+probes when that time is null or older than the fixed 1,000 ms period. The result
+setter updates the time; the public seed method is explicitly ForTesting. No
+profile persistence or user-setting binding appears on this cache path.
+
+Thus warming the cache cannot remove the initial probe from a complete startup
+capture, and a short capture inside its lifetime would omit required evidence.
+Do not use test-only injection or delay capture to manufacture local-only results.
+This bounded trace does not exhaust other configurations. No new isolated run or
+acceptance claim follows; supported probe avoidance remains open.
