@@ -1,0 +1,57 @@
+# Implementation checklist
+
+Follow [plan.md](plan.md) in order. Record commands, outcomes, decisions, and evidence
+in implementation.md. Each test action requires passing results or a recorded blocker.
+No item below is complete from document review alone.
+
+## Slice 1 — Public read adapter
+
+- [ ] Add temporary Git fixtures for isolated/retired/new nodes, all six relationship kinds, distinct kinds between endpoints, missing reviewable pins, pending content, staged-only changes, and large revisions/pins.
+- [ ] Implement the fixed same-checkout CLI adapter with canonical root, literal validated IDs, argument arrays, operation allowlist, serialized execution, and no private imports or model parsing.
+- [ ] Implement `systura/1` success/error validation and lossless viewer transport; verify required envelope, node, edge, content, diagnostic, scope, and identity fields against the linked result schemas.
+- [ ] Implement the 30-second child timeout and child termination/reaping; verify no automatic retry and no surviving child after timeout.
+- [ ] Add real graph/node process tests over the fixtures; assert provenance, incoming/outgoing ownership, committed references, pending states, and exact values above 2^53 through the 100-digit CLI limit.
+- [ ] Add adapter tests for missing CLI, malformed/unsupported output, wrong field types, absent fields, and abnormal process exit; assert distinct errors rather than empty results.
+- [ ] Add real lock-contention and unfinished-journal tests; assert preserved `writer-busy`/`recovery-required` diagnostics with no repair or mutation.
+
+## Slice 2 — Local service
+
+- [ ] Add the foreground launcher with required canonical `--root`, optional `--port`, 127.0.0.1 binding, printed actual URL, and clear configuration/port-conflict errors.
+- [ ] Add fixed packaged-asset delivery and graph/node GET routes; reject arbitrary paths, unknown/duplicate parameters, browser-supplied roots/commands, and unsupported methods/routes.
+- [ ] Implement the complete HTTP admission policy, including duplicate-header detection, actual-port Host comparison, optional matching Origin, required same-origin fetch metadata, no CORS, and API no-store responses.
+- [ ] Add direct HTTP tests for every policy-matrix row and header variant; assert 403, no model data, and no started CLI child on rejected API requests.
+- [ ] Test canonical port-80 authority/origin handling without requiring privileged binding; record live port-80 coverage separately.
+- [ ] Add process tests for invalid roots/ports, port conflicts, loopback-only binding, and Ctrl-C during an active read; verify server and child processes stop.
+- [ ] Test path traversal, encoded path/ID attacks, option-like IDs, shell metacharacters, and rejected mutation methods; verify no command/path injection or repository changes.
+
+## Slice 3 — Exploration UI
+
+- [ ] Add packaged list/detail HTML, CSS, and JavaScript with explicit representation inputs, native controls, visible focus, labelled regions, live status, and usable narrow layout.
+- [ ] Implement ID/title search, clear-search, visible/total counts, and isolated/retired entries using graph data only.
+- [ ] Implement literal node detail with all supplied identity/state fields, definition text, repository/HEAD/state/scope, last-loaded status, and separate diagnostics.
+- [ ] Implement incoming/outgoing relationships using node data only; show source, target, direction, kind, exact pin, missing-reviewable versus non-reviewable pins, and child-to-parent Refines.
+- [ ] Implement endpoint selection and Back by direct node reads, including search-hidden and graph-absent IDs; preserve list counts and label successful graph-absent detail.
+- [ ] Add browser checks for search, clear-search, counts, selection, traversal, Back, provenance, and exact large-number display.
+- [ ] Test hostile text in titles, definitions, and diagnostics; verify literal display without scripts, active authored links, or external requests.
+
+## Slice 4 — Refresh and failures
+
+- [ ] Implement manual refresh of graph and selected ID, invalidating prior detail and preserving selection only when the requested node read succeeds.
+- [ ] Implement distinct loading, empty-model, no-match, unavailable CLI, incompatible-output, CLI-error, and disconnection states with explicit retry and stale labels for retained data.
+- [ ] Implement request-generation guards for selection, Back, and refresh; verify delayed older successes/errors cannot overwrite newer observations.
+- [ ] Test an external edge/pin edit between graph and node reads; verify detail and its provenance come only from the node result.
+- [ ] Test an endpoint added after graph load; verify traversal and Back read it without changing list counts.
+- [ ] Test endpoint removal before traversal and selected-ID absence after refresh; verify direct reads, explicit `unknown-id`, no unrelated old detail, and available Back/Refresh.
+- [ ] Test failed refresh and service disconnection with retained data; verify explicit stale status and recovery only after a new successful read.
+
+## Slice 5 — Acceptance and handoff
+
+- [ ] Execute the HTTP matrix in current desktop Chromium, including normal GET without Origin, unrelated-site fetches, and same-host different-port fetches; capture headers and no-child evidence for rejected reads.
+- [ ] Complete keyboard-only and screen-reader exploration, traversal, Back, refresh, loading/error announcements, and narrow-layout checks; record exact browser, Python, OS, and assistive-tool versions.
+- [ ] Inspect this repository offline through the viewer and capture network activity; verify only local requests during normal operation.
+- [ ] Compare model files, Systura indexes, Git index, and HEAD before/after read/safety sessions, excluding deliberate fixture edits; allow only the documented Git-metadata lock creation.
+- [ ] Run viewer tests and `python3 -m unittest discover -s tests -p 'test_systura*.py'`; record commands, totals, failures, and unresolved checks.
+- [ ] Write usage documentation for startup/stop, prerequisites, two-operation CLI compatibility, numeric transport, prototype limits, errors/retry, and measured test evidence.
+- [ ] Reconcile all eight project decisions with implementation under their completion rules; discover existing Systura records before allocation and record each resulting ID/path without invented approval or pins.
+- [ ] Validate/rebuild affected Systura indexes under protocol rules after the decision handoff; keep this authoring evidence separate from viewer read-only preservation evidence.
+- [ ] Update current project/task orientation for the implemented feature and document deferred work and incomplete acceptance without claiming full viewer conformance.
