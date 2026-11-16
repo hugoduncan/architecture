@@ -128,5 +128,8 @@ No item below is complete from document review alone.
   is still open.
 - [x] Investigate the remaining account-list and async requests and repeat isolated
   capture: account-list attempts are absent; two denied async attempts remain.
-- [ ] Investigate the remaining async trigger and repeat isolated capture; do not
-  claim local-only acceptance while external attempts remain.
+- [x] Investigate the remaining async trigger and repeat isolated capture: binary
+  strings associate it with AIM eligibility; two feature-name trials still yield
+  two denied external attempts. Ineffective flags were not retained.
+- [ ] Inspect the AIM eligibility feature gate or test a current unbranded Chromium
+  build; repeat isolated capture before claiming local-only acceptance.

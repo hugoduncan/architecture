@@ -1090,3 +1090,16 @@ remain unassessed and no satisfaction or new runtime test evidence is claimed.
 - Verification: netlog, browser-app, and browser-keyboard unittest modules — 3
   passed; Node presentation tests — 3 passed. No mocks, runtime dependencies, or
   Clojure changes. Both requested skills were read. Raw NetLog remains outside Git.
+
+
+## 2026-11-16 — AIM eligibility trigger investigation
+
+- Installed framework strings associate the remaining async endpoint with AIM
+  eligibility. Disabling the exposed k-prefixed feature name, then both prefixed
+  and unprefixed names, did not suppress it. Removed ineffective trial flags.
+- Both isolated real-browser runs passed exploration and preservation: 13 local
+  page requests, two external attempts denied with -10. Next: inspect the actual
+  feature gate or evaluate current unbranded Chromium; acceptance stays open.
+- Verification: netlog, browser-app, and browser-keyboard unittest modules — 3
+  passed; Node presentation tests — 3 passed. No mocks, production changes,
+  dependencies, or Clojure changes. Requested skills were read. No human blocker.

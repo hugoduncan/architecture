@@ -174,5 +174,7 @@ attempt external requests. Correlation now shows 10 external attempts ending in 
 local job starts without job errors. Offline operation passes, but literal local-only
 request acceptance remains open. The latest combined browser-service trial has two denied Google async requests
 and no account-list requests. All 13 page requests remain local and preservation
-checks pass. This does not meet literal local-only acceptance. Next: investigate
-the remaining async trigger; see acceptance.md. No scope change is inferred.
+checks pass. This does not meet literal local-only acceptance. The installed binary associates `/async/folae` with AIM eligibility. Disabling
+`kAimServerEligibilityEnabled` alone or with `AimServerEligibilityEnabled` did not
+remove the two attempts. Next: inspect the actual feature gate or use a current
+unbranded Chromium build; see acceptance.md. No scope change is inferred.

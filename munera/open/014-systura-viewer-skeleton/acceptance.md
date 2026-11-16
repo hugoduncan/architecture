@@ -145,3 +145,18 @@ The extra async attempt shows that attempt counts can vary; this is not proof of
 stable suppression. Next: investigate the async service trigger. No requests were
 redirected, no host network settings changed, and no production defaults changed.
 Literal local-only acceptance remains open.
+
+
+## AIM eligibility trial (2026-11-16)
+
+Installed Chrome framework strings associate `/async/folae` with AIM eligibility
+and expose `kAimServerEligibilityEnabled`. Two isolated captures tested disabling
+that name, then both that name and `AimServerEligibilityEnabled`. Both passed
+repository exploration and preservation with 13 local page requests, but each
+still contained two external Google requests ending in ERR_ACCESS_DENIED. These
+flags were removed because neither trial established suppression. Binary strings
+identify a candidate service, not its effective runtime feature gate.
+
+Next: inspect the feature gate or test a current unbranded Chromium build. No
+production or host-network settings changed. Local-only acceptance remains open;
+raw captures remain outside Git.
