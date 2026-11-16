@@ -386,3 +386,9 @@ Connection-only captures now produce an empty request-job list rather than a
 missing-event-type error. Connection evidence and coverage remain available; an
 empty request list is not a local-only acceptance verdict. Offline acceptance
 and supported probe avoidance remain open.
+
+
+Request jobs with omitted URL parameters remain in acceptance summaries with
+unknown host/port and an empty scheme. Their matched outcomes remain visible;
+unknown authority must not be counted as local traffic. No offline acceptance
+claim follows from this report handling.

@@ -40,7 +40,9 @@ def summarize(capture):
         source = (event['source']['type'], event['source']['id'])
         params = event.get('params', {})
         if event['phase'] == phases['PHASE_BEGIN']:
-            url = urlsplit(params['url'])
+            # Captures can omit URL parameters; keep the job without inventing
+            # an authority or discarding its later error evidence.
+            url = urlsplit(params.get('url', ''))
             jobs.setdefault(source, []).append({
                 'source_type': source[0], 'source_id': source[1],
                 'scheme': url.scheme,

@@ -261,3 +261,6 @@ No item below is complete from document review alone.
 
 - [x] Handle captures without a URL request-job event type; verify empty request
   summaries retain separate connection/coverage evidence without acceptance claims.
+
+- [x] Preserve request jobs with omitted URL parameters as unknown-authority
+  evidence; verify matched errors remain visible without classifying them as local.

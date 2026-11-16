@@ -1583,3 +1583,15 @@ remain unassessed and no satisfaction or new runtime test evidence is claimed.
   Clojure, production, dependency, or scope changes.
 - Next: supported resolver-probe avoidance and final offline review remain open.
   No new isolated capture, acceptance claim, or human blocker.
+
+
+## 2026-11-16 — Missing request authority evidence
+
+- Request jobs without URL parameters no longer abort the acceptance report.
+  Host/port remain null and scheme empty; matched error evidence is retained.
+  Unknown authority is not local traffic. Added a state-based test without mocks.
+- Verification: netlog, browser-app, and browser-keyboard unittest modules — 17
+  passed; Node presentation tests — 3 passed. Requested skills read; no Clojure,
+  production, dependency, or scope changes.
+- Next: supported resolver-probe avoidance and final offline review remain open.
+  No new isolated capture, acceptance claim, or human blocker.

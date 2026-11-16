@@ -318,3 +318,22 @@ class NetLogSummaryTests(unittest.TestCase):
         self.assertEqual(summarize({
             'constants': capture['constants'], 'events': [],
         }), [])
+
+    def test_request_without_url_retains_unknown_authority_and_error(self):
+        capture = {
+            'constants': {'logEventTypes': {'URL_REQUEST_START_JOB': 1},
+                          'logEventPhase': {'PHASE_BEGIN': 1, 'PHASE_END': 2}},
+            'events': [
+                {'type': 1, 'phase': 1, 'source': {'type': 4, 'id': 7}},
+                {'type': 1, 'phase': 2, 'source': {'type': 4, 'id': 7},
+                 'params': {'net_error': -10}},
+            ],
+        }
+        rows = summarize(capture)
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]['scheme'], '')
+        self.assertIsNone(rows[0]['host'])
+        self.assertIsNone(rows[0]['port'])
+        self.assertEqual(rows[0]['outcome'], 'error')
+        self.assertEqual(rows[0]['net_error'], -10)
+        self.assertEqual(rows[0]['source_id'], 7)
