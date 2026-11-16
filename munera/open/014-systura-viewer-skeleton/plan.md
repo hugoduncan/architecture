@@ -9,7 +9,7 @@ in [task decisions](task-decisions.md) and [project decisions](project-decisions
 The existing implementation.md is the execution record; append decisions and test
 results there. The first implementation pass adds the pure read-contract boundary and temporary-Git
 contract tests. The fixed process adapter and timeout cleanup are now implemented. Real fixture reads and contention/recovery coverage now pass through the adapter.
-Adapter failure coverage now passes through real child processes. Active-shutdown and adapter-level timeout coverage now pass. Successful concurrent graph/node serialization coverage now passes with real children, socket barriers, and an OS exclusion lock. The pure HTTP header policy now has parsed-header tests, including port-80 serialization. The HTTP read handler now integrates policy enforcement and fixed graph/node routes. Live socket tests cover rejection with no-child evidence and real CLI reads. Next: foreground launcher, packaged assets, and service lifecycle tests.
+Adapter failure coverage now passes through real child processes. Active-shutdown and adapter-level timeout coverage now pass. Successful concurrent graph/node serialization coverage now passes with real children, socket barriers, and an OS exclusion lock. The pure HTTP header policy now has parsed-header tests, including port-80 serialization. The HTTP read handler now integrates policy enforcement and fixed graph/node routes. Live socket tests cover rejection with no-child evidence and real CLI reads. Fixed packaged HTML/CSS now use an exact route allowlist and Host-only admission, with live safety tests. Next: foreground launcher and service lifecycle tests; the static shell has no exploration behavior yet.
 
 ### Structure and runtime
 

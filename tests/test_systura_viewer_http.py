@@ -26,7 +26,7 @@ class HttpTests(RepoFixture):
         self.server.server_close()
         self.thread.join(timeout=5)
 
-    def request(self, path='/api/graph', headers=None, method='GET'):
+    def request(self, path='/api/graph', headers=None, method='GET', raw=False):
         connection = http.client.HTTPConnection('127.0.0.1', self.server.server_port, timeout=5)
         try:
             connection.putrequest(method, path, skip_host=True, skip_accept_encoding=True)
@@ -39,6 +39,8 @@ class HttpTests(RepoFixture):
             self.assertEqual('no-store', response.getheader('Cache-Control'))
             self.assertFalse(any(key.lower().startswith('access-control-')
                                  for key, value in response.getheaders()))
+            if raw:
+                return response.status, body, response.getheader('Content-Type')
             return response.status, json.loads(body)
         finally:
             connection.close()
@@ -99,3 +101,32 @@ class HttpTests(RepoFixture):
                 self.assertEqual(405, self.request(method=method)[0])
         for ident in ('..%2Foutside', 'x%3Becho', '%24%28echo%29'):
             self.assertEqual('unknown-id', self.request('/api/node?id=' + ident)[1]['error']['code'])
+
+    def test_packaged_assets_allow_initial_navigation_but_not_repository_paths(self):
+        marker = self.repo.root / 'asset-child-started'
+        script = self.repo.root / 'asset-sentinel.py'
+        script.write_text(f'from pathlib import Path\nPath({str(marker)!r}).touch()\n')
+        self.adapter.cli = script
+        before = tree_state(self.repo.root)
+        navigation = [('Host', self.host), ('Sec-Fetch-Site', 'none')]
+        for path, content_type, text in (
+                ('/', 'text/html; charset=utf-8', b'Systura viewer'),
+                ('/viewer.css', 'text/css; charset=utf-8', b'focus-visible')):
+            with self.subTest(path=path):
+                status, body, actual_type = self.request(path, navigation, raw=True)
+                self.assertEqual(200, status)
+                self.assertEqual(content_type, actual_type)
+                self.assertIn(text, body)
+                self.assertEqual(403, self.request(path, [], raw=True)[0])
+                self.assertEqual(403, self.request(path, navigation + [('Host', self.host)],
+                                                   raw=True)[0])
+                self.assertEqual(405, self.request(path, method='POST')[0])
+        for path in ('/index.html', '/tests/example.html', '/viewer.css?root=/',
+                     '/%76iewer.css', '/../viewer/index.html', '/systura/requirements-index.tsv'):
+            with self.subTest(path=path):
+                self.assertEqual(404, self.request(path)[0])
+        self.assertEqual(403, self.request('/api/graph', navigation)[0])
+        self.assertFalse(marker.exists())
+        self.assertEqual(before, tree_state(self.repo.root))
+        self.assertEqual(502, self.request()[0])
+        self.assertTrue(marker.exists())

@@ -211,3 +211,22 @@
   than the API policy used by the current API-only handler. Add process-level Ctrl-C
   and port-conflict tests. Live port-80 and Chromium checks remain unexecuted. No
   scope change or blocker; no Clojure code changed.
+
+
+## 2026-11-16 — Slice 2c: packaged asset boundary
+
+- Added exact asset routes `/` and `/viewer.css`, resolved only against the viewer
+  checkout. Asset GETs use Host-only admission so initial browser navigation can
+  load. Other requests retain API admission; no directory or repository serving.
+- The static shell states its incomplete exploration status. No JavaScript, runtime
+  dependency, model read, or browser acceptance claim was added.
+- Live HTTP tests cover asset MIME types, initial-navigation headers, missing and
+  duplicate Host, rejected methods, encoded/traversal/query paths, and repository
+  preservation. A real sentinel child with a positive control verifies no CLI
+  process starts for asset requests or rejected routes. No mocks were used.
+- Verification: `python3 -m unittest tests.test_systura_viewer_http
+  tests.test_systura_viewer_http_policy tests.test_systura_viewer_process
+  tests.test_systura_viewer_contract tests.test_systura_operation_lock` — 35 passed.
+- Next: foreground launcher and process-level shutdown/port-conflict tests. The
+  complete service checklist remains open. No design-scope change or blocker;
+  no Clojure code changed. Unrelated working-tree edits were preserved.

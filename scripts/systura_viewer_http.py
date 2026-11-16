@@ -2,11 +2,19 @@
 
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
+from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
 from scripts.systura_viewer_contract import IncompatibleOutput, browser_value
 from scripts.systura_viewer_http_policy import rejection
 from scripts.systura_viewer_process import ReadFailure
+
+
+_ASSET_ROOT = Path(__file__).resolve().parent.parent / 'viewer'
+_ASSETS = {
+    '/': ('index.html', 'text/html; charset=utf-8'),
+    '/viewer.css': ('viewer.css', 'text/css; charset=utf-8'),
+}
 
 
 class ViewerServer(ThreadingHTTPServer):
@@ -26,8 +34,11 @@ class ViewerHandler(BaseHTTPRequestHandler):
 
     def respond(self, status, payload):
         body = json.dumps(browser_value(payload), ensure_ascii=True).encode('utf-8')
+        self.send_bytes(status, body, 'application/json; charset=utf-8')
+
+    def send_bytes(self, status, body, content_type):
         self.send_response(status)
-        self.send_header('Content-Type', 'application/json; charset=utf-8')
+        self.send_header('Content-Type', content_type)
         self.send_header('Content-Length', str(len(body)))
         self.send_header('Cache-Control', 'no-store')
         self.send_header('X-Content-Type-Options', 'nosniff')
@@ -43,9 +54,19 @@ class ViewerHandler(BaseHTTPRequestHandler):
         self.respond(status, {'error': {'code': code, 'message': message}})
 
     def do_GET(self):
-        reason = rejection(self.headers, self.server.server_port, api=True)
+        asset = _ASSETS.get(self.path)
+        reason = rejection(self.headers, self.server.server_port, api=asset is None)
         if reason:
             self.fail(403, 'forbidden', reason)
+            return
+        if asset is not None:
+            filename, content_type = asset
+            try:
+                body = (_ASSET_ROOT / filename).read_bytes()
+            except OSError:
+                self.fail(503, 'asset-unavailable', 'Packaged asset is unavailable.')
+            else:
+                self.send_bytes(200, body, content_type)
             return
         try:
             target = urlsplit(self.path)
