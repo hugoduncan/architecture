@@ -1819,3 +1819,9 @@ remain unassessed and no satisfaction or new runtime test evidence is claimed.
 
 - Addressed 1 review step. ReadError.cliResult now carries only CLI envelopes; service failures render no observation or diagnostic panel. Nullable CLI evidence and retained graph provenance remain intact.
 - Verification: 7 real-browser failure, read, and hostile-content tests passed. Corrected the new test to match the existing diagnostic panel structure. No blockers.
+
+## 2026-11-16 — Code-shaper follow-up 2
+
+- Addressed 1 review step. Shared test-only DevTools transport buffers bytes through NUL framing before UTF-8 decoding; scenario assertions remain separate. Deterministic checks cover multibyte splits, split messages, and combined messages.
+- Verification: 72 viewer Python tests and 6 Node tests passed. Keyboard, hostile-content, and repository browser scenarios passed; repository files, Git index, and HEAD were unchanged (`PYTHONPATH=. python3 viewer/tests/repository_offline.py`).
+- Additional OS-isolated rerun failed at Chromium sandbox initialization (Operation not permitted); no new OS-isolated acceptance is claimed. The initial repository command also needed `PYTHONPATH=.`. Neither limits the required transport/scenario checks. No remaining review-step blockers.

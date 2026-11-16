@@ -233,7 +233,7 @@ hostile-content external-request safety checks above.
   provenance and retained successful graph observations. Extend failure checks to
   assert that service-only failures create no observation or diagnostic panel,
   while CLI failures still display their supplied evidence.
-- [ ] Make the Chrome DevTools pipe reader UTF-8 safe and share its transport
+- [x] Make the Chrome DevTools pipe reader UTF-8 safe and share its transport
   implementation across `viewer/tests/keyboard.mjs`, `hostile-network.mjs`, and
   `repository-offline.mjs`. Each currently calls `chunk.toString()` before joining
   pipe chunks. Pipe boundaries can split a UTF-8 character; splitting the bytes of

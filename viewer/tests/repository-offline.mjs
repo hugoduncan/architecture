@@ -1,4 +1,5 @@
 // Repository read smoke check with page-level network capture and external request blocking.
+import {devtoolsPipe} from './devtools-pipe.mjs';
 import {spawn} from 'node:child_process';
 import assert from 'node:assert/strict';
 import {once} from 'node:events';
@@ -15,39 +16,16 @@ function markStage(value) {
   stage = value;
   console.error(`Repository check: ${stage}`);
 }
-let sequence = 0;
-let buffer = '';
-const pending = new Map();
 let onPaused;
 const requests = [];
-
-chrome.stdio[4].on('data', chunk => {
-  buffer += chunk.toString();
-  let end;
-  while ((end = buffer.indexOf('\0')) !== -1) {
-    const message = JSON.parse(buffer.slice(0, end));
-    buffer = buffer.slice(end + 1);
-    if (message.method === 'Network.loadingFailed') {
-      console.error('Page request failed:', message.params.errorText);
-    }
-    if (message.method === 'Network.requestWillBeSent') requests.push(message.params.request.url);
-    if (message.method === 'Fetch.requestPaused') onPaused?.(message.params);
-    if (pending.has(message.id)) {
-      const {resolve, reject} = pending.get(message.id);
-      pending.delete(message.id);
-      if (message.error) reject(Error(JSON.stringify(message.error)));
-      else resolve(message.result);
-    }
+const {command, pendingMethods} = devtoolsPipe(chrome, message => {
+  if (message.method === 'Network.loadingFailed') {
+    console.error('Page request failed:', message.params.errorText);
   }
+  if (message.method === 'Network.requestWillBeSent') requests.push(message.params.request.url);
+  if (message.method === 'Fetch.requestPaused') onPaused?.(message.params);
 });
-function command(method, params = {}, sessionId) {
-  return new Promise((resolve, reject) => {
-    const id = ++sequence;
-    pending.set(id, {resolve, reject, method});
-    chrome.stdio[3].write(JSON.stringify({id, method, params, sessionId}) + '\0');
-  });
-}
-const timeout = setTimeout(() => { console.error(`Repository check timed out at ${stage}; pending: ${[...pending.values()].map(value => value.method).join(', ')}`); chrome.kill(); process.exitCode = 1; }, 20000);
+const timeout = setTimeout(() => { console.error(`Repository check timed out at ${stage}; pending: ${pendingMethods().join(', ')}`); chrome.kill(); process.exitCode = 1; }, 20000);
 try {
   markStage('create target');
   const {targetId} = await command('Target.createTarget', {url: 'about:blank'});

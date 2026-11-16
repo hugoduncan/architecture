@@ -1,4 +1,5 @@
 // Real browser keyboard input through the Chrome DevTools pipe. No DOM clicks.
+import {devtoolsPipe} from './devtools-pipe.mjs';
 import {spawn} from 'node:child_process';
 import assert from 'node:assert/strict';
 
@@ -7,33 +8,10 @@ const chrome = spawn(browser, ['--headless', '--no-first-run',
   '--disable-background-networking', '--remote-debugging-pipe',
   `--user-data-dir=${profile}`, 'about:blank'],
 {stdio: ['ignore', 'ignore', 'ignore', 'pipe', 'pipe']});
-let sequence = 0;
-let buffer = '';
-const pending = new Map();
 let onPaused;
-
-chrome.stdio[4].on('data', chunk => {
-  buffer += chunk.toString();
-  let end;
-  while ((end = buffer.indexOf('\0')) !== -1) {
-    const message = JSON.parse(buffer.slice(0, end));
-    buffer = buffer.slice(end + 1);
-    if (message.method === 'Fetch.requestPaused') onPaused?.(message.params);
-    if (pending.has(message.id)) {
-      const {resolve, reject} = pending.get(message.id);
-      pending.delete(message.id);
-      if (message.error) reject(Error(JSON.stringify(message.error)));
-      else resolve(message.result);
-    }
-  }
+const {command} = devtoolsPipe(chrome, message => {
+  if (message.method === 'Fetch.requestPaused') onPaused?.(message.params);
 });
-function command(method, params = {}, sessionId) {
-  return new Promise((resolve, reject) => {
-    const id = ++sequence;
-    pending.set(id, {resolve, reject});
-    chrome.stdio[3].write(JSON.stringify({id, method, params, sessionId}) + '\0');
-  });
-}
 const timeout = setTimeout(() => { console.error('Keyboard check timed out'); chrome.kill(); process.exitCode = 1; }, 20000);
 try {
   const {targetId} = await command('Target.createTarget', {url: 'about:blank'});
