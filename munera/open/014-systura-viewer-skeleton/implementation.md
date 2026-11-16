@@ -18,3 +18,15 @@
 
 - No new inconsistency review feedback. Scope unchanged; the two ambiguity
   follow-ups remain open. Did not review plan.md or steps.md.
+
+## 2026-11-16 — Design follow-up handoff
+
+- `scripts/systura_graph.py` confirms that `neighbourhood` returns incoming/outgoing
+  edges and `graph` returns all edges. Use this as contract evidence only, not as a
+  viewer import. For observation ownership, preserve the provenance rules in
+  `systura/systura-viewer/requirements/VIEW-R4-identify-model-state-and-evidence-scope.md`.
+- For HTTP policy, distinguish preventing a request from executing from preventing
+  another origin from reading its response; disabling CORS alone does not establish
+  request rejection. Check the policy against
+  `systura/systura-viewer/decisions/VIEW-D3-use-a-request-token-and-localhost-by-default.md`;
+  its secret-token obligation applies to writes, not automatically to this read slice.
