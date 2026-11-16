@@ -5,6 +5,21 @@ import sys
 from urllib.parse import urlsplit
 
 
+def summarize_coverage(capture):
+    """Report capture event coverage without inferring complete network capture."""
+    known = set(capture['constants']['logEventTypes'].values())
+    unknown = {}
+    for event in capture['events']:
+        kind = event['type']
+        if kind not in known:
+            unknown[kind] = unknown.get(kind, 0) + 1
+    return {
+        'event_count': len(capture['events']),
+        'unknown_event_types': [
+            {'type': kind, 'count': count} for kind, count in unknown.items()],
+    }
+
+
 def summarize(capture):
     """Correlate job starts and ends by NetLog source; retain unknown outcomes."""
     types = capture['constants']['logEventTypes']
@@ -99,7 +114,8 @@ def summarize_transfer_sources(capture):
 if __name__ == '__main__':
     with open(sys.argv[1], encoding='utf-8') as stream:
         capture = json.load(stream)
-        print(json.dumps({'request_jobs': summarize(capture),
+        print(json.dumps({'coverage': summarize_coverage(capture),
+                          'request_jobs': summarize(capture),
                           'network_events': summarize_connections(capture),
                           'transfer_sources': summarize_transfer_sources(capture)},
                          indent=2))

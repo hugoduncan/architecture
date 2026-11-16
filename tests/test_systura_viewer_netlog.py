@@ -1,7 +1,7 @@
 """State-based checks for the opt-in capture summary, without browser mocks."""
 
 import unittest
-from viewer.tests.netlog_summary import summarize, summarize_connections, summarize_transfer_sources
+from viewer.tests.netlog_summary import summarize, summarize_connections, summarize_transfer_sources, summarize_coverage
 
 
 class NetLogSummaryTests(unittest.TestCase):
@@ -261,3 +261,23 @@ class NetLogSummaryTests(unittest.TestCase):
         self.assertEqual(groups[0]['connections'][0]['time'], '9007199254740993')
         self.assertEqual(groups[0]['transfers'][0]['time'], '9007199254740994')
         self.assertIsNone(groups[1]['transfers'][0]['time'])
+
+
+    def test_coverage_exposes_unknown_types_without_copying_event_data(self):
+        capture = {
+            'constants': {'logEventTypes': {'SOCKET_CONNECT': 1}},
+            'events': [
+                {'type': 1},
+                {'type': 99, 'params': {'secret': 'private payload'}},
+                {'type': 99},
+                {'type': 100},
+            ],
+        }
+        self.assertEqual(summarize_coverage(capture), {
+            'event_count': 4,
+            'unknown_event_types': [
+                {'type': 99, 'count': 2}, {'type': 100, 'count': 1}],
+        })
+        self.assertEqual(summarize_coverage({
+            'constants': capture['constants'], 'events': [],
+        }), {'event_count': 0, 'unknown_event_types': []})

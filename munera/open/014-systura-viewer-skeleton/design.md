@@ -334,3 +334,8 @@ before numeric-address initialization and local/cache resolution. Switching to
 that request API does not supply a probe bypass. See acceptance.md for the bounded
 source finding. No new capture or acceptance claim; supported probe avoidance
 and final offline review remain open.
+
+
+The acceptance report now includes total event count and unknown event-type counts.
+Review unknown types before relying on filtered connection evidence; an empty list
+does not establish complete network capture. Offline acceptance remains open.

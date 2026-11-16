@@ -1507,3 +1507,16 @@ remain unassessed and no satisfaction or new runtime test evidence is claimed.
   passed; Node presentation tests — 3 passed. Existing state and real-process
   tests suffice for this source-only slice; no mocks or new tests. Both requested
   skills were read; no Clojure changes.
+
+
+## 2026-11-16 — Capture coverage evidence
+
+- Added `coverage` to the acceptance report with total event count and unknown
+  event-type counts. This exposes unmapped types before reviewers rely on filtered
+  connection evidence; it is not a complete-capture or offline acceptance verdict.
+- Verification: netlog, browser-app, and browser-keyboard unittest modules — 14
+  passed; Node presentation tests — 3 passed. New state-based tests cover repeated
+  unknown types and empty captures without mocks or payload disclosure. Requested
+  skills read; no Clojure, production, dependency, or scope changes.
+- Next: supported resolver-probe avoidance and final offline review remain open.
+  No new isolated capture or human blocker.

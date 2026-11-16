@@ -238,3 +238,6 @@ No item below is complete from document review alone.
 - [x] Check the snapshot service-endpoint resolver entry path: both request APIs
   run reachability before local/cache resolution. Do not propose an API or
   host-cache switch as a bypass on this evidence; offline acceptance stays open.
+
+- [x] Expose total capture event count and unknown event-type counts; verify empty
+  captures and repeated unknown types with state-based tests without payload output.
