@@ -312,3 +312,7 @@ The request-job evidence summary preserves the first matched end outcome; an
 unmatched repeated end cannot turn a recorded error into completion. This is
 defensive capture handling, not new offline evidence. Probe avoidance and final
 offline acceptance remain open.
+
+Request-job summaries now include `source_type` beside `source_id`, so manual
+correlation with connection events retains the full source identity. This adds
+evidence metadata only; offline acceptance and probe avoidance remain open.

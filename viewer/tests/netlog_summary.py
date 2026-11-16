@@ -18,7 +18,8 @@ def summarize(capture):
         if event['phase'] == phases['PHASE_BEGIN']:
             url = urlsplit(params['url'])
             jobs.setdefault(source, []).append({
-                'source_id': source[1], 'scheme': url.scheme,
+                'source_type': source[0], 'source_id': source[1],
+                'scheme': url.scheme,
                 'host': url.hostname,
                 'outcome': 'unfinished',
             })

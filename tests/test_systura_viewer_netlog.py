@@ -33,6 +33,27 @@ class NetLogSummaryTests(unittest.TestCase):
         self.assertNotIn('initiator', str(result))
         self.assertNotIn('hidden', str(result))
 
+    def test_request_jobs_expose_full_source_identity(self):
+        def event(source_type, phase, params):
+            return {'type': 1, 'phase': phase,
+                    'source': {'type': source_type, 'id': 7}, 'params': params}
+
+        capture = {
+            'constants': {'logEventTypes': {'URL_REQUEST_START_JOB': 1},
+                          'logEventPhase': {'PHASE_BEGIN': 1, 'PHASE_END': 2}},
+            'events': [
+                event(4, 1, {'url': 'https://example.org/'}),
+                event(5, 1, {'url': 'http://127.0.0.1/'}),
+                event(5, 2, {}),
+                event(4, 2, {'net_error': -10}),
+            ],
+        }
+        rows = summarize(capture)
+        self.assertEqual(
+            [(row['source_type'], row['source_id'], row['net_error'])
+             for row in rows],
+            [(4, 7, -10), (5, 7, 0)])
+
     def test_unmatched_end_does_not_replace_a_completed_attempt(self):
         def event(phase, params):
             return {'type': 1, 'phase': phase,

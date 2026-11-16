@@ -1390,3 +1390,16 @@ remain unassessed and no satisfaction or new runtime test evidence is claimed.
   passed; Node presentation tests — 3 passed. Requested skills read; no Clojure
   changes, dependencies, or new isolated capture. Next: supported resolver-probe
   avoidance and final offline acceptance remain open. No human blocker.
+
+
+## 2026-11-16 — Request source identity
+
+- Added `source_type` beside the existing `source_id` in request-job summaries.
+  Reviewers can now correlate full identities with connection evidence; existing
+  report fields remain unchanged. A state-based test covers equal IDs with distinct
+  types and interleaved outcomes, without mocks.
+- Verification: netlog, browser-app, and browser-keyboard unittest modules — 9
+  passed; Node presentation tests — 3 passed. Both requested skills were read;
+  no Clojure, production, dependency, or scope changes. No new isolated capture
+  or acceptance claim. Next: supported resolver-probe avoidance and final offline
+  evidence review remain open. No human blocker.

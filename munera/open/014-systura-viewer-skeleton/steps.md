@@ -207,3 +207,6 @@ No item below is complete from document review alone.
 
 - [x] Preserve matched request-job outcomes when a capture contains unmatched
   end events; verify a denied attempt cannot be overwritten as completed.
+
+- [x] Retain source type with request-job source ID; verify interleaved equal IDs
+  of different types preserve distinct outcomes in the acceptance report.
