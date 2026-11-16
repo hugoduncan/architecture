@@ -140,5 +140,8 @@ No item below is complete from document review alone.
 - [x] Repeat unbranded capture with suppression flags and investigate timeout
   reproducibility: two runs pass without timeout; each has two denied external
   attempts. The original timeout cause remains unknown.
-- [ ] Inspect snapshot-specific AIM feature configuration and test whether the
-  remaining external attempts can be suppressed without redirecting requests.
+- [x] Inspect snapshot-specific AIM feature configuration and test whether the
+  remaining external attempts can be suppressed without redirecting requests:
+  combined prefixed/unprefixed AIM flags yield 13 local jobs and no external jobs.
+- [ ] Repeat the successful isolated AIM-suppression capture and review browser-wide
+  capture limits before completing offline acceptance.

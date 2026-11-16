@@ -211,5 +211,7 @@ The unbranded snapshot now completes isolated exploration with command-stage and
 browser-error reporting. The earlier timeout did not recur; its cause is not
 established. Two subsequent suppression-wrapper runs both pass exploration and
 preservation, each with 13 local page requests and two denied external attempts.
-No timeout recurred; its cause remains unknown. Next: inspect snapshot-specific
-AIM feature configuration; see acceptance.md. Local-only acceptance stays open.
+No timeout recurred; its cause remains unknown. The snapshot-specific combined AIM flag trial now passes with 13 local NetLog
+request jobs and no external request jobs. Repeat this result and review capture
+limits before completing acceptance; see acceptance.md. Individual flag effects
+are not established. Local-only acceptance stays open.

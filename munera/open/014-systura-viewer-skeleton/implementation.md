@@ -1154,3 +1154,17 @@ remain unassessed and no satisfaction or new runtime test evidence is claimed.
 - Verification: netlog, browser-app, and browser-keyboard unittest modules — 3
   passed; Node presentation tests — 3 passed. Real processes and state assertions,
   no mocks. Requested skills read; no Clojure changes or new tests needed.
+
+
+## 2026-11-16 — Snapshot AIM suppression result
+
+- Combined prefixed/unprefixed AIM feature flags suppress the remaining external
+  request jobs in one isolated snapshot run. Retained the combination only in the
+  acceptance wrapper; individual flag effects remain unknown. No redirects or
+  production changes. Next: repeat capture and finish the evidence-limit review.
+- Exploration and preservation pass: 13 local page requests, 13 local NetLog jobs,
+  no external jobs, unchanged files/index/HEAD. Raw logs remain outside Git.
+- Verification: netlog, browser-app, and browser-keyboard tests — 3 passed; Node
+  presentation tests — 3 passed. Real processes and state assertions, no mocks.
+  Requested skills read; no Clojure changes, dependencies, or human blocker.
+  Offline acceptance stays open pending repeat verification.

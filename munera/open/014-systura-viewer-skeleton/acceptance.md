@@ -227,3 +227,22 @@ Raw logs remain outside Git as `suppression-repeat.json` and
 browser executable changed to the snapshot. No host network settings changed.
 Next: inspect snapshot-specific AIM configuration rather than assume Chrome and
 the snapshot use identical feature gates.
+
+
+## Snapshot AIM suppression result (2026-11-16)
+
+Snapshot 1745788 contains the AIM startup, identity-change, and eligibility feature
+strings. A combined trial disables both k-prefixed and unprefixed forms of
+AimEnabled, AimServerRequestOnStartupEnabled, AimServerRequestOnIdentityChangeEnabled,
+and AimServerEligibilityEnabled, in addition to the existing suppression flags.
+The acceptance-only wrapper now retains this combination. Individual flag effects
+are not established; upstream main source is not proof of this snapshot's gates.
+
+The isolated run passes exploration and preservation. Page capture contains 13
+local requests; the complete NetLog summary contains 13 local request jobs, all
+without job errors, and no external request jobs. No requests were redirected.
+Raw evidence stays outside Git at `/tmp/systura-chromium-1745788/aim-trial.json`;
+`aim-trial.sh` uses the snapshot executable with the committed flag combination.
+No production defaults or host network settings changed. Repeat this result and
+review capture limits before completing offline acceptance. NetLog request jobs
+are not an all-process packet capture.
