@@ -1607,3 +1607,16 @@ remain unassessed and no satisfaction or new runtime test evidence is claimed.
   Requested skills read; no Clojure, production, dependency, or scope changes.
 - Next: supported resolver-probe avoidance and final offline review remain open.
   No new isolated capture, acceptance claim, or human blocker.
+
+
+## 2026-11-16 — Network-service switch boundary
+
+- Snapshot public network-service switches expose no probe-disable control;
+  address-space overrides only classify endpoints. Next inspect browser/embedder
+  consumers rather than trial an unverified historical flag. No new capture or
+  acceptance claim; offline checks remain open.
+- Verification: netlog, browser-app, and browser-keyboard unittest modules — 18
+  passed; Node presentation tests — 3 passed. Existing state/real-process tests
+  suffice for this source-only slice; no mocks or new tests. Requested skills
+  read; no Clojure, runtime, dependency, scope, or host-network changes. No human
+  blocker established.

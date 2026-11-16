@@ -377,3 +377,10 @@ Malformed request URL authorities now remain as unknown-authority jobs rather
 than aborting the evidence summary. Matched errors remain visible; parser error
 text is excluded because it can contain private URL data. This is defensive
 report handling, not new capture evidence or offline acceptance.
+
+
+The snapshot public network-service switch list has no IPv6 probe-disable control;
+address-space overrides classify endpoints rather than disable probes. See
+[acceptance.md](acceptance.md). Next inspect browser/embedder configuration consumers;
+this bounded finding does not exclude all browser switches. No new capture or
+acceptance claim; offline items remain open.

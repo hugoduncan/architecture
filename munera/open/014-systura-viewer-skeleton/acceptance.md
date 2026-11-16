@@ -649,3 +649,19 @@ Thus this custom-DNS branch supplies no probe bypass on the traced construction
 path; disabling its cache is not reachability-cache control. No browser setting
 or new capture was tested. This does not exhaust other configurations. Next:
 assess remaining supported gates and complete the offline evidence review.
+
+
+## Network-service switch boundary (2026-11-16)
+
+Inspected `services/network/public/cpp/network_switches.cc` and `.h`, plus
+`services/network/network_service.cc`, at snapshot commit
+`122d07be4a4546c1d26c8071680f50b914c814d9` through pinned raw Chromium
+source. The public network-service switch list has host-resolver mapping rules
+but no IPv6 reachability-disable switch. Service construction sets only insecure
+DNS mode on default ManagerOptions before constructing HostResolverManager.
+IP-address-space overrides classify endpoints; they are not a probe-disable control.
+
+This bounded inspection does not cover every browser/embedder switch or feature.
+Do not invent a `--disable-ipv6` trial from an old switch name without a current
+consumer. Next: inspect browser/embedder resolver configuration consumers before
+another capture. No new isolated run or offline acceptance claim follows.

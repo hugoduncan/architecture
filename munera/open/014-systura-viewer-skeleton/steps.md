@@ -268,3 +268,10 @@ No item below is complete from document review alone.
 - [x] Preserve jobs with malformed URL ports or IPv6 authorities as unknown
   authority; verify matched errors and exclusion of private parser text with
   state-based tests. Offline acceptance remains unchecked.
+
+
+- [x] Inspect snapshot public network-service switches and construction for a
+  reachability-disable control: none appears in this bounded surface. Address-space
+  classification is not probe suppression; no speculative flag retained.
+- [ ] Inspect browser/embedder resolver configuration consumers for supported probe
+  controls before another isolated capture.
