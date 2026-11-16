@@ -1786,3 +1786,9 @@ remain unassessed and no satisfaction or new runtime test evidence is claimed.
 - Both temporary mutations fail: ignoring Refresh misses the graph barrier;
   omitting its selected-node read misses the new error observation. Production
   code is unchanged. Verification: 72 viewer Python tests and 3 Node tests passed.
+
+## 2026-11-16 — Test-shaper review after removed-selection follow-up
+
+- No new actionable findings. Foreground verification: 72 viewer Python tests and
+  3 Node tests passed. An initial background run inherited ignored SIGINT and
+  caused two launcher timeouts; the foreground run resolved that test-run error.
