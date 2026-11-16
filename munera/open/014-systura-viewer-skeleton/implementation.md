@@ -355,3 +355,20 @@
   error diagnostics and stale-state coverage. Layout CSS and live regions exist,
   but keyboard, narrow-layout, and screen-reader acceptance are not established.
   No scope change or blocker. Unrelated working-tree edits were preserved.
+
+
+## 2026-11-16 — Slice 3e/4a: external-change observations
+
+- Added a real Chromium test with explicit fixture-edit barriers and public CLI
+  reads. A committed endpoint/pin added after graph load appears only in node
+  detail, with a new HEAD; graph provenance and counts remain unchanged. Traversal
+  and Back both read the graph-absent endpoint directly.
+- Removal before traversal returns `unknown-id` without old detail. Refresh reads
+  that selected ID even when absent from its new graph; Back still restores R1.
+  Repository/index/HEAD checks between deliberate fixture edits and after reads
+  pass. No production change, mocks, dependency, or Clojure change was needed.
+- Verification: browser-changes, browser-app, browser-reads, renderer, and HTTP
+  unittest modules — 10 passed; `node --test viewer/tests/*.test.mjs` — 3 passed.
+- Next: deterministic out-of-order responses and failure/stale recovery coverage.
+  This test does not establish accessibility, full HTTP browser safety, or offline
+  acceptance. No scope change or blocker. Unrelated working-tree edits preserved.

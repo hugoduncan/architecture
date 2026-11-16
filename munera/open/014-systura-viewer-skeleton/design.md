@@ -126,3 +126,9 @@ CLI in a temporary Git repository. Exact revisions, literal endpoint IDs, and
 retained CLI error diagnostics are verified. The shell now connects reads, search, detail, traversal, Back, and Refresh.
 Real Chromium checks cover these basic paths; full failure, safety, and accessibility
 acceptance remains pending.
+
+Real Chromium now verifies external relationship/pin edits after graph load,
+separate graph/node HEAD provenance, graph-absent endpoint traversal and Back,
+and removal before traversal and refresh. Direct reads preserve list counts until
+Refresh; `unknown-id` clears old detail and leaves Back available. Failure ordering,
+stale-state recovery, and full accessibility/safety acceptance remain pending.

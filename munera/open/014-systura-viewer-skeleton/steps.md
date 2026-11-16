@@ -42,7 +42,7 @@ No item below is complete from document review alone.
 - [x] Implement ID/title search, clear-search, visible/total counts, and isolated/retired entries using graph data only.
 - [x] Implement literal node detail with all supplied identity/state fields, definition text, repository/HEAD/state/scope, last-loaded status, and separate diagnostics.
 - [x] Implement incoming/outgoing relationships using node data only; show source, target, direction, kind, exact pin, missing-reviewable versus non-reviewable pins, and child-to-parent Refines.
-- [ ] Implement endpoint selection and Back by direct node reads, including search-hidden and graph-absent IDs; preserve list counts and label successful graph-absent detail.
+- [x] Implement endpoint selection and Back by direct node reads, including search-hidden and graph-absent IDs; preserve list counts and label successful graph-absent detail.
 - [x] Add browser checks for search, clear-search, counts, selection, traversal, Back, provenance, and exact large-number display.
 - [ ] Test hostile text in titles, definitions, and diagnostics; verify literal display without scripts, active authored links, or external requests.
 
@@ -51,9 +51,9 @@ No item below is complete from document review alone.
 - [ ] Implement manual refresh of graph and selected ID, invalidating prior detail and preserving selection only when the requested node read succeeds.
 - [ ] Implement distinct loading, empty-model, no-match, unavailable CLI, incompatible-output, CLI-error, and disconnection states with explicit retry and stale labels for retained data.
 - [ ] Implement request-generation guards for selection, Back, and refresh; verify delayed older successes/errors cannot overwrite newer observations.
-- [ ] Test an external edge/pin edit between graph and node reads; verify detail and its provenance come only from the node result.
-- [ ] Test an endpoint added after graph load; verify traversal and Back read it without changing list counts.
-- [ ] Test endpoint removal before traversal and selected-ID absence after refresh; verify direct reads, explicit `unknown-id`, no unrelated old detail, and available Back/Refresh.
+- [x] Test an external edge/pin edit between graph and node reads; verify detail and its provenance come only from the node result.
+- [x] Test an endpoint added after graph load; verify traversal and Back read it without changing list counts.
+- [x] Test endpoint removal before traversal and selected-ID absence after refresh; verify direct reads, explicit `unknown-id`, no unrelated old detail, and available Back/Refresh.
 - [ ] Test failed refresh and service disconnection with retained data; verify explicit stale status and recovery only after a new successful read.
 
 ## Slice 5 — Acceptance and handoff
