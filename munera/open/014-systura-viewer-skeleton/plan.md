@@ -361,3 +361,10 @@ The acceptance report includes total event count, observed known event names/cou
 and unknown event-type counts. Review the inventory before relying on filtered
 connection evidence: known types can also be excluded by that filter. Empty unknown
 types do not establish complete network capture. Offline acceptance remains open.
+
+
+Retained-capture inventory review accounts for 1,202 mapped events. The omitted
+proxy results are DIRECT; the two socket-open events correlate with the known
+denied IPv6 probes, not additional sockets. See acceptance.md. This supplies no
+new isolation or all-process capture evidence. Supported probe avoidance and
+final offline acceptance remain open; no design or runtime change is required.

@@ -1533,3 +1533,15 @@ remain unassessed and no satisfaction or new runtime test evidence is claimed.
   Clojure, production, dependency, or scope changes.
 - Next: use the inventory in final evidence review; supported resolver-probe
   avoidance remains open. No human blocker established.
+
+
+## 2026-11-16 — Retained event inventory review
+
+- Reviewed 1,202 mapped events in reproducible-profile.json. All 13 proxy results
+  are DIRECT; both omitted socket-open sources match the known denied IPv6 probes.
+  No new capture or local-only acceptance claim. Next: supported probe avoidance;
+  further report fields need a concrete evidence gap. No human blocker.
+- Verification: netlog, browser-app, and browser-keyboard unittest modules — 15
+  passed; Node presentation tests — 3 passed. Existing state/real-process tests
+  suffice for this evidence-review slice; no mocks or new tests. Requested skills
+  read; no Clojure, runtime, dependency, host-network, or scope changes.

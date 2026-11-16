@@ -599,3 +599,21 @@ or relying on a host-cache hit does not bypass the initial check on these paths.
 This is not evidence that every browser configuration has been exhausted. No
 configuration trial, new capture, or acceptance result is claimed. Next: assess
 remaining supported resolver gates; retain the offline acceptance items.
+
+
+## Retained capture inventory review (2026-11-16)
+
+Reviewed `reproducible-profile.json` with the checked-in coverage inventory:
+1,202 events, with no unmapped event types. The connection filter omits socket
+lifecycle/pool events, proxy resolution, HTTP transactions, caches, cookies, and
+request lifecycle events. A mapped type is not necessarily a retained network row.
+
+All 13 resolved proxy lists report DIRECT. The two SOCKET_OPEN events share exact
+source identities (type 49, IDs 21 and 83) with the already reported denied IPv6
+SOCKET_CONNECT events to `[2001:4860:4860::8888]:443` (-10). They are not additional
+unattributed sockets. No socket payloads, headers, or raw capture are published.
+
+This inventory review does not establish all-process coverage or remove the two
+external connection attempts. No new isolated run is claimed. Final offline
+acceptance stays open; next assess supported resolver-probe avoidance rather than
+adding more summary fields without an identified evidence need.

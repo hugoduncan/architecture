@@ -244,3 +244,8 @@ No item below is complete from document review alone.
 
 - [x] Include observed known event names/counts in capture coverage so reviewers
   can inspect events omitted by the network filter; test without payload output.
+
+
+- [x] Review the retained capture's known-event inventory beyond the connection
+  filter: all 13 proxy results are DIRECT; both socket-open sources correlate
+  with known denied IPv6 probes. Do not infer complete capture or acceptance.
