@@ -40,7 +40,9 @@ termination; never accept a command, path, or root from HTTP input.
 Invoke only `graph --state working` and `node --content --state working` with explicit
 `--root` before the command. Serialize viewer CLI execution to avoid contention
 between its own reads; preserve external `writer-busy` errors without retry. Apply
-a 30-second child deadline, terminate/reap on timeout, and report the failed read.
+a 30-second child deadline. Run each CLI in a new POSIX session; kill its process
+group on timeout or shutdown and reap the direct child with a bounded wait. Never
+wait without a deadline for inherited pipes. Report the failed read.
 
 Validate success and error envelopes (including null scope on CLI errors), required
 fields, types, operation scope, and

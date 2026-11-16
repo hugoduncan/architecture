@@ -2,6 +2,8 @@
 
 from pathlib import Path
 import re
+import os
+import signal
 import subprocess
 import sys
 import threading
@@ -40,13 +42,22 @@ class ProcessRunner:
         self._child = None
         self._closed = False
 
+    @staticmethod
+    def _kill_group(child):
+        # The CLI and its Git children share a new session/process group.
+        # Kill the group even if its leader has already exited.
+        try:
+            os.killpg(child.pid, signal.SIGKILL)
+        except ProcessLookupError:
+            pass
+
     def close(self):
-        """Stop admission and kill/reap the active child, if present."""
+        """Stop admission and terminate the active CLI process group."""
         with self._state:
             self._closed = True
             if self._child is not None:
-                self._child.kill()
-                self._child.wait()
+                self._kill_group(self._child)
+                self._child.wait(timeout=1)
 
     def run(self, arguments):
         with self._serial:
@@ -55,7 +66,7 @@ class ProcessRunner:
                     raise ReadFailure('stopped', 'Viewer reads have stopped.')
                 try:
                     child = subprocess.Popen(arguments, stdout=subprocess.PIPE,
-                                             stderr=subprocess.PIPE)
+                                             stderr=subprocess.PIPE, start_new_session=True)
                 except OSError as exc:
                     raise ReadFailure('unavailable-cli', str(exc)) from exc
                 self._child = child
@@ -63,8 +74,9 @@ class ProcessRunner:
                 try:
                     stdout, stderr = child.communicate(timeout=self.timeout)
                 except subprocess.TimeoutExpired as exc:
-                    child.kill()
-                    child.communicate()
+                    self._kill_group(child)
+                    # Never wait indefinitely for inherited pipe handles.
+                    child.wait(timeout=1)
                     raise ReadFailure('timeout', 'CLI read exceeded its deadline.') from exc
                 with self._state:
                     if self._closed:
@@ -72,6 +84,10 @@ class ProcessRunner:
                 return child.returncode, stdout, stderr
             finally:
                 with self._state:
+                    self._kill_group(child)
+                    child.wait(timeout=1)
+                    child.stdout.close()
+                    child.stderr.close()
                     self._child = None
 
 

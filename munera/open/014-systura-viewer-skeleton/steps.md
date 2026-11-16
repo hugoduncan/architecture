@@ -133,7 +133,7 @@ hostile-content external-request safety checks above.
   currently render only the diagnostic array. Add real CLI/browser checks for an
   initial graph failure without a selection and a failed refresh with retained data;
   verify literal diagnostics, honest scope, stale labels, and explicit recovery.
-- [ ] Bound cleanup of the complete CLI process tree in
+- [x] Bound cleanup of the complete CLI process tree in
   `scripts/systura_viewer_process.py`, not only the direct Python child. The bundled
   CLI starts Git subprocesses (`scripts/systura_catalog.py:git`). `child.kill()`
   leaves descendants running; the timeout path also calls `communicate()` without

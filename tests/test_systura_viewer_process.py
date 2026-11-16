@@ -9,6 +9,8 @@ from pathlib import Path
 import sys
 import tempfile
 import threading
+import time
+import subprocess
 import unittest
 
 from scripts import systura_publish as publish
@@ -240,6 +242,51 @@ class RunnerTests(unittest.TestCase):
             self.assertEqual('timeout', raised.exception.code)
             with self.assertRaises(ProcessLookupError):
                 os.kill(int(marker.read_text()), 0)
+
+    def test_process_tree_timeout_and_shutdown(self):
+        for shutdown in (False, True):
+            for redirected in (False, True):
+                with self.subTest(shutdown=shutdown, redirected=redirected), socket.socket() as listener:
+                    listener.bind(('127.0.0.1', 0))
+                    listener.listen()
+                    listener.settimeout(5)
+                    runner = ProcessRunner(timeout=1)
+                    self.addCleanup(runner.close)
+                    descendant = (
+                        'import os,socket,time; '
+                        f's=socket.create_connection({listener.getsockname()!r}); '
+                        's.sendall((str(os.getpid())+"\\n").encode()); time.sleep(60)')
+                    program = (
+                        'import subprocess,sys,time; '
+                        f'p=subprocess.Popen([sys.executable,"-c",{descendant!r}]'
+                        + (',stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL' if redirected else '')
+                        + '); time.sleep(60)')
+                    with ThreadPoolExecutor(max_workers=1) as executor:
+                        started = time.monotonic()
+                        read = executor.submit(runner.run, [sys.executable, '-c', program])
+                        connection, _ = listener.accept()
+                        with connection, connection.makefile('rb') as stream:
+                            pid = int(stream.readline())
+                            if shutdown:
+                                runner.close()
+                            with self.assertRaises(ReadFailure) as raised:
+                                read.result(timeout=3)
+                            self.assertEqual('stopped' if shutdown else 'timeout', raised.exception.code)
+                            self.assertLess(time.monotonic() - started, 3)
+                            connection.settimeout(2)
+                            self.assertEqual(b'', stream.read())
+                        # Orphan reaping is OS-owned; a zombie cannot run operations.
+                        deadline = time.monotonic() + 2
+                        while True:
+                            state = subprocess.run(['ps', '-o', 'stat=', '-p', str(pid)],
+                                                   capture_output=True, text=True).stdout.strip()
+                            if not state or state.startswith('Z'):
+                                break
+                            self.assertLess(time.monotonic(), deadline, 'descendant still running')
+                            time.sleep(0.01)
+                        if not shutdown:
+                            self.assertEqual((0, b'next\n', b''), runner.run(
+                                [sys.executable, '-c', 'print("next")']))
 
     def test_missing_executable_and_closed_admission(self):
         runner = ProcessRunner()

@@ -1727,3 +1727,8 @@ remain unassessed and no satisfaction or new runtime test evidence is claimed.
 
 - Addressed failed-read diagnostics and provenance. Null scope makes no coverage claim; failed graph evidence is separate from the retained list observation.
 - Real CLI/Chromium hostile-content check passes for initial failure, stale refresh, node failure, and explicit recovery. Six browser failure tests and three Node tests pass.
+
+## 2026-11-16 — Review follow-up 2
+
+- Addressed process-tree cleanup with isolated POSIX process groups and bounded waits. Real descendants with inherited or redirected pipes stop on timeout and shutdown; the next read succeeds after timeout. Orphan reaping belongs to the OS.
+- Process, launcher, and browser-failure tests: 23 passed.
