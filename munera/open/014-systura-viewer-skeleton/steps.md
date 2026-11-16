@@ -204,3 +204,6 @@ No item below is complete from document review alone.
 
 - [x] Remove unused request initiators from the acceptance report; verify that
   initiator paths/query values cannot leak into request-job summaries.
+
+- [x] Preserve matched request-job outcomes when a capture contains unmatched
+  end events; verify a denied attempt cannot be overwritten as completed.

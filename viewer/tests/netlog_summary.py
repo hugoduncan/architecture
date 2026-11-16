@@ -24,6 +24,9 @@ def summarize(capture):
             })
         elif event['phase'] == phases['PHASE_END'] and source in jobs:
             job = jobs[source][-1]
+            # An unmatched repeated end must not rewrite an observed outcome.
+            if job['outcome'] != 'unfinished':
+                continue
             error = params.get('net_error', 0)
             job['outcome'] = 'error' if error else 'job-start-completed'
             job['net_error'] = error

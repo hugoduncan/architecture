@@ -33,6 +33,30 @@ class NetLogSummaryTests(unittest.TestCase):
         self.assertNotIn('initiator', str(result))
         self.assertNotIn('hidden', str(result))
 
+    def test_unmatched_end_does_not_replace_a_completed_attempt(self):
+        def event(phase, params):
+            return {'type': 1, 'phase': phase,
+                    'source': {'type': 1, 'id': 7}, 'params': params}
+
+        capture = {
+            'constants': {'logEventTypes': {'URL_REQUEST_START_JOB': 1},
+                          'logEventPhase': {'PHASE_BEGIN': 1, 'PHASE_END': 2}},
+            'events': [
+                event(2, {}),
+                event(1, {'url': 'https://example.org/first'}),
+                event(2, {'net_error': -10}),
+                event(2, {}),
+                event(1, {'url': 'http://127.0.0.1/retry'}),
+                event(2, {}),
+            ],
+        }
+        rows = summarize(capture)
+        self.assertEqual(len(rows), 2)
+        self.assertEqual(rows[0]['outcome'], 'error')
+        self.assertEqual(rows[0]['net_error'], -10)
+        self.assertEqual(rows[1]['outcome'], 'job-start-completed')
+        self.assertEqual(rows[1]['net_error'], 0)
+
     def test_connection_and_resolver_evidence_retains_errors_without_success_claims(self):
         capture = {
             'constants': {'logEventTypes': {'UDP_CONNECT': 1,

@@ -1379,3 +1379,14 @@ remain unassessed and no satisfaction or new runtime test evidence is claimed.
   passed; Node presentation tests — 3 passed. Requested skills read; no Clojure
   changes or dependencies. Next: supported resolver-probe avoidance and final
   offline acceptance remain open. No new isolated capture or human blocker.
+
+
+## 2026-11-16 — Request outcome preservation
+
+- Fixed defensive NetLog correlation: repeated unmatched end events no longer
+  overwrite the first matched outcome. A state-based test covers leading/trailing
+  unmatched ends and a subsequent valid attempt. No mocks or production changes.
+- Verification: netlog, browser-app, and browser-keyboard unittest modules — 8
+  passed; Node presentation tests — 3 passed. Requested skills read; no Clojure
+  changes, dependencies, or new isolated capture. Next: supported resolver-probe
+  avoidance and final offline acceptance remain open. No human blocker.

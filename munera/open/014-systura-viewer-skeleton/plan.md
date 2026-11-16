@@ -307,3 +307,8 @@ omit initiators as well as URL paths and queries. In the retained capture,
 all 37 transfer events share sources with loopback TCP connections; the two denied
 external UDP sources have no transfer events. This is not all-process wire evidence.
 Probe avoidance and final offline acceptance remain open.
+
+The request-job evidence summary preserves the first matched end outcome; an
+unmatched repeated end cannot turn a recorded error into completion. This is
+defensive capture handling, not new offline evidence. Probe avoidance and final
+offline acceptance remain open.
