@@ -52,3 +52,9 @@
 
 - No new ambiguity review feedback. The two prior follow-ups are resolved in the
   linked design sections. Scope unchanged; did not review plan.md or steps.md.
+
+## 2026-11-16 — Inconsistency review after follow-ups
+
+- No new inconsistency review feedback. Checked the revised linked design sections
+  against design.md, decision records, viewer requirements, and the CLI contract.
+  Scope unchanged; did not review plan.md or steps.md.
