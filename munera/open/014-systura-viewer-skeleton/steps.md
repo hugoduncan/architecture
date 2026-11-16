@@ -222,7 +222,7 @@ hostile-content external-request safety checks above.
 
 ## Code-shaper review follow-ups — 2026-11-16
 
-- [ ] Distinguish service failures from CLI observations in `viewer/reads.mjs`
+- [x] Distinguish service failures from CLI observations in `viewer/reads.mjs`
   and `viewer/app.mjs`. `read()` puts every error body in `ReadError.result`,
   including service-only `{error: {code, message}}` responses. Both UI error paths
   then pass that body to `observation()` and `renderObservation()`, which expect

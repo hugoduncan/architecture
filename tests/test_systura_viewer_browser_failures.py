@@ -84,6 +84,18 @@ try {
   assert(status('#graph-status').includes('Retry with Refresh'), 'explicit retry');
   assert(status('#detail-status').includes('R1'), 'requested identity retained');
   assert(!doc.querySelector('#detail h2'), 'failed detail has no previous content');
+  const cliFailure = ['writer-busy', 'recovery-required'].includes('EXPECTED_ERROR');
+  for (const selector of ['#graph-failure', '#detail']) {
+    const panel = doc.querySelector(selector);
+    if (cliFailure) {
+      assert(panel.textContent.includes('repository'), 'CLI failure preserves provenance');
+      assert(panel.textContent.includes('Diagnostic scope is unavailable'), 'nullable CLI scope');
+      assert(panel.querySelector('h3')?.textContent === 'Diagnostics' && panel.querySelector('pre'), 'CLI provenance and diagnostics');
+      assert(!panel.textContent.includes('undefined'), 'no invented CLI fields');
+    } else {
+      assert(panel.childElementCount === 0, 'service failure has no observation or diagnostics');
+    }
+  }
   await control('restore');
   assert(status('#graph-status').includes('EXPECTED_ERROR'), 'restoration alone does not retry');
   assert(!doc.querySelector('#detail h2'), 'restoration alone does not restore detail');

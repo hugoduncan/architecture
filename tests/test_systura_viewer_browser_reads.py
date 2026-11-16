@@ -37,7 +37,7 @@ try {
     try { await readNode(id); throw Error('accepted missing ID'); }
     catch (error) {
       assert(error instanceof ReadError && error.code === 'unknown-id', 'literal ID');
-      assert(error.result.diagnostics.length > 0, 'retained CLI diagnostics');
+      assert(error.cliResult.diagnostics.length > 0, 'retained CLI diagnostics');
     }
   }
   document.querySelector('#result').textContent = 'PASS: browser reads';

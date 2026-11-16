@@ -31,7 +31,7 @@ async function loadSelection(id) {
   } catch (error) {
     if (generation !== selectionGeneration) return;
     byId('detail-status').textContent = `${id} — ${failure(error)} Retry with Refresh.`;
-    if (error.result) renderObservation(byId('detail'), observation(error.result, new Date().toISOString()));
+    if (error.cliResult) renderObservation(byId('detail'), observation(error.cliResult, new Date().toISOString()));
   }
 }
 
@@ -57,7 +57,7 @@ async function refresh() {
     byId('graph-status').textContent = 'Graph loaded. Graph and detail are separate observations.';
   } catch (error) {
     if (generation !== graphGeneration) return;
-    if (error.result) renderObservation(byId('graph-failure'), observation(error.result, new Date().toISOString()));
+    if (error.cliResult) renderObservation(byId('graph-failure'), observation(error.cliResult, new Date().toISOString()));
     byId('graph-status').textContent = `${failure(error)}${graph ? ' Retained list is stale.' : ''} Retry with Refresh.`;
   }
   if (selected !== null) await loadSelection(selected);

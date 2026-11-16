@@ -1,10 +1,11 @@
 // Fixed same-origin reads. The service validates CLI data and preserves integers.
 export class ReadError extends Error {
-  constructor(code, message, result = null) {
+  constructor(code, message, cliResult = null) {
     super(message);
     this.name = 'ReadError';
     this.code = code;
-    this.result = result;
+    // Only a validated CLI envelope carries observation evidence.
+    this.cliResult = cliResult;
   }
 }
 
@@ -23,7 +24,8 @@ async function read(path) {
   }
   if (result?.error && typeof result.error.code === 'string' &&
       typeof result.error.message === 'string') {
-    throw new ReadError(result.error.code, result.error.message, result);
+    throw new ReadError(result.error.code, result.error.message,
+      result.format === 'systura/1' ? result : null);
   }
   if (!response.ok) {
     throw new ReadError('http-error', `The service returned HTTP ${response.status}.`);

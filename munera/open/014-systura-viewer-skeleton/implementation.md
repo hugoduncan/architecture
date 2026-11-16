@@ -1814,3 +1814,8 @@ remain unassessed and no satisfaction or new runtime test evidence is claimed.
 ## 2026-11-16 — Code-shaper review
 
 - Added 2 steps to be addressed.
+
+## 2026-11-16 — Code-shaper follow-up 1
+
+- Addressed 1 review step. ReadError.cliResult now carries only CLI envelopes; service failures render no observation or diagnostic panel. Nullable CLI evidence and retained graph provenance remain intact.
+- Verification: 7 real-browser failure, read, and hostile-content tests passed. Corrected the new test to match the existing diagnostic panel structure. No blockers.
