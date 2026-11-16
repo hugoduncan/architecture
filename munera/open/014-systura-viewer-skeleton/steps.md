@@ -54,6 +54,7 @@ No item below is complete from document review alone.
 - [x] Test an external edge/pin edit between graph and node reads; verify detail and its provenance come only from the node result.
 - [x] Test an endpoint added after graph load; verify traversal and Back read it without changing list counts.
 - [x] Test endpoint removal before traversal and selected-ID absence after refresh; verify direct reads, explicit `unknown-id`, no unrelated old detail, and available Back/Refresh.
+- [x] Test unavailable-CLI refresh in real Chromium: retain list/provenance with stale and retry labels, clear old detail, preserve requested ID, and recover only on explicit Refresh.
 - [ ] Test failed refresh and service disconnection with retained data; verify explicit stale status and recovery only after a new successful read.
 
 ## Slice 5 — Acceptance and handoff

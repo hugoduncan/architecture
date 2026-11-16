@@ -122,8 +122,8 @@ Slice 3 now has pure list/detail presentation inputs with Node state-based tests
 Graph-only search/counts and node-only detail/provenance preserve exact transport
 strings. A literal DOM renderer now consumes these inputs and has narrow real-Chromium
 checks for text safety and native control identity. Both modules are now wired to
-the application shell and production asset routes. Browser reads, navigation, refresh,
-and full browser acceptance remain pending.
+the application shell and production asset routes. Basic browser reads, navigation, and refresh have executable coverage;
+full browser acceptance remains pending.
 
 Slice 3 now also has a fixed same-origin browser read module and an explicit
 asset route. Real Chromium reads pass through the production HTTP service and
@@ -137,3 +137,9 @@ separate graph/node HEAD provenance, graph-absent endpoint traversal and Back,
 and removal before traversal and refresh. Direct reads preserve list counts until
 Refresh; `unknown-id` clears old detail and leaves Back available. Failure ordering,
 stale-state recovery, and full accessibility/safety acceptance remain pending.
+
+A real Chromium failure check now covers an unavailable CLI during refresh: the
+retained list keeps its provenance and an explicit stale label, old detail is
+cleared, and the requested ID survives for manual retry. Restoring CLI availability
+does not refresh the UI automatically; an explicit successful Refresh restores
+current graph and detail. Disconnection and response-ordering checks remain open.

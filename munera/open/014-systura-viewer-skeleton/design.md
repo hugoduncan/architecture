@@ -111,14 +111,14 @@ protocol requirements or claim that these deferred product obligations are compl
 - Model files, index, and HEAD remain unchanged; network inspection shows only local
   requests. Existing CLI tests pass. Usage documents prototype limits and test evidence.
 
-Execution records are in plan.md, steps.md, and implementation.md. The contract validation and fixed process adapter are implemented; real fixture reads and busy/recovery errors now pass through the adapter. Adapter failure cases now have real-process coverage. Adapter timeout and active-shutdown tests pass. Successful concurrent graph/node reads now have serialization and child-reaping coverage. The pure HTTP header admission rules now have parsed-header tests. The HTTP read handler now enforces admission before dispatch, with live socket tests. Fixed packaged HTML/CSS now load with Host-only admission; the shell explicitly states that exploration is not implemented. The foreground launcher now validates configuration, prints its loopback URL, and stops on Ctrl-C. Real-process tests cover startup, port conflicts, canonical root aliases, and idle shutdown. Active-read service shutdown now has real-process coverage with a barrier-controlled child in a disposable checkout. Direct HTTP safety checks now cover the service matrix and injection rejection. Port-80 rules have parsed-header coverage only, not live binding evidence. Browser behavior and Chromium safety acceptance remain pending.
+Execution records are in plan.md, steps.md, and implementation.md. The contract validation and fixed process adapter are implemented; real fixture reads and busy/recovery errors now pass through the adapter. Adapter failure cases now have real-process coverage. Adapter timeout and active-shutdown tests pass. Successful concurrent graph/node reads now have serialization and child-reaping coverage. The pure HTTP header admission rules now have parsed-header tests. The HTTP read handler now enforces admission before dispatch, with live socket tests. Fixed packaged assets load with Host-only admission; the shell supports read-only exploration. The foreground launcher now validates configuration, prints its loopback URL, and stops on Ctrl-C. Real-process tests cover startup, port conflicts, canonical root aliases, and idle shutdown. Active-read service shutdown now has real-process coverage with a barrier-controlled child in a disposable checkout. Direct HTTP safety checks now cover the service matrix and injection rejection. Port-80 rules have parsed-header coverage only, not live binding evidence. Browser behavior and Chromium safety acceptance remain pending.
 
 Slice 3 now has pure list/detail presentation inputs with Node state-based tests.
 Graph-only search/counts and node-only detail/provenance preserve exact transport
 strings. A literal DOM renderer now consumes these inputs and has narrow real-Chromium
 checks for text safety and native control identity. Both modules are now wired to
-the application shell and production asset routes. Browser reads, navigation, refresh,
-and full browser acceptance remain pending.
+the application shell and production asset routes. Basic browser reads, navigation, and refresh have executable coverage;
+full browser acceptance remains pending.
 
 Slice 3 now also has a fixed same-origin browser read module and an explicit
 asset route. Real Chromium reads pass through the production HTTP service and
@@ -132,3 +132,9 @@ separate graph/node HEAD provenance, graph-absent endpoint traversal and Back,
 and removal before traversal and refresh. Direct reads preserve list counts until
 Refresh; `unknown-id` clears old detail and leaves Back available. Failure ordering,
 stale-state recovery, and full accessibility/safety acceptance remain pending.
+
+A real Chromium failure check now covers an unavailable CLI during refresh: the
+retained list keeps its provenance and an explicit stale label, old detail is
+cleared, and the requested ID survives for manual retry. Restoring CLI availability
+does not refresh the UI automatically; an explicit successful Refresh restores
+current graph and detail. Disconnection and response-ordering checks remain open.

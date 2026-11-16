@@ -372,3 +372,18 @@
 - Next: deterministic out-of-order responses and failure/stale recovery coverage.
   This test does not establish accessibility, full HTTP browser safety, or offline
   acceptance. No scope change or blocker. Unrelated working-tree edits preserved.
+
+
+## 2026-11-16 — Slice 4b: unavailable-CLI refresh recovery
+
+- Real Chromium now verifies failed refresh against the production service with a
+  missing CLI path. The retained list keeps its provenance and stale/retry labels;
+  old detail clears, and the selected ID survives for explicit retry. Restoring the
+  adapter's CLI path alone does not recover the UI; successful Refresh does.
+- Verification: browser-failures, browser-changes, browser-app, browser-reads, and
+  HTTP unittest modules — 10 passed; `node --test viewer/tests/*.test.mjs` — 3 passed.
+  No mocks, production changes, dependencies, or Clojure changes were needed.
+- Next: service disconnection, other failure classes, and deterministic late-response
+  checks remain. This test changes adapter configuration through test-only HTTP
+  controls; production routes are unchanged. No scope change or blocker. Unrelated
+  working-tree edits were preserved.
