@@ -400,3 +400,18 @@
 - Next: disconnection and delayed-response coverage remain. This check establishes
   malformed CLI output behavior, not malformed HTTP JSON or all compatibility
   failures. Scope is unchanged; no blocker. Unrelated edits were preserved.
+
+
+## 2026-11-16 — Slice 4d: interrupted read connections
+
+- The browser failure harness now closes real API sockets without an HTTP response.
+  Chromium reports `disconnected`; retained list/provenance is stale, old detail
+  clears, and selected identity remains available for explicit Refresh. Restoring
+  connections alone does not refresh. The test-only control channel stays available;
+  this is not evidence for a full service stop/restart.
+- Verification: browser-failures, browser-changes, browser-app, browser-reads, and
+  HTTP unittest modules — 12 passed; Node presentation tests — 3 passed. Repository,
+  index, and HEAD preservation assertions pass. No mocks, production changes,
+  dependencies, or Clojure changes.
+- Next: deterministic late-response checks and remaining failure/acceptance cases.
+  Scope is unchanged; no blocker. Unrelated working-tree edits were preserved.

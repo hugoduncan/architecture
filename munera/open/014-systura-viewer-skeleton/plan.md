@@ -148,3 +148,9 @@ Real Chromium also verifies malformed CLI output during refresh. A real child
 emits invalid JSON; the UI reports `incompatible-output`, retains stale list
 provenance, clears old detail, and recovers only after explicit Refresh.
 Service disconnection and response-ordering checks remain open.
+
+Real Chromium now verifies interrupted API connections during refresh. The test
+server closes real read connections without an HTTP response, while retaining its
+test-only control channel. The UI reports `disconnected`, retains stale list
+provenance, clears old detail, and recovers only after explicit Refresh. This does
+not test a full service stop/restart. Response-ordering checks remain open.

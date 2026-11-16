@@ -56,7 +56,7 @@ No item below is complete from document review alone.
 - [x] Test endpoint removal before traversal and selected-ID absence after refresh; verify direct reads, explicit `unknown-id`, no unrelated old detail, and available Back/Refresh.
 - [x] Test unavailable-CLI refresh in real Chromium: retain list/provenance with stale and retry labels, clear old detail, preserve requested ID, and recover only on explicit Refresh.
 - [x] Test incompatible-output refresh in real Chromium with a real malformed-output child; verify stale retained list/provenance, cleared detail, requested identity, and explicit recovery.
-- [ ] Test failed refresh and service disconnection with retained data; verify explicit stale status and recovery only after a new successful read.
+- [x] Test failed refresh and interrupted service read connections with retained data; verify explicit stale status and recovery only after a new successful read. Real sockets close without an HTTP response; full service stop/restart is not covered.
 
 ## Slice 5 — Acceptance and handoff
 

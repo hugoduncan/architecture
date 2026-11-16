@@ -19,6 +19,9 @@ class BrowserFailureTests(RepoFixture):
     def test_incompatible_cli_refresh_and_explicit_recovery(self):
         self.check_failed_refresh('incompatible-output', 'print("not JSON")\n')
 
+    def test_disconnected_reads_and_explicit_recovery(self):
+        self.check_failed_refresh('disconnected', None)
+
     def check_failed_refresh(self, error_code, cli_source):
         browser = (os.environ.get('CHROMIUM') or shutil.which('chromium')
                    or '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome')
@@ -29,6 +32,7 @@ class BrowserFailureTests(RepoFixture):
         head = self.repo.git('rev-parse', 'HEAD')
         completed = threading.Event()
         outcomes = []
+        disconnected = threading.Event()
         page = b'''<!doctype html><iframe src="/" id="app"></iframe>
 <script type="module">
 const assert = (value, message) => { if (!value) throw Error(message); };
@@ -83,9 +87,13 @@ await fetch('/test-result', {method: 'POST', body: outcome});
         class TestPageHandler(ViewerHandler):
             def do_POST(self):
                 if self.path == '/test-cli/remove':
-                    adapter.cli = failed_cli
+                    if error_code == 'disconnected':
+                        disconnected.set()
+                    else:
+                        adapter.cli = failed_cli
                     self.send_bytes(200, b'ok', 'text/plain')
                 elif self.path == '/test-cli/restore':
+                    disconnected.clear()
                     adapter.cli = cli
                     self.send_bytes(200, b'ok', 'text/plain')
                 elif self.path == '/test-result':
@@ -96,6 +104,11 @@ await fetch('/test-result', {method: 'POST', body: outcome});
                     super().do_POST()
 
             def do_GET(self):
+                # Close real API connections without an HTTP response. Keep the
+                # test control channel available for deterministic reconnection.
+                if disconnected.is_set() and self.path.startswith('/api/'):
+                    self.close_connection = True
+                    return
                 if self.path == '/test-page':
                     self.send_bytes(200, page, 'text/html; charset=utf-8')
                 else:
