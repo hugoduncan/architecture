@@ -137,5 +137,8 @@ No item below is complete from document review alone.
   1745788 (160.0.8167.0) timed out with both wrappers; no acceptance claimed.
 - [x] Add command-stage/error reporting and repeat isolated unbranded exploration
   and browser-wide capture. The run passes; the earlier timeout did not recur.
-- [ ] Repeat unbranded capture with suppression flags and investigate timeout
-  reproducibility; the minimal-wrapper capture still has denied external attempts.
+- [x] Repeat unbranded capture with suppression flags and investigate timeout
+  reproducibility: two runs pass without timeout; each has two denied external
+  attempts. The original timeout cause remains unknown.
+- [ ] Inspect snapshot-specific AIM feature configuration and test whether the
+  remaining external attempts can be suppressed without redirecting requests.

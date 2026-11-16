@@ -211,3 +211,19 @@ NetLog contains 11 denied external attempts (all -10): clients2 (1), Google (2),
 updates (4), and autofill (4). Raw capture is outside Git at
 `/tmp/systura-chromium-1745788/diagnostic.json`. Next: repeat with the suppression
 wrapper and check reproducibility. Literal local-only acceptance remains open.
+
+
+## Repeated unbranded suppression runs (2026-11-16)
+
+Two isolated runs of snapshot 1745788 with the existing suppression flags pass
+selection, traversal, Back, refresh, and file/index/HEAD preservation. Each records
+13 local page requests and two external www.google.com job attempts, both denied
+with ERR_ACCESS_DENIED (-10). Neither run times out. This does not identify or fix
+the earlier timeout cause, and it does not meet literal local-only acceptance.
+
+Raw logs remain outside Git as `suppression-repeat.json` and
+`suppression-repeat-2.json` under `/tmp/systura-chromium-1745788`. The wrapper
+`run.sh` in that directory uses the committed suppression flags with only the
+browser executable changed to the snapshot. No host network settings changed.
+Next: inspect snapshot-specific AIM configuration rather than assume Chrome and
+the snapshot use identical feature gates.

@@ -1142,3 +1142,15 @@ remain unassessed and no satisfaction or new runtime test evidence is claimed.
 - Verification: netlog, browser-app, and browser-keyboard unittest modules — 3
   passed; Node presentation tests — 3 passed. Real processes and state assertions,
   no mocks. No runtime, dependencies, or Clojure changes; requested skills read.
+
+
+## 2026-11-16 — Repeated unbranded suppression capture
+
+- Two isolated suppression-wrapper runs pass exploration and preservation, each
+  with 13 local page requests and two external attempts denied with -10. No timeout
+  recurred; its cause remains unknown. Local-only acceptance stays open.
+- Next: inspect snapshot-specific AIM configuration. No host network, runtime,
+  dependency, or scope changes. Raw captures remain outside Git; no human blocker.
+- Verification: netlog, browser-app, and browser-keyboard unittest modules — 3
+  passed; Node presentation tests — 3 passed. Real processes and state assertions,
+  no mocks. Requested skills read; no Clojure changes or new tests needed.

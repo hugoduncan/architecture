@@ -209,6 +209,7 @@ requests. A combined trial disabling the installed binary names `kAimEnabled`,
 still produced two denied external attempts. The trial flags were removed.
 The unbranded snapshot now completes isolated exploration with command-stage and
 browser-error reporting. The earlier timeout did not recur; its cause is not
-established. The minimal-wrapper capture has 11 denied external attempts. Next:
-repeat with suppression flags and investigate reproducibility; see acceptance.md.
-Local-only acceptance stays open.
+established. Two subsequent suppression-wrapper runs both pass exploration and
+preservation, each with 13 local page requests and two denied external attempts.
+No timeout recurred; its cause remains unknown. Next: inspect snapshot-specific
+AIM feature configuration; see acceptance.md. Local-only acceptance stays open.
