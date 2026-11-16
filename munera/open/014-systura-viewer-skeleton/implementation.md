@@ -935,3 +935,17 @@
   recorded choices. Spoken screen-reader checks and full offline acceptance remain
   open. No scope change or blocker. Requested skills were read; unrelated
   state/workflow edits were preserved.
+
+## 2026-11-16 — Slice 5w: current orientation handoff
+
+- Updated product navigation, integration notes, usage evidence, and project/task
+  orientation for the implemented read-only prototype and VIEW-D4–D11. Removed
+  stale claims that transport, lifecycle, and browser choices remain open. No
+  authoritative definitions, revisions, runtime APIs, or dependencies changed.
+- Verification: launcher and browser-app unittest modules — 5 passed, without
+  mocks. Public working validation passed; updated documentation links resolve.
+  Clojure standards were read; no Clojure changes were needed.
+- Next: spoken screen-reader checks and full offline acceptance remain open.
+  Accessibility-tree/page-network evidence is not speech or OS-isolation evidence.
+  Preserved the pre-existing state paragraph and untracked workflow; neither is
+  included in this commit. No scope change or concrete blocker identified.

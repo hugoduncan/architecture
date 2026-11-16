@@ -146,5 +146,6 @@ with old detail absent until the real read completes. This does not verify speec
 documentation is available in [viewer/README.md](../../../viewer/README.md).
 Project decisions 1–8 are recorded as VIEW-D4–D11; their Addresses links remain
 unassessed. Working catalog validation and relationship-index checks pass after
-the final decision addition. Orientation updates remain.
+the final decision addition. Model navigation and project/task orientation now describe the implemented read-only
+prototype and the remaining acceptance limits.
 Port-80 rules have parsed-header coverage only. No full viewer conformance is claimed.

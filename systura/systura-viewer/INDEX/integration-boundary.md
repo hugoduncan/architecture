@@ -36,26 +36,37 @@ default. The service rejects missing or invalid write tokens. Token delivery mus
 disclose the secret to unrelated websites. This token is separate from CLI preview/apply
 tokens; remote access remains outside scope.
 
-Unknown decisions and integration work, to resolve before implementation acceptance:
+## Implemented read boundary
 
-- Local connection protocol, startup and shutdown;
-  [VIEW-D4](../decisions/VIEW-D4-use-a-dependency-light-python-and-browser-stack.md)
-  now selects the Python standard-library/plain-browser stack and local asset packaging;
-  whether to offer imported snapshots as an additional read-only mode.
+Task 014 implements the stack, transport, lifecycle, CLI integration, presentation,
+literal rendering, HTTP boundary, and browser baseline in VIEW-D4–D11. See the
+[decision map](../INDEX.md#architecture-decisions) and
+[usage guide](../../../viewer/README.md). One foreground service binds to
+127.0.0.1 for one canonical worktree, uses the same-checkout CLI through public
+`systura/1` graph/node reads, and serves packaged assets and JSON on one origin.
+Python 3.10+, Git, and current desktop Chromium are the selected baseline.
+Read API admission checks Host, optional Origin, and same-origin fetch metadata;
+it is not authentication of local programs. No write route or token is implemented.
+
+Keyboard, narrow-layout, accessibility-tree, and browser HTTP checks pass. Spoken
+screen-reader announcements and full offline acceptance remain open. Page-level
+network capture found only local requests but does not establish OS isolation or
+capture browser background traffic. See the task checklist for evidence limits.
+
+## Remaining decisions and integration work
+
 - Public CLI support for binding expected edge/revision/pin values and non-pending
   endpoint checks to publication, without a general session interface. Preserve the
   CLI's existing write safeguards without claiming that an unrelated read is bound.
-- Local write-boundary implementation and repository selection, including token
-  generation, delivery, lifetime, renewal, request encoding, and whether reads require
-  the token. Verify protection against write requests from unrelated websites and
-  default loopback-only binding. No separate user or role design is required.
+- Write-token generation, delivery, lifetime, renewal, request encoding, and whether
+  later reads require a token. Verify protection against unrelated websites.
 - How unresolved/adverse review prose is authored and saved without becoming a second
   authoritative review ledger; read access must preserve existing prose regardless.
 - Comparison layout and exact historical-occurrence selection when a revision has
   several retained states; no unique exact review basis is inferred from a pin alone.
-- Supported CLI version or interface contract and local prerequisites.
-- Supported browsers/devices, representative model sizes, latency targets, and user
-  evaluation conditions. No performance or usability threshold is claimed yet.
+- Optional imported snapshots, additional browser/device support, representative
+  model sizes, latency targets, and user evaluation conditions. No performance or
+  usability threshold is claimed yet.
 
-Further decisions, qualities, and an implementation plan can follow. VIEW-D1 selects
-delivery only; no Munera implementation task or runtime change is included.
+Spatial graph layout, review, and writes remain deferred. The read-only implementation
+and recorded choices do not establish full viewer conformance or accept CLI tasks 012/013.

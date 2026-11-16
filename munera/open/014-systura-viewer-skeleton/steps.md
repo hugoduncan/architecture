@@ -101,4 +101,4 @@ No item below is complete from document review alone.
   - [x] Reconcile decision 7 as VIEW-D10 after index/history discovery; retain the unassessed Addresses link. Direct HTTP/browser policy tests and working index checks pass.
   - [x] Reconcile decision 8 as VIEW-D11 after index/history discovery; retain unassessed Addresses links. Chromium keyboard/layout/policy tests pass.
 - [x] Validate/rebuild affected Systura indexes under protocol rules after the decision handoff; keep this authoring evidence separate from viewer read-only preservation evidence.
-- [ ] Update current project/task orientation for the implemented feature and document deferred work and incomplete acceptance without claiming full viewer conformance.
+- [x] Update current project/task orientation for the implemented feature and document deferred work and incomplete acceptance without claiming full viewer conformance.

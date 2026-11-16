@@ -9,8 +9,8 @@ in [task decisions](task-decisions.md) and [project decisions](project-decisions
 The existing implementation.md is the execution record; append decisions and test
 results there. The adapter, service, exploration UI, refresh, and failure-state
 implementation are complete, with real-process and Chromium verification. Remaining
-work is acceptance and handoff: spoken screen-reader checks, full offline inspection,
-project-decision reconciliation, model indexes, and current orientation. Port-80
+work is acceptance: spoken screen-reader checks and full offline inspection.
+Decision records, model indexes, and current orientation are complete. Port-80
 rules have parsed-header coverage only; live port-80 binding was not attempted.
 
 ### Structure and runtime
@@ -103,8 +103,7 @@ execution supplies evidence. Commit each completed implementation slice independ
   record whether a live port-80 check was possible. Do not require elevated startup.
 - Separate reads can disagree; do not merge observations or promise atomic refresh.
   Timeout/shutdown tests must prove that children do not remain running.
-- Product records still name stack/transport/browser choices as open. This is pending
-  handoff, not a design conflict: reconcile all eight project decisions at completion.
+- VIEW-D4–D11 now record all eight project choices; navigation reflects those choices.
   Token lifecycle and publication expected-value binding remain deferred, not blockers.
 - No blocking design ambiguity was found. Paths, API routes, default port, timeout,
   and numeric transport above are implementation choices within the stable design.
@@ -155,5 +154,6 @@ with old detail absent until the real read completes. This does not verify speec
 documentation is available in [viewer/README.md](../../../viewer/README.md).
 Project decisions 1–8 are recorded as VIEW-D4–D11; their Addresses links remain
 unassessed. Working catalog validation and relationship-index checks pass after
-the final decision addition. Orientation updates remain.
+the final decision addition. Model navigation and project/task orientation now describe the implemented read-only
+prototype and the remaining acceptance limits.
 Port-80 rules have parsed-header coverage only. No full viewer conformance is claimed.

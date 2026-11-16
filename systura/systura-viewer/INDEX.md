@@ -6,8 +6,11 @@ Proposed requirements for `systura-viewer`: explore a Systura model, its links, 
 its consistency findings; explicitly reconcile an outdated reviewable link when
 no source change is needed. The user requested this model and use of the
 [semantic-UI skill](../../.psi/skills/semantic-ui/SKILL.md) to propose requirements.
-Browser-based local delivery is selected in VIEW-D1 below. No viewer implementation,
-complete approved design, satisfaction, or measured benefit is claimed.
+Browser-based local delivery is selected in VIEW-D1 below. Task 014 implements a
+[read-only prototype](../../viewer/README.md): search, literal definition detail,
+relationship traversal, and manual refresh through public CLI reads. Review and
+writes are not implemented. Spoken screen-reader and full offline acceptance remain
+open. No complete approved design, satisfaction, or measured benefit is claimed.
 
 This is separate from the [CLI product model](../systura-cli/INDEX.md), task-012
 implementation model, and EventStorming viewer. In particular, the EventStorming
@@ -28,15 +31,15 @@ Local execution safety, stale-input checks, and data preservation remain require
 [VIEW-R15 — Use the Systura CLI as the Graph Provider](requirements/VIEW-R15-use-the-systura-cli-as-the-graph-provider.md)
 defines the operating context: the CLI provides the graph through its public
 machine-readable output; the viewer presents and navigates it. The viewer does not
-reconstruct the authoritative graph from repository files. Local transport remains
-undecided; graph output alone is not complete review evidence.
+reconstruct the authoritative graph from repository files. VIEW-D5 selects same-origin HTTP/JSON transport; graph output alone is not complete
+review evidence.
 
 ## Architecture decisions
 
 - [VIEW-D1 — Use Browser-based Local Delivery](decisions/VIEW-D1-use-browser-based-local-delivery.md)
   — browser UI connected to a service on the same machine; local assets and public
-  CLI operations, without a hosted service. VIEW-D4 selects the stack; connection
-  protocol handoff remains open.
+  CLI operations, without a hosted service. VIEW-D4 selects the stack and VIEW-D5
+  selects the connection protocol.
 
 - [VIEW-D2 — Check Material Revisions and Pins Before Confirmation](decisions/VIEW-D2-check-material-revisions-and-pins-before-confirmation.md)
   — compare the reviewed edge, stored pin, and endpoint material revisions; require
@@ -53,13 +56,24 @@ undecided; graph output alone is not complete review evidence.
   without frontend build or extra runtime packages. Resolves the stack choice
   left open in VIEW-D1; its Addresses links remain unassessed.
 
+- [VIEW-D5 — Use Same-origin HTTP and JSON](decisions/VIEW-D5-use-same-origin-http-and-json.md)
+- [VIEW-D6 — Bind One Foreground Service to One Worktree](decisions/VIEW-D6-bind-one-foreground-service-to-one-worktree.md)
+- [VIEW-D7 — Invoke a Same-checkout CLI Through Bounded Subprocesses](decisions/VIEW-D7-invoke-a-same-checkout-cli-through-bounded-subprocesses.md)
+- [VIEW-D8 — Use Direct Semantic Inputs Before a Context Framework](decisions/VIEW-D8-use-direct-semantic-inputs-before-a-context-framework.md)
+- [VIEW-D9 — Display Definition Content as Literal Text](decisions/VIEW-D9-display-definition-content-as-literal-text.md)
+- [VIEW-D10 — Restrict Service Resources and Origins](decisions/VIEW-D10-restrict-service-resources-and-origins.md)
+- [VIEW-D11 — Start with Desktop Chromium Support](decisions/VIEW-D11-start-with-desktop-chromium-support.md)
+
+VIEW-D4–D11 record the task 014 choices. Their Addresses links remain unassessed
+and unpinned; implementation and passing tests do not establish approval.
+
 ## Product maturity
 
 [VIEW-R14 — Maintain Prototype Maturity](requirements/VIEW-R14-maintain-prototype-maturity.md)
 sets the viewer's maturity to **prototype** for controlled use and evaluation, not
 production readiness or a stable public interface guarantee. Passing tests or task
 acceptance does not advance this maturity. Local execution safety and explicit link-confirmation obligations
-remain in force. This constraint does not claim that a viewer implementation exists.
+remain in force. The read-only prototype does not complete the product obligations.
 
 ## Requirement map
 
@@ -139,4 +153,4 @@ CSS conventions, a component library, a graph layout engine, or a server framewo
 
 See [integration boundary and open design questions](INDEX/integration-boundary.md)
 for CLI/protocol boundaries, revision-and-pin checks, local delivery, supported versions,
-and remaining implementation choices. No implementation or satisfaction is claimed.
+and remaining implementation choices. Partial implementation does not establish satisfaction.

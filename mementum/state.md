@@ -25,23 +25,20 @@ maintenance, and read-only graph export. Its
 Structural validity and pin freshness do not establish approval; graph export
 alone does not provide review evidence.
 
-The [Systura viewer](../systura/systura-viewer/INDEX.md) is modeled but not
-implemented. It targets prototype, offline local use through a browser and a
-service on the same machine. It uses public CLI operations and graph output,
-not independent repository parsing. Scope includes exploration and explicit
-stale-pin reconciliation; Git tools retain diff, staging, and commit work.
-[VIEW-D2](../systura/systura-viewer/decisions/VIEW-D2-check-material-revisions-and-pins-before-confirmation.md)
-selects revision-and-pin checks instead of a general evidence-session mechanism:
-same repository/worktree and edge, same old pin and endpoint revisions, committed
-non-pending endpoints. Committed same-revision text changes may pass. VIEW-R4/R12/R16/R18
-advance to revision 2; VIEW-R8 advances to 3. CLI publication safeguards remain.
-The protocol no longer mandates exact-input checks across review. Public-interface
-binding of the viewer's expected revision/pin checks still needs implementation;
-no viewer conformance claim.
-[VIEW-D3](../systura/systura-viewer/decisions/VIEW-D3-use-a-request-token-and-localhost-by-default.md)
-selects a secret request token for repository writes and localhost-only listening by
-default. Token delivery and lifetime remain open; remote access stays outside scope.
-Framework, transport, and service lifecycle also remain open.
+The [Systura viewer](../systura/systura-viewer/INDEX.md) has an implemented
+[read-only prototype](../viewer/README.md): local Python service, packaged browser
+assets, search, literal detail, relationship traversal, and manual refresh through
+public CLI graph/node reads. VIEW-D4–D11 record stack, transport, lifecycle, CLI,
+presentation, rendering, HTTP safety, and Chromium choices; Addresses links remain
+unassessed. Task 014 records real-process/browser evidence and preservation checks.
+Spoken screen-reader and full offline acceptance remain open; page-level network
+capture is not OS isolation. No full viewer conformance is claimed.
+
+Review and writes remain deferred. VIEW-D2 selects same repository/worktree and
+edge, unchanged old pin and endpoint revisions, and committed non-pending endpoints
+before confirmation. Public-interface binding of those checks still needs work.
+VIEW-D3 selects a secret write-request token and localhost by default; token delivery
+and lifetime remain open. Git tools retain diff, staging, and commit work.
 
 [Task 013](../munera/open/013-systura-cli-operation-lock/design.md) implements
 [CLI-D1](../systura/systura-cli/decisions/CLI-D1-use-one-operation-lock-and-atomic-file-replacement.md):

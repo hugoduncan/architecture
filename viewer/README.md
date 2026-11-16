@@ -121,11 +121,13 @@ node --test viewer/tests/*.test.mjs
 Browser tests accept a `CHROMIUM` executable override. Evidence covers public reads,
 exact numbers, navigation, refresh, response ordering, errors, hostile text, direct
 HTTP admission, process cleanup, and fixture preservation. It does not establish
-all acceptance criteria. Browser HTTP-policy matrix acceptance, keyboard and
-screen-reader checks, narrow-layout checks, and offline network inspection of this
-repository remain open. Port-80 rules have parsed-header coverage only, not a live
+all acceptance criteria. Browser HTTP-policy, keyboard, narrow-layout, and accessibility-tree checks pass.
+Spoken screen-reader announcements and full offline acceptance remain open. A
+repository check captured only local page requests with non-service requests blocked;
+it does not capture browser background traffic or establish OS-level isolation.
+Repository preservation checks pass in the main checkout and a linked worktree. Port-80 rules have parsed-header coverage only, not a live
 port-80 check. No full viewer conformance or acceptance of CLI tasks 012/013 is claimed.
 
 See [task 014](../munera/open/014-systura-viewer-skeleton/steps.md) for the current
 checklist and [implementation notes](../munera/open/014-systura-viewer-skeleton/implementation.md)
-for commands and evidence. Product-decision reconciliation remains pending.
+for commands and evidence. Product choices are recorded as VIEW-D4–D11; their Addresses links remain unassessed.
