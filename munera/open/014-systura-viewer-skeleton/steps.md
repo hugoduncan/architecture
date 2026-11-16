@@ -187,3 +187,9 @@ No item below is complete from document review alone.
   13 local URL jobs, no true preconnect markers, and two denied IPv6 UDP probes.
 - [ ] Assess supported avoidance of the remaining resolver probes; absent
   preconnect markers do not establish all-process local-only traffic.
+
+- [x] Trace the snapshot probe operation and NAT64 ordering: the initial IPv6
+  probe uses ConnectAsync before local resolution; the later NAT64 gate cannot
+  suppress it. No packet-transmission or acceptance claim follows.
+- [ ] Trace the snapshot datagram socket implementation and distinguish route
+  checks from packet transmission; retain the literal local-only acceptance rule.

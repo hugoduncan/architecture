@@ -283,3 +283,14 @@ no preconnect marker appears, but two external IPv6 UDP probes are denied with -
 See acceptance.md for reproduction and limits. A second isolated run confirms the same result: no true preconnect markers and
 two denied external IPv6 UDP probes. Next: assess probe avoidance separately. No normal viewer or host setting changed;
 full offline acceptance remains open.
+
+
+## Resolver operation boundary
+
+Snapshot-matched source identifies the remaining reachability operation as a
+UDP ConnectAsync followed by a local-address check, with no send in those probe
+functions. This does not establish packet transmission or its absence in lower
+layers. The initial IPv6 probe precedes numeric-address/local resolution; the
+later NAT64 gate does not suppress it. See acceptance.md. Next: inspect the socket
+implementation and remaining supported gates. Offline acceptance stays open;
+no runtime, host setting, or acceptance rule changed.

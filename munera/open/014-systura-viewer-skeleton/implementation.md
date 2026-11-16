@@ -1317,3 +1317,16 @@ remain unassessed and no satisfaction or new runtime test evidence is claimed.
   tests cover this configuration-only slice; no mocks or new tests needed. Both
   requested skills were read; no Clojure, runtime, dependency, host-network, or
   scope changes. No human blocker established; offline acceptance stays open.
+
+
+## 2026-11-16 — Resolver operation boundary
+
+- Snapshot-matched probe functions call UDP ConnectAsync and inspect the local
+  address; they do not send a datagram. Lower-layer packet behavior remains
+  unverified. The later NAT64 gate cannot suppress the initial IPv6 probe.
+- Next: inspect the datagram socket implementation and remaining supported gates.
+  No new capture or acceptance claim; external attempts still keep offline checks
+  open. No runtime, host, scope, dependency, or Clojure changes; no human blocker.
+- Verification: netlog, browser-app, and browser-keyboard unittest modules — 5
+  passed; Node presentation tests — 3 passed. Existing state/real-process tests
+  suffice for this source-only slice; no mocks or new tests. Requested skills read.

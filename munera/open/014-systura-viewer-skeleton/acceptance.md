@@ -458,3 +458,25 @@ This confirms the prior result in a second run, not universal suppression or
 all-process capture. Next: assess supported probe avoidance independently of
 network prediction. Offline acceptance remains open; normal viewer behavior,
 host networking, and the acceptance scope are unchanged.
+
+
+## Resolver probe operation boundary (2026-11-16)
+
+At snapshot commit `122d07be4a4546c1d26c8071680f50b914c814d9`,
+`net/dns/host_resolver_manager.cc`, `StartGloballyReachableCheck`, creates a
+DatagramClientSocket and calls ConnectAsync. `FinishGloballyReachableCheck`
+checks the result and local address. These functions contain no datagram send.
+This is a socket connection attempt, not evidence that a DNS query or UDP packet
+was sent. The captured -10 failures remain external attempts under the current
+acceptance rule; this finding does not make them local requests.
+
+`host_resolver_manager_request_impl.cc` also places the IPv6 check before
+InitializeJobKeyAndIPAddress and local resolution. Selecting a numeric loopback
+URL therefore does not bypass this request path's probe. Disabling NAT64 would
+only affect the later, separate IPv4-literal check, not this initial IPv6 check.
+Do not add an unverified NAT64 suppression flag on that basis.
+
+No new capture or global configuration conclusion is claimed. Next: trace the
+snapshot's DatagramClientSocket implementation to distinguish OS route checks
+from packet transmission, and assess remaining supported probe gates. A change
+to the literal acceptance rule requires a user decision, not a source inference.
