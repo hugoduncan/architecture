@@ -97,7 +97,7 @@ protocol requirements or claim that these deferred product obligations are compl
 - Real CLI/process tests cover graph and detail reads in a temporary Git repository,
   including isolated/retired nodes, distinct edge kinds, pins, and pending content.
 - Browser checks cover search, traversal, Back, refresh after external edits, removed
-  selection, narrow layout, keyboard-only use, and screen-reader status announcements.
+  selection, narrow layout, keyboard-only use, and accessibility-tree status checks.
   Change an edge or pin between graph and node reads: detail uses only node data
   and provenance. Add an endpoint after graph load: traversal and Back can read it
   without changing list counts. Remove it before traversal: show `unknown-id`, not
@@ -122,8 +122,8 @@ Full regression on 2026-11-16: 315 Python tests passed; 3 Node presentation test
 passed. See implementation.md for commands and environment versions. Separate browser-policy verification covers same-origin and cross-origin GETs
 and rejected cross-origin preflights and direct API navigation (14 targeted tests
 passed). The browser-generated HTTP matrix is complete; forbidden header variants retain
-direct-HTTP coverage. Keyboard checks pass separately. Spoken screen-reader
-checks and operating-system-level offline inspection remain incomplete. A repository smoke check now captures
+direct-HTTP coverage. Keyboard and accessibility-tree checks pass. Spoken screen-reader checks are not
+required for this task. Operating-system-level offline inspection remains incomplete. A repository smoke check now captures
 Chromium page requests while blocking non-service page traffic; all 13 observed
 requests used the local service. Working-tree bytes, Git index bytes/entries, and
 HEAD remained unchanged. The preservation check also passes in a disposable
@@ -139,8 +139,7 @@ Chromium accessibility-tree checks expose named regions/controls and three polit
 atomic live statuses with current graph, detail, and count text. This is not spoken
 screen-reader evidence. A real Chromium network disconnect also exposes stale-list and retry text in
 polite, atomic accessibility-tree statuses. Keyboard Refresh restores the selected
-node after reconnection; reconnection alone retains the error. Spoken screen-reader
-announcements remain open. A deterministic Chromium request barrier verifies
+node after reconnection; reconnection alone retains the error. Spoken announcements are outside task acceptance. A deterministic Chromium request barrier verifies
 refresh loading and stale-list text in polite, atomic accessibility statuses,
 with old detail absent until the real read completes. This does not verify speech. Usage
 documentation is available in [viewer/README.md](../../../viewer/README.md).
@@ -152,8 +151,8 @@ Port-80 rules have parsed-header coverage only. No full viewer conformance is cl
 
 ## Remaining acceptance access
 
-See [acceptance.md](acceptance.md) for the remaining manual checks. The macOS
-System Events permission probe returned authorization error -1743. Spoken output
-requires an operator-run screen-reader session or approved desktop access. Full
-offline verification requires an approved isolated environment; existing page-level
-network evidence is not a substitute. Acceptance scope is unchanged.
+See [acceptance.md](acceptance.md) for the remaining offline check. Spoken
+screen-reader testing is excluded by the user's scope decision; desktop automation
+permission and operator speech results are not prerequisites for this task.
+Full offline verification still requires an approved isolated environment; existing
+page-level network evidence is not a substitute. No full VIEW-R11 satisfaction is claimed.

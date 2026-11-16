@@ -286,6 +286,9 @@ VIEW-D10	addresses	VIEW-R13
 VIEW-D10	related-to	VIEW-D3
 VIEW-D11	addresses	VIEW-R11
 VIEW-D11	addresses	VIEW-R14
+VIEW-D12	addresses	VIEW-R11
+VIEW-D12	addresses	VIEW-R14
+VIEW-D12	replaces	VIEW-D11
 VIEW-D2	addresses	VIEW-R12
 VIEW-D2	addresses	VIEW-R16
 VIEW-D2	addresses	VIEW-R18

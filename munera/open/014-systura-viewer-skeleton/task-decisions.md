@@ -68,6 +68,16 @@ Both lists describe the selected design, not implementation or acceptance eviden
   readiness, broad browser compatibility, performance guarantees, or complete
   requirement satisfaction from task completion.
 
+## 7. Exclude spoken screen-reader testing from task acceptance
+
+- **Alternatives:** Require operator-run speech checks; use bounded keyboard, focus,
+  layout, and accessibility-tree checks for this skeleton.
+- **Choice:** Use the bounded checks, as directed by the user. Do not require spoken
+  output verification or desktop automation authorization.
+- **Reason:** Speech verification exceeds the skeleton's required acceptance scope.
+- **Boundary:** Keep existing accessible controls and tests. This is not evidence of
+  spoken output or full VIEW-R11 satisfaction. The separate offline check is unchanged.
+
 ## Task completion
 
 Keep these choices consistent with design.md. Record changed choices and supporting

@@ -1,32 +1,14 @@
 # Remaining acceptance
 
-The application is implemented. Do not mark the two remaining acceptance items
-complete from accessibility-tree or page-network results alone.
+The application is implemented. Full offline inspection remains open.
 
-## Spoken screen-reader output
+## Accessibility scope
 
-Use current desktop Chromium and a real screen reader. Record browser, Python,
-OS, and assistive-tool versions, commands, observed speech, and any failures in
-implementation.md.
-
-1. Start `python3 scripts/systura_viewer.py --root "$PWD"` from the repository root
-   and open the printed URL.
-2. Use the keyboard to search for VIEW-R1, select it, traverse a relationship,
-   go Back, clear search, and refresh. Confirm controls have useful spoken names
-   and that focus remains usable.
-3. Confirm search counts/no-match and graph/detail status changes are announced.
-   Check loading and error/retry announcements, not just final successful content.
-   Use browser network controls to interrupt reads; restore connectivity and
-   confirm that recovery requires explicit Refresh.
-4. Record actual speech and its association with the action. An accessibility-tree
-   value alone is not evidence of an announcement.
-5. Stop with Ctrl-C. Keep the parent checklist item open if any required scenario
-   has no evidence.
-
-This session cannot automate the macOS desktop through System Events: its read-only
-permission probe returned Apple-event authorization error -1743. No permission or
-screen-reader setting was changed. A human can perform this check directly; granting
-automation access is not required if the results are supplied manually.
+The user removed spoken screen-reader testing from task acceptance. Do not request
+operator speech results or desktop automation permission for this task. Existing
+keyboard, visible-focus, narrow-layout, named-control, and accessibility-tree status
+checks provide the required bounded evidence. They do not prove spoken announcements
+or full VIEW-R11 satisfaction. This is a scope change, not a passed speech test.
 
 ## Full offline operation
 

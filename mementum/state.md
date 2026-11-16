@@ -28,10 +28,12 @@ alone does not provide review evidence.
 The [Systura viewer](../systura/systura-viewer/INDEX.md) has an implemented
 [read-only prototype](../viewer/README.md): local Python service, packaged browser
 assets, search, literal detail, relationship traversal, and manual refresh through
-public CLI graph/node reads. VIEW-D4–D11 record stack, transport, lifecycle, CLI,
+public CLI graph/node reads. VIEW-D4–D10 and VIEW-D12 record stack, transport, lifecycle, CLI,
 presentation, rendering, HTTP safety, and Chromium choices; Addresses links remain
 unassessed. Task 014 records real-process/browser evidence and preservation checks.
-Spoken screen-reader and full offline acceptance remain open; page-level network
+VIEW-R11 revision 2 requires basic accessibility only; VIEW-D12 replaces retired
+VIEW-D11. Spoken screen-reader checks are not required. Full offline acceptance
+remains open; page-level network
 capture is not OS isolation. No full viewer conformance is claimed.
 
 Review and writes remain deferred. VIEW-D2 selects same repository/worktree and

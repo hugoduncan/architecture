@@ -77,13 +77,13 @@ No item below is complete from document review alone.
   - [x] Real Chromium GETs cover same-origin without Origin, same-host different-port (`same-site`), and localhost-to-numeric-loopback (`cross-site`), using CORS and no-CORS modes. Captured request headers, 403 error-only bodies, opaque/blocked browser results, and a real child sentinel establish rejection before CLI execution.
   - [x] Verify Chromium cross-origin preflight rejection for same-host different-port and localhost sources; assert OPTIONS headers, error-only 403 responses, browser rejection, and no CLI child or repository change.
   - [x] Verify direct Chromium navigation to graph and node APIs: metadata `none`/`navigate`/`document`, absent Origin, error-only 403, and no CLI child or repository change. Forbidden header variants remain direct-HTTP evidence, not browser-generated cases.
-- [ ] Complete keyboard-only and screen-reader exploration, traversal, Back, refresh, loading/error announcements, and narrow-layout checks; record exact browser, Python, OS, and assistive-tool versions.
-  - [x] Verify refresh loading and stale-list text in Chromium accessibility statuses with a deterministic real-request barrier; old detail is absent until completion. Spoken announcements remain unverified.
-  - [x] Verify disconnection errors expose stale-list and retry text in Chromium live-status accessibility nodes; keyboard Refresh recovers after network restoration without automatic retry. Spoken announcements remain unverified.
+- [x] Complete keyboard-only exploration, traversal, Back, refresh, accessibility-tree loading/error status, and narrow-layout checks; record tested environment versions. Spoken screen-reader testing is excluded by user direction, not counted as passed.
+  - [x] Verify refresh loading and stale-list text in Chromium accessibility statuses with a deterministic real-request barrier; old detail is absent until completion. Speech testing is outside task scope.
+  - [x] Verify disconnection errors expose stale-list and retry text in Chromium live-status accessibility nodes; keyboard Refresh recovers after network restoration without automatic retry. Speech testing is outside task scope.
   - [x] Verify Chromium exposes named regions/controls and three polite, atomic live statuses with current text in its accessibility tree. This does not establish spoken announcements.
-  - [x] Verify keyboard-only search, selection, traversal, Back, refresh, clear-search focus return, and visible focus through real Chromium input. Spoken screen-reader announcements remain open; loading/error accessibility-tree checks pass.
+  - [x] Verify keyboard-only search, selection, traversal, Back, refresh, clear-search focus return, and visible focus through real Chromium input. Speech testing is outside task scope; loading/error accessibility-tree checks pass.
   - [x] Add a persistent live region for search counts/no-match results; verify updates without detaching the region in real Chromium. This is DOM evidence, not screen-reader acceptance.
-  - [x] Verify 320 CSS pixel layout in real Chromium with long identities/titles/definitions, exact revisions, expanded provenance, traversal, and Back; no horizontal page overflow or clipped controls. Keyboard checks pass separately; spoken screen-reader checks remain open.
+  - [x] Verify 320 CSS pixel layout in real Chromium with long identities/titles/definitions, exact revisions, expanded provenance, traversal, and Back; no horizontal page overflow or clipped controls. Keyboard checks pass separately; speech testing is outside task scope.
 - [ ] Inspect this repository offline through the viewer and capture network activity; verify only local requests during normal operation.
   - [x] Inspect this repository with non-service page requests blocked in Chromium; capture 13 local requests during selection, traversal, Back, and refresh. Page capture does not cover browser background traffic or establish OS-level network isolation.
 - [x] Compare model files, Systura indexes, Git index, and HEAD before/after read/safety sessions, excluding deliberate fixture edits; allow only the documented Git-metadata lock creation.
@@ -105,5 +105,5 @@ No item below is complete from document review alone.
 
 - [x] Document remaining acceptance procedures and verify desktop access limits; see
   [acceptance.md](acceptance.md). System Events access is not authorized (-1743).
-- [ ] Obtain operator-run spoken screen-reader results and an approved full-offline
-  test session; record evidence before completing the two acceptance items above.
+- [ ] Obtain an approved full-offline test session; record evidence before completing
+  the offline acceptance item above. No spoken screen-reader results are required.

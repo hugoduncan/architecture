@@ -968,3 +968,24 @@
 - blocker: Spoken screen-reader acceptance needs desktop access unavailable to this session (System Events authorization error -1743); full offline acceptance also lacks an approved isolated session.
 - required-human-action: Run the remaining checks in acceptance.md and supply results, or provide approved desktop access and an isolated offline test environment.
 <!-- IMPLEMENTATION_BLOCKER: END -->
+
+## 2026-11-16 — User narrows accessibility acceptance
+
+The user explicitly removed spoken screen-reader checks from task 014 acceptance.
+Updated design, plan, task decisions, checklist, remaining acceptance instructions,
+and orientation to remove speech verification and desktop authorization as blockers.
+The bounded accessibility checklist is complete from existing keyboard, focus,
+layout, and accessibility-tree evidence; no speech test is claimed as passed.
+Historical blocker entries above are superseded on this point. Full offline
+acceptance remains open and unchanged. No product requirement was revised and no
+full VIEW-R11 satisfaction is claimed. No runtime code changed or tests rerun.
+
+## 2026-11-16 — Basic accessibility becomes the product requirement
+
+At the user's request, VIEW-R11 advances to revision 2 with basic keyboard, label,
+status-text, non-spatial navigation, and narrow-layout obligations only. No screen-reader
+or speech verification is required. The earlier task-only exclusion is now aligned
+with the product requirement. Under Systura's material-decision replacement rule,
+VIEW-D11 is retired at revision 2 and replaced by VIEW-D12 at revision 1. Its Chromium
+baseline remains; its screen-reader acceptance obligation does not. Addresses links
+remain unassessed and no satisfaction or new runtime test evidence is claimed.

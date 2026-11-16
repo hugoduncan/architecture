@@ -1,6 +1,6 @@
 # VIEW-D11 Start with Desktop Chromium Support
 
-Revision: 1
+Revision: 2
 
 ## Subject
 
@@ -38,5 +38,5 @@ unpinned; no requirement satisfaction is inferred.
 
 ## Relationships
 
-- Addresses: [VIEW-R11 — Support Accessible Exploration and Review](../requirements/VIEW-R11-support-accessible-exploration-and-review.md)
-- Addresses: [VIEW-R14 — Maintain Prototype Maturity](../requirements/VIEW-R14-maintain-prototype-maturity.md)
+- Addresses: [VIEW-R11 — Support Accessible Exploration and Review](../../requirements/VIEW-R11-support-accessible-exploration-and-review.md)
+- Addresses: [VIEW-R14 — Maintain Prototype Maturity](../../requirements/VIEW-R14-maintain-prototype-maturity.md)

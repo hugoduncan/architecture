@@ -62,9 +62,11 @@ review evidence.
 - [VIEW-D8 — Use Direct Semantic Inputs Before a Context Framework](decisions/VIEW-D8-use-direct-semantic-inputs-before-a-context-framework.md)
 - [VIEW-D9 — Display Definition Content as Literal Text](decisions/VIEW-D9-display-definition-content-as-literal-text.md)
 - [VIEW-D10 — Restrict Service Resources and Origins](decisions/VIEW-D10-restrict-service-resources-and-origins.md)
-- [VIEW-D11 — Start with Desktop Chromium Support](decisions/VIEW-D11-start-with-desktop-chromium-support.md)
+- [VIEW-D12 — Use Desktop Chromium with Basic Accessibility Checks](decisions/VIEW-D12-use-desktop-chromium-with-basic-accessibility-checks.md)
+  — replaces retired [VIEW-D11](decisions/archived/VIEW-D11-start-with-desktop-chromium-support.md);
+  screen-reader and spoken-output checks are not required.
 
-VIEW-D4–D11 record the task 014 choices. Their Addresses links remain unassessed
+VIEW-D4–D10 and VIEW-D12 record the current choices for task 014. Their Addresses links remain unassessed
 and unpinned; implementation and passing tests do not establish approval.
 
 ## Product maturity
@@ -105,7 +107,7 @@ relates to CLI-R15. These are partial contributions, not proof of complete cover
 AND/OR grouping, or satisfaction. No reviewed dependency pins are implied.
 
 VIEW-R1 and VIEW-R8 are at revision 3. VIEW-R4, VIEW-R12, VIEW-R13, VIEW-R16,
-and VIEW-R18 are at revision 2. Other viewer requirements are at revision 1.
+VIEW-R11, and VIEW-R18 are at revision 2. Other viewer requirements are at revision 1.
 VIEW-D1, VIEW-D2, and VIEW-D3 start at revision 1. VIEW-D2's and VIEW-D3's Addresses links remain unassessed;
 committing their targets does not itself reconcile them or supply reviewed pins.
 

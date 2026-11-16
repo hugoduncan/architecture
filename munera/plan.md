@@ -4,8 +4,8 @@
 
 - [014 — Systura viewer skeleton](open/014-systura-viewer-skeleton/design.md)
   — read-only browser/local-service slice using public CLI graph and definition
-  reads; read-only application implemented. Screen-reader/offline acceptance
-  remains open; decision and orientation handoff is complete. Spatial graph layout, review, and writes
+  reads; read-only application implemented. Offline acceptance
+  remains open; spoken screen-reader checks are outside task scope; decision and orientation handoff is complete. Spatial graph layout, review, and writes
   are deferred.
 
 ## Implementation ready for review

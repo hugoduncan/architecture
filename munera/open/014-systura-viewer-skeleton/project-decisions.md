@@ -140,16 +140,22 @@ its token lifecycle. The Addresses link remains unassessed and unpinned.
 - **Subject:** Supported browser baseline.
 - **Alternatives:** One desktop browser baseline; immediate cross-browser/mobile support.
 - **Chosen alternative:** Initially support current desktop Chromium; record the exact
-  acceptance version. Retain keyboard, screen-reader, and narrow-layout checks.
+  acceptance version. Retain keyboard and narrow-layout checks. Task 014 uses
+  accessibility-tree checks, not spoken screen-reader verification; see task decision 7.
+  This task limit does not claim full product accessibility satisfaction.
 - **Rationale:** Bound prototype verification without removing accessibility obligations.
 - **Consequences:** Other engines remain unverified, not inherently incompatible.
 - **Candidate links:** Addresses VIEW-R11/R14.
 
-Handoff: [VIEW-D11 — Start with Desktop Chromium Support](../../../systura/systura-viewer/decisions/VIEW-D11-start-with-desktop-chromium-support.md).
+Original handoff (now retired): [VIEW-D11 — Start with Desktop Chromium Support](../../../systura/systura-viewer/decisions/archived/VIEW-D11-start-with-desktop-chromium-support.md).
 Real Chromium checks implement this baseline; the recorded acceptance browser is
 Google Chrome 157.0.8103.51. Keyboard, layout, and accessibility-tree evidence do
 not establish spoken screen-reader announcements. Addresses links remain unassessed
 and unpinned. Other browser engines remain unverified.
+
+Current decision: [VIEW-D12 — Use Desktop Chromium with Basic Accessibility Checks](../../../systura/systura-viewer/decisions/VIEW-D12-use-desktop-chromium-with-basic-accessibility-checks.md).
+It replaces VIEW-D11 after the user narrowed VIEW-R11 to basic accessibility.
+Screen-reader acceptance is no longer a product obligation.
 
 ## Completion handoff
 
