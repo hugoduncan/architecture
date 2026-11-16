@@ -1,0 +1,109 @@
+"""Real Chromium fetches through the production HTTP and CLI boundaries."""
+
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import tempfile
+import threading
+
+from scripts.systura_viewer_http import ViewerHandler, ViewerServer
+from scripts.systura_viewer_process import ReadAdapter
+from tests.systura_fixtures import RepoFixture, tree_state
+
+
+class BrowserEmptyTests(RepoFixture):
+    def test_empty_model_search_and_refresh(self):
+        browser = (os.environ.get('CHROMIUM') or shutil.which('chromium')
+                   or '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome')
+        if not Path(browser).is_file():
+            self.skipTest('Set CHROMIUM to a current Chromium executable')
+        self.repo.commit('empty model', {})
+        before = tree_state(self.repo.root)
+        head = self.repo.git('rev-parse', 'HEAD')
+        completed = threading.Event()
+        outcomes = []
+        page = b'''<!doctype html><iframe src="/" id="app"></iframe>
+<script type="module">
+const assert = (value, message) => { if (!value) throw Error(message); };
+const frame = document.querySelector('#app');
+await new Promise(resolve => frame.addEventListener('load', resolve));
+const doc = frame.contentDocument;
+function until(predicate) {
+  if (predicate()) return Promise.resolve();
+  return new Promise(resolve => {
+    const observer = new MutationObserver(() => {
+      if (predicate()) { observer.disconnect(); resolve(); }
+    });
+    observer.observe(doc.body, {subtree: true, childList: true, characterData: true});
+  });
+}
+let outcome;
+try {
+  await until(() => doc.querySelector('#graph-status').textContent.startsWith('Graph loaded.'));
+  const checkEmpty = () => {
+    assert(doc.querySelector('#list').textContent.includes('0 / 0 propositions. Empty model.'), 'valid empty model');
+    assert(!doc.querySelector('#list button'), 'no proposition controls');
+    assert(!doc.querySelector('#detail').textContent, 'no invented detail');
+    assert(doc.querySelector('#back').disabled, 'no history');
+    assert(doc.querySelector('#detail-status').textContent === 'Select a proposition.', 'no missing-ID error');
+    assert(doc.querySelector('#graph-observation').textContent.includes('complete graph read'), 'empty result has provenance');
+    assert(!doc.querySelector('#graph-status').textContent.includes('Retry'), 'empty is not failure');
+  };
+  checkEmpty();
+  const search = doc.querySelector('#search');
+  search.value = 'absent';
+  search.dispatchEvent(new Event('input'));
+  checkEmpty();
+  assert(!doc.querySelector('#list').textContent.includes('No matches'), 'empty differs from no-match');
+  doc.querySelector('#clear-search').click();
+  assert(search.value === '', 'clear search');
+  assert(doc.activeElement === search, 'clear returns focus');
+  doc.querySelector('#refresh').click();
+  assert(doc.querySelector('#graph-status').textContent.includes('Loading graph'), 'refresh loading');
+  await until(() => doc.querySelector('#graph-status').textContent.startsWith('Graph loaded.'));
+  checkEmpty();
+  outcome = 'PASS: browser reads';
+} catch (error) { outcome = 'FAIL: ' + error.message; }
+await fetch('/test-result', {method: 'POST', body: outcome});
+</script>''' 
+
+        class TestPageHandler(ViewerHandler):
+            def do_POST(self):
+                if self.path == '/test-result':
+                    outcomes.append(self.rfile.read(int(self.headers['Content-Length'])).decode())
+                    self.send_bytes(200, b'ok', 'text/plain')
+                    completed.set()
+                else:
+                    super().do_POST()
+
+            def do_GET(self):
+                if self.path == '/test-page':
+                    self.send_bytes(200, page, 'text/html; charset=utf-8')
+                else:
+                    super().do_GET()
+
+        adapter = ReadAdapter(self.repo.root)
+        self.addCleanup(adapter.close)
+        with ViewerServer(adapter) as server:
+            server.RequestHandlerClass = TestPageHandler
+            thread = threading.Thread(target=server.serve_forever)
+            thread.start()
+            try:
+                with tempfile.TemporaryDirectory() as profile:
+                    process = subprocess.Popen([
+                        browser, '--headless', '--no-first-run',
+                        '--disable-background-networking', f'--user-data-dir={profile}',
+                        f'http://127.0.0.1:{server.server_port}/test-page',
+                    ], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                    try:
+                        self.assertTrue(completed.wait(20), 'Browser did not report a result')
+                        self.assertEqual(['PASS: browser reads'], outcomes)
+                    finally:
+                        process.terminate()
+                        process.wait(timeout=10)
+            finally:
+                server.shutdown()
+                thread.join()
+        self.assertEqual(before, tree_state(self.repo.root))
+        self.assertEqual(head, self.repo.git('rev-parse', 'HEAD'))

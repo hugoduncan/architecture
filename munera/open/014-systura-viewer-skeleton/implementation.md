@@ -503,3 +503,18 @@
 - Next: empty-model/loading, hostile-text, accessibility, browser safety, offline,
   and handoff checks remain open. No scope, dependency, API, or Clojure changes;
   no blocker. Unrelated working-tree edits were preserved.
+
+
+## 2026-11-16 — Slice 4k: empty-model browser state
+
+- Real Chromium now reads a committed empty temporary repository through the
+  production service and CLI. Empty search stays distinct from no-match; clear
+  returns focus to search. Refresh shows loading and restores empty-result
+  provenance without invented detail or a retry error. Repository/index/HEAD
+  preservation checks pass. No production changes, mocks, or dependencies.
+- Verification: browser-empty and browser-app — 2 passed; browser-failures,
+  browser-ordering, browser-changes, browser-reads, and HTTP — 19 passed;
+  Node presentation tests — 3 passed.
+- Next: initial loading still needs a deterministic barrier. Hostile-text,
+  accessibility, browser safety, offline, and handoff checks remain open.
+  No scope or API change; no Clojure changes or blocker. Unrelated edits preserved.

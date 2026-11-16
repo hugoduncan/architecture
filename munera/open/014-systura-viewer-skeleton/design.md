@@ -170,4 +170,6 @@ Real Chromium now verifies read timeout during refresh using a real waiting chil
 and the production process deadline. The UI retains stale list/provenance, clears
 old detail, keeps the requested identity, and recovers only on explicit Refresh.
 The test shortens the deadline only during the failure; the production default
-remains 30 seconds. Empty-model/loading and remaining acceptance checks stay open.
+remains 30 seconds. Real Chromium also verifies a valid empty model, empty-model search and clear,
+refresh loading, and successful empty refresh with provenance. Initial loading
+and remaining acceptance checks stay open.
