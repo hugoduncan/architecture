@@ -109,6 +109,38 @@ try {
     assert.equal(statuses.some(node => text(node).includes(expected)), true,
       `Status text absent from accessibility tree: ${expected}`);
   }
+  // Disable the browser's network, rather than replacing fetch or the service.
+  await send('Network.enable');
+  await send('Network.emulateNetworkConditions', {
+    offline: true, latency: 0, downloadThroughput: -1, uploadThroughput: -1,
+  });
+  await focus('#refresh');
+  await enter();
+  await until(`document.querySelector('#detail-status').textContent.includes('Retry with Refresh.')`);
+  const failedTree = await send('Accessibility.getFullAXTree');
+  const failedById = new Map(failedTree.nodes.map(node => [node.nodeId, node]));
+  const failedText = node => [node.name?.value || '',
+    ...(node.childIds || []).map(id => failedText(failedById.get(id)))].join(' ');
+  const failedStatuses = failedTree.nodes.filter(node => !node.ignored && node.role?.value === 'status');
+  for (const expected of ['Retained list is stale.', 'R1', 'Retry with Refresh.']) {
+    assert.equal(failedStatuses.some(node => failedText(node).includes(expected)), true,
+      `Failure status absent from accessibility tree: ${expected}`);
+  }
+  for (const status of failedStatuses) {
+    const properties = Object.fromEntries(status.properties.map(p => [p.name, p.value.value]));
+    assert.equal(properties.live, 'polite');
+    assert.equal(properties.atomic, true);
+  }
+  assert.equal(await evaluate(`document.querySelector('#detail h2') === null`), true);
+  await send('Network.emulateNetworkConditions', {
+    offline: false, latency: 0, downloadThroughput: -1, uploadThroughput: -1,
+  });
+  // Reconnection alone must not replace the retained error observation.
+  assert.equal(await evaluate(`document.querySelector('#graph-status').textContent.includes('Retry with Refresh.')`), true);
+  await focus('#refresh');
+  await enter();
+  await until(`document.querySelector('#detail h2')?.textContent === 'R1' && document.querySelector('#graph-status').textContent.startsWith('Graph loaded.')`);
+  console.log('PASS: accessible disconnection status and keyboard recovery');
   console.log('PASS: accessibility tree regions, controls, and live status');
   console.log('PASS: keyboard search, selection, traversal, Back, refresh, clear, and focus');
 } finally {

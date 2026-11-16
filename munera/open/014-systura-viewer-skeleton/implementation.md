@@ -709,3 +709,18 @@
 - Next: loading/error accessibility and actual screen-reader announcements remain
   unchecked, along with offline network inspection and decision/orientation handoff.
   No blocker. Unrelated state/workflow edits were preserved.
+
+
+## 2026-11-16 — Slice 5j: accessible disconnection and recovery
+
+- Extended the real Chromium keyboard session with DevTools network disconnection.
+  Error statuses expose stale-list, selected-ID, and retry text in polite, atomic
+  accessibility nodes. Old detail is absent. Reconnection retains the error until
+  keyboard Refresh restores R1. No mocks, dependencies, or production changes.
+- Verification: `python3 -m unittest tests.test_systura_viewer_browser_keyboard
+  tests.test_systura_viewer_browser_layout tests.test_systura_viewer_browser_app`
+  — 3 passed; `node --test viewer/tests/*.test.mjs` — 3 passed.
+- Next: this is accessibility-tree evidence, not spoken screen-reader evidence.
+  Loading accessibility, spoken announcements, repository offline inspection, and
+  decision/orientation handoff remain. No design change or blocker. Clojure standards
+  were read; no Clojure changes were needed. Unrelated working-tree edits remain.

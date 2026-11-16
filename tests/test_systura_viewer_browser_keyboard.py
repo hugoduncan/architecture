@@ -36,6 +36,7 @@ class BrowserKeyboardTests(RepoFixture):
                     self.assertEqual(0, result.returncode, result.stdout + result.stderr)
                     self.assertIn('PASS: keyboard', result.stdout)
                     self.assertIn('PASS: accessibility tree', result.stdout)
+                    self.assertIn('PASS: accessible disconnection status', result.stdout)
             finally:
                 server.shutdown()
                 thread.join()
