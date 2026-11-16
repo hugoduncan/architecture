@@ -397,3 +397,23 @@ paths. No profile, host interface, or production setting changed; no new isolate
 capture is claimed. Next: trace the browser preconnect caller and assess whether
 a supported configuration can avoid the remaining probes without modifying the
 browser. Full offline acceptance remains open.
+
+
+## Predictor preference gate (2026-11-16)
+
+At snapshot commit `122d07be4a4546c1d26c8071680f50b914c814d9`,
+`chrome/browser/predictors/loading_predictor.cc` routes `IsPreconnectEnabled`
+to `IsPreconnectAllowed`. In `loading_predictor_config.cc`, that function checks
+`prefetch::IsSomePreloadingEnabled` against `kEligible`.
+`chrome/browser/preloading/preloading_prefs.cc` maps the profile preference
+`net.network_prediction_options` to preloading state; value 2 is `kDisabled`
+in `preloading_prefs.h`. `chrome/browser/prefetch/pref_names.cc` supplies the
+preference key. Unlike the IPv6 override, this is an ordinary user setting.
+Sources use the pinned raw GitHub URL above.
+
+This establishes a supported gate for LoadingPredictor, not the identity of the
+observed Google preconnect caller or a global network-disable setting. A next
+trial can set this value in the disposable browser profile before launch, then
+repeat isolated capture. Do not change the user's browser profile. Resolver
+reachability probes can still occur for local reads; this gate does not promise
+to suppress them. No new capture or offline acceptance is claimed in this slice.

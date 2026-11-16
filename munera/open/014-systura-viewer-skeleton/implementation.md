@@ -1277,3 +1277,15 @@ remain unassessed and no satisfaction or new runtime test evidence is claimed.
   tests suffice for this source-only slice; no mocks or new tests. Both requested
   skills were read; no Clojure, runtime, dependency, host-network, or scope change.
   Full offline acceptance remains open; no human blocker established.
+
+
+## 2026-11-16 — Predictor preference gate
+
+- Snapshot-matched LoadingPredictor checks the ordinary network-prediction profile
+  preference; value 2 disables that path. Next: test only in the disposable profile.
+  This does not identify the observed caller or promise resolver-probe suppression.
+  No new capture, runtime change, host setting, scope change, or acceptance claim.
+- Verification: netlog, browser-app, and browser-keyboard unittest modules — 5
+  passed; Node presentation tests — 3 passed. Existing state/real-process tests
+  suffice for this source-trace slice; no mocks or new tests. Requested skills
+  read; no Clojure changes or dependencies. Offline acceptance remains open.

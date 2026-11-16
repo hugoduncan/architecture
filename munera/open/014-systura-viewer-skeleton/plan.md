@@ -273,3 +273,13 @@ default true value; the traced path exposes no preference or switch for it. See
 is justified by this option alone. Next: trace the browser preconnect caller and
 assess supported ways to avoid remaining probes. Offline acceptance stays open;
 no runtime, host-network, or scope change.
+
+
+## Predictor gate follow-up
+
+Snapshot-matched source exposes the ordinary profile setting
+`net.network_prediction_options = 2` to disable LoadingPredictor preconnects.
+See acceptance.md for the complete call path and limits. Next: test it only in
+the disposable acceptance profile and repeat isolated capture. This does not yet
+identify the observed caller or suppress resolver probes. No runtime, host setting,
+scope, or acceptance claim changed.
