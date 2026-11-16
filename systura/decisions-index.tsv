@@ -30,6 +30,7 @@ KAOS-D2	kaos-skill	Keep Unresolved Models Explicitly Draft	systura/kaos-skill/de
 KAOS-D3	kaos-skill	Preserve KAOS Semantics Beside Systura Records	systura/kaos-skill/decisions/KAOS-D3-preserve-kaos-semantics-beside-systura-records.md
 VIEW-D1	systura-viewer	Use Browser-based Local Delivery	systura/systura-viewer/decisions/VIEW-D1-use-browser-based-local-delivery.md
 VIEW-D10	systura-viewer	Restrict Service Resources and Origins	systura/systura-viewer/decisions/VIEW-D10-restrict-service-resources-and-origins.md
+VIEW-D11	systura-viewer	Start with Desktop Chromium Support	systura/systura-viewer/decisions/VIEW-D11-start-with-desktop-chromium-support.md
 VIEW-D2	systura-viewer	Check Material Revisions and Pins Before Confirmation	systura/systura-viewer/decisions/VIEW-D2-check-material-revisions-and-pins-before-confirmation.md
 VIEW-D3	systura-viewer	Use a Request Token and Localhost by Default	systura/systura-viewer/decisions/VIEW-D3-use-a-request-token-and-localhost-by-default.md
 VIEW-D4	systura-viewer	Use a Dependency-light Python and Browser Stack	systura/systura-viewer/decisions/VIEW-D4-use-a-dependency-light-python-and-browser-stack.md

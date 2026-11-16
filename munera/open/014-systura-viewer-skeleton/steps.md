@@ -91,7 +91,7 @@ No item below is complete from document review alone.
 - [x] Run viewer tests and `python3 -m unittest discover -s tests -p 'test_systura*.py'`; record commands, totals, failures, and unresolved checks.
   - 2026-11-16: 315 Python tests and 3 Node tests passed. Browser HTTP, accessibility, and offline acceptance remain separate unchecked items.
 - [x] Write usage documentation for startup/stop, prerequisites, two-operation CLI compatibility, numeric transport, prototype limits, errors/retry, and measured test evidence. See `viewer/README.md`; launcher, HTTP, and contract verification passed (17 tests).
-- [ ] Reconcile all eight project decisions with implementation under their completion rules; discover existing Systura records before allocation and record each resulting ID/path without invented approval or pins.
+- [x] Reconcile all eight project decisions with implementation under their completion rules; discover existing Systura records before allocation and record each resulting ID/path without invented approval or pins.
   - [x] Reconcile decision 1 as VIEW-D4 after index/history discovery; retain unassessed Addresses links.
   - [x] Reconcile decision 2 as VIEW-D5 after index/history discovery; retain unassessed Addresses links. Working validation and relationship-index check pass.
   - [x] Reconcile decision 3 as VIEW-D6 after index/history discovery; retain unassessed Addresses links. Lifecycle tests and working index checks pass.
@@ -99,6 +99,6 @@ No item below is complete from document review alone.
   - [x] Reconcile decision 5 as VIEW-D8 after index/history discovery; retain unassessed Addresses links. Presentation/render/layout tests and working index checks pass.
   - [x] Reconcile decision 6 as VIEW-D9 after index/history discovery; retain unassessed Addresses links. Literal rendering/hostile-content tests and working index checks pass.
   - [x] Reconcile decision 7 as VIEW-D10 after index/history discovery; retain the unassessed Addresses link. Direct HTTP/browser policy tests and working index checks pass.
-  - [ ] Reconcile decision 8 and record its resulting ID/path.
-- [ ] Validate/rebuild affected Systura indexes under protocol rules after the decision handoff; keep this authoring evidence separate from viewer read-only preservation evidence.
+  - [x] Reconcile decision 8 as VIEW-D11 after index/history discovery; retain unassessed Addresses links. Chromium keyboard/layout/policy tests pass.
+- [x] Validate/rebuild affected Systura indexes under protocol rules after the decision handoff; keep this authoring evidence separate from viewer read-only preservation evidence.
 - [ ] Update current project/task orientation for the implemented feature and document deferred work and incomplete acceptance without claiming full viewer conformance.

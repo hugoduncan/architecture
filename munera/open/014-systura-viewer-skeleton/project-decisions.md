@@ -145,6 +145,12 @@ its token lifecycle. The Addresses link remains unassessed and unpinned.
 - **Consequences:** Other engines remain unverified, not inherently incompatible.
 - **Candidate links:** Addresses VIEW-R11/R14.
 
+Handoff: [VIEW-D11 — Start with Desktop Chromium Support](../../../systura/systura-viewer/decisions/VIEW-D11-start-with-desktop-chromium-support.md).
+Real Chromium checks implement this baseline; the recorded acceptance browser is
+Google Chrome 157.0.8103.51. Keyboard, layout, and accessibility-tree evidence do
+not establish spoken screen-reader announcements. Addresses links remain unassessed
+and unpinned. Other browser engines remain unverified.
+
 ## Completion handoff
 
 Review these choices against the completed implementation. For each, add a Systura

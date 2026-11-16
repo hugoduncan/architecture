@@ -915,3 +915,23 @@
 - Next: decision 8, final index/orientation handoff, spoken screen-reader checks,
   and full offline acceptance remain. No scope change or blocker. Unrelated
   state/workflow edits were preserved.
+
+
+## 2026-11-16 — Slice 5v: browser baseline decision handoff
+
+- Recorded project decision 8 as VIEW-D11 revision 1 after active/archived index
+  and retained-history discovery. It selects browser support separately from
+  VIEW-D1 delivery; accessibility obligations remain. Addresses links are unassessed
+  and unpinned. All eight task choices now have recorded decision IDs/paths.
+- Reindex preview contained one decision row and two relationship rows. Applied
+  through the public maintenance CLI; working validation and relationship-index
+  check passed with incomplete-pin diagnostics retained. This is model authoring
+  evidence, not viewer read-only preservation evidence.
+- Verification: `python3 -m unittest tests.test_systura_viewer_browser_keyboard
+  tests.test_systura_viewer_browser_layout tests.test_systura_viewer_browser_policy`
+  — 4 passed. Existing real Chromium tests cover the unchanged baseline; no new
+  tests, mocks, runtime dependencies, or Clojure changes were needed.
+- Next: current model/project orientation still needs reconciliation with the
+  recorded choices. Spoken screen-reader checks and full offline acceptance remain
+  open. No scope change or blocker. Requested skills were read; unrelated
+  state/workflow edits were preserved.

@@ -284,6 +284,8 @@ VIEW-D1	related-to	VIEW-R16
 VIEW-D1	related-to	VIEW-R20
 VIEW-D10	addresses	VIEW-R13
 VIEW-D10	related-to	VIEW-D3
+VIEW-D11	addresses	VIEW-R11
+VIEW-D11	addresses	VIEW-R14
 VIEW-D2	addresses	VIEW-R12
 VIEW-D2	addresses	VIEW-R16
 VIEW-D2	addresses	VIEW-R18
