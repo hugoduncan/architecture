@@ -1453,3 +1453,17 @@ remain unassessed and no satisfaction or new runtime test evidence is claimed.
   runtime, dependency, or scope changes.
 - Next: supported resolver-probe avoidance and final offline evidence review remain
   open. No new isolated capture, acceptance claim, or human blocker.
+
+
+## 2026-11-16 — Request timing evidence
+
+- Added begin_time/end_time to acceptance request-job summaries. Original values
+  remain exact; missing times are null. Repeated unmatched ends cannot replace
+  the matched timestamp. This permits comparison with connection event times,
+  not wall-clock conversion or causal conclusions.
+- Verification: netlog, browser-app, and browser-keyboard unittest modules — 13
+  passed; Node presentation tests — 3 passed. State-based regression uses event
+  data without mocks. Both requested skills were read; no Clojure changes.
+- Next: supported resolver-probe avoidance and final offline evidence review
+  remain open. No new isolated capture, runtime change, dependencies, scope
+  change, acceptance claim, or human blocker.

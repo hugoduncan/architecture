@@ -33,6 +33,28 @@ class NetLogSummaryTests(unittest.TestCase):
         self.assertNotIn('initiator', str(result))
         self.assertNotIn('hidden', str(result))
 
+    def test_request_times_preserve_exact_values_and_matched_end(self):
+        def event(phase, time=None):
+            row = {'type': 1, 'phase': phase,
+                   'source': {'type': 1, 'id': 7},
+                   'params': {'url': 'http://127.0.0.1/'}}
+            if time is not None:
+                row['time'] = time
+            return row
+
+        capture = {
+            'constants': {'logEventTypes': {'URL_REQUEST_START_JOB': 1},
+                          'logEventPhase': {'PHASE_BEGIN': 1, 'PHASE_END': 2}},
+            'events': [event(1, '9007199254740993001'),
+                       event(2, '9007199254740993002'),
+                       event(2, '9007199254740993003'), event(1)],
+        }
+        rows = summarize(capture)
+        self.assertEqual(
+            [(row['begin_time'], row['end_time']) for row in rows],
+            [('9007199254740993001', '9007199254740993002'), (None, None)])
+        self.assertEqual(rows[1]['outcome'], 'unfinished')
+
     def test_request_jobs_expose_full_source_identity(self):
         def event(source_type, phase, params):
             return {'type': 1, 'phase': phase,

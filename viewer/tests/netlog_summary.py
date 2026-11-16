@@ -22,6 +22,7 @@ def summarize(capture):
                 'scheme': url.scheme,
                 'host': url.hostname,
                 'port': url.port,
+                'begin_time': event.get('time'), 'end_time': None,
                 'outcome': 'unfinished',
             })
         elif event['phase'] == phases['PHASE_END'] and source in jobs:
@@ -32,6 +33,7 @@ def summarize(capture):
             error = params.get('net_error', 0)
             job['outcome'] = 'error' if error else 'job-start-completed'
             job['net_error'] = error
+            job['end_time'] = event.get('time')
     # Job start completion does not prove successful response/body delivery.
     return [job for attempts in jobs.values() for job in attempts]
 

@@ -223,3 +223,6 @@ No item below is complete from document review alone.
 
 - [x] Preserve original connection/transfer event times for offline evidence ordering;
   test exact large values and missing timestamps without inferring causality.
+
+- [x] Retain exact request-job begin/end times for comparison with connection
+  evidence; verify missing times and unmatched repeated ends without mocks.
