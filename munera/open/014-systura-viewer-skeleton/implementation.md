@@ -73,3 +73,12 @@
 
 - No new inconsistency review feedback across the task files, including plan.md and
   steps.md. Steps remained read-only; no design steps added. No implementation tests ran.
+
+## 2026-11-16 — Plan review handoff
+
+- Existing CLI test references: `tests/test_systura_graph.py` covers node adjacency,
+  content, and pending-state projections; `tests/test_systura_decimal_limits.py`
+  covers exact 100-digit values; `tests/test_systura_operation_lock.py` covers busy
+  and unfinished-journal errors. Use these as contract references, not viewer
+  acceptance evidence. Some test helpers import private CLI modules; do not copy
+  those imports into the viewer adapter.
