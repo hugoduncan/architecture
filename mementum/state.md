@@ -37,9 +37,11 @@ public CLI graph/node reads. VIEW-D4–D10 and VIEW-D12 record stack, transport,
 presentation, rendering, HTTP safety, and Chromium choices; Addresses links remain
 unassessed. Task 014 records real-process/browser evidence and preservation checks.
 VIEW-R11 revision 2 requires basic accessibility only; VIEW-D12 replaces retired
-VIEW-D11. Spoken screen-reader checks are not required. Full offline acceptance
-remains open; page-level network
-capture is not OS isolation. No full viewer conformance is claimed.
+VIEW-D11. Spoken screen-reader checks are not required. Bounded offline acceptance
+passes: operation without external networking, packaged assets, local CLI reads,
+and repository preservation. Task 014 is ready for implementation review. Browser
+background requests and resolver probes are outside task scope. No full viewer
+conformance is claimed.
 
 Review and writes remain deferred. VIEW-D2 selects same repository/worktree and
 edge, unchanged old pin and endpoint revisions, and committed non-pending endpoints

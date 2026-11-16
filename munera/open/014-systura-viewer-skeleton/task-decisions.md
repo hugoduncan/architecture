@@ -60,7 +60,7 @@ Both lists describe the selected design, not implementation or acceptance eviden
 - **Alternatives:** Mock-only demonstration; bounded integration/browser checks;
   complete product qualification and performance evaluation.
 - **Choice:** Use real CLI/process tests with temporary Git repositories, browser
-  interaction and accessibility checks, offline/network checks, safety checks,
+  interaction and accessibility checks, bounded offline-operation checks, safety checks,
   failure cases, and the existing CLI test suite, as specified in design.md.
 - **Reason:** Establish that this slice works and preserves data without claiming
   evidence for deferred functionality.
@@ -76,7 +76,20 @@ Both lists describe the selected design, not implementation or acceptance eviden
   output verification or desktop automation authorization.
 - **Reason:** Speech verification exceeds the skeleton's required acceptance scope.
 - **Boundary:** Keep existing accessible controls and tests. This is not evidence of
-  spoken output or full VIEW-R11 satisfaction. The separate offline check is unchanged.
+  spoken output or full VIEW-R11 satisfaction. The bounded offline check is defined below.
+
+## 8. Verify offline operation, not browser-wide network silence
+
+- **Alternatives:** Require zero external browser-process attempts; verify that the
+  viewer works with external networking unavailable.
+- **Choice:** Use the bounded offline-operation criterion in design.md, as directed
+  by the user. Reuse recorded OS-isolated exploration and preservation evidence.
+- **Reason:** Browser-service and resolver investigation is not needed to verify a
+  local viewer prototype with no required external services.
+- **Boundary:** Exclude browser-background suppression and all-process traffic proof.
+  Keep packaged assets, local CLI reads, repository preservation, and the prohibition
+  on model text executing scripts or causing external requests. This is a scope
+  decision, not proof that previous browser-wide checks passed.
 
 ## Task completion
 

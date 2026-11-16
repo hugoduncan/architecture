@@ -122,10 +122,12 @@ Browser tests accept a `CHROMIUM` executable override. Evidence covers public re
 exact numbers, navigation, refresh, response ordering, errors, hostile text, direct
 HTTP admission, process cleanup, and fixture preservation. It does not establish
 all acceptance criteria. Browser HTTP-policy, keyboard, narrow-layout, and accessibility-tree checks pass.
-Spoken screen-reader testing is outside task 014 acceptance scope. Full offline
-acceptance remains open. A
-repository check captured only local page requests with non-service requests blocked;
-it does not capture browser background traffic or establish OS-level isolation.
+Spoken screen-reader testing is outside task 014 acceptance scope. Offline acceptance
+requires operation without external networking, using packaged assets and local CLI
+reads, not browser-wide network silence. OS-isolated exploration and
+preservation checks pass against this bounded criterion. Browser
+background requests and resolver probes are outside task scope; hostile-content
+safety checks remain required.
 Repository preservation checks pass in the main checkout and a linked worktree. Port-80 rules have parsed-header coverage only, not a live
 port-80 check. No full viewer conformance or acceptance of CLI tasks 012/013 is claimed.
 

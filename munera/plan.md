@@ -1,14 +1,12 @@
 # Plan
 
-## Implementation in progress
+## Implementation ready for review
 
 - [014 — Systura viewer skeleton](open/014-systura-viewer-skeleton/design.md)
-  — read-only browser/local-service slice using public CLI graph and definition
-  reads; read-only application implemented. Offline acceptance
-  remains open; spoken screen-reader checks are outside task scope; decision and orientation handoff is complete. Spatial graph layout, review, and writes
-  are deferred.
-
-## Implementation ready for review
+  — read-only browser/local-service slice implemented; bounded offline acceptance
+  and the task checklist are complete. Browser-background investigation and spoken
+  screen-reader checks are outside scope. Decision and orientation handoff is
+  complete. Spatial graph layout, review operations, and writes are deferred.
 
 - [013 — CLI-owned operation coordination](open/013-systura-cli-operation-lock/design.md)
   — implemented: one shared operation lock and protocol/CLI boundary separation;
