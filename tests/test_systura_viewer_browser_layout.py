@@ -1,0 +1,121 @@
+"""Real Chromium fetches through the production HTTP and CLI boundaries."""
+
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import tempfile
+import threading
+
+from scripts.systura_viewer_http import ViewerHandler, ViewerServer
+from scripts.systura_viewer_process import ReadAdapter
+from tests.systura_fixtures import RepoFixture, tree_state
+
+
+class BrowserLayoutTests(RepoFixture):
+    def test_narrow_layout_with_long_model_values(self):
+        browser = (os.environ.get('CHROMIUM') or shutil.which('chromium')
+                   or '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome')
+        if not Path(browser).is_file():
+            self.skipTest('Set CHROMIUM to a current Chromium executable')
+        long_id = 'R' + '1' * 120
+        self.repo.commit('long model values', {
+            long_id: {'title': 'Title' * 80, 'body': 'Definition' * 100,
+                      'revision': 10**99 + 7,
+                      'links': [('Refines', 'R2', 'R2')]},
+            'R2': {'archived': True}})
+        before = tree_state(self.repo.root)
+        head = self.repo.git('rev-parse', 'HEAD')
+        completed = threading.Event()
+        outcomes = []
+        page = b'''<!doctype html><iframe src="/" id="app" style="width:320px;height:800px;border:0"></iframe>
+<script type="module">
+const assert = (value, message) => { if (!value) throw Error(message); };
+const frame = document.querySelector('#app');
+await new Promise(resolve => frame.addEventListener('load', resolve));
+const doc = frame.contentDocument;
+function until(predicate) {
+  if (predicate()) return Promise.resolve();
+  return new Promise(resolve => {
+    const observer = new MutationObserver(() => {
+      if (predicate()) { observer.disconnect(); resolve(); }
+    });
+    observer.observe(doc.body, {subtree: true, childList: true, characterData: true});
+  });
+}
+let outcome;
+try {
+  await until(() => doc.querySelector('#list button'));
+  const fits = label => {
+    assert(doc.documentElement.clientWidth === 320, '320 CSS pixel viewport');
+    assert(doc.documentElement.scrollWidth <= 320, label + ': page overflow');
+    for (const control of doc.querySelectorAll('button, input, summary')) {
+      const bounds = control.getBoundingClientRect();
+      if (!bounds.width) continue;
+      assert(bounds.left >= 0 && bounds.right <= 320,
+             label + ': clipped control ' + control.textContent);
+    }
+  };
+  fits('list');
+  const sections = doc.querySelectorAll('.explorer > section');
+  assert(sections[1].getBoundingClientRect().top >=
+         sections[0].getBoundingClientRect().bottom, 'stacked regions');
+  doc.querySelector('#list button').click();
+  await until(() => doc.querySelector('#detail h2'));
+  doc.querySelector('#graph-observation').parentElement.open = true;
+  fits('detail and expanded provenance');
+  assert(doc.querySelector('#detail h2').textContent.length === 121, 'long identity');
+  assert(doc.querySelector('#detail').textContent.includes('Definition'.repeat(100)),
+         'long definition preserved');
+  assert(doc.querySelector('#detail').textContent.includes('1' + '0'.repeat(98) + '7'),
+         'exact revision preserved');
+  doc.querySelector('#detail button').click();
+  await until(() => doc.querySelector('#detail h2')?.textContent === 'R2');
+  fits('endpoint');
+  doc.querySelector('#back').click();
+  await until(() => doc.querySelector('#detail h2')?.textContent.length === 121);
+  fits('back');
+  outcome = 'PASS: narrow layout';
+} catch (error) { outcome = 'FAIL: ' + error.message; }
+await fetch('/test-result', {method: 'POST', body: outcome});
+</script>''' 
+
+        class TestPageHandler(ViewerHandler):
+            def do_POST(self):
+                if self.path == '/test-result':
+                    outcomes.append(self.rfile.read(int(self.headers['Content-Length'])).decode())
+                    self.send_bytes(200, b'ok', 'text/plain')
+                    completed.set()
+                else:
+                    super().do_POST()
+
+            def do_GET(self):
+                if self.path == '/test-page':
+                    self.send_bytes(200, page, 'text/html; charset=utf-8')
+                else:
+                    super().do_GET()
+
+        adapter = ReadAdapter(self.repo.root)
+        self.addCleanup(adapter.close)
+        with ViewerServer(adapter) as server:
+            server.RequestHandlerClass = TestPageHandler
+            thread = threading.Thread(target=server.serve_forever)
+            thread.start()
+            try:
+                with tempfile.TemporaryDirectory() as profile:
+                    process = subprocess.Popen([
+                        browser, '--headless', '--no-first-run',
+                        '--disable-background-networking', f'--user-data-dir={profile}',
+                        f'http://127.0.0.1:{server.server_port}/test-page',
+                    ], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                    try:
+                        self.assertTrue(completed.wait(20), 'Browser did not report a result')
+                        self.assertEqual(['PASS: narrow layout'], outcomes)
+                    finally:
+                        process.terminate()
+                        process.wait(timeout=10)
+            finally:
+                server.shutdown()
+                thread.join()
+        self.assertEqual(before, tree_state(self.repo.root))
+        self.assertEqual(head, self.repo.git('rev-parse', 'HEAD'))

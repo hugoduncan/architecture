@@ -650,3 +650,18 @@
   preservation acceptance, and decision/orientation handoff remain open. Header
   variants that browsers cannot generate retain direct-HTTP evidence only.
   No scope change or blocker. Unrelated state/workflow edits were preserved.
+
+## 2026-11-16 — Slice 5f: narrow-layout regression
+
+- A real Chromium test at 320 CSS pixels exposed horizontal overflow from long
+  selected IDs. Headings and status paragraphs now wrap unbroken tokens. The test
+  covers long titles/definitions, exact 100-digit revisions, expanded provenance,
+  traversal, Back, page bounds, and control bounds through the production service
+  and CLI. Model files, Git index entries, and HEAD remain unchanged.
+- Verification: `python3 -m unittest tests.test_systura_viewer_browser_layout
+  tests.test_systura_viewer_browser_app tests.test_systura_viewer_render
+  tests.test_systura_viewer_http` — 9 passed; `node --test viewer/tests/*.test.mjs`
+  — 3 passed. Chrome 157.0.8103.51, Python 3.14.6, macOS 27.0.1 (26A434).
+- No mocks, dependencies, API changes, or Clojure changes. This is layout evidence,
+  not keyboard or screen-reader acceptance. Those checks, offline network inspection,
+  and decision/orientation handoff remain open. No scope change or blocker.

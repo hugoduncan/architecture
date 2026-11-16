@@ -129,7 +129,10 @@ Full regression on 2026-11-16: 315 Python tests passed; 3 Node presentation test
 passed. See implementation.md for commands and environment versions. Separate browser-policy verification covers same-origin and cross-origin GETs
 and rejected cross-origin preflights and direct API navigation (14 targeted tests
 passed). It does not complete keyboard/screen-reader checks,
-narrow-layout checks, or offline network inspection of this repository. Usage
+or offline network inspection of this repository. A real Chromium check at
+320 CSS pixels covers long identities, titles, definitions, exact revisions,
+expanded provenance, traversal, and Back without horizontal page overflow.
+Keyboard and screen-reader acceptance remain separate. Usage
 documentation is available in [viewer/README.md](../../../viewer/README.md).
 Project-decision reconciliation and orientation updates remain.
 Port-80 rules have parsed-header coverage only. No full viewer conformance is claimed.

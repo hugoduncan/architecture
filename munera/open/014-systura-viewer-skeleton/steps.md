@@ -78,6 +78,7 @@ No item below is complete from document review alone.
   - [x] Verify Chromium cross-origin preflight rejection for same-host different-port and localhost sources; assert OPTIONS headers, error-only 403 responses, browser rejection, and no CLI child or repository change.
   - [x] Verify direct Chromium navigation to graph and node APIs: metadata `none`/`navigate`/`document`, absent Origin, error-only 403, and no CLI child or repository change. Forbidden header variants remain direct-HTTP evidence, not browser-generated cases.
 - [ ] Complete keyboard-only and screen-reader exploration, traversal, Back, refresh, loading/error announcements, and narrow-layout checks; record exact browser, Python, OS, and assistive-tool versions.
+  - [x] Verify 320 CSS pixel layout in real Chromium with long identities/titles/definitions, exact revisions, expanded provenance, traversal, and Back; no horizontal page overflow or clipped controls. Keyboard and screen-reader checks remain open.
 - [ ] Inspect this repository offline through the viewer and capture network activity; verify only local requests during normal operation.
 - [ ] Compare model files, Systura indexes, Git index, and HEAD before/after read/safety sessions, excluding deliberate fixture edits; allow only the documented Git-metadata lock creation.
 - [x] Run viewer tests and `python3 -m unittest discover -s tests -p 'test_systura*.py'`; record commands, totals, failures, and unresolved checks.
