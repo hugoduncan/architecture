@@ -19,12 +19,16 @@ class BrowserOrderingTests(RepoFixture):
     def test_late_error_cannot_replace_new_selection(self):
         self.check_late_response(True)
 
-    def check_late_response(self, missing):
+    def test_late_back_cannot_replace_new_selection(self):
+        self.check_late_response(False, back=True)
+
+    def check_late_response(self, missing, back=False):
         browser = (os.environ.get('CHROMIUM') or shutil.which('chromium')
                    or '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome')
         if not Path(browser).is_file():
             self.skipTest('Set CHROMIUM to a current Chromium executable')
         self.repo.commit('model', {'R1': {}, 'R2': {}})
+        armed = threading.Event()
         blocked = threading.Event()
         release = threading.Event()
         self.addCleanup(release.set)
@@ -55,8 +59,9 @@ try {
     const response = await fetch('/test-control/' + phase, {method: 'POST'});
     assert(response.ok, phase);
   };
+  BEFORE_ARM
   await control('arm');
-  doc.querySelectorAll('#list button')[0].click();
+  START_READ
   await control('blocked');
   doc.querySelectorAll('#list button')[1].click();
   await until(() => doc.querySelector('#detail h2')?.textContent === 'R2');
@@ -84,12 +89,22 @@ try {
 } catch (error) { outcome = 'FAIL: ' + error.message; }
 await fetch('/test-result', {method: 'POST', body: outcome});
 </script>'''.replace(b'BACK_RESULT', b'unknown-id' if missing else b'Loaded R1.')
+        page = page.replace(b'BEFORE_ARM', b'''
+  doc.querySelectorAll('#list button')[0].click();
+  await until(() => doc.querySelector('#detail h2')?.textContent === 'R1');
+  doc.querySelectorAll('#list button')[1].click();
+  await until(() => doc.querySelector('#detail h2')?.textContent === 'R2');
+''' if back else b'')
+        page = page.replace(b'START_READ',
+                            b"doc.querySelector('#back').click();" if back else
+                            b"doc.querySelectorAll('#list button')[0].click();")
 
         repo = self.repo
 
         class TestPageHandler(ViewerHandler):
             def send_bytes(self, status, body, content_type):
-                if self.path == '/api/node?id=R1' and not release.is_set():
+                if (self.path == '/api/node?id=R1'
+                        and armed.is_set() and not release.is_set()):
                     blocked.set()
                     if not release.wait(15):
                         raise RuntimeError('Response barrier timed out')
@@ -97,6 +112,7 @@ await fetch('/test-result', {method: 'POST', body: outcome});
 
             def do_POST(self):
                 if self.path == '/test-control/arm':
+                    armed.set()
                     if missing:
                         repo.write({'R2': {}})
                         expected_states.append(tree_state(repo.root))

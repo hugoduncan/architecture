@@ -446,3 +446,16 @@
 - Next: overlapping refresh and delayed Back responses still need coverage. Full
   accessibility, browser safety, offline, and handoff acceptance remain open. No
   scope change or blocker. Unrelated working-tree changes were preserved.
+
+
+## 2026-11-16 — Slice 4g: delayed Back response
+
+- Extended the real Chromium response barrier to arm only after initial navigation.
+  A Back read now completes after a newer selection; newer detail/status remain
+  unchanged, and subsequent Back still reads the earlier identity. Repository,
+  index, and HEAD preservation checks pass. No production changes or mocks.
+- Verification: browser-ordering — 3 passed; browser-failures, browser-changes,
+  browser-app, browser-reads, and HTTP — 14 passed; Node presentation — 3 passed.
+- Next: overlapping refresh responses still need deterministic coverage. Remaining
+  accessibility, browser safety, offline, and handoff checks stay open. No scope,
+  API, dependency, or Clojure changes; no blocker. Unrelated edits preserved.
