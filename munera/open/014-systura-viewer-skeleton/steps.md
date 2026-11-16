@@ -196,3 +196,8 @@ No item below is complete from document review alone.
 
   - macOS ConnectAsync reaches OS connect without a datagram-send call; this is
     not wire-capture evidence or a supported suppression gate.
+
+- [x] Retain socket send/receive event counts and source identities in the offline
+  report without payloads; test event-data outputs and inspect the retained capture.
+- [ ] Correlate transfer events with connection sources before drawing traffic
+  conclusions; absence of a send event is not all-process wire evidence.

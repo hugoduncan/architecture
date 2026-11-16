@@ -278,3 +278,9 @@ Offline evidence limit: the snapshot's macOS UDP probe reaches OS `connect`
 without a datagram-send call. This does not establish zero external traffic or
 change the local-only acceptance rule. Supported probe avoidance remains open;
 see [acceptance.md](acceptance.md).
+
+
+Socket evidence reporting now retains send/receive event names and byte counts,
+without payloads. The retained prediction-repeat capture contains 13 socket-send
+and 24 socket-receive events; this is not a wire capture or proof of external
+delivery. Probe avoidance and final offline acceptance remain open.

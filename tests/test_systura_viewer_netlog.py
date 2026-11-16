@@ -76,3 +76,27 @@ class NetLogSummaryTests(unittest.TestCase):
             'cached': True, 'ipv6_available': False})
         self.assertNotIn('secret', str(rows))
         self.assertNotIn('example.org', str(rows))
+
+    def test_socket_transfer_counts_do_not_expose_payload_or_imply_wire_delivery(self):
+        capture = {
+            'constants': {'logEventTypes': {'UDP_BYTES_SENT': 1,
+                          'SOCKET_BYTES_RECEIVED': 2},
+                          'logEventPhase': {'PHASE_NONE': 0}},
+            'events': [
+                {'type': 1, 'phase': 0, 'source': {'type': 4, 'id': 7},
+                 'params': {'byte_count': 42, 'bytes': 'private payload',
+                            'address': '203.0.113.1:443'}},
+                {'type': 2, 'phase': 0, 'source': {'type': 4, 'id': 8},
+                 'params': {'byte_count': 84, 'bytes': 'secret response'}},
+            ],
+        }
+        rows = summarize_connections(capture)
+        self.assertEqual([row['event'] for row in rows],
+                         ['UDP_BYTES_SENT', 'SOCKET_BYTES_RECEIVED'])
+        self.assertEqual(rows[0]['evidence'],
+                         {'address': '203.0.113.1:443', 'byte_count': 42})
+        self.assertEqual(rows[1]['evidence'], {'byte_count': 84})
+        self.assertEqual(rows[0]['source'], {'type': 4, 'id': 7})
+        self.assertNotIn('payload', str(rows))
+        self.assertNotIn('secret', str(rows))
+        self.assertNotIn('outcome', rows[0])

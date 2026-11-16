@@ -43,12 +43,14 @@ def summarize_connections(capture):
               capture['constants']['logEventPhase'].items()}
     fields = ('host', 'hostname', 'address', 'address_list', 'ip_endpoint',
               'remote_address', 'net_error', 'is_speculative',
-              'source_dependency', 'is_preconnect', 'cached', 'ipv6_available')
+              'source_dependency', 'is_preconnect', 'cached', 'ipv6_available',
+              'byte_count')
     rows = []
     for event in capture['events']:
         name = names.get(event['type'], '')
         if not any(token in name for token in
-                   ('CONNECT', 'RESOLVER', 'DNS', 'QUIC', 'HTTP_STREAM')):
+                   ('CONNECT', 'RESOLVER', 'DNS', 'QUIC', 'HTTP_STREAM',
+                    'BYTES_SENT', 'BYTES_RECEIVED')):
             continue
         params = event.get('params', {})
         rows.append({

@@ -1343,3 +1343,15 @@ remain unassessed and no satisfaction or new runtime test evidence is claimed.
   passed; Node presentation tests — 3 passed. Existing state and real-process
   tests suffice for this source-only slice; no mocks or new tests. Requested
   skills read; no Clojure changes.
+
+
+## 2026-11-16 — Socket transfer evidence reporting
+
+- Extended the acceptance report with send/receive event names and byte counts;
+  payloads stay excluded. Retained prediction-repeat capture has 13 socket sends
+  and 24 receives, not proof of wire delivery. Next: correlate connection sources
+  and assess probe avoidance. Offline acceptance remains open.
+- Verification: netlog, browser-app, and browser-keyboard unittest modules — 6
+  passed; Node presentation tests — 3 passed. Added state-based event-data tests,
+  no mocks. Requested skills read; no Clojure, runtime, dependency, host-network,
+  or scope changes. No new isolated run or human blocker.

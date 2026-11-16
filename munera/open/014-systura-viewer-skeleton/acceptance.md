@@ -500,3 +500,14 @@ local-only rule. The existing denied external attempts remain in the evidence.
 No new isolated run is claimed. Next: assess supported resolver-probe avoidance;
 if no safe configuration can meet the rule, obtain a user decision rather than
 reclassifying these external attempts as local requests.
+
+
+## Socket transfer reporting (2026-11-16)
+
+The NetLog summary now includes BYTES_SENT and BYTES_RECEIVED events and
+byte_count, with source identities but no payload bytes. Applied to the retained
+`prediction-repeat.json`, it reports 13 SOCKET_BYTES_SENT and 24
+SOCKET_BYTES_RECEIVED events. No UDP transfer event appears in that capture.
+These counts alone do not identify destinations, prove wire delivery, or establish
+absence of OS traffic. Next: correlate sources and continue supported probe
+avoidance investigation. No new isolated run or acceptance result is claimed.
