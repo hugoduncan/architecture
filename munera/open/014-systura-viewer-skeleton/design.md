@@ -336,6 +336,7 @@ source finding. No new capture or acceptance claim; supported probe avoidance
 and final offline review remain open.
 
 
-The acceptance report now includes total event count and unknown event-type counts.
-Review unknown types before relying on filtered connection evidence; an empty list
-does not establish complete network capture. Offline acceptance remains open.
+The acceptance report includes total event count, observed known event names/counts,
+and unknown event-type counts. Review the inventory before relying on filtered
+connection evidence: known types can also be excluded by that filter. Empty unknown
+types do not establish complete network capture. Offline acceptance remains open.

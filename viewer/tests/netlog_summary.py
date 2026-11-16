@@ -9,12 +9,18 @@ def summarize_coverage(capture):
     """Report capture event coverage without inferring complete network capture."""
     known = set(capture['constants']['logEventTypes'].values())
     unknown = {}
+    counts = {}
     for event in capture['events']:
         kind = event['type']
+        counts[kind] = counts.get(kind, 0) + 1
         if kind not in known:
             unknown[kind] = unknown.get(kind, 0) + 1
     return {
         'event_count': len(capture['events']),
+        'known_event_types': [
+            {'type': kind, 'name': name, 'count': counts[kind]}
+            for name, kind in capture['constants']['logEventTypes'].items()
+            if kind in counts],
         'unknown_event_types': [
             {'type': kind, 'count': count} for kind, count in unknown.items()],
     }

@@ -1520,3 +1520,16 @@ remain unassessed and no satisfaction or new runtime test evidence is claimed.
   skills read; no Clojure, production, dependency, or scope changes.
 - Next: supported resolver-probe avoidance and final offline review remain open.
   No new isolated capture or human blocker.
+
+
+## 2026-11-16 — Known-event coverage inventory
+
+- Added observed known event names/counts to coverage. Unknown-type counts alone
+  hide known events excluded by the network filter. Zero-count types and event
+  payloads are omitted. No offline acceptance claim or new isolated capture.
+- Verification: netlog, browser-app, and browser-keyboard unittest modules — 15
+  passed; Node presentation tests — 3 passed. Added a state-based regression for
+  known events outside the filter, without mocks. Requested skills read; no
+  Clojure, production, dependency, or scope changes.
+- Next: use the inventory in final evidence review; supported resolver-probe
+  avoidance remains open. No human blocker established.

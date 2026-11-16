@@ -275,9 +275,29 @@ class NetLogSummaryTests(unittest.TestCase):
         }
         self.assertEqual(summarize_coverage(capture), {
             'event_count': 4,
+            'known_event_types': [
+                {'type': 1, 'name': 'SOCKET_CONNECT', 'count': 1}],
             'unknown_event_types': [
                 {'type': 99, 'count': 2}, {'type': 100, 'count': 1}],
         })
         self.assertEqual(summarize_coverage({
             'constants': capture['constants'], 'events': [],
-        }), {'event_count': 0, 'unknown_event_types': []})
+        }), {'event_count': 0, 'known_event_types': [], 'unknown_event_types': []})
+
+    def test_coverage_includes_known_events_outside_the_network_filter(self):
+        capture = {
+            'constants': {'logEventTypes': {
+                'SOCKET_CONNECT': 1, 'UNFILTERED_EVENT': 2, 'ABSENT': 3},
+                'logEventPhase': {'PHASE_NONE': 0}},
+            'events': [
+                {'type': 2, 'phase': 0, 'params': {'payload': 'secret'}},
+                {'type': 2, 'phase': 0},
+            ],
+        }
+        self.assertEqual(summarize_connections(capture), [])
+        self.assertEqual(summarize_coverage(capture), {
+            'event_count': 2,
+            'known_event_types': [
+                {'type': 2, 'name': 'UNFILTERED_EVENT', 'count': 2}],
+            'unknown_event_types': [],
+        })

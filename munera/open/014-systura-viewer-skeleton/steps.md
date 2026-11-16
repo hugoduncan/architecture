@@ -241,3 +241,6 @@ No item below is complete from document review alone.
 
 - [x] Expose total capture event count and unknown event-type counts; verify empty
   captures and repeated unknown types with state-based tests without payload output.
+
+- [x] Include observed known event names/counts in capture coverage so reviewers
+  can inspect events omitted by the network filter; test without payload output.
