@@ -35,7 +35,8 @@ undecided; graph output alone is not complete review evidence.
 
 - [VIEW-D1 — Use Browser-based Local Delivery](decisions/VIEW-D1-use-browser-based-local-delivery.md)
   — browser UI connected to a service on the same machine; local assets and public
-  CLI operations, without a hosted service. Frameworks and connection protocol remain open.
+  CLI operations, without a hosted service. VIEW-D4 selects the stack; connection
+  protocol handoff remains open.
 
 - [VIEW-D2 — Check Material Revisions and Pins Before Confirmation](decisions/VIEW-D2-check-material-revisions-and-pins-before-confirmation.md)
   — compare the reviewed edge, stored pin, and endpoint material revisions; require
@@ -46,6 +47,11 @@ undecided; graph output alone is not complete review evidence.
   — protect repository writes with a secret request token; listen only on localhost
   by default. Token delivery and lifetime remain open. This resolves the mechanism
   left open in VIEW-D1 without changing its browser/local-service delivery choice.
+
+- [VIEW-D4 — Use a Dependency-light Python and Browser Stack](decisions/VIEW-D4-use-a-dependency-light-python-and-browser-stack.md)
+  — Python 3.10+ standard library and locally packaged plain HTML/CSS/JavaScript,
+  without frontend build or extra runtime packages. Resolves the stack choice
+  left open in VIEW-D1; its Addresses links remain unassessed.
 
 ## Product maturity
 

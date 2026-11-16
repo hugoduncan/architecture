@@ -289,6 +289,9 @@ VIEW-D2	addresses	VIEW-R4
 VIEW-D2	addresses	VIEW-R8
 VIEW-D3	addresses	VIEW-R13
 VIEW-D3	related-to	VIEW-D1
+VIEW-D4	addresses	VIEW-R14
+VIEW-D4	addresses	VIEW-R20
+VIEW-D4	related-to	VIEW-D1
 VIEW-R10	refines	VIEW-R1
 VIEW-R11	refines	VIEW-R1
 VIEW-R12	refines	VIEW-R1

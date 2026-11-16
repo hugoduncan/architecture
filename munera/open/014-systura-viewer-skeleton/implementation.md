@@ -790,3 +790,18 @@
   acceptance remain open. Next: project-decision reconciliation and model-index
   validation can proceed independently of those checks. Unrelated state/workflow
   edits were preserved. No runtime dependency, scope change, or blocker.
+
+## 2026-11-16 — Slice 5o: stack decision handoff
+
+- Recorded project decision 1 as VIEW-D4 revision 1 after active index and retained
+  path-history discovery. VIEW-D1 leaves the stack open, so this is a new choice,
+  not replacement of its delivery decision. Existing definitions/revisions remain
+  unchanged. Addresses links to VIEW-R14/R20 are explicitly unassessed and unpinned.
+- Reindex preview contained only the new decision row and three relationship rows.
+  Applied that preview through the public maintenance CLI. Working validation and
+  relationship-index check passed with incomplete-pin diagnostics retained.
+  Launcher/HTTP verification: 10 tests passed, no mocks or Clojure changes.
+- Next: reconcile decisions 2–8, then finish model/orientation handoff. Do not treat
+  this partial handoff as complete index acceptance for later decisions. Spoken
+  screen-reader and full offline acceptance remain open. No runtime or dependency
+  change; unrelated state/workflow edits were preserved.

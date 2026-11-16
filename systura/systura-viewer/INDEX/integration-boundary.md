@@ -38,7 +38,9 @@ tokens; remote access remains outside scope.
 
 Unknown decisions and integration work, to resolve before implementation acceptance:
 
-- Browser/service frameworks, local connection protocol, packaging, startup and shutdown;
+- Local connection protocol, startup and shutdown;
+  [VIEW-D4](../decisions/VIEW-D4-use-a-dependency-light-python-and-browser-stack.md)
+  now selects the Python standard-library/plain-browser stack and local asset packaging;
   whether to offer imported snapshots as an additional read-only mode.
 - Public CLI support for binding expected edge/revision/pin values and non-pending
   endpoint checks to publication, without a general session interface. Preserve the

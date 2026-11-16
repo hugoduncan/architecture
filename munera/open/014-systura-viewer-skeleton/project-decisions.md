@@ -1,7 +1,7 @@
 # Project decisions for Systura handoff
 
 These choices govern the viewer beyond this task. They are selected by the task
-design, not yet implemented or accepted. Local numbers below are not Systura IDs.
+design and implemented in the read-only slice; acceptance remains incomplete. Local numbers below are not Systura IDs.
 Keep this document aligned with design changes; record implementation evidence in
 implementation.md. Expected benefits below are not measured results.
 
@@ -18,6 +18,11 @@ implementation.md. Expected benefits below are not measured results.
   and accessibility remain implementation responsibilities. Later framework adoption
   requires an explicit decision change, not a claim of production readiness.
 - **Candidate links:** Addresses VIEW-R14/R20; Related to VIEW-D1.
+
+Handoff: [VIEW-D4 — Use a Dependency-light Python and Browser Stack](../../../systura/systura-viewer/decisions/VIEW-D4-use-a-dependency-light-python-and-browser-stack.md).
+The launcher, standard-library HTTP service, and packaged browser modules implement
+this choice. VIEW-D1 records delivery, not this stack choice. Addresses links remain
+unassessed and unpinned; no satisfaction or acceptance is inferred.
 
 ## 2. Use same-origin HTTP and JSON
 

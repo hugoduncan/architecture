@@ -153,5 +153,6 @@ announcements remain open. A deterministic Chromium request barrier verifies
 refresh loading and stale-list text in polite, atomic accessibility statuses,
 with old detail absent until the real read completes. This does not verify speech. Usage
 documentation is available in [viewer/README.md](../../../viewer/README.md).
-Project-decision reconciliation and orientation updates remain.
+Project decision 1 is recorded as VIEW-D4; its Addresses links remain unassessed.
+Decisions 2–8 and orientation updates remain.
 Port-80 rules have parsed-header coverage only. No full viewer conformance is claimed.
