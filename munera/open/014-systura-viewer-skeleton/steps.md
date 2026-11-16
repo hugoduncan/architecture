@@ -160,6 +160,12 @@ No item below is complete from document review alone.
 - [x] Test the additional `--disable-preconnect` switch in isolated snapshot
   1745788: exploration/preservation pass, but external preconnects and IPv6 probes
   remain. Do not retain the ineffective switch.
-- [ ] Trace `net.ipv6_reachability_override_enabled` registration and consumer
+- [x] Trace `net.ipv6_reachability_override_enabled` registration and consumer
   before testing a disposable-profile setting; the binary string is not evidence
   of supported behavior. Keep the browser preconnect caller investigation open.
+
+  - Upstream pinned source shows managed-only preference use and AAAA filtering,
+    not probe suppression. No ordinary profile-setting trial is justified.
+- [ ] Identify the snapshot-matched resolver probe call gate; retain the separate
+  browser preconnect caller investigation. Do not infer probe suppression from
+  the IPv6 override name.

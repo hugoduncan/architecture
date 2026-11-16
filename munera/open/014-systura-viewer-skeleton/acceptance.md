@@ -332,3 +332,28 @@ Binary inspection also finds `net.ipv6_reachability_override_enabled`. This is a
 configuration lead, not proof of its semantics or a safe supported setting. Trace
 its registration and consumer, and the browser preconnect caller, before another
 trial. No host interfaces, normal viewer behavior, or acceptance rules changed.
+
+
+## IPv6 override source trace (2026-11-16)
+
+Chromium upstream commit `b914f02d4e2482d125778c774d6788064c074e3b`
+provides a bounded result, not proof of the installed snapshot's exact source:
+
+- `chrome/browser/net/system_network_context_manager.cc` registers the boolean
+  preference with default false. `UpdateIPv6ReachabilityOverrideEnabled` uses its
+  value only when managed; otherwise it uses `kEnableIPv6ReachabilityOverride`.
+  A disposable ordinary Local State preference is therefore not a supported gate
+  in this source. No managed policy or host preference was changed.
+- `services/network/network_service.cc` passes the value to the resolver manager.
+  In `net/dns/host_resolver_manager.cc`, the override prevents removal of AAAA
+  queries after a failed probe. It does not bypass `StartIPv6ReachabilityCheck`.
+- `net/dns/host_resolver_manager_request_impl.cc` calls that probe from
+  `DoIPv6Reachability`, before `DoGetParameters`. The traced override is not a
+  probe-disable setting. No speculative preference trial or new isolation run
+  is claimed.
+
+Source files can be retrieved from
+`https://raw.githubusercontent.com/chromium/chromium/b914f02d4e2482d125778c774d6788064c074e3b/`
+plus the paths above. Next: identify the snapshot-matched probe call gate and the
+browser preconnect caller. Offline acceptance remains open; normal viewer behavior
+and task scope are unchanged.

@@ -223,3 +223,12 @@ Do not retain this ineffective flag. Next: trace the browser caller and investig
 the installed `net.ipv6_reachability_override_enabled` preference before another
 configuration trial. The preference string alone does not establish its behavior
 or a supported setting. Offline acceptance remains open; no runtime or scope change.
+
+
+## IPv6 configuration finding
+
+The upstream source trace in [acceptance.md](acceptance.md) rules out an ordinary
+Local State override trial: only managed preference values override the feature,
+and the traced feature controls AAAA filtering, not probe execution. No profile,
+policy, runtime, or acceptance rule changed. Next: identify the snapshot-matched
+probe gate and browser preconnect caller. Full offline acceptance remains open.

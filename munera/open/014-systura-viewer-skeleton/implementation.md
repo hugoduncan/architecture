@@ -1236,3 +1236,17 @@ remain unassessed and no satisfaction or new runtime test evidence is claimed.
   suffice for this configuration-only trial; no mocks or new tests. Both requested
   skills were read; no Clojure, runtime, dependency, scope, or host-network changes.
   No human blocker.
+
+
+## 2026-11-16 — IPv6 override semantics
+
+- Traced registration, network-service forwarding, resolver consumption, and probe
+  ordering at pinned upstream commit b914f02d4e2482d125778c774d6788064c074e3b.
+  Ordinary Local State values are ignored; the managed/feature override controls
+  AAAA filtering, not probe execution. Avoid an unsupported profile-setting trial.
+- Next: establish snapshot-matched probe gates and the browser preconnect caller.
+  No new isolated capture, host policy change, runtime change, or acceptance claim.
+- Verification: netlog, browser-app, and browser-keyboard unittest modules — 5
+  passed; Node presentation tests — 3 passed. Existing real-process/state tests
+  use no mocks; no new tests were needed for this source-trace slice. Requested
+  skills read; no Clojure changes, dependencies, scope change, or human blocker.
