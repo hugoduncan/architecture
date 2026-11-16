@@ -33,3 +33,4 @@ VIEW-D2	systura-viewer	Check Material Revisions and Pins Before Confirmation	sys
 VIEW-D3	systura-viewer	Use a Request Token and Localhost by Default	systura/systura-viewer/decisions/VIEW-D3-use-a-request-token-and-localhost-by-default.md
 VIEW-D4	systura-viewer	Use a Dependency-light Python and Browser Stack	systura/systura-viewer/decisions/VIEW-D4-use-a-dependency-light-python-and-browser-stack.md
 VIEW-D5	systura-viewer	Use Same-origin HTTP and JSON	systura/systura-viewer/decisions/VIEW-D5-use-same-origin-http-and-json.md
+VIEW-D6	systura-viewer	Bind One Foreground Service to One Worktree	systura/systura-viewer/decisions/VIEW-D6-bind-one-foreground-service-to-one-worktree.md

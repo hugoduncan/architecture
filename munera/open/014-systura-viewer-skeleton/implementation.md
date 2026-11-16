@@ -822,3 +822,21 @@
 - Next: decisions 3–8, final index/orientation handoff, spoken screen-reader checks,
   and full offline acceptance remain. No blocker or Clojure changes. Requested
   skills were read; unrelated state/workflow edits were preserved.
+
+
+## 2026-11-16 — Slice 5q: service lifecycle decision handoff
+
+- Recorded project decision 3 as VIEW-D6 revision 1 after active/archived index
+  and retained-history discovery. It selects lifecycle and fixed worktree binding,
+  without replacing VIEW-D1 delivery or VIEW-D3 write protection. Addresses links
+  remain unassessed and unpinned; existing definitions and revisions are unchanged.
+- Reindex preview contained only one decision row and four relationship rows.
+  Applied through the public maintenance CLI; working validation and relationship
+  index check passed with incomplete-pin diagnostics retained. This is model
+  authoring evidence, not viewer read-only preservation evidence.
+- Verification: `python3 -m unittest tests.test_systura_viewer_launcher
+  tests.test_systura_viewer_process` — 16 passed. Existing real-process tests cover
+  the unchanged lifecycle; no new tests, mocks, dependencies, or Clojure changes.
+- Next: decisions 4–8, final index/orientation handoff, spoken screen-reader checks,
+  and full offline acceptance remain. No blocker. Requested skills were read;
+  unrelated state/workflow edits were preserved.

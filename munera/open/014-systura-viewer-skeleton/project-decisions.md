@@ -54,6 +54,11 @@ VIEW-D3's write protection. Addresses links remain unassessed and unpinned.
   cannot choose an execution root. This makes VIEW-D3's binding restriction concrete.
 - **Candidate links:** Addresses VIEW-R13/R18; Related to VIEW-D1/D3.
 
+Handoff: [VIEW-D6 — Bind One Foreground Service to One Worktree](../../../systura/systura-viewer/decisions/VIEW-D6-bind-one-foreground-service-to-one-worktree.md).
+The foreground launcher and canonical-root adapter implement this choice, including
+active-child shutdown. It selects lifecycle separately from VIEW-D1 delivery and
+VIEW-D3 write protection. Addresses links remain unassessed and unpinned.
+
 ## 4. Invoke a same-checkout CLI through bounded subprocesses
 
 - **Subject:** CLI integration and compatibility.

@@ -296,6 +296,10 @@ VIEW-D5	addresses	VIEW-R12
 VIEW-D5	addresses	VIEW-R20
 VIEW-D5	related-to	VIEW-D1
 VIEW-D5	related-to	VIEW-D3
+VIEW-D6	addresses	VIEW-R13
+VIEW-D6	addresses	VIEW-R18
+VIEW-D6	related-to	VIEW-D1
+VIEW-D6	related-to	VIEW-D3
 VIEW-R10	refines	VIEW-R1
 VIEW-R11	refines	VIEW-R1
 VIEW-R12	refines	VIEW-R1
