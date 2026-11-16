@@ -1805,3 +1805,8 @@ remain unassessed and no satisfaction or new runtime test evidence is claimed.
 - Verified all 12 local links and heading anchors in the guide and Ramora index;
   `git diff --check` passed. Documentation only; runtime tests were not rerun.
   No blockers; design.md and the implementation approach are unchanged.
+
+## 2026-11-16 — Documentation re-review after Ramora follow-up
+
+- No new actionable findings. Documentation links and anchors pass; 17 launcher,
+  contract, and HTTP-policy tests and 3 Node presentation tests passed.
