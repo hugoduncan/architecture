@@ -58,6 +58,8 @@ No item below is complete from document review alone.
 - [x] Test incompatible-output refresh in real Chromium with a real malformed-output child; verify stale retained list/provenance, cleared detail, requested identity, and explicit recovery.
 - [x] Test failed refresh and interrupted service read connections with retained data; verify explicit stale status and recovery only after a new successful read. Real sockets close without an HTTP response; full service stop/restart is not covered.
 
+- [x] Test busy/recovery CLI failures in real Chromium using a held operation lock and unfinished journal; verify stale list/provenance, cleared detail, retained identity, explicit recovery, and unchanged journal.
+
 ## Slice 5 — Acceptance and handoff
 
 - [ ] Execute the HTTP matrix in current desktop Chromium, including normal GET without Origin, unrelated-site fetches, and same-host different-port fetches; capture headers and no-child evidence for rejected reads.

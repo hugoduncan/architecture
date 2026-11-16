@@ -415,3 +415,17 @@
   dependencies, or Clojure changes.
 - Next: deterministic late-response checks and remaining failure/acceptance cases.
   Scope is unchanged; no blocker. Unrelated working-tree edits were preserved.
+
+
+## 2026-11-16 — Slice 4e: CLI coordination failures in Chromium
+
+- Browser refresh tests now hold the real operation lock or create an unfinished
+  journal. Only test controls release the lock/remove the journal; the viewer does
+  not repair it. Both CLI error codes reach graph/detail status, retain stale list
+  provenance and requested identity, and recover only with explicit Refresh.
+- Verification: browser-failures — 5 passed; browser-changes, browser-app,
+  browser-reads, and HTTP — 9 passed; `node --test viewer/tests/*.test.mjs` — 3 passed.
+  Repository/index/HEAD checks pass, including unchanged journal bytes before
+  fixture removal. No mocks, production changes, dependencies, or Clojure changes.
+- Next: deterministic late-response checks and remaining failure/acceptance cases.
+  No scope change or blocker. Unrelated working-tree changes were preserved.

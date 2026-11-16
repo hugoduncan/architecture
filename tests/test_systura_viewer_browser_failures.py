@@ -1,12 +1,14 @@
 """Real Chromium fetches through the production HTTP and CLI boundaries."""
 
 import os
+from contextlib import ExitStack
 from pathlib import Path
 import shutil
 import subprocess
 import tempfile
 import threading
 
+from scripts import systura_publish as publish
 from scripts.systura_viewer_http import ViewerHandler, ViewerServer
 from scripts.systura_viewer_process import ReadAdapter
 from tests.systura_fixtures import RepoFixture, tree_state
@@ -22,6 +24,12 @@ class BrowserFailureTests(RepoFixture):
     def test_disconnected_reads_and_explicit_recovery(self):
         self.check_failed_refresh('disconnected', None)
 
+    def test_busy_cli_refresh_and_explicit_recovery(self):
+        self.check_failed_refresh('writer-busy', None)
+
+    def test_unfinished_journal_refresh_and_explicit_recovery(self):
+        self.check_failed_refresh('recovery-required', None)
+
     def check_failed_refresh(self, error_code, cli_source):
         browser = (os.environ.get('CHROMIUM') or shutil.which('chromium')
                    or '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome')
@@ -33,6 +41,9 @@ class BrowserFailureTests(RepoFixture):
         completed = threading.Event()
         outcomes = []
         disconnected = threading.Event()
+        held_lock = ExitStack()
+        self.addCleanup(held_lock.close)
+        journal = publish.journal_path(self.repo.root)
         page = b'''<!doctype html><iframe src="/" id="app"></iframe>
 <script type="module">
 const assert = (value, message) => { if (!value) throw Error(message); };
@@ -87,12 +98,24 @@ await fetch('/test-result', {method: 'POST', body: outcome});
         class TestPageHandler(ViewerHandler):
             def do_POST(self):
                 if self.path == '/test-cli/remove':
-                    if error_code == 'disconnected':
+                    if error_code == 'writer-busy':
+                        held_lock.enter_context(publish.operation_lock(adapter.root))
+                    elif error_code == 'recovery-required':
+                        journal.write_text('{}')
+                    elif error_code == 'disconnected':
                         disconnected.set()
                     else:
                         adapter.cli = failed_cli
                     self.send_bytes(200, b'ok', 'text/plain')
                 elif self.path == '/test-cli/restore':
+                    held_lock.close()
+                    if error_code == 'recovery-required':
+                        # Only the fixture removes its journal; viewer reads must
+                        # leave the unfinished publication untouched.
+                        if journal.read_text() != '{}':
+                            self.send_bytes(500, b'journal changed', 'text/plain')
+                            return
+                        journal.unlink()
                     disconnected.clear()
                     adapter.cli = cli
                     self.send_bytes(200, b'ok', 'text/plain')

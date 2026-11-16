@@ -149,3 +149,9 @@ server closes real read connections without an HTTP response, while retaining it
 test-only control channel. The UI reports `disconnected`, retains stale list
 provenance, clears old detail, and recovers only after explicit Refresh. This does
 not test a full service stop/restart. Response-ordering checks remain open.
+
+Real Chromium now verifies `writer-busy` and `recovery-required` during refresh
+with an actual held CLI lock and an unfinished fixture journal. Errors retain stale
+list provenance and requested identity, clear old detail, and require explicit
+Refresh after the fixture removes the obstruction. Viewer reads leave the journal
+unchanged. Response ordering and remaining acceptance checks are still open.
