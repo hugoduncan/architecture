@@ -619,3 +619,18 @@
   The cross-site source is local localhost, not an external network site.
   Accessibility, offline inspection, and decision handoff remain open. No blocker
   or scope change. Unrelated working-tree changes were preserved.
+
+
+## 2026-11-16 — Slice 5d: browser preflight rejection
+
+- Extended the real Chromium origin test with a custom-header GET that requires
+  preflight from both foreign origins. Captured OPTIONS requests carry the expected
+  Origin, fetch metadata, requested method, and requested header. The service returns
+  error-only 403 responses; Chromium rejects the fetch and sends no subsequent GET.
+  The real sentinel child leaves no marker; model files, Git index, and HEAD stay
+  unchanged. No mocks, production changes, dependencies, or Clojure changes.
+- Verification: `python3 -m unittest tests.test_systura_viewer_browser_policy
+  tests.test_systura_viewer_http tests.test_systura_viewer_http_policy` — 13 passed.
+- Next: browser navigation remains unchecked. Accessibility, narrow layout, offline
+  inspection, preservation acceptance, and decision handoff also remain open.
+  No scope change or blocker. Unrelated working-tree changes were preserved.

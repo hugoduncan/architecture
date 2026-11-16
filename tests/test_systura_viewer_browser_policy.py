@@ -45,6 +45,14 @@ try {
       if (location.origin === target || mode !== 'cors' || !(error instanceof TypeError)) throw error;
     }
   }
+  if (location.origin !== target) {
+    try {
+      await fetch(target + '/api/graph', {headers: {'X-Viewer-Probe': 'preflight'}});
+      throw Error('Preflight read exposed');
+    } catch (error) {
+      if (!(error instanceof TypeError)) throw error;
+    }
+  }
   outcome = 'PASS';
 } catch (error) { outcome = 'FAIL: ' + error.message; }
 await fetch('/test-result', {method: 'POST', body: outcome});
@@ -53,7 +61,7 @@ await fetch('/test-result', {method: 'POST', body: outcome});
         class CaptureHandler(ViewerHandler):
             def send_bytes(self, status, body, content_type):
                 if self.path == '/api/graph':
-                    observations.append((list(self.headers.items()), status, json.loads(body)))
+                    observations.append((self.command, list(self.headers.items()), status, json.loads(body)))
                 super().send_bytes(status, body, content_type)
 
             def do_GET(self):
@@ -125,8 +133,9 @@ await fetch('/test-result', {method: 'POST', body: outcome});
                             finally:
                                 process.terminate()
                                 process.wait(timeout=10)
-                        self.assertEqual(2, len(observations))
-                        for index, (fields, status, body) in enumerate(observations):
+                        self.assertEqual(2 if expected_status == 200 else 3, len(observations))
+                        for index, (method, fields, status, body) in enumerate(observations):
+                            self.assertEqual('OPTIONS' if index == 2 else 'GET', method)
                             headers = {key.lower(): value for key, value in fields}
                             self.assertEqual(site, headers['sec-fetch-site'])
                             self.assertEqual(expected_status, status)
@@ -135,6 +144,9 @@ await fetch('/test-result', {method: 'POST', body: outcome});
                                 self.assertNotIn('origin', headers)
                             else:
                                 self.assertEqual(source, headers['origin'])
+                            if index == 2:
+                                self.assertEqual('GET', headers['access-control-request-method'])
+                                self.assertEqual('x-viewer-probe', headers['access-control-request-headers'])
                             if expected_status == 403:
                                 self.assertEqual({'error'}, set(body))
                                 self.assertEqual('forbidden', body['error']['code'])
