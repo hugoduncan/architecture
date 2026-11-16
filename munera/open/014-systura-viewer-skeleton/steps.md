@@ -152,3 +152,7 @@ No item below is complete from document review alone.
   exploration/preservation pass, but denied external TCP and IPv6 UDP attempts remain.
 - [ ] Trace remaining preconnect sources and resolver IPv6 probes to configuration
   gates; repeat isolated capture without changing normal viewer behavior.
+
+- [x] Expose HTTP-stream preconnect markers, dependency links, and resolver probe
+  cache/results in the acceptance report; verify with state-based tests and the
+  retained capture. Browser-level trigger/gate identification remains open.

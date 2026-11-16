@@ -1207,3 +1207,17 @@ remain unassessed and no satisfaction or new runtime test evidence is claimed.
 - Verification: netlog, browser-app, and browser-keyboard unittest modules — 4 passed;
   Node presentation tests — 3 passed. Real processes and state assertions, no mocks.
   Requested skills read; no Clojure changes, dependencies, or human blocker.
+
+
+## 2026-11-16 — Preconnect source reporting
+
+- The prior capture confirms a Google preconnect controller. The summary now
+  retains HTTP stream events, dependency identities, and resolver cache/results
+  without raw URLs. Cached reachability results are not new-probe evidence.
+- Next: identify the browser-level preconnect caller and usable resolver gate;
+  upstream resolver branches alone do not establish snapshot configuration.
+  No new isolation run, production change, scope change, or human blocker.
+- Verification: netlog, browser-app, and browser-keyboard unittest modules — 5
+  passed; Node presentation tests — 3 passed. Applied the report to retained
+  speculation-trial.json; output stays outside Git. State-based tests and real
+  browser tests use no mocks. Requested skills read; no Clojure changes.

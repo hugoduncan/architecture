@@ -54,3 +54,25 @@ class NetLogSummaryTests(unittest.TestCase):
         self.assertNotIn('secret', str(rows))
         self.assertNotIn('private', str(rows))
         self.assertNotIn('outcome', rows[2])
+
+    def test_preconnect_dependencies_and_probe_cache_are_visible_without_urls(self):
+        capture = {
+            'constants': {'logEventTypes': {'HTTP_STREAM_JOB_CONTROLLER': 1,
+                          'HOST_RESOLVER_MANAGER_IPV6_REACHABILITY_CHECK': 2},
+                          'logEventPhase': {'PHASE_BEGIN': 1}},
+            'events': [
+                {'type': 1, 'phase': 1, 'source': {'type': 32, 'id': 16},
+                 'params': {'is_preconnect': True,
+                            'source_dependency': {'type': 17, 'id': 18},
+                            'url': 'https://example.org/private?secret=value'}},
+                {'type': 2, 'phase': 1, 'source': {'type': 5, 'id': 19},
+                 'params': {'cached': True, 'ipv6_available': False}},
+            ],
+        }
+        rows = summarize_connections(capture)
+        self.assertEqual(rows[0]['evidence'], {
+            'is_preconnect': True, 'source_dependency': {'type': 17, 'id': 18}})
+        self.assertEqual(rows[1]['evidence'], {
+            'cached': True, 'ipv6_available': False})
+        self.assertNotIn('secret', str(rows))
+        self.assertNotIn('example.org', str(rows))

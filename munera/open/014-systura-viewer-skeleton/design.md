@@ -200,3 +200,23 @@ The QUIC/DNS suppression trial still produces denied external TCP attempts and
 IPv6 UDP probes. Trial flags were not retained. Next: trace preconnect sources and
 resolver probe configuration gates; see acceptance.md. Full offline acceptance
 remains open. No production settings, host networking, or scope changed.
+
+
+## Preconnect trace evidence (2026-11-16)
+
+Inspection of the retained speculative-transport capture identifies an
+`HTTP_STREAM_JOB_CONTROLLER` with `is_preconnect: true` for Google. Resolver
+reachability events include both fresh and cached results; local reads also use
+this resolver check. This does not identify the browser-level caller or prove
+that a cached result causes a new probe.
+
+The acceptance summary now retains HTTP stream events, source dependencies,
+preconnect markers, and IPv6 cache/result fields, while excluding raw URLs.
+Applied it to the existing capture; no new isolated run is claimed. Upstream
+`net/dns/host_resolver_manager.cc` has network-bound and WiFi branches before
+probing, not evidence of a usable command-line gate for this snapshot. Do not
+change host interfaces to exercise those branches.
+
+Next: identify the browser caller that schedules the preconnect and a supported
+resolver configuration, then repeat isolated capture. Offline acceptance remains
+open; no runtime or scope change.
