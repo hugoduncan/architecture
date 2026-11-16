@@ -314,3 +314,10 @@ Host-mapping source review rules out a mapping-only probe fix: usable rewritten
 and unmatched destinations still reach the underlying resolver; early failure
 would also prevent viewer reads. See acceptance.md. No configuration or scope
 changed. Other supported resolver paths/gates and final offline review remain open.
+
+
+The disabled-prediction acceptance profile is now reproducible with checked-in
+tooling (`CHROME_DISABLE_PREDICTION=1` and `CHROME_BINARY`); see acceptance.md.
+A fresh isolated run preserves files/index/HEAD and has 13 local URL jobs, no
+preconnect markers, and two denied external IPv6 probes. Probe avoidance and
+final offline acceptance remain open; normal viewer behavior is unchanged.

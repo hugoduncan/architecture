@@ -543,3 +543,25 @@ add a host-resolver mapping trial as a probe-suppression fix on this evidence.
 This is a bounded source finding, not proof that all browser configuration gates
 are exhausted. No new capture or acceptance result is claimed. Next: assess other
 supported resolver entry paths or gates without changing the host network.
+
+
+## Reproducible disposable profile (2026-11-16)
+
+The harness accepts `CHROME_DISABLE_PREDICTION=1` to write prediction value 2
+only inside its new temporary profile. It deletes that profile after the run.
+The acceptance wrapper accepts `CHROME_BINARY`; the default remains installed
+Google Chrome. Neither option changes a normal viewer launch or an existing profile.
+The wrapper still requires the outer sandbox because it disables the inner sandbox.
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=. CHROME_DISABLE_PREDICTION=1 \
+CHROME_BINARY=/tmp/systura-chromium-1745788/chrome-mac/Chromium.app/Contents/MacOS/Chromium \
+CHROMIUM="$PWD/viewer/tests/offline-chromium-macos.sh" \
+CHROME_NET_LOG=/tmp/systura-chromium-1745788/reproducible-profile.json \
+sandbox-exec -f viewer/tests/offline-macos.sb python3 viewer/tests/repository_offline.py
+```
+
+This run passes exploration and preservation: 13 local page requests and URL jobs,
+no true preconnect markers, and two denied IPv6 UDP probes. It reproduces the
+previous temporary-wrapper result, not local-only acceptance. The raw capture
+stays outside Git. Next: supported probe avoidance and final evidence review.

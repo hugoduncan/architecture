@@ -226,3 +226,7 @@ No item below is complete from document review alone.
 
 - [x] Retain exact request-job begin/end times for comparison with connection
   evidence; verify missing times and unmatched repeated ends without mocks.
+
+- [x] Make the disposable disabled-prediction profile and browser binary selection
+  reproducible from checked-in acceptance tooling; verify isolated exploration,
+  preservation, and NetLog outcomes without temporary wrapper scripts.

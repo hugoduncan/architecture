@@ -1467,3 +1467,16 @@ remain unassessed and no satisfaction or new runtime test evidence is claimed.
 - Next: supported resolver-probe avoidance and final offline evidence review
   remain open. No new isolated capture, runtime change, dependencies, scope
   change, acceptance claim, or human blocker.
+
+
+## 2026-11-16 — Reproducible offline profile
+
+- Replaced dependence on temporary wrapper scripts with opt-in acceptance inputs:
+  CHROME_DISABLE_PREDICTION writes only the disposable profile; CHROME_BINARY
+  selects the wrapper executable. Defaults and production behavior stay unchanged.
+- Fresh isolated run passes exploration/preservation with 13 local URL jobs, no
+  preconnect markers, and two denied IPv6 probes. Next: probe avoidance and final
+  evidence review; acceptance remains open. No scope change or human blocker.
+- Verification: netlog, browser-app, and browser-keyboard tests — 13 passed;
+  Node presentation tests — 3 passed. Real browser/processes and state assertions,
+  no mocks. Requested skills read; no Clojure changes or dependencies.
