@@ -1839,3 +1839,8 @@ remain unassessed and no satisfaction or new runtime test evidence is claimed.
   write-failure, and failed-shutdown checks. Keyboard, hostile-content, and
   repository Chromium scenarios passed; repository files, Git index, and HEAD
   were unchanged. No new OS-isolated acceptance is claimed. No blockers.
+
+## 2026-11-16 — Code-shaper review after transport lifecycle follow-up
+
+- No new actionable findings. Verification: 72 viewer Python tests and 11 Node
+  tests passed.
