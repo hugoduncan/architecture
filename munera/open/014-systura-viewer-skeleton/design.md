@@ -111,4 +111,5 @@ protocol requirements or claim that these deferred product obligations are compl
 - Model files, index, and HEAD remain unchanged; network inspection shows only local
   requests. Existing CLI tests pass. Usage documents prototype limits and test evidence.
 
-Create plan.md, steps.md, and implementation.md before implementation begins.
+Execution records are in plan.md, steps.md, and implementation.md. The initial
+contract-validation slice is implemented; the service and browser remain pending.

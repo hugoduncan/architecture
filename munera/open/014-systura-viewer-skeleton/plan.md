@@ -7,7 +7,8 @@ Implement the read-only prototype defined by [design.md](design.md), including
 [HTTP policy](design/http-request-policy.md). Preserve the task/product distinction
 in [task decisions](task-decisions.md) and [project decisions](project-decisions.md).
 The existing implementation.md is the execution record; append decisions and test
-results there. No application implementation is part of this planning pass.
+results there. The first implementation pass adds the pure read-contract boundary and temporary-Git
+contract tests. Process execution and the HTTP service remain next.
 
 ### Structure and runtime
 
@@ -37,7 +38,8 @@ Invoke only `graph --state working` and `node --content --state working` with ex
 between its own reads; preserve external `writer-busy` errors without retry. Apply
 a 30-second child deadline, terminate/reap on timeout, and report the failed read.
 
-Validate success and error envelopes, required fields, types, operation scope, and
+Validate success and error envelopes (including null scope on CLI errors), required
+fields, types, operation scope, and
 selected identity against the documented `systura/1` subset. Use the
 [CLI contract](../../../systura/systura/revision-tooling.md) and
 [result schemas](../012-systura-material-revision-tooling/plan/results.md) as contract

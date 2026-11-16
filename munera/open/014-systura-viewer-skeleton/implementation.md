@@ -82,3 +82,20 @@
   and unfinished-journal errors. Use these as contract references, not viewer
   acceptance evidence. Some test helpers import private CLI modules; do not copy
   those imports into the viewer adapter.
+
+## 2026-11-16 — Slice 1a: public result contract
+
+- Added `scripts/systura_viewer_contract.py`: pure graph/node envelope validation,
+  strict JSON decoding, and recursive integer-to-decimal-string browser transport.
+  No CLI implementation imports or runtime dependencies. Execution is not yet wired.
+- Real public CLI reads revealed that `unknown-id` errors have null scope. Accept
+  null scope only on errors; successful reads must have the expected operation scope.
+- Temporary-Git tests cover six edge kinds, retired/isolated/new nodes, missing pins,
+  staged-only pending changes, literal content, and exact 100-digit values. Tests
+  compare repository bytes, Git index entries, and HEAD around successful reads.
+- Verification: `python3 -m unittest tests.test_systura_viewer_contract
+  tests.test_systura_graph tests.test_systura_decimal_limits` — 22 tests passed.
+- Next: implement the same-checkout process adapter, root/ID validation, serialized
+  reads, deadlines and child cleanup. Exercise early busy/recovery envelopes there;
+  direct CLI contract tests do not establish service lifecycle or browser acceptance.
+  No design change or blocker. Existing unrelated working-tree edits were preserved.
