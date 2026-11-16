@@ -1742,3 +1742,7 @@ remain unassessed and no satisfaction or new runtime test evidence is claimed.
 ## 2026-11-16 — Implementation re-review
 
 - No new actionable findings. Viewer regression: 73 Python tests and 3 Node tests passed.
+
+## 2026-11-16 — Test review
+
+- Added 3 steps to be addressed.

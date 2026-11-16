@@ -151,3 +151,33 @@ hostile-content external-request safety checks above.
   current choices rather than VIEW-D4–D10 and VIEW-D12. Update current statements
   under the Systura rules, without rewriting historical implementation evidence,
   reinstating excluded checks, or claiming full product conformance.
+
+## Test review follow-ups — 2026-11-16
+
+- [ ] Repair the refresh-ordering checks in
+  `tests/test_systura_viewer_browser_ordering.py`. The final `page.replace()`
+  searches for `includes('Loaded R1')`, but the generated page contains
+  `includes('Loaded R1.')`. The replacement therefore does nothing: both refresh
+  cases run the Back check instead of asserting that the newer list, graph
+  provenance, and graph status survive the released old response. Build the
+  scenario without this silent string replacement and execute those assertions
+  for delayed success and delayed error. Keep the real response barrier and
+  assert after the browser consumes the released response.
+- [ ] Add a real CLI/browser check for a successful selected-node read when that
+  ID is absent from the replacement graph. The current external-change test
+  covers graph-absent traversal and a refresh that returns `unknown-id`, but not
+  the successful refresh case required by design.md. Hold a graph response that
+  omits the selected ID, add the ID in the fixture before the following node read,
+  then release the response. Verify current detail, its own provenance, the
+  not-in-loaded-list label, unchanged graph counts, and preserved selection.
+- [ ] Remove scripted CLI substitutes from viewer adapter/HTTP/browser failure
+  tests under this review's no-stub rule. For example,
+  `test_process_output_must_satisfy_read_contract` writes a program that returns
+  canned bytes/status, and `check_failed_refresh` replaces `adapter.cli` with
+  programs that print invalid JSON or wait indefinitely. Executing these programs
+  as real processes does not remove their role as behavior stubs. Keep malformed
+  contract cases as direct data inputs to the validator; use real dependency
+  state and barriers around the bundled CLI for integrated failures and timing.
+  Review the child-sentinel and replacement-CLI fixtures in the HTTP, policy,
+  process, and launcher tests on the same basis. Preserve their observable safety
+  and cleanup assertions without adding test-only production options or paths.
