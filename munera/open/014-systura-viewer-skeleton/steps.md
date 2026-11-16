@@ -194,3 +194,17 @@ hostile-content external-request safety checks above.
   phases requests an authored external URL, including failed requests. Keep the
   literal-text and inactive-element assertions. This is page-level hostile-content
   safety coverage, not the excluded browser-background traffic investigation.
+
+## Test review follow-up — removed-selection refresh
+
+- [ ] Make the removed-selection refresh check in
+  `tests/test_systura_viewer_browser_changes.py` require a new graph read and a new
+  selected-node read. After the preceding traversal returns `unknown-id`, the test
+  clicks Refresh and waits for the same error text; its `1 / 1` count and empty
+  detail assertions also already hold before the click. A temporary mutation that
+  ignores Refresh when detail status contains `unknown-id` still passes this test.
+  Use observable request completion or real response barriers to distinguish the
+  new reads from the previous observation. Assert the new graph observation and
+  the selected ID's new `unknown-id` result before Back. Verify that ignoring this
+  refresh, or omitting its selected-node read, makes the test fail. The review
+  mutation was removed; production code is unchanged.

@@ -1773,3 +1773,7 @@ remain unassessed and no satisfaction or new runtime test evidence is claimed.
 ## 2026-11-16 — Test review after request-capture follow-up
 
 - No further steps added. Verified the full-scenario request capture; 72 viewer Python tests and 3 Node tests passed.
+
+## 2026-11-16 — Test review of removed-selection refresh
+
+- Added 1 step to be addressed.
