@@ -177,3 +177,21 @@ contained two external Google attempts, both ERR_ACCESS_DENIED. The ineffective
 trial flags were removed. No host settings or production defaults changed.
 Next: evaluate current unbranded Chromium rather than infer effective gates from
 strings. Full local-only acceptance remains open; raw capture stays outside Git.
+
+
+## Unbranded Chromium evaluation (2026-11-16)
+
+Downloaded the official Mac_Arm snapshot 1745788 from
+`https://storage.googleapis.com/chromium-browser-snapshots/` into temporary storage.
+The executable reports Chromium 160.0.8167.0. Neither isolated trial completed:
+the existing suppression wrapper and a minimal `--no-sandbox` wrapper both reached
+the harness timeout. The latter capture includes local asset requests and denied
+external browser-service attempts; the former contains an unfinished external job.
+These failed runs establish neither exploration nor repository-preservation acceptance.
+Unbranded Chromium is not sufficient by itself to remove external attempts.
+
+No browser was installed into Applications, no host network settings changed, and
+no production flags changed. Next: diagnose the snapshot's stalled browser read
+with command-stage/error reporting before further suppression trials. Keep offline
+acceptance open; a runtime timeout is not a human blocker. Raw logs and the downloaded
+browser remain outside Git under `/tmp/systura-chromium-1745788`.

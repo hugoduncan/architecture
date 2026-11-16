@@ -186,4 +186,6 @@ Upstream Chromium source separates eligibility use from startup and identity-cha
 requests. A combined trial disabling the installed binary names `kAimEnabled`,
 `kAimServerRequestOnStartupEnabled`, and `kAimServerRequestOnIdentityChangeEnabled`
 still produced two denied external attempts. The trial flags were removed.
-Next: evaluate a current unbranded Chromium build; local-only acceptance stays open.
+The current unbranded snapshot trial also timed out and showed external attempts.
+Next: diagnose its stalled read with command-stage/error reporting; see acceptance.md.
+Local-only acceptance stays open.

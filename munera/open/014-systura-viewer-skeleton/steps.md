@@ -133,5 +133,7 @@ No item below is complete from document review alone.
   two denied external attempts. Ineffective flags were not retained.
 - [x] Inspect the AIM eligibility feature gate and repeat isolated capture; startup/
   identity-change gate candidates still yield two denied external attempts.
-- [ ] Evaluate a current unbranded Chromium build and repeat isolated capture before
-  claiming local-only acceptance.
+- [x] Evaluate a current unbranded Chromium build and repeat isolated capture: snapshot
+  1745788 (160.0.8167.0) timed out with both wrappers; no acceptance claimed.
+- [ ] Diagnose the unbranded snapshot stalled read with command-stage/error reporting,
+  then repeat isolated exploration and browser-wide capture.

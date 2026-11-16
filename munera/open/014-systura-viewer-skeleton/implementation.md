@@ -1115,3 +1115,17 @@ remain unassessed and no satisfaction or new runtime test evidence is claimed.
   HEAD. Netlog, browser-app, and browser-keyboard tests: 3 passed; Node presentation
   tests: 3 passed. No mocks, runtime changes, dependencies, or Clojure changes.
   Requested skills were read. Local-only acceptance remains open.
+
+
+## 2026-11-16 — Unbranded Chromium evaluation
+
+- Official Mac_Arm snapshot 1745788 reports Chromium 160.0.8167.0. Isolated
+  suppression-wrapper and minimal-wrapper trials both timed out. NetLog still
+  contains external attempts; unbranded delivery alone does not meet acceptance.
+  Failed trials do not establish preservation. Downloads/logs stay outside Git.
+- Next: add command-stage/error reporting to diagnose the stalled read before
+  further flag trials. No host networking, runtime, dependency, or scope change;
+  this runtime failure is not a human blocker. Offline items remain open.
+- Verification: netlog, browser-app, and browser-keyboard tests — 3 passed;
+  Node presentation tests — 3 passed. Real browser/processes and state assertions,
+  no mocks. Requested skills read; no Clojure changes.
