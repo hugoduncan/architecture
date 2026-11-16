@@ -208,3 +208,14 @@ hostile-content external-request safety checks above.
   the selected ID's new `unknown-id` result before Back. Verify that ignoring this
   refresh, or omitting its selected-node read, makes the test fail. The review
   mutation was removed; production code is unchanged.
+
+## Documentation review follow-up — 2026-11-16
+
+- [ ] Add Systura viewer navigation to `ramora/INDEX.md` and a concise subject
+  guide under `ramora/`. The current index lists only system design, EventStorming,
+  and KAOS; no Ramora page describes or links to the implemented Systura viewer.
+  Distinguish it from EventStorming and link to `viewer/README.md` for startup,
+  exploration, refresh, error handling, and test evidence, and to
+  `systura/systura-viewer/INDEX.md` for the product model. State the read-only
+  prototype boundary and deferred review/write operations. Use links rather than
+  duplicating the detailed usage guide or authoritative model.
