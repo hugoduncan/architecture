@@ -30,9 +30,12 @@ def summarize(capture):
     """Correlate job starts and ends by NetLog source; retain unknown outcomes."""
     types = capture['constants']['logEventTypes']
     phases = capture['constants']['logEventPhase']
+    request_type = types.get('URL_REQUEST_START_JOB')
+    if request_type is None:
+        return []
     jobs = {}
     for event in capture['events']:
-        if event['type'] != types['URL_REQUEST_START_JOB']:
+        if event['type'] != request_type:
             continue
         source = (event['source']['type'], event['source']['id'])
         params = event.get('params', {})

@@ -359,3 +359,9 @@ Snapshot custom-DNS resolver construction retains the default reachability optio
 its disabled cache is not a reachability-probe bypass. See acceptance.md for the
 bounded source trace. No new capture, runtime change, or acceptance claim follows.
 Supported probe avoidance and final offline review remain open.
+
+
+Connection-only captures now produce an empty request-job list rather than a
+missing-event-type error. Connection evidence and coverage remain available; an
+empty request list is not a local-only acceptance verdict. Offline acceptance
+and supported probe avoidance remain open.

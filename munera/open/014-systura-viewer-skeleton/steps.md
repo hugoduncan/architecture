@@ -258,3 +258,6 @@ No item below is complete from document review alone.
 - [x] Inspect snapshot custom-DNS resolver construction: the standalone branch
   retains default reachability options; its cache switch does not seed probe state.
   Do not infer a supported probe bypass or new offline evidence from DNS overrides.
+
+- [x] Handle captures without a URL request-job event type; verify empty request
+  summaries retain separate connection/coverage evidence without acceptance claims.

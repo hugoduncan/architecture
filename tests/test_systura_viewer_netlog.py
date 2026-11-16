@@ -301,3 +301,20 @@ class NetLogSummaryTests(unittest.TestCase):
                 {'type': 2, 'name': 'UNFILTERED_EVENT', 'count': 2}],
             'unknown_event_types': [],
         })
+
+    def test_connection_only_capture_has_no_request_jobs(self):
+        capture = {
+            'constants': {'logEventTypes': {'UDP_CONNECT': 1},
+                          'logEventPhase': {'PHASE_NONE': 0}},
+            'events': [
+                {'type': 1, 'phase': 0, 'source': {'type': 4, 'id': 7},
+                 'params': {'address': '[2001:db8::1]:443', 'net_error': -10}},
+            ],
+        }
+        self.assertEqual(summarize(capture), [])
+        self.assertEqual(summarize_connections(capture)[0]['evidence'], {
+            'address': '[2001:db8::1]:443', 'net_error': -10})
+        self.assertEqual(summarize_coverage(capture)['event_count'], 1)
+        self.assertEqual(summarize({
+            'constants': capture['constants'], 'events': [],
+        }), [])

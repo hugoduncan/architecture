@@ -1570,3 +1570,16 @@ remain unassessed and no satisfaction or new runtime test evidence is claimed.
   suffice for this source-only slice; no mocks or new tests. Requested skills
   read; no Clojure, runtime, dependency, host-network, or scope changes.
   Offline acceptance remains open; no human blocker established.
+
+
+## 2026-11-16 — Connection-only capture handling
+
+- Request summaries now return an empty list when the capture has no request-job
+  event type. Previously that case raised KeyError while inspecting events.
+  Connection/coverage evidence remains separate; absence of jobs is not acceptance.
+- Verification: netlog, browser-app, and browser-keyboard unittest modules — 16
+  passed; Node presentation tests — 3 passed. Added state-based connection-only
+  and empty-capture checks without mocks. Both requested skills were read; no
+  Clojure, production, dependency, or scope changes.
+- Next: supported resolver-probe avoidance and final offline review remain open.
+  No new isolated capture, acceptance claim, or human blocker.
