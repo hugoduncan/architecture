@@ -634,3 +634,19 @@
 - Next: browser navigation remains unchecked. Accessibility, narrow layout, offline
   inspection, preservation acceptance, and decision handoff also remain open.
   No scope change or blocker. Unrelated working-tree changes were preserved.
+
+
+## 2026-11-16 — Slice 5e: direct browser API navigation
+
+- Real Chromium direct navigation to both graph and node APIs supplies fetch
+  metadata `none`/`navigate`/`document` with no Origin. Both return error-only
+  403 responses visible in the browser document. A real sentinel child leaves
+  no marker; fixture files, Git index, and HEAD remain unchanged.
+- Verification: `python3 -m unittest tests.test_systura_viewer_browser_policy
+  tests.test_systura_viewer_http tests.test_systura_viewer_http_policy` — 14 passed
+  in 8.626 seconds, no skips. No mocks, runtime changes, dependencies, or Clojure
+  changes. The existing local Chromium executable was used.
+- Next: accessibility, narrow-layout, offline network inspection, broader
+  preservation acceptance, and decision/orientation handoff remain open. Header
+  variants that browsers cannot generate retain direct-HTTP evidence only.
+  No scope change or blocker. Unrelated state/workflow edits were preserved.

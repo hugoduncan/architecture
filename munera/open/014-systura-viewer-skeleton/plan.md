@@ -127,8 +127,8 @@ and literal hostile text. Direct HTTP policy and process lifecycle tests pass.
 
 Full regression on 2026-11-16: 315 Python tests passed; 3 Node presentation tests
 passed. See implementation.md for commands and environment versions. Separate browser-policy verification covers same-origin and cross-origin GETs
-and rejected cross-origin preflights (13 targeted tests passed). It does not
-complete browser navigation acceptance or keyboard/screen-reader checks,
+and rejected cross-origin preflights and direct API navigation (14 targeted tests
+passed). It does not complete keyboard/screen-reader checks,
 narrow-layout checks, or offline network inspection of this repository. Usage
 documentation is available in [viewer/README.md](../../../viewer/README.md).
 Project-decision reconciliation and orientation updates remain.

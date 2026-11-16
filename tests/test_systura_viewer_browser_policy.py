@@ -158,3 +158,57 @@ await fetch('/test-result', {method: 'POST', body: outcome});
                     service.shutdown()
                 for thread in threads:
                     thread.join()
+
+    def test_direct_api_navigation_is_rejected_before_cli_execution(self):
+        browser = (os.environ.get('CHROMIUM') or shutil.which('chromium')
+                   or '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome')
+        if not Path(browser).is_file():
+            self.skipTest('Set CHROMIUM to a current Chromium executable')
+        self.repo.commit('model', {'R1': {'revision': 1}})
+        marker = self.repo.root / 'child-started'
+        sentinel = self.repo.root / 'sentinel.py'
+        sentinel.write_text(f'from pathlib import Path\nPath({str(marker)!r}).touch()\n')
+        adapter = ReadAdapter(self.repo.root)
+        adapter.cli = sentinel
+        self.addCleanup(adapter.close)
+        observations = []
+
+        class NavigationHandler(ViewerHandler):
+            def send_bytes(self, status, body, content_type):
+                if self.path.startswith('/api/'):
+                    observations.append((list(self.headers.items()), status, json.loads(body)))
+                super().send_bytes(status, body, content_type)
+
+        before = tree_state(self.repo.root)
+        head = self.repo.git('rev-parse', 'HEAD')
+        with ViewerServer(adapter) as server:
+            server.RequestHandlerClass = NavigationHandler
+            thread = threading.Thread(target=server.serve_forever)
+            thread.start()
+            try:
+                for route in ('/api/graph', '/api/node?id=R1'):
+                    with self.subTest(route=route), tempfile.TemporaryDirectory() as profile:
+                        observations.clear()
+                        result = subprocess.run([
+                            browser, '--headless', '--no-first-run', '--dump-dom',
+                            '--disable-background-networking', f'--user-data-dir={profile}',
+                            f'http://127.0.0.1:{server.server_port}{route}',
+                        ], capture_output=True, text=True, timeout=30)
+                        self.assertEqual(0, result.returncode, result.stderr)
+                        self.assertIn('forbidden', result.stdout)
+                        self.assertEqual(1, len(observations))
+                        fields, status, body = observations[0]
+                        headers = {key.lower(): value for key, value in fields}
+                        self.assertEqual('none', headers['sec-fetch-site'])
+                        self.assertEqual('navigate', headers['sec-fetch-mode'])
+                        self.assertEqual('document', headers['sec-fetch-dest'])
+                        self.assertNotIn('origin', headers)
+                        self.assertEqual(403, status)
+                        self.assertEqual({'error'}, set(body))
+                        self.assertEqual('forbidden', body['error']['code'])
+                        self.assertFalse(marker.exists(), 'Navigation started a CLI child')
+                        self.assertEqual(before, tree_state(self.repo.root))
+                        self.assertEqual(head, self.repo.git('rev-parse', 'HEAD'))
+            finally:
+                server.shutdown()
+                thread.join()
