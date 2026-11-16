@@ -22,7 +22,10 @@ class BrowserOrderingTests(RepoFixture):
     def test_late_back_cannot_replace_new_selection(self):
         self.check_late_response(False, back=True)
 
-    def check_late_response(self, missing, back=False):
+    def test_late_refresh_cannot_replace_new_observations(self):
+        self.check_late_response(False, refresh=True)
+
+    def check_late_response(self, missing, back=False, refresh=False):
         browser = (os.environ.get('CHROMIUM') or shutil.which('chromium')
                    or '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome')
         if not Path(browser).is_file():
@@ -99,12 +102,37 @@ await fetch('/test-result', {method: 'POST', body: outcome});
                             b"doc.querySelector('#back').click();" if back else
                             b"doc.querySelectorAll('#list button')[0].click();")
 
+        if refresh:
+            page = page.replace(b"await control('arm');", b"""
+  doc.querySelectorAll('#list button')[0].click();
+  await until(() => doc.querySelector('#detail h2')?.textContent === 'R1');
+  await control('arm');
+""")
+            page = page.replace(
+                b"doc.querySelectorAll('#list button')[0].click();\n  await control('blocked');",
+                b"doc.querySelector('#refresh').click();\n  await control('blocked');")
+            page = page.replace(
+                b"doc.querySelectorAll('#list button')[1].click();\n  await until(() => doc.querySelector('#detail h2')?.textContent === 'R2');",
+                b"""await control('edit');
+  doc.querySelector('#refresh').click();
+  await until(() => doc.querySelector('#detail h2')?.textContent === 'R1');
+  assert(doc.querySelectorAll('#list button').length === 3, 'new graph loaded');
+  const list = doc.querySelector('#list').textContent;
+  const observation = doc.querySelector('#graph-observation').textContent;
+  const graphStatus = doc.querySelector('#graph-status').textContent;""")
+            page = page.replace(b"/api/node?id=R1", b"/api/graph")
+            page = page.replace(
+                b"doc.querySelector('#back').click();\n  await until(() => doc.querySelector('#detail-status').textContent.includes('Loaded R1'));",
+                b"""assert(doc.querySelector('#list').textContent === list, 'late graph preserves newer list');
+  assert(doc.querySelector('#graph-observation').textContent === observation, 'late graph preserves provenance');
+  assert(doc.querySelector('#graph-status').textContent === graphStatus, 'late graph preserves status');""")
+
         repo = self.repo
 
         class TestPageHandler(ViewerHandler):
             def send_bytes(self, status, body, content_type):
-                if (self.path == '/api/node?id=R1'
-                        and armed.is_set() and not release.is_set()):
+                if (self.path == ('/api/graph' if refresh else '/api/node?id=R1')
+                        and armed.is_set() and not blocked.is_set()):
                     blocked.set()
                     if not release.wait(15):
                         raise RuntimeError('Response barrier timed out')
@@ -116,6 +144,10 @@ await fetch('/test-result', {method: 'POST', body: outcome});
                     if missing:
                         repo.write({'R2': {}})
                         expected_states.append(tree_state(repo.root))
+                    self.send_bytes(200, b'ok', 'text/plain')
+                elif self.path == '/test-control/edit':
+                    repo.write({'R1': {}, 'R2': {}, 'R3': {}})
+                    expected_states.append(tree_state(repo.root))
                     self.send_bytes(200, b'ok', 'text/plain')
                 elif self.path == '/test-control/blocked':
                     ready = blocked.wait(10)

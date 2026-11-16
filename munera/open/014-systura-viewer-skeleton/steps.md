@@ -52,7 +52,8 @@ No item below is complete from document review alone.
 - [ ] Implement distinct loading, empty-model, no-match, unavailable CLI, incompatible-output, CLI-error, and disconnection states with explicit retry and stale labels for retained data.
 - [x] Test delayed node success and `unknown-id` responses after a newer selection in real Chromium; verify newer detail/status and subsequent direct Back reads.
 - [x] Test a delayed Back response after a newer selection with deterministic barriers; verify newer detail/status and subsequent Back navigation.
-- [ ] Test overlapping refresh responses with deterministic barriers.
+- [x] Test an overlapping refresh success with deterministic barriers; verify the newer list, graph provenance/status, and selected detail remain unchanged.
+- [ ] Test a delayed refresh error after a newer successful refresh with deterministic barriers.
 - [ ] Implement request-generation guards for selection, Back, and refresh; verify delayed older successes/errors cannot overwrite newer observations.
 - [x] Test an external edge/pin edit between graph and node reads; verify detail and its provenance come only from the node result.
 - [x] Test an endpoint added after graph load; verify traversal and Back read it without changing list counts.

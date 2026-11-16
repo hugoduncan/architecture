@@ -459,3 +459,17 @@
 - Next: overlapping refresh responses still need deterministic coverage. Remaining
   accessibility, browser safety, offline, and handoff checks stay open. No scope,
   API, dependency, or Clojure changes; no blocker. Unrelated edits preserved.
+
+
+## 2026-11-16 — Slice 4h: overlapping refresh success
+
+- A real Chromium test now holds an older graph response after CLI completion,
+  adds a fixture node, and completes a newer Refresh before releasing the old
+  response. The newer list, graph provenance/status, and selected detail remain
+  unchanged. Repository/index preservation checks exclude the deliberate edit;
+  HEAD stays unchanged. No production changes, mocks, or dependencies.
+- Verification: browser-ordering — 4 passed; browser-failures, browser-changes,
+  browser-app, browser-reads, and HTTP — 14 passed; Node presentation — 3 passed.
+- Next: delayed refresh errors still need coverage. Other acceptance and handoff
+  checks remain open. No scope, API, or Clojure changes; no blocker. Unrelated
+  working-tree changes were preserved.
