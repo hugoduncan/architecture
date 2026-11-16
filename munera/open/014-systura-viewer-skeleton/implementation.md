@@ -665,3 +665,16 @@
 - No mocks, dependencies, API changes, or Clojure changes. This is layout evidence,
   not keyboard or screen-reader acceptance. Those checks, offline network inspection,
   and decision/orientation handoff remain open. No scope change or blocker.
+
+## 2026-11-16 — Slice 5g: search status live region
+
+- Search counts and no-match text previously had no live-region semantics. The
+  renderer now keeps one status paragraph mounted while replacing list controls;
+  search updates change its text without detaching it. No API or dependencies changed.
+- Real Chromium DOM checks verify status text, stable region identity, and no region
+  removal during search. These checks do not prove spoken announcements or keyboard
+  navigation; both acceptance checks remain open.
+- Verification: renderer, browser-app, browser-empty, and browser-layout unittest
+  modules — 4 passed; `node --test viewer/tests/*.test.mjs` — 3 passed. No mocks or
+  Clojure changes. Offline inspection and decision/orientation handoff also remain.
+  No scope change or blocker. Unrelated working-tree edits were preserved.

@@ -41,8 +41,16 @@ export function renderList(container, input, select) {
   }
   const status = input.status === 'empty-model' ? 'Empty model.'
     : input.status === 'no-match' ? 'No matches.' : '';
-  container.replaceChildren(element(document, 'p',
-    `${input.visible} / ${input.total} propositions. ${status}`), list);
+  // Keep the live region mounted so later search changes can be announced.
+  let counts = container.querySelector('[role="status"]');
+  if (!counts) {
+    counts = element(document, 'p');
+    counts.setAttribute('role', 'status');
+    container.replaceChildren(counts, list);
+  } else {
+    counts.nextElementSibling.replaceWith(list);
+  }
+  counts.textContent = `${input.visible} / ${input.total} propositions. ${status}`;
 }
 
 export function renderDetail(container, input, select) {

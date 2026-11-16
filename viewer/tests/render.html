@@ -30,7 +30,16 @@ try {
   target.querySelector('button').click();
   assert(selected === '--hostile', 'literal endpoint identity');
   assert(!document.querySelector('img, a, iframe'), 'no active authored elements');
+  const counts = list.querySelector('[role="status"]');
+  assert(counts?.textContent.includes('1 / 1'), 'live result counts');
+  const changes = new MutationObserver(() => {});
+  changes.observe(list, {childList: true});
   renderList(list, listItems({nodes: [node]}, 'absent'), select);
+  assert(list.querySelector('[role="status"]') === counts, 'stable live region');
+  assert(!changes.takeRecords().some(change => [...change.removedNodes].includes(counts)),
+         'live region stays mounted during search');
+  changes.disconnect();
+  assert(counts.textContent.includes('0 / 1 propositions. No matches.'), 'live no-match counts');
   assert(list.textContent.includes('No matches.'), 'no match');
   assert(!list.querySelector('button'), 'old controls removed');
   renderList(list, listItems({nodes: []}), select);

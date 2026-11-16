@@ -125,7 +125,9 @@ passed). It does not complete keyboard/screen-reader checks,
 or offline network inspection of this repository. A real Chromium check at
 320 CSS pixels covers long identities, titles, definitions, exact revisions,
 expanded provenance, traversal, and Back without horizontal page overflow.
-Keyboard and screen-reader acceptance remain separate. Usage
+Search counts and no-match status now use a persistent live region; real Chromium
+DOM checks verify that search updates do not detach it. This does not establish
+screen-reader announcements. Keyboard and screen-reader acceptance remain separate. Usage
 documentation is available in [viewer/README.md](../../../viewer/README.md).
 Project-decision reconciliation and orientation updates remain.
 Port-80 rules have parsed-header coverage only. No full viewer conformance is claimed.
