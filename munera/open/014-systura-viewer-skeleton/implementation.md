@@ -772,3 +772,21 @@
   acceptance, and decision/model handoff remain open. Page capture still does not
   establish OS isolation. No Clojure changes; the requested standards were read.
   Existing state/workflow edits remain untouched.
+
+## 2026-11-16 — Slice 5n: implementation checklist reconciliation
+
+- Rechecked the UI, refresh/failure states, and HTTP acceptance against the design
+  and passing real-process/Chromium tests. Marked four implemented checklist items
+  complete. Requested identity remains available for retry after read failure;
+  current detail requires a successful read. This corrects checklist wording to
+  match the existing design, not a behavior or API change.
+- Verification: `python3 -m unittest` with modules `tests.test_systura_viewer_`
+  followed by `browser_app`, `browser_changes`, `browser_empty`, `browser_failures`,
+  `browser_ordering`, `browser_keyboard`, `browser_layout`, `browser_policy`,
+  `http`, and `http_policy` — 30 passed in 36.035 seconds, no skips.
+  `node --test viewer/tests/*.test.mjs` — 3 passed. No mocks or Clojure changes.
+- Browser-generated policy cases are complete; forbidden headers and port-80 rules
+  retain direct-client/parsed-header evidence. Spoken screen-reader and full offline
+  acceptance remain open. Next: project-decision reconciliation and model-index
+  validation can proceed independently of those checks. Unrelated state/workflow
+  edits were preserved. No runtime dependency, scope change, or blocker.

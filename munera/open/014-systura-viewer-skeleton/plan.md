@@ -7,9 +7,11 @@ Implement the read-only prototype defined by [design.md](design.md), including
 [HTTP policy](design/http-request-policy.md). Preserve the task/product distinction
 in [task decisions](task-decisions.md) and [project decisions](project-decisions.md).
 The existing implementation.md is the execution record; append decisions and test
-results there. The first implementation pass adds the pure read-contract boundary and temporary-Git
-contract tests. The fixed process adapter and timeout cleanup are now implemented. Real fixture reads and contention/recovery coverage now pass through the adapter.
-Adapter failure coverage now passes through real child processes. Active-shutdown and adapter-level timeout coverage now pass. Successful concurrent graph/node serialization coverage now passes with real children, socket barriers, and an OS exclusion lock. The pure HTTP header policy now has parsed-header tests, including port-80 serialization. The HTTP read handler now integrates policy enforcement and fixed graph/node routes. Live socket tests cover rejection with no-child evidence and real CLI reads. Fixed packaged HTML/CSS now use an exact route allowlist and Host-only admission, with live safety tests. The foreground launcher and real-process startup/idle-stop tests now pass. Active-read Ctrl-C coverage now verifies child reaping and listener closure through the unchanged launcher in a disposable checkout. The direct HTTP safety matrix now covers header variants, Origin/metadata combinations, route rejection without child execution, and literal hostile IDs. Port-80 rules have parsed-header coverage only; no live port-80 binding was attempted. The exploration shell is now connected; remaining browser acceptance is listed below.
+results there. The adapter, service, exploration UI, refresh, and failure-state
+implementation are complete, with real-process and Chromium verification. Remaining
+work is acceptance and handoff: spoken screen-reader checks, full offline inspection,
+project-decision reconciliation, model indexes, and current orientation. Port-80
+rules have parsed-header coverage only; live port-80 binding was not attempted.
 
 ### Structure and runtime
 
@@ -128,8 +130,9 @@ and literal hostile text. Direct HTTP policy and process lifecycle tests pass.
 Full regression on 2026-11-16: 315 Python tests passed; 3 Node presentation tests
 passed. See implementation.md for commands and environment versions. Separate browser-policy verification covers same-origin and cross-origin GETs
 and rejected cross-origin preflights and direct API navigation (14 targeted tests
-passed). It does not complete keyboard/screen-reader checks,
-or operating-system-level offline inspection. A repository smoke check now captures
+passed). The browser-generated HTTP matrix is complete; forbidden header variants retain
+direct-HTTP coverage. Keyboard checks pass separately. Spoken screen-reader
+checks and operating-system-level offline inspection remain incomplete. A repository smoke check now captures
 Chromium page requests while blocking non-service page traffic; all 13 observed
 requests used the local service. Working-tree bytes, Git index bytes/entries, and
 HEAD remained unchanged. The preservation check also passes in a disposable

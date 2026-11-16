@@ -121,8 +121,9 @@ and literal hostile text. Direct HTTP policy and process lifecycle tests pass.
 Full regression on 2026-11-16: 315 Python tests passed; 3 Node presentation tests
 passed. See implementation.md for commands and environment versions. Separate browser-policy verification covers same-origin and cross-origin GETs
 and rejected cross-origin preflights and direct API navigation (14 targeted tests
-passed). It does not complete keyboard/screen-reader checks,
-or operating-system-level offline inspection. A repository smoke check now captures
+passed). The browser-generated HTTP matrix is complete; forbidden header variants retain
+direct-HTTP coverage. Keyboard checks pass separately. Spoken screen-reader
+checks and operating-system-level offline inspection remain incomplete. A repository smoke check now captures
 Chromium page requests while blocking non-service page traffic; all 13 observed
 requests used the local service. Working-tree bytes, Git index bytes/entries, and
 HEAD remained unchanged. The preservation check also passes in a disposable

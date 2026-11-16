@@ -38,7 +38,7 @@ No item below is complete from document review alone.
 - [x] Add fixed same-origin browser reads and verify real Chromium graph/node reads, exact revisions, literal missing IDs, and retained CLI errors through the service.
 - [x] Connect the renderer to the static shell and browser reads; add consumed modules to the fixed asset allowlist.
 
-- [ ] Add packaged list/detail HTML, CSS, and JavaScript with explicit representation inputs, native controls, visible focus, labelled regions, live status, and usable narrow layout.
+- [x] Add packaged list/detail HTML, CSS, and JavaScript with explicit representation inputs, native controls, visible focus, labelled regions, live status, and usable narrow layout.
 - [x] Implement ID/title search, clear-search, visible/total counts, and isolated/retired entries using graph data only.
 - [x] Implement literal node detail with all supplied identity/state fields, definition text, repository/HEAD/state/scope, last-loaded status, and separate diagnostics.
 - [x] Implement incoming/outgoing relationships using node data only; show source, target, direction, kind, exact pin, missing-reviewable versus non-reviewable pins, and child-to-parent Refines.
@@ -50,8 +50,8 @@ No item below is complete from document review alone.
 
 ## Slice 4 — Refresh and failures
 
-- [ ] Implement manual refresh of graph and selected ID, invalidating prior detail and preserving selection only when the requested node read succeeds.
-- [ ] Implement distinct loading, empty-model, no-match, unavailable CLI, incompatible-output, CLI-error, and disconnection states with explicit retry and stale labels for retained data.
+- [x] Implement manual refresh of graph and selected ID, invalidating prior detail and showing current detail only when the requested node read succeeds. Retain requested identity for retry on failures; only `unknown-id` establishes absence in that observation.
+- [x] Implement distinct loading, empty-model, no-match, unavailable CLI, incompatible-output, CLI-error, and disconnection states with explicit retry and stale labels for retained data.
 - [x] Test delayed node success and `unknown-id` responses after a newer selection in real Chromium; verify newer detail/status and subsequent direct Back reads.
 - [x] Test a delayed Back response after a newer selection with deterministic barriers; verify newer detail/status and subsequent Back navigation.
 - [x] Test an overlapping refresh success with deterministic barriers; verify the newer list, graph provenance/status, and selected detail remain unchanged.
@@ -73,7 +73,7 @@ No item below is complete from document review alone.
 
 ## Slice 5 — Acceptance and handoff
 
-- [ ] Execute the HTTP matrix in current desktop Chromium, including normal GET without Origin, unrelated-site fetches, and same-host different-port fetches; capture headers and no-child evidence for rejected reads.
+- [x] Execute the HTTP matrix in current desktop Chromium, including normal GET without Origin, unrelated-site fetches, and same-host different-port fetches; capture headers and no-child evidence for rejected reads.
   - [x] Real Chromium GETs cover same-origin without Origin, same-host different-port (`same-site`), and localhost-to-numeric-loopback (`cross-site`), using CORS and no-CORS modes. Captured request headers, 403 error-only bodies, opaque/blocked browser results, and a real child sentinel establish rejection before CLI execution.
   - [x] Verify Chromium cross-origin preflight rejection for same-host different-port and localhost sources; assert OPTIONS headers, error-only 403 responses, browser rejection, and no CLI child or repository change.
   - [x] Verify direct Chromium navigation to graph and node APIs: metadata `none`/`navigate`/`document`, absent Origin, error-only 403, and no CLI child or repository change. Forbidden header variants remain direct-HTTP evidence, not browser-generated cases.
@@ -81,9 +81,9 @@ No item below is complete from document review alone.
   - [x] Verify refresh loading and stale-list text in Chromium accessibility statuses with a deterministic real-request barrier; old detail is absent until completion. Spoken announcements remain unverified.
   - [x] Verify disconnection errors expose stale-list and retry text in Chromium live-status accessibility nodes; keyboard Refresh recovers after network restoration without automatic retry. Spoken announcements remain unverified.
   - [x] Verify Chromium exposes named regions/controls and three polite, atomic live statuses with current text in its accessibility tree. This does not establish spoken announcements.
-  - [x] Verify keyboard-only search, selection, traversal, Back, refresh, clear-search focus return, and visible focus through real Chromium input. Screen-reader and loading/error announcement checks remain open.
+  - [x] Verify keyboard-only search, selection, traversal, Back, refresh, clear-search focus return, and visible focus through real Chromium input. Spoken screen-reader announcements remain open; loading/error accessibility-tree checks pass.
   - [x] Add a persistent live region for search counts/no-match results; verify updates without detaching the region in real Chromium. This is DOM evidence, not screen-reader acceptance.
-  - [x] Verify 320 CSS pixel layout in real Chromium with long identities/titles/definitions, exact revisions, expanded provenance, traversal, and Back; no horizontal page overflow or clipped controls. Keyboard and screen-reader checks remain open.
+  - [x] Verify 320 CSS pixel layout in real Chromium with long identities/titles/definitions, exact revisions, expanded provenance, traversal, and Back; no horizontal page overflow or clipped controls. Keyboard checks pass separately; spoken screen-reader checks remain open.
 - [ ] Inspect this repository offline through the viewer and capture network activity; verify only local requests during normal operation.
   - [x] Inspect this repository with non-service page requests blocked in Chromium; capture 13 local requests during selection, traversal, Back, and refresh. Page capture does not cover browser background traffic or establish OS-level network isolation.
 - [x] Compare model files, Systura indexes, Git index, and HEAD before/after read/safety sessions, excluding deliberate fixture edits; allow only the documented Git-metadata lock creation.
