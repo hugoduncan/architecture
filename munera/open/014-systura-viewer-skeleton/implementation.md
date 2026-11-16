@@ -266,3 +266,20 @@
 - Next: audit remaining service matrix coverage before browser implementation.
   Browser/header/accessibility acceptance is still pending. Unrelated working-tree
   changes were preserved. No blocker.
+
+
+## 2026-11-16 — Slice 2f: direct HTTP safety matrix
+
+- Expanded live socket tests for authority aliases, field whitespace/case, duplicate
+  fields, and absent/allowed/foreign Origin crossed with rejected fetch metadata.
+  Route/parameter and mutation rejection now have no-child evidence with a real
+  sentinel executable and positive control. Literal hostile IDs use the real CLI.
+  Repository preservation checks pass; no mocks or production changes were needed.
+- Verification: `python3 -m unittest tests.test_systura_viewer_http
+  tests.test_systura_viewer_http_policy tests.test_systura_viewer_launcher
+  tests.test_systura_viewer_process tests.test_systura_viewer_contract
+  tests.test_systura_operation_lock` — 41 passed.
+- Slice 2 is complete at the direct-client level. Port-80 rules were tested through
+  parsed headers; live port-80 binding was not attempted. Chromium request behavior
+  still requires Slice 5 evidence. Next: list/detail UI and browser tests. No API,
+  dependency, scope, or Clojure changes; no blocker. Unrelated edits were preserved.

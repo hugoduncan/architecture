@@ -24,12 +24,12 @@ No item below is complete from document review alone.
 
 - [x] Add packaged assets to the live handler; an explicit allowlist serves the static shell and CSS with Host-only admission. Live tests verify initial navigation, rejected paths/methods, and no CLI child.
 - [x] Add the foreground launcher with required canonical `--root`, optional `--port`, 127.0.0.1 binding, printed actual URL, and clear configuration/port-conflict errors.
-- [ ] Add fixed packaged-asset delivery and graph/node GET routes; reject arbitrary paths, unknown/duplicate parameters, browser-supplied roots/commands, and unsupported methods/routes.
-- [ ] Implement the complete HTTP admission policy, including duplicate-header detection, actual-port Host comparison, optional matching Origin, required same-origin fetch metadata, no CORS, and API no-store responses.
-- [ ] Add direct HTTP tests for every policy-matrix row and header variant; assert 403, no model data, and no started CLI child on rejected API requests.
-- [ ] Test canonical port-80 authority/origin handling without requiring privileged binding; record live port-80 coverage separately.
+- [x] Add fixed packaged-asset delivery and graph/node GET routes; reject arbitrary paths, unknown/duplicate parameters, browser-supplied roots/commands, and unsupported methods/routes.
+- [x] Implement the complete HTTP admission policy, including duplicate-header detection, actual-port Host comparison, optional matching Origin, required same-origin fetch metadata, no CORS, and API no-store responses.
+- [x] Add direct HTTP tests for every policy-matrix row and header variant; assert 403, no model data, and no started CLI child on rejected API requests.
+- [x] Test canonical port-80 authority/origin handling without requiring privileged binding; record live port-80 coverage separately. Parsed-header tests pass; live port-80 binding was not attempted. Chromium checks remain in Slice 5.
 - [x] Add process tests for invalid roots/ports, port conflicts, loopback-only binding, and Ctrl-C during an active read; verify server and child processes stop. Active-read coverage uses an unchanged launcher in a disposable checkout with a real barrier-controlled child.
-- [ ] Test path traversal, encoded path/ID attacks, option-like IDs, shell metacharacters, and rejected mutation methods; verify no command/path injection or repository changes.
+- [x] Test path traversal, encoded path/ID attacks, option-like IDs, shell metacharacters, and rejected mutation methods; verify no command/path injection or repository changes.
 
 ## Slice 3 — Exploration UI
 

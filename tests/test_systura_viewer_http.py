@@ -67,30 +67,46 @@ class HttpTests(RepoFixture):
         script.write_text(f'from pathlib import Path\nPath({str(marker)!r}).touch()\n')
         self.adapter.cli = script
         base = [('Host', self.host), ('Sec-Fetch-Site', 'same-origin')]
+        port = self.server.server_port
         cases = []
         for host in ('localhost', '127.0.0.1', self.host + '0', 'user@' + self.host,
-                     self.host + ',' + self.host):
+                     self.host + ',' + self.host, '', f'[::1]:{port}',
+                     f'127.1:{port}', f'2130706433:{port}', f'127.0.0.1.:{port}',
+                     f'127.0.0.1:0{port}', f'127.0.0.1:+{port}',
+                     'http://' + self.host, self.host + '/'):
             cases.append([('Host', host), base[1]])
         cases += [[base[1]], base + [base[0]], base + [('host', self.host)]]
-        for site in ('none', 'same-site', 'cross-site', 'same-origin, same-origin', ''):
-            cases.append([base[0], ('Sec-Fetch-Site', site)])
-        cases += [[base[0]], base + [base[1]]]
-        for origin in ('null', 'https://' + self.host, 'http://example.com',
+        metadata = [[], [base[1], ('sec-fetch-site', 'same-origin')]]
+        metadata += [[('Sec-Fetch-Site', site)] for site in
+                     ('none', 'same-site', 'cross-site', 'Same-Origin',
+                      'same-origin, same-origin', '')]
+        for fields in metadata:
+            for origin in ([], [('Origin', 'http://' + self.host)],
+                           [('Origin', 'http://example.org')]):
+                cases.append([base[0]] + fields + origin)
+        for origin in ('', 'http://localhost:' + str(port),
+                       f'http://127.0.0.1:0{port}', 'null', 'https://' + self.host, 'http://example.com',
                        'http://' + self.host + '/', 'http://' + self.host + '0',
                        'http://' + self.host + ' http://' + self.host):
             cases.append(base + [('Origin', origin)])
-        cases.append(base + [('Origin', 'http://' + self.host)] * 2)
+        cases.append(base + [('Origin', 'http://' + self.host),
+                             ('origin', 'http://' + self.host)])
+        cases.append([base[0], ('Referer', 'http://' + self.host + '/')])
+        cases.append([base[1], ('X-Forwarded-Host', self.host)])
+        before = tree_state(self.repo.root)
         for headers in cases:
             with self.subTest(headers=headers):
                 status, body = self.request(headers=headers)
                 self.assertEqual(403, status)
                 self.assertEqual({'error'}, set(body))
                 self.assertFalse(marker.exists())
+        self.assertEqual(before, tree_state(self.repo.root))
         # Positive control proves the sentinel detects an admitted child.
         self.assertEqual(502, self.request()[0])
         self.assertTrue(marker.exists())
 
     def test_fixed_routes_and_methods(self):
+        before = tree_state(self.repo.root)
         for path in ('/api/graph?root=/', '/api/graph?id=R1', '/api/node?id=R1&id=R1',
                      '/api/node', '/api/node?id=R1&command=write', '/../../etc/passwd',
                      '/%2e%2e/etc/passwd', '/api/node?id=%00', '/api/node?id=a%20b'):
@@ -99,8 +115,42 @@ class HttpTests(RepoFixture):
         for method in ('POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'):
             with self.subTest(method=method):
                 self.assertEqual(405, self.request(method=method)[0])
-        for ident in ('..%2Foutside', 'x%3Becho', '%24%28echo%29'):
+        for ident in ('..%2Foutside', 'x%3Becho', '%24%28echo%29', '--root',
+                      '%26touch%3B', '%252e%252e%252foutside'):
             self.assertEqual('unknown-id', self.request('/api/node?id=' + ident)[1]['error']['code'])
+
+        self.assertEqual(before, tree_state(self.repo.root))
+
+    def test_rejected_routes_and_mutations_start_no_child(self):
+        marker = self.repo.root / 'route-child-started'
+        script = self.repo.root / 'route-sentinel.py'
+        script.write_text(f'from pathlib import Path\nPath({str(marker)!r}).touch()\n')
+        self.adapter.cli = script
+        before = tree_state(self.repo.root)
+        for path in ('/api/graph?root=/', '/api/graph?command=write',
+                     '/api/node?id=R1&id=R2', '/api/node?id=R1&root=/',
+                     '/api/node?id=', '/api/node?id=%00', '/api/node?id=%ff',
+                     '/api/node?id=a%20b', '/api/node?id=R1&x=1&y=2',
+                     '/../../etc/passwd', '/%2e%2e/etc/passwd',
+                     'http://example.org/api/graph', '/api/graph#fragment'):
+            with self.subTest(path=path):
+                self.assertIn(self.request(path)[0], (400, 404))
+                self.assertFalse(marker.exists())
+        for method in ('POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'):
+            with self.subTest(method=method):
+                self.assertEqual(405, self.request(method=method)[0])
+                self.assertFalse(marker.exists())
+        self.assertEqual(before, tree_state(self.repo.root))
+        self.assertEqual(502, self.request()[0])
+        self.assertTrue(marker.exists())
+
+    def test_field_edge_whitespace_and_case_are_accepted(self):
+        status, graph = self.request(headers=[
+            ('hOsT', '\t' + self.host + ' '),
+            ('sec-fetch-site', ' same-origin\t'),
+            ('ORIGIN', ' http://' + self.host + '\t')])
+        self.assertEqual(200, status)
+        self.assertEqual('complete', graph['scope'])
 
     def test_packaged_assets_allow_initial_navigation_but_not_repository_paths(self):
         marker = self.repo.root / 'asset-child-started'
