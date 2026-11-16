@@ -129,18 +129,8 @@ remains unchanged. This task does not establish full product conformance.
 
 The read-only application and its process/browser tests are implemented. Existing
 OS-isolated repository exploration and preservation results are recorded in
-[acceptance.md](acceptance.md). Review them against the bounded offline criterion;
-do not restart browser-background investigation. See [steps.md](steps.md) and
+[acceptance.md](acceptance.md). The bounded offline review passed, including a repeated isolated run with explicit
+definition-text assertions. Do not restart browser-background investigation. See [steps.md](steps.md) and
 [implementation.md](implementation.md) for other verification and remaining review.
 Project decisions are recorded as VIEW-D4–D10 and VIEW-D12; their Addresses links
 remain unassessed. No full viewer conformance is claimed.
-
-
-## Current Linux browser preparation (2026-11-16)
-
-Prepared a disposable Debian bookworm image with Chromium 156.0.8078.79,
-Python 3.11.2, Node 18.20.4, and Git 2.39.5. Native arm64 headless rendering
-of a data URL passes under `--network none`; no host directories were mounted.
-This is browser readiness only, not repository exploration or network acceptance.
-Next: copy the repository into disposable storage and run the preservation harness
-with full-startup NetLog under network-none. Keep offline acceptance unchecked.

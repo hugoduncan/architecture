@@ -8,8 +8,8 @@ Implement the read-only prototype defined by [design.md](design.md), including
 in [task decisions](task-decisions.md) and [project decisions](project-decisions.md).
 The existing implementation.md is the execution record; append decisions and test
 results there. The adapter, service, exploration UI, refresh, and failure-state
-implementation are complete, with real-process and Chromium verification. Remaining
-work is a bounded review of existing offline-operation evidence. Spoken screen-reader checks are outside
+implementation are complete, with real-process and Chromium verification. The bounded offline-operation evidence review is complete; implementation is ready
+for review. Spoken screen-reader checks are outside
 this task’s acceptance scope.
 Decision records, model indexes, and current orientation are complete. Port-80
 rules have parsed-header coverage only; live port-80 binding was not attempted.
@@ -134,13 +134,3 @@ this prototype. Do not add suppression trials, Chromium source investigations,
 NetLog-analysis enhancements, or alternative browser environments for that purpose.
 Once the bounded evidence review is complete, hand back for implementation review;
 do not create further work merely because another investigation is possible.
-
-
-## Current Linux browser preparation (2026-11-16)
-
-Prepared a disposable Debian bookworm image with Chromium 156.0.8078.79,
-Python 3.11.2, Node 18.20.4, and Git 2.39.5. Native arm64 headless rendering
-of a data URL passes under `--network none`; no host directories were mounted.
-This is browser readiness only, not repository exploration or network acceptance.
-Next: copy the repository into disposable storage and run the preservation harness
-with full-startup NetLog under network-none. Keep offline acceptance unchecked.

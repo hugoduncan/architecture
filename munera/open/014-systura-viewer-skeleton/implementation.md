@@ -1697,3 +1697,23 @@ remain unassessed and no satisfaction or new runtime test evidence is claimed.
   passed; Node presentation tests — 3 passed. Real browser smoke uses no mocks.
   Both requested skills read; no Clojure changes or new tests needed for this
   environment-preparation slice.
+
+
+## 2026-11-16 — Bounded offline acceptance complete
+
+- Reviewed existing isolation evidence against the user-bounded criterion. Added
+  explicit definition heading/body assertions to close the only identified gap;
+  repeated macOS-isolated exploration passed with 13 local page requests and
+  unchanged files, Git index bytes/entries, and HEAD. IPv4/IPv6 controls returned
+  EPERM. Versions and limits are in acceptance.md.
+- Removed stale Linux-preparation next actions from current design/plan/acceptance:
+  no new environment is needed. Browser background suppression remains excluded.
+  All task checklist items are complete; hand back for implementation review,
+  not further probe investigation or full-product approval.
+- Verification: Python Systura discovery — 335 passed in 371.681 seconds; Node
+  presentation tests — 3 passed; browser-app/keyboard checks — 2 passed. The shell
+  wait timed out while discovery continued; its final log confirms successful
+  completion. Tests use real processes/state assertions, no mocks. Requested
+  skills were read; no Clojure, production, API, or dependency changes.
+- Preserved pre-existing workflow, state, task-decisions, global plan, and README
+  edits outside this commit. No blocker remains under the current task scope.

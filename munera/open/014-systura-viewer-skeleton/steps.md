@@ -84,7 +84,7 @@ No item below is complete from document review alone.
   - [x] Verify keyboard-only search, selection, traversal, Back, refresh, clear-search focus return, and visible focus through real Chromium input. Speech testing is outside task scope; loading/error accessibility-tree checks pass.
   - [x] Add a persistent live region for search counts/no-match results; verify updates without detaching the region in real Chromium. This is DOM evidence, not screen-reader acceptance.
   - [x] Verify 320 CSS pixel layout in real Chromium with long identities/titles/definitions, exact revisions, expanded provenance, traversal, and Back; no horizontal page overflow or clipped controls. Keyboard checks pass separately; speech testing is outside task scope.
-- [ ] Review the recorded OS-isolated repository run against the bounded offline
+- [x] Review the recorded OS-isolated repository run against the bounded offline
   criterion in design.md: selection, definition inspection, traversal, Back, refresh,
   packaged assets/local CLI reads, and repository preservation with external
   networking unavailable. Record the evidence used and any specific gap.
@@ -92,10 +92,14 @@ No item below is complete from document review alone.
     preservation; IPv4/IPv6 external controls returned EPERM. See acceptance.md.
     Browser background attempts are outside scope; no new capture is required
     merely to suppress them.
+  - 2026-11-16: evidence review and repeated macOS-isolated run passed, including
+    explicit definition heading/body assertions. All 13 page requests were local;
+    files, Git index bytes/entries, and HEAD were unchanged. External IPv4/IPv6
+    controls returned EPERM. See acceptance.md for versions and limits.
 - [x] Compare model files, Systura indexes, Git index, and HEAD before/after read/safety sessions, excluding deliberate fixture edits; allow only the documented Git-metadata lock creation.
   - Repository acceptance passes in both the main and a disposable linked worktree; Git resolves the correct index path. Earlier real HTTP safety tests cover rejected requests and fixture preservation.
 - [x] Run viewer tests and `python3 -m unittest discover -s tests -p 'test_systura*.py'`; record commands, totals, failures, and unresolved checks.
-  - 2026-11-16: 315 Python tests and 3 Node tests passed. This regression result is separate from browser and offline acceptance evidence.
+  - 2026-11-16 final pass: 335 Python tests and 3 Node tests passed. This regression result is separate from browser and offline acceptance evidence.
 - [x] Write usage documentation for startup/stop, prerequisites, two-operation CLI compatibility, numeric transport, prototype limits, errors/retry, and measured test evidence. See `viewer/README.md`; launcher, HTTP, and contract verification passed (17 tests).
 - [x] Reconcile all eight project decisions with implementation under their completion rules; discover existing Systura records before allocation and record each resulting ID/path without invented approval or pins.
   - [x] Reconcile decision 1 as VIEW-D4 after index/history discovery; retain unassessed Addresses links.

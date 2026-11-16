@@ -85,6 +85,11 @@ try {
   await evaluate(`document.querySelector('#list button').click()`);
   await until(`document.querySelector('#detail h2')?.textContent === 'VIEW-R1'`);
   await until(`document.querySelector('#detail button')`);
+  const definition = await evaluate(`document.querySelector('#detail pre')?.textContent`);
+  assert(definition?.startsWith('# VIEW-R1 Explore and Review Systura Models'),
+    'Selected definition heading must be visible as literal text');
+  assert(definition.includes('Keep exploration read-only until the developer explicitly confirms'),
+    'Selected definition body must be visible');
   const endpoint = await evaluate(`document.querySelector('#detail button').textContent.slice(5)`);
   markStage('traverse endpoint');
   await evaluate(`document.querySelector('#detail button').click()`);

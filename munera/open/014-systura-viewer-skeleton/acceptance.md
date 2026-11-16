@@ -1,8 +1,7 @@
 # Prototype acceptance
 
-The application is implemented. The remaining checklist action is to review existing
-evidence against the bounded offline-operation criterion, not to suppress browser
-background traffic. This document does not claim that the review has run.
+The application is implemented. The bounded offline-operation review passed on
+2026-11-16. This is prototype acceptance evidence, not full product conformance.
 
 ## Offline-operation criterion
 
@@ -54,38 +53,27 @@ The normal browser invocation also passed after the isolated run. Background
 browser requests are not included in the page capture. Background-traffic inspection is not required by the current acceptance criterion.
 
 
-## Current Linux browser preparation (2026-11-16)
+## Bounded evidence review result (2026-11-16)
 
-Prepared a disposable Debian bookworm image with Chromium 156.0.8078.79,
-Python 3.11.2, Node 18.20.4, and Git 2.39.5. Native arm64 headless rendering
-of a data URL passes under `--network none`; no host directories were mounted.
-This is browser readiness only, not repository exploration or network acceptance.
-Next: copy the repository into disposable storage and run the preservation harness
-with full-startup NetLog under network-none. Keep offline acceptance unchecked.
+Reviewed the recorded isolation result, sandbox policy, and real-process browser
+harness against design.md. Selection, traversal, Back, refresh, and preservation
+were covered. The harness lacked an explicit definition-text assertion. Added
+checks for the VIEW-R1 heading and body, then repeated the existing isolated run.
+No alternative environment or browser-background suppression was needed.
 
-Acquisition used this temporary Containerfile outside Git:
+- Environment: macOS 27.0.1, Python 3.14.6, Google Chrome 157.0.8103.51,
+  Node v26.12.0. The acceptance-only wrapper adds `--no-sandbox`; the outer
+  `offline-macos.sb` policy confines the harness and its children.
+- Result: selected VIEW-R1 and inspected its literal definition, traversed to
+  VIEW-R10, used Back, and refreshed successfully through the real service/CLI.
+- All 13 page requests used the local origin: packaged assets, favicon, two graph
+  reads, and four node reads. No external service was required.
+- Working-tree bytes, Git index bytes/entries, and HEAD were unchanged. The
+  documented Git-metadata lock remains outside the working-tree snapshot.
+- Separate IPv4/IPv6 TCP negative controls under the same policy returned EPERM
+  for 192.0.2.1:443 and [2001:db8::1]:443. Host networking was not changed.
 
-```dockerfile
-FROM docker.io/library/debian:bookworm-slim
-RUN apt-get update -qq && apt-get install -y --no-install-recommends chromium python3 git nodejs ca-certificates && rm -rf /var/lib/apt/lists/*
-```
-
-Pull and build explicitly with `--platform linux/arm64`. Local image:
-`localhost/systura-offline-acceptance:chromium156-arm64`, image ID
-`0b5b1c1b321bc664e60d4e45d1be634ad771fde93f8ee7fc2c467eab5bb97ac3`.
-The apt inputs are mutable; record actual versions again on rebuild.
-
-```sh
-podman run --rm --network none --pull never --platform linux/arm64 \
-  localhost/systura-offline-acceptance:chromium156-arm64 \
-  chromium --headless --no-sandbox --disable-gpu --disable-background-networking \
-  --dump-dom 'data:text/html,<title>offline-ready</title><p>local</p>'
-```
-
-Output contains the expected title and paragraph. Missing D-Bus diagnostics remain;
-they did not prevent this smoke check. No repository or profile was mounted.
-Acquisition was network-enabled and separate from this offline execution.
-The initial amd64 build was interrupted (137); a retry built successfully, but
-Chromium refused startup because emulation did not expose SSE3. Native arm64
-resolves that environment mismatch, without changing host CPU or network settings.
-Build and smoke logs remain in `/tmp/systura-linux-acceptance/` outside Git.
+This closes the bounded offline checklist item. Page capture is not browser-wide
+traffic capture; no claim of zero external browser attempts or spoken accessibility
+verification follows. The earlier Linux preparation is not required acceptance
+work and supplies no repository-exploration evidence. Its history remains in Git.
