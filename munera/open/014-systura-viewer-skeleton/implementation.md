@@ -161,3 +161,16 @@
 - Next: add successful concurrent-read serialization evidence before service work.
   The shutdown test does not establish ordering of two successful reads. Service
   Ctrl-C acceptance remains separate from adapter close coverage. No blocker.
+
+
+## 2026-11-16 — Slice 1f: successful serialized reads
+
+- Added concurrent graph/node coverage with real children. Socket barriers control
+  child release; a nonblocking OS lock rejects overlapping child execution. Each
+  wrapper runs the public CLI and returns its actual output. Results match direct
+  reads, children are reaped, and repository state is unchanged.
+- Verification: `python3 -m unittest tests.test_systura_viewer_process
+  tests.test_systura_viewer_contract tests.test_systura_operation_lock` — 25 passed.
+- Slice 1 is complete. Next: foreground HTTP service, fixed routes/assets, and
+  request-policy tests. The exclusion test uses Unix `fcntl`, consistent with the
+  current CLI lock environment. No production API, dependency, or scope change.

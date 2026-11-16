@@ -15,7 +15,7 @@ No item below is complete from document review alone.
 - [x] Add real lock-contention and unfinished-journal tests; assert preserved `writer-busy`/`recovery-required` diagnostics with no repair or mutation.
 
 - [x] Connect the validated read contract to the process adapter; test early busy/recovery error envelopes, missing CLI, timeout, and shutdown through that adapter.
-- [ ] Verify successful concurrent adapter reads serialize with a deterministic child barrier; shutdown coverage now verifies active and queued reads stop.
+- [x] Verify successful concurrent adapter reads serialize with a deterministic child barrier; shutdown coverage now verifies active and queued reads stop. Successful graph/node reads use socket release barriers and a nonblocking OS exclusion lock; each child is reaped.
 
 ## Slice 2 — Local service
 

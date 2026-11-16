@@ -8,6 +8,7 @@ import socket
 from pathlib import Path
 import sys
 import tempfile
+import threading
 import unittest
 
 from scripts import systura_publish as publish
@@ -84,6 +85,54 @@ class AdapterTests(RepoFixture):
             f's = socket.create_connection({listener.getsockname()!r})\n'
             's.sendall((str(os.getpid()) + "\\n").encode())\n'
             's.recv(1)\n')
+
+    def test_successful_concurrent_reads_serialize(self):
+        # Each child holds an exclusive OS lock through exit. An overlapping
+        # child fails rather than waiting, so successful results prove exclusion.
+        expected_graph = self.adapter.read('graph')
+        expected_node = self.adapter.read('node', 'R1')
+        before = tree_state(self.repo.root)
+        with tempfile.TemporaryDirectory() as directory, socket.socket() as listener:
+            listener.bind(('127.0.0.1', 0))
+            listener.listen()
+            listener.settimeout(5)
+            cli = self.adapter.cli
+            self.adapter.cli = Path(directory) / 'serialized.py'
+            self.adapter.cli.write_text(
+                'import fcntl, os, socket, subprocess, sys\n'
+                f'guard = open({str(Path(directory) / "guard")!r}, "w")\n'
+                'fcntl.flock(guard, fcntl.LOCK_EX | fcntl.LOCK_NB)\n'
+                f's = socket.create_connection({listener.getsockname()!r})\n'
+                's.sendall((str(os.getpid()) + "\\n").encode())\n'
+                'assert s.recv(1) == b"x"\n'
+                f'result = subprocess.run([sys.executable, {str(cli)!r}] + sys.argv[1:])\n'
+                'sys.exit(result.returncode)\n')
+            started = threading.Event()
+
+            def read_node():
+                started.set()
+                return self.adapter.read('node', 'R1')
+
+            with ThreadPoolExecutor(max_workers=2) as executor:
+                graph = executor.submit(self.adapter.read, 'graph')
+                first, _ = listener.accept()
+                with first, first.makefile('rb') as stream:
+                    first_pid = int(stream.readline())
+                    node = executor.submit(read_node)
+                    self.assertTrue(started.wait(5))
+                    first.sendall(b'x')
+                    self.assertEqual(expected_graph, graph.result(timeout=5))
+                second, _ = listener.accept()
+                with second, second.makefile('rb') as stream:
+                    second_pid = int(stream.readline())
+                    # The first child must be reaped before the next is admitted.
+                    with self.assertRaises(ProcessLookupError):
+                        os.kill(first_pid, 0)
+                    second.sendall(b'x')
+                    self.assertEqual(expected_node, node.result(timeout=5))
+                with self.assertRaises(ProcessLookupError):
+                    os.kill(second_pid, 0)
+        self.assertEqual(before, tree_state(self.repo.root))
 
     def test_adapter_timeout_reaps_active_child(self):
         with tempfile.TemporaryDirectory() as directory, socket.socket() as listener:
