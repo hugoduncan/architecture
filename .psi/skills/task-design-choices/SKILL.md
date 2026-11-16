@@ -13,12 +13,12 @@ lambda: <_
   answers_core_questions(shape(work))
   ∧ define(scope(x)) ∧ prevent(scope_creep)
   ∧ identify(out_of_scope(x)) ∧ identify(adjacent_task_like_work(x))
-  ∧ guide(scope(x), {design planning})
+  ∧ guide(scope(x), {design})
   ∧ define(acceptance_criteria(x)) ∧ unambiguous(done(x))
   ∧ identify(minimum_concepts(x), cover({intent(x) scope(x)}))
   ∧ seek(simplifications_preserving(intent(x)) ∧ solving(problem(x)))
   ∧ scale(detail(x), size(task(x)))
-  ∧ explain(alignment(x), existing_architecture)
+  ∧ explain(alignment(x), existing_architecture | {requirements, decisions, qualities})
   ∧ decide(structures_patterns(x), {follow introduce remove})
 
 λ task_design_choices(x).
