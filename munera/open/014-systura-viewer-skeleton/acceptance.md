@@ -377,3 +377,23 @@ switch. No host interface or profile was changed and no new capture is claimed.
 Next: trace creation of those resolver options at this exact commit and identify
 the separate browser preconnect caller. Do not try LOCAL_ONLY or the AAAA override
 as probe suppression. Offline acceptance remains open.
+
+
+## Snapshot resolver-option construction (2026-11-16)
+
+At snapshot commit `122d07be4a4546c1d26c8071680f50b914c814d9`,
+`net/dns/host_resolver.h` initializes `ManagerOptions::check_ipv6_on_wifi`
+to true (line 368). Its constructor in `host_resolver.cc` is defaulted.
+`services/network/network_service.cc` constructs these options and changes only
+`insecure_dns_mode` before constructing the shared resolver manager (lines 510–514).
+`host_resolver_manager.cc` copies the WiFi option directly (line 455); its
+probe-skip branch requires false and a WiFi request (lines 1600–1603).
+Thus this network-service construction path leaves WiFi probing enabled. It
+provides no browser preference or command-line binding for that option. This is
+a bounded source result, not proof that every possible browser path lacks a gate.
+
+Sources are reproducible from the raw GitHub commit URL recorded above plus these
+paths. No profile, host interface, or production setting changed; no new isolated
+capture is claimed. Next: trace the browser preconnect caller and assess whether
+a supported configuration can avoid the remaining probes without modifying the
+browser. Full offline acceptance remains open.

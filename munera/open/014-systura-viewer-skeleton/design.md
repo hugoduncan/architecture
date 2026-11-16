@@ -242,3 +242,13 @@ resolution, including LOCAL_ONLY requests. The network-handle, WiFi-option,
 and cache branches are verified in matching source, not inferred from main.
 See acceptance.md. Next: trace resolver-option construction and the browser
 preconnect caller; no supported suppression switch or new acceptance is claimed.
+
+
+## Resolver-option construction result
+
+Snapshot-matched network-service construction leaves `check_ipv6_on_wifi` at its
+default true value; the traced path exposes no preference or switch for it. See
+[acceptance.md](acceptance.md) for source paths and limits. No configuration trial
+is justified by this option alone. Next: trace the browser preconnect caller and
+assess supported ways to avoid remaining probes. Offline acceptance stays open;
+no runtime, host-network, or scope change.

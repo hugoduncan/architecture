@@ -172,6 +172,8 @@ No item below is complete from document review alone.
 
   - Official REVISIONS metadata identifies the exact source commit. LOCAL_ONLY
     still probes; network-handle, WiFi-option, and cache branches are confirmed.
-- [ ] Trace snapshot-matched resolver-option construction to determine whether
-  the WiFi probe setting has a supported browser configuration; continue the
-  separate preconnect caller investigation before another capture.
+- [x] Trace snapshot-matched resolver-option construction: the network service
+  retains the true default and exposes no setting on this construction path.
+- [ ] Trace the browser preconnect caller and assess supported ways to avoid
+  remaining probes before another capture; do not infer a global absence of
+  configuration from the bounded resolver-option trace.

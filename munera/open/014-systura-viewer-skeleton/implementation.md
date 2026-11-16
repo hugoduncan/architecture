@@ -1264,3 +1264,16 @@ remain unassessed and no satisfaction or new runtime test evidence is claimed.
   Node presentation tests — 3 passed. Existing state/real-process tests suffice
   for this source investigation; no mocks or new tests. Both requested skills
   were read; no Clojure changes or dependencies.
+
+
+## 2026-11-16 — Resolver-option construction
+
+- Snapshot-matched source shows the network service leaves the WiFi probe option
+  at true; no preference/switch binding exists on the traced construction path.
+  Avoid a speculative profile trial. Next: trace the preconnect caller and assess
+  supported probe avoidance. No new capture or offline acceptance claim.
+- Verification: netlog, browser-app, and browser-keyboard unittest modules — 5
+  passed; Node presentation tests — 3 passed. Existing state and real-process
+  tests suffice for this source-only slice; no mocks or new tests. Both requested
+  skills were read; no Clojure, runtime, dependency, host-network, or scope change.
+  Full offline acceptance remains open; no human blocker established.
