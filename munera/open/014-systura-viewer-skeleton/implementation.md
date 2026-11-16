@@ -695,3 +695,17 @@
   Loading/error accessibility, offline network inspection, and decision/orientation
   handoff remain open. No design change, Clojure change, or blocker. Existing
   unrelated working-tree edits were preserved.
+
+## 2026-11-16 — Slice 5i: Chromium accessibility tree
+
+- The real keyboard session now inspects Chromium's accessibility tree. Named list/
+  detail regions, search and navigation controls, and three polite, atomic status
+  regions expose current graph, detail, and count text. This is browser accessibility
+  evidence, not proof of spoken announcements. No mocks or production changes.
+- Verification: browser-keyboard, browser-layout, and browser-app unittest modules
+  — 3 passed; `node --test viewer/tests/*.test.mjs` — 3 passed. No dependencies,
+  API, scope, or Clojure changes. The requested Clojure standards were read; no
+  Clojure work was required.
+- Next: loading/error accessibility and actual screen-reader announcements remain
+  unchecked, along with offline network inspection and decision/orientation handoff.
+  No blocker. Unrelated state/workflow edits were preserved.

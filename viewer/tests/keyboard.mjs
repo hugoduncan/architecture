@@ -83,6 +83,33 @@ try {
   await enter();
   assert.equal(await evaluate(`document.activeElement.id`), 'search');
   await until(`document.querySelector('#list [role="status"]').textContent.includes('2 / 2')`);
+  // Inspect Chromium's actual accessibility tree, not inferred DOM semantics.
+  const {nodes} = await send('Accessibility.getFullAXTree');
+  const exposed = nodes.filter(node => !node.ignored);
+  const named = (role, name) => exposed.some(node =>
+    node.role?.value === role && node.name?.value === name);
+  for (const name of ['Proposition list', 'Selected proposition']) {
+    assert.equal(named('region', name), true, `Missing named region: ${name}`);
+  }
+  for (const name of ['Refresh', 'Back', 'Clear search']) {
+    assert.equal(named('button', name), true, `Missing named button: ${name}`);
+  }
+  assert.equal(named('searchbox', 'Search ID or title'), true);
+  const statuses = exposed.filter(node => node.role?.value === 'status');
+  assert.equal(statuses.length, 3, 'Graph, detail, and list status must be exposed');
+  const byNodeId = new Map(nodes.map(node => [node.nodeId, node]));
+  const text = node => [node.name?.value || '',
+    ...(node.childIds || []).map(id => text(byNodeId.get(id)))].join(' ');
+  for (const status of statuses) {
+    const properties = Object.fromEntries(status.properties.map(p => [p.name, p.value.value]));
+    assert.equal(properties.live, 'polite');
+    assert.equal(properties.atomic, true);
+  }
+  for (const expected of ['Graph loaded.', 'Loaded R1.', '2 / 2']) {
+    assert.equal(statuses.some(node => text(node).includes(expected)), true,
+      `Status text absent from accessibility tree: ${expected}`);
+  }
+  console.log('PASS: accessibility tree regions, controls, and live status');
   console.log('PASS: keyboard search, selection, traversal, Back, refresh, clear, and focus');
 } finally {
   clearTimeout(timeout);

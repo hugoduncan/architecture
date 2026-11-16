@@ -129,7 +129,10 @@ Search counts and no-match status now use a persistent live region; real Chromiu
 DOM checks verify that search updates do not detach it. This does not establish
 screen-reader announcements. Real Chromium keyboard input now verifies search, selection, relationship traversal,
 Back, refresh, clear-search focus return, and visible focus without DOM clicks.
-Screen-reader announcements and loading/error accessibility acceptance remain open. Usage
+Chromium accessibility-tree checks expose named regions/controls and three polite,
+atomic live statuses with current graph, detail, and count text. This is not spoken
+screen-reader evidence. Screen-reader announcements and loading/error accessibility
+acceptance remain open. Usage
 documentation is available in [viewer/README.md](../../../viewer/README.md).
 Project-decision reconciliation and orientation updates remain.
 Port-80 rules have parsed-header coverage only. No full viewer conformance is claimed.
