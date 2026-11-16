@@ -174,3 +174,8 @@ remains 30 seconds. Real Chromium also verifies a valid empty model, empty-model
 refresh loading, and successful empty refresh with provenance. Initial loading now has a deterministic real-response barrier check: before the
 first graph response, the UI shows loading without invented data or provenance;
 release produces the valid empty-model state. Remaining acceptance checks stay open.
+
+Real Chromium now verifies hostile titles and definition HTML/Markdown through
+the production service and CLI. Text remains literal, no authored active elements
+appear, and observed application resources stay on the local origin. Integrated
+hostile diagnostic coverage and full network/accessibility acceptance remain open.

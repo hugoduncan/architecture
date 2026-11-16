@@ -533,3 +533,18 @@
 - Next: hostile-text integration, accessibility, browser HTTP safety, offline, and
   handoff checks remain open. No production, API, dependency, scope, or Clojure
   changes; no blocker. Unrelated working-tree changes were preserved.
+
+
+## 2026-11-16 — Slice 3f: integrated hostile text
+
+- Added a real Chromium check with committed hostile titles and definitions, read
+  through the production service and CLI. HTML and Markdown remain literal; no
+  authored active elements or script effects appear. Application resource timing
+  entries contain only the local origin. This is not full browser network capture.
+- Verification: browser-hostile, renderer, browser-app, and HTTP unittest modules
+  — 9 passed; Node presentation tests — 3 passed. Repository/index/HEAD preservation
+  checks pass. No production changes, mocks, dependencies, or Clojure changes.
+- Next: integrated hostile diagnostics remain unchecked; renderer-only diagnostic
+  evidence does not establish that boundary. Accessibility, browser HTTP safety,
+  offline inspection, and handoff remain open. No scope change or blocker.
+  Unrelated working-tree edits were preserved.
