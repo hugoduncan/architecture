@@ -721,3 +721,23 @@ not supply a probe bypass on the inspected paths. No configuration trial is
 justified by this routing choice alone. This is not an exhaustive browser-switch
 search or a new capture. Next: assess remaining supported gates or an alternative
 isolated browser environment; local-only acceptance remains open.
+
+
+## Disposable Linux isolation feasibility (2026-11-16)
+
+Ran the locally available `mcr.microsoft.com/playwright:v1.37.0-jammy` image
+with `podman run --rm --network none --pull never`. No repository or host
+profile was mounted, no image was downloaded, and containers were removed on exit.
+The aarch64 environment has Python 3.10.12, Node 18.17.1, and Git 2.34.1.
+Its route table is empty and its IPv6 interface list contains only loopback.
+A real loopback TCP exchange passed; connections to documentation addresses
+192.0.2.1 and 2001:db8::1 returned ENETUNREACH (101).
+
+The bundled executable `/ms-playwright/chromium-1076/chrome-linux/chrome`
+reports Chromium 116.0.5845.82. This is not the current desktop Chromium baseline.
+Do not use this browser to complete acceptance. The checks establish a disposable
+Linux isolation route, not viewer operation, preservation, or absence of attempted
+external browser connections. Next: obtain a current compatible Linux Chromium in
+a disposable image, then run the repository harness and full-startup NetLog capture
+with network disabled. Keep browser acquisition separate from offline execution;
+do not mount the working repository writable merely to test environment feasibility.

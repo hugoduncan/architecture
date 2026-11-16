@@ -282,3 +282,9 @@ No item below is complete from document review alone.
   by this routing choice alone.
 - [ ] Assess remaining supported probe gates or an alternative isolated browser
   environment; retain the local-only acceptance rule.
+
+- [x] Check disposable Linux network-none feasibility without host mounts: real
+  loopback TCP passes and external IPv4/IPv6 fail with ENETUNREACH. Bundled
+  Chromium 116 is too old for the current-browser acceptance baseline.
+- [ ] Prepare a current compatible Linux Chromium in a disposable environment;
+  then repeat isolated repository exploration and browser-wide startup capture.

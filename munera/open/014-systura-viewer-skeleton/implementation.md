@@ -1658,3 +1658,15 @@ remain unassessed and no satisfaction or new runtime test evidence is claimed.
   passed; Node presentation tests — 3 passed. Existing state and real-process
   tests suffice for this source-only slice; no mocks or new tests. Both requested
   skills were read.
+
+
+## 2026-11-16 — Disposable Linux isolation feasibility
+
+- Podman network-none permits real loopback TCP and rejects external IPv4/IPv6
+  with ENETUNREACH. Existing Playwright image has Chromium 116, not the required
+  current baseline. Next: prepare a current Linux browser before repository capture.
+- No mounts, downloads, host changes, runtime changes, or acceptance claim. Offline
+  checks remain open; no human blocker. Requested skills read; no Clojure changes.
+- Verification: netlog, browser-app, and browser-keyboard unittest modules — 18
+  passed; Node presentation tests — 3 passed. Real process/socket checks use no
+  mocks; no new tests needed for this environment-feasibility slice.

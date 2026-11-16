@@ -395,3 +395,11 @@ reachability check before local resolution, so this routing choice supplies no
 probe bypass on the inspected paths. See acceptance.md. Next assess remaining
 supported gates or an alternative isolated browser environment. No new capture
 or acceptance claim; offline acceptance remains open.
+
+
+A disposable Podman network-none feasibility check now passes loopback TCP and
+rejects external IPv4/IPv6 connections with ENETUNREACH. The available Playwright
+image contains Chromium 116, so it cannot meet the current-browser baseline.
+See [acceptance.md](acceptance.md). Next: prepare a current compatible Linux browser
+before isolated repository exploration. No viewer capture or acceptance is claimed;
+normal runtime, host networking, and the local-only rule remain unchanged.
