@@ -1493,3 +1493,17 @@ remain unassessed and no satisfaction or new runtime test evidence is claimed.
   tests suffice for this source-only slice; no mocks or new tests. Requested
   skills read; no Clojure, runtime, dependency, host-network, or scope changes.
   Offline items remain open; no human blocker established.
+
+
+## 2026-11-16 — Service-endpoint resolver boundary
+
+- Snapshot-matched ServiceEndpointRequestImpl also checks IPv6 reachability
+  before numeric-address and local/cache resolution. Switching request APIs or
+  relying on a host-cache hit does not bypass that check on the traced paths.
+- Next: assess remaining supported gates and final offline evidence. No new
+  capture, acceptance claim, runtime, host-network, dependency, or scope change.
+  Offline items remain open; no human blocker established.
+- Verification: netlog, browser-app, and browser-keyboard unittest modules — 13
+  passed; Node presentation tests — 3 passed. Existing state and real-process
+  tests suffice for this source-only slice; no mocks or new tests. Both requested
+  skills were read; no Clojure changes.

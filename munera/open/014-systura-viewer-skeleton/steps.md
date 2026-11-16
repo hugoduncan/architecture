@@ -234,3 +234,7 @@ No item below is complete from document review alone.
 - [x] Check snapshot-matched Apple network-handle support before considering the
   resolver's non-default-network bypass: the Apple notifier inherits false
   support. Do not invent a target-network handle as a suppression setting.
+
+- [x] Check the snapshot service-endpoint resolver entry path: both request APIs
+  run reachability before local/cache resolution. Do not propose an API or
+  host-cache switch as a bypass on this evidence; offline acceptance stays open.

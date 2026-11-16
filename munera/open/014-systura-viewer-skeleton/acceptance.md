@@ -581,3 +581,21 @@ supply an invented numeric network handle to bypass the probe.
 This excludes one candidate, not every resolver configuration. No new capture,
 packet evidence, or acceptance result is claimed. Next: assess remaining supported
 resolver paths; keep the literal local-only requirement and offline items open.
+
+
+## Service-endpoint resolver entry (2026-11-16)
+
+Inspected `net/dns/host_resolver_manager_service_endpoint_request_impl.cc`
+at snapshot commit `122d07be4a4546c1d26c8071680f50b914c814d9` from
+pinned raw Chromium source, alongside the previously retrieved RequestImpl.
+Both Start methods enter the IPv6 reachability state before local resolution.
+ServiceEndpointRequestImpl calls StartIPv6ReachabilityCheck for both LOCAL_ONLY
+and other sources. Its numeric-address initialization and cache lookup follow
+that check. A missing resolve context fails the request rather than bypassing
+the check with usable results.
+
+Thus switching between these two resolver request APIs, selecting LOCAL_ONLY,
+or relying on a host-cache hit does not bypass the initial check on these paths.
+This is not evidence that every browser configuration has been exhausted. No
+configuration trial, new capture, or acceptance result is claimed. Next: assess
+remaining supported resolver gates; retain the offline acceptance items.

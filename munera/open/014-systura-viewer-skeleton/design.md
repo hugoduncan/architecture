@@ -327,3 +327,10 @@ Snapshot-matched Apple network-notifier source does not support network handles,
 so the resolver's non-default target-network bypass is not a supported macOS
 configuration on the traced path. See acceptance.md. No new capture or scope
 change; remaining supported resolver paths and final offline review stay open.
+
+
+Snapshot-matched service-endpoint requests also run the IPv6 reachability check
+before numeric-address initialization and local/cache resolution. Switching to
+that request API does not supply a probe bypass. See acceptance.md for the bounded
+source finding. No new capture or acceptance claim; supported probe avoidance
+and final offline review remain open.
