@@ -47,3 +47,8 @@
   duplicate-header rules; the same applies to Origin and fetch metadata.
 - The request-policy matrix is acceptance work, not browser test evidence from
   this design-only pass. Verify actual Chromium fetch headers during implementation.
+
+## 2026-11-16 — Ambiguity review after follow-ups
+
+- No new ambiguity review feedback. The two prior follow-ups are resolved in the
+  linked design sections. Scope unchanged; did not review plan.md or steps.md.
