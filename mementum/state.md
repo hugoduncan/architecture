@@ -11,6 +11,11 @@
 
 ## Systura
 
+The standalone [`extract-task-decisions`](../.psi/workflows/extract-task-decisions.md)
+workflow records evidenced project choices from Munera tasks in Systura. It checks
+for duplicates and conflicts, leaves model edits pending and uncommitted, and does
+not change `task-lifecycle` or imply approval.
+
 [R28](../systura/systura/requirements/R28-scope-the-protocol-to-single-developer-use.md)
 adds the protocol model's operating context: one developer on a non-shared computer,
 with no expected multi-user writes. Local editors, Git, and automation may still
