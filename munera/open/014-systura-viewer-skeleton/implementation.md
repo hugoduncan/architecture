@@ -1769,3 +1769,7 @@ remain unassessed and no satisfaction or new runtime test evidence is claimed.
 
 - Addressed 1 review step. Chromium page request events now cover initial rendering, failed refresh, reload, and recovery, including failed requests. Literal-text and inactive-element checks remain. No browser-background claim.
 - Verification: 72 viewer Python tests and 3 Node tests passed. A temporary external-image request before reload failed the new assertion as expected; removed the probe before the passing regression run. No blockers.
+
+## 2026-11-16 — Test review after request-capture follow-up
+
+- No further steps added. Verified the full-scenario request capture; 72 viewer Python tests and 3 Node tests passed.
