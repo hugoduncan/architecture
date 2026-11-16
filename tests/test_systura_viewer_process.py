@@ -1,8 +1,10 @@
 """Viewer process boundary tests using real Git and child processes."""
 
 import copy
+from concurrent.futures import ThreadPoolExecutor
 import json
 import os
+import socket
 from pathlib import Path
 import sys
 import tempfile
@@ -73,6 +75,60 @@ class AdapterTests(RepoFixture):
                 self.assertEqual('{}', journal.read_text())
         self.assertEqual(before, tree_state(self.repo.root))
         self.assertEqual(head, self.repo.git('rev-parse', 'HEAD'))
+
+    def blocked_cli(self, directory, listener):
+        """Use a real socket barrier to observe a running child before shutdown."""
+        self.adapter.cli = Path(directory) / 'blocked.py'
+        self.adapter.cli.write_text(
+            'import os, socket\n'
+            f's = socket.create_connection({listener.getsockname()!r})\n'
+            's.sendall((str(os.getpid()) + "\\n").encode())\n'
+            's.recv(1)\n')
+
+    def test_adapter_timeout_reaps_active_child(self):
+        with tempfile.TemporaryDirectory() as directory, socket.socket() as listener:
+            listener.bind(('127.0.0.1', 0))
+            listener.listen()
+            listener.settimeout(5)
+            self.blocked_cli(directory, listener)
+            self.adapter.runner.timeout = 2
+            with ThreadPoolExecutor(max_workers=1) as executor:
+                read = executor.submit(self.adapter.read, 'graph')
+                connection, _ = listener.accept()
+                with connection, connection.makefile('rb') as stream:
+                    pid = int(stream.readline())
+                    with self.assertRaises(ReadFailure) as raised:
+                        read.result(timeout=5)
+                    self.assertEqual('timeout', raised.exception.code)
+                    self.assertEqual(b'', stream.read())
+                with self.assertRaises(ProcessLookupError):
+                    os.kill(pid, 0)
+
+    def test_adapter_shutdown_reaps_child_and_rejects_waiting_reads(self):
+        with tempfile.TemporaryDirectory() as directory, socket.socket() as listener:
+            listener.bind(('127.0.0.1', 0))
+            listener.listen()
+            listener.settimeout(5)
+            self.blocked_cli(directory, listener)
+            with ThreadPoolExecutor(max_workers=2) as executor:
+                active = executor.submit(self.adapter.read, 'graph')
+                connection, _ = listener.accept()
+                with connection, connection.makefile('rb') as stream:
+                    pid = int(stream.readline())
+                    waiting = executor.submit(self.adapter.read, 'node', 'R1')
+                    self.adapter.close()
+                    for read in (active, waiting):
+                        with self.assertRaises(ReadFailure) as raised:
+                            read.result(timeout=5)
+                        self.assertEqual('stopped', raised.exception.code)
+                    self.assertEqual(b'', stream.read())
+                with self.assertRaises(ProcessLookupError):
+                    os.kill(pid, 0)
+            # Closing twice is safe; no new child can be admitted afterwards.
+            self.adapter.close()
+            with self.assertRaises(ReadFailure) as raised:
+                self.adapter.read('graph')
+            self.assertEqual('stopped', raised.exception.code)
 
     def test_missing_cli_is_distinct_from_process_exit(self):
         self.adapter.cli = self.repo.root / 'absent-cli.py'

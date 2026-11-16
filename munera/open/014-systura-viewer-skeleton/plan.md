@@ -9,7 +9,7 @@ in [task decisions](task-decisions.md) and [project decisions](project-decisions
 The existing implementation.md is the execution record; append decisions and test
 results there. The first implementation pass adds the pure read-contract boundary and temporary-Git
 contract tests. The fixed process adapter and timeout cleanup are now implemented. Real fixture reads and contention/recovery coverage now pass through the adapter.
-Adapter failure coverage now passes through real child processes. Active-shutdown, serialization, and adapter-level timeout coverage remain before the HTTP service.
+Adapter failure coverage now passes through real child processes. Active-shutdown and adapter-level timeout coverage now pass. Successful concurrent-read serialization coverage remains before the HTTP service.
 
 ### Structure and runtime
 

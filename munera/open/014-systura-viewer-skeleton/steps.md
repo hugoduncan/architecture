@@ -14,7 +14,8 @@ No item below is complete from document review alone.
 - [x] Add adapter tests for missing CLI, malformed/unsupported output, wrong field types, absent fields, and abnormal process exit; assert distinct errors rather than empty results.
 - [x] Add real lock-contention and unfinished-journal tests; assert preserved `writer-busy`/`recovery-required` diagnostics with no repair or mutation.
 
-- [ ] Connect the validated read contract to the process adapter; test early busy/recovery error envelopes, missing CLI, timeout, and shutdown through that adapter. Contract fixtures now use the adapter; active shutdown and adapter-level timeout coverage remain.
+- [x] Connect the validated read contract to the process adapter; test early busy/recovery error envelopes, missing CLI, timeout, and shutdown through that adapter.
+- [ ] Verify successful concurrent adapter reads serialize with a deterministic child barrier; shutdown coverage now verifies active and queued reads stop.
 
 ## Slice 2 — Local service
 

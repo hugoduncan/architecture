@@ -148,3 +148,16 @@
 - Next: active-shutdown and serialized-read barriers, plus timeout through the
   adapter, still need evidence before service work. Process fixtures use temporary
   executable Python files; no mocks or production test-only paths were added.
+
+
+## 2026-11-16 — Slice 1e: adapter lifecycle evidence
+
+- Real socket barriers establish that a child is active before shutdown. Adapter
+  shutdown reaps that child, returns `stopped` for active and queued reads, rejects
+  later reads, and permits repeated close. Adapter timeout returns `timeout` and
+  leaves no live child. No mocks, production changes, or dependencies were needed.
+- Verification: `python3 -m unittest tests.test_systura_viewer_process
+  tests.test_systura_viewer_contract tests.test_systura_operation_lock` — 24 passed.
+- Next: add successful concurrent-read serialization evidence before service work.
+  The shutdown test does not establish ordering of two successful reads. Service
+  Ctrl-C acceptance remains separate from adapter close coverage. No blocker.
