@@ -417,3 +417,27 @@ trial can set this value in the disposable browser profile before launch, then
 repeat isolated capture. Do not change the user's browser profile. Resolver
 reachability probes can still occur for local reads; this gate does not promise
 to suppress them. No new capture or offline acceptance is claimed in this slice.
+
+
+## Disabled prediction trial (2026-11-16)
+
+Before starting snapshot 1745788, a temporary wrapper extracts `--user-data-dir`
+from its arguments and creates `Default/Preferences` in that disposable directory:
+
+```json
+{"net":{"network_prediction_options":2}}
+```
+
+It then executes the existing snapshot AIM-suppression wrapper with unchanged
+arguments. The harness creates and deletes this profile; no user profile changes.
+Run with the documented outer sandbox and CHROMIUM override, with CHROME_NET_LOG
+set to `/tmp/systura-chromium-1745788/prediction-trial.json`. The temporary wrapper
+is `/tmp/systura-chromium-1745788/prediction-trial.sh`; raw logs stay outside Git.
+
+Exploration and preservation pass with 13 local page requests and 13 local URL
+jobs. Connection inspection finds no `is_preconnect` marker. Two UDP connections
+to `[2001:4860:4860::8888]:443` end with -10 (ERR_ACCESS_DENIED), with matching
+SOCKET_CONNECT evidence. This single run does not establish repeatability or
+identify the original preconnect caller. Resolver probes remain external attempts;
+full offline acceptance is not complete. Next: repeat the configuration and assess
+probe avoidance separately. No host network or production setting changed.

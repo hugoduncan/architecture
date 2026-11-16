@@ -277,9 +277,9 @@ no runtime, host-network, or scope change.
 
 ## Predictor gate follow-up
 
-Snapshot-matched source exposes the ordinary profile setting
-`net.network_prediction_options = 2` to disable LoadingPredictor preconnects.
-See acceptance.md for the complete call path and limits. Next: test it only in
-the disposable acceptance profile and repeat isolated capture. This does not yet
-identify the observed caller or suppress resolver probes. No runtime, host setting,
-scope, or acceptance claim changed.
+An isolated snapshot trial with `net.network_prediction_options = 2` in the
+disposable profile passes exploration and preservation. All 13 URL jobs are local;
+no preconnect marker appears, but two external IPv6 UDP probes are denied with -10.
+See acceptance.md for reproduction and limits. Next: repeat this configuration
+and assess probe avoidance separately. No normal viewer or host setting changed;
+full offline acceptance remains open.

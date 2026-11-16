@@ -180,5 +180,8 @@ No item below is complete from document review alone.
 
 - [x] Trace the LoadingPredictor user-setting gate in snapshot-matched source;
   distinguish a supported profile preference from proof of the observed caller.
-- [ ] Test disabled network prediction in the disposable acceptance profile and
-  repeat isolated capture; inspect remaining preconnects and resolver probes.
+- [x] Test disabled network prediction in the disposable acceptance profile and
+  repeat isolated capture: 13 local URL jobs, no preconnect markers, and two denied
+  external IPv6 UDP probes. Exploration and preservation pass.
+- [ ] Repeat the disabled-prediction capture and assess remaining resolver probes;
+  do not infer all-process local-only traffic from absent preconnect markers.

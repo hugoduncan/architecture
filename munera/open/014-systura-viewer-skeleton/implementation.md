@@ -1289,3 +1289,18 @@ remain unassessed and no satisfaction or new runtime test evidence is claimed.
   passed; Node presentation tests — 3 passed. Existing state/real-process tests
   suffice for this source-trace slice; no mocks or new tests. Requested skills
   read; no Clojure changes or dependencies. Offline acceptance remains open.
+
+
+## 2026-11-16 — Disabled prediction capture
+
+- Tested the supported network-prediction value 2 only in the disposable snapshot
+  profile. Isolated exploration/preservation pass: 13 local page requests and URL
+  jobs, no preconnect markers, but two denied external IPv6 UDP probes remain.
+- Next: repeat this configuration and assess probe avoidance separately. One run
+  does not identify the earlier caller or establish local-only traffic. No runtime,
+  host setting, scope, dependency, or Clojure changes; no human blocker.
+- Verification: netlog, browser-app, and browser-keyboard unittest modules — 5
+  passed; Node presentation tests — 3 passed. Existing state and real-process tests
+  suffice for this configuration trial; no mocks or new tests. Requested skills
+  read. Raw logs and temporary wrapper stay outside Git; acceptance.md records
+  the profile input and evidence limits. Offline checklist items remain open.
