@@ -242,3 +242,19 @@ hostile-content external-request safety checks above.
   Keep scenario assertions separate from the shared framing/request transport.
   Add deterministic checks for split multibyte characters, split messages, and
   multiple messages in one chunk, then rerun the three real-browser scenarios.
+
+## Code-shaper re-review follow-up — 2026-11-16
+
+- [ ] Give `viewer/tests/devtools-pipe.mjs` an explicit closed/failed state.
+  It handles response messages only: child exit, pipe closure, and write failures
+  do not reject pending commands or prevent new ones. A review check with a real
+  child that exited before replying left `Target.createTarget` unresolved and in
+  `pendingMethods()` after exit. This prevents callers from reaching reliable
+  cleanup and reporting the transport failure. Reject and clear pending commands
+  on terminal transport events, reject later commands immediately, and handle
+  write errors. In `hostile-network.mjs` and `repository-offline.mjs`, keep cleanup
+  bounded: they currently clear the watchdog before awaiting `Browser.close` and
+  child exit. Preserve the original scenario error if cleanup also fails. Add
+  real-process checks for exit before response, closed pipes, and failed shutdown;
+  retain the framing tests and rerun the three Chromium scenarios. This is test
+  transport lifecycle work, not browser-background or offline-scope expansion.

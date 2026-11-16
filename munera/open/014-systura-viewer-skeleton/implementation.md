@@ -1825,3 +1825,7 @@ remain unassessed and no satisfaction or new runtime test evidence is claimed.
 - Addressed 1 review step. Shared test-only DevTools transport buffers bytes through NUL framing before UTF-8 decoding; scenario assertions remain separate. Deterministic checks cover multibyte splits, split messages, and combined messages.
 - Verification: 72 viewer Python tests and 6 Node tests passed. Keyboard, hostile-content, and repository browser scenarios passed; repository files, Git index, and HEAD were unchanged (`PYTHONPATH=. python3 viewer/tests/repository_offline.py`).
 - Additional OS-isolated rerun failed at Chromium sandbox initialization (Operation not permitted); no new OS-isolated acceptance is claimed. The initial repository command also needed `PYTHONPATH=.`. Neither limits the required transport/scenario checks. No remaining review-step blockers.
+
+## 2026-11-16 — Code-shaper re-review
+
+- Added 1 step to be addressed.
