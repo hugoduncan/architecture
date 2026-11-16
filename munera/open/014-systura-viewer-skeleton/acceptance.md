@@ -565,3 +565,19 @@ This run passes exploration and preservation: 13 local page requests and URL job
 no true preconnect markers, and two denied IPv6 UDP probes. It reproduces the
 previous temporary-wrapper result, not local-only acceptance. The raw capture
 stays outside Git. Next: supported probe avoidance and final evidence review.
+
+
+## macOS network-handle gate (2026-11-16)
+
+Inspected snapshot commit `122d07be4a4546c1d26c8071680f50b914c814d9`
+through pinned raw Chromium source: `net/base/network_change_notifier.cc`,
+`network_change_notifier.h`, and `network_change_notifier_apple.h`. The base
+`AreNetworkHandlesCurrentlySupported()` returns false; the Apple notifier does
+not override it. The public `AreNetworkHandlesSupported()` delegates to that
+method. Thus the resolver's non-default target-network early return is not a
+supported macOS network-selection configuration on this traced path. Do not
+supply an invented numeric network handle to bypass the probe.
+
+This excludes one candidate, not every resolver configuration. No new capture,
+packet evidence, or acceptance result is claimed. Next: assess remaining supported
+resolver paths; keep the literal local-only requirement and offline items open.

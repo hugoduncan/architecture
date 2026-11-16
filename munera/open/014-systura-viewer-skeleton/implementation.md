@@ -1480,3 +1480,16 @@ remain unassessed and no satisfaction or new runtime test evidence is claimed.
 - Verification: netlog, browser-app, and browser-keyboard tests — 13 passed;
   Node presentation tests — 3 passed. Real browser/processes and state assertions,
   no mocks. Requested skills read; no Clojure changes or dependencies.
+
+
+## 2026-11-16 — macOS network-handle boundary
+
+- Snapshot-matched Apple notifier inherits unsupported network handles. The
+  resolver's non-default target-network bypass is not a supported configuration
+  on this path; avoid an invented-handle trial. Next: remaining supported resolver
+  paths and final offline review. No new capture or acceptance claim.
+- Verification: netlog, browser-app, and browser-keyboard unittest modules — 13
+  passed; Node presentation tests — 3 passed. Existing state and real-process
+  tests suffice for this source-only slice; no mocks or new tests. Requested
+  skills read; no Clojure, runtime, dependency, host-network, or scope changes.
+  Offline items remain open; no human blocker established.

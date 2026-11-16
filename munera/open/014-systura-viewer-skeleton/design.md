@@ -321,3 +321,9 @@ tooling (`CHROME_DISABLE_PREDICTION=1` and `CHROME_BINARY`); see acceptance.md.
 A fresh isolated run preserves files/index/HEAD and has 13 local URL jobs, no
 preconnect markers, and two denied external IPv6 probes. Probe avoidance and
 final offline acceptance remain open; normal viewer behavior is unchanged.
+
+
+Snapshot-matched Apple network-notifier source does not support network handles,
+so the resolver's non-default target-network bypass is not a supported macOS
+configuration on the traced path. See acceptance.md. No new capture or scope
+change; remaining supported resolver paths and final offline review stay open.

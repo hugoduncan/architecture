@@ -230,3 +230,7 @@ No item below is complete from document review alone.
 - [x] Make the disposable disabled-prediction profile and browser binary selection
   reproducible from checked-in acceptance tooling; verify isolated exploration,
   preservation, and NetLog outcomes without temporary wrapper scripts.
+
+- [x] Check snapshot-matched Apple network-handle support before considering the
+  resolver's non-default-network bypass: the Apple notifier inherits false
+  support. Do not invent a target-network handle as a suppression setting.
