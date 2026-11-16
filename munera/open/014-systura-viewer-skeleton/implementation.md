@@ -858,3 +858,22 @@
 - Next: decisions 5–8, final index/orientation handoff, spoken screen-reader checks,
   and full offline acceptance remain. No blocker. Requested skills were read;
   unrelated state/workflow edits were preserved.
+
+
+## 2026-11-16 — Slice 5s: presentation decision handoff
+
+- Recorded project decision 5 as VIEW-D8 revision 1 after active/archived index
+  and retained-history discovery. VIEW-R9 permits direct inputs; the choice does
+  not remove future context/fallback obligations. Addresses links remain unassessed
+  and unpinned. Existing definitions/revisions and runtime behavior are unchanged.
+- Reindex preview contained one decision row and three relationship rows. Applied
+  through the public maintenance CLI; working validation and relationship-index
+  check passed with incomplete-pin diagnostics retained. This is model authoring
+  evidence, not viewer read-only preservation evidence.
+- Verification: `node --test viewer/tests/*.test.mjs` — 3 passed;
+  `python3 -m unittest tests.test_systura_viewer_render
+  tests.test_systura_viewer_browser_layout` — 2 passed. Existing state-based and
+  real Chromium tests cover the unchanged presentation; no new tests or mocks needed.
+- Next: decisions 6–8, final index/orientation handoff, spoken screen-reader checks,
+  and full offline acceptance remain. No blocker, dependencies, or Clojure changes.
+  Requested skills were read; unrelated state/workflow edits were preserved.

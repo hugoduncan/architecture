@@ -91,6 +91,12 @@ or the CLI-provider requirements. Addresses links remain unassessed and unpinned
   identity, relationship meaning, or action eligibility.
 - **Candidate links:** Addresses VIEW-R2/R9/R11.
 
+Handoff: [VIEW-D8 — Use Direct Semantic Inputs Before a Context Framework](../../../systura/systura-viewer/decisions/VIEW-D8-use-direct-semantic-inputs-before-a-context-framework.md).
+The list-item/detail presentation inputs and ID-based navigation implement this
+choice. This selects the direct-input approach permitted by VIEW-R9, not removal
+of its future context/fallback obligations. Addresses links remain unassessed and
+unpinned; current representations do not establish full accessibility support.
+
 ## 6. Display definition content as literal text
 
 - **Subject:** Definition rendering.

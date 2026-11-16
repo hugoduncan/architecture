@@ -35,3 +35,4 @@ VIEW-D4	systura-viewer	Use a Dependency-light Python and Browser Stack	systura/s
 VIEW-D5	systura-viewer	Use Same-origin HTTP and JSON	systura/systura-viewer/decisions/VIEW-D5-use-same-origin-http-and-json.md
 VIEW-D6	systura-viewer	Bind One Foreground Service to One Worktree	systura/systura-viewer/decisions/VIEW-D6-bind-one-foreground-service-to-one-worktree.md
 VIEW-D7	systura-viewer	Invoke a Same-checkout CLI Through Bounded Subprocesses	systura/systura-viewer/decisions/VIEW-D7-invoke-a-same-checkout-cli-through-bounded-subprocesses.md
+VIEW-D8	systura-viewer	Use Direct Semantic Inputs Before a Context Framework	systura/systura-viewer/decisions/VIEW-D8-use-direct-semantic-inputs-before-a-context-framework.md

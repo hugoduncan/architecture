@@ -304,6 +304,9 @@ VIEW-D7	addresses	VIEW-R15
 VIEW-D7	addresses	VIEW-R16
 VIEW-D7	addresses	VIEW-R19
 VIEW-D7	related-to	VIEW-D1
+VIEW-D8	addresses	VIEW-R11
+VIEW-D8	addresses	VIEW-R2
+VIEW-D8	addresses	VIEW-R9
 VIEW-R10	refines	VIEW-R1
 VIEW-R11	refines	VIEW-R1
 VIEW-R12	refines	VIEW-R1
