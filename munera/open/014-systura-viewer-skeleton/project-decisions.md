@@ -107,6 +107,11 @@ unpinned; current representations do not establish full accessibility support.
   structured CLI data; authored content cannot trigger scripts or external loads.
 - **Candidate links:** Addresses VIEW-R2/R13/R20.
 
+Handoff: [VIEW-D9 — Display Definition Content as Literal Text](../../../systura/systura-viewer/decisions/VIEW-D9-display-definition-content-as-literal-text.md).
+The literal DOM renderer and structured relationship controls implement this choice.
+It selects rendering, not a replacement for service safety or offline verification.
+Addresses links remain unassessed and unpinned.
+
 ## 7. Restrict the service's exposed resources and origins
 
 - **Subject:** Local HTTP boundary.

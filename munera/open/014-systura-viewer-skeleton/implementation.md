@@ -877,3 +877,22 @@
 - Next: decisions 6–8, final index/orientation handoff, spoken screen-reader checks,
   and full offline acceptance remain. No blocker, dependencies, or Clojure changes.
   Requested skills were read; unrelated state/workflow edits were preserved.
+
+
+## 2026-11-16 — Slice 5t: literal definition rendering handoff
+
+- Recorded project decision 6 as VIEW-D9 revision 1 after active/archived index
+  and retained-history discovery. Literal text and structured relationship navigation
+  are the selected rendering boundary, not substitutes for service safety or offline
+  verification. Addresses links remain unassessed and unpinned.
+- Reindex preview contained one decision row and three relationship rows. Applied
+  through the public maintenance CLI; working validation and relationship-index
+  check passed with incomplete-pin diagnostics retained. This is model authoring
+  evidence, not viewer read-only preservation evidence.
+- Verification: `python3 -m unittest tests.test_systura_viewer_render
+  tests.test_systura_viewer_browser_hostile` — 2 passed. Existing real Chromium
+  tests cover unchanged rendering; no new tests, mocks, dependencies, or Clojure
+  changes were needed. Requested skills were read.
+- Next: decisions 7–8, final index/orientation handoff, spoken screen-reader checks,
+  and full offline acceptance remain. No scope change or blocker. Unrelated
+  state/workflow edits were preserved.

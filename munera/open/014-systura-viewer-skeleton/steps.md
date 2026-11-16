@@ -97,6 +97,7 @@ No item below is complete from document review alone.
   - [x] Reconcile decision 3 as VIEW-D6 after index/history discovery; retain unassessed Addresses links. Lifecycle tests and working index checks pass.
   - [x] Reconcile decision 4 as VIEW-D7 after index/history discovery; retain unassessed Addresses links. Adapter/contract tests and working index checks pass.
   - [x] Reconcile decision 5 as VIEW-D8 after index/history discovery; retain unassessed Addresses links. Presentation/render/layout tests and working index checks pass.
-  - [ ] Reconcile decisions 6–8 and record their resulting IDs/paths.
+  - [x] Reconcile decision 6 as VIEW-D9 after index/history discovery; retain unassessed Addresses links. Literal rendering/hostile-content tests and working index checks pass.
+  - [ ] Reconcile decisions 7–8 and record their resulting IDs/paths.
 - [ ] Validate/rebuild affected Systura indexes under protocol rules after the decision handoff; keep this authoring evidence separate from viewer read-only preservation evidence.
 - [ ] Update current project/task orientation for the implemented feature and document deferred work and incomplete acceptance without claiming full viewer conformance.
