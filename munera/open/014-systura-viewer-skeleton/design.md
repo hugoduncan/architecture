@@ -20,10 +20,9 @@ Enclosing purposes and qualities from the
 5. VIEW-R15–R19: public CLI integration, repository authority, refresh, compatibility.
 6. VIEW-D1: browser/local-service delivery. VIEW-D2/D3 constrain deferred writes.
 
-This task contributes partial coverage, not complete requirement satisfaction.
-The [CLI contract](../../../systura/systura/revision-tooling.md) supplies the reads;
-tasks 012/013 are implemented but await human acceptance. The EventStorming viewer
-is a separate product.
+Coverage is partial, not complete satisfaction.
+The [CLI contract](../../../systura/systura/revision-tooling.md) supplies reads;
+tasks 012/013 await human acceptance. EventStorming is a separate product.
 
 ## Selected scope and design
 
@@ -104,9 +103,9 @@ for a later write task, not satisfied obligations.
 
 ## Alternatives and exclusions
 
-A static mock shell does not test CLI integration. A full graph/review application
-exceeds skeleton scope. Select the list/detail slice. Plain assets and a
-standard-library service minimize setup without preventing later framework adoption.
+[Task decisions](task-decisions.md) enumerate scope, sequence, and acceptance choices.
+[Project decisions](project-decisions.md) enumerate product choices for Systura handoff.
+Task limits are not permanent product decisions.
 
 Defer spatial graph layout, entity/type/lifecycle filters, snapshot import, history,
 freshness reports, review judgments, pin writes, editing, Git operations, automatic
@@ -116,6 +115,8 @@ protocol requirements or claim that these deferred product obligations are compl
 
 ## Acceptance
 
+- Reconcile [project decisions](project-decisions.md) with implementation and record
+  their Systura IDs/paths under its completion handoff rules.
 - Start and stop through documented commands; inspect this repository offline.
 - Real CLI/process tests cover graph and detail reads in a temporary Git repository,
   including isolated/retired nodes, distinct edge kinds, pins, and pending content.
