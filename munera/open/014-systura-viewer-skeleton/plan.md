@@ -170,3 +170,9 @@ refresh success now also preserves the newer list, graph provenance, graph statu
 and selected detail. A delayed unavailable-CLI refresh error also preserves these
 newer observations. Selection, Back, and refresh ordering checks now pass; remaining
 failure-state and acceptance checks stay open.
+
+Real Chromium now verifies read timeout during refresh using a real waiting child
+and the production process deadline. The UI retains stale list/provenance, clears
+old detail, keeps the requested identity, and recovers only on explicit Refresh.
+The test shortens the deadline only during the failure; the production default
+remains 30 seconds. Empty-model/loading and remaining acceptance checks stay open.

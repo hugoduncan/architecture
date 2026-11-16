@@ -488,3 +488,18 @@
   edit. Request-generation coverage is complete for the listed ordering cases.
 - Next: finish remaining failure-state, hostile-text, accessibility, browser safety,
   offline, and handoff checks. No scope change or blocker. Unrelated edits preserved.
+
+
+## 2026-11-16 — Slice 4j: browser timeout recovery
+
+- Added real Chromium timeout coverage with a child blocked in `signal.pause()`.
+  The existing production runner enforces a test-only 0.5-second deadline; the
+  fixture restores 30 seconds before recovery. No mocks or production changes.
+- Timeout retains stale list/provenance and requested identity, clears detail,
+  and requires explicit Refresh after CLI restoration. Repository/index/HEAD
+  preservation checks pass. Child cleanup remains covered by process tests.
+- Verification: browser-failures, browser-ordering, browser-changes, browser-app,
+  browser-reads, and HTTP unittest modules — 20 passed; Node presentation — 3 passed.
+- Next: empty-model/loading, hostile-text, accessibility, browser safety, offline,
+  and handoff checks remain open. No scope, dependency, API, or Clojure changes;
+  no blocker. Unrelated working-tree edits were preserved.

@@ -21,6 +21,10 @@ class BrowserFailureTests(RepoFixture):
     def test_incompatible_cli_refresh_and_explicit_recovery(self):
         self.check_failed_refresh('incompatible-output', 'print("not JSON")\n')
 
+    def test_timed_out_reads_and_explicit_recovery(self):
+        # A real child waits indefinitely; the production runner enforces the deadline.
+        self.check_failed_refresh('timeout', 'import signal\nsignal.pause()\n')
+
     def test_disconnected_reads_and_explicit_recovery(self):
         self.check_failed_refresh('disconnected', None)
 
@@ -106,6 +110,8 @@ await fetch('/test-result', {method: 'POST', body: outcome});
                         disconnected.set()
                     else:
                         adapter.cli = failed_cli
+                        if error_code == 'timeout':
+                            adapter.runner.timeout = 0.5
                     self.send_bytes(200, b'ok', 'text/plain')
                 elif self.path == '/test-cli/restore':
                     held_lock.close()
@@ -118,6 +124,7 @@ await fetch('/test-result', {method: 'POST', body: outcome});
                         journal.unlink()
                     disconnected.clear()
                     adapter.cli = cli
+                    adapter.runner.timeout = 30
                     self.send_bytes(200, b'ok', 'text/plain')
                 elif self.path == '/test-result':
                     outcomes.append(self.rfile.read(int(self.headers['Content-Length'])).decode())

@@ -64,6 +64,8 @@ No item below is complete from document review alone.
 
 - [x] Test busy/recovery CLI failures in real Chromium using a held operation lock and unfinished journal; verify stale list/provenance, cleared detail, retained identity, explicit recovery, and unchanged journal.
 
+- [x] Test timed-out refresh reads in real Chromium with a real waiting child and production deadline enforcement; verify stale list/provenance, cleared detail, retained identity, and explicit recovery.
+
 ## Slice 5 — Acceptance and handoff
 
 - [ ] Execute the HTTP matrix in current desktop Chromium, including normal GET without Origin, unrelated-site fetches, and same-host different-port fetches; capture headers and no-child evidence for rejected reads.
