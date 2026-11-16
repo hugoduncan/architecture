@@ -302,7 +302,9 @@ see [acceptance.md](acceptance.md).
 
 
 Socket evidence reporting groups connection and transfer events by source type and
-ID, without payloads or inferred dependency destinations. Request-job summaries
+ID, without payloads or inferred dependency destinations. It retains original event
+times without numeric conversion; missing times remain null. Times support ordering
+within a capture, not wall-clock or causal claims. Request-job summaries
 omit initiators as well as URL paths and queries. In the retained capture,
 all 37 transfer events share sources with loopback TCP connections; the two denied
 external UDP sources have no transfer events. This is not all-process wire evidence.

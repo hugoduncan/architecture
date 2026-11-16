@@ -220,3 +220,6 @@ No item below is complete from document review alone.
 - [x] Inspect snapshot host-mapping forwarding before a resolver-rule trial:
   usable loopback mappings still reach the resolver; early failure is not a
   working exploration route. No new capture or acceptance claim.
+
+- [x] Preserve original connection/transfer event times for offline evidence ordering;
+  test exact large values and missing timestamps without inferring causality.

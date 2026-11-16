@@ -1440,3 +1440,16 @@ remain unassessed and no satisfaction or new runtime test evidence is claimed.
   passed; Node presentation tests — 3 passed. Existing state and real-process
   tests suffice for this source-only slice; no mocks or new tests. Requested
   skills read; no Clojure changes. Offline acceptance remains open.
+
+
+## 2026-11-16 — Connection event ordering evidence
+
+- Added `time` to network events and grouped connection/transfer evidence. Original
+  values remain unchanged; absent times are null. This supports within-capture
+  ordering without floating-point loss, wall-clock conversion, or causal claims.
+- Verification: netlog, browser-app, and browser-keyboard unittest modules — 12
+  passed; Node presentation tests — 3 passed. Added state-based tests for exact
+  large times and missing times; no mocks. Requested skills read; no Clojure,
+  runtime, dependency, or scope changes.
+- Next: supported resolver-probe avoidance and final offline evidence review remain
+  open. No new isolated capture, acceptance claim, or human blocker.

@@ -61,6 +61,7 @@ def summarize_connections(capture):
         rows.append({
             'event': name,
             'phase': phases.get(event['phase'], str(event['phase'])),
+            'time': event.get('time'),
             'source': {key: event['source'][key] for key in ('type', 'id')},
             'evidence': {key: ({field: params[key][field]
                                 for field in ('type', 'id')}
@@ -88,7 +89,7 @@ def summarize_transfer_sources(capture):
             'source': {'type': key[0], 'id': key[1]},
             'connections': [], 'transfers': [],
         })
-        evidence = {key: row[key] for key in ('event', 'phase', 'evidence')}
+        evidence = {key: row[key] for key in ('event', 'phase', 'time', 'evidence')}
         group['transfers' if transfer else 'connections'].append(evidence)
     return list(sources.values())
 

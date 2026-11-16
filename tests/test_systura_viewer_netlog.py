@@ -218,3 +218,24 @@ class NetLogSummaryTests(unittest.TestCase):
         ])
         for sensitive in ('user', 'secret', 'private', 'hidden'):
             self.assertNotIn(sensitive, str(rows))
+
+    def test_connection_times_remain_exact_and_missing_times_remain_unknown(self):
+        capture = {
+            'constants': {'logEventTypes': {'SOCKET_CONNECT': 1,
+                          'SOCKET_BYTES_SENT': 2},
+                          'logEventPhase': {'PHASE_NONE': 0}},
+            'events': [
+                {'type': 1, 'phase': 0, 'time': '9007199254740993',
+                 'source': {'type': 4, 'id': 7}},
+                {'type': 2, 'phase': 0, 'time': '9007199254740994',
+                 'source': {'type': 4, 'id': 7}, 'params': {'byte_count': 42}},
+                {'type': 2, 'phase': 0, 'source': {'type': 4, 'id': 8}},
+            ],
+        }
+        rows = summarize_connections(capture)
+        self.assertEqual([row['time'] for row in rows],
+                         ['9007199254740993', '9007199254740994', None])
+        groups = summarize_transfer_sources(capture)
+        self.assertEqual(groups[0]['connections'][0]['time'], '9007199254740993')
+        self.assertEqual(groups[0]['transfers'][0]['time'], '9007199254740994')
+        self.assertIsNone(groups[1]['transfers'][0]['time'])
