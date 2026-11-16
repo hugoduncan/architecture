@@ -1796,3 +1796,12 @@ remain unassessed and no satisfaction or new runtime test evidence is claimed.
 ## 2026-11-16 — Documentation review
 
 - Added 1 step to be addressed.
+
+## 2026-11-16 — Documentation review follow-up
+
+- Addressed 1 review step: added Ramora navigation and a concise Systura viewer
+  guide with usage/evidence and product-model links, distinct from EventStorming.
+  Read-only scope and deferred review/write operations are explicit.
+- Verified all 12 local links and heading anchors in the guide and Ramora index;
+  `git diff --check` passed. Documentation only; runtime tests were not rerun.
+  No blockers; design.md and the implementation approach are unchanged.

@@ -211,7 +211,7 @@ hostile-content external-request safety checks above.
 
 ## Documentation review follow-up — 2026-11-16
 
-- [ ] Add Systura viewer navigation to `ramora/INDEX.md` and a concise subject
+- [x] Add Systura viewer navigation to `ramora/INDEX.md` and a concise subject
   guide under `ramora/`. The current index lists only system design, EventStorming,
   and KAOS; no Ramora page describes or links to the implemented Systura viewer.
   Distinguish it from EventStorming and link to `viewer/README.md` for startup,
