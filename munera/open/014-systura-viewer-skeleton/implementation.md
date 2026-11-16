@@ -518,3 +518,18 @@
 - Next: initial loading still needs a deterministic barrier. Hostile-text,
   accessibility, browser safety, offline, and handoff checks remain open.
   No scope or API change; no Clojure changes or blocker. Unrelated edits preserved.
+
+
+## 2026-11-16 — Slice 4l: initial-loading barrier
+
+- The empty-model Chromium test now holds the first real graph response after CLI
+  completion. Before release, loading has no list, detail, or provenance; Back is
+  disabled and Refresh remains available. Release reaches the valid empty state.
+  Test-only HTTP controls provide ordering without sleeps or mocks.
+- Verification: browser-empty, browser-failures, browser-ordering, browser-changes,
+  browser-app, browser-reads, and HTTP unittest modules — 21 passed;
+  `node --test viewer/tests/*.test.mjs` — 3 passed. Repository/index/HEAD checks pass.
+  An initial bytes-literal syntax error was corrected before verification.
+- Next: hostile-text integration, accessibility, browser HTTP safety, offline, and
+  handoff checks remain open. No production, API, dependency, scope, or Clojure
+  changes; no blocker. Unrelated working-tree changes were preserved.

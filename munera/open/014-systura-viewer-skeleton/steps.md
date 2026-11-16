@@ -67,7 +67,7 @@ No item below is complete from document review alone.
 - [x] Test timed-out refresh reads in real Chromium with a real waiting child and production deadline enforcement; verify stale list/provenance, cleared detail, retained identity, and explicit recovery.
 
 - [x] Test valid empty-model display, search/clear, and refresh loading in real Chromium; preserve empty-result provenance and distinguish empty from no-match and failure.
-- [ ] Verify initial loading with a deterministic read barrier.
+- [x] Verify initial loading with a deterministic read barrier; distinguish it from empty/no-match and verify no invented detail or provenance before response release.
 
 ## Slice 5 — Acceptance and handoff
 

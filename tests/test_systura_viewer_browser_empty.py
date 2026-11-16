@@ -21,9 +21,11 @@ class BrowserEmptyTests(RepoFixture):
         self.repo.commit('empty model', {})
         before = tree_state(self.repo.root)
         head = self.repo.git('rev-parse', 'HEAD')
+        blocked = threading.Event()
+        release = threading.Event()
         completed = threading.Event()
         outcomes = []
-        page = b'''<!doctype html><iframe src="/" id="app"></iframe>
+        page = rb'''<!doctype html><iframe src="/" id="app"></iframe>
 <script type="module">
 const assert = (value, message) => { if (!value) throw Error(message); };
 const frame = document.querySelector('#app');
@@ -40,6 +42,16 @@ function until(predicate) {
 }
 let outcome;
 try {
+  const barrier = await fetch('/test-control/blocked', {method: 'POST'});
+  assert(barrier.ok, 'initial graph response is held');
+  assert(doc.querySelector('#graph-status').textContent === 'Loading graph\u2026', 'initial loading');
+  assert(!doc.querySelector('#list').textContent, 'loading is not empty-model or no-match');
+  assert(!doc.querySelector('#graph-observation').textContent, 'no invented provenance');
+  assert(!doc.querySelector('#detail').textContent, 'no invented detail while loading');
+  assert(doc.querySelector('#back').disabled, 'no history while loading');
+  assert(!doc.querySelector('#refresh').disabled, 'refresh remains available');
+  const released = await fetch('/test-control/release', {method: 'POST'});
+  assert(released.ok, 'release initial response');
   await until(() => doc.querySelector('#graph-status').textContent.startsWith('Graph loaded.'));
   const checkEmpty = () => {
     assert(doc.querySelector('#list').textContent.includes('0 / 0 propositions. Empty model.'), 'valid empty model');
@@ -69,8 +81,22 @@ await fetch('/test-result', {method: 'POST', body: outcome});
 </script>''' 
 
         class TestPageHandler(ViewerHandler):
+            def send_bytes(self, status, body, content_type):
+                # Hold the real CLI response, not the browser clock or adapter.
+                if self.path == '/api/graph' and not blocked.is_set():
+                    blocked.set()
+                    if not release.wait(15):
+                        raise RuntimeError('Initial response barrier timed out')
+                super().send_bytes(status, body, content_type)
+
             def do_POST(self):
-                if self.path == '/test-result':
+                if self.path == '/test-control/blocked':
+                    ready = blocked.wait(10)
+                    self.send_bytes(200 if ready else 500, b'barrier', 'text/plain')
+                elif self.path == '/test-control/release':
+                    release.set()
+                    self.send_bytes(200, b'ok', 'text/plain')
+                elif self.path == '/test-result':
                     outcomes.append(self.rfile.read(int(self.headers['Content-Length'])).decode())
                     self.send_bytes(200, b'ok', 'text/plain')
                     completed.set()
@@ -103,6 +129,7 @@ await fetch('/test-result', {method: 'POST', body: outcome});
                         process.terminate()
                         process.wait(timeout=10)
             finally:
+                release.set()
                 server.shutdown()
                 thread.join()
         self.assertEqual(before, tree_state(self.repo.root))

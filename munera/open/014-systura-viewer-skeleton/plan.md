@@ -176,5 +176,6 @@ and the production process deadline. The UI retains stale list/provenance, clear
 old detail, keeps the requested identity, and recovers only on explicit Refresh.
 The test shortens the deadline only during the failure; the production default
 remains 30 seconds. Real Chromium also verifies a valid empty model, empty-model search and clear,
-refresh loading, and successful empty refresh with provenance. Initial loading
-and remaining acceptance checks stay open.
+refresh loading, and successful empty refresh with provenance. Initial loading now has a deterministic real-response barrier check: before the
+first graph response, the UI shows loading without invented data or provenance;
+release produces the valid empty-model state. Remaining acceptance checks stay open.
