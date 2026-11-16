@@ -143,7 +143,7 @@ hostile-content external-request safety checks above.
   Add real descendant-process tests for timeout and shutdown, including descendants
   with inherited pipes and redirected output. Verify bounded return, no surviving
   operations, and successful admission of the next read after timeout.
-- [ ] Reconcile current acceptance and decision documentation with the completed
+- [x] Reconcile current acceptance and decision documentation with the completed
   bounded offline check and VIEW-D12. `systura/systura-viewer/INDEX.md` and
   `INDEX/integration-boundary.md` still say spoken screen-reader and full offline
   acceptance remain open; VIEW-D4 also says those checks remain incomplete.

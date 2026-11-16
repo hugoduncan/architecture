@@ -1732,3 +1732,9 @@ remain unassessed and no satisfaction or new runtime test evidence is claimed.
 
 - Addressed process-tree cleanup with isolated POSIX process groups and bounded waits. Real descendants with inherited or redirected pipes stop on timeout and shutdown; the next read succeeds after timeout. Orphan reaping belongs to the OS.
 - Process, launcher, and browser-failure tests: 23 passed.
+
+## 2026-11-16 — Review follow-up 3
+
+- Addressed current acceptance and decision documentation; historical evidence and design.md are unchanged. VIEW-D4 retains revision 1: this corrects evidence status, not the stack choice, scope, or applicability. Reviewed its three outgoing relationships; they are unchanged. Addresses bases remain unresolved and unpinned; bounded task evidence does not establish full VIEW-R20 satisfaction.
+- Public working validation and non-material revision preview pass; the preview requires no marker change. Index fields and relationship rows are unchanged.
+- Final viewer regression: 73 Python tests and 3 Node tests passed. Addressed all 3 review steps; no blockers remain.

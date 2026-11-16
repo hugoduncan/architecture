@@ -36,7 +36,12 @@ Later framework adoption requires an explicit decision change; it does not by
 itself establish production readiness.
 
 The read-only implementation supplies evidence for this stack, not full viewer
-conformance. Spoken screen-reader and full offline acceptance remain incomplete.
+conformance. Task 014 completed bounded offline acceptance: exploration with
+packaged assets and local CLI reads while external networking was unavailable,
+with repository preservation checks. Browser background requests and resolver
+probes are outside that task scope. VIEW-D12 requires basic accessibility checks,
+not spoken screen-reader checks. These results do not establish the full offline
+review and update workflow required by VIEW-R20.
 The Addresses links below record intended contributions and remain unassessed;
 no reviewed target basis or requirement satisfaction is claimed.
 

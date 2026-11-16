@@ -133,4 +133,4 @@ port-80 check. No full viewer conformance or acceptance of CLI tasks 012/013 is 
 
 See [task 014](../munera/open/014-systura-viewer-skeleton/steps.md) for the current
 checklist and [implementation notes](../munera/open/014-systura-viewer-skeleton/implementation.md)
-for commands and evidence. Product choices are recorded as VIEW-D4–D11; their Addresses links remain unassessed.
+for commands and evidence. Product choices are recorded as VIEW-D4–D10 and VIEW-D12; their Addresses links remain unassessed.

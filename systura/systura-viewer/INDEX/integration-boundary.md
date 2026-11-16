@@ -39,7 +39,7 @@ tokens; remote access remains outside scope.
 ## Implemented read boundary
 
 Task 014 implements the stack, transport, lifecycle, CLI integration, presentation,
-literal rendering, HTTP boundary, and browser baseline in VIEW-D4–D11. See the
+literal rendering, HTTP boundary, and browser baseline in VIEW-D4–D10 and VIEW-D12. See the
 [decision map](../INDEX.md#architecture-decisions) and
 [usage guide](../../../viewer/README.md). One foreground service binds to
 127.0.0.1 for one canonical worktree, uses the same-checkout CLI through public
@@ -48,10 +48,13 @@ Python 3.10+, Git, and current desktop Chromium are the selected baseline.
 Read API admission checks Host, optional Origin, and same-origin fetch metadata;
 it is not authentication of local programs. No write route or token is implemented.
 
-Keyboard, narrow-layout, accessibility-tree, and browser HTTP checks pass. Spoken
-screen-reader announcements and full offline acceptance remain open. Page-level
-network capture found only local requests but does not establish OS isolation or
-capture browser background traffic. See the task checklist for evidence limits.
+Keyboard, narrow-layout, accessibility-tree, and browser HTTP checks pass. VIEW-D12
+does not require spoken screen-reader checks. Bounded offline acceptance passes:
+OS-isolated exploration uses packaged assets and local CLI reads with external
+networking unavailable, and repository preservation checks pass. Browser background
+requests and resolver probes are outside task scope, not passed silence checks.
+See the [task acceptance evidence](../../../munera/open/014-systura-viewer-skeleton/acceptance.md)
+for tested versions and limits.
 
 ## Remaining decisions and integration work
 
