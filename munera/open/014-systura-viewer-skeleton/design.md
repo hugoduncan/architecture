@@ -69,9 +69,11 @@ failure states. It is part of this design.
 ### Local safety
 
 Serve only packaged assets and fixed read routes, never arbitrary repository paths.
-Reject unexpected Host values and cross-origin API requests; enable no cross-origin
-access. Reject mutation methods/routes independently of UI controls. Model text must
-not execute scripts or cause external requests. No request-token mechanism is needed
+Apply the [HTTP request policy](design/http-request-policy.md), part of this design,
+before API dispatch. It defines Host/port checks, Origin handling, and the required
+browser fetch metadata. Enable no cross-origin access. Reject mutation methods/routes
+independently of UI controls. Model text must not execute scripts or cause external
+requests. No request-token mechanism is needed
 for this read-only slice; VIEW-D3 token delivery and enforcement remain prerequisites
 for a later write task, not satisfied obligations.
 
@@ -103,7 +105,9 @@ protocol requirements or claim that these deferred product obligations are compl
 - Tests cover empty/no-match states, missing CLI, incompatible output, busy/recovery
   errors, timeout, disconnection, stale retained data, and out-of-order responses.
 - Safety checks cover hostile text, path/command injection, cross-origin requests,
-  loopback binding, rejected writes, and exact large revision/pin display.
+  loopback binding, rejected writes, and exact large revision/pin display. Execute
+  the HTTP request-policy matrix, including normal Chromium GET reads without
+  Origin, and verify rejected requests do not start a CLI operation.
 - Model files, index, and HEAD remain unchanged; network inspection shows only local
   requests. Existing CLI tests pass. Usage documents prototype limits and test evidence.
 

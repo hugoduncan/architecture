@@ -39,3 +39,11 @@
   treat detail diagnostics as a complete neighborhood validation report.
 - Detailed exploration rules are linked from design.md to keep design sections
   below the Ramora size limit. No application code changed.
+
+## 2026-11-16 — HTTP policy follow-up
+
+- A standard-library header-parser check showed that `headers.get("Host")` returns
+  only the first duplicate value. Use all field occurrences when enforcing the
+  duplicate-header rules; the same applies to Origin and fetch metadata.
+- The request-policy matrix is acceptance work, not browser test evidence from
+  this design-only pass. Verify actual Chromium fetch headers during implementation.

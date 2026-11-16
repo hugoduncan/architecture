@@ -88,10 +88,15 @@ implementation.md. Expected benefits below are not measured results.
   serving; loopback binding alone.
 - **Chosen alternative:** Serve only packaged assets and allowed operations. Reject
   unexpected Host values, cross-origin API requests, and unsupported methods/routes.
-  Do not enable cross-origin access or expose arbitrary repository paths.
+  Do not enable cross-origin access or expose arbitrary repository paths. The
+  [HTTP request policy](design/http-request-policy.md) specifies the canonical
+  numeric loopback Host/port and requires same-origin fetch metadata for read API
+  calls. Origin may be absent; a present Origin must match the service origin.
 - **Rationale:** Loopback alone does not constrain browser-originated requests.
 - **Consequences:** Direct-request tests are required. These checks supplement, not
-  replace, VIEW-D3's secret write token when writes are introduced.
+  replace, VIEW-D3's secret write token when writes are introduced. Direct API
+  navigation and clients without fetch metadata are rejected; local programs
+  that can supply these headers are not authenticated by this policy.
 - **Candidate links:** Addresses VIEW-R13; Related to VIEW-D3.
 
 ## 8. Start with desktop Chromium support
