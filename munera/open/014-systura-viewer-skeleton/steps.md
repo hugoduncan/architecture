@@ -11,10 +11,10 @@ No item below is complete from document review alone.
 - [x] Implement `systura/1` success/error validation and lossless viewer transport; verify required envelope, node, edge, content, diagnostic, scope, and identity fields against the linked result schemas.
 - [x] Implement the 30-second child timeout and child termination/reaping; verify no automatic retry and no surviving child after timeout.
 - [x] Add real graph/node process tests over the fixtures; assert provenance, incoming/outgoing ownership, committed references, pending states, and exact values above 2^53 through the 100-digit CLI limit.
-- [ ] Add adapter tests for missing CLI, malformed/unsupported output, wrong field types, absent fields, and abnormal process exit; assert distinct errors rather than empty results.
+- [x] Add adapter tests for missing CLI, malformed/unsupported output, wrong field types, absent fields, and abnormal process exit; assert distinct errors rather than empty results.
 - [x] Add real lock-contention and unfinished-journal tests; assert preserved `writer-busy`/`recovery-required` diagnostics with no repair or mutation.
 
-- [ ] Connect the validated read contract to the process adapter; test early busy/recovery error envelopes, missing CLI, timeout, and shutdown through that adapter. Current contract tests invoke the public CLI directly.
+- [ ] Connect the validated read contract to the process adapter; test early busy/recovery error envelopes, missing CLI, timeout, and shutdown through that adapter. Contract fixtures now use the adapter; active shutdown and adapter-level timeout coverage remain.
 
 ## Slice 2 — Local service
 

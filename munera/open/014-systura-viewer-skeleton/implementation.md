@@ -135,3 +135,16 @@
   and serialization tests remain. The combined adapter checklist item stays open
   because timeout/shutdown evidence currently covers the runner only. No API,
   dependency, or design-scope changes. No blocker.
+
+
+## 2026-11-16 — Slice 1d: adapter failure boundary
+
+- Real child-process fixtures now cover missing CLI, abnormal exit with retained
+  stderr, malformed JSON/UTF-8, unsupported format, missing fields, wrong field
+  types, boolean revisions, and exit/envelope disagreement. Failures remain distinct
+  exceptions, not empty graph results. No production API or dependency changed.
+- Verification: `python3 -m unittest tests.test_systura_viewer_process
+  tests.test_systura_viewer_contract tests.test_systura_operation_lock` — 22 passed.
+- Next: active-shutdown and serialized-read barriers, plus timeout through the
+  adapter, still need evidence before service work. Process fixtures use temporary
+  executable Python files; no mocks or production test-only paths were added.
