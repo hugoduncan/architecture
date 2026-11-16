@@ -124,7 +124,7 @@ hostile-content external-request safety checks above.
 
 ## Implementation review follow-ups — 2026-11-16
 
-- [ ] Preserve and display failed graph-read diagnostics in `viewer/app.mjs`.
+- [x] Preserve and display failed graph-read diagnostics in `viewer/app.mjs`.
   `refresh()` currently displays only the error code/message and discards
   `error.result`; on an initial `invalid-catalog` failure, no selection is possible
   and the supplied locations and diagnostic details are inaccessible. Keep failed

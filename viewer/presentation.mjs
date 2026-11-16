@@ -14,7 +14,8 @@ export function observation(result, loadedAt) {
     diagnostics: result.diagnostics,
     diagnosticCoverage: result.scope === 'node'
       ? 'Diagnostics cover the selected source ID, not the complete neighborhood.'
-      : 'Diagnostics cover the complete graph read.' };
+      : result.scope === 'complete' ? 'Diagnostics cover the complete graph read.'
+      : 'Diagnostic scope is unavailable; no complete graph or node coverage is claimed.' };
 }
 
 export function relationship(edge, direction) {

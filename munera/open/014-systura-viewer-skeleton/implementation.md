@@ -1722,3 +1722,8 @@ remain unassessed and no satisfaction or new runtime test evidence is claimed.
 ## 2026-11-16 — Implementation review
 
 - Added 3 steps to be addressed.
+
+## 2026-11-16 — Review follow-up 1
+
+- Addressed failed-read diagnostics and provenance. Null scope makes no coverage claim; failed graph evidence is separate from the retained list observation.
+- Real CLI/Chromium hostile-content check passes for initial failure, stale refresh, node failure, and explicit recovery. Six browser failure tests and three Node tests pass.
