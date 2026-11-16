@@ -989,3 +989,22 @@ with the product requirement. Under Systura's material-decision replacement rule
 VIEW-D11 is retired at revision 2 and replaced by VIEW-D12 at revision 1. Its Chromium
 baseline remains; its screen-reader acceptance obligation does not. Addresses links
 remain unassessed and no satisfaction or new runtime test evidence is claimed.
+
+## 2026-11-16 — Offline isolation feasibility
+
+- Reconciled current design/plan references with VIEW-D12 replacing retired VIEW-D11.
+  No requirement, runtime code, dependency, or acceptance scope changed.
+- Found a working macOS `sandbox-exec` and a running local Podman machine. A
+  process-scoped sandbox avoids host network changes. An initial deny-network
+  policy rejected service binding; explicit loopback bind/inbound/outbound and
+  Unix-socket permissions let the harness proceed, but its browser check timed out.
+  Neither trial supplies offline acceptance evidence. No host network settings changed.
+- Next: diagnose isolated Chromium startup and prove external denial with a negative
+  control, or evaluate a disposable Podman network-none environment. Existing local
+  images include Playwright v1.37.0, but compatibility with the current-browser
+  baseline is unverified. These are autonomous follow-ups, not a new human blocker.
+- Verification: `python3 -m unittest tests.test_systura_viewer_browser_app
+  tests.test_systura_viewer_browser_keyboard` — 2 passed in 4.381 seconds after the
+  sandbox trials. No mocks or Clojure changes; both requested skills were read.
+  Full offline checklist items remain open. Earlier access blocker text is historical;
+  this pass does not establish that isolated execution requires human intervention.

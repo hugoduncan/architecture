@@ -143,7 +143,8 @@ node after reconnection; reconnection alone retains the error. Spoken announceme
 refresh loading and stale-list text in polite, atomic accessibility statuses,
 with old detail absent until the real read completes. This does not verify speech. Usage
 documentation is available in [viewer/README.md](../../../viewer/README.md).
-Project decisions 1–8 are recorded as VIEW-D4–D11; their Addresses links remain
+Project decisions 1–8 are recorded as VIEW-D4–D10 and VIEW-D12;
+VIEW-D12 replaces retired VIEW-D11. Their Addresses links remain
 unassessed. Working catalog validation and relationship-index checks pass after
 the final decision addition. Model navigation and project/task orientation now describe the implemented read-only
 prototype and the remaining acceptance limits.

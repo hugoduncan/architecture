@@ -105,7 +105,7 @@ execution supplies evidence. Commit each completed implementation slice independ
   record whether a live port-80 check was possible. Do not require elevated startup.
 - Separate reads can disagree; do not merge observations or promise atomic refresh.
   Timeout/shutdown tests must prove that children do not remain running.
-- VIEW-D4–D11 now record all eight project choices; navigation reflects those choices.
+- VIEW-D4–D10 and VIEW-D12 now record all eight project choices; navigation reflects those choices.
   Token lifecycle and publication expected-value binding remain deferred, not blockers.
 - No blocking design ambiguity was found. Paths, API routes, default port, timeout,
   and numeric transport above are implementation choices within the stable design.
@@ -153,7 +153,8 @@ node after reconnection; reconnection alone retains the error. Spoken announceme
 refresh loading and stale-list text in polite, atomic accessibility statuses,
 with old detail absent until the real read completes. This does not verify speech. Usage
 documentation is available in [viewer/README.md](../../../viewer/README.md).
-Project decisions 1–8 are recorded as VIEW-D4–D11; their Addresses links remain
+Project decisions 1–8 are recorded as VIEW-D4–D10 and VIEW-D12;
+VIEW-D12 replaces retired VIEW-D11. Their Addresses links remain
 unassessed. Working catalog validation and relationship-index checks pass after
 the final decision addition. Model navigation and project/task orientation now describe the implemented read-only
 prototype and the remaining acceptance limits.
@@ -166,3 +167,14 @@ screen-reader testing is excluded by the user's scope decision; desktop automati
 permission and operator speech results are not prerequisites for this task.
 Full offline verification still requires an approved isolated environment; existing
 page-level network evidence is not a substitute. No full VIEW-R11 satisfaction is claimed.
+
+## Next offline verification slice
+
+Try process-scoped OS network isolation before requesting a host network change.
+The local macOS sandbox can start a process; loopback needs explicit bind/inbound
+permissions. A loopback-only trial reached the browser harness but timed out.
+Diagnose browser startup and sandbox requirements, and prove external connections
+are denied with a negative control before claiming isolation. A running local
+Podman machine is another possible route; browser/runtime compatibility still needs
+verification. Neither route has established full offline acceptance. Do not change
+host networking or treat a runtime timeout as a human blocker.

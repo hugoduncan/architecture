@@ -105,5 +105,10 @@ No item below is complete from document review alone.
 
 - [x] Document remaining acceptance procedures and verify desktop access limits; see
   [acceptance.md](acceptance.md). System Events access is not authorized (-1743).
-- [ ] Obtain an approved full-offline test session; record evidence before completing
+- [ ] Establish a process-isolated offline session without changing host networking,
+  or obtain an approved full-offline test session; record evidence before completing
   the offline acceptance item above. No spoken screen-reader results are required.
+
+- [ ] Refine and verify local OS process isolation for offline acceptance. Initial
+  macOS sandbox trials did not complete the browser check; do not count them as
+  offline evidence. See implementation.md for tested limits.
