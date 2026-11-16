@@ -1829,3 +1829,13 @@ remain unassessed and no satisfaction or new runtime test evidence is claimed.
 ## 2026-11-16 — Code-shaper re-review
 
 - Added 1 step to be addressed.
+
+## 2026-11-16 — Transport lifecycle review follow-up
+
+- Addressed 1 review step. Terminal process/pipe events and write failures now
+  reject and clear pending commands; later commands fail immediately. Browser
+  cleanup has bounded graceful and forced waits and preserves scenario errors.
+- Verification: 11 Node tests passed, including real-process exit, closed-pipe,
+  write-failure, and failed-shutdown checks. Keyboard, hostile-content, and
+  repository Chromium scenarios passed; repository files, Git index, and HEAD
+  were unchanged. No new OS-isolated acceptance is claimed. No blockers.

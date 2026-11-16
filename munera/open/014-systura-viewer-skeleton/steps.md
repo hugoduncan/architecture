@@ -245,7 +245,7 @@ hostile-content external-request safety checks above.
 
 ## Code-shaper re-review follow-up — 2026-11-16
 
-- [ ] Give `viewer/tests/devtools-pipe.mjs` an explicit closed/failed state.
+- [x] Give `viewer/tests/devtools-pipe.mjs` an explicit closed/failed state.
   It handles response messages only: child exit, pipe closure, and write failures
   do not reject pending commands or prevent new ones. A review check with a real
   child that exited before replying left `Target.createTarget` unresolved and in

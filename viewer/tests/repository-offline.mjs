@@ -1,8 +1,7 @@
 // Repository read smoke check with page-level network capture and external request blocking.
-import {devtoolsPipe} from './devtools-pipe.mjs';
+import {devtoolsPipe, closeBrowser} from './devtools-pipe.mjs';
 import {spawn} from 'node:child_process';
 import assert from 'node:assert/strict';
-import {once} from 'node:events';
 
 const [browser, profile, url] = process.argv.slice(2);
 const chrome = spawn(browser, ['--headless', '--no-first-run',
@@ -26,6 +25,7 @@ const {command, pendingMethods} = devtoolsPipe(chrome, message => {
   if (message.method === 'Fetch.requestPaused') onPaused?.(message.params);
 });
 const timeout = setTimeout(() => { console.error(`Repository check timed out at ${stage}; pending: ${pendingMethods().join(', ')}`); chrome.kill(); process.exitCode = 1; }, 20000);
+let scenarioError;
 try {
   markStage('create target');
   const {targetId} = await command('Target.createTarget', {url: 'about:blank'});
@@ -82,10 +82,10 @@ try {
   assert(requests.some(value => new URL(value).pathname === '/api/node'));
   assert(requests.every(value => new URL(value).origin === new URL(url).origin), JSON.stringify(requests));
   console.log(JSON.stringify({result: 'PASS', endpoint, requests}, null, 2));
+} catch (error) {
+  scenarioError = error;
+  throw error;
 } finally {
-  clearTimeout(timeout);
-  // Graceful close flushes the browser-wide NetLog, including background requests.
-  const exited = once(chrome, 'exit');
-  await command('Browser.close');
-  await exited;
+  try { await closeBrowser(chrome, command, scenarioError); }
+  finally { clearTimeout(timeout); }
 }

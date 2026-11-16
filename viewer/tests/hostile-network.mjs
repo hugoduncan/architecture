@@ -1,8 +1,7 @@
 // Page-level hostile-content request evidence retained across iframe reloads.
-import {devtoolsPipe} from './devtools-pipe.mjs';
+import {devtoolsPipe, closeBrowser} from './devtools-pipe.mjs';
 import {spawn} from 'node:child_process';
 import assert from 'node:assert/strict';
-import {once} from 'node:events';
 
 const [browser, profile, url] = process.argv.slice(2);
 const chrome = spawn(browser, ['--headless', '--no-first-run',
@@ -22,6 +21,7 @@ const timeout = setTimeout(() => {
   chrome.kill();
   process.exitCode = 1;
 }, 20000);
+let scenarioError;
 try {
   const {targetId} = await command('Target.createTarget', {url: 'about:blank'});
   const {sessionId} = await command('Target.attachToTarget', {targetId, flatten: true});
@@ -52,9 +52,10 @@ try {
   assert(requests.every(value => new URL(value).origin === new URL(url).origin),
     `Unexpected page request (including failed attempts): ${JSON.stringify(requests)}`);
   console.log('PASS: full-scenario page requests');
+} catch (error) {
+  scenarioError = error;
+  throw error;
 } finally {
-  clearTimeout(timeout);
-  const exited = once(chrome, 'exit');
-  await command('Browser.close');
-  await exited;
+  try { await closeBrowser(chrome, command, scenarioError); }
+  finally { clearTimeout(timeout); }
 }
