@@ -230,3 +230,21 @@
 - Next: foreground launcher and process-level shutdown/port-conflict tests. The
   complete service checklist remains open. No design-scope change or blocker;
   no Clojure code changed. Unrelated working-tree edits were preserved.
+
+
+## 2026-11-16 — Slice 2d: foreground launcher
+
+- Added direct `python3 scripts/systura_viewer.py --root PATH [--port PORT]`
+  startup without installation. The launcher owns adapter cleanup and listener
+  closure; it does not call blocking server shutdown from the serving thread.
+- Real-process tests cover required arguments, invalid roots/ports, rejected host
+  override, occupied ports, canonical symlink roots, printed URL, asset delivery,
+  and idle Ctrl-C exit with a closed listener and unchanged repository/HEAD.
+- Verification: `python3 -m unittest tests.test_systura_viewer_launcher
+  tests.test_systura_viewer_http tests.test_systura_viewer_http_policy
+  tests.test_systura_viewer_process tests.test_systura_viewer_contract
+  tests.test_systura_operation_lock` — 38 passed. No mocks or dependencies added.
+- Next: prove Ctrl-C cleanup during an active HTTP read at the service boundary;
+  adapter cleanup tests and idle launcher exit do not establish that acceptance.
+  Complete remaining service matrix checks before browser work. No scope change,
+  blocker, or Clojure changes. Unrelated working-tree changes were preserved.

@@ -23,7 +23,7 @@ No item below is complete from document review alone.
 - [x] Wire header admission into the HTTP handler before CLI dispatch; verify rejection status, response headers, and no-child behavior through live requests.
 
 - [x] Add packaged assets to the live handler; an explicit allowlist serves the static shell and CSS with Host-only admission. Live tests verify initial navigation, rejected paths/methods, and no CLI child.
-- [ ] Add the foreground launcher with required canonical `--root`, optional `--port`, 127.0.0.1 binding, printed actual URL, and clear configuration/port-conflict errors.
+- [x] Add the foreground launcher with required canonical `--root`, optional `--port`, 127.0.0.1 binding, printed actual URL, and clear configuration/port-conflict errors.
 - [ ] Add fixed packaged-asset delivery and graph/node GET routes; reject arbitrary paths, unknown/duplicate parameters, browser-supplied roots/commands, and unsupported methods/routes.
 - [ ] Implement the complete HTTP admission policy, including duplicate-header detection, actual-port Host comparison, optional matching Origin, required same-origin fetch metadata, no CORS, and API no-store responses.
 - [ ] Add direct HTTP tests for every policy-matrix row and header variant; assert 403, no model data, and no started CLI child on rejected API requests.
