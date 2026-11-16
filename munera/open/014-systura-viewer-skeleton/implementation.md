@@ -678,3 +678,20 @@
   modules — 4 passed; `node --test viewer/tests/*.test.mjs` — 3 passed. No mocks or
   Clojure changes. Offline inspection and decision/orientation handoff also remain.
   No scope change or blocker. Unrelated working-tree edits were preserved.
+
+
+## 2026-11-16 — Slice 5h: keyboard exploration
+
+- Added a real Chromium keyboard check using its DevTools pipe and Node built-ins;
+  no new dependencies, mocks, DOM clicks, or production changes. Tab/Enter and text
+  input cover search, selection, traversal, Back, refresh, and clear-search. Checks
+  verify keyboard-visible focus and focus return to search. Fixture files, Git index
+  entries, and HEAD remain unchanged.
+- Verification: `python3 -m unittest tests.test_systura_viewer_browser_keyboard
+  tests.test_systura_viewer_browser_layout tests.test_systura_viewer_browser_app`
+  — 3 passed; `node --test viewer/tests/*.test.mjs` — 3 passed. Chrome
+  157.0.8103.51, Python 3.14.6, macOS 27.0.1 (26A434).
+- Next: this is automated keyboard evidence, not spoken screen-reader evidence.
+  Loading/error accessibility, offline network inspection, and decision/orientation
+  handoff remain open. No design change, Clojure change, or blocker. Existing
+  unrelated working-tree edits were preserved.

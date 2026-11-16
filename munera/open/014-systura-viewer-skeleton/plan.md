@@ -134,7 +134,9 @@ or offline network inspection of this repository. A real Chromium check at
 expanded provenance, traversal, and Back without horizontal page overflow.
 Search counts and no-match status now use a persistent live region; real Chromium
 DOM checks verify that search updates do not detach it. This does not establish
-screen-reader announcements. Keyboard and screen-reader acceptance remain separate. Usage
+screen-reader announcements. Real Chromium keyboard input now verifies search, selection, relationship traversal,
+Back, refresh, clear-search focus return, and visible focus without DOM clicks.
+Screen-reader announcements and loading/error accessibility acceptance remain open. Usage
 documentation is available in [viewer/README.md](../../../viewer/README.md).
 Project-decision reconciliation and orientation updates remain.
 Port-80 rules have parsed-header coverage only. No full viewer conformance is claimed.
