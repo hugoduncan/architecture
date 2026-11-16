@@ -1632,3 +1632,15 @@ remain unassessed and no satisfaction or new runtime test evidence is claimed.
   suffice for this source-only slice; no mocks or new tests. Requested skills
   read; no Clojure, runtime, dependency, scope, or host-network changes. No human
   blocker established.
+
+
+## 2026-11-16 — Stub resolver consumption boundary
+
+- Snapshot ConfigureStubHostResolver changes DNS overrides and a Happy Eyeballs
+  boolean, not probe state. The reachability function does not consult that boolean.
+  Next: inspect downstream consumers before a trial; no new capture or acceptance
+  claim. Offline items remain open; no human blocker established.
+- Verification: netlog, browser-app, and browser-keyboard unittest modules — 18
+  passed; Node presentation tests — 3 passed. Existing state/real-process tests
+  suffice for this source-only slice; no mocks or new tests. Requested skills
+  read; no Clojure, runtime, dependency, scope, or host-network changes.

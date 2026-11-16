@@ -275,5 +275,7 @@ No item below is complete from document review alone.
   classification is not probe suppression; no speculative flag retained.
 - [x] Inspect browser/embedder resolver configuration consumers for supported probe
   controls before another isolated capture: no direct disable input on traced calls.
-- [ ] Trace ConfigureStubHostResolver consumption, including Happy Eyeballs, before
-  selecting another supported configuration trial.
+- [x] Trace ConfigureStubHostResolver consumption, including Happy Eyeballs: the
+  setter does not alter probe state and the probe does not consult the boolean.
+- [ ] Inspect downstream Happy Eyeballs consumers for request-routing effects
+  before selecting another supported configuration trial.

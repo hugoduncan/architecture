@@ -684,3 +684,20 @@ This bounded trace does not establish that all browser features are exhausted.
 Next inspect ConfigureStubHostResolver consumption, especially Happy Eyeballs,
 before deciding whether a configuration trial is justified. No new capture,
 host setting, or offline acceptance claim follows.
+
+
+## Stub resolver consumption boundary (2026-11-16)
+
+Inspected `services/network/network_service.cc` and
+`net/dns/host_resolver_manager.cc` at snapshot commit
+`122d07be4a4546c1d26c8071680f50b914c814d9`. ConfigureStubHostResolver
+sets insecure DNS mode, DNS configuration overrides, and the Happy Eyeballs V3
+boolean. A change to that boolean closes existing network-context connections.
+Its manager setter only assigns the boolean; it does not change reachability
+options or seed probe state. StartIPv6ReachabilityCheck does not consult it.
+
+Thus this configuration call supplies no direct probe bypass. This bounded trace
+does not establish every downstream use of Happy Eyeballs or justify a suppression
+trial. Next inspect its downstream consumers to determine whether request routing
+can avoid the already traced probe paths. No new isolated capture, host change,
+or offline acceptance claim follows.

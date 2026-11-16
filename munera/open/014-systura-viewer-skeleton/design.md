@@ -388,5 +388,7 @@ acceptance claim; offline items remain open.
 
 Browser/embedder resolver configuration inspection found DNS-mode and Happy
 Eyeballs inputs, but no direct probe-disable input on the traced calls. See
-[acceptance.md](acceptance.md). Next trace their network-service consumption;
-no new capture or acceptance claim. Offline acceptance remains open.
+[acceptance.md](acceptance.md). Network-service consumption sets DNS overrides and the Happy Eyeballs boolean;
+its setter does not change probe state, and the probe does not consult it. Next
+inspect downstream Happy Eyeballs consumers before a configuration trial. No new
+capture or acceptance claim; offline acceptance remains open.
