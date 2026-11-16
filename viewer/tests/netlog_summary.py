@@ -31,6 +31,37 @@ def summarize(capture):
     return [job for attempts in jobs.values() for job in attempts]
 
 
+def summarize_connections(capture):
+    """Expose network-event evidence, not a verdict about wire traffic.
+
+    Keep phases and source identities for manual correlation. Only selected
+    endpoint/error fields are emitted; resolver results can come from a cache.
+    """
+    names = {value: name for name, value in
+             capture['constants']['logEventTypes'].items()}
+    phases = {value: name for name, value in
+              capture['constants']['logEventPhase'].items()}
+    fields = ('host', 'hostname', 'address', 'address_list', 'ip_endpoint',
+              'remote_address', 'net_error', 'is_speculative')
+    rows = []
+    for event in capture['events']:
+        name = names.get(event['type'], '')
+        if not any(token in name for token in
+                   ('CONNECT', 'RESOLVER', 'DNS', 'QUIC')):
+            continue
+        params = event.get('params', {})
+        rows.append({
+            'event': name,
+            'phase': phases.get(event['phase'], str(event['phase'])),
+            'source': event['source'],
+            'evidence': {key: params[key] for key in fields if key in params},
+        })
+    return rows
+
+
 if __name__ == '__main__':
     with open(sys.argv[1], encoding='utf-8') as stream:
-        print(json.dumps(summarize(json.load(stream)), indent=2))
+        capture = json.load(stream)
+        print(json.dumps({'request_jobs': summarize(capture),
+                          'network_events': summarize_connections(capture)},
+                         indent=2))

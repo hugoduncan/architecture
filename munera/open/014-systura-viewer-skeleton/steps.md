@@ -145,5 +145,7 @@ No item below is complete from document review alone.
   combined prefixed/unprefixed AIM flags yield 13 local jobs and no external jobs.
 - [x] Repeat the isolated AIM-suppression capture and review browser-wide capture
   limits: URL jobs are local, but external DNS/QUIC and denied UDP attempts remain.
-- [ ] Extend acceptance inspection beyond URL request jobs to connection/resolver
-  events, then test suppression of speculative QUIC/DNS activity.
+- [x] Extend acceptance inspection beyond URL request jobs to connection/resolver
+  events; retain source identities, phases, endpoints, and errors without inferring
+  wire traffic from resolver results. State-based tests and prior-capture inspection pass.
+- [ ] Test suppression of speculative QUIC/DNS activity and repeat isolated capture.

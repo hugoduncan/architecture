@@ -266,3 +266,17 @@ traffic or its absence. It is not an all-process packet capture.
 Next: extend acceptance inspection to connection and resolver events, then test
 suppression of speculative QUIC/DNS activity. Keep full offline acceptance open;
 no production settings, host networking, or acceptance scope changed.
+
+
+## Connection and resolver summary
+
+The NetLog command now emits `request_jobs` and `network_events`. The latter
+includes CONNECT, RESOLVER, DNS, and QUIC events with source identities, phases,
+and selected endpoint/error fields. It omits headers, query fields, and resolver
+aliases. Endpoint names can still be sensitive; keep output outside Git. Events
+without endpoint fields remain visible for source-based inspection. This is not
+a complete packet capture, and resolver results do not prove fresh DNS traffic.
+
+Applied this report to the retained `aim-repeat-final.json` capture; it exposes
+the previously identified connection/resolver evidence. No new isolated browser
+run is claimed. Next: test speculative QUIC/DNS suppression and capture again.

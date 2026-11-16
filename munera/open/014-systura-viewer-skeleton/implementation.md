@@ -1182,3 +1182,16 @@ remain unassessed and no satisfaction or new runtime test evidence is claimed.
 - Verification: netlog, browser-app, and browser-keyboard tests — 3 passed; Node
   presentation tests — 3 passed. No mocks, runtime changes, dependencies, or Clojure
   changes. Requested skills read. No scope change or human blocker.
+
+
+## 2026-11-16 — Connection and resolver reporting
+
+- Extended the acceptance-only NetLog CLI output to an object with `request_jobs`
+  and `network_events`. Source identities, phases, selected endpoints, and errors
+  support inspection beyond URL jobs; no wire-traffic or resolver-success inference.
+- Applied it to the retained isolated capture. Next: test speculative QUIC/DNS
+  suppression and repeat capture. Offline acceptance stays open; no new isolation
+  result, scope change, runtime dependency, or human blocker.
+- Verification: netlog, browser-app, and browser-keyboard unittest modules — 4
+  passed; Node presentation tests — 3 passed. State-based tests use event data,
+  not mocks. Requested skills read; no Clojure changes.

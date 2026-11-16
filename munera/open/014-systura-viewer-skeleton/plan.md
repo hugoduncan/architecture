@@ -211,8 +211,9 @@ and HEAD. Raw NetLog remains outside Git at
 Review beyond URL_REQUEST_START_JOB finds external DNS transactions and QUIC pool
 jobs for Google, plus non-loopback UDP connection attempts. SOCKET_CONNECT events
 for these attempts report -10 (ERR_ACCESS_DENIED). Thus zero external URL jobs does
-not establish zero external network attempts. The existing summary deliberately
-covers request jobs only; do not use it alone for local-only acceptance. NetLog
+not establish zero external network attempts. The summary now includes connection and resolver events with source identities,
+phases, endpoints, and errors. It does not infer wire traffic from resolver results
+or establish local-only acceptance. NetLog
 also reports system resolver results, which do not establish fresh external DNS
 traffic or its absence. It is not an all-process packet capture.
 
