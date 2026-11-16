@@ -46,7 +46,7 @@ No item below is complete from document review alone.
 - [x] Add browser checks for search, clear-search, counts, selection, traversal, Back, provenance, and exact large-number display.
 - [x] Test hostile text in titles, definitions, and diagnostics; verify literal display without scripts, active authored links, or external requests.
   - [x] Verify hostile titles and definitions through real CLI/service/Chromium reads; assert literal HTML/Markdown, no authored active elements, same-origin application resource entries, and repository preservation.
-  - [x] Add integrated hostile diagnostic coverage through a real malformed-pin CLI error; retain separate full network acceptance.
+  - [x] Add integrated hostile diagnostic coverage through a real malformed-pin CLI error; retain the separate bounded offline-operation check.
 
 ## Slice 4 — Refresh and failures
 
@@ -84,12 +84,18 @@ No item below is complete from document review alone.
   - [x] Verify keyboard-only search, selection, traversal, Back, refresh, clear-search focus return, and visible focus through real Chromium input. Speech testing is outside task scope; loading/error accessibility-tree checks pass.
   - [x] Add a persistent live region for search counts/no-match results; verify updates without detaching the region in real Chromium. This is DOM evidence, not screen-reader acceptance.
   - [x] Verify 320 CSS pixel layout in real Chromium with long identities/titles/definitions, exact revisions, expanded provenance, traversal, and Back; no horizontal page overflow or clipped controls. Keyboard checks pass separately; speech testing is outside task scope.
-- [ ] Inspect this repository offline through the viewer and capture network activity; verify only local requests during normal operation.
-  - [x] Inspect this repository with non-service page requests blocked in Chromium; capture 13 local requests during selection, traversal, Back, and refresh. Page capture does not cover browser background traffic or establish OS-level network isolation.
+- [ ] Review the recorded OS-isolated repository run against the bounded offline
+  criterion in design.md: selection, definition inspection, traversal, Back, refresh,
+  packaged assets/local CLI reads, and repository preservation with external
+  networking unavailable. Record the evidence used and any specific gap.
+  - Existing evidence: the loopback-only macOS sandbox run passed exploration and
+    preservation; IPv4/IPv6 external controls returned EPERM. See acceptance.md.
+    Browser background attempts are outside scope; no new capture is required
+    merely to suppress them.
 - [x] Compare model files, Systura indexes, Git index, and HEAD before/after read/safety sessions, excluding deliberate fixture edits; allow only the documented Git-metadata lock creation.
   - Repository acceptance passes in both the main and a disposable linked worktree; Git resolves the correct index path. Earlier real HTTP safety tests cover rejected requests and fixture preservation.
 - [x] Run viewer tests and `python3 -m unittest discover -s tests -p 'test_systura*.py'`; record commands, totals, failures, and unresolved checks.
-  - 2026-11-16: 315 Python tests and 3 Node tests passed. Browser HTTP, accessibility, and offline acceptance remain separate unchecked items.
+  - 2026-11-16: 315 Python tests and 3 Node tests passed. This regression result is separate from browser and offline acceptance evidence.
 - [x] Write usage documentation for startup/stop, prerequisites, two-operation CLI compatibility, numeric transport, prototype limits, errors/retry, and measured test evidence. See `viewer/README.md`; launcher, HTTP, and contract verification passed (17 tests).
 - [x] Reconcile all eight project decisions with implementation under their completion rules; discover existing Systura records before allocation and record each resulting ID/path without invented approval or pins.
   - [x] Reconcile decision 1 as VIEW-D4 after index/history discovery; retain unassessed Addresses links.
@@ -103,188 +109,10 @@ No item below is complete from document review alone.
 - [x] Validate/rebuild affected Systura indexes under protocol rules after the decision handoff; keep this authoring evidence separate from viewer read-only preservation evidence.
 - [x] Update current project/task orientation for the implemented feature and document deferred work and incomplete acceptance without claiming full viewer conformance.
 
-- [x] Document remaining acceptance procedures and verify desktop access limits; see
-  [acceptance.md](acceptance.md). System Events access is not authorized (-1743).
-- [x] Establish a process-isolated offline session without changing host networking,
-  or obtain an approved full-offline test session; record evidence before completing
-  the offline acceptance item above. No spoken screen-reader results are required.
+## Excluded acceptance work
 
-- [x] Refine and verify local OS process isolation: the repository browser check
-  passes under the outer macOS sandbox; IPv4/IPv6 external probes return EPERM.
-  See acceptance.md for the inner-browser-sandbox exception and capture limits.
-- [ ] Complete final offline evidence review, including background-traffic capture
-  limits; do not equate page capture with all-process network inspection.
-
-- [x] Add opt-in browser-wide NetLog and graceful browser exit; verify complete JSON
-  after isolated repository exploration and unchanged repository/index/HEAD.
-- [x] Correlate external background request attempts with NetLog outcomes and review
-  the local-only acceptance claim. Page requests alone remain insufficient.
-
-- [x] Test background-service suppression in the isolated browser and repeat NetLog
-  review; denied external attempts do not meet literal local-only acceptance.
-
-- [x] Investigate the five remaining browser-service attempts and repeat isolated
-  capture with targeted suppression; three denied attempts remain, so acceptance
-  is still open.
-- [x] Investigate the remaining account-list and async requests and repeat isolated
-  capture: account-list attempts are absent; two denied async attempts remain.
-- [x] Investigate the remaining async trigger and repeat isolated capture: binary
-  strings associate it with AIM eligibility; two feature-name trials still yield
-  two denied external attempts. Ineffective flags were not retained.
-- [x] Inspect the AIM eligibility feature gate and repeat isolated capture; startup/
-  identity-change gate candidates still yield two denied external attempts.
-- [x] Evaluate a current unbranded Chromium build and repeat isolated capture: snapshot
-  1745788 (160.0.8167.0) timed out with both wrappers; no acceptance claimed.
-- [x] Add command-stage/error reporting and repeat isolated unbranded exploration
-  and browser-wide capture. The run passes; the earlier timeout did not recur.
-- [x] Repeat unbranded capture with suppression flags and investigate timeout
-  reproducibility: two runs pass without timeout; each has two denied external
-  attempts. The original timeout cause remains unknown.
-- [x] Inspect snapshot-specific AIM feature configuration and test whether the
-  remaining external attempts can be suppressed without redirecting requests:
-  combined prefixed/unprefixed AIM flags yield 13 local jobs and no external jobs.
-- [x] Repeat the isolated AIM-suppression capture and review browser-wide capture
-  limits: URL jobs are local, but external DNS/QUIC and denied UDP attempts remain.
-- [x] Extend acceptance inspection beyond URL request jobs to connection/resolver
-  events; retain source identities, phases, endpoints, and errors without inferring
-  wire traffic from resolver results. State-based tests and prior-capture inspection pass.
-- [x] Test suppression of speculative QUIC/DNS activity and repeat isolated capture:
-  exploration/preservation pass, but denied external TCP and IPv6 UDP attempts remain.
-- [ ] Trace remaining preconnect sources and resolver IPv6 probes to configuration
-  gates; repeat isolated capture without changing normal viewer behavior.
-
-- [x] Expose HTTP-stream preconnect markers, dependency links, and resolver probe
-  cache/results in the acceptance report; verify with state-based tests and the
-  retained capture. Browser-level trigger/gate identification remains open.
-
-- [x] Test the additional `--disable-preconnect` switch in isolated snapshot
-  1745788: exploration/preservation pass, but external preconnects and IPv6 probes
-  remain. Do not retain the ineffective switch.
-- [x] Trace `net.ipv6_reachability_override_enabled` registration and consumer
-  before testing a disposable-profile setting; the binary string is not evidence
-  of supported behavior. Keep the browser preconnect caller investigation open.
-
-  - Upstream pinned source shows managed-only preference use and AAAA filtering,
-    not probe suppression. No ordinary profile-setting trial is justified.
-- [x] Identify the snapshot-matched resolver probe call gate; retain the separate
-  browser preconnect caller investigation. Do not infer probe suppression from
-  the IPv6 override name.
-
-  - Official REVISIONS metadata identifies the exact source commit. LOCAL_ONLY
-    still probes; network-handle, WiFi-option, and cache branches are confirmed.
-- [x] Trace snapshot-matched resolver-option construction: the network service
-  retains the true default and exposes no setting on this construction path.
-- [ ] Trace the browser preconnect caller and assess supported ways to avoid
-  remaining probes before another capture; do not infer a global absence of
-  configuration from the bounded resolver-option trace.
-
-- [x] Trace the LoadingPredictor user-setting gate in snapshot-matched source;
-  distinguish a supported profile preference from proof of the observed caller.
-- [x] Test disabled network prediction in the disposable acceptance profile and
-  repeat isolated capture: 13 local URL jobs, no preconnect markers, and two denied
-  external IPv6 UDP probes. Exploration and preservation pass.
-- [x] Repeat the disabled-prediction capture: exploration/preservation pass again;
-  13 local URL jobs, no true preconnect markers, and two denied IPv6 UDP probes.
-- [ ] Assess supported avoidance of the remaining resolver probes; absent
-  preconnect markers do not establish all-process local-only traffic.
-
-- [x] Trace the snapshot probe operation and NAT64 ordering: the initial IPv6
-  probe uses ConnectAsync before local resolution; the later NAT64 gate cannot
-  suppress it. No packet-transmission or acceptance claim follows.
-- [x] Trace the snapshot datagram socket implementation and distinguish route
-  checks from packet transmission; retain the literal local-only acceptance rule.
-
-  - macOS ConnectAsync reaches OS connect without a datagram-send call; this is
-    not wire-capture evidence or a supported suppression gate.
-
-- [x] Retain socket send/receive event counts and source identities in the offline
-  report without payloads; test event-data outputs and inspect the retained capture.
-- [x] Correlate transfer events with connection sources before drawing traffic
-  conclusions; absence of a send event is not all-process wire evidence.
-
-- [x] Remove unused request initiators from the acceptance report; verify that
-  initiator paths/query values cannot leak into request-job summaries.
-
-- [x] Preserve matched request-job outcomes when a capture contains unmatched
-  end events; verify a denied attempt cannot be overwritten as completed.
-
-- [x] Retain source type with request-job source ID; verify interleaved equal IDs
-  of different types preserve distinct outcomes in the acceptance report.
-
-- [x] Limit connection-report source and dependency metadata to type and ID;
-  verify extra metadata is excluded with a state-based regression.
-
-- [x] Retain explicit request ports in acceptance summaries; test distinct
-  loopback ports, IPv6, omitted ports, and exclusion of URL credentials.
-
-- [x] Inspect snapshot host-mapping forwarding before a resolver-rule trial:
-  usable loopback mappings still reach the resolver; early failure is not a
-  working exploration route. No new capture or acceptance claim.
-
-- [x] Preserve original connection/transfer event times for offline evidence ordering;
-  test exact large values and missing timestamps without inferring causality.
-
-- [x] Retain exact request-job begin/end times for comparison with connection
-  evidence; verify missing times and unmatched repeated ends without mocks.
-
-- [x] Make the disposable disabled-prediction profile and browser binary selection
-  reproducible from checked-in acceptance tooling; verify isolated exploration,
-  preservation, and NetLog outcomes without temporary wrapper scripts.
-
-- [x] Check snapshot-matched Apple network-handle support before considering the
-  resolver's non-default-network bypass: the Apple notifier inherits false
-  support. Do not invent a target-network handle as a suppression setting.
-
-- [x] Check the snapshot service-endpoint resolver entry path: both request APIs
-  run reachability before local/cache resolution. Do not propose an API or
-  host-cache switch as a bypass on this evidence; offline acceptance stays open.
-
-- [x] Expose total capture event count and unknown event-type counts; verify empty
-  captures and repeated unknown types with state-based tests without payload output.
-
-- [x] Include observed known event names/counts in capture coverage so reviewers
-  can inspect events omitted by the network filter; test without payload output.
-
-
-- [x] Review the retained capture's known-event inventory beyond the connection
-  filter: all 13 proxy results are DIRECT; both socket-open sources correlate
-  with known denied IPv6 probes. Do not infer complete capture or acceptance.
-
-- [x] Check snapshot reachability-cache initialization and lifetime before a
-  cache-warming trial: initial probe and fixed 1,000 ms expiry prevent a complete
-  startup bypass. Do not seed through test-only APIs or omit startup capture.
-
-
-- [x] Inspect snapshot custom-DNS resolver construction: the standalone branch
-  retains default reachability options; its cache switch does not seed probe state.
-  Do not infer a supported probe bypass or new offline evidence from DNS overrides.
-
-- [x] Handle captures without a URL request-job event type; verify empty request
-  summaries retain separate connection/coverage evidence without acceptance claims.
-
-- [x] Preserve request jobs with omitted URL parameters as unknown-authority
-  evidence; verify matched errors remain visible without classifying them as local.
-
-- [x] Preserve jobs with malformed URL ports or IPv6 authorities as unknown
-  authority; verify matched errors and exclusion of private parser text with
-  state-based tests. Offline acceptance remains unchecked.
-
-
-- [x] Inspect snapshot public network-service switches and construction for a
-  reachability-disable control: none appears in this bounded surface. Address-space
-  classification is not probe suppression; no speculative flag retained.
-- [x] Inspect browser/embedder resolver configuration consumers for supported probe
-  controls before another isolated capture: no direct disable input on traced calls.
-- [x] Trace ConfigureStubHostResolver consumption, including Happy Eyeballs: the
-  setter does not alter probe state and the probe does not consult the boolean.
-- [x] Inspect downstream Happy Eyeballs consumers for request-routing effects:
-  both selected resolver APIs retain the reachability check; no trial justified
-  by this routing choice alone.
-- [ ] Assess remaining supported probe gates or an alternative isolated browser
-  environment; retain the local-only acceptance rule.
-
-- [x] Check disposable Linux network-none feasibility without host mounts: real
-  loopback TCP passes and external IPv4/IPv6 fail with ENETUNREACH. Bundled
-  Chromium 116 is too old for the current-browser acceptance baseline.
-- [ ] Prepare a current compatible Linux Chromium in a disposable environment;
-  then repeat isolated repository exploration and browser-wide startup capture.
+Browser-wide local-only traffic verification, background-service/probe suppression,
+Chromium source tracing, and alternative-environment work solely for suppressing
+browser attempts are removed from this task. They are not passed checks. Prior
+investigation evidence remains in implementation.md and Git history. Keep the
+hostile-content external-request safety checks above.

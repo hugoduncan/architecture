@@ -1670,3 +1670,30 @@ remain unassessed and no satisfaction or new runtime test evidence is claimed.
 - Verification: netlog, browser-app, and browser-keyboard unittest modules — 18
   passed; Node presentation tests — 3 passed. Real process/socket checks use no
   mocks; no new tests needed for this environment-feasibility slice.
+
+
+## 2026-11-16 — User-directed prototype acceptance boundary
+
+- Replaced browser-wide local-only traffic acceptance with functional offline
+  operation using packaged assets and local CLI reads. Repository preservation
+  and hostile-content safety remain required.
+- Removed background-request/probe suppression and related source/environment
+  investigations from the active checklist. Earlier next-action notes for that
+  investigation are no longer obligations; removed checks are not marked passed.
+- Consolidated design, plan, and acceptance guidance around the bounded criterion.
+  Existing OS-isolated evidence can be reused; its review remains unchecked.
+- Documentation-only change; no new runtime test or acceptance result is claimed.
+
+
+## 2026-11-16 — Current native Linux browser readiness
+
+- Built an acceptance-only arm64 Debian image; Chromium 156 renders a local data
+  URL under network-none. amd64 emulation failed the browser SSE3 check; use native
+  arm64. Versions, image ID, and reproduction are in acceptance.md.
+- Next: repository copy, preservation harness, and full-startup NetLog in this image.
+  No repository capture or offline acceptance claim. No host mounts, runtime,
+  scope, or dependency changes; no human blocker.
+- Verification: netlog, browser-app, and browser-keyboard unittest modules — 18
+  passed; Node presentation tests — 3 passed. Real browser smoke uses no mocks.
+  Both requested skills read; no Clojure changes or new tests needed for this
+  environment-preparation slice.
