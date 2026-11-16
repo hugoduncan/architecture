@@ -172,7 +172,7 @@ The isolated repository check now flushes Chromium NetLog as well as capturing
 page requests. Exploration and preservation pass, but browser background services
 attempt external requests. Correlation now shows 10 external attempts ending in ERR_ACCESS_DENIED and 13
 local job starts without job errors. Offline operation passes, but literal local-only
-request acceptance remains open. Targeted background-service suppression reduced external attempts from five to
-three, all denied: two account-list requests and one Google async request. Time
-and key-service requests are absent in this capture. Next: inspect account-list
-and async triggers; see acceptance.md. No scope change is inferred.
+request acceptance remains open. The latest combined browser-service trial has two denied Google async requests
+and no account-list requests. All 13 page requests remain local and preservation
+checks pass. This does not meet literal local-only acceptance. Next: investigate
+the remaining async trigger; see acceptance.md. No scope change is inferred.

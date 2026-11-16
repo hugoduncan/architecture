@@ -130,3 +130,18 @@ No query values or raw logs are stored in Git. These are denied attempts, not lo
 requests; full acceptance remains open. Next: inspect account-list and async
 service configuration without redirecting their requests to the viewer or changing
 host network settings. No human decision is required for that investigation.
+
+## Account-list suppression trial (2026-11-16)
+
+The installed Chromium binary exposes `SkipListAccountsWithoutGaiaCookies`. The
+acceptance wrapper now enables it and disables additional zero-suggest and search
+prefetch candidates. This combined trial does not establish individual flag effects.
+The real isolated check passes with 13 local page requests and unchanged working-tree
+bytes, Git index, and HEAD. Browser-wide NetLog contains two external attempts, both
+www.google.com `/async/folae`, ending in ERR_ACCESS_DENIED. Account-list attempts
+are absent in this capture. Raw request metadata remains outside Git.
+
+The extra async attempt shows that attempt counts can vary; this is not proof of
+stable suppression. Next: investigate the async service trigger. No requests were
+redirected, no host network settings changed, and no production defaults changed.
+Literal local-only acceptance remains open.

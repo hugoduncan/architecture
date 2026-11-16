@@ -126,5 +126,7 @@ No item below is complete from document review alone.
 - [x] Investigate the five remaining browser-service attempts and repeat isolated
   capture with targeted suppression; three denied attempts remain, so acceptance
   is still open.
-- [ ] Investigate the remaining account-list and async requests; repeat isolated
-  capture before claiming local-only requests.
+- [x] Investigate the remaining account-list and async requests and repeat isolated
+  capture: account-list attempts are absent; two denied async attempts remain.
+- [ ] Investigate the remaining async trigger and repeat isolated capture; do not
+  claim local-only acceptance while external attempts remain.

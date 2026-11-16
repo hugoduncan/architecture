@@ -1077,3 +1077,16 @@ remain unassessed and no satisfaction or new runtime test evidence is claimed.
   passed; Node presentation tests — 3 passed. Real browser/processes and state
   assertions, no mocks. No dependencies or Clojure changes; requested skills read.
   No scope change or human blocker. Raw capture remains outside Git.
+
+## 2026-11-16 — Account-list suppression trial
+
+- Added the installed binary's SkipListAccountsWithoutGaiaCookies feature and
+  zero-suggest/search-prefetch suppression candidates to the acceptance-only wrapper.
+  Combined isolated capture has no account-list requests but two denied async
+  attempts; individual flag effects and stable suppression are not established.
+- Real repository exploration passes with 13 local page requests and unchanged
+  files/index/HEAD. Next: investigate the remaining `/async/folae` trigger. Literal
+  local-only acceptance stays open; no scope change or human blocker.
+- Verification: netlog, browser-app, and browser-keyboard unittest modules — 3
+  passed; Node presentation tests — 3 passed. No mocks, runtime dependencies, or
+  Clojure changes. Both requested skills were read. Raw NetLog remains outside Git.
