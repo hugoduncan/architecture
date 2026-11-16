@@ -74,7 +74,8 @@ def main(arguments, run, doc, argv=None):
     never human review between invocations. Model reads refuse unfinished journals.
     """
     argv = sys.argv[1:] if argv is None else argv
-    if "-h" in argv or "--help" in argv:
+    options = argv[:argv.index("--")] if "--" in argv else argv
+    if "-h" in options or "--help" in options:
         print(doc)
         return 0
     context = {}

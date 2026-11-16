@@ -7,9 +7,9 @@ No item below is complete from document review alone.
 ## Slice 1 — Public read adapter
 
 - [x] Add temporary Git fixtures for isolated/retired/new nodes, all six relationship kinds, distinct kinds between endpoints, missing reviewable pins, pending content, staged-only changes, and large revisions/pins.
-- [ ] Implement the fixed same-checkout CLI adapter with canonical root, literal validated IDs, argument arrays, operation allowlist, serialized execution, and no private imports or model parsing.
+- [x] Implement the fixed same-checkout CLI adapter with canonical root, literal validated IDs, argument arrays, operation allowlist, serialized execution, and no private imports or model parsing.
 - [x] Implement `systura/1` success/error validation and lossless viewer transport; verify required envelope, node, edge, content, diagnostic, scope, and identity fields against the linked result schemas.
-- [ ] Implement the 30-second child timeout and child termination/reaping; verify no automatic retry and no surviving child after timeout.
+- [x] Implement the 30-second child timeout and child termination/reaping; verify no automatic retry and no surviving child after timeout.
 - [ ] Add real graph/node process tests over the fixtures; assert provenance, incoming/outgoing ownership, committed references, pending states, and exact values above 2^53 through the 100-digit CLI limit.
 - [ ] Add adapter tests for missing CLI, malformed/unsupported output, wrong field types, absent fields, and abnormal process exit; assert distinct errors rather than empty results.
 - [ ] Add real lock-contention and unfinished-journal tests; assert preserved `writer-busy`/`recovery-required` diagnostics with no repair or mutation.

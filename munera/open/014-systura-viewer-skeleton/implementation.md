@@ -99,3 +99,22 @@
   reads, deadlines and child cleanup. Exercise early busy/recovery envelopes there;
   direct CLI contract tests do not establish service lifecycle or browser acceptance.
   No design change or blocker. Existing unrelated working-tree edits were preserved.
+
+
+## 2026-11-16 — Slice 1b: bounded public process reads
+
+- Added viewer-owned process runner and fixed read adapter. Root validation requires
+  the canonical Git top level. Reads serialize; the default deadline is 30 seconds.
+  Timeout kills and reaps the child. Shutdown closes admission before child cleanup.
+- Real option-like ID testing found that the shared CLI intercepted `--help` after
+  `--`. Its early help check now respects option termination. This is needed to read
+  literal IDs; no model rule or output schema changed.
+- Verification: `python3 -m unittest tests.test_systura_viewer_process
+  tests.test_systura_viewer_contract tests.test_systura_operation_lock` — 17 passed.
+  Tests cover literal hostile IDs, exact large revisions, unchanged repository/index/
+  HEAD, invalid requests/roots, missing executable, closed admission, and timeout
+  with an OS check that the child no longer exists. No dependencies added.
+- Next: test active shutdown and serialized reads with deterministic barriers; wire
+  busy/recovery and abnormal-output cases through the adapter. Full CLI regression
+  remains pending. Existing contract fixtures still need full adapter coverage.
+  The service and browser are not implemented. No human decision is required.

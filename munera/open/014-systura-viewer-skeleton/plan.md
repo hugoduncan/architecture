@@ -8,7 +8,8 @@ Implement the read-only prototype defined by [design.md](design.md), including
 in [task decisions](task-decisions.md) and [project decisions](project-decisions.md).
 The existing implementation.md is the execution record; append decisions and test
 results there. The first implementation pass adds the pure read-contract boundary and temporary-Git
-contract tests. Process execution and the HTTP service remain next.
+contract tests. The fixed process adapter and timeout cleanup are now implemented. Adapter failure,
+contention, and active-shutdown coverage remain before the HTTP service.
 
 ### Structure and runtime
 
@@ -114,5 +115,5 @@ available after a failed refresh; the success condition concerns current detail,
 not removal of selection on an unrelated error. Reviewed design.md and its linked
 sections against task/project decisions, viewer requirements and VIEW-D1–D3, and
 the CLI contract/result schemas. No blocking ambiguity or inconsistency remains.
-Partial read-only coverage and deferred write obligations are explicit. All 37
-checklist actions remain unchecked; no implementation tests ran in this pass.
+Partial read-only coverage and deferred write obligations are explicit. That planning review supplied no runtime evidence. Current completion and test
+evidence are recorded in steps.md and implementation.md.
