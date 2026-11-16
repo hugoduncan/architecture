@@ -273,5 +273,7 @@ No item below is complete from document review alone.
 - [x] Inspect snapshot public network-service switches and construction for a
   reachability-disable control: none appears in this bounded surface. Address-space
   classification is not probe suppression; no speculative flag retained.
-- [ ] Inspect browser/embedder resolver configuration consumers for supported probe
-  controls before another isolated capture.
+- [x] Inspect browser/embedder resolver configuration consumers for supported probe
+  controls before another isolated capture: no direct disable input on traced calls.
+- [ ] Trace ConfigureStubHostResolver consumption, including Happy Eyeballs, before
+  selecting another supported configuration trial.

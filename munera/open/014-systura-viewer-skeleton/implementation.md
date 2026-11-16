@@ -1620,3 +1620,15 @@ remain unassessed and no satisfaction or new runtime test evidence is claimed.
   suffice for this source-only slice; no mocks or new tests. Requested skills
   read; no Clojure, runtime, dependency, scope, or host-network changes. No human
   blocker established.
+
+
+## 2026-11-16 — Browser resolver configuration boundary
+
+- Snapshot browser/embedder calls forward DNS modes and Happy Eyeballs, not a
+  direct reachability-disable input. Next trace ConfigureStubHostResolver consumers
+  before a trial. No new capture or acceptance claim; offline items remain open.
+- Verification: netlog, browser-app, and browser-keyboard unittest modules — 18
+  passed; Node presentation tests — 3 passed. Existing state/real-process tests
+  suffice for this source-only slice; no mocks or new tests. Requested skills
+  read; no Clojure, runtime, dependency, scope, or host-network changes. No human
+  blocker established.

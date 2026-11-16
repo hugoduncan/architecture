@@ -384,3 +384,9 @@ address-space overrides classify endpoints rather than disable probes. See
 [acceptance.md](acceptance.md). Next inspect browser/embedder configuration consumers;
 this bounded finding does not exclude all browser switches. No new capture or
 acceptance claim; offline items remain open.
+
+
+Browser/embedder resolver configuration inspection found DNS-mode and Happy
+Eyeballs inputs, but no direct probe-disable input on the traced calls. See
+[acceptance.md](acceptance.md). Next trace their network-service consumption;
+no new capture or acceptance claim. Offline acceptance remains open.

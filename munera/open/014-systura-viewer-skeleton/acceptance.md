@@ -665,3 +665,22 @@ This bounded inspection does not cover every browser/embedder switch or feature.
 Do not invent a `--disable-ipv6` trial from an old switch name without a current
 consumer. Next: inspect browser/embedder resolver configuration consumers before
 another capture. No new isolated run or offline acceptance claim follows.
+
+
+## Browser resolver configuration boundary (2026-11-16)
+
+Inspected `chrome/browser/net/system_network_context_manager.cc`,
+`chrome/browser/net/stub_resolver_config_reader.cc`, and
+`content/browser/network_service_instance_impl.cc` at snapshot commit
+`122d07be4a4546c1d26c8071680f50b914c814d9` through pinned raw Chromium
+source. Browser initialization forwards the initial insecure DNS mode. Stub
+configuration forwards insecure DNS mode, Happy Eyeballs, secure DNS mode, DoH
+configuration, additional query types, and fallback nameservers. Neither traced
+call supplies a reachability-probe-disable option. The IPv6 override consumer
+still selects managed policy or the feature value, not an ordinary profile value.
+The out-of-process system DNS resolver wiring is Linux/Android-only here.
+
+This bounded trace does not establish that all browser features are exhausted.
+Next inspect ConfigureStubHostResolver consumption, especially Happy Eyeballs,
+before deciding whether a configuration trial is justified. No new capture,
+host setting, or offline acceptance claim follows.
