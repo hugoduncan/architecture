@@ -157,3 +157,11 @@ unassessed. Working catalog validation and relationship-index checks pass after
 the final decision addition. Model navigation and project/task orientation now describe the implemented read-only
 prototype and the remaining acceptance limits.
 Port-80 rules have parsed-header coverage only. No full viewer conformance is claimed.
+
+## Remaining acceptance access
+
+See [acceptance.md](acceptance.md) for the remaining manual checks. The macOS
+System Events permission probe returned authorization error -1743. Spoken output
+requires an operator-run screen-reader session or approved desktop access. Full
+offline verification requires an approved isolated environment; existing page-level
+network evidence is not a substitute. Acceptance scope is unchanged.

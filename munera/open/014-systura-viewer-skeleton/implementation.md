@@ -949,3 +949,22 @@
   Accessibility-tree/page-network evidence is not speech or OS-isolation evidence.
   Preserved the pre-existing state paragraph and untracked workflow; neither is
   included in this commit. No scope change or concrete blocker identified.
+
+## 2026-11-16 — Slice 5x: acceptance access and handoff
+
+- Only spoken screen-reader and full offline acceptance remain. Added acceptance.md
+  with operator procedures and evidence limits; no runtime or scope changes.
+- Read-only System Events probe (`osascript`) returned Apple-event authorization
+  error -1743. Did not change permissions, enable VoiceOver, or disconnect networking.
+  Human-run acceptance is the safe path; tree inspection cannot establish speech.
+- Verification: `python3 -m unittest tests.test_systura_viewer_browser_keyboard
+  tests.test_systura_viewer_browser_layout tests.test_systura_viewer_browser_app`
+  — 3 passed in 5.957 seconds. No mocks, dependencies, or Clojure changes; requested
+  standards were read. Existing unrelated state/workflow edits remain untouched.
+- Next: obtain actual spoken-output results and full-offline evidence using
+  acceptance.md. Keep both acceptance items unchecked until those results exist.
+
+<!-- IMPLEMENTATION_BLOCKER: START -->
+- blocker: Spoken screen-reader acceptance needs desktop access unavailable to this session (System Events authorization error -1743); full offline acceptance also lacks an approved isolated session.
+- required-human-action: Run the remaining checks in acceptance.md and supply results, or provide approved desktop access and an isolated offline test environment.
+<!-- IMPLEMENTATION_BLOCKER: END -->
