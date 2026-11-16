@@ -282,6 +282,8 @@ R9	related-to	R7
 VIEW-D1	related-to	VIEW-R13
 VIEW-D1	related-to	VIEW-R16
 VIEW-D1	related-to	VIEW-R20
+VIEW-D10	addresses	VIEW-R13
+VIEW-D10	related-to	VIEW-D3
 VIEW-D2	addresses	VIEW-R12
 VIEW-D2	addresses	VIEW-R16
 VIEW-D2	addresses	VIEW-R18

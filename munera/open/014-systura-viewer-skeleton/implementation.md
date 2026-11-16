@@ -896,3 +896,22 @@
 - Next: decisions 7–8, final index/orientation handoff, spoken screen-reader checks,
   and full offline acceptance remain. No scope change or blocker. Unrelated
   state/workflow edits were preserved.
+
+
+## 2026-11-16 — Slice 5u: HTTP boundary decision handoff
+
+- Recorded project decision 7 as VIEW-D10 revision 1 after active/archived index
+  and retained-history discovery. The browser request boundary supplements VIEW-D3;
+  write-token and later read-token choices remain unresolved. The Addresses link
+  remains unassessed and unpinned. No runtime or existing definition changed.
+- Reindex preview contained one decision row and two relationship rows. Applied
+  through the public maintenance CLI; working validation and relationship-index
+  check passed with incomplete-pin diagnostics retained. This is model authoring
+  evidence, not viewer read-only preservation evidence.
+- Verification: `python3 -m unittest tests.test_systura_viewer_browser_policy
+  tests.test_systura_viewer_http tests.test_systura_viewer_http_policy` — 14 passed.
+  Existing real HTTP/Chromium tests cover unchanged behavior; no new tests, mocks,
+  dependencies, or Clojure changes were needed. Requested skills were read.
+- Next: decision 8, final index/orientation handoff, spoken screen-reader checks,
+  and full offline acceptance remain. No scope change or blocker. Unrelated
+  state/workflow edits were preserved.

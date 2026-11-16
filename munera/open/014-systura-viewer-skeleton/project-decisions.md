@@ -130,6 +130,11 @@ Addresses links remain unassessed and unpinned.
   that can supply these headers are not authenticated by this policy.
 - **Candidate links:** Addresses VIEW-R13; Related to VIEW-D3.
 
+Handoff: [VIEW-D10 — Restrict Service Resources and Origins](../../../systura/systura-viewer/decisions/VIEW-D10-restrict-service-resources-and-origins.md).
+The fixed asset/routes and HTTP admission policy implement this choice. This adds
+a browser request boundary without replacing VIEW-D3 write protection or resolving
+its token lifecycle. The Addresses link remains unassessed and unpinned.
+
 ## 8. Start with desktop Chromium support
 
 - **Subject:** Supported browser baseline.
