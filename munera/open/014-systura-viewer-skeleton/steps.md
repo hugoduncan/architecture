@@ -277,5 +277,8 @@ No item below is complete from document review alone.
   controls before another isolated capture: no direct disable input on traced calls.
 - [x] Trace ConfigureStubHostResolver consumption, including Happy Eyeballs: the
   setter does not alter probe state and the probe does not consult the boolean.
-- [ ] Inspect downstream Happy Eyeballs consumers for request-routing effects
-  before selecting another supported configuration trial.
+- [x] Inspect downstream Happy Eyeballs consumers for request-routing effects:
+  both selected resolver APIs retain the reachability check; no trial justified
+  by this routing choice alone.
+- [ ] Assess remaining supported probe gates or an alternative isolated browser
+  environment; retain the local-only acceptance rule.

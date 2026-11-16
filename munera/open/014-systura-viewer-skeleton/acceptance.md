@@ -701,3 +701,23 @@ does not establish every downstream use of Happy Eyeballs or justify a suppressi
 trial. Next inspect its downstream consumers to determine whether request routing
 can avoid the already traced probe paths. No new isolated capture, host change,
 or offline acceptance claim follows.
+
+
+## Happy Eyeballs request-routing boundary (2026-11-16)
+
+Inspected pinned Chromium commit
+`122d07be4a4546c1d26c8071680f50b914c814d9` through raw upstream source.
+`net/dns/context_host_resolver.cc` forwards the V3 setting to the manager.
+`net/http/http_stream_factory_job_controller.cc` selects HttpStreamPool for
+V3-enabled direct, non-WebSocket requests with the default socket tag.
+`net/http/http_stream_pool_attempt_manager.cc` creates a service-endpoint request.
+On the other route, `net/socket/transport_connect_job.cc` creates a regular
+resolver request, or selects TcpConnectJob when V2 is enabled;
+`net/socket/tcp_connect_job.cc` creates a service-endpoint request.
+
+Both resolver request entry paths have already been traced to the reachability
+check before local resolution. Thus switching these Happy Eyeballs routes does
+not supply a probe bypass on the inspected paths. No configuration trial is
+justified by this routing choice alone. This is not an exhaustive browser-switch
+search or a new capture. Next: assess remaining supported gates or an alternative
+isolated browser environment; local-only acceptance remains open.

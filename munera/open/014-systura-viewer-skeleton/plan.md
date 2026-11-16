@@ -410,6 +410,9 @@ acceptance claim; offline items remain open.
 Browser/embedder resolver configuration inspection found DNS-mode and Happy
 Eyeballs inputs, but no direct probe-disable input on the traced calls. See
 [acceptance.md](acceptance.md). Network-service consumption sets DNS overrides and the Happy Eyeballs boolean;
-its setter does not change probe state, and the probe does not consult it. Next
-inspect downstream Happy Eyeballs consumers before a configuration trial. No new
-capture or acceptance claim; offline acceptance remains open.
+its setter does not change probe state, and the probe does not consult it. Downstream inspection shows V3 uses service-endpoint requests; the legacy/V2
+routes use regular or service-endpoint requests. Both entry paths perform the
+reachability check before local resolution, so this routing choice supplies no
+probe bypass on the inspected paths. See acceptance.md. Next assess remaining
+supported gates or an alternative isolated browser environment. No new capture
+or acceptance claim; offline acceptance remains open.

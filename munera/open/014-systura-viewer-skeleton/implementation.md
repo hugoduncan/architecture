@@ -1644,3 +1644,17 @@ remain unassessed and no satisfaction or new runtime test evidence is claimed.
   passed; Node presentation tests — 3 passed. Existing state/real-process tests
   suffice for this source-only slice; no mocks or new tests. Requested skills
   read; no Clojure, runtime, dependency, scope, or host-network changes.
+
+
+## 2026-11-16 — Happy Eyeballs routing boundary
+
+- Snapshot V3 routes direct HTTP through service-endpoint resolution; legacy/V2
+  routes use regular or service-endpoint resolution. Both APIs retain the initial
+  reachability check. No suppression trial is justified by this routing choice.
+- Next: remaining supported gates or an alternative isolated browser environment.
+  No new capture, acceptance claim, scope change, or human blocker. Offline items
+  remain open; no runtime, host-network, dependency, or Clojure changes.
+- Verification: netlog, browser-app, and browser-keyboard unittest modules — 18
+  passed; Node presentation tests — 3 passed. Existing state and real-process
+  tests suffice for this source-only slice; no mocks or new tests. Both requested
+  skills were read.
