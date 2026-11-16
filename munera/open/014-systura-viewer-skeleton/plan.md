@@ -294,3 +294,8 @@ layers. The initial IPv6 probe precedes numeric-address/local resolution; the
 later NAT64 gate does not suppress it. See acceptance.md. Next: inspect the socket
 implementation and remaining supported gates. Offline acceptance stays open;
 no runtime, host setting, or acceptance rule changed.
+
+Offline evidence limit: the snapshot's macOS UDP probe reaches OS `connect`
+without a datagram-send call. This does not establish zero external traffic or
+change the local-only acceptance rule. Supported probe avoidance remains open;
+see [acceptance.md](acceptance.md).

@@ -1330,3 +1330,16 @@ remain unassessed and no satisfaction or new runtime test evidence is claimed.
 - Verification: netlog, browser-app, and browser-keyboard unittest modules — 5
   passed; Node presentation tests — 3 passed. Existing state/real-process tests
   suffice for this source-only slice; no mocks or new tests. Requested skills read.
+
+
+## 2026-11-16 — macOS datagram connection trace
+
+- Snapshot-matched UDPClientSocket ConnectAsync reaches UDPSocketPosix and the
+  OS connect call without entering the datagram-send path. This distinguishes
+  connection events from send evidence, not external attempts from local requests.
+- Next: assess supported probe avoidance. No new capture, acceptance claim,
+  runtime change, dependency, host change, or human blocker. Offline checks stay open.
+- Verification: netlog, browser-app, and browser-keyboard unittest modules — 5
+  passed; Node presentation tests — 3 passed. Existing state and real-process
+  tests suffice for this source-only slice; no mocks or new tests. Requested
+  skills read; no Clojure changes.

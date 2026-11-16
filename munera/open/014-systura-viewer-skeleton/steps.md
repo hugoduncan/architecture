@@ -191,5 +191,8 @@ No item below is complete from document review alone.
 - [x] Trace the snapshot probe operation and NAT64 ordering: the initial IPv6
   probe uses ConnectAsync before local resolution; the later NAT64 gate cannot
   suppress it. No packet-transmission or acceptance claim follows.
-- [ ] Trace the snapshot datagram socket implementation and distinguish route
+- [x] Trace the snapshot datagram socket implementation and distinguish route
   checks from packet transmission; retain the literal local-only acceptance rule.
+
+  - macOS ConnectAsync reaches OS connect without a datagram-send call; this is
+    not wire-capture evidence or a supported suppression gate.

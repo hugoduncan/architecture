@@ -480,3 +480,23 @@ No new capture or global configuration conclusion is claimed. Next: trace the
 snapshot's DatagramClientSocket implementation to distinguish OS route checks
 from packet transmission, and assess remaining supported probe gates. A change
 to the literal acceptance rule requires a user decision, not a source inference.
+
+
+## macOS datagram socket boundary (2026-11-16)
+
+At snapshot commit `122d07be4a4546c1d26c8071680f50b914c814d9`,
+`net/socket/udp_socket.h` selects UDPSocketPosix on POSIX systems, including macOS.
+`udp_client_socket.cc` implements ConnectAsync by calling Connect synchronously.
+Connect opens the socket and calls its Connect method; `udp_socket_posix.cc`
+then calls InternalConnect, which invokes the OS `connect` system call and maps
+its error. This path does not call Write, SendTo, or InternalSendTo. Datagram
+transmission is a separate path through InternalSendTo and SendtoAndDetectBogusReturnValue.
+Sources are available under the pinned raw GitHub URL used above.
+
+This confirms that the observed UDP_CONNECT/SOCKET_CONNECT pair does not itself
+prove a transmitted datagram. It does not prove the absence of lower-layer OS
+traffic, establish a supported probe-disable setting, or satisfy the literal
+local-only rule. The existing denied external attempts remain in the evidence.
+No new isolated run is claimed. Next: assess supported resolver-probe avoidance;
+if no safe configuration can meet the rule, obtain a user decision rather than
+reclassifying these external attempts as local requests.
