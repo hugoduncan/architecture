@@ -371,3 +371,9 @@ Request jobs with omitted URL parameters remain in acceptance summaries with
 unknown host/port and an empty scheme. Their matched outcomes remain visible;
 unknown authority must not be counted as local traffic. No offline acceptance
 claim follows from this report handling.
+
+
+Malformed request URL authorities now remain as unknown-authority jobs rather
+than aborting the evidence summary. Matched errors remain visible; parser error
+text is excluded because it can contain private URL data. This is defensive
+report handling, not new capture evidence or offline acceptance.

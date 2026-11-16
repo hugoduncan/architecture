@@ -264,3 +264,7 @@ No item below is complete from document review alone.
 
 - [x] Preserve request jobs with omitted URL parameters as unknown-authority
   evidence; verify matched errors remain visible without classifying them as local.
+
+- [x] Preserve jobs with malformed URL ports or IPv6 authorities as unknown
+  authority; verify matched errors and exclusion of private parser text with
+  state-based tests. Offline acceptance remains unchecked.

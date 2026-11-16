@@ -5,6 +5,30 @@ from viewer.tests.netlog_summary import summarize, summarize_connections, summar
 
 
 class NetLogSummaryTests(unittest.TestCase):
+    def test_malformed_authorities_preserve_jobs_and_errors_without_private_text(self):
+        for url in ('http://127.0.0.1:secret/private',
+                    'http://127.0.0.1:99999/private',
+                    'http://[broken/private'):
+            with self.subTest(url=url):
+                capture = {
+                    'constants': {'logEventTypes': {'URL_REQUEST_START_JOB': 1},
+                                  'logEventPhase': {'PHASE_BEGIN': 1, 'PHASE_END': 2}},
+                    'events': [
+                        {'type': 1, 'phase': 1, 'source': {'type': 1, 'id': 7},
+                         'params': {'url': url}},
+                        {'type': 1, 'phase': 2, 'source': {'type': 1, 'id': 7},
+                         'params': {'net_error': -10}},
+                    ],
+                }
+                rows = summarize(capture)
+                self.assertEqual(len(rows), 1)
+                self.assertEqual((rows[0]['scheme'], rows[0]['host'], rows[0]['port']),
+                                 ('', None, None))
+                self.assertEqual(rows[0]['outcome'], 'error')
+                self.assertEqual(rows[0]['net_error'], -10)
+                self.assertNotIn('private', str(rows))
+                self.assertNotIn('secret', str(rows))
+
     def test_correlates_interleaved_sources_and_preserves_unknown_outcomes(self):
         def event(source, phase, params):
             return {'type': 1, 'phase': phase,

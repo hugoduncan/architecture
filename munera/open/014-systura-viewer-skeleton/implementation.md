@@ -1595,3 +1595,15 @@ remain unassessed and no satisfaction or new runtime test evidence is claimed.
   production, dependency, or scope changes.
 - Next: supported resolver-probe avoidance and final offline review remain open.
   No new isolated capture, acceptance claim, or human blocker.
+
+
+## 2026-11-16 — Malformed request authority handling
+
+- Invalid ports and malformed IPv6 authorities no longer abort NetLog request
+  summaries. Jobs retain matched errors with unknown authority; parser errors
+  are not published because they can expose private URL text.
+- Verification: netlog, browser-app, and browser-keyboard unittest modules — 18
+  passed; Node presentation tests — 3 passed. State-based tests use no mocks.
+  Requested skills read; no Clojure, production, dependency, or scope changes.
+- Next: supported resolver-probe avoidance and final offline review remain open.
+  No new isolated capture, acceptance claim, or human blocker.

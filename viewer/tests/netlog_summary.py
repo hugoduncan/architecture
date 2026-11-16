@@ -42,12 +42,18 @@ def summarize(capture):
         if event['phase'] == phases['PHASE_BEGIN']:
             # Captures can omit URL parameters; keep the job without inventing
             # an authority or discarding its later error evidence.
-            url = urlsplit(params.get('url', ''))
+            try:
+                url = urlsplit(params.get('url', ''))
+                scheme, host, port = url.scheme, url.hostname, url.port
+            except ValueError:
+                # Malformed authorities must not hide the job or its outcome.
+                # Do not include the parser error: it can contain private text.
+                scheme, host, port = '', None, None
             jobs.setdefault(source, []).append({
                 'source_type': source[0], 'source_id': source[1],
-                'scheme': url.scheme,
-                'host': url.hostname,
-                'port': url.port,
+                'scheme': scheme,
+                'host': host,
+                'port': port,
                 'begin_time': event.get('time'), 'end_time': None,
                 'outcome': 'unfinished',
             })
