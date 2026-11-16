@@ -105,7 +105,7 @@ No item below is complete from document review alone.
 
 - [x] Document remaining acceptance procedures and verify desktop access limits; see
   [acceptance.md](acceptance.md). System Events access is not authorized (-1743).
-- [ ] Establish a process-isolated offline session without changing host networking,
+- [x] Establish a process-isolated offline session without changing host networking,
   or obtain an approved full-offline test session; record evidence before completing
   the offline acceptance item above. No spoken screen-reader results are required.
 
@@ -114,3 +114,8 @@ No item below is complete from document review alone.
   See acceptance.md for the inner-browser-sandbox exception and capture limits.
 - [ ] Complete final offline evidence review, including background-traffic capture
   limits; do not equate page capture with all-process network inspection.
+
+- [x] Add opt-in browser-wide NetLog and graceful browser exit; verify complete JSON
+  after isolated repository exploration and unchanged repository/index/HEAD.
+- [ ] Correlate external background request attempts with NetLog outcomes and review
+  the local-only acceptance claim. Page requests alone remain insufficient.

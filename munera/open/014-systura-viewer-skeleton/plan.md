@@ -186,3 +186,10 @@ external IPv4/IPv6 probes denied by EPERM. Chromium requires its inner sandbox
 to be disabled for this test only. See acceptance.md for reproducible invocation
 and limits. Final offline evidence review remains open: page capture does not
 inspect browser background traffic. No runtime delivery or scope change.
+
+## Browser-wide capture finding
+
+The isolated repository check now flushes Chromium NetLog as well as capturing
+page requests. Exploration and preservation pass, but browser background services
+attempt external requests. Offline acceptance remains open pending correlation
+of those attempts with outcomes; see acceptance.md. No scope change is inferred.

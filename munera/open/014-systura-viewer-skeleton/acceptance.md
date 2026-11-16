@@ -52,3 +52,23 @@ VIEW-R10, Back, refresh, and unchanged working-tree bytes, Git index, and HEAD.
 The normal browser invocation also passed after the isolated run. Background
 browser requests are not included in the page capture. Final acceptance must
 review this capture limit; this pass does not claim background-traffic inspection.
+
+## Browser-wide network evidence
+
+The opt-in check accepts `CHROME_NET_LOG=/absolute/path/outside/repository.json`.
+It closes Chromium through `Browser.close` and waits for process exit so NetLog
+is complete. Use a fresh output path; logs can contain request metadata and must
+not be committed without review. This captures Chromium network-service events,
+including background requests, but is not an all-process packet capture.
+
+The isolated run on 2026-11-16 passed exploration and preservation with 13 local
+page requests. Browser-wide NetLog also recorded external request attempts to
+Google time, accounts, updates, autofill, and other browser services despite
+`--disable-background-networking`. Thus the stronger claim that all browser
+requests are local is not established. No host networking was changed.
+
+Next: correlate external request sources with their completion/error events and
+separate viewer requests from browser services. Record whether the existing
+acceptance wording is met; do not silently exclude background attempts or equate
+an attempted request with a successful external connection. OS isolation remains
+separate evidence. This follow-up can proceed without human intervention.

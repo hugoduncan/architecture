@@ -1022,3 +1022,18 @@ remain unassessed and no satisfaction or new runtime test evidence is claimed.
 - Next: final offline evidence review must address background-traffic capture limits;
   page capture remains page-only. Do not infer full network inspection from denial
   probes. No human blocker or Clojure changes; both requested skills were read.
+
+## 2026-11-16 — Browser-wide offline capture
+
+- Added optional CHROME_NET_LOG to the repository browser harness. Graceful
+  Browser.close plus process-exit wait flushes complete JSON; default runs need
+  no log. No runtime API, dependencies, scope, or Clojure changes; skills read.
+- Isolated run passed with 13 local page requests and unchanged files/index/HEAD.
+  NetLog revealed external browser-service attempts despite disabled background
+  networking. Do not infer successful external connections or local-only browser
+  traffic. Next: correlate request sources with completion/error events.
+- Verification: isolated and normal repository checks passed; browser-app and
+  browser-keyboard tests: 2 passed; Node presentation tests: 3 passed. Real browser,
+  service, and CLI only, without mocks. Raw NetLog stays outside Git because it
+  contains request metadata; reproducible capture instructions are in acceptance.md.
+  Isolation is established; full offline acceptance remains open. No human blocker.

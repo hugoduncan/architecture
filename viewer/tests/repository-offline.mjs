@@ -1,11 +1,14 @@
 // Repository read smoke check with page-level network capture and external request blocking.
 import {spawn} from 'node:child_process';
 import assert from 'node:assert/strict';
+import {once} from 'node:events';
 
 const [browser, profile, url] = process.argv.slice(2);
 const chrome = spawn(browser, ['--headless', '--no-first-run',
   '--disable-background-networking', '--remote-debugging-pipe',
-  `--user-data-dir=${profile}`, 'about:blank'],
+  `--user-data-dir=${profile}`,
+  ...(process.env.CHROME_NET_LOG ? [`--log-net-log=${process.env.CHROME_NET_LOG}`] : []),
+  'about:blank'],
 {stdio: ['ignore', 'ignore', 'ignore', 'pipe', 'pipe']});
 let sequence = 0;
 let buffer = '';
@@ -81,5 +84,8 @@ try {
   console.log(JSON.stringify({result: 'PASS', endpoint, requests}, null, 2));
 } finally {
   clearTimeout(timeout);
-  chrome.kill();
+  // Graceful close flushes the browser-wide NetLog, including background requests.
+  const exited = once(chrome, 'exit');
+  await command('Browser.close');
+  await exited;
 }
