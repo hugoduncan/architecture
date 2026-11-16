@@ -53,8 +53,8 @@ No item below is complete from document review alone.
 - [x] Test delayed node success and `unknown-id` responses after a newer selection in real Chromium; verify newer detail/status and subsequent direct Back reads.
 - [x] Test a delayed Back response after a newer selection with deterministic barriers; verify newer detail/status and subsequent Back navigation.
 - [x] Test an overlapping refresh success with deterministic barriers; verify the newer list, graph provenance/status, and selected detail remain unchanged.
-- [ ] Test a delayed refresh error after a newer successful refresh with deterministic barriers.
-- [ ] Implement request-generation guards for selection, Back, and refresh; verify delayed older successes/errors cannot overwrite newer observations.
+- [x] Test a delayed refresh error after a newer successful refresh with deterministic barriers. A real unavailable-CLI response arrives after the newer graph/detail reads.
+- [x] Implement request-generation guards for selection, Back, and refresh; verify delayed older successes/errors cannot overwrite newer observations.
 - [x] Test an external edge/pin edit between graph and node reads; verify detail and its provenance come only from the node result.
 - [x] Test an endpoint added after graph load; verify traversal and Back read it without changing list counts.
 - [x] Test endpoint removal before traversal and selected-ID absence after refresh; verify direct reads, explicit `unknown-id`, no unrelated old detail, and available Back/Refresh.

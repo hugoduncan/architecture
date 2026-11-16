@@ -167,4 +167,6 @@ until the newer detail loads. Back then reads the earlier identity directly.
 Delayed Back responses also have real Chromium coverage: a newer selection
 keeps its detail and status after the earlier Back read completes. An overlapping
 refresh success now also preserves the newer list, graph provenance, graph status,
-and selected detail. Delayed refresh error coverage remains open.
+and selected detail. A delayed unavailable-CLI refresh error also preserves these
+newer observations. Selection, Back, and refresh ordering checks now pass; remaining
+failure-state and acceptance checks stay open.

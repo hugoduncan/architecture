@@ -473,3 +473,18 @@
 - Next: delayed refresh errors still need coverage. Other acceptance and handoff
   checks remain open. No scope, API, or Clojure changes; no blocker. Unrelated
   working-tree changes were preserved.
+
+
+## 2026-11-16 — Slice 4i: delayed refresh error
+
+- Real Chromium now receives an older unavailable-CLI refresh error after a newer
+  successful Refresh. The barrier captures the actual 503/error body before release;
+  newer list, graph provenance/status, and selected detail remain unchanged. The
+  fixture restores the bundled CLI before the newer read. No production changes,
+  mocks, dependencies, or Clojure changes were needed.
+- Verification: browser-ordering — 5 passed; browser-failures, browser-changes,
+  browser-app, browser-reads, and HTTP — 14 passed; Node presentation — 3 passed.
+  Repository/index/HEAD preservation checks pass apart from the deliberate fixture
+  edit. Request-generation coverage is complete for the listed ordering cases.
+- Next: finish remaining failure-state, hostile-text, accessibility, browser safety,
+  offline, and handoff checks. No scope change or blocker. Unrelated edits preserved.

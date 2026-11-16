@@ -25,7 +25,10 @@ class BrowserOrderingTests(RepoFixture):
     def test_late_refresh_cannot_replace_new_observations(self):
         self.check_late_response(False, refresh=True)
 
-    def check_late_response(self, missing, back=False, refresh=False):
+    def test_late_refresh_error_cannot_replace_new_observations(self):
+        self.check_late_response(False, refresh=True, refresh_error=True)
+
+    def check_late_response(self, missing, back=False, refresh=False, refresh_error=False):
         browser = (os.environ.get('CHROMIUM') or shutil.which('chromium')
                    or '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome')
         if not Path(browser).is_file():
@@ -39,6 +42,7 @@ class BrowserOrderingTests(RepoFixture):
         head = self.repo.git('rev-parse', 'HEAD')
         completed = threading.Event()
         outcomes = []
+        delayed_responses = []
         expected_states = [before]
         page = b'''<!doctype html><iframe src="/" id="app"></iframe>
 <script type="module">
@@ -133,6 +137,7 @@ await fetch('/test-result', {method: 'POST', body: outcome});
             def send_bytes(self, status, body, content_type):
                 if (self.path == ('/api/graph' if refresh else '/api/node?id=R1')
                         and armed.is_set() and not blocked.is_set()):
+                    delayed_responses.append((status, body))
                     blocked.set()
                     if not release.wait(15):
                         raise RuntimeError('Response barrier timed out')
@@ -140,12 +145,15 @@ await fetch('/test-result', {method: 'POST', body: outcome});
 
             def do_POST(self):
                 if self.path == '/test-control/arm':
+                    if refresh_error:
+                        adapter.cli = repo.root / 'absent-cli.py'
                     armed.set()
                     if missing:
                         repo.write({'R2': {}})
                         expected_states.append(tree_state(repo.root))
                     self.send_bytes(200, b'ok', 'text/plain')
                 elif self.path == '/test-control/edit':
+                    adapter.cli = cli
                     repo.write({'R1': {}, 'R2': {}, 'R3': {}})
                     expected_states.append(tree_state(repo.root))
                     self.send_bytes(200, b'ok', 'text/plain')
@@ -169,6 +177,7 @@ await fetch('/test-result', {method: 'POST', body: outcome});
                     super().do_GET()
 
         adapter = ReadAdapter(self.repo.root)
+        cli = adapter.cli
         self.addCleanup(adapter.close)
         with ViewerServer(adapter) as server:
             server.RequestHandlerClass = TestPageHandler
@@ -191,5 +200,9 @@ await fetch('/test-result', {method: 'POST', body: outcome});
                 release.set()
                 server.shutdown()
                 thread.join()
+        if refresh_error:
+            self.assertEqual(1, len(delayed_responses))
+            self.assertEqual(503, delayed_responses[0][0])
+            self.assertIn(b'unavailable-cli', delayed_responses[0][1])
         self.assertEqual(expected_states[-1], tree_state(self.repo.root))
         self.assertEqual(head, self.repo.git('rev-parse', 'HEAD'))
