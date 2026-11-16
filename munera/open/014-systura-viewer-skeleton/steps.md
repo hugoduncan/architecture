@@ -253,3 +253,8 @@ No item below is complete from document review alone.
 - [x] Check snapshot reachability-cache initialization and lifetime before a
   cache-warming trial: initial probe and fixed 1,000 ms expiry prevent a complete
   startup bypass. Do not seed through test-only APIs or omit startup capture.
+
+
+- [x] Inspect snapshot custom-DNS resolver construction: the standalone branch
+  retains default reachability options; its cache switch does not seed probe state.
+  Do not infer a supported probe bypass or new offline evidence from DNS overrides.

@@ -633,3 +633,19 @@ capture, and a short capture inside its lifetime would omit required evidence.
 Do not use test-only injection or delay capture to manufacture local-only results.
 This bounded trace does not exhaust other configurations. No new isolated run or
 acceptance claim follows; supported probe avoidance remains open.
+
+
+## Custom DNS resolver boundary (2026-11-16)
+
+Inspected `services/network/network_context.cc` at snapshot commit
+`122d07be4a4546c1d26c8071680f50b914c814d9`. Normal URL context construction
+uses the network service resolver manager and factory. CreateHostResolver uses
+that context resolver unless non-default DNS configuration overrides are supplied.
+The override branch creates a standalone resolver with default ManagerOptions,
+changes DNS mode/additional-type options, and disables caching. It does not set
+`check_ipv6_on_wifi` or seed reachability state.
+
+Thus this custom-DNS branch supplies no probe bypass on the traced construction
+path; disabling its cache is not reachability-cache control. No browser setting
+or new capture was tested. This does not exhaust other configurations. Next:
+assess remaining supported gates and complete the offline evidence review.

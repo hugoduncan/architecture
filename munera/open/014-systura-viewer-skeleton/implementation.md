@@ -1558,3 +1558,15 @@ remain unassessed and no satisfaction or new runtime test evidence is claimed.
   read; no Clojure, runtime, dependency, host-network, or scope changes.
 - Next: remaining supported probe gates and final offline acceptance. No new
   isolated capture, acceptance claim, or human blocker.
+
+
+## 2026-11-16 — Custom DNS resolver boundary
+
+- Snapshot NetworkContext custom-DNS construction retains default reachability
+  options. Its disabled resolver cache is not probe-cache control. Next: remaining
+  supported gates and final offline review; no new capture or acceptance claim.
+- Verification: netlog, browser-app, and browser-keyboard unittest modules — 15
+  passed; Node presentation tests — 3 passed. Existing state/real-process tests
+  suffice for this source-only slice; no mocks or new tests. Requested skills
+  read; no Clojure, runtime, dependency, host-network, or scope changes.
+  Offline acceptance remains open; no human blocker established.

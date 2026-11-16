@@ -374,3 +374,9 @@ Snapshot probe-cache review excludes cache warming as full-startup evidence:
 the initial null timestamp requires a probe, and cached results expire after
 1,000 ms. The exposed seed method is test-only, not a supported profile setting.
 See acceptance.md. No runtime or scope change; offline acceptance stays open.
+
+
+Snapshot custom-DNS resolver construction retains the default reachability options;
+its disabled cache is not a reachability-probe bypass. See acceptance.md for the
+bounded source trace. No new capture, runtime change, or acceptance claim follows.
+Supported probe avoidance and final offline review remain open.
