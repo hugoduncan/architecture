@@ -138,3 +138,8 @@ retained list keeps its provenance and an explicit stale label, old detail is
 cleared, and the requested ID survives for manual retry. Restoring CLI availability
 does not refresh the UI automatically; an explicit successful Refresh restores
 current graph and detail. Disconnection and response-ordering checks remain open.
+
+Real Chromium also verifies malformed CLI output during refresh. A real child
+emits invalid JSON; the UI reports `incompatible-output`, retains stale list
+provenance, clears old detail, and recovers only after explicit Refresh.
+Service disconnection and response-ordering checks remain open.

@@ -387,3 +387,16 @@
   checks remain. This test changes adapter configuration through test-only HTTP
   controls; production routes are unchanged. No scope change or blocker. Unrelated
   working-tree edits were preserved.
+
+
+## 2026-11-16 — Slice 4c: incompatible-output refresh recovery
+
+- The browser failure harness now covers unavailable CLI and malformed output with
+  the same state assertions. A real temporary Python child emits invalid JSON;
+  the production adapter and HTTP handler report `incompatible-output`. No mocks,
+  production changes, dependencies, or Clojure changes were needed.
+- Verification: browser-failures, browser-changes, browser-app, browser-reads, and
+  HTTP unittest modules — 11 passed; Node presentation tests — 3 passed.
+- Next: disconnection and delayed-response coverage remain. This check establishes
+  malformed CLI output behavior, not malformed HTTP JSON or all compatibility
+  failures. Scope is unchanged; no blocker. Unrelated edits were preserved.

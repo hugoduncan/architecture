@@ -14,6 +14,12 @@ from tests.systura_fixtures import RepoFixture, tree_state
 
 class BrowserFailureTests(RepoFixture):
     def test_unavailable_cli_refresh_and_explicit_recovery(self):
+        self.check_failed_refresh('unavailable-cli', None)
+
+    def test_incompatible_cli_refresh_and_explicit_recovery(self):
+        self.check_failed_refresh('incompatible-output', 'print("not JSON")\n')
+
+    def check_failed_refresh(self, error_code, cli_source):
         browser = (os.environ.get('CHROMIUM') or shutil.which('chromium')
                    or '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome')
         if not Path(browser).is_file():
@@ -53,8 +59,8 @@ try {
   await control('remove');
   doc.querySelector('#refresh').click();
   assert(!doc.querySelector('#detail h2'), 'refresh immediately invalidates detail');
-  await until(() => status('#graph-status').includes('unavailable-cli') &&
-    status('#detail-status').includes('unavailable-cli'));
+  await until(() => status('#graph-status').includes('EXPECTED_ERROR') &&
+    status('#detail-status').includes('EXPECTED_ERROR'));
   assert(status('#list') === list, 'failed read retains list, not empty model');
   assert(status('#graph-observation') === provenance, 'retained provenance');
   assert(status('#graph-status').includes('Retained list is stale'), 'explicit stale label');
@@ -62,7 +68,7 @@ try {
   assert(status('#detail-status').includes('R1'), 'requested identity retained');
   assert(!doc.querySelector('#detail h2'), 'failed detail has no previous content');
   await control('restore');
-  assert(status('#graph-status').includes('unavailable-cli'), 'restoration alone does not retry');
+  assert(status('#graph-status').includes('EXPECTED_ERROR'), 'restoration alone does not retry');
   assert(!doc.querySelector('#detail h2'), 'restoration alone does not restore detail');
   doc.querySelector('#refresh').click();
   await until(() => doc.querySelector('#detail h2')?.textContent === 'R1');
@@ -72,12 +78,12 @@ try {
   outcome = 'PASS: browser reads';
 } catch (error) { outcome = 'FAIL: ' + error.message; }
 await fetch('/test-result', {method: 'POST', body: outcome});
-</script>''' 
+</script>'''.replace(b'EXPECTED_ERROR', error_code.encode('ascii'))
 
         class TestPageHandler(ViewerHandler):
             def do_POST(self):
                 if self.path == '/test-cli/remove':
-                    adapter.cli = Path(profile_root) / 'missing-cli.py'
+                    adapter.cli = failed_cli
                     self.send_bytes(200, b'ok', 'text/plain')
                 elif self.path == '/test-cli/restore':
                     adapter.cli = cli
@@ -97,7 +103,12 @@ await fetch('/test-result', {method: 'POST', body: outcome});
 
         adapter = ReadAdapter(self.repo.root)
         cli = adapter.cli
-        profile_root = self.repo.root
+        # A real child emits invalid output; no fetch or adapter mocks are used.
+        failure_directory = tempfile.TemporaryDirectory()
+        self.addCleanup(failure_directory.cleanup)
+        failed_cli = Path(failure_directory.name) / 'cli.py'
+        if cli_source is not None:
+            failed_cli.write_text(cli_source)
         self.addCleanup(adapter.close)
         with ViewerServer(adapter) as server:
             server.RequestHandlerClass = TestPageHandler
