@@ -1168,3 +1168,17 @@ remain unassessed and no satisfaction or new runtime test evidence is claimed.
   presentation tests — 3 passed. Real processes and state assertions, no mocks.
   Requested skills read; no Clojure changes, dependencies, or human blocker.
   Offline acceptance stays open pending repeat verification.
+
+
+## 2026-11-16 — Connection-event evidence gap
+
+- Repeated isolated snapshot exploration passes with 13 local page requests and
+  local URL jobs; files/index/HEAD remain unchanged. Broader NetLog inspection finds
+  external DNS/QUIC activity and denied UDP connects (-10). Zero external URL jobs
+  is not zero external network attempts. Acceptance remains open.
+- Next: extend inspection beyond request jobs and test speculative QUIC/DNS
+  suppression. System resolver results do not prove fresh external DNS traffic;
+  NetLog is not an all-process capture. Raw evidence stays outside Git.
+- Verification: netlog, browser-app, and browser-keyboard tests — 3 passed; Node
+  presentation tests — 3 passed. No mocks, runtime changes, dependencies, or Clojure
+  changes. Requested skills read. No scope change or human blocker.

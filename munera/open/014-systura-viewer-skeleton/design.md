@@ -180,17 +180,21 @@ remove the two attempts. Next: inspect the actual feature gate or use a current
 unbranded Chromium build; see acceptance.md. No scope change is inferred.
 
 
-## AIM startup-gate investigation
+## Repeated capture and connection-event review (2026-11-16)
 
-Upstream Chromium source separates eligibility use from startup and identity-change
-requests. A combined trial disabling the installed binary names `kAimEnabled`,
-`kAimServerRequestOnStartupEnabled`, and `kAimServerRequestOnIdentityChangeEnabled`
-still produced two denied external attempts. The trial flags were removed.
-The unbranded snapshot now completes isolated exploration with command-stage and
-browser-error reporting. The earlier timeout did not recur; its cause is not
-established. Two subsequent suppression-wrapper runs both pass exploration and
-preservation, each with 13 local page requests and two denied external attempts.
-No timeout recurred; its cause remains unknown. The snapshot-specific combined AIM flag trial now passes with 13 local NetLog
-request jobs and no external request jobs. Repeat this result and review capture
-limits before completing acceptance; see acceptance.md. Individual flag effects
-are not established. Local-only acceptance stays open.
+The isolated snapshot run again passes exploration and preservation: 13 local page
+requests, 13 local URL request jobs, and unchanged working-tree bytes, Git index,
+and HEAD. Raw NetLog remains outside Git at
+`/tmp/systura-chromium-1745788/aim-repeat-final.json`.
+
+Review beyond URL_REQUEST_START_JOB finds external DNS transactions and QUIC pool
+jobs for Google, plus non-loopback UDP connection attempts. SOCKET_CONNECT events
+for these attempts report -10 (ERR_ACCESS_DENIED). Thus zero external URL jobs does
+not establish zero external network attempts. The existing summary deliberately
+covers request jobs only; do not use it alone for local-only acceptance. NetLog
+also reports system resolver results, which do not establish fresh external DNS
+traffic or its absence. It is not an all-process packet capture.
+
+Next: extend acceptance inspection to connection and resolver events, then test
+suppression of speculative QUIC/DNS activity. Keep full offline acceptance open;
+no production settings, host networking, or acceptance scope changed.

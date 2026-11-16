@@ -143,5 +143,7 @@ No item below is complete from document review alone.
 - [x] Inspect snapshot-specific AIM feature configuration and test whether the
   remaining external attempts can be suppressed without redirecting requests:
   combined prefixed/unprefixed AIM flags yield 13 local jobs and no external jobs.
-- [ ] Repeat the successful isolated AIM-suppression capture and review browser-wide
-  capture limits before completing offline acceptance.
+- [x] Repeat the isolated AIM-suppression capture and review browser-wide capture
+  limits: URL jobs are local, but external DNS/QUIC and denied UDP attempts remain.
+- [ ] Extend acceptance inspection beyond URL request jobs to connection/resolver
+  events, then test suppression of speculative QUIC/DNS activity.

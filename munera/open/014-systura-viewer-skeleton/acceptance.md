@@ -246,3 +246,23 @@ Raw evidence stays outside Git at `/tmp/systura-chromium-1745788/aim-trial.json`
 No production defaults or host network settings changed. Repeat this result and
 review capture limits before completing offline acceptance. NetLog request jobs
 are not an all-process packet capture.
+
+
+## Repeated capture and connection-event review (2026-11-16)
+
+The isolated snapshot run again passes exploration and preservation: 13 local page
+requests, 13 local URL request jobs, and unchanged working-tree bytes, Git index,
+and HEAD. Raw NetLog remains outside Git at
+`/tmp/systura-chromium-1745788/aim-repeat-final.json`.
+
+Review beyond URL_REQUEST_START_JOB finds external DNS transactions and QUIC pool
+jobs for Google, plus non-loopback UDP connection attempts. SOCKET_CONNECT events
+for these attempts report -10 (ERR_ACCESS_DENIED). Thus zero external URL jobs does
+not establish zero external network attempts. The existing summary deliberately
+covers request jobs only; do not use it alone for local-only acceptance. NetLog
+also reports system resolver results, which do not establish fresh external DNS
+traffic or its absence. It is not an all-process packet capture.
+
+Next: extend acceptance inspection to connection and resolver events, then test
+suppression of speculative QUIC/DNS activity. Keep full offline acceptance open;
+no production settings, host networking, or acceptance scope changed.
