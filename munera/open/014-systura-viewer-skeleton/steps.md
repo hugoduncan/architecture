@@ -44,9 +44,9 @@ No item below is complete from document review alone.
 - [x] Implement incoming/outgoing relationships using node data only; show source, target, direction, kind, exact pin, missing-reviewable versus non-reviewable pins, and child-to-parent Refines.
 - [x] Implement endpoint selection and Back by direct node reads, including search-hidden and graph-absent IDs; preserve list counts and label successful graph-absent detail.
 - [x] Add browser checks for search, clear-search, counts, selection, traversal, Back, provenance, and exact large-number display.
-- [ ] Test hostile text in titles, definitions, and diagnostics; verify literal display without scripts, active authored links, or external requests.
+- [x] Test hostile text in titles, definitions, and diagnostics; verify literal display without scripts, active authored links, or external requests.
   - [x] Verify hostile titles and definitions through real CLI/service/Chromium reads; assert literal HTML/Markdown, no authored active elements, same-origin application resource entries, and repository preservation.
-  - [ ] Add integrated hostile diagnostic coverage; retain separate full network acceptance.
+  - [x] Add integrated hostile diagnostic coverage through a real malformed-pin CLI error; retain separate full network acceptance.
 
 ## Slice 4 — Refresh and failures
 

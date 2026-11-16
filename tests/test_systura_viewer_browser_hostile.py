@@ -28,6 +28,7 @@ class BrowserHostileTextTests(RepoFixture):
         head = self.repo.git('rev-parse', 'HEAD')
         completed = threading.Event()
         outcomes = []
+        diagnostic_state = []
         page = b'''<!doctype html><iframe src="/" id="app"></iframe>
 <script type="module">
 const assert = (value, message) => { if (!value) throw Error(message); };
@@ -61,6 +62,19 @@ try {
   assert(!frame.contentWindow.authoredExecuted, 'no authored script execution');
   assert(!doc.querySelector('#list img, #list script, #list a, #detail img, #detail script, #detail a'),
     'no authored active elements');
+  const changed = await fetch('/test-invalid-pin', {method: 'POST'});
+  assert(changed.ok, 'fixture edit');
+  doc.querySelector('#refresh').click();
+  await until(() => doc.querySelector('#detail-status').textContent.includes('invalid-catalog'));
+  const diagnostics = JSON.parse(doc.querySelector('#detail').textContent);
+  assert(diagnostics.some(item => item.message.includes('<svg/onload=window.authoredExecuted=true>')), 'literal hostile diagnostic');
+  assert(doc.querySelector('#graph-status').textContent.includes('invalid-catalog'), 'graph failure');
+  assert(!doc.querySelector('#detail h2'), 'no old detail on diagnostic failure');
+  await new Promise(resolve => frame.contentWindow.requestAnimationFrame(() =>
+    frame.contentWindow.requestAnimationFrame(resolve)));
+  assert(!frame.contentWindow.authoredExecuted, 'no diagnostic script execution');
+  assert(!doc.querySelector('#detail svg, #detail img, #detail script, #detail a, #graph-status img, #graph-status script, #graph-status a'),
+    'no diagnostic active elements');
   const resources = frame.contentWindow.performance.getEntriesByType('resource');
   assert(resources.some(entry => entry.name.includes('/api/node')), 'network observation includes detail');
   assert(resources.every(entry => new URL(entry.name).origin === location.origin),
@@ -72,7 +86,17 @@ await fetch('/test-result', {method: 'POST', body: outcome});
 
         class TestPageHandler(ViewerHandler):
             def do_POST(self):
-                if self.path == '/test-result':
+                if self.path == '/test-invalid-pin':
+                    # A real malformed relationship makes the public CLI include
+                    # authored text in its error message and diagnostics.
+                    if tree_state(self_repo.root) != before:
+                        self.send_bytes(500, b'repository changed during reads', 'text/plain')
+                        return
+                    self_repo.write({'R1': {'title': hostile, 'links': [
+                        ('Depends on', 'R2@<svg/onload=window.authoredExecuted=true>', 'R2')]}, 'R2': {}})
+                    diagnostic_state.append(tree_state(self_repo.root))
+                    self.send_bytes(200, b'ok', 'text/plain')
+                elif self.path == '/test-result':
                     outcomes.append(self.rfile.read(int(self.headers['Content-Length'])).decode())
                     self.send_bytes(200, b'ok', 'text/plain')
                     completed.set()
@@ -85,6 +109,7 @@ await fetch('/test-result', {method: 'POST', body: outcome});
                 else:
                     super().do_GET()
 
+        self_repo = self.repo
         adapter = ReadAdapter(self.repo.root)
         self.addCleanup(adapter.close)
         with ViewerServer(adapter) as server:
@@ -107,5 +132,7 @@ await fetch('/test-result', {method: 'POST', body: outcome});
             finally:
                 server.shutdown()
                 thread.join()
-        self.assertEqual(before, tree_state(self.repo.root))
+        self.assertEqual(1, len(diagnostic_state))
+        self.assertNotEqual(before, diagnostic_state[0])
+        self.assertEqual(diagnostic_state[0], tree_state(self.repo.root))
         self.assertEqual(head, self.repo.git('rev-parse', 'HEAD'))

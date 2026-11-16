@@ -178,4 +178,5 @@ release produces the valid empty-model state. Remaining acceptance checks stay o
 Real Chromium now verifies hostile titles and definition HTML/Markdown through
 the production service and CLI. Text remains literal, no authored active elements
 appear, and observed application resources stay on the local origin. Integrated
-hostile diagnostic coverage and full network/accessibility acceptance remain open.
+hostile diagnostics now have real malformed-pin error coverage: authored SVG text
+stays literal and does not execute. Full network/accessibility acceptance remains open.

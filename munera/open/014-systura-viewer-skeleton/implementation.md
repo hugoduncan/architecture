@@ -548,3 +548,20 @@
   evidence does not establish that boundary. Accessibility, browser HTTP safety,
   offline inspection, and handoff remain open. No scope change or blocker.
   Unrelated working-tree edits were preserved.
+
+## 2026-11-16 — Slice 3g: integrated hostile diagnostics
+
+- Extended the real Chromium hostile-text test with an external malformed-pin edit.
+  The public CLI includes authored SVG text in error diagnostics; graph failure and
+  detail diagnostics remain literal, with no active SVG or script effect. Resource
+  timing remains local; this is not full browser network capture.
+- Relationship tokens cannot contain spaces: the initial HTML fixture produced a
+  generic syntax error. A space-free SVG token exercises actual authored diagnostic
+  content. Preservation checks run before the deliberate edit and after failed reads;
+  HEAD remains unchanged. No mocks, production changes, or dependencies added.
+- Verification: hostile, renderer, app, and HTTP unittest modules — 9 passed; Node
+  presentation tests — 3 passed. Final hostile test after adding the pre-edit
+  preservation check — 1 passed. No Clojure changes.
+- Next: Slice 5 browser HTTP safety, accessibility, offline inspection, full regression,
+  usage documentation, and decision handoff remain open. No scope change or blocker.
+  Unrelated working-tree changes were preserved.
