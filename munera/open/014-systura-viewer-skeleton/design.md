@@ -60,37 +60,11 @@ retry. Preserve CLI diagnostics, including `writer-busy` and recovery-required e
 do not recover or repair automatically. CLI reads may create their documented
 Git-metadata lock file, but must not change model files, staging, or commits.
 
-### Small exploration interface
+### Exploration and observations
 
-Provide a searchable proposition list and selected detail region. Search by ID or
-title. Include isolated and retired nodes; show visible/total counts and clear-search.
-Detail shows supplied identity, entity, type, revision, lifecycle, location, pending
-state, committed reference, and definition text. Render text literally, not as HTML.
-
-Show incoming and outgoing relationships with source, target, kind, direction, and
-stored pin. Distinguish an absent reviewable pin from a kind that takes no pin.
-Keep different kinds separate. Explain Refines as child-to-parent. Endpoint controls
-select the corresponding proposition; a Back control restores the prior selection.
-Traversal can reveal a search-hidden endpoint without describing it as missing.
-
-Use shared proposition IDs and direct representation inputs for `list-item` and
-`detail`; do not introduce a general context framework. Layout and emphasis must
-not change model meaning. Use native keyboard controls, visible focus, labelled
-regions, and announced loading/error status.
-
-### Observations and failures
-
-Show repository, captured HEAD, working state, scope, and last-loaded status for each
-result. Graph and detail are separate observations, not an atomic snapshot. Refresh
-reloads the graph and selected detail; preserve selection by ID when it still exists.
-Invalidate old detail while replacing its graph; identify a removed selection.
-Late responses must not replace a newer selection or refresh.
-
-Distinguish initial loading, valid empty model, no matches, unavailable CLI,
-unsupported/malformed output, CLI failure, and service disconnection. A failed refresh
-may retain data only with an explicit stale label and retry action. Show supplied
-diagnostics separately; never turn a failure into an empty model, derive freshness
-from graph pins, or display an approval verdict.
+[Exploration and observations](design/exploration-and-observations.md) defines the
+list/detail interface, relationship ownership, endpoint traversal, refresh, and
+failure states. It is part of this design.
 
 ### Local safety
 
@@ -122,6 +96,10 @@ protocol requirements or claim that these deferred product obligations are compl
   including isolated/retired nodes, distinct edge kinds, pins, and pending content.
 - Browser checks cover search, traversal, Back, refresh after external edits, removed
   selection, narrow layout, keyboard-only use, and screen-reader status announcements.
+  Change an edge or pin between graph and node reads: detail uses only node data
+  and provenance. Add an endpoint after graph load: traversal and Back can read it
+  without changing list counts. Remove it before traversal: show `unknown-id`, not
+  unrelated content. Refresh also reads a selected ID absent from the new graph.
 - Tests cover empty/no-match states, missing CLI, incompatible output, busy/recovery
   errors, timeout, disconnection, stale retained data, and out-of-order responses.
 - Safety checks cover hostile text, path/command injection, cross-origin requests,

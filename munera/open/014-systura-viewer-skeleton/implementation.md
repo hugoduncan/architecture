@@ -30,3 +30,12 @@
   request rejection. Check the policy against
   `systura/systura-viewer/decisions/VIEW-D3-use-a-request-token-and-localhost-by-default.md`;
   its secret-token obligation applies to writes, not automatically to this read slice.
+
+## 2026-11-16 — Relationship observation follow-up
+
+- Public read envelopes use scope `complete` for graph and `node` for detail.
+  Node diagnostics are filtered to the selected source ID, even though incoming
+  edges are included (`scripts/systura_review.py`, `PROJECTIONS` and `run`). Do not
+  treat detail diagnostics as a complete neighborhood validation report.
+- Detailed exploration rules are linked from design.md to keep design sections
+  below the Ramora size limit. No application code changed.
