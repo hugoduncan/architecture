@@ -441,3 +441,20 @@ SOCKET_CONNECT evidence. This single run does not establish repeatability or
 identify the original preconnect caller. Resolver probes remain external attempts;
 full offline acceptance is not complete. Next: repeat the configuration and assess
 probe avoidance separately. No host network or production setting changed.
+
+
+## Disabled prediction repeat (2026-11-16)
+
+Repeated the same disposable-profile configuration under `offline-macos.sb`, with
+CHROMIUM set to the prediction wrapper above and CHROME_NET_LOG set to
+`/tmp/systura-chromium-1745788/prediction-repeat.json`. Exploration and preservation
+pass again: 13 local page requests and URL jobs, unchanged working-tree bytes,
+Git index bytes/entries, and HEAD. All HTTP stream controller preconnect fields
+are false. Two UDP probes to `[2001:4860:4860::8888]:443` still have matching
+SOCKET_CONNECT errors -10. The report is reproducible with
+`python3 viewer/tests/netlog_summary.py` followed by the capture path.
+
+This confirms the prior result in a second run, not universal suppression or
+all-process capture. Next: assess supported probe avoidance independently of
+network prediction. Offline acceptance remains open; normal viewer behavior,
+host networking, and the acceptance scope are unchanged.

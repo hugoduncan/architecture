@@ -259,6 +259,6 @@ no runtime, host-network, or scope change.
 An isolated snapshot trial with `net.network_prediction_options = 2` in the
 disposable profile passes exploration and preservation. All 13 URL jobs are local;
 no preconnect marker appears, but two external IPv6 UDP probes are denied with -10.
-See acceptance.md for reproduction and limits. Next: repeat this configuration
-and assess probe avoidance separately. No normal viewer or host setting changed;
+See acceptance.md for reproduction and limits. A second isolated run confirms the same result: no true preconnect markers and
+two denied external IPv6 UDP probes. Next: assess probe avoidance separately. No normal viewer or host setting changed;
 full offline acceptance remains open.

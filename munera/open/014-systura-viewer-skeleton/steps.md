@@ -183,5 +183,7 @@ No item below is complete from document review alone.
 - [x] Test disabled network prediction in the disposable acceptance profile and
   repeat isolated capture: 13 local URL jobs, no preconnect markers, and two denied
   external IPv6 UDP probes. Exploration and preservation pass.
-- [ ] Repeat the disabled-prediction capture and assess remaining resolver probes;
-  do not infer all-process local-only traffic from absent preconnect markers.
+- [x] Repeat the disabled-prediction capture: exploration/preservation pass again;
+  13 local URL jobs, no true preconnect markers, and two denied IPv6 UDP probes.
+- [ ] Assess supported avoidance of the remaining resolver probes; absent
+  preconnect markers do not establish all-process local-only traffic.

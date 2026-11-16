@@ -1304,3 +1304,16 @@ remain unassessed and no satisfaction or new runtime test evidence is claimed.
   suffice for this configuration trial; no mocks or new tests. Requested skills
   read. Raw logs and temporary wrapper stay outside Git; acceptance.md records
   the profile input and evidence limits. Offline checklist items remain open.
+
+
+## 2026-11-16 — Disabled prediction repeat verification
+
+- Repeated the isolated disposable-profile capture: exploration/preservation pass,
+  13 local URL jobs, no true preconnect markers, and two denied IPv6 UDP probes.
+  This confirms the prior observation, not local-only acceptance. Next: assess
+  supported resolver-probe avoidance; raw logs remain outside Git.
+- Verification: netlog, browser-app, and browser-keyboard unittest modules — 5
+  passed; Node presentation tests — 3 passed. Existing state and real-process
+  tests cover this configuration-only slice; no mocks or new tests needed. Both
+  requested skills were read; no Clojure, runtime, dependency, host-network, or
+  scope changes. No human blocker established; offline acceptance stays open.
