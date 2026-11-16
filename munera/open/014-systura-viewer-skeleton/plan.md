@@ -160,3 +160,8 @@ with an actual held CLI lock and an unfinished fixture journal. Errors retain st
 list provenance and requested identity, clear old detail, and require explicit
 Refresh after the fixture removes the obstruction. Viewer reads leave the journal
 unchanged. Response ordering and remaining acceptance checks are still open.
+
+Real Chromium now verifies that delayed node successes and `unknown-id` errors
+cannot replace a newer selection. A test-server barrier holds the real CLI response
+until the newer detail loads. Back then reads the earlier identity directly.
+Overlapping refresh and delayed Back response checks remain open.

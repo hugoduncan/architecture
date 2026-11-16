@@ -1,0 +1,147 @@
+"""Real Chromium fetches through the production HTTP and CLI boundaries."""
+
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import tempfile
+import threading
+
+from scripts.systura_viewer_http import ViewerHandler, ViewerServer
+from scripts.systura_viewer_process import ReadAdapter
+from tests.systura_fixtures import RepoFixture, tree_state
+
+
+class BrowserOrderingTests(RepoFixture):
+    def test_late_success_cannot_replace_new_selection(self):
+        self.check_late_response(False)
+
+    def test_late_error_cannot_replace_new_selection(self):
+        self.check_late_response(True)
+
+    def check_late_response(self, missing):
+        browser = (os.environ.get('CHROMIUM') or shutil.which('chromium')
+                   or '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome')
+        if not Path(browser).is_file():
+            self.skipTest('Set CHROMIUM to a current Chromium executable')
+        self.repo.commit('model', {'R1': {}, 'R2': {}})
+        blocked = threading.Event()
+        release = threading.Event()
+        self.addCleanup(release.set)
+        before = tree_state(self.repo.root)
+        head = self.repo.git('rev-parse', 'HEAD')
+        completed = threading.Event()
+        outcomes = []
+        expected_states = [before]
+        page = b'''<!doctype html><iframe src="/" id="app"></iframe>
+<script type="module">
+const assert = (value, message) => { if (!value) throw Error(message); };
+const frame = document.querySelector('#app');
+await new Promise(resolve => frame.addEventListener('load', resolve));
+const doc = frame.contentDocument;
+function until(predicate) {
+  if (predicate()) return Promise.resolve();
+  return new Promise(resolve => {
+    const observer = new MutationObserver(() => {
+      if (predicate()) { observer.disconnect(); resolve(); }
+    });
+    observer.observe(doc.body, {subtree: true, childList: true, characterData: true});
+  });
+}
+let outcome;
+try {
+  await until(() => doc.querySelector('#list button'));
+  const control = async phase => {
+    const response = await fetch('/test-control/' + phase, {method: 'POST'});
+    assert(response.ok, phase);
+  };
+  await control('arm');
+  doc.querySelectorAll('#list button')[0].click();
+  await control('blocked');
+  doc.querySelectorAll('#list button')[1].click();
+  await until(() => doc.querySelector('#detail h2')?.textContent === 'R2');
+  const detail = doc.querySelector('#detail').textContent;
+  const status = doc.querySelector('#detail-status').textContent;
+  // Wait for the browser to consume the released HTTP body, not just for the
+  // server to write it. Two frame turns let fetch continuations render.
+  const consumed = new Promise(resolve => {
+    const observer = new frame.contentWindow.PerformanceObserver(list => {
+      if (list.getEntries().some(entry => entry.name.endsWith('/api/node?id=R1'))) {
+        observer.disconnect(); resolve();
+      }
+    });
+    observer.observe({type: 'resource'});
+  });
+  await control('release');
+  await consumed;
+  await new Promise(resolve => frame.contentWindow.requestAnimationFrame(() =>
+    frame.contentWindow.requestAnimationFrame(resolve)));
+  assert(doc.querySelector('#detail').textContent === detail, 'late response preserves newer detail');
+  assert(doc.querySelector('#detail-status').textContent === status, 'late response preserves newer status');
+  doc.querySelector('#back').click();
+  await until(() => doc.querySelector('#detail-status').textContent.includes('BACK_RESULT'));
+  outcome = 'PASS: browser reads';
+} catch (error) { outcome = 'FAIL: ' + error.message; }
+await fetch('/test-result', {method: 'POST', body: outcome});
+</script>'''.replace(b'BACK_RESULT', b'unknown-id' if missing else b'Loaded R1.')
+
+        repo = self.repo
+
+        class TestPageHandler(ViewerHandler):
+            def send_bytes(self, status, body, content_type):
+                if self.path == '/api/node?id=R1' and not release.is_set():
+                    blocked.set()
+                    if not release.wait(15):
+                        raise RuntimeError('Response barrier timed out')
+                super().send_bytes(status, body, content_type)
+
+            def do_POST(self):
+                if self.path == '/test-control/arm':
+                    if missing:
+                        repo.write({'R2': {}})
+                        expected_states.append(tree_state(repo.root))
+                    self.send_bytes(200, b'ok', 'text/plain')
+                elif self.path == '/test-control/blocked':
+                    ready = blocked.wait(10)
+                    self.send_bytes(200 if ready else 500, b'barrier', 'text/plain')
+                elif self.path == '/test-control/release':
+                    release.set()
+                    self.send_bytes(200, b'ok', 'text/plain')
+                elif self.path == '/test-result':
+                    outcomes.append(self.rfile.read(int(self.headers['Content-Length'])).decode())
+                    self.send_bytes(200, b'ok', 'text/plain')
+                    completed.set()
+                else:
+                    super().do_POST()
+
+            def do_GET(self):
+                if self.path == '/test-page':
+                    self.send_bytes(200, page, 'text/html; charset=utf-8')
+                else:
+                    super().do_GET()
+
+        adapter = ReadAdapter(self.repo.root)
+        self.addCleanup(adapter.close)
+        with ViewerServer(adapter) as server:
+            server.RequestHandlerClass = TestPageHandler
+            thread = threading.Thread(target=server.serve_forever)
+            thread.start()
+            try:
+                with tempfile.TemporaryDirectory() as profile:
+                    process = subprocess.Popen([
+                        browser, '--headless', '--no-first-run',
+                        '--disable-background-networking', f'--user-data-dir={profile}',
+                        f'http://127.0.0.1:{server.server_port}/test-page',
+                    ], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                    try:
+                        self.assertTrue(completed.wait(20), 'Browser did not report a result')
+                        self.assertEqual(['PASS: browser reads'], outcomes)
+                    finally:
+                        process.terminate()
+                        process.wait(timeout=10)
+            finally:
+                release.set()
+                server.shutdown()
+                thread.join()
+        self.assertEqual(expected_states[-1], tree_state(self.repo.root))
+        self.assertEqual(head, self.repo.git('rev-parse', 'HEAD'))

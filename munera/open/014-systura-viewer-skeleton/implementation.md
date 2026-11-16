@@ -429,3 +429,20 @@
   fixture removal. No mocks, production changes, dependencies, or Clojure changes.
 - Next: deterministic late-response checks and remaining failure/acceptance cases.
   No scope change or blocker. Unrelated working-tree changes were preserved.
+
+
+## 2026-11-16 — Slice 4f: delayed selection responses
+
+- Real Chromium now receives a delayed real node success or `unknown-id` response
+  after newer detail has loaded. Neither response changes newer detail/status; Back
+  still reads the earlier ID. Test-only HTTP barriers run after CLI completion, so
+  they do not block the adapter's serialized reads. Resource completion and browser
+  frame barriers replace sleeps. No production changes, mocks, or dependencies.
+- Removing a definition alone leaves invalid fixture indexes; the error fixture now
+  rewrites its model and indexes together. Preservation checks compare the resulting
+  fixture state and unchanged HEAD after browser reads.
+- Verification: ordering, failures, changes, app, reads, and HTTP unittest modules
+  — 16 passed; Node presentation tests — 3 passed. No Clojure changes.
+- Next: overlapping refresh and delayed Back responses still need coverage. Full
+  accessibility, browser safety, offline, and handoff acceptance remain open. No
+  scope change or blocker. Unrelated working-tree changes were preserved.
