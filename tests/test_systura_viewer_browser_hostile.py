@@ -16,8 +16,8 @@ class BrowserHostileTextTests(RepoFixture):
     def test_authored_title_and_definition_remain_inert(self):
         browser = (os.environ.get('CHROMIUM') or shutil.which('chromium')
                    or '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome')
-        if not Path(browser).is_file():
-            self.skipTest('Set CHROMIUM to a current Chromium executable')
+        if not Path(browser).is_file() or not shutil.which('node'):
+            self.skipTest('Current Chromium and Node are required')
         hostile = ('<img src="https://example.invalid/authored" '
                    'onerror="window.authoredExecuted=true">'
                    '<script>window.authoredExecuted=true</script>'
@@ -101,13 +101,10 @@ try {
   assert(!doc.querySelector('#graph-failure').textContent, 'failed observation cleared on retry');
   doc.querySelector('#list button').click();
   await until(() => doc.querySelector('#detail h2'));
-  const resources = frame.contentWindow.performance.getEntriesByType('resource');
-  assert(resources.some(entry => entry.name.includes('/api/node')), 'network observation includes detail');
-  assert(resources.every(entry => new URL(entry.name).origin === location.origin),
-    'only same-origin resources');
   outcome = 'PASS: browser reads';
 } catch (error) { outcome = 'FAIL: ' + error.message; }
 await fetch('/test-result', {method: 'POST', body: outcome});
+document.body.dataset.outcome = outcome;
 </script>''' 
 
         class TestPageHandler(ViewerHandler):
@@ -147,17 +144,16 @@ await fetch('/test-result', {method: 'POST', body: outcome});
             thread.start()
             try:
                 with tempfile.TemporaryDirectory() as profile:
-                    process = subprocess.Popen([
-                        browser, '--headless', '--no-first-run',
-                        '--disable-background-networking', f'--user-data-dir={profile}',
+                    result = subprocess.run([
+                        'node', str(Path(__file__).resolve().parents[1] /
+                                    'viewer/tests/hostile-network.mjs'),
+                        browser, profile,
                         f'http://127.0.0.1:{server.server_port}/test-page',
-                    ], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-                    try:
-                        self.assertTrue(completed.wait(20), 'Browser did not report a result')
-                        self.assertEqual(['PASS: browser reads'], outcomes)
-                    finally:
-                        process.terminate()
-                        process.wait(timeout=10)
+                    ], capture_output=True, text=True, timeout=30)
+                    self.assertEqual(0, result.returncode, result.stdout + result.stderr)
+                    self.assertTrue(completed.is_set(), 'Browser did not report a result')
+                    self.assertEqual(['PASS: browser reads'], outcomes)
+                    self.assertIn('PASS: full-scenario page requests', result.stdout)
             finally:
                 server.shutdown()
                 thread.join()

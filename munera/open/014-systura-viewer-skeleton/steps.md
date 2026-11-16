@@ -184,7 +184,7 @@ hostile-content external-request safety checks above.
 
 ## Test re-review follow-up — 2026-11-16
 
-- [ ] Retain page-request evidence across the full hostile-content scenario in
+- [x] Retain page-request evidence across the full hostile-content scenario in
   `tests/test_systura_viewer_browser_hostile.py`. The only resource-entry check
   runs after `frame.contentWindow.location.reload()`, which discards the earlier
   document's performance timeline. Thus it does not check requests caused by the
