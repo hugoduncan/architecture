@@ -74,6 +74,8 @@ No item below is complete from document review alone.
 ## Slice 5 — Acceptance and handoff
 
 - [ ] Execute the HTTP matrix in current desktop Chromium, including normal GET without Origin, unrelated-site fetches, and same-host different-port fetches; capture headers and no-child evidence for rejected reads.
+  - [x] Real Chromium GETs cover same-origin without Origin, same-host different-port (`same-site`), and localhost-to-numeric-loopback (`cross-site`), using CORS and no-CORS modes. Captured request headers, 403 error-only bodies, opaque/blocked browser results, and a real child sentinel establish rejection before CLI execution.
+  - [ ] Complete browser navigation/preflight coverage; forbidden header variants remain direct-HTTP evidence, not browser-generated cases.
 - [ ] Complete keyboard-only and screen-reader exploration, traversal, Back, refresh, loading/error announcements, and narrow-layout checks; record exact browser, Python, OS, and assistive-tool versions.
 - [ ] Inspect this repository offline through the viewer and capture network activity; verify only local requests during normal operation.
 - [ ] Compare model files, Systura indexes, Git index, and HEAD before/after read/safety sessions, excluding deliberate fixture edits; allow only the documented Git-metadata lock creation.

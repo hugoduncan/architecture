@@ -120,7 +120,8 @@ and literal hostile text. Direct HTTP policy and process lifecycle tests pass.
 
 Full regression on 2026-11-16: 315 Python tests passed; 3 Node presentation tests
 passed. See implementation.md for commands and environment versions. These results
-do not complete browser HTTP-policy acceptance, keyboard/screen-reader checks,
+include browser same-origin and cross-origin GET admission checks, but do not
+complete browser navigation/preflight acceptance or keyboard/screen-reader checks,
 narrow-layout checks, or offline network inspection of this repository. Usage
 documentation is available in [viewer/README.md](../../../viewer/README.md).
 Project-decision reconciliation and orientation updates remain.

@@ -600,3 +600,22 @@
   checks, then decision reconciliation and orientation handoff. Documentation
   links to the task evidence so later acceptance can update its limits. Existing
   unrelated state/workflow edits were preserved. No blocker or design change.
+
+
+## 2026-11-16 — Slice 5c: browser origin boundary
+
+- Real Chromium now exercises same-origin, same-host different-port, and
+  localhost-to-numeric-loopback GETs in CORS and no-CORS modes. Captured headers
+  show absent Origin for normal reads and no-CORS reads, foreign Origin for CORS,
+  and distinct same-origin/same-site/cross-site fetch metadata. Rejected responses
+  contain only errors; the browser sees blocked CORS or opaque no-CORS results.
+- A real sentinel child leaves no marker for rejected requests. Temporary model
+  files, Git index, and HEAD remain unchanged. No mocks, production changes,
+  dependencies, API changes, or Clojure changes.
+- Verification: `python3 -m unittest tests.test_systura_viewer_browser_policy
+  tests.test_systura_viewer_http tests.test_systura_viewer_http_policy` — 13 passed.
+- Next: browser navigation/preflight checks remain; JavaScript cannot generate
+  duplicate or forged forbidden headers, so those remain direct-HTTP evidence.
+  The cross-site source is local localhost, not an external network site.
+  Accessibility, offline inspection, and decision handoff remain open. No blocker
+  or scope change. Unrelated working-tree changes were preserved.
