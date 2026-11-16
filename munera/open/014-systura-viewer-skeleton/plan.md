@@ -191,5 +191,7 @@ inspect browser background traffic. No runtime delivery or scope change.
 
 The isolated repository check now flushes Chromium NetLog as well as capturing
 page requests. Exploration and preservation pass, but browser background services
-attempt external requests. Offline acceptance remains open pending correlation
-of those attempts with outcomes; see acceptance.md. No scope change is inferred.
+attempt external requests. Correlation now shows 10 external attempts ending in ERR_ACCESS_DENIED and 13
+local job starts without job errors. Offline operation passes, but literal local-only
+request acceptance remains open. Next: test background-service configuration and
+repeat capture; see acceptance.md. No scope change is inferred.

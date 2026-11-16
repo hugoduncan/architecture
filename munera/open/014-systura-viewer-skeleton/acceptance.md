@@ -72,3 +72,26 @@ separate viewer requests from browser services. Record whether the existing
 acceptance wording is met; do not silently exclude background attempts or equate
 an attempted request with a successful external connection. OS isolation remains
 separate evidence. This follow-up can proceed without human intervention.
+
+## Correlated offline outcomes (2026-11-16)
+
+A fresh isolated run passed exploration and preservation with 13 local page
+requests. `viewer/tests/netlog_summary.py` correlates URL_REQUEST_START_JOB begin
+and end events by source type/ID, without printing paths, queries, or headers.
+Run it with `python3 viewer/tests/netlog_summary.py /path/to/netlog.json`.
+Job-start completion alone is not proof of response delivery; the browser harness
+supplies the separate application success evidence.
+
+The fresh capture contains 13 local job starts completed without a job error and
+10 external job attempts, all ending with -10 (`ERR_ACCESS_DENIED`, as named by
+the capture constants). External attempts comprise time (1), accounts (2), Google
+async (1), gstatic keys (1), updates (2), and autofill (3). All have `not an origin`
+as initiator. Autofill attempts use the local page's network-isolation key; do not
+claim they are unrelated to page use. These results establish denied attempts,
+not absence of external attempts. Raw logs remain outside Git.
+
+The literal local-only-request acceptance is not met by this browser configuration.
+Offline functionality and OS denial pass, but the acceptance item stays unchecked.
+Next: test browser configuration that disables these background services and repeat
+capture, without changing normal viewer behavior or weakening the acceptance rule.
+If that cannot meet the rule, request a scope decision with the measured evidence.

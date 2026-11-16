@@ -117,5 +117,8 @@ No item below is complete from document review alone.
 
 - [x] Add opt-in browser-wide NetLog and graceful browser exit; verify complete JSON
   after isolated repository exploration and unchanged repository/index/HEAD.
-- [ ] Correlate external background request attempts with NetLog outcomes and review
+- [x] Correlate external background request attempts with NetLog outcomes and review
   the local-only acceptance claim. Page requests alone remain insufficient.
+
+- [ ] Test background-service suppression in the isolated browser and repeat NetLog
+  review; denied external attempts do not meet literal local-only acceptance.

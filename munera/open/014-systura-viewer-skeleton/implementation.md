@@ -1037,3 +1037,16 @@ remain unassessed and no satisfaction or new runtime test evidence is claimed.
   service, and CLI only, without mocks. Raw NetLog stays outside Git because it
   contains request metadata; reproducible capture instructions are in acceptance.md.
   Isolation is established; full offline acceptance remains open. No human blocker.
+
+## 2026-11-16 — Offline request outcome correlation
+
+- Added a small NetLog summary with state-based tests, no mocks. It correlates job
+  events by source and omits URL paths/queries/headers. Job-start completion is not
+  treated as response success; unfinished jobs remain explicit.
+- Fresh isolated repository check passed: 13 local page requests, unchanged files,
+  index, and HEAD. NetLog contains 10 external attempts, all ERR_ACCESS_DENIED;
+  acceptance.md records categories and limits. Literal local-only acceptance stays
+  open. Next: test browser background-service suppression, then repeat capture.
+- Verification: netlog, browser-app, and browser-keyboard unittest modules — 3
+  passed. No runtime changes, dependencies, Clojure changes, or scope change.
+  Both requested skills were read. Raw capture remains outside Git. No blocker.
