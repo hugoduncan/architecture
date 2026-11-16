@@ -805,3 +805,20 @@
   this partial handoff as complete index acceptance for later decisions. Spoken
   screen-reader and full offline acceptance remain open. No runtime or dependency
   change; unrelated state/workflow edits were preserved.
+
+## 2026-11-16 — Slice 5p: transport decision handoff
+
+- Recorded project decision 2 as VIEW-D5 revision 1 after active/archived index
+  and retained-history discovery. This selects transport separately from VIEW-D1's
+  delivery and VIEW-D3's write protection; neither existing choice was replaced.
+  Addresses links remain unassessed and unpinned. No runtime or schema changed.
+- Reindex preview contained only the new decision row and four relationship rows.
+  Applied it through the public maintenance CLI; working validation and relationship
+  index check passed with incomplete-pin diagnostics retained. This is authoring
+  evidence, not viewer read-only preservation evidence.
+- Verification: `python3 -m unittest tests.test_systura_viewer_http
+  tests.test_systura_viewer_browser_reads` — 7 passed. Existing real HTTP/Chromium
+  tests cover this unchanged transport; no new tests or mocks were needed.
+- Next: decisions 3–8, final index/orientation handoff, spoken screen-reader checks,
+  and full offline acceptance remain. No blocker or Clojure changes. Requested
+  skills were read; unrelated state/workflow edits were preserved.

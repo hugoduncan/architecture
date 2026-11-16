@@ -36,6 +36,11 @@ unassessed and unpinned; no satisfaction or acceptance is inferred.
   transport does not provide review consistency or write authorization.
 - **Candidate links:** Addresses VIEW-R12/R20; Related to VIEW-D1/D3.
 
+Handoff: [VIEW-D5 — Use Same-origin HTTP and JSON](../../../systura/systura-viewer/decisions/VIEW-D5-use-same-origin-http-and-json.md).
+The fixed HTTP asset/API routes and relative browser JSON reads implement this
+choice. It selects transport without replacing VIEW-D1's delivery choice or
+VIEW-D3's write protection. Addresses links remain unassessed and unpinned.
+
 ## 3. Bind one foreground service to one worktree
 
 - **Subject:** Repository selection and service lifetime.

@@ -93,6 +93,7 @@ No item below is complete from document review alone.
 - [x] Write usage documentation for startup/stop, prerequisites, two-operation CLI compatibility, numeric transport, prototype limits, errors/retry, and measured test evidence. See `viewer/README.md`; launcher, HTTP, and contract verification passed (17 tests).
 - [ ] Reconcile all eight project decisions with implementation under their completion rules; discover existing Systura records before allocation and record each resulting ID/path without invented approval or pins.
   - [x] Reconcile decision 1 as VIEW-D4 after index/history discovery; retain unassessed Addresses links.
-  - [ ] Reconcile decisions 2–8 and record their resulting IDs/paths.
+  - [x] Reconcile decision 2 as VIEW-D5 after index/history discovery; retain unassessed Addresses links. Working validation and relationship-index check pass.
+  - [ ] Reconcile decisions 3–8 and record their resulting IDs/paths.
 - [ ] Validate/rebuild affected Systura indexes under protocol rules after the decision handoff; keep this authoring evidence separate from viewer read-only preservation evidence.
 - [ ] Update current project/task orientation for the implemented feature and document deferred work and incomplete acceptance without claiming full viewer conformance.
