@@ -192,3 +192,22 @@
 - Next: integrate the policy into the foreground HTTP service, with fixed routes
   and assets, no-store/no-CORS responses, and direct HTTP rejection tests before
   marking service checklist items complete. No blocker. No Clojure code changed.
+
+
+## 2026-11-16 — Slice 2b: live HTTP read boundary
+
+- Added `ViewerServer` and its fixed graph/node handler. It binds only to loopback;
+  the caller owns adapter shutdown. Header admission precedes dispatch. Responses
+  use lossless integer transport, no-store, no CORS, and distinct transport errors;
+  valid CLI error envelopes remain intact with HTTP 200.
+- Live socket tests use real CLI reads and a real sentinel executable with a positive
+  control to establish no child starts on header rejection. They cover duplicates,
+  cross-origin metadata, route/parameter rejection, literal hostile IDs, exact large
+  revisions, and repository/HEAD preservation. No mocks or dependencies added.
+- Verification: `python3 -m unittest tests.test_systura_viewer_http
+  tests.test_systura_viewer_http_policy tests.test_systura_viewer_process
+  tests.test_systura_viewer_contract tests.test_systura_operation_lock` — 34 passed.
+- Next: launcher and packaged assets; asset requests need Host-only admission rather
+  than the API policy used by the current API-only handler. Add process-level Ctrl-C
+  and port-conflict tests. Live port-80 and Chromium checks remain unexecuted. No
+  scope change or blocker; no Clojure code changed.

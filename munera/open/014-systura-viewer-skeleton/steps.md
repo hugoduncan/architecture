@@ -20,8 +20,9 @@ No item below is complete from document review alone.
 ## Slice 2 — Local service
 
 - [x] Extract and test pure HTTP header admission, including duplicate fields and port-80 browser-origin serialization. This does not establish live HTTP or browser acceptance.
-- [ ] Wire header admission into the HTTP handler before CLI dispatch; verify rejection status, response headers, and no-child behavior through live requests.
+- [x] Wire header admission into the HTTP handler before CLI dispatch; verify rejection status, response headers, and no-child behavior through live requests.
 
+- [ ] Add packaged assets to the live handler; currently it serves only the two JSON read routes.
 - [ ] Add the foreground launcher with required canonical `--root`, optional `--port`, 127.0.0.1 binding, printed actual URL, and clear configuration/port-conflict errors.
 - [ ] Add fixed packaged-asset delivery and graph/node GET routes; reject arbitrary paths, unknown/duplicate parameters, browser-supplied roots/commands, and unsupported methods/routes.
 - [ ] Implement the complete HTTP admission policy, including duplicate-header detection, actual-port Host comparison, optional matching Origin, required same-origin fetch metadata, no CORS, and API no-store responses.
