@@ -178,3 +178,11 @@ are denied with a negative control before claiming isolation. A running local
 Podman machine is another possible route; browser/runtime compatibility still needs
 verification. Neither route has established full offline acceptance. Do not change
 host networking or treat a runtime timeout as a human blocker.
+
+## Verified offline isolation route
+
+The repository check passes under a loopback-only outer macOS sandbox, with
+external IPv4/IPv6 probes denied by EPERM. Chromium requires its inner sandbox
+to be disabled for this test only. See acceptance.md for reproducible invocation
+and limits. Final offline evidence review remains open: page capture does not
+inspect browser background traffic. No runtime delivery or scope change.

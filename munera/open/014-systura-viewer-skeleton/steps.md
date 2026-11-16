@@ -109,6 +109,8 @@ No item below is complete from document review alone.
   or obtain an approved full-offline test session; record evidence before completing
   the offline acceptance item above. No spoken screen-reader results are required.
 
-- [ ] Refine and verify local OS process isolation for offline acceptance. Initial
-  macOS sandbox trials did not complete the browser check; do not count them as
-  offline evidence. See implementation.md for tested limits.
+- [x] Refine and verify local OS process isolation: the repository browser check
+  passes under the outer macOS sandbox; IPv4/IPv6 external probes return EPERM.
+  See acceptance.md for the inner-browser-sandbox exception and capture limits.
+- [ ] Complete final offline evidence review, including background-traffic capture
+  limits; do not equate page capture with all-process network inspection.

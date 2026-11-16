@@ -157,3 +157,11 @@ screen-reader testing is excluded by the user's scope decision; desktop automati
 permission and operator speech results are not prerequisites for this task.
 Full offline verification still requires an approved isolated environment; existing
 page-level network evidence is not a substitute. No full VIEW-R11 satisfaction is claimed.
+
+## Verified offline isolation route
+
+The repository check passes under a loopback-only outer macOS sandbox, with
+external IPv4/IPv6 probes denied by EPERM. Chromium requires its inner sandbox
+to be disabled for this test only. See acceptance.md for reproducible invocation
+and limits. Final offline evidence review remains open: page capture does not
+inspect browser background traffic. No runtime delivery or scope change.

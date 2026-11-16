@@ -1,7 +1,7 @@
 """Opt-in acceptance: run from repository root with PYTHONPATH=. and bytecode disabled."""
 
 from pathlib import Path
-import subprocess, tempfile, threading
+import os, subprocess, tempfile, threading
 from scripts.systura_viewer_http import ViewerServer
 from scripts.systura_viewer_process import ReadAdapter
 from tests.systura_fixtures import tree_state
@@ -21,7 +21,7 @@ try:
         thread.start()
         try:
             with tempfile.TemporaryDirectory() as profile:
-                result = subprocess.run(['node', 'viewer/tests/repository-offline.mjs', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', profile, f'http://127.0.0.1:{server.server_port}/'], capture_output=True, text=True, timeout=40)
+                result = subprocess.run(['node', 'viewer/tests/repository-offline.mjs', os.environ.get('CHROMIUM', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'), profile, f'http://127.0.0.1:{server.server_port}/'], capture_output=True, text=True, timeout=40)
                 print(result.stdout, result.stderr)
                 assert result.returncode == 0
         finally:

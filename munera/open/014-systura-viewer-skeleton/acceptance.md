@@ -28,3 +28,27 @@ host network configuration without the operator's approval.
 
 Existing evidence covers 13 local page requests and repository preservation in
 both main and linked worktrees. It does not establish this full offline check.
+
+## Process-isolation evidence (2026-11-16)
+
+The repository check now accepts `CHROMIUM` as a browser executable override.
+`viewer/tests/offline-macos.sb` denies network operations except loopback and Unix
+sockets. Launching the entire Python harness under this policy also confines its
+Node, browser, and CLI children. IPv4 and IPv6 documentation-address TCP probes
+both returned OS `EPERM`, not a timeout. Loopback reads succeeded.
+
+Chromium's inner sandbox cannot initialize under this outer macOS sandbox. For
+this isolated acceptance run only, a temporary executable wrapper launched Chrome
+with `--no-sandbox`. This is not a recommended normal viewer launch option. The
+outer OS policy remained active; no host network settings changed. Command:
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=. CHROMIUM=/path/to/temporary-wrapper \
+  sandbox-exec -f viewer/tests/offline-macos.sb python3 viewer/tests/repository_offline.py
+```
+
+The check passed: 13 local page requests, selection of VIEW-R1, traversal to
+VIEW-R10, Back, refresh, and unchanged working-tree bytes, Git index, and HEAD.
+The normal browser invocation also passed after the isolated run. Background
+browser requests are not included in the page capture. Final acceptance must
+review this capture limit; this pass does not claim background-traffic inspection.

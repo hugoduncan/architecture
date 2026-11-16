@@ -1008,3 +1008,17 @@ remain unassessed and no satisfaction or new runtime test evidence is claimed.
   sandbox trials. No mocks or Clojure changes; both requested skills were read.
   Full offline checklist items remain open. Earlier access blocker text is historical;
   this pass does not establish that isolated execution requires human intervention.
+
+## 2026-11-16 — Offline isolation execution
+
+- Diagnosed the prior timeout: Chromium child sandbox initialization fails under
+  the outer macOS sandbox. A temporary `--no-sandbox` browser wrapper permits the
+  check while the inherited outer network policy stays active. No host networking
+  or normal viewer launch behavior changed.
+- Added the tested macOS policy and a CHROMIUM override to the opt-in harness.
+  Real IPv4/IPv6 documentation-address connections return EPERM. The isolated and
+  normal repository checks both pass with 13 local page requests and unchanged
+  working-tree bytes, Git index bytes/entries, and HEAD. No mocks or dependencies.
+- Next: final offline evidence review must address background-traffic capture limits;
+  page capture remains page-only. Do not infer full network inspection from denial
+  probes. No human blocker or Clojure changes; both requested skills were read.
