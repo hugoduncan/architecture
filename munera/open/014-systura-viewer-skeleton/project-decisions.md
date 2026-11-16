@@ -74,6 +74,11 @@ VIEW-D3 write protection. Addresses links remain unassessed and unpinned.
   explicitly; new operations need explicit adapter support.
 - **Candidate links:** Addresses VIEW-R15/R16/R19; Related to VIEW-D1.
 
+Handoff: [VIEW-D7 — Invoke a Same-checkout CLI Through Bounded Subprocesses](../../../systura/systura-viewer/decisions/VIEW-D7-invoke-a-same-checkout-cli-through-bounded-subprocesses.md).
+The process adapter and result-contract validator implement this choice. This records
+the invocation and compatibility mechanism, not a replacement of VIEW-D1 delivery
+or the CLI-provider requirements. Addresses links remain unassessed and unpinned.
+
 ## 5. Use direct semantic inputs before a context framework
 
 - **Subject:** Presentation composition.

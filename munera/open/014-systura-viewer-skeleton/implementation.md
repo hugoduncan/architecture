@@ -840,3 +840,21 @@
 - Next: decisions 4–8, final index/orientation handoff, spoken screen-reader checks,
   and full offline acceptance remain. No blocker. Requested skills were read;
   unrelated state/workflow edits were preserved.
+
+
+## 2026-11-16 — Slice 5r: CLI integration decision handoff
+
+- Recorded project decision 4 as VIEW-D7 revision 1 after active/archived index
+  and retained-history discovery. It selects invocation and compatibility rather
+  than replacing delivery or CLI-provider obligations. Addresses links remain
+  unassessed and unpinned; existing definitions/revisions are unchanged.
+- Reindex preview contained one decision row and four relationship rows. Applied
+  through the public maintenance CLI; working validation and relationship-index
+  check passed with incomplete-pin diagnostics retained. This is model authoring
+  evidence, not viewer read-only preservation evidence.
+- Verification: `python3 -m unittest tests.test_systura_viewer_process
+  tests.test_systura_viewer_contract` — 19 passed. Existing real-process tests cover
+  the unchanged adapter; no new tests, mocks, dependencies, or Clojure changes.
+- Next: decisions 5–8, final index/orientation handoff, spoken screen-reader checks,
+  and full offline acceptance remain. No blocker. Requested skills were read;
+  unrelated state/workflow edits were preserved.
