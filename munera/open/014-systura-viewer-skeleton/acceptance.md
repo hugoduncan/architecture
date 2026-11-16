@@ -113,3 +113,20 @@ No host network settings or production browser defaults changed.
 Next: inspect the remaining service triggers and test targeted configuration.
 Literal local-only acceptance remains open; the five denied attempts are not local
 requests. Raw NetLog remains outside Git. This trial needs no human decision yet.
+
+## Targeted suppression trial (2026-11-16)
+
+The acceptance wrapper now also uses `--test-type` and disables the network-time,
+hash-prefix real-time lookup, and search preconnect/prewarm feature candidates.
+The installed binary exposes `kNetworkTimeServiceQuerying`; both that spelling and
+`NetworkTimeServiceQuerying` were supplied. This combined trial does not establish
+which flags are effective individually. Production browser settings are unchanged.
+
+The isolated repository check again passed with 13 local page requests and unchanged
+files, Git index, and HEAD. NetLog shows three external attempts, all ending in
+ERR_ACCESS_DENIED: accounts.google.com `/ListAccounts` twice and www.google.com
+`/async/folae` once. Time and gstatic key requests are absent in this capture.
+No query values or raw logs are stored in Git. These are denied attempts, not local
+requests; full acceptance remains open. Next: inspect account-list and async
+service configuration without redirecting their requests to the viewer or changing
+host network settings. No human decision is required for that investigation.

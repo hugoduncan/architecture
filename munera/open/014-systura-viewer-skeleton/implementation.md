@@ -1063,3 +1063,17 @@ remain unassessed and no satisfaction or new runtime test evidence is claimed.
   no mocks, dependencies, or Clojure changes. Requested skills were read.
 - Next: inspect remaining service triggers and test targeted suppression. Local-only
   acceptance remains open; no human blocker or scope change is established.
+
+## 2026-11-16 — Targeted browser-service suppression
+
+- Extended the acceptance-only wrapper with test mode and time, hash-prefix lookup,
+  and search preconnect/prewarm feature candidates. Combined capture reduces five
+  external attempts to three; individual flag effects are not established.
+- Isolated repository exploration passes with 13 local page requests and unchanged
+  files/index/HEAD. Remaining account-list (2) and async (1) attempts all end in
+  ERR_ACCESS_DENIED. Next: investigate those triggers; local-only acceptance stays
+  open. No host network or production behavior changed.
+- Verification: netlog, browser-app, and browser-keyboard unittest modules — 3
+  passed; Node presentation tests — 3 passed. Real browser/processes and state
+  assertions, no mocks. No dependencies or Clojure changes; requested skills read.
+  No scope change or human blocker. Raw capture remains outside Git.

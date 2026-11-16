@@ -123,5 +123,8 @@ No item below is complete from document review alone.
 - [x] Test background-service suppression in the isolated browser and repeat NetLog
   review; denied external attempts do not meet literal local-only acceptance.
 
-- [ ] Investigate the five remaining browser-service attempts after suppression;
-  repeat isolated capture before claiming local-only requests.
+- [x] Investigate the five remaining browser-service attempts and repeat isolated
+  capture with targeted suppression; three denied attempts remain, so acceptance
+  is still open.
+- [ ] Investigate the remaining account-list and async requests; repeat isolated
+  capture before claiming local-only requests.
