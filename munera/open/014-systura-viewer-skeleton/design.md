@@ -111,72 +111,16 @@ protocol requirements or claim that these deferred product obligations are compl
 - Model files, index, and HEAD remain unchanged; network inspection shows only local
   requests. Existing CLI tests pass. Usage documents prototype limits and test evidence.
 
-Execution records are in plan.md, steps.md, and implementation.md. The contract validation and fixed process adapter are implemented; real fixture reads and busy/recovery errors now pass through the adapter. Adapter failure cases now have real-process coverage. Adapter timeout and active-shutdown tests pass. Successful concurrent graph/node reads now have serialization and child-reaping coverage. The pure HTTP header admission rules now have parsed-header tests. The HTTP read handler now enforces admission before dispatch, with live socket tests. Fixed packaged assets load with Host-only admission; the shell supports read-only exploration. The foreground launcher now validates configuration, prints its loopback URL, and stops on Ctrl-C. Real-process tests cover startup, port conflicts, canonical root aliases, and idle shutdown. Active-read service shutdown now has real-process coverage with a barrier-controlled child in a disposable checkout. Direct HTTP safety checks now cover the service matrix and injection rejection. Port-80 rules have parsed-header coverage only, not live binding evidence. Browser behavior and Chromium safety acceptance remain pending.
+## Current implementation evidence
 
-Slice 3 now has pure list/detail presentation inputs with Node state-based tests.
-Graph-only search/counts and node-only detail/provenance preserve exact transport
-strings. A literal DOM renderer now consumes these inputs and has narrow real-Chromium
-checks for text safety and native control identity. Both modules are now wired to
-the application shell and production asset routes. Basic browser reads, navigation, and refresh have executable coverage;
-full browser acceptance remains pending.
+The public read adapter, local service, and list/detail UI are implemented.
+Real-process and Chromium tests cover exact numeric transport, navigation,
+refresh, external changes, retained stale data, read failures, response ordering,
+and literal hostile text. Direct HTTP policy and process lifecycle tests pass.
 
-Slice 3 now also has a fixed same-origin browser read module and an explicit
-asset route. Real Chromium reads pass through the production HTTP service and
-CLI in a temporary Git repository. Exact revisions, literal endpoint IDs, and
-retained CLI error diagnostics are verified. The shell now connects reads, search, detail, traversal, Back, and Refresh.
-Real Chromium checks cover these basic paths; full failure, safety, and accessibility
-acceptance remains pending.
-
-Real Chromium now verifies external relationship/pin edits after graph load,
-separate graph/node HEAD provenance, graph-absent endpoint traversal and Back,
-and removal before traversal and refresh. Direct reads preserve list counts until
-Refresh; `unknown-id` clears old detail and leaves Back available. Failure ordering,
-stale-state recovery, and full accessibility/safety acceptance remain pending.
-
-A real Chromium failure check now covers an unavailable CLI during refresh: the
-retained list keeps its provenance and an explicit stale label, old detail is
-cleared, and the requested ID survives for manual retry. Restoring CLI availability
-does not refresh the UI automatically; an explicit successful Refresh restores
-current graph and detail. Disconnection and response-ordering checks remain open.
-
-Real Chromium also verifies malformed CLI output during refresh. A real child
-emits invalid JSON; the UI reports `incompatible-output`, retains stale list
-provenance, clears old detail, and recovers only after explicit Refresh.
-Service disconnection and response-ordering checks remain open.
-
-Real Chromium now verifies interrupted API connections during refresh. The test
-server closes real read connections without an HTTP response, while retaining its
-test-only control channel. The UI reports `disconnected`, retains stale list
-provenance, clears old detail, and recovers only after explicit Refresh. This does
-not test a full service stop/restart. Response-ordering checks remain open.
-
-Real Chromium now verifies `writer-busy` and `recovery-required` during refresh
-with an actual held CLI lock and an unfinished fixture journal. Errors retain stale
-list provenance and requested identity, clear old detail, and require explicit
-Refresh after the fixture removes the obstruction. Viewer reads leave the journal
-unchanged. Response ordering and remaining acceptance checks are still open.
-
-Real Chromium now verifies that delayed node successes and `unknown-id` errors
-cannot replace a newer selection. A test-server barrier holds the real CLI response
-until the newer detail loads. Back then reads the earlier identity directly.
-Delayed Back responses also have real Chromium coverage: a newer selection
-keeps its detail and status after the earlier Back read completes. An overlapping
-refresh success now also preserves the newer list, graph provenance, graph status,
-and selected detail. A delayed unavailable-CLI refresh error also preserves these
-newer observations. Selection, Back, and refresh ordering checks now pass; remaining
-failure-state and acceptance checks stay open.
-
-Real Chromium now verifies read timeout during refresh using a real waiting child
-and the production process deadline. The UI retains stale list/provenance, clears
-old detail, keeps the requested identity, and recovers only on explicit Refresh.
-The test shortens the deadline only during the failure; the production default
-remains 30 seconds. Real Chromium also verifies a valid empty model, empty-model search and clear,
-refresh loading, and successful empty refresh with provenance. Initial loading now has a deterministic real-response barrier check: before the
-first graph response, the UI shows loading without invented data or provenance;
-release produces the valid empty-model state. Remaining acceptance checks stay open.
-
-Real Chromium now verifies hostile titles and definition HTML/Markdown through
-the production service and CLI. Text remains literal, no authored active elements
-appear, and observed application resources stay on the local origin. Integrated
-hostile diagnostics now have real malformed-pin error coverage: authored SVG text
-stays literal and does not execute. Full network/accessibility acceptance remains open.
+Full regression on 2026-11-16: 315 Python tests passed; 3 Node presentation tests
+passed. See implementation.md for commands and environment versions. These results
+do not complete browser HTTP-policy acceptance, keyboard/screen-reader checks,
+narrow-layout checks, or offline network inspection of this repository. Usage
+documentation, project-decision reconciliation, and orientation updates remain.
+Port-80 rules have parsed-header coverage only. No full viewer conformance is claimed.

@@ -77,7 +77,8 @@ No item below is complete from document review alone.
 - [ ] Complete keyboard-only and screen-reader exploration, traversal, Back, refresh, loading/error announcements, and narrow-layout checks; record exact browser, Python, OS, and assistive-tool versions.
 - [ ] Inspect this repository offline through the viewer and capture network activity; verify only local requests during normal operation.
 - [ ] Compare model files, Systura indexes, Git index, and HEAD before/after read/safety sessions, excluding deliberate fixture edits; allow only the documented Git-metadata lock creation.
-- [ ] Run viewer tests and `python3 -m unittest discover -s tests -p 'test_systura*.py'`; record commands, totals, failures, and unresolved checks.
+- [x] Run viewer tests and `python3 -m unittest discover -s tests -p 'test_systura*.py'`; record commands, totals, failures, and unresolved checks.
+  - 2026-11-16: 315 Python tests and 3 Node tests passed. Browser HTTP, accessibility, and offline acceptance remain separate unchecked items.
 - [ ] Write usage documentation for startup/stop, prerequisites, two-operation CLI compatibility, numeric transport, prototype limits, errors/retry, and measured test evidence.
 - [ ] Reconcile all eight project decisions with implementation under their completion rules; discover existing Systura records before allocation and record each resulting ID/path without invented approval or pins.
 - [ ] Validate/rebuild affected Systura indexes under protocol rules after the decision handoff; keep this authoring evidence separate from viewer read-only preservation evidence.

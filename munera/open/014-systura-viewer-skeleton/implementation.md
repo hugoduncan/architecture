@@ -565,3 +565,21 @@
 - Next: Slice 5 browser HTTP safety, accessibility, offline inspection, full regression,
   usage documentation, and decision handoff remain open. No scope change or blocker.
   Unrelated working-tree changes were preserved.
+
+
+## 2026-11-16 — Slice 5a: full regression baseline
+
+- Verification: `python3 -m unittest discover -s tests -p 'test_systura*.py'`
+  — 315 tests passed in 326.263 seconds, with no skips reported.
+  `node --test viewer/tests/*.test.mjs` — 3 passed, no skips or failures.
+  The shell tool timed out at 200 seconds, but the test process remained active;
+  waited for that same process to finish and checked its complete unittest summary.
+- Environment: Python 3.14.6, Node v26.12.0, Google Chrome 157.0.8103.51,
+  macOS 27.0.1 (26A434). Existing real-process/browser tests ran without mocks.
+  No production code, dependencies, API, scope, or Clojure files changed.
+- Replaced accumulated progress paragraphs in design.md and plan.md with current
+  evidence and remaining checks. Detailed execution history stays here.
+- Next: browser HTTP-policy acceptance, keyboard/screen-reader and narrow-layout
+  checks, offline network inspection, usage documentation, decision reconciliation,
+  and orientation handoff remain open. A passing regression suite does not establish
+  these acceptance results. Unrelated working-tree edits were preserved. No blocker.
