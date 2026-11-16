@@ -1760,3 +1760,7 @@ remain unassessed and no satisfaction or new runtime test evidence is claimed.
 - Addressed scripted CLI substitutes. Malformed bytes/status use direct validator inputs; timeout/shutdown barriers continue into the bundled CLI. Real Git trace files replace child sentinels, with admitted-read controls. Generic runner programs remain real process workloads, not CLI behavior substitutes. No production paths or options added.
 - Removed canned abnormal-exit and malformed-output integration cases; real interpreter failure checks exit/stderr transport. Real blocked CLI timeout still reaps its child and admits a subsequent successful read.
 - Final viewer regression: 72 Python tests and 3 Node tests passed. Corrected a case-sensitive interpreter-error assertion before the final run. Addressed all 3 review steps; no blockers.
+
+## 2026-11-16 — Test re-review
+
+- Added 1 step to be addressed.

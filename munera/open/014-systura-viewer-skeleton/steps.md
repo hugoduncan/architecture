@@ -181,3 +181,16 @@ hostile-content external-request safety checks above.
   Review the child-sentinel and replacement-CLI fixtures in the HTTP, policy,
   process, and launcher tests on the same basis. Preserve their observable safety
   and cleanup assertions without adding test-only production options or paths.
+
+## Test re-review follow-up — 2026-11-16
+
+- [ ] Retain page-request evidence across the full hostile-content scenario in
+  `tests/test_systura_viewer_browser_hostile.py`. The only resource-entry check
+  runs after `frame.contentWindow.location.reload()`, which discards the earlier
+  document's performance timeline. Thus it does not check requests caused by the
+  first title/definition rendering or the failed-refresh diagnostics. Capture
+  page requests before loading authored content and retain them across reload
+  (for example, with Chromium's page network events). Assert that none of these
+  phases requests an authored external URL, including failed requests. Keep the
+  literal-text and inactive-element assertions. This is page-level hostile-content
+  safety coverage, not the excluded browser-background traffic investigation.
