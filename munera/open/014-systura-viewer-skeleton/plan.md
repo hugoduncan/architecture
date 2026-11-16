@@ -302,7 +302,8 @@ see [acceptance.md](acceptance.md).
 
 
 Socket evidence reporting groups connection and transfer events by source type and
-ID, without payloads or inferred dependency destinations. In the retained capture,
+ID, without payloads or inferred dependency destinations. Request-job summaries
+omit initiators as well as URL paths and queries. In the retained capture,
 all 37 transfer events share sources with loopback TCP connections; the two denied
 external UDP sources have no transfer events. This is not all-process wire evidence.
 Probe avoidance and final offline acceptance remain open.

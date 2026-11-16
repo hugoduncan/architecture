@@ -201,3 +201,6 @@ No item below is complete from document review alone.
   report without payloads; test event-data outputs and inspect the retained capture.
 - [x] Correlate transfer events with connection sources before drawing traffic
   conclusions; absence of a send event is not all-process wire evidence.
+
+- [x] Remove unused request initiators from the acceptance report; verify that
+  initiator paths/query values cannot leak into request-job summaries.

@@ -14,7 +14,8 @@ class NetLogSummaryTests(unittest.TestCase):
             'constants': {'logEventTypes': {'URL_REQUEST_START_JOB': 1},
                           'logEventPhase': {'PHASE_BEGIN': 1, 'PHASE_END': 2}},
             'events': [
-                event(1, 1, {'url': 'https://example.org/private?secret=value'}),
+                event(1, 1, {'url': 'https://example.org/private?secret=value',
+                             'initiator': 'https://example.org/initiator?token=hidden'}),
                 event(2, 1, {'url': 'http://127.0.0.1:1234/api/graph'}),
                 event(1, 2, {'net_error': -10}),
                 event(2, 2, {}),
@@ -29,6 +30,8 @@ class NetLogSummaryTests(unittest.TestCase):
         self.assertEqual(result[2]['host'], '127.0.0.1')
         self.assertNotIn('secret', str(result))
         self.assertNotIn('/private', str(result))
+        self.assertNotIn('initiator', str(result))
+        self.assertNotIn('hidden', str(result))
 
     def test_connection_and_resolver_evidence_retains_errors_without_success_claims(self):
         capture = {

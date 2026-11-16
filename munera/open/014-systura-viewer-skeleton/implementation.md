@@ -1368,3 +1368,14 @@ remain unassessed and no satisfaction or new runtime test evidence is claimed.
   skills read; state-based tests use event values without mocks.
 - Verification: `python3 -m unittest tests.test_systura_viewer_netlog` — 5 passed;
   report applied to retained prediction-repeat.json. No new browser run claimed.
+
+
+## 2026-11-16 — Request summary privacy boundary
+
+- Removed unused initiator values from request-job output: copying them unchanged
+  could expose URL paths/queries despite the report's stated boundary. Added a
+  state-based regression with a sensitive initiator; no mocks or runtime changes.
+- Verification: netlog, browser-app, and browser-keyboard unittest modules — 7
+  passed; Node presentation tests — 3 passed. Requested skills read; no Clojure
+  changes or dependencies. Next: supported resolver-probe avoidance and final
+  offline acceptance remain open. No new isolated capture or human blocker.

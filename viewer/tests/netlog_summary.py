@@ -19,7 +19,7 @@ def summarize(capture):
             url = urlsplit(params['url'])
             jobs.setdefault(source, []).append({
                 'source_id': source[1], 'scheme': url.scheme,
-                'host': url.hostname, 'initiator': params.get('initiator'),
+                'host': url.hostname,
                 'outcome': 'unfinished',
             })
         elif event['phase'] == phases['PHASE_END'] and source in jobs:
