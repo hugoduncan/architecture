@@ -174,3 +174,21 @@
 - Slice 1 is complete. Next: foreground HTTP service, fixed routes/assets, and
   request-policy tests. The exclusion test uses Unix `fcntl`, consistent with the
   current CLI lock environment. No production API, dependency, or scope change.
+
+
+## 2026-11-16 — Slice 2a: pure HTTP header admission
+
+- Added viewer-owned `systura_viewer_http_policy`: checks all parsed occurrences
+  of Host, Origin, and Sec-Fetch-Site against the actual listening port. It returns
+  a rejection reason or None; the future handler must apply 403 before dispatch.
+  Asset admission checks Host only. No runtime dependencies or scope changes.
+- Tests use the real standard-library HTTP header parser, not mocks. They cover
+  duplicate/case-insensitive fields, field-edge whitespace, rejected aliases and
+  origins, missing/invalid fetch metadata, and default-port serialization. Port 80
+  was not bound; no live HTTP, Chromium, or no-child claim follows from these tests.
+- Verification: `python3 -m unittest tests.test_systura_viewer_http_policy
+  tests.test_systura_viewer_process tests.test_systura_viewer_contract
+  tests.test_systura_operation_lock` — 31 tests passed.
+- Next: integrate the policy into the foreground HTTP service, with fixed routes
+  and assets, no-store/no-CORS responses, and direct HTTP rejection tests before
+  marking service checklist items complete. No blocker. No Clojure code changed.
