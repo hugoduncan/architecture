@@ -1750,3 +1750,7 @@ remain unassessed and no satisfaction or new runtime test evidence is claimed.
 ## 2026-11-16 — Test review follow-up 1
 
 - Addressed refresh ordering with explicit, checked scenario slots. Both delayed graph outcomes now check list, provenance, and status after response consumption. All 5 ordering tests pass in real Chromium.
+
+## 2026-11-16 — Test review follow-up 2
+
+- Addressed successful refresh of a graph-absent selection with a real graph-response barrier and repository commits between reads. Chromium verifies current content, separate provenance, counts, label, selection, and preservation; external-change test passes.

@@ -24,6 +24,10 @@ class BrowserChangesTests(RepoFixture):
         repo = self.repo
         completed = threading.Event()
         outcomes = []
+        armed = threading.Event()
+        blocked = threading.Event()
+        release = threading.Event()
+        self.addCleanup(release.set)
         page = b'''<!doctype html><iframe src="/" id="app"></iframe>
 <script type="module">
 const assert = (value, message) => { if (!value) throw Error(message); };
@@ -68,6 +72,17 @@ try {
   doc.querySelector('#back').click();
   await loaded('R3');
   assert(counts(), 'Back reads absent endpoint without changing counts');
+  await change('arm');
+  doc.querySelector('#refresh').click();
+  await change('blocked');
+  const restoredHead = await change('restore');
+  await loaded('R3');
+  assert(doc.querySelector('#detail-status').textContent.includes('Not in loaded list'), 'refresh absent label');
+  assert(doc.querySelector('#detail-status').textContent.includes('Loaded R3.'), 'selection preserved');
+  assert(doc.querySelector('#detail').textContent.includes(restoredHead), 'refreshed node owns provenance');
+  assert(doc.querySelector('#detail').textContent.includes('Restored detail'), 'current definition');
+  assert(doc.querySelector('#list').textContent.includes('1 / 1'), 'detail does not change graph counts');
+  assert(!doc.querySelector('#graph-observation').textContent.includes(restoredHead), 'graph retains earlier provenance');
   open('R1');
   await loaded('R1');
   await change('remove');
@@ -87,8 +102,19 @@ await fetch('/test-result', {method: 'POST', body: outcome});
 </script>''' 
 
         class TestPageHandler(ViewerHandler):
+            def send_bytes(self, status, body, content_type):
+                if self.path == '/api/graph' and armed.is_set():
+                    armed.clear()
+                    blocked.set()
+                    if not release.wait(10):
+                        raise RuntimeError('Graph response barrier timed out')
+                super().send_bytes(status, body, content_type)
+
             def do_POST(self):
                 if self.path.startswith('/test-change/'):
+                    if self.path == '/test-change/blocked':
+                        self.send_bytes(200 if blocked.wait(10) else 500, b'barrier', 'text/plain')
+                        return
                     if checkpoints:
                         assert checkpoints[-1] == (tree_state(repo.root), repo.git('rev-parse', 'HEAD'))
                     else:
@@ -97,6 +123,13 @@ await fetch('/test-result', {method: 'POST', body: outcome});
                         repo.commit('add endpoint', {
                             'R1': {'links': [('Depends on', 'R3@9007199254740993', 'R3')]},
                             'R2': {}, 'R3': {'revision': 9007199254740993}})
+                    elif self.path == '/test-change/arm':
+                        repo.commit('graph omits selection', {'R1': {}})
+                        armed.set()
+                    elif self.path == '/test-change/restore':
+                        repo.commit('restore selection after graph read', {
+                            'R1': {}, 'R3': {'body': 'Restored detail',
+                                           'links': [('Depends on', 'R1@1', 'R1')]}})
                     elif self.path == '/test-change/remove':
                         repo.commit('remove endpoint', {'R1': {}})
                     else:
@@ -104,6 +137,8 @@ await fetch('/test-result', {method: 'POST', body: outcome});
                         return
                     checkpoints.append((tree_state(repo.root), repo.git('rev-parse', 'HEAD')))
                     self.send_bytes(200, repo.git('rev-parse', 'HEAD').encode(), 'text/plain')
+                    if self.path == '/test-change/restore':
+                        release.set()
                 elif self.path == '/test-result':
                     outcomes.append(self.rfile.read(int(self.headers['Content-Length'])).decode())
                     self.send_bytes(200, b'ok', 'text/plain')
@@ -137,7 +172,8 @@ await fetch('/test-result', {method: 'POST', body: outcome});
                         process.terminate()
                         process.wait(timeout=10)
             finally:
+                release.set()
                 server.shutdown()
                 thread.join()
-        self.assertEqual(2, len(checkpoints))
+        self.assertEqual(4, len(checkpoints))
         self.assertEqual(checkpoints[-1], (tree_state(repo.root), repo.git('rev-parse', 'HEAD')))

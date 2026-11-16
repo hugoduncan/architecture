@@ -163,7 +163,7 @@ hostile-content external-request safety checks above.
   scenario without this silent string replacement and execute those assertions
   for delayed success and delayed error. Keep the real response barrier and
   assert after the browser consumes the released response.
-- [ ] Add a real CLI/browser check for a successful selected-node read when that
+- [x] Add a real CLI/browser check for a successful selected-node read when that
   ID is absent from the replacement graph. The current external-change test
   covers graph-absent traversal and a refresh that returns `unknown-id`, but not
   the successful refresh case required by design.md. Hold a graph response that
