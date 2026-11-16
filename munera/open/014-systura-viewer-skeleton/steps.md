@@ -131,5 +131,7 @@ No item below is complete from document review alone.
 - [x] Investigate the remaining async trigger and repeat isolated capture: binary
   strings associate it with AIM eligibility; two feature-name trials still yield
   two denied external attempts. Ineffective flags were not retained.
-- [ ] Inspect the AIM eligibility feature gate or test a current unbranded Chromium
-  build; repeat isolated capture before claiming local-only acceptance.
+- [x] Inspect the AIM eligibility feature gate and repeat isolated capture; startup/
+  identity-change gate candidates still yield two denied external attempts.
+- [ ] Evaluate a current unbranded Chromium build and repeat isolated capture before
+  claiming local-only acceptance.

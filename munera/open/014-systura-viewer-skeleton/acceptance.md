@@ -160,3 +160,20 @@ identify a candidate service, not its effective runtime feature gate.
 Next: inspect the feature gate or test a current unbranded Chromium build. No
 production or host-network settings changed. Local-only acceptance remains open;
 raw captures remain outside Git.
+
+
+## AIM startup-gate trial (2026-11-16)
+
+Inspected upstream `components/omnibox/browser/aim_eligibility_service.cc` from
+Chromium main. Its constructor checks `kAimEnabled` and separately schedules
+requests with `kAimServerRequestOnStartupEnabled`; identity changes have another
+gate. This source is an investigation aid, not proof of the installed build's code.
+The installed framework contains all three feature-name strings.
+
+A combined isolated trial disabled `kAimEnabled`,
+`kAimServerRequestOnStartupEnabled`, and `kAimServerRequestOnIdentityChangeEnabled`.
+Exploration and preservation passed with 13 local page requests. NetLog still
+contained two external Google attempts, both ERR_ACCESS_DENIED. The ineffective
+trial flags were removed. No host settings or production defaults changed.
+Next: evaluate current unbranded Chromium rather than infer effective gates from
+strings. Full local-only acceptance remains open; raw capture stays outside Git.

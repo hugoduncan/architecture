@@ -1103,3 +1103,15 @@ remain unassessed and no satisfaction or new runtime test evidence is claimed.
 - Verification: netlog, browser-app, and browser-keyboard unittest modules — 3
   passed; Node presentation tests — 3 passed. No mocks, production changes,
   dependencies, or Clojure changes. Requested skills were read. No human blocker.
+
+
+## 2026-11-16 — AIM startup-gate investigation
+
+- Upstream source separates eligibility use from startup/identity-change requests.
+  Disabling the three corresponding installed feature-name candidates still leaves
+  two denied external attempts. Removed ineffective trial flags; next evaluate a
+  current unbranded Chromium build. No scope change or human blocker established.
+- Isolated repository check passed: 13 local page requests, unchanged files/index/
+  HEAD. Netlog, browser-app, and browser-keyboard tests: 3 passed; Node presentation
+  tests: 3 passed. No mocks, runtime changes, dependencies, or Clojure changes.
+  Requested skills were read. Local-only acceptance remains open.

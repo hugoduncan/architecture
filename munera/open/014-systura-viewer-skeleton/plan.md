@@ -199,3 +199,12 @@ checks pass. This does not meet literal local-only acceptance. The installed bin
 `kAimServerEligibilityEnabled` alone or with `AimServerEligibilityEnabled` did not
 remove the two attempts. Next: inspect the actual feature gate or use a current
 unbranded Chromium build; see acceptance.md. No scope change is inferred.
+
+
+## AIM startup-gate investigation
+
+Upstream Chromium source separates eligibility use from startup and identity-change
+requests. A combined trial disabling the installed binary names `kAimEnabled`,
+`kAimServerRequestOnStartupEnabled`, and `kAimServerRequestOnIdentityChangeEnabled`
+still produced two denied external attempts. The trial flags were removed.
+Next: evaluate a current unbranded Chromium build; local-only acceptance stays open.
