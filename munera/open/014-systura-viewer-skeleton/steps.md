@@ -120,5 +120,8 @@ No item below is complete from document review alone.
 - [x] Correlate external background request attempts with NetLog outcomes and review
   the local-only acceptance claim. Page requests alone remain insufficient.
 
-- [ ] Test background-service suppression in the isolated browser and repeat NetLog
+- [x] Test background-service suppression in the isolated browser and repeat NetLog
   review; denied external attempts do not meet literal local-only acceptance.
+
+- [ ] Investigate the five remaining browser-service attempts after suppression;
+  repeat isolated capture before claiming local-only requests.

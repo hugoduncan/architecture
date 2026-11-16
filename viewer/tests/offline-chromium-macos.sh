@@ -1,0 +1,2 @@
+#!/bin/sh
+exec "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --no-sandbox --disable-component-update --disable-sync --disable-domain-reliability --disable-client-side-phishing-detection --disable-default-apps --no-default-browser-check --disable-features=AutofillServerCommunication,OptimizationHints,MediaRouter,CertificateTransparencyComponentUpdater --disable-background-networking --disable-search-engine-choice-screen --metrics-recording-only --safebrowsing-disable-auto-update "$@"

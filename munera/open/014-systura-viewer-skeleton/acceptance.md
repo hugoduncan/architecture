@@ -95,3 +95,21 @@ Offline functionality and OS denial pass, but the acceptance item stays unchecke
 Next: test browser configuration that disables these background services and repeat
 capture, without changing normal viewer behavior or weakening the acceptance rule.
 If that cannot meet the rule, request a scope decision with the measured evidence.
+
+## Background-service suppression trial (2026-11-16)
+
+`viewer/tests/offline-chromium-macos.sh` preserves the exact experimental browser
+flags. Use its absolute path as CHROMIUM with the sandbox command above and a fresh
+CHROME_NET_LOG outside the repository. This wrapper is for isolated acceptance
+only: it disables the inner Chromium sandbox and must not replace normal startup.
+
+The real repository check passed with 13 local page requests and unchanged files,
+Git index, and HEAD. Browser-wide capture has 13 local job starts without errors
+and five external attempts, all ERR_ACCESS_DENIED: time (1), accounts (2), Google
+async (1), and gstatic keys (1). Update and autofill attempts from the prior capture
+are absent in this run. These observations do not guarantee permanent suppression.
+No host network settings or production browser defaults changed.
+
+Next: inspect the remaining service triggers and test targeted configuration.
+Literal local-only acceptance remains open; the five denied attempts are not local
+requests. Raw NetLog remains outside Git. This trial needs no human decision yet.

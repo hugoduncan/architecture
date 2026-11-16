@@ -123,7 +123,7 @@ passed. See implementation.md for commands and environment versions. Separate br
 and rejected cross-origin preflights and direct API navigation (14 targeted tests
 passed). The browser-generated HTTP matrix is complete; forbidden header variants retain
 direct-HTTP coverage. Keyboard and accessibility-tree checks pass. Spoken screen-reader checks are not
-required for this task. Operating-system-level offline inspection remains incomplete. A repository smoke check now captures
+required for this task. Process-isolated offline operation passes; literal local-only browser traffic remains unverified. A repository smoke check now captures
 Chromium page requests while blocking non-service page traffic; all 13 observed
 requests used the local service. Working-tree bytes, Git index bytes/entries, and
 HEAD remained unchanged. The preservation check also passes in a disposable
@@ -155,8 +155,8 @@ Port-80 rules have parsed-header coverage only. No full viewer conformance is cl
 See [acceptance.md](acceptance.md) for the remaining offline check. Spoken
 screen-reader testing is excluded by the user's scope decision; desktop automation
 permission and operator speech results are not prerequisites for this task.
-Full offline verification still requires an approved isolated environment; existing
-page-level network evidence is not a substitute. No full VIEW-R11 satisfaction is claimed.
+The process-isolated environment is verified; browser-wide capture still shows
+denied external attempts. Page-level evidence alone is not sufficient. No full VIEW-R11 satisfaction is claimed.
 
 ## Verified offline isolation route
 
@@ -172,5 +172,6 @@ The isolated repository check now flushes Chromium NetLog as well as capturing
 page requests. Exploration and preservation pass, but browser background services
 attempt external requests. Correlation now shows 10 external attempts ending in ERR_ACCESS_DENIED and 13
 local job starts without job errors. Offline operation passes, but literal local-only
-request acceptance remains open. Next: test background-service configuration and
-repeat capture; see acceptance.md. No scope change is inferred.
+request acceptance remains open. Background-service suppression reduced external attempts from 10 to 5, all denied.
+Next: inspect the remaining time, accounts, async, and key-service triggers; see
+acceptance.md. No scope change is inferred.

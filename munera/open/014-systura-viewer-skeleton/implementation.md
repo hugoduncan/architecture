@@ -1050,3 +1050,16 @@ remain unassessed and no satisfaction or new runtime test evidence is claimed.
 - Verification: netlog, browser-app, and browser-keyboard unittest modules — 3
   passed. No runtime changes, dependencies, Clojure changes, or scope change.
   Both requested skills were read. Raw capture remains outside Git. No blocker.
+
+## 2026-11-16 — Background-service suppression trial
+
+- Preserved an acceptance-only macOS Chromium wrapper with the tested suppression
+  flags. The outer sandbox remains required; normal viewer startup is unchanged.
+- Isolated exploration and preservation pass: 13 local page requests, unchanged
+  files/index/HEAD. Browser-wide external attempts fell from 10 to 5, all denied:
+  time, accounts (2), async, and keys. Updates/autofill are absent in this capture.
+- Verification: netlog, browser-app, and browser-keyboard tests — 3 passed;
+  Node presentation tests — 3 passed. Real processes and state assertions only;
+  no mocks, dependencies, or Clojure changes. Requested skills were read.
+- Next: inspect remaining service triggers and test targeted suppression. Local-only
+  acceptance remains open; no human blocker or scope change is established.
