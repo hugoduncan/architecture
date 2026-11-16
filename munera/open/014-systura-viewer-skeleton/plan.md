@@ -141,7 +141,9 @@ atomic live statuses with current graph, detail, and count text. This is not spo
 screen-reader evidence. A real Chromium network disconnect also exposes stale-list and retry text in
 polite, atomic accessibility-tree statuses. Keyboard Refresh restores the selected
 node after reconnection; reconnection alone retains the error. Spoken screen-reader
-announcements and loading accessibility acceptance remain open. Usage
+announcements remain open. A deterministic Chromium request barrier verifies
+refresh loading and stale-list text in polite, atomic accessibility statuses,
+with old detail absent until the real read completes. This does not verify speech. Usage
 documentation is available in [viewer/README.md](../../../viewer/README.md).
 Project-decision reconciliation and orientation updates remain.
 Port-80 rules have parsed-header coverage only. No full viewer conformance is claimed.

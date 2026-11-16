@@ -78,6 +78,7 @@ No item below is complete from document review alone.
   - [x] Verify Chromium cross-origin preflight rejection for same-host different-port and localhost sources; assert OPTIONS headers, error-only 403 responses, browser rejection, and no CLI child or repository change.
   - [x] Verify direct Chromium navigation to graph and node APIs: metadata `none`/`navigate`/`document`, absent Origin, error-only 403, and no CLI child or repository change. Forbidden header variants remain direct-HTTP evidence, not browser-generated cases.
 - [ ] Complete keyboard-only and screen-reader exploration, traversal, Back, refresh, loading/error announcements, and narrow-layout checks; record exact browser, Python, OS, and assistive-tool versions.
+  - [x] Verify refresh loading and stale-list text in Chromium accessibility statuses with a deterministic real-request barrier; old detail is absent until completion. Spoken announcements remain unverified.
   - [x] Verify disconnection errors expose stale-list and retry text in Chromium live-status accessibility nodes; keyboard Refresh recovers after network restoration without automatic retry. Spoken announcements remain unverified.
   - [x] Verify Chromium exposes named regions/controls and three polite, atomic live statuses with current text in its accessibility tree. This does not establish spoken announcements.
   - [x] Verify keyboard-only search, selection, traversal, Back, refresh, clear-search focus return, and visible focus through real Chromium input. Screen-reader and loading/error announcement checks remain open.

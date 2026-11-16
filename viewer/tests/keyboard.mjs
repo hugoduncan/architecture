@@ -10,12 +10,15 @@ const chrome = spawn(browser, ['--headless', '--no-first-run',
 let sequence = 0;
 let buffer = '';
 const pending = new Map();
+let onPaused;
+
 chrome.stdio[4].on('data', chunk => {
   buffer += chunk.toString();
   let end;
   while ((end = buffer.indexOf('\0')) !== -1) {
     const message = JSON.parse(buffer.slice(0, end));
     buffer = buffer.slice(end + 1);
+    if (message.method === 'Fetch.requestPaused') onPaused?.(message.params);
     if (pending.has(message.id)) {
       const {resolve, reject} = pending.get(message.id);
       pending.delete(message.id);
@@ -109,6 +112,31 @@ try {
     assert.equal(statuses.some(node => text(node).includes(expected)), true,
       `Status text absent from accessibility tree: ${expected}`);
   }
+  // Pause a real graph request; inspect loading before allowing the read to proceed.
+  const paused = new Promise(resolve => { onPaused = resolve; });
+  await send('Fetch.enable', {patterns: [{urlPattern: '*/api/graph', requestStage: 'Request'}]});
+  await focus('#refresh');
+  await enter();
+  const request = await paused;
+  const loadingTree = await send('Accessibility.getFullAXTree');
+  const loadingById = new Map(loadingTree.nodes.map(node => [node.nodeId, node]));
+  const loadingText = node => [node.name?.value || '',
+    ...(node.childIds || []).map(id => loadingText(loadingById.get(id)))].join(' ');
+  const loadingStatuses = loadingTree.nodes.filter(node => !node.ignored && node.role?.value === 'status');
+  for (const expected of ['Loading graph. Retained list is stale.', 'Detail invalidated. Refreshing…']) {
+    assert.equal(loadingStatuses.some(node => loadingText(node).includes(expected)), true,
+      `Loading status absent from accessibility tree: ${expected}`);
+  }
+  for (const status of loadingStatuses) {
+    const properties = Object.fromEntries(status.properties.map(p => [p.name, p.value.value]));
+    assert.equal(properties.live, 'polite');
+    assert.equal(properties.atomic, true);
+  }
+  assert.equal(await evaluate(`document.querySelector('#detail h2') === null`), true);
+  await send('Fetch.continueRequest', {requestId: request.requestId});
+  await send('Fetch.disable');
+  await until(`document.querySelector('#detail h2')?.textContent === 'R1' && document.querySelector('#graph-status').textContent.startsWith('Graph loaded.')`);
+  console.log('PASS: accessible loading status');
   // Disable the browser's network, rather than replacing fetch or the service.
   await send('Network.enable');
   await send('Network.emulateNetworkConditions', {

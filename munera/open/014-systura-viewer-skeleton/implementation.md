@@ -724,3 +724,17 @@
   Loading accessibility, spoken announcements, repository offline inspection, and
   decision/orientation handoff remain. No design change or blocker. Clojure standards
   were read; no Clojure changes were needed. Unrelated working-tree edits remain.
+
+
+## 2026-11-16 — Slice 5k: accessible refresh loading
+
+- The real Chromium keyboard session now pauses a graph request with DevTools,
+  checks loading/stale-list and invalidated-detail text in polite, atomic
+  accessibility statuses, then releases the same request. Old detail is absent
+  during loading; the real CLI read restores R1. No mocks or production changes.
+- Verification: browser-keyboard, browser-layout, and browser-app unittest modules
+  — 3 passed; `node --test viewer/tests/*.test.mjs` — 3 passed. Repository/index/HEAD
+  preservation assertions pass. No dependencies or Clojure changes.
+- Next: accessibility-tree checks do not establish spoken announcements. Actual
+  screen-reader acceptance, repository offline inspection, and decision/orientation
+  handoff remain open. No scope change or blocker. Unrelated edits preserved.
