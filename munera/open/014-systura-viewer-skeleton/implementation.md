@@ -1129,3 +1129,16 @@ remain unassessed and no satisfaction or new runtime test evidence is claimed.
 - Verification: netlog, browser-app, and browser-keyboard tests — 3 passed;
   Node presentation tests — 3 passed. Real browser/processes and state assertions,
   no mocks. Requested skills read; no Clojure changes.
+
+
+## 2026-11-16 — Unbranded browser diagnostic reporting
+
+- Added acceptance-only stage, pending-command, navigation-error, page-failure,
+  and browser-stderr output. The repeated isolated minimal-wrapper run passes
+  exploration and preservation with 13 local page requests. The prior timeout
+  did not recur; no cause or fix is claimed.
+- NetLog has 11 denied external attempts. Next: repeat suppression-wrapper capture
+  and investigate reproducibility. Local-only acceptance remains open; no blocker.
+- Verification: netlog, browser-app, and browser-keyboard unittest modules — 3
+  passed; Node presentation tests — 3 passed. Real processes and state assertions,
+  no mocks. No runtime, dependencies, or Clojure changes; requested skills read.

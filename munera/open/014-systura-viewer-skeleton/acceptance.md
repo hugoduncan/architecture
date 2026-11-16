@@ -195,3 +195,19 @@ no production flags changed. Next: diagnose the snapshot's stalled browser read
 with command-stage/error reporting before further suppression trials. Keep offline
 acceptance open; a runtime timeout is not a human blocker. Raw logs and the downloaded
 browser remain outside Git under `/tmp/systura-chromium-1745788`.
+
+
+## Diagnostic unbranded run (2026-11-16)
+
+The acceptance harness now reports command stages, pending protocol methods on
+timeout, navigation errors, page network failures, and browser stderr. Repeating
+the isolated minimal-wrapper run with snapshot 1745788 passed all navigation and
+preservation checks: 13 local page requests and unchanged files/index/HEAD. The
+earlier timeout did not recur; this is not evidence that its cause is fixed.
+Browser stderr reports denied sandbox extensions, display-link errors, and failed
+Keychain access. Do not infer which message caused the earlier timeout.
+
+NetLog contains 11 denied external attempts (all -10): clients2 (1), Google (2),
+updates (4), and autofill (4). Raw capture is outside Git at
+`/tmp/systura-chromium-1745788/diagnostic.json`. Next: repeat with the suppression
+wrapper and check reproducibility. Literal local-only acceptance remains open.

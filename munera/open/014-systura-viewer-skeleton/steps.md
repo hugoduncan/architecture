@@ -135,5 +135,7 @@ No item below is complete from document review alone.
   identity-change gate candidates still yield two denied external attempts.
 - [x] Evaluate a current unbranded Chromium build and repeat isolated capture: snapshot
   1745788 (160.0.8167.0) timed out with both wrappers; no acceptance claimed.
-- [ ] Diagnose the unbranded snapshot stalled read with command-stage/error reporting,
-  then repeat isolated exploration and browser-wide capture.
+- [x] Add command-stage/error reporting and repeat isolated unbranded exploration
+  and browser-wide capture. The run passes; the earlier timeout did not recur.
+- [ ] Repeat unbranded capture with suppression flags and investigate timeout
+  reproducibility; the minimal-wrapper capture still has denied external attempts.

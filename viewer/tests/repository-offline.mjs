@@ -9,7 +9,12 @@ const chrome = spawn(browser, ['--headless', '--no-first-run',
   `--user-data-dir=${profile}`,
   ...(process.env.CHROME_NET_LOG ? [`--log-net-log=${process.env.CHROME_NET_LOG}`] : []),
   'about:blank'],
-{stdio: ['ignore', 'ignore', 'ignore', 'pipe', 'pipe']});
+{stdio: ['ignore', 'ignore', 'inherit', 'pipe', 'pipe']});
+let stage = 'browser startup';
+function markStage(value) {
+  stage = value;
+  console.error(`Repository check: ${stage}`);
+}
 let sequence = 0;
 let buffer = '';
 const pending = new Map();
@@ -22,6 +27,9 @@ chrome.stdio[4].on('data', chunk => {
   while ((end = buffer.indexOf('\0')) !== -1) {
     const message = JSON.parse(buffer.slice(0, end));
     buffer = buffer.slice(end + 1);
+    if (message.method === 'Network.loadingFailed') {
+      console.error('Page request failed:', message.params.errorText);
+    }
     if (message.method === 'Network.requestWillBeSent') requests.push(message.params.request.url);
     if (message.method === 'Fetch.requestPaused') onPaused?.(message.params);
     if (pending.has(message.id)) {
@@ -35,12 +43,13 @@ chrome.stdio[4].on('data', chunk => {
 function command(method, params = {}, sessionId) {
   return new Promise((resolve, reject) => {
     const id = ++sequence;
-    pending.set(id, {resolve, reject});
+    pending.set(id, {resolve, reject, method});
     chrome.stdio[3].write(JSON.stringify({id, method, params, sessionId}) + '\0');
   });
 }
-const timeout = setTimeout(() => { console.error('Repository check timed out'); chrome.kill(); process.exitCode = 1; }, 20000);
+const timeout = setTimeout(() => { console.error(`Repository check timed out at ${stage}; pending: ${[...pending.values()].map(value => value.method).join(', ')}`); chrome.kill(); process.exitCode = 1; }, 20000);
 try {
+  markStage('create target');
   const {targetId} = await command('Target.createTarget', {url: 'about:blank'});
   const {sessionId} = await command('Target.attachToTarget', {targetId, flatten: true});
   const send = (method, params) => command(method, params, sessionId);
@@ -64,18 +73,26 @@ try {
     }
   };
   await send('Fetch.enable', {patterns: [{urlPattern: '*', requestStage: 'Request'}]});
-  await send('Page.navigate', {url});
+  markStage('navigate to viewer');
+  const navigation = await send('Page.navigate', {url});
+  assert.equal(navigation.errorText, undefined, JSON.stringify(navigation));
+  markStage('wait for initial graph');
   await until(`document.querySelector('#list button')`);
+  markStage('search VIEW-R1');
   await evaluate(`document.querySelector('#search').value = 'VIEW-R1'; document.querySelector('#search').dispatchEvent(new Event('input'))`);
   await until(`document.querySelector('#list button')?.textContent.startsWith('VIEW-R1:')`);
+  markStage('select VIEW-R1');
   await evaluate(`document.querySelector('#list button').click()`);
   await until(`document.querySelector('#detail h2')?.textContent === 'VIEW-R1'`);
   await until(`document.querySelector('#detail button')`);
   const endpoint = await evaluate(`document.querySelector('#detail button').textContent.slice(5)`);
+  markStage('traverse endpoint');
   await evaluate(`document.querySelector('#detail button').click()`);
   await until(`document.querySelector('#detail h2')?.textContent === ${JSON.stringify(endpoint)}`);
+  markStage('Back');
   await evaluate(`document.querySelector('#back').click()`);
   await until(`document.querySelector('#detail h2')?.textContent === 'VIEW-R1'`);
+  markStage('refresh');
   await evaluate(`document.querySelector('#refresh').click()`);
   await until(`document.querySelector('#detail h2')?.textContent === 'VIEW-R1' && document.querySelector('#graph-status').textContent.startsWith('Graph loaded.')`);
   assert(requests.some(value => new URL(value).pathname === '/api/graph'));
