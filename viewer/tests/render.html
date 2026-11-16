@@ -1,0 +1,42 @@
+<!doctype html><meta charset="utf-8"><title>Renderer checks</title>
+<div id="list"></div><div id="detail"></div><pre id="result">NOT RUN</pre>
+<script type="module">
+import { listItems, detail } from '../presentation.mjs';
+import { renderList, renderDetail } from '../render.mjs';
+const assert = (value, message) => { if (!value) throw Error(message); };
+try {
+  const hostile = '<img src="https://example.invalid/attack" onerror="alert(1)">';
+  const huge = '9'.repeat(100);
+  const node = {id: 'R1', title: hostile, revision: huge, lifecycle: 'retired'};
+  const list = document.querySelector('#list');
+  const target = document.querySelector('#detail');
+  let selected;
+  const select = id => { selected = id; };
+  renderList(list, listItems({nodes: [node]}), select);
+  assert(list.textContent.includes(hostile), 'literal title');
+  assert(list.textContent.includes('1 / 1'), 'counts');
+  list.querySelector('button').click();
+  assert(selected === 'R1', 'list identity');
+  const edge = {source: 'R1', target: '--hostile', kind: 'refines', pin: null, reviewable: false};
+  renderDetail(target, detail({node, content: hostile + '\n[link](https://example.invalid)',
+    repository: '/root', head: 'captured-head', state: 'working', scope: 'node', pending: [],
+    diagnostics: [{message: hostile, line: huge}], incoming: [], outgoing: [edge]}, 'loaded-time'), select);
+  assert(target.textContent.includes(huge), 'exact revision and diagnostic');
+  assert(target.textContent.includes('captured-head'), 'provenance');
+  assert(target.textContent.includes('loaded-time'), 'load time');
+  assert(target.textContent.includes('selected source ID'), 'coverage');
+  assert(target.textContent.includes('Child-to-parent'), 'refines meaning');
+  assert(target.textContent.includes('Not applicable (non-reviewable)'), 'pin meaning');
+  target.querySelector('button').click();
+  assert(selected === '--hostile', 'literal endpoint identity');
+  assert(!document.querySelector('img, a, iframe'), 'no active authored elements');
+  renderList(list, listItems({nodes: [node]}, 'absent'), select);
+  assert(list.textContent.includes('No matches.'), 'no match');
+  assert(!list.querySelector('button'), 'old controls removed');
+  renderList(list, listItems({nodes: []}), select);
+  assert(list.textContent.includes('Empty model.'), 'empty model');
+  document.querySelector('#result').textContent = 'PASS: renderer';
+} catch (error) {
+  document.querySelector('#result').textContent = 'FAIL: ' + error.message;
+}
+</script>

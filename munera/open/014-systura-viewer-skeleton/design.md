@@ -115,5 +115,7 @@ Execution records are in plan.md, steps.md, and implementation.md. The contract 
 
 Slice 3 now has pure list/detail presentation inputs with Node state-based tests.
 Graph-only search/counts and node-only detail/provenance preserve exact transport
-strings. These functions are not yet wired to the static shell or asset routes;
-DOM rendering, browser reads, navigation, and browser acceptance remain pending.
+strings. A literal DOM renderer now consumes these inputs and has narrow real-Chromium
+checks for text safety and native control identity. Neither module is wired to
+the static shell or production asset routes. Browser reads, navigation, refresh,
+and full browser acceptance remain pending.

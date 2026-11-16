@@ -299,3 +299,22 @@
   through the explicit asset allowlist, and add browser read/navigation coverage.
   The static shell is unchanged. Node is a test tool only, not a runtime dependency.
   No scope change, blocker, or Clojure changes. Unrelated edits were preserved.
+
+
+## 2026-11-16 — Slice 3b: literal DOM boundary
+
+- Added `viewer/render.mjs`: list, detail, and observation renderers accept the
+  existing presentation inputs. Authored values use textContent only; endpoint
+  buttons return literal IDs. No authored URLs or HTML become active elements.
+- Real headless Chrome 157.0.8103.51 checks cover hostile text, exact 100-digit
+  values, provenance, relationship meaning, native button identity, and removal
+  of old controls. The narrow test serves only viewer files from a temporary
+  local test server; it does not establish production HTTP policy or offline
+  network acceptance. Set CHROMIUM to override the test browser executable.
+- Verification: `python3 -m unittest tests.test_systura_viewer_render
+  tests.test_systura_viewer_http` — 7 passed;
+  `node --test viewer/tests/*.test.mjs` — 3 passed. No mocks or dependencies added.
+- Next: wire renderers into the shell and explicit production asset allowlist,
+  then add browser reads and navigation. The production shell remains unchanged;
+  do not mark exploration or safety acceptance complete from renderer checks.
+  No scope change, blocker, or Clojure changes. Unrelated edits were preserved.
