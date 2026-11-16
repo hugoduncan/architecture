@@ -132,7 +132,9 @@ passed). It does not complete keyboard/screen-reader checks,
 or operating-system-level offline inspection. A repository smoke check now captures
 Chromium page requests while blocking non-service page traffic; all 13 observed
 requests used the local service. Working-tree bytes, Git index bytes/entries, and
-HEAD remained unchanged. This does not capture browser background traffic. A real Chromium check at
+HEAD remained unchanged. The preservation check also passes in a disposable
+linked worktree, using Git to locate its per-worktree index. This does not capture
+browser background traffic. A real Chromium check at
 320 CSS pixels covers long identities, titles, definitions, exact revisions,
 expanded provenance, traversal, and Back without horizontal page overflow.
 Search counts and no-match status now use a persistent live region; real Chromium

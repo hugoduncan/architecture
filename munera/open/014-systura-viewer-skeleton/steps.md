@@ -86,7 +86,8 @@ No item below is complete from document review alone.
   - [x] Verify 320 CSS pixel layout in real Chromium with long identities/titles/definitions, exact revisions, expanded provenance, traversal, and Back; no horizontal page overflow or clipped controls. Keyboard and screen-reader checks remain open.
 - [ ] Inspect this repository offline through the viewer and capture network activity; verify only local requests during normal operation.
   - [x] Inspect this repository with non-service page requests blocked in Chromium; capture 13 local requests during selection, traversal, Back, and refresh. Page capture does not cover browser background traffic or establish OS-level network isolation.
-- [ ] Compare model files, Systura indexes, Git index, and HEAD before/after read/safety sessions, excluding deliberate fixture edits; allow only the documented Git-metadata lock creation.
+- [x] Compare model files, Systura indexes, Git index, and HEAD before/after read/safety sessions, excluding deliberate fixture edits; allow only the documented Git-metadata lock creation.
+  - Repository acceptance passes in both the main and a disposable linked worktree; Git resolves the correct index path. Earlier real HTTP safety tests cover rejected requests and fixture preservation.
 - [x] Run viewer tests and `python3 -m unittest discover -s tests -p 'test_systura*.py'`; record commands, totals, failures, and unresolved checks.
   - 2026-11-16: 315 Python tests and 3 Node tests passed. Browser HTTP, accessibility, and offline acceptance remain separate unchecked items.
 - [x] Write usage documentation for startup/stop, prerequisites, two-operation CLI compatibility, numeric transport, prototype limits, errors/retry, and measured test evidence. See `viewer/README.md`; launcher, HTTP, and contract verification passed (17 tests).

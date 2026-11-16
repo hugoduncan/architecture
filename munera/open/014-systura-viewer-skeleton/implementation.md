@@ -756,3 +756,19 @@
   passed (2 tests). Existing unrelated state/workflow changes were preserved.
 - Next: full offline acceptance, spoken screen-reader evidence, decision handoff,
   and orientation remain open. No scope change or concrete blocker was found.
+
+
+## 2026-11-16 — Slice 5m: linked-worktree preservation
+
+- The repository acceptance script now resolves the index through public Git
+  `rev-parse --git-path`, rather than assuming `.git` is a directory. This supports
+  linked worktrees without changing the viewer or its read contract.
+- Verification: ran the opt-in repository check in the main checkout and in a
+  disposable detached linked worktree. Both passed: 13 local page requests,
+  unchanged working-tree bytes, Git index bytes/entries, and HEAD. Removed the
+  disposable worktree after verification. No mocks or dependencies were added.
+- Marked repository preservation complete and corrected Munera orientation from
+  design-only to implementation in progress. Screen-reader speech, full offline
+  acceptance, and decision/model handoff remain open. Page capture still does not
+  establish OS isolation. No Clojure changes; the requested standards were read.
+  Existing state/workflow edits remain untouched.

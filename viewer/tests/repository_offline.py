@@ -10,7 +10,11 @@ adapter = ReadAdapter(root)
 # Imports can create bytecode; snapshot after imports and before reads.
 before = tree_state(root)
 head = subprocess.check_output(['git', 'rev-parse', 'HEAD'])
-index = (root / '.git/index').read_bytes()
+# Git resolves the per-worktree index even when .git is a linked-worktree file.
+index_path = Path(subprocess.check_output(
+    ['git', 'rev-parse', '--path-format=absolute', '--git-path', 'index'],
+    text=True).strip())
+index = index_path.read_bytes()
 try:
     with ViewerServer(adapter) as server:
         thread = threading.Thread(target=server.serve_forever)
@@ -27,5 +31,5 @@ finally:
     adapter.close()
 assert before == tree_state(root), 'Working tree or index entries changed'
 assert head == subprocess.check_output(['git', 'rev-parse', 'HEAD'])
-assert index == (root / '.git/index').read_bytes()
+assert index == index_path.read_bytes()
 print('PASS: working tree bytes, Git index bytes/entries, HEAD unchanged')

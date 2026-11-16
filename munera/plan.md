@@ -1,10 +1,12 @@
 # Plan
 
-## Design ready for review
+## Implementation in progress
 
 - [014 — Systura viewer skeleton](open/014-systura-viewer-skeleton/design.md)
   — read-only browser/local-service slice using public CLI graph and definition
-  reads; design only. Spatial graph layout, review, and writes are deferred.
+  reads; read-only application implemented. Screen-reader/offline acceptance and
+  project-decision handoff remain open. Spatial graph layout, review, and writes
+  are deferred.
 
 ## Implementation ready for review
 
