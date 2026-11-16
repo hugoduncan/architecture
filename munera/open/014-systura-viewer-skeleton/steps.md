@@ -210,3 +210,6 @@ No item below is complete from document review alone.
 
 - [x] Retain source type with request-job source ID; verify interleaved equal IDs
   of different types preserve distinct outcomes in the acceptance report.
+
+- [x] Limit connection-report source and dependency metadata to type and ID;
+  verify extra metadata is excluded with a state-based regression.

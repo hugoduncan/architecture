@@ -1403,3 +1403,15 @@ remain unassessed and no satisfaction or new runtime test evidence is claimed.
   no Clojure, production, dependency, or scope changes. No new isolated capture
   or acceptance claim. Next: supported resolver-probe avoidance and final offline
   evidence review remain open. No human blocker.
+
+
+## 2026-11-16 — Connection source metadata boundary
+
+- Connection summaries now retain only type/ID in source and dependency objects,
+  rather than copying arbitrary metadata. Existing correlation identities remain
+  unchanged. Added a state-based privacy regression without mocks.
+- Verification: netlog, browser-app, and browser-keyboard unittest modules — 10
+  passed; Node presentation tests — 3 passed. Both requested skills were read;
+  no Clojure, production, dependency, or scope changes.
+- Next: supported resolver-probe avoidance and final offline evidence review remain
+  open. No new isolated capture, acceptance claim, or human blocker.

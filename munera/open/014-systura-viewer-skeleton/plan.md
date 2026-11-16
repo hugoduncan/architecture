@@ -316,3 +316,7 @@ offline acceptance remain open.
 Request-job summaries now include `source_type` beside `source_id`, so manual
 correlation with connection events retains the full source identity. This adds
 evidence metadata only; offline acceptance and probe avoidance remain open.
+
+Connection-summary source and dependency objects retain only type and ID.
+Additional source metadata is excluded from the acceptance report. This preserves
+correlation without copying arbitrary metadata; it supplies no new offline evidence.

@@ -60,8 +60,11 @@ def summarize_connections(capture):
         rows.append({
             'event': name,
             'phase': phases.get(event['phase'], str(event['phase'])),
-            'source': event['source'],
-            'evidence': {key: params[key] for key in fields if key in params},
+            'source': {key: event['source'][key] for key in ('type', 'id')},
+            'evidence': {key: ({field: params[key][field]
+                                for field in ('type', 'id')}
+                               if key == 'source_dependency' else params[key])
+                         for key in fields if key in params},
         })
     return rows
 

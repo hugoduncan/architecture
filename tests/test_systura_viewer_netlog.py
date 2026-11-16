@@ -176,3 +176,22 @@ class NetLogSummaryTests(unittest.TestCase):
         self.assertEqual(groups[1]['connections'][0]['evidence']['net_error'], -10)
         self.assertEqual(groups[2]['connections'], [])
         self.assertNotIn('secret', str(groups))
+
+    def test_source_metadata_is_limited_to_correlation_identity(self):
+        capture = {
+            'constants': {'logEventTypes': {'SOCKET_CONNECT': 1},
+                          'logEventPhase': {'PHASE_BEGIN': 1}},
+            'events': [
+                {'type': 1, 'phase': 1,
+                 'source': {'type': 4, 'id': 7,
+                            'url': 'https://example.org/private?secret=value'},
+                 'params': {'source_dependency': {
+                     'type': 5, 'id': 8, 'extra': 'private metadata'}}},
+            ],
+        }
+        rows = summarize_connections(capture)
+        self.assertEqual(rows[0]['source'], {'type': 4, 'id': 7})
+        self.assertEqual(rows[0]['evidence'], {
+            'source_dependency': {'type': 5, 'id': 8}})
+        self.assertNotIn('private', str(rows))
+        self.assertNotIn('secret', str(summarize_transfer_sources(capture)))
