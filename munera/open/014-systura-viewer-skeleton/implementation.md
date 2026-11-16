@@ -58,3 +58,8 @@
 - No new inconsistency review feedback. Checked the revised linked design sections
   against design.md, decision records, viewer requirements, and the CLI contract.
   Scope unchanged; did not review plan.md or steps.md.
+
+## 2026-11-16 — Review evidence handoff
+
+- This review checked document agreement, not executable behavior. No CLI or browser
+  tests were run; do not use the review outcomes as implementation acceptance evidence.
