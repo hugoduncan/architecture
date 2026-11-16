@@ -1,7 +1,7 @@
 """State-based checks for the opt-in capture summary, without browser mocks."""
 
 import unittest
-from viewer.tests.netlog_summary import summarize, summarize_connections
+from viewer.tests.netlog_summary import summarize, summarize_connections, summarize_transfer_sources
 
 
 class NetLogSummaryTests(unittest.TestCase):
@@ -100,3 +100,31 @@ class NetLogSummaryTests(unittest.TestCase):
         self.assertNotIn('payload', str(rows))
         self.assertNotIn('secret', str(rows))
         self.assertNotIn('outcome', rows[0])
+
+    def test_transfer_sources_use_type_and_id_and_keep_unmatched_evidence(self):
+        def event(kind, source_type, source_id, params):
+            return {'type': kind, 'phase': 0,
+                    'source': {'type': source_type, 'id': source_id},
+                    'params': params}
+
+        capture = {
+            'constants': {'logEventTypes': {'SOCKET_CONNECT': 1,
+                          'SOCKET_BYTES_SENT': 2, 'UDP_CONNECT': 3},
+                          'logEventPhase': {'PHASE_NONE': 0}},
+            'events': [
+                event(2, 4, 7, {'byte_count': 42, 'bytes': 'secret'}),
+                event(3, 5, 7, {'address': '[2001:db8::1]:443', 'net_error': -10}),
+                event(1, 4, 7, {'address': '127.0.0.1:1234'}),
+                event(2, 4, 8, {'byte_count': 12}),
+            ],
+        }
+        groups = summarize_transfer_sources(capture)
+        self.assertEqual(len(groups), 3)
+        self.assertEqual(groups[0]['source'], {'type': 4, 'id': 7})
+        self.assertEqual(groups[0]['connections'][0]['evidence'],
+                         {'address': '127.0.0.1:1234'})
+        self.assertEqual(groups[0]['transfers'][0]['evidence'], {'byte_count': 42})
+        self.assertEqual(groups[1]['transfers'], [])
+        self.assertEqual(groups[1]['connections'][0]['evidence']['net_error'], -10)
+        self.assertEqual(groups[2]['connections'], [])
+        self.assertNotIn('secret', str(groups))

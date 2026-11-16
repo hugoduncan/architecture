@@ -511,3 +511,17 @@ SOCKET_BYTES_RECEIVED events. No UDP transfer event appears in that capture.
 These counts alone do not identify destinations, prove wire delivery, or establish
 absence of OS traffic. Next: correlate sources and continue supported probe
 avoidance investigation. No new isolated run or acceptance result is claimed.
+
+
+## Transfer-source correlation (2026-11-16)
+
+The report now includes `transfer_sources`, grouped by exact source type and ID.
+It retains connection-only and transfer-only sources. It does not follow dependency
+links or infer socket destinations from a shared resolver. Payloads remain excluded.
+
+Applied to retained `prediction-repeat.json`: all 13 send and 24 receive events
+belong to 13 TCP sources with remote address `127.0.0.1:51895`. UDP sources
+(type 24, IDs 22 and 84) each show the external IPv6 connection and -10 failure,
+with no transfer events. No transfer source lacks connection evidence in this
+capture. This narrows the NetLog evidence; it is not proof of absent OS traffic
+or a new isolated run. Supported probe avoidance and final acceptance remain open.

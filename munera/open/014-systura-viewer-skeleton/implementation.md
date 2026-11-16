@@ -1355,3 +1355,16 @@ remain unassessed and no satisfaction or new runtime test evidence is claimed.
   passed; Node presentation tests — 3 passed. Added state-based event-data tests,
   no mocks. Requested skills read; no Clojure, runtime, dependency, host-network,
   or scope changes. No new isolated run or human blocker.
+
+
+## 2026-11-16 — Transfer-source correlation
+
+- Added `transfer_sources` to the acceptance report. Exact type/ID grouping keeps
+  unmatched sources visible and avoids assigning resolver dependencies as socket
+  destinations. All retained transfer events correlate with loopback TCP sources;
+  denied UDP sources have none. No wire-traffic or acceptance claim follows.
+- Next: assess supported probe avoidance; the capture limitation still applies.
+  No production, host-network, dependency, scope, or Clojure changes. Requested
+  skills read; state-based tests use event values without mocks.
+- Verification: `python3 -m unittest tests.test_systura_viewer_netlog` — 5 passed;
+  report applied to retained prediction-repeat.json. No new browser run claimed.

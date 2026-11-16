@@ -62,9 +62,33 @@ def summarize_connections(capture):
     return rows
 
 
+def summarize_transfer_sources(capture):
+    """Group transfer and connection evidence by exact source type and ID.
+
+    Include connection-only sources so denied probes remain visible. Do not
+    follow dependencies: a shared resolver is not a socket destination.
+    """
+    sources = {}
+    for row in summarize_connections(capture):
+        name = row['event']
+        transfer = 'BYTES_SENT' in name or 'BYTES_RECEIVED' in name
+        if not transfer and 'CONNECT' not in name:
+            continue
+        identity = row['source']
+        key = (identity['type'], identity['id'])
+        group = sources.setdefault(key, {
+            'source': {'type': key[0], 'id': key[1]},
+            'connections': [], 'transfers': [],
+        })
+        evidence = {key: row[key] for key in ('event', 'phase', 'evidence')}
+        group['transfers' if transfer else 'connections'].append(evidence)
+    return list(sources.values())
+
+
 if __name__ == '__main__':
     with open(sys.argv[1], encoding='utf-8') as stream:
         capture = json.load(stream)
         print(json.dumps({'request_jobs': summarize(capture),
-                          'network_events': summarize_connections(capture)},
+                          'network_events': summarize_connections(capture),
+                          'transfer_sources': summarize_transfer_sources(capture)},
                          indent=2))
