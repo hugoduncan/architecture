@@ -738,3 +738,21 @@
 - Next: accessibility-tree checks do not establish spoken announcements. Actual
   screen-reader acceptance, repository offline inspection, and decision/orientation
   handoff remain open. No scope change or blocker. Unrelated edits preserved.
+
+
+## 2026-11-16 — Slice 5l: repository network and preservation check
+
+- Added opt-in `viewer/tests/repository_offline.py` and its Chromium script. Run
+  from the repository root with `PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=. python3
+  viewer/tests/repository_offline.py`. It uses the real service and public CLI,
+  selects VIEW-R1, traverses to VIEW-R10, goes Back, and refreshes.
+- DevTools blocks non-service page requests and captures page network activity.
+  All 13 observed requests were local: six assets, favicon, two graph reads, and
+  four node reads. No mocks, production changes, dependencies, or Clojure changes.
+  This is page-level evidence, not OS network isolation or background-traffic capture.
+- Working-tree file bytes (including model/index files), Git index bytes/entries,
+  and HEAD remained unchanged. The existing Git-metadata lock is outside the file
+  snapshot. The check passed twice; browser-app and browser-keyboard tests also
+  passed (2 tests). Existing unrelated state/workflow changes were preserved.
+- Next: full offline acceptance, spoken screen-reader evidence, decision handoff,
+  and orientation remain open. No scope change or concrete blocker was found.
