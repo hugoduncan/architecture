@@ -1,0 +1,131 @@
+# Systura viewer skeleton
+
+## Intent
+
+The Systura viewer has a product model but no executable application. Provide a
+small, read-only application that lets a developer inspect real model data through
+the public CLI. Success means local startup, proposition selection, definition
+inspection, relationship traversal, and refresh work without changing model data.
+This is a prototype foundation, not the complete viewer.
+
+## Context and constraints
+
+Enclosing purposes and qualities from the
+[viewer model](../../../systura/systura-viewer/INDEX.md):
+
+1. VIEW-R1–R3: proposition and relationship exploration.
+2. VIEW-R4/R5/R12: provenance and honest observation/error reporting.
+3. VIEW-R9/R11: stable identity and accessibility.
+4. VIEW-R13/R14/R20: safe, offline, local prototype use.
+5. VIEW-R15–R19: public CLI integration, repository authority, refresh, compatibility.
+6. VIEW-D1: browser/local-service delivery. VIEW-D2/D3 constrain deferred writes.
+
+This task contributes partial coverage, not complete requirement satisfaction.
+The [CLI contract](../../../systura/systura/revision-tooling.md) supplies the reads;
+tasks 012/013 are implemented but await human acceptance. The EventStorming viewer
+is a separate product.
+
+## Selected scope and design
+
+### Delivery and ownership
+
+Use a Python 3.10+ standard-library HTTP service and plain HTML, CSS, and JavaScript.
+Serve assets and a small JSON read API from one loopback origin. Require no frontend
+build, hosted assets, database, or runtime package installation. Git and the local
+CLI are prerequisites. Initially support current desktop Chromium; record the exact
+browser and Python versions used for acceptance. Narrow layouts remain usable.
+
+One foreground process serves one explicitly selected, canonical worktree root.
+Startup accepts the root and an optional loopback port, prints the URL, and fails
+clearly on invalid configuration or port conflict. Bind only to 127.0.0.1; provide
+no remote-binding option. Stop with Ctrl-C and terminate active child operations.
+Changing repositories requires restart; the browser cannot supply a root or command.
+
+The browser owns disposable selection, search, and loaded results. The service owns
+request validation and bounded CLI execution. The CLI owns model interpretation;
+the repository and Git remain authoritative. Do not parse model files or indexes,
+import private CLI modules, or persist viewer state.
+
+### Public read boundary
+
+Support only `graph --state working` and `node ID --content --state working`, invoked
+through `scripts/systura_review.py` with explicit `--root`. Use the CLI bundled with
+the same checkout as the viewer; target its documented `systura/1` output contract.
+Do not promise compatibility based on the format marker alone: validate the required
+fields and cover this command/output subset with contract tests. Preserve revision
+and pin values exactly, including numbers beyond JavaScript's safe integer range.
+
+Use argument arrays, never shell interpolation. Validate IDs and allow only fixed
+read operations. Bound child execution time and report timeout without automatic
+retry. Preserve CLI diagnostics, including `writer-busy` and recovery-required errors;
+do not recover or repair automatically. CLI reads may create their documented
+Git-metadata lock file, but must not change model files, staging, or commits.
+
+### Small exploration interface
+
+Provide a searchable proposition list and selected detail region. Search by ID or
+title. Include isolated and retired nodes; show visible/total counts and clear-search.
+Detail shows supplied identity, entity, type, revision, lifecycle, location, pending
+state, committed reference, and definition text. Render text literally, not as HTML.
+
+Show incoming and outgoing relationships with source, target, kind, direction, and
+stored pin. Distinguish an absent reviewable pin from a kind that takes no pin.
+Keep different kinds separate. Explain Refines as child-to-parent. Endpoint controls
+select the corresponding proposition; a Back control restores the prior selection.
+Traversal can reveal a search-hidden endpoint without describing it as missing.
+
+Use shared proposition IDs and direct representation inputs for `list-item` and
+`detail`; do not introduce a general context framework. Layout and emphasis must
+not change model meaning. Use native keyboard controls, visible focus, labelled
+regions, and announced loading/error status.
+
+### Observations and failures
+
+Show repository, captured HEAD, working state, scope, and last-loaded status for each
+result. Graph and detail are separate observations, not an atomic snapshot. Refresh
+reloads the graph and selected detail; preserve selection by ID when it still exists.
+Invalidate old detail while replacing its graph; identify a removed selection.
+Late responses must not replace a newer selection or refresh.
+
+Distinguish initial loading, valid empty model, no matches, unavailable CLI,
+unsupported/malformed output, CLI failure, and service disconnection. A failed refresh
+may retain data only with an explicit stale label and retry action. Show supplied
+diagnostics separately; never turn a failure into an empty model, derive freshness
+from graph pins, or display an approval verdict.
+
+### Local safety
+
+Serve only packaged assets and fixed read routes, never arbitrary repository paths.
+Reject unexpected Host values and cross-origin API requests; enable no cross-origin
+access. Reject mutation methods/routes independently of UI controls. Model text must
+not execute scripts or cause external requests. No request-token mechanism is needed
+for this read-only slice; VIEW-D3 token delivery and enforcement remain prerequisites
+for a later write task, not satisfied obligations.
+
+## Alternatives and exclusions
+
+A static mock shell does not test CLI integration. A full graph/review application
+exceeds skeleton scope. Select the list/detail slice. Plain assets and a
+standard-library service minimize setup without preventing later framework adoption.
+
+Defer spatial graph layout, entity/type/lifecycle filters, snapshot import, history,
+freshness reports, review judgments, pin writes, editing, Git operations, automatic
+watching, persistent preferences, and performance guarantees. Expected-value binding
+for publication and write-token lifecycle are separate follow-up work. Do not change
+protocol requirements or claim that these deferred product obligations are complete.
+
+## Acceptance
+
+- Start and stop through documented commands; inspect this repository offline.
+- Real CLI/process tests cover graph and detail reads in a temporary Git repository,
+  including isolated/retired nodes, distinct edge kinds, pins, and pending content.
+- Browser checks cover search, traversal, Back, refresh after external edits, removed
+  selection, narrow layout, keyboard-only use, and screen-reader status announcements.
+- Tests cover empty/no-match states, missing CLI, incompatible output, busy/recovery
+  errors, timeout, disconnection, stale retained data, and out-of-order responses.
+- Safety checks cover hostile text, path/command injection, cross-origin requests,
+  loopback binding, rejected writes, and exact large revision/pin display.
+- Model files, index, and HEAD remain unchanged; network inspection shows only local
+  requests. Existing CLI tests pass. Usage documents prototype limits and test evidence.
+
+Create plan.md, steps.md, and implementation.md before implementation begins.

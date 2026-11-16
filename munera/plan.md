@@ -1,5 +1,11 @@
 # Plan
 
+## Design ready for review
+
+- [014 — Systura viewer skeleton](open/014-systura-viewer-skeleton/design.md)
+  — read-only browser/local-service slice using public CLI graph and definition
+  reads; design only. Spatial graph layout, review, and writes are deferred.
+
 ## Implementation ready for review
 
 - [013 — CLI-owned operation coordination](open/013-systura-cli-operation-lock/design.md)
