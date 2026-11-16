@@ -154,7 +154,7 @@ hostile-content external-request safety checks above.
 
 ## Test review follow-ups — 2026-11-16
 
-- [ ] Repair the refresh-ordering checks in
+- [x] Repair the refresh-ordering checks in
   `tests/test_systura_viewer_browser_ordering.py`. The final `page.replace()`
   searches for `includes('Loaded R1')`, but the generated page contains
   `includes('Loaded R1.')`. The replacement therefore does nothing: both refresh

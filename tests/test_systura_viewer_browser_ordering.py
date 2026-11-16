@@ -70,15 +70,14 @@ try {
   await control('arm');
   START_READ
   await control('blocked');
-  doc.querySelectorAll('#list button')[1].click();
-  await until(() => doc.querySelector('#detail h2')?.textContent === 'R2');
+  NEW_OBSERVATION
   const detail = doc.querySelector('#detail').textContent;
   const status = doc.querySelector('#detail-status').textContent;
   // Wait for the browser to consume the released HTTP body, not just for the
   // server to write it. Two frame turns let fetch continuations render.
   const consumed = new Promise(resolve => {
     const observer = new frame.contentWindow.PerformanceObserver(list => {
-      if (list.getEntries().some(entry => entry.name.endsWith('/api/node?id=R1'))) {
+      if (list.getEntries().some(entry => entry.name.endsWith('DELAYED_PATH'))) {
         observer.disconnect(); resolve();
       }
     });
@@ -90,46 +89,52 @@ try {
     frame.contentWindow.requestAnimationFrame(resolve)));
   assert(doc.querySelector('#detail').textContent === detail, 'late response preserves newer detail');
   assert(doc.querySelector('#detail-status').textContent === status, 'late response preserves newer status');
-  doc.querySelector('#back').click();
-  await until(() => doc.querySelector('#detail-status').textContent.includes('BACK_RESULT'));
+  FINAL_CHECK
   outcome = 'PASS: browser reads';
 } catch (error) { outcome = 'FAIL: ' + error.message; }
 await fetch('/test-result', {method: 'POST', body: outcome});
-</script>'''.replace(b'BACK_RESULT', b'unknown-id' if missing else b'Loaded R1.')
-        page = page.replace(b'BEFORE_ARM', b'''
+</script>'''
+        before_arm = b"""
   doc.querySelectorAll('#list button')[0].click();
   await until(() => doc.querySelector('#detail h2')?.textContent === 'R1');
+""" if back or refresh else b''
+        if back:
+            before_arm += b"""
   doc.querySelectorAll('#list button')[1].click();
   await until(() => doc.querySelector('#detail h2')?.textContent === 'R2');
-''' if back else b'')
-        page = page.replace(b'START_READ',
-                            b"doc.querySelector('#back').click();" if back else
-                            b"doc.querySelectorAll('#list button')[0].click();")
-
-        if refresh:
-            page = page.replace(b"await control('arm');", b"""
-  doc.querySelectorAll('#list button')[0].click();
-  await until(() => doc.querySelector('#detail h2')?.textContent === 'R1');
-  await control('arm');
-""")
-            page = page.replace(
-                b"doc.querySelectorAll('#list button')[0].click();\n  await control('blocked');",
-                b"doc.querySelector('#refresh').click();\n  await control('blocked');")
-            page = page.replace(
-                b"doc.querySelectorAll('#list button')[1].click();\n  await until(() => doc.querySelector('#detail h2')?.textContent === 'R2');",
-                b"""await control('edit');
+"""
+        new_observation = b"""
+  await control('edit');
   doc.querySelector('#refresh').click();
   await until(() => doc.querySelector('#detail h2')?.textContent === 'R1');
   assert(doc.querySelectorAll('#list button').length === 3, 'new graph loaded');
   const list = doc.querySelector('#list').textContent;
   const observation = doc.querySelector('#graph-observation').textContent;
-  const graphStatus = doc.querySelector('#graph-status').textContent;""")
-            page = page.replace(b"/api/node?id=R1", b"/api/graph")
-            page = page.replace(
-                b"doc.querySelector('#back').click();\n  await until(() => doc.querySelector('#detail-status').textContent.includes('Loaded R1'));",
-                b"""assert(doc.querySelector('#list').textContent === list, 'late graph preserves newer list');
+  const graphStatus = doc.querySelector('#graph-status').textContent;
+""" if refresh else b"""
+  doc.querySelectorAll('#list button')[1].click();
+  await until(() => doc.querySelector('#detail h2')?.textContent === 'R2');
+"""
+        final_check = b"""
+  assert(doc.querySelector('#list').textContent === list, 'late graph preserves newer list');
   assert(doc.querySelector('#graph-observation').textContent === observation, 'late graph preserves provenance');
-  assert(doc.querySelector('#graph-status').textContent === graphStatus, 'late graph preserves status');""")
+  assert(doc.querySelector('#graph-status').textContent === graphStatus, 'late graph preserves status');
+""" if refresh else b"""
+  doc.querySelector('#back').click();
+  await until(() => doc.querySelector('#detail-status').textContent.includes('BACK_RESULT'));
+""".replace(b'BACK_RESULT', b'unknown-id' if missing else b'Loaded R1.')
+        slots = {
+            b'BEFORE_ARM': before_arm,
+            b'START_READ': (b"doc.querySelector('#refresh').click();" if refresh else
+                            b"doc.querySelector('#back').click();" if back else
+                            b"doc.querySelectorAll('#list button')[0].click();"),
+            b'NEW_OBSERVATION': new_observation,
+            b'DELAYED_PATH': b'/api/graph' if refresh else b'/api/node?id=R1',
+            b'FINAL_CHECK': final_check,
+        }
+        for slot, value in slots.items():
+            self.assertEqual(1, page.count(slot), slot)
+            page = page.replace(slot, value)
 
         repo = self.repo
 
