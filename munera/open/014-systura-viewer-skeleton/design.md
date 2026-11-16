@@ -232,3 +232,13 @@ Local State override trial: only managed preference values override the feature,
 and the traced feature controls AAAA filtering, not probe execution. No profile,
 policy, runtime, or acceptance rule changed. Next: identify the snapshot-matched
 probe gate and browser preconnect caller. Full offline acceptance remains open.
+
+
+## Snapshot source identity
+
+Official snapshot metadata now binds build 1745788 to commit
+`122d07be4a4546c1d26c8071680f50b914c814d9`. Its resolver probes before local
+resolution, including LOCAL_ONLY requests. The network-handle, WiFi-option,
+and cache branches are verified in matching source, not inferred from main.
+See acceptance.md. Next: trace resolver-option construction and the browser
+preconnect caller; no supported suppression switch or new acceptance is claimed.

@@ -166,6 +166,12 @@ No item below is complete from document review alone.
 
   - Upstream pinned source shows managed-only preference use and AAAA filtering,
     not probe suppression. No ordinary profile-setting trial is justified.
-- [ ] Identify the snapshot-matched resolver probe call gate; retain the separate
+- [x] Identify the snapshot-matched resolver probe call gate; retain the separate
   browser preconnect caller investigation. Do not infer probe suppression from
   the IPv6 override name.
+
+  - Official REVISIONS metadata identifies the exact source commit. LOCAL_ONLY
+    still probes; network-handle, WiFi-option, and cache branches are confirmed.
+- [ ] Trace snapshot-matched resolver-option construction to determine whether
+  the WiFi probe setting has a supported browser configuration; continue the
+  separate preconnect caller investigation before another capture.

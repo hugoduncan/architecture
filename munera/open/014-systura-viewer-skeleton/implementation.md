@@ -1250,3 +1250,17 @@ remain unassessed and no satisfaction or new runtime test evidence is claimed.
   passed; Node presentation tests — 3 passed. Existing real-process/state tests
   use no mocks; no new tests were needed for this source-trace slice. Requested
   skills read; no Clojure changes, dependencies, scope change, or human blocker.
+
+
+## 2026-11-16 — Snapshot-matched resolver call gate
+
+- Bound snapshot 1745788 to its official REVISIONS commit and verified probe
+  ordering and branch conditions in matching source. LOCAL_ONLY still probes;
+  the WiFi condition comes from resolver options, not the AAAA override.
+- Next: trace option construction and the separate browser preconnect caller.
+  No new capture, supported suppression switch, runtime change, or acceptance
+  claim. Offline checks remain open; no human blocker or scope change.
+- Verification: netlog, browser-app, and browser-keyboard tests — 5 passed;
+  Node presentation tests — 3 passed. Existing state/real-process tests suffice
+  for this source investigation; no mocks or new tests. Both requested skills
+  were read; no Clojure changes or dependencies.

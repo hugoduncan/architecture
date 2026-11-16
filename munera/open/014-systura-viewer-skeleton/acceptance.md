@@ -357,3 +357,23 @@ Source files can be retrieved from
 plus the paths above. Next: identify the snapshot-matched probe call gate and the
 browser preconnect caller. Offline acceptance remains open; normal viewer behavior
 and task scope are unchanged.
+
+
+## Snapshot-matched resolver trace (2026-11-16)
+
+The official snapshot metadata at
+`https://storage.googleapis.com/chromium-browser-snapshots/Mac_Arm/1745788/REVISIONS`
+maps build 1745788 to commit `122d07be4a4546c1d26c8071680f50b914c814d9`.
+Read `net/dns/host_resolver_manager_request_impl.cc` and
+`net/dns/host_resolver_manager.cc` at that commit, rather than current main.
+`DoIPv6Reachability` calls the probe for both LOCAL_ONLY and ordinary sources,
+before parameter initialization and local resolution. LOCAL_ONLY is not a
+probe-disable gate. `StartIPv6ReachabilityCheck` skips probing for a non-default
+network handle or for WiFi when `check_ipv6_on_wifi` is false; otherwise it uses
+an in-flight or cached result, or starts a probe. The constructor obtains the WiFi
+setting from resolver options. These branches do not establish an exposed browser
+switch. No host interface or profile was changed and no new capture is claimed.
+
+Next: trace creation of those resolver options at this exact commit and identify
+the separate browser preconnect caller. Do not try LOCAL_ONLY or the AAAA override
+as probe suppression. Offline acceptance remains open.
