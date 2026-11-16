@@ -111,5 +111,5 @@ protocol requirements or claim that these deferred product obligations are compl
 - Model files, index, and HEAD remain unchanged; network inspection shows only local
   requests. Existing CLI tests pass. Usage documents prototype limits and test evidence.
 
-Execution records are in plan.md, steps.md, and implementation.md. The contract validation and fixed process adapter are implemented; further adapter
-failure tests, the service, and the browser remain pending.
+Execution records are in plan.md, steps.md, and implementation.md. The contract validation and fixed process adapter are implemented; real fixture reads and busy/recovery errors now pass through the adapter. Further adapter
+failure and lifecycle tests, the service, and the browser remain pending.

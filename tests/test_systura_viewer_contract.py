@@ -5,6 +5,7 @@ import json
 import unittest
 
 from scripts.systura_viewer_contract import IncompatibleOutput, browser_value, decode, validate
+from scripts.systura_viewer_process import ReadAdapter
 from tests.systura_fixtures import RepoFixture, tree_state
 
 
@@ -25,6 +26,8 @@ class ViewerContractTests(RepoFixture):
                 ("Related to", "D0", "D0"),
                 ("Replaces", "D0", "D0"), ("Affects", "Q1", "Q1")]}}
         self.repo.commit("viewer contract", self.records)
+        self.adapter = ReadAdapter(self.repo.root)
+        self.addCleanup(self.adapter.close)
 
     def check(self, payload, operation="graph", ident=None, returncode=0):
         return decode(json.dumps(payload), operation=operation,
@@ -33,10 +36,16 @@ class ViewerContractTests(RepoFixture):
     def test_real_reads_preserve_all_kinds_content_and_exact_numbers(self):
         before = tree_state(self.repo.root)
         head = self.repo.git("rev-parse", "HEAD")
-        graph = self.check(self.repo.cli("graph", "--state", "working"))
+        graph = self.adapter.read("graph")
         self.assertEqual(6, len({edge["kind"] for edge in graph["edges"]}))
-        detail = self.check(self.repo.cli("node", "R1", "--content", "--state", "working"),
-                            "node", "R1")
+        detail = self.adapter.read("node", "R1")
+        self.assertEqual("node", detail["scope"])
+        self.assertEqual("complete", graph["scope"])
+        self.assertEqual(head.strip(), detail["head"])
+        self.assertEqual(str(self.repo.root.resolve()), detail["repository"])
+        self.assertEqual([], detail["outgoing"])
+        self.assertEqual({"D1", "R2"}, {e["source"] for e in detail["incoming"]})
+        self.assertIsNotNone(detail["node"]["committed_reference"])
         transported = json.loads(json.dumps(browser_value(detail)))
         self.assertEqual(str(self.large), transported["node"]["revision"])
         self.assertEqual(str(self.large), transported["incoming"][0]["pin"])
@@ -52,12 +61,16 @@ class ViewerContractTests(RepoFixture):
         self.records["R1"].pop("body")
         self.records["NEW"] = {"body": "<script>literal</script>"}
         self.repo.write(self.records)
-        graph = self.check(self.repo.cli("graph", "--state", "working"))
+        graph = self.adapter.read("graph")
         nodes = {n["id"]: n for n in graph["nodes"]}
         self.assertEqual(["index"], nodes["R1"]["pending_states"])
         self.assertIsNone(nodes["NEW"]["committed_reference"])
         self.assertEqual("retired", nodes["R8"]["lifecycle"])
         self.assertIn("R9", nodes)
+        detail = self.adapter.read("node", "NEW")
+        self.assertIn("<script>literal</script>", detail["content"])
+        self.assertTrue(detail["node"]["pending"])
+        self.assertIsNone(detail["node"]["committed_reference"])
 
     def test_unknown_identity_remains_a_cli_error(self):
         result = self.check(self.repo.cli("node", "absent", "--content", "--state", "working", code=2),

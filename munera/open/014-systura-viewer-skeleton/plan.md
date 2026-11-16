@@ -8,8 +8,8 @@ Implement the read-only prototype defined by [design.md](design.md), including
 in [task decisions](task-decisions.md) and [project decisions](project-decisions.md).
 The existing implementation.md is the execution record; append decisions and test
 results there. The first implementation pass adds the pure read-contract boundary and temporary-Git
-contract tests. The fixed process adapter and timeout cleanup are now implemented. Adapter failure,
-contention, and active-shutdown coverage remain before the HTTP service.
+contract tests. The fixed process adapter and timeout cleanup are now implemented. Real fixture reads and contention/recovery coverage now pass through the adapter.
+Adapter failure and active-shutdown coverage remain before the HTTP service.
 
 ### Structure and runtime
 

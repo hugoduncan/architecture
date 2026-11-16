@@ -118,3 +118,20 @@
   busy/recovery and abnormal-output cases through the adapter. Full CLI regression
   remains pending. Existing contract fixtures still need full adapter coverage.
   The service and browser are not implemented. No human decision is required.
+
+
+## 2026-11-16 — Slice 1c: adapter contract and coordination evidence
+
+- Existing real-Git fixture reads now use ReadAdapter, including all six edge kinds,
+  100-digit revisions/pins, retired/isolated nodes, and staged/new pending content.
+  Assertions also cover node provenance, incoming ownership, and committed references.
+- Real held locks and unfinished journals return `writer-busy` and
+  `recovery-required` through adapter validation with null scope. Reads preserve
+  model bytes, Git index entries, HEAD, and the unfinished journal; no repair occurs.
+  CLI-private helpers are used only to establish test infrastructure, not in the viewer.
+- Verification: `python3 -m unittest tests.test_systura_viewer_contract
+  tests.test_systura_viewer_process tests.test_systura_operation_lock` — 19 passed.
+- Next: adapter missing-CLI/abnormal-output coverage and deterministic active-shutdown
+  and serialization tests remain. The combined adapter checklist item stays open
+  because timeout/shutdown evidence currently covers the runner only. No API,
+  dependency, or design-scope changes. No blocker.

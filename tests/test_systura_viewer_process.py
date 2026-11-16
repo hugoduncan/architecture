@@ -6,6 +6,7 @@ import sys
 import tempfile
 import unittest
 
+from scripts import systura_publish as publish
 from scripts.systura_viewer_process import ReadAdapter, ReadFailure, ProcessRunner, canonical_root
 from tests.systura_fixtures import RepoFixture, tree_state
 
@@ -41,6 +42,34 @@ class AdapterTests(RepoFixture):
         with self.assertRaises(ReadFailure):
             canonical_root(self.repo.root / 'systura')
         self.assertEqual(self.repo.root.resolve(), canonical_root(self.repo.root / '.'))
+
+
+    def test_busy_reads_preserve_diagnostics_and_repository(self):
+        before = tree_state(self.repo.root)
+        head = self.repo.git('rev-parse', 'HEAD')
+        with publish.operation_lock(self.repo.root):
+            for operation, ident in [('graph', None), ('node', 'R1')]:
+                with self.subTest(operation=operation):
+                    result = self.adapter.read(operation, ident)
+                    self.assertEqual('writer-busy', result['error']['code'])
+                    self.assertIsNone(result['scope'])
+        self.assertEqual(before, tree_state(self.repo.root))
+        self.assertEqual(head, self.repo.git('rev-parse', 'HEAD'))
+        self.assertEqual('complete', self.adapter.read('graph')['scope'])
+
+    def test_unfinished_journal_is_not_repaired_by_reads(self):
+        journal = publish.journal_path(self.repo.root)
+        journal.write_text('{}')
+        before = tree_state(self.repo.root)
+        head = self.repo.git('rev-parse', 'HEAD')
+        for operation, ident in [('graph', None), ('node', 'R1')]:
+            with self.subTest(operation=operation):
+                result = self.adapter.read(operation, ident)
+                self.assertEqual('recovery-required', result['error']['code'])
+                self.assertIsNone(result['scope'])
+                self.assertEqual('{}', journal.read_text())
+        self.assertEqual(before, tree_state(self.repo.root))
+        self.assertEqual(head, self.repo.git('rev-parse', 'HEAD'))
 
 
 class RunnerTests(unittest.TestCase):
