@@ -248,3 +248,21 @@
   adapter cleanup tests and idle launcher exit do not establish that acceptance.
   Complete remaining service matrix checks before browser work. No scope change,
   blocker, or Clojure changes. Unrelated working-tree changes were preserved.
+
+
+## 2026-11-16 — Slice 2e: active HTTP read shutdown
+
+- Added a process-level Ctrl-C test using unchanged viewer modules in a disposable
+  checkout. Its bundled child reports its PID over a socket and waits; this proves
+  the HTTP read is active before the signal, without sleeps or mocks. This fixture
+  tests lifecycle, not real CLI graph output (covered by separate adapter/HTTP tests).
+- The service exits successfully, the child is reaped, and the listener closes.
+  Model bytes, Git index entries, and HEAD remain unchanged. No production API,
+  dependency, or design-scope change; no Clojure changes.
+- Verification: `python3 -m unittest tests.test_systura_viewer_launcher
+  tests.test_systura_viewer_http tests.test_systura_viewer_http_policy
+  tests.test_systura_viewer_process tests.test_systura_viewer_contract
+  tests.test_systura_operation_lock` — 39 passed.
+- Next: audit remaining service matrix coverage before browser implementation.
+  Browser/header/accessibility acceptance is still pending. Unrelated working-tree
+  changes were preserved. No blocker.

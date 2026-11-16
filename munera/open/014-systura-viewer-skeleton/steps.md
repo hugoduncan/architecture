@@ -28,7 +28,7 @@ No item below is complete from document review alone.
 - [ ] Implement the complete HTTP admission policy, including duplicate-header detection, actual-port Host comparison, optional matching Origin, required same-origin fetch metadata, no CORS, and API no-store responses.
 - [ ] Add direct HTTP tests for every policy-matrix row and header variant; assert 403, no model data, and no started CLI child on rejected API requests.
 - [ ] Test canonical port-80 authority/origin handling without requiring privileged binding; record live port-80 coverage separately.
-- [ ] Add process tests for invalid roots/ports, port conflicts, loopback-only binding, and Ctrl-C during an active read; verify server and child processes stop.
+- [x] Add process tests for invalid roots/ports, port conflicts, loopback-only binding, and Ctrl-C during an active read; verify server and child processes stop. Active-read coverage uses an unchanged launcher in a disposable checkout with a real barrier-controlled child.
 - [ ] Test path traversal, encoded path/ID attacks, option-like IDs, shell metacharacters, and rejected mutation methods; verify no command/path injection or repository changes.
 
 ## Slice 3 — Exploration UI

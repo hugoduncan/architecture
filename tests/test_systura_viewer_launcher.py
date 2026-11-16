@@ -1,12 +1,15 @@
 """Foreground launcher checks with real processes and loopback sockets."""
 
 import http.client
+import os
 from pathlib import Path
 import selectors
 import signal
+import shutil
 import socket
 import subprocess
 import sys
+import tempfile
 
 from tests.systura_fixtures import RepoFixture, tree_state
 
@@ -79,3 +82,68 @@ class LauncherTests(RepoFixture):
             if child.poll() is None:
                 child.kill()
             child.communicate(timeout=5)
+
+    def test_ctrl_c_during_http_read_reaps_bundled_child(self):
+        # A disposable checkout supplies a real child held at a socket barrier.
+        # Exercise the unchanged launcher, HTTP handler, and process adapter.
+        self.repo.commit('model', {'R1': {}})
+        before = tree_state(self.repo.root)
+        head = self.repo.git('rev-parse', 'HEAD')
+        index = self.repo.git('ls-files', '--stage')
+        with tempfile.TemporaryDirectory() as directory, socket.socket() as barrier:
+            checkout = Path(directory)
+            scripts = checkout / 'scripts'
+            scripts.mkdir()
+            for source in LAUNCHER.parent.glob('systura_viewer*.py'):
+                shutil.copy2(source, scripts / source.name)
+            barrier.bind(('127.0.0.1', 0))
+            barrier.listen()
+            barrier.settimeout(10)
+            (scripts / 'systura_review.py').write_text(
+                'import os, socket\n'
+                f'with socket.create_connection({barrier.getsockname()!r}) as connection:\n'
+                '    connection.sendall((str(os.getpid()) + "\\n").encode())\n'
+                '    connection.recv(1)\n')
+            service = subprocess.Popen(
+                [sys.executable, str(scripts / LAUNCHER.name), '--root', str(self.repo.root)],
+                stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+            connection = None
+            active_pid = None
+            try:
+                with selectors.DefaultSelector() as ready:
+                    ready.register(service.stdout, selectors.EVENT_READ)
+                    self.assertTrue(ready.select(timeout=10), 'Launcher did not print a URL')
+                url = service.stdout.readline().strip()
+                self.assertRegex(url, r'^http://127\.0\.0\.1:[1-9][0-9]*$')
+                port = int(url.rsplit(':', 1)[1])
+                connection = http.client.HTTPConnection('127.0.0.1', port, timeout=10)
+                connection.request('GET', '/api/graph', headers={'Sec-Fetch-Site': 'same-origin'})
+                active, _ = barrier.accept()
+                with active, active.makefile('rb') as stream:
+                    active.settimeout(10)
+                    active_pid = int(stream.readline())
+                    service.send_signal(signal.SIGINT)
+                    stdout, stderr = service.communicate(timeout=10)
+                    self.assertEqual(0, service.returncode, stderr)
+                    self.assertEqual('', stdout)
+                    self.assertEqual('', stderr)
+                    self.assertEqual(b'', stream.read())
+                with self.assertRaises(ProcessLookupError):
+                    os.kill(active_pid, 0)
+                active_pid = None
+                with socket.socket() as probe:
+                    self.assertNotEqual(0, probe.connect_ex(('127.0.0.1', port)))
+                self.assertEqual(before, tree_state(self.repo.root))
+                self.assertEqual(head, self.repo.git('rev-parse', 'HEAD'))
+                self.assertEqual(index, self.repo.git('ls-files', '--stage'))
+            finally:
+                if connection is not None:
+                    connection.close()
+                if service.poll() is None:
+                    service.kill()
+                service.communicate(timeout=5)
+                if active_pid is not None:
+                    try:
+                        os.kill(active_pid, signal.SIGKILL)
+                    except ProcessLookupError:
+                        pass
