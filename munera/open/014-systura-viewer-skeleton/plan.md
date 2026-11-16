@@ -117,3 +117,8 @@ sections against task/project decisions, viewer requirements and VIEW-D1–D3, a
 the CLI contract/result schemas. No blocking ambiguity or inconsistency remains.
 Partial read-only coverage and deferred write obligations are explicit. That planning review supplied no runtime evidence. Current completion and test
 evidence are recorded in steps.md and implementation.md.
+
+Slice 3 now has pure list/detail presentation inputs with Node state-based tests.
+Graph-only search/counts and node-only detail/provenance preserve exact transport
+strings. These functions are not yet wired to the static shell or asset routes;
+DOM rendering, browser reads, navigation, and browser acceptance remain pending.

@@ -283,3 +283,19 @@
   parsed headers; live port-80 binding was not attempted. Chromium request behavior
   still requires Slice 5 evidence. Next: list/detail UI and browser tests. No API,
   dependency, scope, or Clojure changes; no blocker. Unrelated edits were preserved.
+
+
+## 2026-11-16 — Slice 3a: presentation inputs
+
+- Added `viewer/presentation.mjs`: pure list search/counts and node-only detail
+  inputs, separate observation metadata, and directional relationship labels.
+  Pins remain decimal strings; absent reviewable pins differ from non-reviewable
+  kinds. Refines remains child-to-parent. No graph data enters detail construction.
+- Verification: `node --test viewer/tests/*.test.mjs` — 3 passed on Node v26.12.0;
+  `python3 -m unittest tests.test_systura_viewer_contract` — 7 passed. Tests use
+  plain values and real functions, without mocks. Hostile strings are preserved;
+  safe DOM display and network behavior are not yet established.
+- Next: consume these inputs in literal DOM rendering, serve the consumed modules
+  through the explicit asset allowlist, and add browser read/navigation coverage.
+  The static shell is unchanged. Node is a test tool only, not a runtime dependency.
+  No scope change, blocker, or Clojure changes. Unrelated edits were preserved.

@@ -33,6 +33,9 @@ No item below is complete from document review alone.
 
 ## Slice 3 — Exploration UI
 
+- [x] Add pure list/detail presentation inputs and state-based tests for search/counts, observation ownership, exact numbers, and relationship meaning. No DOM or browser acceptance is implied.
+- [ ] Connect the presentation inputs to literal DOM rendering and browser reads; add the module to the fixed asset allowlist when consumed.
+
 - [ ] Add packaged list/detail HTML, CSS, and JavaScript with explicit representation inputs, native controls, visible focus, labelled regions, live status, and usable narrow layout.
 - [ ] Implement ID/title search, clear-search, visible/total counts, and isolated/retired entries using graph data only.
 - [ ] Implement literal node detail with all supplied identity/state fields, definition text, repository/HEAD/state/scope, last-loaded status, and separate diagnostics.
