@@ -48,7 +48,7 @@ try {
   await until(() => doc.querySelector('#list button'));
   const change = async phase => {
     const response = await fetch('/test-change/' + phase, {method: 'POST'});
-    assert(response.ok, 'fixture edit');
+    assert(response.ok, 'fixture phase failed: ' + phase);
     return response.text();
   };
   const counts = () => doc.querySelector('#list').textContent.includes('2 / 2');
@@ -90,8 +90,15 @@ try {
   await until(() => doc.querySelector('#detail-status').textContent.includes('unknown-id'));
   assert(!doc.querySelector('#detail h2'), 'removed endpoint has no old detail');
   assert(!doc.querySelector('#back').disabled, 'Back remains available');
+  const removedRefreshHead = await change('arm-removed-refresh');
   doc.querySelector('#refresh').click();
-  await until(() => doc.querySelector('#detail-status').textContent.includes('unknown-id'));
+  await change('blocked');
+  await change('release-removed-refresh');
+  await until(() => doc.querySelector('#graph-observation').textContent.includes(removedRefreshHead)
+    && doc.querySelector('#detail').textContent.includes(removedRefreshHead)
+    && doc.querySelector('#detail-status').textContent.startsWith('R3 ')
+    && doc.querySelector('#detail-status').textContent.includes('unknown-id'));
+  assert(doc.querySelector('#graph-status').textContent.startsWith('Graph loaded.'), 'new graph completed');
   assert(doc.querySelector('#list').textContent.includes('1 / 1'), 'replacement graph');
   assert(!doc.querySelector('#detail h2'), 'refresh absent selection has no old detail');
   doc.querySelector('#back').click();
@@ -132,6 +139,16 @@ await fetch('/test-result', {method: 'POST', body: outcome});
                                            'links': [('Depends on', 'R1@1', 'R1')]}})
                     elif self.path == '/test-change/remove':
                         repo.commit('remove endpoint', {'R1': {}})
+                    elif self.path == '/test-change/arm-removed-refresh':
+                        # A new HEAD distinguishes both reads from the earlier unknown-id.
+                        repo.commit('refresh removed selection', {'R1': {'body': 'New graph read'}})
+                        blocked.clear()
+                        release.clear()
+                        armed.set()
+                    elif self.path == '/test-change/release-removed-refresh':
+                        release.set()
+                        self.send_bytes(200, b'released', 'text/plain')
+                        return
                     else:
                         self.send_bytes(404, b'unknown phase', 'text/plain')
                         return
@@ -175,5 +192,5 @@ await fetch('/test-result', {method: 'POST', body: outcome});
                 release.set()
                 server.shutdown()
                 thread.join()
-        self.assertEqual(4, len(checkpoints))
+        self.assertEqual(5, len(checkpoints))
         self.assertEqual(checkpoints[-1], (tree_state(repo.root), repo.git('rev-parse', 'HEAD')))

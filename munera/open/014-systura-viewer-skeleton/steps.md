@@ -197,7 +197,7 @@ hostile-content external-request safety checks above.
 
 ## Test review follow-up — removed-selection refresh
 
-- [ ] Make the removed-selection refresh check in
+- [x] Make the removed-selection refresh check in
   `tests/test_systura_viewer_browser_changes.py` require a new graph read and a new
   selected-node read. After the preceding traversal returns `unknown-id`, the test
   clicks Refresh and waits for the same error text; its `1 / 1` count and empty

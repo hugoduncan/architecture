@@ -1777,3 +1777,12 @@ remain unassessed and no satisfaction or new runtime test evidence is claimed.
 ## 2026-11-16 — Test review of removed-selection refresh
 
 - Added 1 step to be addressed.
+
+## 2026-11-16 — Removed-selection refresh follow-up
+
+- Addressed 1 review step. A real graph-response barrier and a new fixture commit
+  require fresh graph provenance and fresh R3 unknown-id provenance before Back.
+  Repository preservation checks include the new commit.
+- Both temporary mutations fail: ignoring Refresh misses the graph barrier;
+  omitting its selected-node read misses the new error observation. Production
+  code is unchanged. Verification: 72 viewer Python tests and 3 Node tests passed.
