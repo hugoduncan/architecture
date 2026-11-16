@@ -12,6 +12,7 @@ import sys
 import tempfile
 
 from tests.systura_fixtures import RepoFixture, tree_state
+from tests.systura_viewer_barriers import cli_barrier
 
 
 LAUNCHER = Path(__file__).resolve().parents[1] / 'scripts' / 'systura_viewer.py'
@@ -99,11 +100,7 @@ class LauncherTests(RepoFixture):
             barrier.bind(('127.0.0.1', 0))
             barrier.listen()
             barrier.settimeout(10)
-            (scripts / 'systura_review.py').write_text(
-                'import os, socket\n'
-                f'with socket.create_connection({barrier.getsockname()!r}) as connection:\n'
-                '    connection.sendall((str(os.getpid()) + "\\n").encode())\n'
-                '    connection.recv(1)\n')
+            cli_barrier(scripts / 'systura_review.py', barrier)
             service = subprocess.Popen(
                 [sys.executable, str(scripts / LAUNCHER.name), '--root', str(self.repo.root)],
                 stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)

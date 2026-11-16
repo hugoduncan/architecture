@@ -7,6 +7,7 @@ import threading
 from scripts.systura_viewer_http import ViewerServer
 from scripts.systura_viewer_process import ReadAdapter
 from tests.systura_fixtures import RepoFixture, tree_state
+from tests.systura_viewer_barriers import git_trace
 
 
 class HttpTests(RepoFixture):
@@ -62,10 +63,8 @@ class HttpTests(RepoFixture):
         self.assertEqual(head, self.repo.git('rev-parse', 'HEAD'))
 
     def test_header_rejections_start_no_child(self):
-        marker = self.repo.root / 'child-started'
-        script = self.repo.root / 'sentinel.py'
-        script.write_text(f'from pathlib import Path\nPath({str(marker)!r}).touch()\n')
-        self.adapter.cli = script
+        marker = self.repo.root / '.git' / 'viewer-git-trace'
+        git_trace(self, marker)
         base = [('Host', self.host), ('Sec-Fetch-Site', 'same-origin')]
         port = self.server.server_port
         cases = []
@@ -94,6 +93,7 @@ class HttpTests(RepoFixture):
         cases.append([base[0], ('Referer', 'http://' + self.host + '/')])
         cases.append([base[1], ('X-Forwarded-Host', self.host)])
         before = tree_state(self.repo.root)
+        marker.unlink(missing_ok=True)
         for headers in cases:
             with self.subTest(headers=headers):
                 status, body = self.request(headers=headers)
@@ -101,8 +101,8 @@ class HttpTests(RepoFixture):
                 self.assertEqual({'error'}, set(body))
                 self.assertFalse(marker.exists())
         self.assertEqual(before, tree_state(self.repo.root))
-        # Positive control proves the sentinel detects an admitted child.
-        self.assertEqual(502, self.request()[0])
+        # Positive control: an admitted bundled CLI read executes Git.
+        self.assertEqual(200, self.request()[0])
         self.assertTrue(marker.exists())
 
     def test_fixed_routes_and_methods(self):
@@ -122,11 +122,10 @@ class HttpTests(RepoFixture):
         self.assertEqual(before, tree_state(self.repo.root))
 
     def test_rejected_routes_and_mutations_start_no_child(self):
-        marker = self.repo.root / 'route-child-started'
-        script = self.repo.root / 'route-sentinel.py'
-        script.write_text(f'from pathlib import Path\nPath({str(marker)!r}).touch()\n')
-        self.adapter.cli = script
+        marker = self.repo.root / '.git' / 'viewer-git-trace'
+        git_trace(self, marker)
         before = tree_state(self.repo.root)
+        marker.unlink(missing_ok=True)
         for path in ('/api/graph?root=/', '/api/graph?command=write',
                      '/api/node?id=R1&id=R2', '/api/node?id=R1&root=/',
                      '/api/node?id=', '/api/node?id=%00', '/api/node?id=%ff',
@@ -141,7 +140,7 @@ class HttpTests(RepoFixture):
                 self.assertEqual(405, self.request(method=method)[0])
                 self.assertFalse(marker.exists())
         self.assertEqual(before, tree_state(self.repo.root))
-        self.assertEqual(502, self.request()[0])
+        self.assertEqual(200, self.request()[0])
         self.assertTrue(marker.exists())
 
     def test_field_edge_whitespace_and_case_are_accepted(self):
@@ -153,11 +152,10 @@ class HttpTests(RepoFixture):
         self.assertEqual('complete', graph['scope'])
 
     def test_packaged_assets_allow_initial_navigation_but_not_repository_paths(self):
-        marker = self.repo.root / 'asset-child-started'
-        script = self.repo.root / 'asset-sentinel.py'
-        script.write_text(f'from pathlib import Path\nPath({str(marker)!r}).touch()\n')
-        self.adapter.cli = script
+        marker = self.repo.root / '.git' / 'viewer-git-trace'
+        git_trace(self, marker)
         before = tree_state(self.repo.root)
+        marker.unlink(missing_ok=True)
         navigation = [('Host', self.host), ('Sec-Fetch-Site', 'none')]
         for path, content_type, text in (
                 ('/', 'text/html; charset=utf-8', b'Systura viewer'),
@@ -178,5 +176,5 @@ class HttpTests(RepoFixture):
         self.assertEqual(403, self.request('/api/graph', navigation)[0])
         self.assertFalse(marker.exists())
         self.assertEqual(before, tree_state(self.repo.root))
-        self.assertEqual(502, self.request()[0])
+        self.assertEqual(200, self.request()[0])
         self.assertTrue(marker.exists())

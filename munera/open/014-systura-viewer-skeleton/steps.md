@@ -170,7 +170,7 @@ hostile-content external-request safety checks above.
   omits the selected ID, add the ID in the fixture before the following node read,
   then release the response. Verify current detail, its own provenance, the
   not-in-loaded-list label, unchanged graph counts, and preserved selection.
-- [ ] Remove scripted CLI substitutes from viewer adapter/HTTP/browser failure
+- [x] Remove scripted CLI substitutes from viewer adapter/HTTP/browser failure
   tests under this review's no-stub rule. For example,
   `test_process_output_must_satisfy_read_contract` writes a program that returns
   canned bytes/status, and `check_failed_refresh` replaces `adapter.cli` with

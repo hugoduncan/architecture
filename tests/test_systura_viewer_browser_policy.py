@@ -12,6 +12,7 @@ import threading
 from scripts.systura_viewer_http import ViewerHandler, ViewerServer
 from scripts.systura_viewer_process import ReadAdapter
 from tests.systura_fixtures import RepoFixture, tree_state
+from tests.systura_viewer_barriers import git_trace
 
 
 class BrowserPolicyTests(RepoFixture):
@@ -103,9 +104,8 @@ await fetch('/test-result', {method: 'POST', body: outcome});
             for thread in threads:
                 thread.start()
             try:
-                marker = self.repo.root / 'child-started'
-                sentinel = self.repo.root / 'sentinel.py'
-                sentinel.write_text(f'from pathlib import Path\nPath({str(marker)!r}).touch()\n')
+                marker = self.repo.root / '.git' / 'viewer-git-trace'
+                git_trace(self, marker)
                 before = tree_state(self.repo.root)
                 head = self.repo.git('rev-parse', 'HEAD')
                 cases = [
@@ -115,9 +115,7 @@ await fetch('/test-result', {method: 'POST', body: outcome});
                 ]
                 for source, site, expected_status in cases:
                     with self.subTest(source=source):
-                        if expected_status == 403:
-                            # A real child would leave a durable marker if admission failed.
-                            adapter.cli = sentinel
+                        marker.unlink(missing_ok=True)
                         observations.clear()
                         outcomes.clear()
                         completed.clear()
@@ -150,7 +148,8 @@ await fetch('/test-result', {method: 'POST', body: outcome});
                             if expected_status == 403:
                                 self.assertEqual({'error'}, set(body))
                                 self.assertEqual('forbidden', body['error']['code'])
-                        self.assertFalse(marker.exists(), 'Rejected reads started a CLI child')
+                        self.assertEqual(expected_status == 200, marker.exists(),
+                                         'Only admitted reads execute Git')
                         self.assertEqual(before, tree_state(self.repo.root))
                         self.assertEqual(head, self.repo.git('rev-parse', 'HEAD'))
             finally:
@@ -165,11 +164,9 @@ await fetch('/test-result', {method: 'POST', body: outcome});
         if not Path(browser).is_file():
             self.skipTest('Set CHROMIUM to a current Chromium executable')
         self.repo.commit('model', {'R1': {'revision': 1}})
-        marker = self.repo.root / 'child-started'
-        sentinel = self.repo.root / 'sentinel.py'
-        sentinel.write_text(f'from pathlib import Path\nPath({str(marker)!r}).touch()\n')
+        marker = self.repo.root / '.git' / 'viewer-git-trace'
         adapter = ReadAdapter(self.repo.root)
-        adapter.cli = sentinel
+        git_trace(self, marker)
         self.addCleanup(adapter.close)
         observations = []
 
@@ -189,6 +186,7 @@ await fetch('/test-result', {method: 'POST', body: outcome});
                 for route in ('/api/graph', '/api/node?id=R1'):
                     with self.subTest(route=route), tempfile.TemporaryDirectory() as profile:
                         observations.clear()
+                        marker.unlink(missing_ok=True)
                         result = subprocess.run([
                             browser, '--headless', '--no-first-run', '--dump-dom',
                             '--disable-background-networking', f'--user-data-dir={profile}',

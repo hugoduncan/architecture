@@ -14,9 +14,10 @@ import subprocess
 import unittest
 
 from scripts import systura_publish as publish
-from scripts.systura_viewer_contract import IncompatibleOutput
+from scripts.systura_viewer_contract import IncompatibleOutput, decode
 from scripts.systura_viewer_process import ReadAdapter, ReadFailure, ProcessRunner, canonical_root
 from tests.systura_fixtures import RepoFixture, tree_state
+from tests.systura_viewer_barriers import cli_barrier
 
 
 class AdapterTests(RepoFixture):
@@ -82,11 +83,7 @@ class AdapterTests(RepoFixture):
     def blocked_cli(self, directory, listener):
         """Use a real socket barrier to observe a running child before shutdown."""
         self.adapter.cli = Path(directory) / 'blocked.py'
-        self.adapter.cli.write_text(
-            'import os, socket\n'
-            f's = socket.create_connection({listener.getsockname()!r})\n'
-            's.sendall((str(os.getpid()) + "\\n").encode())\n'
-            's.recv(1)\n')
+        cli_barrier(self.adapter.cli, listener)
 
     def test_successful_concurrent_reads_serialize(self):
         # Each child holds an exclusive OS lock through exit. An overlapping
@@ -137,6 +134,7 @@ class AdapterTests(RepoFixture):
         self.assertEqual(before, tree_state(self.repo.root))
 
     def test_adapter_timeout_reaps_active_child(self):
+        cli = self.adapter.cli
         with tempfile.TemporaryDirectory() as directory, socket.socket() as listener:
             listener.bind(('127.0.0.1', 0))
             listener.listen()
@@ -154,6 +152,9 @@ class AdapterTests(RepoFixture):
                     self.assertEqual(b'', stream.read())
                 with self.assertRaises(ProcessLookupError):
                     os.kill(pid, 0)
+
+        self.adapter.cli = cli
+        self.assertEqual('complete', self.adapter.read('graph')['scope'])
 
     def test_adapter_shutdown_reaps_child_and_rejects_waiting_reads(self):
         with tempfile.TemporaryDirectory() as directory, socket.socket() as listener:
@@ -187,18 +188,8 @@ class AdapterTests(RepoFixture):
             self.adapter.read('graph')
         self.assertEqual('unavailable-cli', raised.exception.code)
 
-    def test_abnormal_exit_preserves_stderr(self):
-        with tempfile.TemporaryDirectory() as directory:
-            self.adapter.cli = Path(directory) / 'exit.py'
-            self.adapter.cli.write_text(
-                'import sys; sys.stderr.write("read failed\\n"); sys.exit(7)')
-            with self.assertRaises(ReadFailure) as raised:
-                self.adapter.read('graph')
-            self.assertEqual('process-exit', raised.exception.code)
-            self.assertIn('status 7: read failed', str(raised.exception))
-
-    def test_process_output_must_satisfy_read_contract(self):
-        # Real process fixtures exercise decoding and exit-status handling together.
+    def test_wire_values_must_satisfy_read_contract(self):
+        # Malformed wire values belong at the pure contract boundary.
         graph = self.adapter.read('graph')
         cases = [('malformed JSON', b'{', 0),
                  ('invalid UTF-8', b'\xff', 0),
@@ -215,20 +206,24 @@ class AdapterTests(RepoFixture):
         changed = copy.deepcopy(graph)
         changed['nodes'][0]['revision'] = True
         cases.append(('boolean revision', json.dumps(changed).encode(), 0))
-        before = tree_state(self.repo.root)
-        with tempfile.TemporaryDirectory() as directory:
-            self.adapter.cli = Path(directory) / 'output.py'
-            for label, output, status in cases:
-                with self.subTest(case=label):
-                    self.adapter.cli.write_text(
-                        f'import sys; sys.stdout.buffer.write({output!r}); sys.exit({status})')
-                    with self.assertRaises(IncompatibleOutput):
-                        self.adapter.read('graph')
-        self.assertEqual(before, tree_state(self.repo.root))
+        for label, output, status in cases:
+            with self.subTest(case=label), self.assertRaises(IncompatibleOutput):
+                decode(output, operation='graph', repository=self.repo.root,
+                       returncode=status)
 
 
 
 class RunnerTests(unittest.TestCase):
+    # These programs are workloads for the generic subprocess runner, not CLI
+    # substitutes: they exercise real process trees, pipe handles, and signals.
+    def test_real_interpreter_failure_preserves_exit_and_stderr(self):
+        runner = ProcessRunner()
+        self.addCleanup(runner.close)
+        code, stdout, stderr = runner.run([sys.executable, '--not-a-python-option'])
+        self.assertNotEqual(0, code)
+        self.assertEqual(b'', stdout)
+        self.assertIn(b'unknown option', stderr.lower())
+
     def test_timeout_reaps_child_and_does_not_retry(self):
         with tempfile.TemporaryDirectory() as directory:
             marker = Path(directory) / 'pid'

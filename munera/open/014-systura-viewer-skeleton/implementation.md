@@ -1754,3 +1754,9 @@ remain unassessed and no satisfaction or new runtime test evidence is claimed.
 ## 2026-11-16 — Test review follow-up 2
 
 - Addressed successful refresh of a graph-absent selection with a real graph-response barrier and repository commits between reads. Chromium verifies current content, separate provenance, counts, label, selection, and preservation; external-change test passes.
+
+## 2026-11-16 — Test review follow-up 3
+
+- Addressed scripted CLI substitutes. Malformed bytes/status use direct validator inputs; timeout/shutdown barriers continue into the bundled CLI. Real Git trace files replace child sentinels, with admitted-read controls. Generic runner programs remain real process workloads, not CLI behavior substitutes. No production paths or options added.
+- Removed canned abnormal-exit and malformed-output integration cases; real interpreter failure checks exit/stderr transport. Real blocked CLI timeout still reaps its child and admits a subsequent successful read.
+- Final viewer regression: 72 Python tests and 3 Node tests passed. Corrected a case-sensitive interpreter-error assertion before the final run. Addressed all 3 review steps; no blockers.

@@ -4,6 +4,7 @@ import os
 from contextlib import ExitStack
 from pathlib import Path
 import shutil
+import socket
 import subprocess
 import tempfile
 import threading
@@ -12,29 +13,26 @@ from scripts import systura_publish as publish
 from scripts.systura_viewer_http import ViewerHandler, ViewerServer
 from scripts.systura_viewer_process import ReadAdapter
 from tests.systura_fixtures import RepoFixture, tree_state
+from tests.systura_viewer_barriers import cli_barrier
 
 
 class BrowserFailureTests(RepoFixture):
     def test_unavailable_cli_refresh_and_explicit_recovery(self):
-        self.check_failed_refresh('unavailable-cli', None)
-
-    def test_incompatible_cli_refresh_and_explicit_recovery(self):
-        self.check_failed_refresh('incompatible-output', 'print("not JSON")\n')
+        self.check_failed_refresh('unavailable-cli')
 
     def test_timed_out_reads_and_explicit_recovery(self):
-        # A real child waits indefinitely; the production runner enforces the deadline.
-        self.check_failed_refresh('timeout', 'import signal\nsignal.pause()\n')
+        self.check_failed_refresh('timeout')
 
     def test_disconnected_reads_and_explicit_recovery(self):
-        self.check_failed_refresh('disconnected', None)
+        self.check_failed_refresh('disconnected')
 
     def test_busy_cli_refresh_and_explicit_recovery(self):
-        self.check_failed_refresh('writer-busy', None)
+        self.check_failed_refresh('writer-busy')
 
     def test_unfinished_journal_refresh_and_explicit_recovery(self):
-        self.check_failed_refresh('recovery-required', None)
+        self.check_failed_refresh('recovery-required')
 
-    def check_failed_refresh(self, error_code, cli_source):
+    def check_failed_refresh(self, error_code):
         browser = (os.environ.get('CHROMIUM') or shutil.which('chromium')
                    or '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome')
         if not Path(browser).is_file():
@@ -109,9 +107,11 @@ await fetch('/test-result', {method: 'POST', body: outcome});
                     elif error_code == 'disconnected':
                         disconnected.set()
                     else:
-                        adapter.cli = failed_cli
                         if error_code == 'timeout':
+                            adapter.cli = failed_cli
                             adapter.runner.timeout = 0.5
+                        else:
+                            adapter.cli = failed_cli
                     self.send_bytes(200, b'ok', 'text/plain')
                 elif self.path == '/test-cli/restore':
                     held_lock.close()
@@ -146,12 +146,16 @@ await fetch('/test-result', {method: 'POST', body: outcome});
 
         adapter = ReadAdapter(self.repo.root)
         cli = adapter.cli
-        # A real child emits invalid output; no fetch or adapter mocks are used.
+        # Missing dependency state, not a replacement executable.
         failure_directory = tempfile.TemporaryDirectory()
         self.addCleanup(failure_directory.cleanup)
         failed_cli = Path(failure_directory.name) / 'cli.py'
-        if cli_source is not None:
-            failed_cli.write_text(cli_source)
+        if error_code == 'timeout':
+            barrier = socket.socket()
+            self.addCleanup(barrier.close)
+            barrier.bind(('127.0.0.1', 0))
+            barrier.listen()
+            cli_barrier(failed_cli, barrier)
         self.addCleanup(adapter.close)
         with ViewerServer(adapter) as server:
             server.RequestHandlerClass = TestPageHandler
