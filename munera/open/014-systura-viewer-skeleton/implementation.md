@@ -1717,3 +1717,8 @@ remain unassessed and no satisfaction or new runtime test evidence is claimed.
   skills were read; no Clojure, production, API, or dependency changes.
 - Preserved pre-existing workflow, state, task-decisions, global plan, and README
   edits outside this commit. No blocker remains under the current task scope.
+
+
+## 2026-11-16 — Implementation review
+
+- Added 3 steps to be addressed.

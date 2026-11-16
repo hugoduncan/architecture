@@ -120,3 +120,34 @@ Chromium source tracing, and alternative-environment work solely for suppressing
 browser attempts are removed from this task. They are not passed checks. Prior
 investigation evidence remains in implementation.md and Git history. Keep the
 hostile-content external-request safety checks above.
+
+
+## Implementation review follow-ups — 2026-11-16
+
+- [ ] Preserve and display failed graph-read diagnostics in `viewer/app.mjs`.
+  `refresh()` currently displays only the error code/message and discards
+  `error.result`; on an initial `invalid-catalog` failure, no selection is possible
+  and the supplied locations and diagnostic details are inaccessible. Keep failed
+  read diagnostics and available provenance separate from any retained successful
+  graph observation. Apply the same provenance rule to failed node reads, which
+  currently render only the diagnostic array. Add real CLI/browser checks for an
+  initial graph failure without a selection and a failed refresh with retained data;
+  verify literal diagnostics, honest scope, stale labels, and explicit recovery.
+- [ ] Bound cleanup of the complete CLI process tree in
+  `scripts/systura_viewer_process.py`, not only the direct Python child. The bundled
+  CLI starts Git subprocesses (`scripts/systura_catalog.py:git`). `child.kill()`
+  leaves descendants running; the timeout path also calls `communicate()` without
+  a deadline, so inherited output pipes can delay the timeout response indefinitely.
+  Review reproduction: a real child started a two-second descendant with inherited
+  pipes; `ProcessRunner(timeout=0.1)` returned `timeout` only after 2.05 seconds.
+  Add real descendant-process tests for timeout and shutdown, including descendants
+  with inherited pipes and redirected output. Verify bounded return, no surviving
+  operations, and successful admission of the next read after timeout.
+- [ ] Reconcile current acceptance and decision documentation with the completed
+  bounded offline check and VIEW-D12. `systura/systura-viewer/INDEX.md` and
+  `INDEX/integration-boundary.md` still say spoken screen-reader and full offline
+  acceptance remain open; VIEW-D4 also says those checks remain incomplete.
+  `viewer/README.md` and the integration boundary still name VIEW-D4–D11 as the
+  current choices rather than VIEW-D4–D10 and VIEW-D12. Update current statements
+  under the Systura rules, without rewriting historical implementation evidence,
+  reinstating excluded checks, or claiming full product conformance.
