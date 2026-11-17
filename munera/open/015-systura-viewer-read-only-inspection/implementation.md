@@ -87,6 +87,12 @@
   retention step to align acceptance item 8 with the earlier-selection rule.
   - Checked task decisions, semantic-presentation priority, and project decision 1
     against the fourth-round retention and catalog-error text: consistent.
+- 2026-11-17 sixth architecture review (after the fifth-round step was resolved):
+  no architectural review feedback.
+  - Retention across a state change fits VIEW-R12 (stale labeling) and VIEW-R4
+    (requested and reported state both shown). It does not conflict with project
+    decision 7 ("cannot be shown side by side"): a stale result beside a failure is
+    not a second view. It is task-014 failure policy, not a new handoff decision.
 
 ## Guidance for addressing the design steps
 
