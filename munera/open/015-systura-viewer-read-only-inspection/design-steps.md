@@ -327,3 +327,25 @@
   (block `failed`), or whether the part then has no block. Add the Refresh case to
   acceptance item 6 or 7. Edit "Read-state label"; avoid growth in
   `link-evidence.md` (991 ramora words).
+- [ ] Define when a read has "started", and what a part shows while its read waits.
+  "Read-state label" gives a part an observation block "only when its read has
+  started for the latest change that loads the part". `data-state` `loading`
+  means "the read is in progress". The change table lists each change's reads "in
+  this order", and the service has "one serialized runner". The design does not
+  say whether "started" means that the browser sent the request or that the
+  service runner started the CLI process. It also does not say whether the browser
+  waits for each response before it sends the next read, or sends all reads of a
+  change together. The readings give different DOM and tests (acceptance item 7
+  asserts where no `data-state` exists). Examples:
+  - First evidence open: while read 1 runs, the source and current panes (reads 2
+    and 3) either have `loading` blocks or have no block. With no block, they
+    have no text defined, so they show blank. VIEW-R12 requires explicit loading
+    states, not an unexplained blank view.
+  - Refresh with evidence open and a good earlier basis: while reads 1–3 run, the
+    basis block either keeps `ready` (its latest read 4) or shows `loading`, before
+    it is known whether read 4 runs.
+  Define "started" in one place ("Read-state label" or read-boundary "Execution and
+  ordering"). State what a part shows from the change until its read starts, both
+  with no earlier result and with a kept result. Keep the read 4 dependency: read 4
+  cannot start before read 1 returns. Align acceptance item 7.
+  `representation-selection.md` is at 987 ramora words: trim an equal amount.

@@ -635,3 +635,7 @@
   - Ramora measure: representation-selection 987, link-evidence 992,
     read-boundary 996. All are under the limit, but the next addition to any of
     them needs a trim or a split.
+- 2026-11-17 eleventh ambiguity review added 1 new design step (meaning of
+  "started" and the display of a part whose read waits).
+  - Task-014 requires announced loading status (VIEW-R12), so the no-block rule
+    must not leave a waiting part blank.
