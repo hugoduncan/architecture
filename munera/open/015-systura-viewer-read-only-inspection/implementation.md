@@ -563,3 +563,9 @@
     link-evidence 991; all other task files are under 900.
 - 2026-11-17 tenth ambiguity review added 1 new design step (retained-basis text
   beside a kept stale basis when read 4 does not run).
+- 2026-11-17 tenth inconsistency review: no inconsistency review feedback.
+  - Checked the ninth-round no-block rule and single-frame vocabulary against
+    link-evidence (reads, retained-basis texts, Refresh), read-boundary (refresh
+    regions, failure retention), state-filters-and-overview, acceptance items 6–8,
+    and task/project decisions. The open steps (decision 4 contexts, kept-basis
+    reason text) cover the remaining gaps.
