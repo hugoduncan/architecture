@@ -1626,3 +1626,16 @@
   separate from count wording. Added a regression follow-up; no full-suite pass is
   claimed. Next: summary controls and neighborhood, then remaining integration.
   Design and plan remain unchanged. No CLI or Clojure code changed.
+
+
+## Slice 4 — model summary controls (2026-11-17)
+
+- Added graph-owned summary counts and facet controls. Applying one summary facet
+  preserves search and the other facets. Filtering does not recalculate summary
+  counts. Pending counts are text only; there is no pending filter.
+- Verification: browser-facets passed 1 real Chromium test; Node passed 43 tests;
+  git diff --check passed. Tests check whole-graph counts, filter independence,
+  facet application, and non-interactive pending counts without mocks.
+- Next: verify dual-pending totals in the browser (pure tests cover them), then
+  add relationship membership and neighborhood rendering. Design and plan remain
+  unchanged. No dependencies, CLI behavior, or Clojure code changed.

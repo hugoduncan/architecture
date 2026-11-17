@@ -1,7 +1,7 @@
 import {ReadDriver} from './driver.mjs';
-import {listItems, detail} from './presentation.mjs';
+import {listItems, modelSummary, detail} from './presentation.mjs';
 import {emptyRegion, regionDisplay} from './regions.mjs';
-import {renderFilters, renderList, renderRegionObservation, renderDetail} from './render.mjs';
+import {renderSummary, renderFilters, renderList, renderRegionObservation, renderDetail} from './render.mjs';
 
 const byId = id => document.getElementById(id);
 const driver = new ReadDriver();
@@ -29,6 +29,10 @@ function show() {
   if (graph !== shownGraph) {
     shownGraph = graph;
     showList();
+    if (graph) renderSummary(byId('model-summary'), modelSummary(graph.result), (name, value) => {
+      filters[name] = value;
+      showList();
+    });
   }
   const node = region('detail-node').good;
   if (node !== shownDetail) {

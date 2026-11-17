@@ -51,7 +51,12 @@ try {
   };
   const text = () => document.querySelector('#filter-counts').textContent;
   const count = () => document.querySelector('#list [role="status"]').textContent;
-  set('entity', 'other');
+  const summary = document.querySelector('#model-summary');
+  const summaryText = summary.textContent;
+  assert(summaryText.includes('Pending index: 0; working: 0; not pending: 7.'), 'whole graph pending counts');
+  assert(![...summary.querySelectorAll('button')].some(b => /pending/i.test(b.textContent)), 'pending is not a filter');
+  [...summary.querySelectorAll('button')].find(b => b.textContent === 'other: 3').click();
+  assert(document.querySelector('#filter-entity').value === 'other', 'summary applies entity');
   set('type', 'requirements');
   set('lifecycle', 'active');
   assert(count().includes('Showing 1 of 7'), 'AND facets');
@@ -60,6 +65,11 @@ try {
   const search = document.querySelector('#search');
   search.value = 'beacon'; search.dispatchEvent(new Event('input'));
   assert(count().includes('Showing 0 of 7') && text().includes('Hidden by search: 6'), 'AND search');
+  assert(summary.textContent === summaryText, 'filters do not change summary');
+  [...summary.querySelectorAll('button')].find(b => b.textContent === 'decisions: 2').click();
+  assert(search.value === 'beacon' && document.querySelector('#filter-entity').value === 'other'
+    && document.querySelector('#filter-lifecycle').value === 'active', 'summary preserves other filters');
+  assert(document.querySelector('#filter-type').value === 'decisions', 'summary applies type');
   document.querySelector('#clear-filters').click();
   assert(search.value === '' && count().includes('Showing 7 of 7'), 'clear all');
   search.value = 'beacon'; search.dispatchEvent(new Event('input'));

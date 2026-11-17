@@ -43,6 +43,23 @@ function semanticEntity(node, kind, defaultIntent, input) {
   }
 }
 
+// Summary counts belong to the graph observation, not the filtered list.
+export function renderSummary(container, input, applyFacet) {
+  const document = container.ownerDocument;
+  container.replaceChildren(element(document, 'h3', 'Model summary'));
+  for (const name of ['entity', 'type', 'lifecycle']) {
+    const group = element(document, 'fieldset');
+    group.append(element(document, 'legend', name));
+    for (const {value, count} of input[name]) {
+      group.append(button(document, `${value}: ${count}`, value,
+        selected => applyFacet(name, selected)));
+    }
+    container.append(group);
+  }
+  container.append(element(document, 'p',
+    `Pending index: ${input.pending.index}; working: ${input.pending.working}; not pending: ${input.pending.notPending}.`));
+}
+
 // Keep the select elements mounted so changing a facet preserves keyboard focus.
 export function renderFilters(container, counts, input, search) {
   const document = container.ownerDocument;
