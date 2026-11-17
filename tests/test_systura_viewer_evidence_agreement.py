@@ -22,7 +22,10 @@ class EvidenceAgreementTests(RepoFixture):
     def test_head_change_without_compared_value_change_agrees(self):
         self.check_between_reads(False)
 
-    def check_between_reads(self, changed_revision):
+    def test_full_refresh_replaces_disagreeing_evidence(self):
+        self.check_between_reads(True, refresh=True)
+
+    def check_between_reads(self, changed_revision, refresh=False):
         browser = (os.environ.get('CHROMIUM') or shutil.which('chromium')
                    or '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome')
         if not Path(browser).is_file():
@@ -75,17 +78,26 @@ try {
   assert(byId('evidence-comparison').querySelector('[data-role="current-target"] pre')
     .textContent.includes('Later committed target.'), 'current pane uses later literal text');
   const choices = byId('evidence-comparison').querySelectorAll('[data-role="basis-pane"] article button');
-  if (choices.length) choices[choices.length - 1].click();
+  for (const choice of choices) {
+    choice.click();
+    if (byId('evidence-comparison').querySelector('[data-role="retained-basis"] pre')
+      .textContent.includes('Text.')) break;
+  }
   assert(byId('evidence-comparison').querySelector('[data-role="retained-basis"] pre')
     .textContent.includes('Text.'), 'basis retains pinned content');
-  inspect.click();
+  RETRY_ACTION
   await wait(basisReady);
   assert(agreement.textContent.includes('Evidence reads agree on revisions and pin.'),
     'explicit retry gets agreeing observations');
+  RETRY_COMPLETION
   outcome = 'PASS: app evidence attribution';
 } catch (error) { outcome = 'FAIL: ' + error.message; }
 await fetch('/test-result', {method: 'POST', body: outcome});
 </script></body>""")
+        page = page.replace('RETRY_COMPLETION', "await wait(() => ready('freshness'));"
+                            if refresh else '')
+        page = page.replace('RETRY_ACTION', "byId('refresh').click();" if refresh
+                            else 'inspect.click();')
         page = page.replace('EXPECTED_REVISION', '2' if changed_revision else '1')
         page = page.replace('EXPECTED_AGREEMENT', 'Evidence disagrees' if changed_revision
                             else 'Evidence reads agree on revisions and pin.').encode()
@@ -126,7 +138,7 @@ await fetch('/test-result', {method: 'POST', body: outcome});
 
                     def entries():
                         try:
-                            for index in range(13):
+                            for index in range(18 if refresh else 13):
                                 with listener.accept()[0] as connection:
                                     stream = connection.makefile('rb')
                                     stream.readline()
@@ -164,7 +176,10 @@ await fetch('/test-result', {method: 'POST', body: outcome});
         self.assertEqual([], errors)
         self.assertFalse(worker.is_alive())
         self.assertEqual(['graph', 'validate', 'status', 'node', 'status']
-                         + ['status', 'node', 'node', 'resolve'] * 2,
+                         + ['status', 'node', 'node', 'resolve']
+                         + (['graph', 'node', 'status'] if refresh else [])
+                         + ['status', 'node', 'node', 'resolve']
+                         + (['validate', 'status'] if refresh else []),
                          [args[2] for args in arguments])
         self.assertEqual(checkpoints[0], tree_state(self.repo.root))
         self.assertEqual(heads[1], self.repo.git('rev-parse', 'HEAD').strip())

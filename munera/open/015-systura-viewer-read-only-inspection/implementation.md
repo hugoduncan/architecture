@@ -2439,3 +2439,19 @@
 - Next: Refresh and semantic override acceptance remain open. Existing production
   behavior meets this adverse-note case; design and plan remain unchanged. No
   dependencies, components, CLI behavior, or Clojure changes were needed.
+
+
+## Slice 7 — full Refresh after evidence disagreement (2026-11-17)
+
+- Added real Chromium/CLI coverage for full Refresh after a read-3 target commit.
+  New evidence agrees; exact order includes model, detail, evidence, then findings.
+  The test waits for final findings, not only basis completion. Repository/index/HEAD
+  preservation remains checked without mocks.
+- Removed an occurrence-order assumption in the existing same-revision test: choose
+  the occurrence with the expected literal basis, not the last returned occurrence.
+- Verification: evidence-agreement and browser-evidence-app passed 4 tests
+  (20.483 s); Node passed 69 tests; git diff --check passed. Initial runs exposed
+  the premature completion and occurrence-order assumptions, fixed before passing.
+- Next: Refresh occurrence-choice and semantic override checks remain open. Design
+  and plan remain unchanged; this verifies the existing Refresh contract. No
+  production changes, dependencies, components, CLI, or Clojure changes were needed.
