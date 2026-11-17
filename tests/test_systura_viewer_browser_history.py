@@ -230,6 +230,37 @@ try {
   assert(!part.querySelector('pre')
     && !part.textContent.includes('Exact content unavailable for this occurrence.'),
     'replacement multiple basis requires a choice without old availability text');
+  const mixedBasis = {...resolved, occurrences: [resolved.occurrences[0],
+    {...resolved.occurrences[1], exact_available: false, content: unavailable.content}]};
+  const owningObservation = observation.outerHTML;
+  const chooseMixed = commits => {
+    renderBasis(part, mixedBasis, basisSelection(mixedBasis, mixedBasis, commits), chooseMixed);
+  };
+  renderBasis(part, mixedBasis, basisSelection(mixedBasis), chooseMixed);
+  assert(!part.querySelector('[data-role="retained-basis"]'),
+    'unavailable occurrence does not cause an automatic choice');
+  part.querySelectorAll('button')[0].click();
+  assert(part.querySelector('pre').textContent === mixedBasis.occurrences[0].content,
+    'available choice displays exact content');
+  part.querySelectorAll('button')[1].click();
+  assert(part.querySelectorAll('button')[1].getAttribute('aria-pressed') === 'true'
+    && part.querySelectorAll('button')[0].getAttribute('aria-pressed') === 'false',
+    'unavailable occurrence can be explicitly selected');
+  assert(part.textContent.includes('Exact content unavailable for this occurrence.')
+    && !part.querySelector('pre') && !part.querySelector('script')
+    && !part.textContent.includes('must not appear'),
+    'unavailable choice removes earlier text and suppresses supplied content');
+  assert(part.querySelector('[data-role="retained-basis"] h3').textContent
+    === 'Retained basis \\u2014 A@9007199254740993, occurrence 2 of 2'
+    && JSON.stringify([...part.querySelectorAll('article')[1].querySelectorAll('li')]
+      .map(item => item.textContent)) === JSON.stringify(mixedBasis.occurrences[1].commits),
+    'unavailable choice keeps exact identity and full commits');
+  part.querySelectorAll('button')[0].click();
+  assert(part.querySelector('pre').textContent === mixedBasis.occurrences[0].content
+    && !part.textContent.includes('Exact content unavailable for this occurrence.'),
+    'available choice replaces unavailable display');
+  assert(observation.outerHTML === owningObservation && !part.querySelector('[data-state]'),
+    'occurrence choices do not change owning provenance or invent a read failure');
   renderHistoricalText(part, historicalText({occurrences: [unavailable]}));
   const missing = part.querySelector('article');
   assert(missing.textContent.includes('Historical text: LOST@9007199254740993, occurrence 1 of 1'),

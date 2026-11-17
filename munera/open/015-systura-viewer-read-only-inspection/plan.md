@@ -108,6 +108,9 @@ and acceptance coverage, including manual or OS-isolated evidence.
 - Duplicate edge keys fail catalog validation before status can return ambiguous
   entries. Verify that real failure in the app and retain pure ambiguous-entry
   tests; do not claim successful ambiguous-status browser evidence.
+- Successful retained CLI occurrences always supply exact content. Unavailable-content
+  occurrence choices have direct Chromium renderer evidence, not substituted CLI
+  responses or app/CLI acceptance evidence. Keep this limit in the final report.
 - Sequential history reads delay later actions. Keep the existing process deadline;
   claim no latency target and add no parallel bypass.
 - Generation, stale-content, and no-read transitions can misattribute evidence.

@@ -2582,3 +2582,16 @@
 - Next: remaining integrated failure, accessibility, safety, and handoff checks stay
   open. Design and plan remain unchanged; existing production behavior meets this
   catalog sequence. No components, CLI behavior, or Clojure code changed.
+
+## Slice 7 — explicit unavailable occurrence choice (2026-11-17)
+
+- Added Chromium renderer coverage for a mixed available/unavailable occurrence
+  set: no default, explicit unavailable choice, removal of earlier literal text,
+  preserved exact identity/full commits, and return to available text. Choices leave
+  owning provenance unchanged and do not invent a read failure.
+- Verification: browser-history passed 1 test (1.773 s); history-app passed 1 test
+  (6.982 s); Node passed 69 tests; git diff --check passed. No mocks, production
+  changes, dependencies, components, CLI behavior, or Clojure changes were needed.
+- Next: remaining integrated acceptance and handoff remain open. Plan now records
+  the renderer-only evidence limit: current successful CLI occurrences always have
+  exact content. Design remains unchanged; this verifies its existing choice rule.
