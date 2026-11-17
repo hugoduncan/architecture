@@ -2866,3 +2866,18 @@
 - Next: other conditional basis failure codes and incompatible-output reconciliation
   remain open. Design is unchanged; plan and steps record this coverage. No
   production changes, dependencies, components, CLI, or Clojure changes were needed.
+
+
+## Slice 8 — conditional basis service failures (2026-11-17)
+
+- Added real Chromium/service/CLI checks for unavailable CLI and timeout at resolve
+  admission, with initial and retained basis results. Successful status/endpoints
+  and agreement stay intact. Service failures invent no CLI provenance; earlier
+  text stays stale, and only explicit Inspect recovers. Repository/index/HEAD
+  preservation remains checked without mocks.
+- Verification: basis service failures, recovery-required, and disconnection passed
+  3 tests (30.813 s), including four new service-failure subcases; Node passed
+  69 tests; git diff --check passed.
+- Next: conditional basis invalid-conflict and incompatible-output reconciliation
+  remain open. Design is unchanged; plan and steps record this coverage. No
+  production changes, dependencies, components, CLI, or Clojure changes were needed.

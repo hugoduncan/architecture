@@ -86,6 +86,13 @@ class BrowserFailureTests(RepoFixture):
                 self.check_failed_refresh('recovery-required', evidence=True,
                                           retained=retained, basis_only=True)
 
+    def test_basis_service_failures_and_explicit_recovery(self):
+        for error_code in ('unavailable-cli', 'timeout'):
+            for retained in (False, True):
+                with self.subTest(error_code=error_code, retained=retained):
+                    self.check_failed_refresh(error_code, evidence=True,
+                                              retained=retained, basis_only=True)
+
     def check_failed_refresh(self, error_code, initial=False, initial_detail=False,
                              history=False, retained=False, historical_text=False, evidence=False, basis_only=False):
         browser = (os.environ.get('CHROMIUM') or shutil.which('chromium')
@@ -401,7 +408,8 @@ await new Promise(resolve => {
         class TestPageHandler(ViewerHandler):
             def do_POST(self):
                 if self.path == '/test-cli/remove':
-                    if basis_only and error_code in ('writer-busy', 'recovery-required'):
+                    if basis_only and error_code in ('writer-busy', 'recovery-required',
+                                                     'unavailable-cli', 'timeout'):
                         basis_failure.set()
                     elif error_code == 'writer-busy':
                         held_lock.enter_context(publish.operation_lock(adapter.root))
@@ -446,8 +454,12 @@ await new Promise(resolve => {
                     basis_failure.clear()
                     if error_code == 'writer-busy':
                         held_lock.enter_context(publish.operation_lock(adapter.root))
-                    else:
+                    elif error_code == 'recovery-required':
                         journal.write_text('{}')
+                    else:
+                        adapter.cli = failed_cli
+                        if error_code == 'timeout':
+                            adapter.runner.timeout = 0.5
                 # Close real API connections without an HTTP response. Keep the
                 # test control channel available for deterministic reconnection.
                 if (disconnected.is_set() and self.path.startswith('/api/')
