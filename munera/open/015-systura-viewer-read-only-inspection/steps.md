@@ -184,6 +184,7 @@ dated evidence in implementation.md, and a commit. Slices 1–4 are complete. La
 - [x] Verify keyboard choice between same-revision retained occurrences: accessible names, visible focus, exclusive pressed state, distinct literal content, full commit disclosure, unchanged basis observation, and Close focus.
 - [x] Verify model-summary buttons by real keyboard activation: accessible names, visible focus, all three facet values, unchanged list totals and observations, and keyboard reset.
 - [x] Verify multiple retained occurrence choices at 320 CSS pixels with real keyboard input: visible focus, accessible names, unclipped controls, expanded commit lists, and exact chosen text.
+- [x] Verify narrow layout after detail freshness and both findings streams complete, with all model provenance disclosures expanded and the complete long finding identity and Inspect control present.
 - [ ] Reconcile remaining labels/focus, text states, and narrow layouts for all new controls and panes (acceptance 10).
 - [x] Verify repository bytes, Git index, and HEAD preservation in ordinary and linked worktrees, allowing only the documented lock.
   Real HTTP/CLI coverage exercises all read shapes in both model states, retained

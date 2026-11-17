@@ -3345,3 +3345,17 @@
 - Next: final acceptance-10 reconciliation and Systura handoff remain open. Design
   is unchanged; plan and steps record the added evidence. No dependencies,
   components, CLI behavior, or Clojure changes were needed.
+
+
+## Slice 8 — narrow completed findings (2026-11-17)
+
+- Reconciliation found that narrow-layout measurements could precede completion of
+  findings. The test now waits for detail freshness and findings, expands all model
+  provenance disclosures, and checks the full long finding identity and Inspect
+  control before measuring page width and control bounds.
+- Verification: layout and keyboard passed 3 tests (19.320 s); Node passed 69
+  tests without skips; git diff --check passed. Real repository/index/HEAD
+  preservation checks remain in use. No mocks or production changes were needed.
+- Next: final acceptance-10 reconciliation and Systura handoff remain open. Design
+  is unchanged; plan and steps record the strengthened evidence. No dependencies,
+  components, CLI behavior, or Clojure changes were needed.

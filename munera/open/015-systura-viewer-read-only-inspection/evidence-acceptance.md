@@ -214,3 +214,14 @@ and evidence controls fit before selection and after each choice with expanded
 commit lists; distinct exact text and Close focus remain checked. Keyboard and
 layout passed 3 tests (18.673 s); Node passed 69 tests without skips. This closes
 the multiple-choice narrow-layout gap, not final acceptance-10 reconciliation.
+
+
+## Narrow completed findings — 2026-11-17
+
+The 320 CSS pixel layout check now waits for detail freshness and findings to
+complete before measuring controls and page width. It expands provenance for all
+five model regions and checks that the long source identity and findings Inspect
+control are present. This removes a timing gap in the earlier layout evidence;
+it does not complete the remaining acceptance-10 reconciliation. Layout and keyboard
+passed 3 tests (19.320 s); Node passed 69 tests without skips. Repository/index/HEAD
+preservation remains checked through real Chromium/HTTP/CLI reads without mocks.

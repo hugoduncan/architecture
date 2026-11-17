@@ -63,7 +63,16 @@ try {
   doc.querySelector('#list button').click();
   await until(() => doc.querySelector('#detail h2'));
   doc.querySelector('#graph-observation').parentElement.open = true;
-  fits('detail and expanded provenance');
+  await until(() => doc.querySelector('#detail-status-observation [data-state="ready"]') &&
+    doc.querySelector('#freshness-observation [data-state="ready"]'));
+  for (const region of ['graph', 'detail-node', 'detail-status', 'structural', 'freshness']) {
+    for (const disclosure of doc.querySelectorAll('#' + region + '-observation details')) disclosure.open = true;
+  }
+  fits('detail, completed findings, and expanded model provenance');
+  assert(doc.querySelector('#freshness-content [data-inspect-location]'),
+         'completed findings expose evidence control');
+  assert(doc.querySelector('#freshness-content').textContent.includes('R' + '1'.repeat(120)),
+         'findings preserve complete long source identity');
   assert(doc.querySelector('#detail h2').textContent.length === 121, 'long identity');
   assert(doc.querySelector('#detail').textContent.includes('Definition'.repeat(100)),
          'long definition preserved');
