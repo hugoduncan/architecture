@@ -4,7 +4,7 @@
 
 - [Systura rules](../systura.md): required for system development.
 - [Development model](../systura/INDEX.md): requirements, decisions, and qualities.
-- [Munera plan](../munera/plan.md): task status and next work; task 015 is open.
+- [Munera plan](../munera/plan.md): task status and next work.
 - [Ramora index](../ramora/INDEX.md): subject documentation; the architecture model
   is under `ramora/system-design/`.
 - [Skill vocabulary](../skills/terminology.md): shared terminology and method mappings.
@@ -19,9 +19,10 @@ not change `task-lifecycle` or imply approval.
 [R28](../systura/systura/requirements/R28-scope-the-protocol-to-single-developer-use.md)
 adds the protocol model's operating context: one developer on a non-shared computer,
 with no expected multi-user writes. Local editors, Git, and automation may still
-act on the repository. D33 now leaves concurrency behavior to implementations; the
-standalone protocol no longer mandates locks, serialization, exact-input race checks,
-or journals. Identity, review judgments, pending state, and valid-result rules remain.
+act on the repository. D33 leaves concurrency behavior to implementations; the
+standalone protocol does not mandate locks, serialization, exact-input race checks,
+or journals. It does specify identity, review judgments, pending state, and
+valid-result rules.
 
 The [Python CLI](../systura/systura/revision-tooling.md) implements material
 revisions, pinned local review, unpinned Refines links, relationship discovery,
@@ -33,15 +34,12 @@ alone does not provide review evidence.
 The [Systura viewer](../systura/systura-viewer/INDEX.md) has an implemented
 [read-only prototype](../viewer/README.md): local Python service, packaged browser
 assets, search, literal detail, relationship traversal, and manual refresh through
-public CLI graph/node reads. VIEW-D4–D10 and VIEW-D12 record stack, transport, lifecycle, CLI,
-presentation, rendering, HTTP safety, and Chromium choices; Addresses links remain
-unassessed. Task 014 records real-process/browser evidence and preservation checks.
-VIEW-R11 revision 2 requires basic accessibility only; VIEW-D12 replaces retired
-VIEW-D11. Spoken screen-reader checks are not required. Bounded offline acceptance
-passes: operation without external networking, packaged assets, local CLI reads,
-and repository preservation. Task 014 is closed. Browser
-background requests and resolver probes are outside task scope. No full viewer
-conformance is claimed.
+public CLI graph/node reads. VIEW-D4–D10 and VIEW-D12 record stack, transport,
+lifecycle, CLI, presentation, rendering, HTTP safety, and Chromium choices; Addresses
+links remain unassessed. VIEW-R11 requires basic accessibility only; spoken
+screen-reader checks are not required. Offline operation is verified as: no external
+networking needed, packaged assets, local CLI reads, and repository preservation.
+Browser background requests are not covered. No full viewer conformance is claimed.
 
 Review and writes remain deferred. VIEW-D2 selects same repository/worktree and
 edge, unchanged old pin and endpoint revisions, and committed non-pending endpoints
@@ -49,13 +47,13 @@ before confirmation. Public-interface binding of those checks still needs work.
 VIEW-D3 selects a secret write-request token and localhost by default; token delivery
 and lifetime remain open. Git tools retain diff, staging, and commit work.
 
-[Task 013](../munera/closed/013-systura-cli-operation-lock/design.md) implements
+The CLI implements
 [CLI-D1](../systura/systura-cli/decisions/CLI-D1-use-one-operation-lock-and-atomic-file-replacement.md):
-all repository CLI operations share the existing stable worktree lock, including
-reads and previews. Busy operations return `writer-busy`; unfinished journals block
-all operations except recovery. Atomic replacement and multi-file recovery remain.
-Locks do not span human review or coordinate editors/Git/other worktrees. Changes
-and test evidence are recorded in the task, not a new protocol concurrency mandate.
+all repository CLI operations share one stable worktree lock, including reads and
+previews. Busy operations return `writer-busy`; unfinished journals block all
+operations except recovery. Writes use atomic replacement and multi-file recovery.
+Locks do not span human review or coordinate editors/Git/other worktrees. This is a
+CLI choice, not a protocol concurrency mandate.
 
 ## EventStorming viewer
 
