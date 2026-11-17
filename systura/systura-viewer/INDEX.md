@@ -15,8 +15,8 @@ explicit choice; agreement of revision and pin values is not approval.
 
 The [task-015 evidence map](../../munera/open/015-systura-viewer-read-only-inspection/evidence-acceptance.md)
 records regression, bounded offline, and ordinary/linked-worktree preservation
-checks. Native-select keyboard activation, final accessibility reconciliation, and
-Systura decision handoff remain open. VIEW-D12 requires basic accessibility checks,
+checks. Basic accessibility reconciliation is complete. VIEW-D13–VIEW-D20 record the
+implemented task-015 choices; final task handoff validation remains open. VIEW-D12 requires basic accessibility checks,
 not spoken screen-reader checks. Offline evidence covers packaged assets and local
 CLI reads with external networking unavailable, not browser background silence.
 No full product conformance, approval, or measured benefit is claimed.
@@ -77,6 +77,17 @@ review evidence.
 
 VIEW-D4–D10 and VIEW-D12 record the current choices for task 014. Their Addresses links remain unassessed
 and unpinned; implementation and passing tests do not establish approval.
+
+Task 015 adds these decisions. Reviewable links remain unassessed and unpinned.
+
+- [VIEW-D13 — Compose link evidence from separate public reads with an agreement check](decisions/VIEW-D13-compose-link-evidence-from-separate-public-reads-with-an-agreement-check.md)
+- [VIEW-D14 — Require explicit choice among same-revision occurrences](decisions/VIEW-D14-require-explicit-choice-among-same-revision-occurrences.md)
+- [VIEW-D15 — Compare basis and current target as labeled literal panes](decisions/VIEW-D15-compare-basis-and-current-target-as-labeled-literal-panes.md)
+- [VIEW-D16 — Resolve representation by override, region default, then fallback](decisions/VIEW-D16-resolve-representation-by-override-region-default-then-fallback.md)
+- [VIEW-D17 — Keep structural and freshness findings as separate streams](decisions/VIEW-D17-keep-structural-and-freshness-findings-as-separate-streams.md)
+- [VIEW-D18 — Provide a model summary and a neighborhood diagram as the overview](decisions/VIEW-D18-provide-a-model-summary-and-a-neighborhood-diagram-as-the-overview.md)
+- [VIEW-D19 — Use one global state selector for model reads](decisions/VIEW-D19-use-one-global-state-selector-for-model-reads.md)
+- [VIEW-D20 — Accept known-conflict files only at startup](decisions/VIEW-D20-accept-known-conflict-files-only-at-startup.md)
 
 ## Product maturity
 

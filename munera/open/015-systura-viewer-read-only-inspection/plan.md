@@ -143,3 +143,11 @@ this task. The viewer README now describes task-015 operations and the recorded 
 including the open accessibility check. Architecture, viewer-model status, integration-boundary text, and the working-state
 snapshot now describe the implemented read-only features and remaining evidence
 gaps. Systura decision reconciliation and final handoff validation remain open.
+
+## Decision handoff result
+
+The eight implemented project choices are now VIEW-D13–VIEW-D20, revision 1.
+VIEW-D16 depends on VIEW-D8 without changing it. All reviewable links remain
+unassessed and unpinned. The project-decisions mapping gives canonical paths.
+Relationship build/apply, check, and CLI validation pass. Final documentation-link
+and task-evidence reconciliation remains the next handoff item. Design is unchanged.

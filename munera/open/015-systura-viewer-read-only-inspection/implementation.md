@@ -3416,3 +3416,20 @@
   and documentation links. Earlier accessibility-open notes describe earlier
   runs; evidence-acceptance.md now contains the completed clause map. No code,
   dependencies, components, CLI behavior, or Clojure changes were needed.
+
+## Slice 9 — eight-choice Systura handoff (2026-11-17)
+
+- Recorded the eight implemented choices as VIEW-D13–VIEW-D20 at revision 1 after
+  active/archived index and retained-path discovery. VIEW-D16 Depends on VIEW-D8;
+  VIEW-D8 is unchanged. All reviewable links remain unassessed and unpinned.
+  Project-decisions.md maps local choices to canonical records. No new software
+  component, dependency, production behavior, or Clojure code was introduced.
+- Generated the relationship index through the real preview/apply publisher.
+  Relationship check and CLI validate pass with incomplete-link diagnostics, not
+  approval. Catalog tests passed 27 tests (6.257 s); git diff --check passed.
+  An initial test module name was wrong; corrected to test_systura_catalog. The
+  CLI entry point is systura_review.py, not the inert systura_cli.py helper.
+- Next: final documentation-link and evidence reconciliation remains open. Basic
+  accessibility is already complete; model status and working-state text now say so.
+  Design is unchanged. This model-only slice used real tooling without mocks and
+  does not rerun or enlarge the earlier full regression evidence.

@@ -1,7 +1,6 @@
 # Project decisions for Systura handoff
 
-These choices govern the viewer beyond this task. They are not implemented or
-accepted yet. Local numbers are not Systura IDs.
+These choices govern the viewer beyond this task. They are implemented; record presence does not imply approval or satisfaction. Local numbers are not Systura IDs.
 Candidate links need review; record no reviewed pins.
 
 ## Decisions
@@ -25,3 +24,22 @@ and fallback that VIEW-D8 leaves open. Do not rewrite VIEW-D8 silently. Follow
 Systura revision, recording, and relationship rules.
 Read-only scope, the read subset, and deferred features are task limits, not
 project decisions. Record the resulting IDs and paths here.
+
+## Recorded mapping
+
+Index and retained-path discovery found no existing decisions for these eight
+choices. VIEW-D1–D12 supply broader choices, not these operational rules. All eight
+are new propositions, not replacements; VIEW-D8 remains unchanged. Candidate
+links express intended contribution or dependence, not affirmative reconciliation.
+No reviewed pins were added.
+
+| Local choice | Systura record | Classification |
+|---|---|---|
+| 1 | [VIEW-D13](../../../systura/systura-viewer/decisions/VIEW-D13-compose-link-evidence-from-separate-public-reads-with-an-agreement-check.md) | New decision, revision 1; links unassessed. |
+| 2 | [VIEW-D14](../../../systura/systura-viewer/decisions/VIEW-D14-require-explicit-choice-among-same-revision-occurrences.md) | New decision, revision 1; links unassessed. |
+| 3 | [VIEW-D15](../../../systura/systura-viewer/decisions/VIEW-D15-compare-basis-and-current-target-as-labeled-literal-panes.md) | New decision, revision 1; links unassessed. |
+| 4 | [VIEW-D16](../../../systura/systura-viewer/decisions/VIEW-D16-resolve-representation-by-override-region-default-then-fallback.md) | New decision, revision 1; links unassessed. |
+| 5 | [VIEW-D17](../../../systura/systura-viewer/decisions/VIEW-D17-keep-structural-and-freshness-findings-as-separate-streams.md) | New decision, revision 1; links unassessed. |
+| 6 | [VIEW-D18](../../../systura/systura-viewer/decisions/VIEW-D18-provide-a-model-summary-and-a-neighborhood-diagram-as-the-overview.md) | New decision, revision 1; links unassessed. |
+| 7 | [VIEW-D19](../../../systura/systura-viewer/decisions/VIEW-D19-use-one-global-state-selector-for-model-reads.md) | New decision, revision 1; links unassessed. |
+| 8 | [VIEW-D20](../../../systura/systura-viewer/decisions/VIEW-D20-accept-known-conflict-files-only-at-startup.md) | New decision, revision 1; links unassessed. |
