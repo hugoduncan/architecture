@@ -877,3 +877,8 @@
     applies the existing generation and drop rules.
   - Ramora measure: design.md 954, read-boundary 998, representation-selection 994,
     link-evidence 994.
+
+- 2026-11-17 fourteenth ambiguity review added 1 new design step (reads of the
+  initial open; Back as a selection change).
+  - Task-014 opens with a graph read only (`refresh()` in `viewer/app.mjs`), so
+    current behavior does not decide whether findings load on open.

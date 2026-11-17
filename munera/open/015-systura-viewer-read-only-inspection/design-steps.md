@@ -444,3 +444,18 @@
   rule's wording ("the latest change that loads the part") in the waiting-part
   definition. Word-neutral: representation-selection is at 996 ramora words.
   Check item 7 (`design/acceptance/evidence-and-presentation.md`) still agrees.
+- [ ] Define the reads of the initial open in the change table.
+  Read-boundary "Reads for each change" lists every change that sends reads, and
+  "Execution and ordering" queues reads only by that table. The table has no row
+  for opening (or reloading) the viewer page. So the reads, their order, and the
+  generations of the first load are not stated. Example: one reading sends only
+  `graph` (task-014 behavior), and the findings regions then show no read until the
+  first Refresh. The other sends the Refresh list (graph, validate, status --all).
+  The waiting-part and no-block rules ("Read-state label") also depend on which
+  parts the first change loads. Recommended: an "Open the viewer" row with the
+  Refresh-control reads for the default state and no selection (graph, validate,
+  status --all). Also say in the "Select a proposition" row that relationship,
+  evidence endpoint, and Back controls are that change (task-014 Back "restores
+  the prior selection"; the table does not name it). Read-boundary is at 998
+  ramora words: trim an equal amount. Align acceptance item 4 or 8 if a test must
+  show the first-load order.
