@@ -31,7 +31,9 @@ to each item.
    list, and the historical text `retained`. The evidence region has no
    region-level state label. Items in the proposition, findings, history, and basis
    occurrence lists show no state label of their own. Each state label is visible
-   when its part is visible, without opening a provenance disclosure. A
+   when its part is visible, without opening a provenance disclosure. Each
+observation block sets `data-state` to the load-state frame of its visible load
+status, and no element sets `data-state` to a read state. A
    committed, non-pending proposition shows the same values in its review
    representation, where each revision, lifecycle, and pending value shows its read
    and state. After an uncommitted retirement of an

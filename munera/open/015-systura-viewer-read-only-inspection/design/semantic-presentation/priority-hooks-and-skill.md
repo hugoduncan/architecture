@@ -24,6 +24,22 @@ Use `data-intent`, `data-priority`, `data-role`, `data-state`, and `data-fallbac
 CSS reads these hooks. Color is never the only signal. Semantics stay in the
 presentation and render modules, not in CSS.
 
+Each hook carries one value set. `data-state` carries only the load-state frame.
+Each observation block (see
+[read-state label](representation-selection.md#read-state-label)) sets it, and
+no other element does. A failure display in the place of a block is that block.
+The value is the frame of the latest read of that block:
+
+- `loading`: the read is in progress.
+- `failed`: the read failed. A kept earlier result shows only with its stale label.
+- `stale`: the read succeeded, but its result is marked stale and is not read
+  again, for example a loaded history list after Refresh.
+- `ready`: the read succeeded, and its result is not marked stale.
+
+No hook carries the read state (`working`, `head`, `retained`). It is visible text
+in the block only. No hook carries the review-step frame: in this task it has only
+the value `inspect`. The hooks add no meaning; the visible text keeps all of it.
+
 ## Skill application
 
 | Skill principle | Application |

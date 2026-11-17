@@ -254,7 +254,7 @@
   state from its region. Examples: the edge facts (`working`) and the basis pane
   (`retained`) inside the evidence region, and the retained-history list inside the
   detail region (selected state). Write acceptance item 7 to match.
-- [ ] Define the values and the carrier element of the `data-state` hook.
+- [x] Define the values and the carrier element of the `data-state` hook.
   `priority-hooks-and-skill.md` lists `data-state` as a styling hook but gives
   no values. Two value sets in the design can use the name "state": the load
   frame (`loading`, `ready`, `stale`, `failed`, in "Vocabulary") and the read

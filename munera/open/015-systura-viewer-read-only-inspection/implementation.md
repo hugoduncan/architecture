@@ -469,3 +469,19 @@
   `viewer.css`) sets no `data-*` hooks. No current behavior constrains the choice.
 - Word budget (ramora measure): priority-hooks-and-skill 222,
   vocabulary-and-regions 182. Both have room.
+
+## Eighth-round design step resolution
+
+- 2026-11-17 the eighth-round step resolved; it was not a `SCOPE_QUESTION:`.
+  - Choice made: `data-state` carries only the load-state frame (`loading`,
+    `failed`, `stale`, `ready`), set only on each observation block (a failure
+    display in the block's place counts as the block). Read state and the
+    `inspect` step get no hook; no hook name added, vocabulary unchanged. Rule in
+    `design/semantic-presentation/priority-hooks-and-skill.md` ("Styling hooks");
+    hook check added to acceptance item 7.
+  - Implementation consequence: a failed read with a kept stale result gives
+    `failed`, not `stale`; `stale` is only a good result marked stale and not read
+    again (history after Refresh). Detail freshness entries carry no hook; only
+    their status block does.
+  - Ramora measure (wc -w): priority-hooks-and-skill 405,
+    evidence-and-presentation 487.
