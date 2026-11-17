@@ -167,7 +167,8 @@ function show() {
   const detailStatus = region('detail-status');
   update(byId('detail-freshness-content'), [node, detailStatus.good, detailStatus.failure], () => renderDetailFreshness(byId('detail-freshness-content'),
     node ? detail(node.result, node.observation.loadedAt) : null,
-    detailStatus.good?.result, select, {failed: Boolean(detailStatus.failure)}));
+    detailStatus.good?.result, select, {failed: Boolean(detailStatus.failure),
+      nodeState: node?.observation.state, statusState: detailStatus.good?.observation.state}));
   byId('retained-history').hidden = selected === null;
   const retained = region('history').good;
   if (retained !== shownHistory) {

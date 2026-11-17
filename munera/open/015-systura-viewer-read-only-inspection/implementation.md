@@ -3477,3 +3477,8 @@
 ## Implementation re-review — 2026-11-17
 
 - Added 1 step to be addressed.
+
+## Re-review follow-up — 2026-11-17
+
+- Addressed 1 review step: label each freshness entry when its supplying status state differs from the supplying node state. Keep retained provenance and stale labels unchanged. Design and plan are unchanged; no new component or model decision.
+- Verification: 3 focused Python tests and 69 Node tests passed; diff check passed. Real Chromium covers HEAD node with retained working status during loading and after service failure; renderer checks cover both state directions and matching states. Full regression was not rerun.

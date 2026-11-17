@@ -252,7 +252,7 @@ dated evidence in implementation.md, and a commit. All nine implementation slice
 
 ## Implementation re-review follow-up — 2026-11-17
 
-- [ ] Label detail freshness entries with their read state when node and status
+- [x] Label detail freshness entries with their read state when node and status
   observations show different states. `viewer/app.mjs` passes the retained status
   result to `renderDetailFreshness`, but `viewer/render.mjs` never compares its
   state with the node observation or renders the required per-entry state label.

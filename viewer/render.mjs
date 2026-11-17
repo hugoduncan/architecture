@@ -330,7 +330,7 @@ export function renderFreshnessFindings(container, input, select, {failed = fals
 }
 
 // Status fields stay in the status-owned part, apart from node relationships.
-export function renderDetailFreshness(container, input, status, select, {failed = false} = {}) {
+export function renderDetailFreshness(container, input, status, select, {failed = false, nodeState, statusState} = {}) {
   const document = container.ownerDocument;
   container.replaceChildren();
   if (failed) container.append(element(document, 'p', 'Freshness unavailable'));
@@ -347,6 +347,9 @@ export function renderDetailFreshness(container, input, status, select, {failed 
     for (const {entry, nodePin, disagreement, message} of freshness.entries) {
       const finding = element(document, 'section');
       semanticEntity(finding, 'finding', regionIntents.findings, {...entry, disagreement});
+      if (nodeState && statusState && nodeState !== statusState) {
+        finding.append(element(document, 'p', `Read state: ${statusState}`));
+      }
       finding.append(fields(document, entry));
       if (disagreement) finding.append(fields(document, {'Node read pin': nodePin,
         'Status read pin': entry.pin}), element(document, 'p', message));

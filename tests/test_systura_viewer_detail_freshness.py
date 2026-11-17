@@ -25,6 +25,7 @@ class DetailFreshnessTests(RepoFixture):
         before = tree_state(self.repo.root)
         head = self.repo.git('rev-parse', 'HEAD')
         completed = threading.Event()
+        release_status = threading.Event()
         outcomes, reads, mutation_states = [], [], []
         page = Path('viewer/index.html').read_text().replace('</body>', r"""
 <script type="module">
@@ -62,6 +63,22 @@ try {
   const observation = document.querySelector('#detail-status-observation').textContent;
   assert(observation.includes('revision-unavailable'), 'real status error');
   assert(observation.includes('Retained result is stale.'), 'retained status labeled');
+  const state = document.querySelector('#state');
+  state.value = 'head';
+  state.dispatchEvent(new Event('change'));
+  await wait(() => ready('detail-node') &&
+    document.querySelector('#detail-node-observation').textContent.includes('Read state: head'));
+  const assertRetainedState = () => {
+    const entries = [...document.querySelectorAll('#detail-freshness-content [data-role="finding"]')];
+    assert(entries.length === 1 && entries.every(entry => entry.textContent.includes('Read state: working')),
+      'each retained freshness entry labels its supplying working state beside HEAD node');
+    assert(document.querySelector('#detail-status-observation').textContent.includes('Retained result is stale.'),
+      'mixed-state status keeps stale provenance');
+  };
+  assertRetainedState();
+  await fetch('/release-status', {method: 'POST'});
+  await wait(() => document.querySelector('#detail-status-observation [data-state="failed"]'));
+  assertRetainedState();
   outcome = 'PASS: detail freshness';
 } catch (error) { outcome = 'FAIL: ' + error.message; }
 await fetch('/test-result', {method: 'POST', body: outcome});
@@ -71,7 +88,10 @@ await fetch('/test-result', {method: 'POST', body: outcome});
 
         class TestPageHandler(ViewerHandler):
             def do_POST(self):
-                if self.path == '/test-result':
+                if self.path == '/release-status':
+                    release_status.set()
+                    self.send_bytes(200, b'ok', 'text/plain')
+                elif self.path == '/test-result':
                     outcomes.append(self.rfile.read(int(self.headers['Content-Length'])).decode())
                     self.send_bytes(200, b'ok', 'text/plain')
                     completed.set()
@@ -84,6 +104,9 @@ await fetch('/test-result', {method: 'POST', body: outcome});
                     return
                 if self.path.startswith('/api/'):
                     reads.append(self.path)
+                if self.path == '/api/status?id=R2&state=head':
+                    release_status.wait(15)
+                    adapter.close()
                 if self.path == '/api/status?id=R2&state=working':
                     # Node has completed. Change real repository input before status runs.
                     mutation_states.append(tree_state(repo.root))
@@ -118,7 +141,11 @@ await fetch('/test-result', {method: 'POST', body: outcome});
         self.assertEqual([
             '/api/graph?state=working', '/api/validate?state=working',
             '/api/status?all=true&state=working',
-        ] + ['/api/node?id=R2&state=working', '/api/status?id=R2&state=working'] * 2, reads)
+        ] + ['/api/node?id=R2&state=working', '/api/status?id=R2&state=working'] * 2 + [
+            '/api/graph?state=head', '/api/node?id=R2&state=head',
+            '/api/status?id=R2&state=head', '/api/validate?state=head',
+            '/api/status?all=true&state=head',
+        ], reads)
         self.assertEqual(before, mutation_states[0])
         self.assertEqual(mutation_states[1], mutation_states[2])
         self.assertEqual(mutation_states[3], tree_state(self.repo.root))

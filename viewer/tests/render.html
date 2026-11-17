@@ -55,6 +55,17 @@ try {
     assert(finding.textContent.includes(status) && finding.textContent.includes('literal reason'), 'finding meaning');
     if (pin === '2') assert(finding.textContent.includes('Reads disagree; refresh.'), 'pin disagreement');
   }
+  for (const [nodeState, statusState, label] of [
+    ['head', 'working', 'working'], ['working', 'head', 'head'],
+    ['working', 'working', null], [undefined, 'working', null],
+  ]) {
+    renderDetailFreshness(target, {outgoing: [statusEdge], incoming: []},
+      {dependencies: [{...statusEdge, status: 'fresh'}], addresses: []}, select,
+      {nodeState, statusState});
+    const finding = target.querySelector('[data-role="finding"]');
+    assert(label ? finding.textContent.includes(`Read state: ${label}`)
+      : !finding.textContent.includes('Read state:'), 'label only known differing supplying states');
+  }
   for (const failed of [false, true]) {
     renderRegionObservation(target, {hasBlock: true, frame: failed ? 'failed' : 'stale',
       failure: failed ? {code: 'read-error', message: 'Read failed'} : null,
