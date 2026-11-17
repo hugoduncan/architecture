@@ -645,3 +645,31 @@
     not a conflict: link-evidence "Refresh" links to the kept-basis texts.
     Acceptance item 7 lacks "for the latest change"; the open "started" step
     already covers aligning item 7.
+
+## Guidance for the eleventh-round design steps
+
+- Principles: the earlier guidance still applies (no scope, CLI, or read changes;
+  one source observation for each value; no verdict; no new frame, hook, or state
+  value). Do not reopen the 31 resolved steps. State each rule once and refer to it.
+  A waiting part must never be blank (VIEW-R12); a part shows a state label only
+  for a read that exists (VIEW-R4).
+- "Started" step, facts from task-014 code:
+  - The browser cannot see when the CLI process starts. `ProcessRunner.run`
+    (`scripts/systura_viewer_process.py`) waits on one `threading.Lock` under a
+    `ThreadingHTTPServer` (`scripts/systura_viewer_http.py`). Requests sent
+    together wait in the service. So only "the browser sent the request" is
+    observable in the DOM and testable.
+  - `viewer/app.mjs` sends reads one after another (`await readGraph()`, then
+    `loadSelection`). It shows the wait as `role="status"` text ("Loading ID…",
+    "Loading graph. Retained list is stale.") in `viewer/index.html`.
+  - Read 4 waits for read 1 by data, not only by order. Only read 4 has a
+    dependency; reads 2 and 3 do not.
+  - Put the rule in read-boundary "Execution and ordering" (996 ramora words: trim
+    an equal amount) or "Read-state label" (987: trim an equal amount). Align item 7
+    (`design/acceptance/evidence-and-presentation.md`) and the "`loading`" line in
+    "Styling hooks".
+- `stale` frame step: edit "Styling hooks"
+  (`design/semantic-presentation/priority-hooks-and-skill.md`, 405 `wc -w`). Keep
+  "a failed read with a kept stale result gives `failed`" (eighth-round choice);
+  only the case with the failure display removed changes. Resolve after the
+  "started" step, because both edit the frame list.
