@@ -53,7 +53,7 @@ does not require spoken screen-reader checks. Bounded offline acceptance passes:
 OS-isolated exploration uses packaged assets and local CLI reads with external
 networking unavailable, and repository preservation checks pass. Browser background
 requests and resolver probes are outside task scope, not passed silence checks.
-See the [task acceptance evidence](../../../munera/open/014-systura-viewer-skeleton/acceptance.md)
+See the [task acceptance evidence](../../../munera/closed/014-systura-viewer-skeleton/acceptance.md)
 for tested versions and limits.
 
 ## Remaining decisions and integration work

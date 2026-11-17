@@ -58,13 +58,13 @@ existing tasks:
 
 Do not duplicate these records:
 
-- [006 implementation](../../open/006-systura-relationship-discovery/implementation.md):
+- [006 implementation](../../closed/006-systura-relationship-discovery/implementation.md):
   relationship discovery work.
-- [007 implementation](../../open/007-systura-revision-prototype/implementation.md): prototype
+- [007 implementation](../../closed/007-systura-revision-prototype/implementation.md): prototype
   evidence and limitations.
-- [008 implementation](../../open/008-systura-revision-assessment-tooling/implementation.md):
+- [008 implementation](../../closed/008-systura-revision-assessment-tooling/implementation.md):
   version/review implementation, review fixes, 62-test final baseline.
-- [009 implementation](../../open/009-systura-navigation-maintenance/implementation.md):
+- [009 implementation](../../closed/009-systura-navigation-maintenance/implementation.md):
   assessment/navigation work, review fixes and 87-test baseline. Its uncommitted
   statements are historical; Git records subsequent commits.
 - [010 implementation](../../closed/010-systura-relation-aware-review-tooling/implementation.md)

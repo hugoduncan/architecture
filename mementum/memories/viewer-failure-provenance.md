@@ -6,4 +6,4 @@ A failed CLI read can supply useful diagnostics and nullable provenance. Display
 
 When adding error paths, test both service-only failures with no observation panel and CLI failures with their supplied evidence. Test initial failure as well as failure after a successful read.
 
-Evidence: task 014 `implementation.md`, “Review follow-up 1” and “Code-shaper follow-up 1”; commits `5fc7329` and `39b5680`. Task artifacts are under `munera/open/014-systura-viewer-skeleton/` at extraction.
+Evidence: task 014 `implementation.md`, “Review follow-up 1” and “Code-shaper follow-up 1”; commits `5fc7329` and `39b5680`. Task artifacts are under `munera/closed/014-systura-viewer-skeleton/` at extraction.

@@ -131,6 +131,6 @@ safety checks remain required.
 Repository preservation checks pass in the main checkout and a linked worktree. Port-80 rules have parsed-header coverage only, not a live
 port-80 check. No full viewer conformance or acceptance of CLI tasks 012/013 is claimed.
 
-See [task 014](../munera/open/014-systura-viewer-skeleton/steps.md) for the current
-checklist and [implementation notes](../munera/open/014-systura-viewer-skeleton/implementation.md)
+See [task 014](../munera/closed/014-systura-viewer-skeleton/steps.md) for the current
+checklist and [implementation notes](../munera/closed/014-systura-viewer-skeleton/implementation.md)
 for commands and evidence. Product choices are recorded as VIEW-D4–D10 and VIEW-D12; their Addresses links remain unassessed.

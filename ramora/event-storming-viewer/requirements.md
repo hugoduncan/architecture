@@ -26,7 +26,7 @@ Sources:
 - **S2:** [EventStorming guidance](../../skills/event-storming/SKILL.md) and
   [notation](../../skills/event-storming/method.md): semantic distinctions,
   alternative stories, missing voices, evidence, and review limits.
-- **S3:** [viewer acceptance proposal](../../munera/open/001-event-storming-viewer/design.md):
+- **S3:** [viewer acceptance proposal](../../munera/closed/001-event-storming-viewer/design.md):
   local operation, inspection, import/export, failure handling, keyboard use.
   This is an AI-authored design source, not evidence of stakeholder approval.
 - **S4:** [implemented design](../event-storming-viewer.md) and

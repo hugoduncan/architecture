@@ -63,7 +63,7 @@ serialized local repository operations and explicit interruption handling.
 selects one exclusive worktree operation lock, atomic replacement, and retained
 multi-file recovery. It covers reads and previews as well as apply/recovery; this
 is CLI policy, not a protocol concurrency mandate. No lock spans human review.
-[Task 013](../../munera/open/013-systura-cli-operation-lock/design.md) implements this
+[Task 013](../../munera/closed/013-systura-cli-operation-lock/design.md) implements this
 extension separately from task 012's historical acceptance scope.
 
 ## Evidence and next refinement
@@ -74,11 +74,11 @@ whole-repository validation, and successful isolated structural generation.
 The current CLI cannot generate requirement meaning; these obligations were authored
 from the user intent and inspection. Existing maintenance tooling derives their indexes.
 
-[Task-012 allocation](../../munera/open/012-systura-material-revision-tooling/product-allocation.md)
+[Task-012 allocation](../../munera/closed/012-systura-material-revision-tooling/product-allocation.md)
 now maps CLI-R8–CLI-R15 to task obligations, including discovery, graph export and
 Refines validation. It does not replace product requirements or claim satisfaction.
 Task-012 implementation and the bounded docs, test-shaper and code-shaper reviews
 are complete; human acceptance remains pending. See the
-[review results](../../munera/open/012-systura-material-revision-tooling/acceptance-review-results.md)
+[review results](../../munera/closed/012-systura-material-revision-tooling/acceptance-review-results.md)
 for evidence, resolved blockers and remaining non-blocking concerns.
 Review the product/task boundaries before further elaboration.

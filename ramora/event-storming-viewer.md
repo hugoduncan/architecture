@@ -56,7 +56,7 @@ User learning, adoption, and workshop effectiveness have not been measured.
 
 These choices are implemented commitments for the current viewer, not immutable
 constraints on future designs. Rationale derives from the
-[initial implementation record](../munera/open/001-event-storming-viewer/implementation.md)
+[initial implementation record](../munera/closed/001-event-storming-viewer/implementation.md)
 and task 005 evidence linked above.
 
 | Decision | Purpose/context → choice | Consequence and trade-off |

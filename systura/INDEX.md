@@ -96,12 +96,12 @@ records contribution, not complete coverage or satisfaction; task-012 tools vali
 
 ## Task-012 implementation status
 
-[Task 012](../munera/open/012-systura-material-revision-tooling/design.md) allocates
+[Task 012](../munera/closed/012-systura-material-revision-tooling/design.md) allocates
 R19–R27 and D25–D30/D32 under entity `task-012-material-revision-tooling`. These define
 parser/refinement validation, discovery/graph export, guarded writes, maintenance, command
 behavior, and real-Git acceptance. Task-012 implementation and the bounded docs,
 test-shaper and code-shaper reviews are complete; human acceptance remains pending.
-The [review results](../munera/open/012-systura-material-revision-tooling/acceptance-review-results.md)
+The [review results](../munera/closed/012-systura-material-revision-tooling/acceptance-review-results.md)
 record verification, resolved blockers and remaining non-blocking concerns.
 General D21–D24 dependencies use committed revision-1 pins; task Addresses links
 remain unassessed without separate review against committed, non-pending targets.

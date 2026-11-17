@@ -94,7 +94,7 @@ Compromised extensions can transmit data despite S-SP4 and are explicitly outsid
 
 AI review checked source/domain traceability, controller distinctions, frame fit,
 and normal/failure traces; this is requirements/model review, not formal proof or
-stakeholder validation. [Recorded checks](../../../munera/open/001-event-storming-viewer/implementation.md)
+stakeholder validation. [Recorded checks](../../../munera/closed/001-event-storming-viewer/implementation.md)
 support selected current behaviors only. No tests were run for this analysis;
 C1–C4 and CO1–CO4 are not discharged by that record.
 

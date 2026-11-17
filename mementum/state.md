@@ -4,7 +4,7 @@
 
 - [Systura rules](../systura.md): required for system development.
 - [Development model](../systura/INDEX.md): requirements, decisions, and qualities.
-- [Munera plan](../munera/plan.md): task status, review limits, and next work.
+- [Munera plan](../munera/plan.md): no open tasks; all tasks are closed.
 - [Ramora index](../ramora/INDEX.md): subject documentation; the architecture model
   is under `ramora/system-design/`.
 - [Skill vocabulary](../skills/terminology.md): shared terminology and method mappings.
@@ -39,7 +39,7 @@ unassessed. Task 014 records real-process/browser evidence and preservation chec
 VIEW-R11 revision 2 requires basic accessibility only; VIEW-D12 replaces retired
 VIEW-D11. Spoken screen-reader checks are not required. Bounded offline acceptance
 passes: operation without external networking, packaged assets, local CLI reads,
-and repository preservation. Task 014 is ready for implementation review. Browser
+and repository preservation. Task 014 is closed. Browser
 background requests and resolver probes are outside task scope. No full viewer
 conformance is claimed.
 
@@ -49,7 +49,7 @@ before confirmation. Public-interface binding of those checks still needs work.
 VIEW-D3 selects a secret write-request token and localhost by default; token delivery
 and lifetime remain open. Git tools retain diff, staging, and commit work.
 
-[Task 013](../munera/open/013-systura-cli-operation-lock/design.md) implements
+[Task 013](../munera/closed/013-systura-cli-operation-lock/design.md) implements
 [CLI-D1](../systura/systura-cli/decisions/CLI-D1-use-one-operation-lock-and-atomic-file-replacement.md):
 all repository CLI operations share the existing stable worktree lock, including
 reads and previews. Busy operations return `writer-busy`; unfinished journals block

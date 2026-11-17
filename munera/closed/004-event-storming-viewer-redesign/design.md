@@ -2,7 +2,7 @@
 
 **Closed as superseded, 2026-11-12.** The user removed all approval capabilities.
 This original scope is no longer executable; see
-[task 005](../../open/005-read-only-event-storming-viewer/design.md) for the
+[task 005](../005-read-only-event-storming-viewer/design.md) for the
 read-only scope. Completion of this task is not claimed.
 
 ## Purpose and outcome

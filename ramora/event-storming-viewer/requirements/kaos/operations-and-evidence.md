@@ -48,7 +48,7 @@ Existing evidence is narrower, described afterward.
 ## Actual evidence and limits
 
 Source inspection found validation-before-replacement, import-generation checks,
-text rendering, and complete-board export. The [existing test record](../../../../munera/open/001-event-storming-viewer/implementation.md)
+text rendering, and complete-board export. The [existing test record](../../../../munera/closed/001-event-storming-viewer/implementation.md)
 reports seven passing model tests and Chrome smoke checks. These support portions
 of V1/V2/V3/V7/V8 for the inspection prototype, not approval behavior or entire
 requirements. No new runtime tests ran during this analysis. Approval operations,
