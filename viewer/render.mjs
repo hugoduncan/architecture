@@ -1,4 +1,4 @@
-import {representation, priority, regionIntents, listMembership} from './presentation.mjs';
+import {representation, priority, regionIntents, listMembership, neighborhood} from './presentation.mjs';
 
 // DOM boundary: authored values enter textContent only, never markup or URLs.
 function element(document, tag, text) {
@@ -138,6 +138,7 @@ export function renderDetail(container, input, select, {includeObservation = tru
     }
     container.append(section);
   }
+  renderNeighborhood(container, neighborhood(input));
 }
 
 // Render the observation at the start of a read-owned part. Content rendering
@@ -189,4 +190,47 @@ export function renderMembership(container, graph, listed) {
   for (const label of container.querySelectorAll('[data-list-endpoint]')) {
     label.textContent = listMembership(graph, listed, label.dataset.listEndpoint);
   }
+}
+
+// SVG is a view of this node read only; relationship lists own navigation.
+function renderNeighborhood(container, input) {
+  const document = container.ownerDocument;
+  const section = element(document, 'section');
+  section.className = 'neighborhood';
+  section.setAttribute('aria-label', 'Neighborhood');
+  section.append(element(document, 'h3', 'Neighborhood'),
+    element(document, 'p', input.alternative));
+  const svg = (tag, attributes = {}, text) => {
+    const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    for (const [key, value] of Object.entries(attributes)) node.setAttribute(key, value);
+    if (text !== undefined) node.textContent = text;
+    return node;
+  };
+  const diagram = svg('svg', {viewBox: `0 0 ${input.width} ${input.height}`,
+    role: 'img', 'aria-label': input.alternative});
+  for (const row of [...input.incoming, ...input.outgoing]) {
+    const {from, to, endpoint, edge} = row;
+    const group = svg('g');
+    const angle = Math.atan2(to.y - from.y, to.x - from.x);
+    const wing = offset => `${to.x - 12 * Math.cos(angle + offset)},${to.y - 12 * Math.sin(angle + offset)}`;
+    group.append(svg('line', {x1: from.x, y1: from.y, x2: to.x, y2: to.y,
+      stroke: 'currentColor'}),
+    svg('polygon', {points: `${to.x},${to.y} ${wing(.4)} ${wing(-.4)}`,
+      fill: 'currentColor'}),
+    svg('text', {x: endpoint.x, y: endpoint.y - 12, 'text-anchor': 'middle'}, endpoint.id),
+    svg('text', {x: (from.x + to.x) / 2, y: (from.y + to.y) / 2 - 8,
+      'text-anchor': 'middle'}, `${edge.kind}: ${edge.pinLabel}`));
+    diagram.append(group);
+  }
+  const center = svg('g');
+  semanticEntity(center, 'proposition', input.center.intent, {});
+  const node = input.center.node;
+  const labels = [node.id, `Revision: ${node.revision}`, `Lifecycle: ${node.lifecycle}`,
+    `Pending: ${node.pending_states.join(", ") || "Not pending"}`];
+  labels.forEach((label, index) => center.append(svg('text', {
+    x: input.center.x, y: input.center.y + index * 20,
+    'text-anchor': 'middle'}, label)));
+  diagram.append(center);
+  section.append(diagram);
+  container.append(section);
 }

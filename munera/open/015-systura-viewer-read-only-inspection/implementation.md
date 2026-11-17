@@ -1680,3 +1680,17 @@
   text alternative, and narrow-layout behavior; verify real browser navigation.
   No visible UI change is claimed. Design and plan remain unchanged. No components,
   dependencies, CLI behavior, or Clojure code were added or changed.
+
+## Slice 4 — neighborhood SVG (2026-11-17)
+
+- Detail now renders the node-only layout as non-interactive SVG. Arrows use
+  explicit source-to-target geometry; endpoint labels stay IDs. The center uses
+  overview hooks and node revision, lifecycle, and pending-state values. At narrow
+  widths CSS hides the SVG; the text alternative and navigation lists remain.
+- Verification: browser-observations passed 1 test; browser-app and browser-facets
+  passed 2 tests; Node passed 46 tests; git diff --check passed. No mocks,
+  dependencies, CLI behavior, or Clojure changes. Design and plan remain unchanged.
+- Next: extend browser diagram checks to parallel kinds, Refines, cycles, isolated
+  nodes, and narrow layouts. Pure layout tests cover these graph shapes, but this
+  pass does not claim their full browser acceptance. Project decision 6 remains
+  the existing overview decision for the planned Systura handoff.

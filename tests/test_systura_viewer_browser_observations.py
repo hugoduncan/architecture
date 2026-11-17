@@ -104,6 +104,18 @@ try {
   const selected = detail(await readNode('R2'), 'detail observation');
   const opened = [];
   renderDetail(part, selected, id => opened.push(id));
+  const diagram = part.querySelector('.neighborhood svg');
+  assert(diagram && diagram.getAttribute('role') === 'img', 'accessible diagram');
+  assert(diagram.querySelectorAll('line').length === 1
+    && diagram.querySelectorAll('polygon').length === 1, 'one directed arrow per edge');
+  assert(diagram.textContent.includes(selected.outgoing[0].pin)
+    && diagram.textContent.includes('depends-on'), 'diagram exact kind and pin');
+  assert(diagram.querySelector('[data-role="proposition"]').dataset.intent === 'overview'
+    && diagram.textContent.includes(selected.node.id), 'node-owned overview center');
+  assert(!diagram.querySelector('button, a, [tabindex]'), 'diagram is non-interactive');
+  assert(part.querySelector('.neighborhood p').textContent ===
+    '0 incoming and 1 outgoing relationships. Use the relationship lists for navigation.',
+    'text alternative points to navigation');
   const proposition = part.querySelector('[data-role="proposition"]');
   const edge = part.querySelector('[data-role="relationship"]');
   assert(proposition.dataset.intent === 'detail' && proposition.dataset.priority === 'low',
