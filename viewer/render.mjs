@@ -1,4 +1,4 @@
-import {representation, priority, regionIntents, listMembership, neighborhood, detailFreshness} from './presentation.mjs';
+import {representation, priority, regionIntents, nestedIntents, listMembership, neighborhood, detailFreshness} from './presentation.mjs';
 
 // DOM boundary: authored values enter textContent only, never markup or URLs.
 function element(document, tag, text) {
@@ -334,6 +334,31 @@ export function renderDetailFreshness(container, input, status, select, {failed 
       if (disagreement) row.append(fields(document, {'Node read pin': nodePin,
         'Status read pin': entry.pin}), element(document, 'p', message));
     }
+    container.append(row);
+  }
+}
+
+// Occurrences remain separate even when their revision references are equal.
+// The caller owns the enclosing retained-read observation and Load control.
+export function renderHistory(container, input, selectRevision) {
+  const document = container.ownerDocument;
+  container.replaceChildren();
+  if (!input) return;
+  container.append(element(document, 'p', `Pre-numbering commits: ${input.preNumberingCount}.`));
+  if (!input.items.length) container.append(element(document, 'p', 'No retained occurrences.'));
+  for (const item of input.items) {
+    const row = element(document, 'article');
+    semanticEntity(row, 'occurrence', nestedIntents.history, item);
+    const {commits, ...metadata} = item.occurrence;
+    row.append(element(document, 'h3', item.reference), fields(document, metadata),
+      element(document, 'p', `Commits: ${item.commitCount}.`));
+    const disclosure = element(document, 'details');
+    disclosure.append(element(document, 'summary', 'Full commit list'));
+    const list = element(document, 'ul');
+    for (const commit of commits) list.append(element(document, 'li', commit));
+    disclosure.append(list);
+    row.append(disclosure, button(document, `Read historical ${item.reference}`,
+      item.occurrence.revision, selectRevision));
     container.append(row);
   }
 }

@@ -1,0 +1,113 @@
+"""Real Chromium fetches through the production HTTP and CLI boundaries."""
+
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import tempfile
+import threading
+
+from scripts.systura_viewer_http import ViewerHandler, ViewerServer
+from scripts.systura_viewer_process import ReadAdapter
+from tests.systura_fixtures import RepoFixture, tree_state
+
+
+class BrowserHistoryTests(RepoFixture):
+    def test_retained_occurrence_dom(self):
+        browser = (os.environ.get('CHROMIUM') or shutil.which('chromium')
+                   or '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome')
+        if not Path(browser).is_file():
+            self.skipTest('Set CHROMIUM to a current Chromium executable')
+        from tests.systura_viewer_fixtures import commit_retained_occurrences
+        commit_retained_occurrences(self.repo)
+        before = tree_state(self.repo.root)
+        head = self.repo.git('rev-parse', 'HEAD')
+        completed = threading.Event()
+        outcomes = []
+        page = b'''<!doctype html><div id="part"></div><pre id="result">NOT RUN</pre>
+<script type="module">
+import {readHistory} from '/reads.mjs';
+import {retainedHistory} from '/presentation.mjs';
+import {renderHistory, renderRegionObservation} from '/render.mjs';
+import {emptyRegion, prepareRegion, startRegion, finishRegion, regionDisplay} from '/regions.mjs';
+const assert = (value, message) => { if (!value) throw Error(message); };
+try {
+  const result = await readHistory('A');
+  const part = document.querySelector('#part');
+  const observation = document.createElement('div');
+  document.body.prepend(observation);
+  let region = prepareRegion(emptyRegion(), 'A', 'retained');
+  region = startRegion(region, region.generation);
+  region = finishRegion(region, region.generation, result, 'history read');
+  renderRegionObservation(observation, regionDisplay(region));
+  assert(observation.textContent.includes('Read state: retained')
+    && observation.textContent.includes(result.head), 'retained provenance');
+  let revision;
+  const input = retainedHistory(result);
+  renderHistory(part, input, value => { revision = value; });
+  const rows = [...part.querySelectorAll('article')];
+  assert(rows.length === 2, 'same-revision states stay separate');
+  assert(part.textContent.includes('Pre-numbering commits: 1.'), 'pre-numbering count');
+  for (const [index, row] of rows.entries()) {
+    const occurrence = result.occurrences[index];
+    assert(row.dataset.role === 'occurrence' && row.dataset.intent === 'list-item'
+      && !row.hasAttribute('data-state'), 'occurrence semantics');
+    const disclosure = row.querySelector('details');
+    assert(!disclosure.open, 'commits initially collapsed');
+    assert(JSON.stringify([...disclosure.querySelectorAll('li')].map(item => item.textContent))
+      === JSON.stringify(occurrence.commits), 'complete ordered commit group');
+    for (const [key, value] of Object.entries(occurrence)) {
+      if (key !== 'commits') assert(row.textContent.includes(typeof value === 'string'
+        ? value : JSON.stringify(value)), 'literal occurrence metadata: ' + key);
+    }
+    row.querySelector('button').click();
+    assert(revision === '9007199254740993', 'exact revision control');
+  }
+  renderHistory(part, {...input, items: []}, () => {});
+  assert(part.textContent.includes('No retained occurrences.'), 'empty history');
+  renderHistory(part, null, () => {});
+  assert(part.textContent === '', 'no invented initial history');
+  document.querySelector('#result').textContent = 'PASS: browser history';
+} catch (error) { document.querySelector('#result').textContent = 'FAIL: ' + error.message; }
+await fetch('/test-result', {method: 'POST', body: document.querySelector('#result').textContent});
+</script>'''
+
+        class TestPageHandler(ViewerHandler):
+            def do_POST(self):
+                if self.path == '/test-result':
+                    outcomes.append(self.rfile.read(int(self.headers['Content-Length'])).decode())
+                    self.send_bytes(200, b'ok', 'text/plain')
+                    completed.set()
+                else:
+                    super().do_POST()
+
+            def do_GET(self):
+                if self.path == '/test-page':
+                    self.send_bytes(200, page, 'text/html; charset=utf-8')
+                else:
+                    super().do_GET()
+
+        adapter = ReadAdapter(self.repo.root)
+        self.addCleanup(adapter.close)
+        with ViewerServer(adapter) as server:
+            server.RequestHandlerClass = TestPageHandler
+            thread = threading.Thread(target=server.serve_forever)
+            thread.start()
+            try:
+                with tempfile.TemporaryDirectory() as profile:
+                    process = subprocess.Popen([
+                        browser, '--headless', '--no-first-run',
+                        '--disable-background-networking', f'--user-data-dir={profile}',
+                        f'http://127.0.0.1:{server.server_port}/test-page',
+                    ], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                    try:
+                        self.assertTrue(completed.wait(20), 'Browser did not report a result')
+                        self.assertEqual(['PASS: browser history'], outcomes)
+                    finally:
+                        process.terminate()
+                        process.wait(timeout=10)
+            finally:
+                server.shutdown()
+                thread.join()
+        self.assertEqual(before, tree_state(self.repo.root))
+        self.assertEqual(head, self.repo.git('rev-parse', 'HEAD'))

@@ -1866,3 +1866,16 @@
   separate regional observations. No visible history behavior is claimed. Design
   and plan remain unchanged. No new components, dependencies, CLI behavior, or
   Clojure changes were needed.
+
+
+## Slice 6 — retained occurrence rendering (2026-11-17)
+
+- Added renderHistory with separate same-revision occurrences, literal metadata,
+  full commit disclosures, pre-numbering counts, and exact-string revision controls.
+  The caller owns Load and the enclosing observation; no app integration is claimed.
+- Verification: browser-history passed 1 real Chromium/CLI test; Node passed
+  56 tests; git diff --check passed. Tests check retained provenance and repository,
+  index, and HEAD preservation without mocks. No dependencies or Clojure changes.
+- Next: connect Load and revision selection to the driver and add historical-text
+  rendering. Design and plan remain unchanged; steps separate renderer evidence
+  from pending app integration. No new component or product decision was needed.
