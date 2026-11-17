@@ -1483,3 +1483,18 @@
   the driver. No visible app behavior changes in this pass. Design and plan stay
   unchanged; the checklist separates this foundation from pending rendering.
   No Clojure, dependencies, or CLI changes were needed.
+
+## Slice 3 — semantic selection and priority (2026-11-17)
+
+- Added direct region/nested intent constants and pure `representation` selection
+  in presentation.mjs. Unsupported pairs return list-item plus diagnostic text;
+  no context store or new vocabulary is introduced.
+- `priority` maps domain signals independently. `prioritize` returns stable,
+  ordered wrappers around unchanged input items. High signals take precedence
+  over stale-content emphasis; equal priorities retain CLI order.
+- Verification: Node suite passed 40 tests; HTTP module passed 8 tests (7.576 s);
+  `git diff --check` passed. Tests use real pure functions without mocks.
+- Next: connect these inputs to renderers and visible hooks, alongside the pending
+  driver/UI integration. No visible UI change is claimed. Design and plan remain
+  unchanged; steps separate this foundation from DOM integration. No dependencies,
+  Clojure code, or CLI behavior changed.

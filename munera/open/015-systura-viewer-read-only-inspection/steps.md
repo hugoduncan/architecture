@@ -34,7 +34,8 @@ dated evidence in implementation.md, and a commit. Slices 1–2 are complete; sl
 - [x] Verify an obsolete sent detail response is discarded at the driver boundary with a real CLI entry barrier; the replacement detail and status complete.
 - [ ] Connect the driver to app controls and regional rendering; verify control-driven overlap and obsolete sent responses with real entry barriers.
 - [ ] Add Working/HEAD selection and page-open scheduling; verify graph, validate, status-all open order and fixed-state exclusion on state changes.
-- [ ] Implement representation selection, nested overrides, fallback diagnostics, and independent priority mapping; test every supported pair and unchanged meaning under priority changes.
+- [x] Add pure representation selection, region defaults, nested overrides, fallback diagnostics, and independent priority mapping; test every supported pair and unchanged meaning under priority changes.
+- [ ] Connect representation selection and priority to entity renderers, visible fallback text, and styling hooks.
 - [x] Add pure regional display inputs; test waiting without a block, separate requested/reported states, stale content provenance, and failure precedence.
 - [ ] Render visible observation state and load hooks; test waiting/no-read blocks, failure precedence, stale retained content, and requested/reported state labels.
 - [ ] Run focused queue, presentation, and browser-state tests; record results and commit slice 3.

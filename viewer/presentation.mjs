@@ -33,3 +33,44 @@ export function detail(result, loadedAt) {
     incoming: result.incoming.map(edge => relationship(edge, 'incoming')),
     outgoing: result.outgoing.map(edge => relationship(edge, 'outgoing')) };
 }
+
+// Defaults are passed by the owning region, not inherited from a context store.
+export const regionIntents = Object.freeze({
+  summary: 'overview', propositions: 'list-item', detail: 'detail',
+  findings: 'list-item', evidence: 'review',
+});
+export const nestedIntents = Object.freeze({
+  neighborhood: 'overview', history: 'list-item', edgeFacts: 'detail',
+  basisOccurrences: 'list-item', sourcePane: 'detail', basisPane: 'detail',
+  currentPane: 'detail',
+});
+
+const supportedIntents = {
+  proposition: ['overview', 'list-item', 'detail', 'review'],
+  relationship: ['overview', 'list-item', 'detail', 'review'],
+  finding: ['list-item', 'detail'],
+  occurrence: ['list-item', 'detail'],
+};
+
+export function representation(kind, regionDefault, override) {
+  const requested = override ?? regionDefault;
+  const supported = supportedIntents[kind]?.includes(requested) === true;
+  return {intent: supported ? requested : 'list-item', fallback: !supported,
+    diagnostic: supported ? ''
+      : `Unsupported representation: ${requested} for ${kind}; list item shown.`};
+}
+
+// Emphasis never rewrites the supplied domain observation or its controls.
+export function priority({failed = false, severity, status, disagreement = false,
+  stale = false} = {}) {
+  if (failed || severity === 'error' || status === 'stale' || status === 'pending'
+      || disagreement) return 'high';
+  if (status === 'unassessed' || severity === 'incomplete' || stale) return 'medium';
+  return 'low';
+}
+
+export function prioritize(items, priorityMap = priority) {
+  const rank = {high: 0, medium: 1, low: 2};
+  return items.map(item => ({item, priority: priorityMap(item)}))
+    .sort((left, right) => rank[left.priority] - rank[right.priority]);
+}
