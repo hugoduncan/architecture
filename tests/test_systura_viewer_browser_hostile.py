@@ -23,7 +23,9 @@ class BrowserHostileTextTests(RepoFixture):
                    '<script>window.authoredExecuted=true</script>'
                    '<a href="https://example.invalid/link">link</a>')
         self.repo.commit('hostile model', {'R1': {'revision': 9007199254740993, 'title': hostile,
-            'body': hostile + '\n[authored link](https://example.invalid/markdown)'}, 'R2': {}})
+            'body': hostile + '\n[authored link](https://example.invalid/markdown)',
+            'links': [('Depends on', 'R2@9007199254740993', 'R2')]},
+            'R2': {'revision': 9007199254740993, 'body': hostile}})
         before = tree_state(self.repo.root)
         head = self.repo.git('rev-parse', 'HEAD')
         completed = threading.Event()
@@ -74,6 +76,21 @@ try {
     'literal historical Markdown');
   assert(!historical.querySelector('img, script, a, svg'), 'no historical active elements');
   assert(!frame.contentWindow.authoredExecuted, 'no historical script execution');
+  doc.querySelector('#detail [data-inspect-location]').click();
+  await until(() => doc.querySelector('[data-role="basis-pane"] [data-state="ready"]'));
+  for (const selector of ['#evidence-source-content', '[data-role="retained-basis"]',
+    '[data-role="current-pane"]']) {
+    const pane = doc.querySelector(selector);
+    assert(pane.textContent.includes(hostile), selector + ' literal hostile evidence');
+    assert(!pane.querySelector('img, script, a, svg'), selector + ' no active elements');
+    assert(pane.textContent.includes('9007199254740993'), selector + ' exact revision');
+  }
+  assert(doc.querySelector('#evidence-status-content').textContent.includes('9007199254740993'),
+    'exact status pin');
+  assert(doc.querySelector('#evidence-agreement').textContent.includes(
+    'Evidence reads agree on revisions and pin.'), 'large revision agreement');
+  assert(!frame.contentWindow.authoredExecuted, 'no evidence script execution');
+  doc.querySelector('#close-evidence').click();
   const successfulObservation = doc.querySelector('#graph-observation details pre').textContent;
   const changed = await fetch('/test-invalid-pin', {method: 'POST'});
   assert(changed.ok, 'fixture edit');

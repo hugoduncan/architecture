@@ -2970,3 +2970,17 @@
   no-write/no-confirmation boundary, stay open. Design is unchanged; plan and
   checklist record this bounded coverage. No production changes, dependencies,
   components, CLI behavior, or Clojure changes were needed.
+
+
+## Slice 8 — hostile evidence text (2026-11-17)
+
+- Extended real CLI/HTTP/Chromium hostile-content coverage to source, current
+  target, and retained basis panes. Markup stays literal; revision and pin
+  9007199254740993 display exactly and agree. Page-request monitoring includes
+  evidence reads and finds no external requests. Repository/index/HEAD stay unchanged.
+- Verification: hostile browser passed 1 test (4.688 s); evidence-app and HTTP
+  policy passed 7 tests (11.542 s); Node passed 69 tests; diff check passed.
+- Next: injection/read-only boundary reconciliation and remaining integrated safety
+  checks stay open. Design is unchanged; existing production behavior meets this
+  case. No mocks, production changes, dependencies, components, CLI behavior, or
+  Clojure changes were needed.

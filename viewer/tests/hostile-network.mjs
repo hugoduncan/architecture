@@ -46,9 +46,9 @@ try {
   // Positive controls cover reads before and after reload and the failure phase.
   assert.equal(paths.filter(path => path === '/').length, 2, 'initial document and reload');
   assert.equal(paths.filter(path => path === '/api/graph').length, 4, 'all graph reads');
-  assert.equal(paths.filter(path => path === '/api/node').length, 3, 'all detail reads');
+  assert.equal(paths.filter(path => path === '/api/node').length, 5, 'all detail and evidence endpoint reads');
   assert.equal(paths.filter(path => path === '/api/history').length, 1, 'history read');
-  assert.equal(paths.filter(path => path === '/api/resolve').length, 1, 'historical text read');
+  assert.equal(paths.filter(path => path === '/api/resolve').length, 2, 'historical text and basis reads');
   assert(paths.includes('/test-invalid-pin'), 'failed-refresh fixture phase');
   assert(paths.includes('/test-repair'), 'explicit recovery phase');
   assert(requests.every(value => new URL(value).origin === new URL(url).origin),
