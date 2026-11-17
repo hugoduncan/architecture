@@ -2955,3 +2955,18 @@
   accessibility, preservation, offline, and targeted mutations. Design is unchanged;
   plan and steps record the coverage. No dependencies, components, CLI behavior,
   or Clojure changes were needed.
+
+
+## Slice 8 — hostile retained text (2026-11-17)
+
+- Extended the real CLI/HTTP/Chromium hostile-content scenario to history and
+  historical text, with exact revision 9007199254740993. Literal HTML and Markdown
+  create no active elements or external page requests. Updated old task-014
+  failure assertions to regional stale retention and separate provenance.
+- Verification: hostile browser passed 1 test (4.026 s); history-app and HTTP
+  policy passed 7 tests (6.725 s); Node passed 69 tests; diff check passed.
+  Repository/index/HEAD preservation remains checked without mocks.
+- Next: remaining safety checks, including evidence-pane hostile content and the
+  no-write/no-confirmation boundary, stay open. Design is unchanged; plan and
+  checklist record this bounded coverage. No production changes, dependencies,
+  components, CLI behavior, or Clojure changes were needed.

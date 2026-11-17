@@ -22,7 +22,7 @@ class BrowserHostileTextTests(RepoFixture):
                    'onerror="window.authoredExecuted=true">'
                    '<script>window.authoredExecuted=true</script>'
                    '<a href="https://example.invalid/link">link</a>')
-        self.repo.commit('hostile model', {'R1': {'title': hostile,
+        self.repo.commit('hostile model', {'R1': {'revision': 9007199254740993, 'title': hostile,
             'body': hostile + '\n[authored link](https://example.invalid/markdown)'}, 'R2': {}})
         before = tree_state(self.repo.root)
         head = self.repo.git('rev-parse', 'HEAD')
@@ -41,7 +41,7 @@ function until(predicate) {
     const observer = new MutationObserver(() => {
       if (predicate()) { observer.disconnect(); resolve(); }
     });
-    observer.observe(doc.body, {subtree: true, childList: true, characterData: true});
+    observer.observe(doc.body, {subtree: true, childList: true, characterData: true, attributes: true});
   });
 }
 let outcome;
@@ -62,43 +62,49 @@ try {
   assert(!frame.contentWindow.authoredExecuted, 'no authored script execution');
   assert(!doc.querySelector('#list img, #list script, #list a, #detail img, #detail script, #detail a'),
     'no authored active elements');
-  const successfulObservation = doc.querySelector('#graph-observation').textContent;
+  doc.querySelector('#retained-history summary').click();
+  doc.querySelector('#load-history').click();
+  await until(() => doc.querySelector('#history-observation [data-state="ready"]'));
+  doc.querySelector('#history-content button').click();
+  await until(() => doc.querySelector('#historical-text-observation [data-state="ready"]'));
+  const historical = doc.querySelector('#historical-text-content');
+  assert(historical.textContent.includes(hostile), 'literal hostile historical text');
+  assert(historical.textContent.includes('R1@9007199254740993'), 'exact historical revision');
+  assert(historical.textContent.includes('[authored link](https://example.invalid/markdown)'),
+    'literal historical Markdown');
+  assert(!historical.querySelector('img, script, a, svg'), 'no historical active elements');
+  assert(!frame.contentWindow.authoredExecuted, 'no historical script execution');
+  const successfulObservation = doc.querySelector('#graph-observation details pre').textContent;
   const changed = await fetch('/test-invalid-pin', {method: 'POST'});
   assert(changed.ok, 'fixture edit');
   doc.querySelector('#refresh').click();
-  await until(() => doc.querySelector('#detail-status').textContent.includes('invalid-catalog'));
-  const diagnostics = JSON.parse(doc.querySelector('#detail pre').textContent);
-  assert(diagnostics.some(item => item.message.includes('<svg/onload=window.authoredExecuted=true>')), 'literal hostile diagnostic');
-  assert(doc.querySelector('#graph-status').textContent.includes('invalid-catalog'), 'graph failure');
-  assert(!doc.querySelector('#detail h2'), 'no old detail on diagnostic failure');
-  await new Promise(resolve => frame.contentWindow.requestAnimationFrame(() =>
-    frame.contentWindow.requestAnimationFrame(resolve)));
-  assert(!frame.contentWindow.authoredExecuted, 'no diagnostic script execution');
-  assert(!doc.querySelector('#detail svg, #detail img, #detail script, #detail a, #graph-status img, #graph-status script, #graph-status a'),
-    'no diagnostic active elements');
-  assert(doc.querySelector('#graph-status').textContent.includes('stale'), 'stale list');
-  assert(doc.querySelector('#graph-observation').textContent === successfulObservation,
-    'successful graph provenance retained separately');
-  for (const target of ['#graph-failure', '#detail']) {
-    const text = doc.querySelector(target).textContent;
-    assert(text.includes('scope') && text.includes('null') && text.includes('scope is unavailable'), 'honest failed scope');
-    assert(text.includes('repository') && text.includes('head') && text.includes('state'), 'failed provenance');
-    assert(text.includes('<svg/onload=window.authoredExecuted=true>'), 'literal failed diagnostic');
-    assert(text.includes('location'), 'diagnostic location');
+  await until(() => doc.querySelector('#freshness-observation [data-state="failed"]'));
+  assert(doc.querySelector('#detail h2'), 'earlier detail retained with stale provenance');
+  for (const id of ['graph', 'detail-node', 'detail-status', 'structural', 'freshness']) {
+    const region = doc.querySelector('#' + id + '-observation');
+    assert(region.textContent.includes('invalid-catalog'), id + ' catalog error');
+    assert(region.textContent.includes('stale'), id + ' stale result');
+    assert(region.textContent.includes('Reported state: working'), id + ' reported state');
+    assert(region.textContent.includes('<svg/onload=window.authoredExecuted=true>'),
+      id + ' literal diagnostic');
+    assert(!region.querySelector('svg, img, script, a'), id + ' inert diagnostic');
   }
+  assert([...doc.querySelectorAll('#graph-observation details pre')]
+    .some(pre => pre.textContent === successfulObservation), 'retained graph provenance');
+  assert(!frame.contentWindow.authoredExecuted, 'no diagnostic script execution');
   frame.contentWindow.location.reload();
   await new Promise(resolve => frame.addEventListener('load', resolve, {once: true}));
   doc = frame.contentDocument;
-  await until(() => doc.querySelector('#graph-status').textContent.includes('invalid-catalog'));
+  await until(() => doc.querySelector('#graph-observation').textContent.includes('invalid-catalog'));
   assert(!doc.querySelector('#list button'), 'initial failure has no selection');
-  assert(doc.querySelector('#graph-failure pre').textContent.includes('<svg/onload=window.authoredExecuted=true>'), 'initial diagnostics available');
-  assert(!doc.querySelector('#graph-failure svg'), 'initial diagnostic inert');
-  assert(!doc.querySelector('#graph-observation').textContent, 'no invented successful observation');
+  assert(doc.querySelector('#graph-observation').textContent.includes('<svg/onload=window.authoredExecuted=true>'), 'initial diagnostics available');
+  assert(!doc.querySelector('#graph-observation svg'), 'initial diagnostic inert');
+  assert(!doc.querySelector('#graph-observation').textContent.includes('Retained result'), 'no invented successful observation');
   await fetch('/test-repair', {method: 'POST'});
-  assert(doc.querySelector('#graph-status').textContent.includes('invalid-catalog'), 'no automatic recovery');
+  assert(doc.querySelector('#graph-observation').textContent.includes('invalid-catalog'), 'no automatic recovery');
   doc.querySelector('#refresh').click();
   await until(() => doc.querySelector('#list button'));
-  assert(!doc.querySelector('#graph-failure').textContent, 'failed observation cleared on retry');
+  assert(!doc.querySelector('#graph-observation').textContent.includes('invalid-catalog'), 'failed observation cleared on retry');
   doc.querySelector('#list button').click();
   await until(() => doc.querySelector('#detail h2'));
   outcome = 'PASS: browser reads';
