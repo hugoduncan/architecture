@@ -54,8 +54,15 @@ class BrowserFailureTests(RepoFixture):
                 with self.subTest(error_code=error_code, retained=retained):
                     self.check_failed_refresh(error_code, history=True, retained=retained)
 
+    def test_historical_text_failures_and_explicit_recovery(self):
+        for retained in (False, True):
+            for error_code in ('writer-busy', 'recovery-required', 'invalid-conflict',
+                               'unavailable-cli', 'timeout', 'disconnected'):
+                with self.subTest(error_code=error_code, retained=retained):
+                    self.check_failed_refresh(error_code, historical_text=True, retained=retained)
+
     def check_failed_refresh(self, error_code, initial=False, initial_detail=False,
-                             history=False, retained=False):
+                             history=False, retained=False, historical_text=False):
         browser = (os.environ.get('CHROMIUM') or shutil.which('chromium')
                    or '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome')
         if not Path(browser).is_file():
@@ -205,7 +212,7 @@ await new Promise(resolve => {
   assert(doc.querySelector('#detail pre'), 'recovery supplies definition');
 """.replace(b'EXPECTED_ERROR', error_code.encode('ascii')) + page[end:]
 
-        if history:
+        if history or historical_text:
             start = page.index(b"  const list = doc.querySelector('#list').textContent;")
             end = page.index(b"  outcome = 'PASS: browser reads';")
             page = page[:start] + b"""
@@ -251,6 +258,24 @@ await new Promise(resolve => {
   assert(!observation('history').textContent.includes('Retained result is stale.'), 'recovered current result');
 """.replace(b'EXPECTED_ERROR', error_code.encode('ascii')).replace(
                 b'RETAINED', b'true' if retained else b'false') + page[end:]
+
+        if historical_text:
+            # Use the same retained-read assertions for resolve, but load its real
+            # history control first and keep that independent observation intact.
+            start = page.index(b"  const modelObservations =")
+            end = page.index(b"  outcome = 'PASS: browser reads';")
+            scenario = page[start:end].replace(b"'history'", b"'historical-text'").replace(
+                b"#history-content", b"#historical-text-content")
+            scenario = scenario.replace(
+                b"  const modelObservations = regions.map(id => observation(id).textContent);",
+                b"""  doc.querySelector('#load-history').click();
+  await until(() => state('history', 'ready'));
+  regions.push('history');
+  const modelObservations = regions.map(id => observation(id).textContent);""")
+            scenario = scenario.replace(
+                b"const load = () => doc.querySelector('#load-history').click();",
+                b"const load = () => doc.querySelector('#history-content button').click();")
+            page = page[:start] + scenario + page[end:]
 
         class TestPageHandler(ViewerHandler):
             def do_POST(self):
