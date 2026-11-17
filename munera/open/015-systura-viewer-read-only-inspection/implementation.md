@@ -2749,3 +2749,18 @@
   output remain open. Design is unchanged; plan and checklist state this evidence
   limit. No production changes, dependencies, components, CLI behavior, or Clojure
   changes were needed.
+
+
+## Slice 8 — initial graph and findings failures (2026-11-17)
+
+- Extended real Chromium/service failure coverage to page-open graph, structural,
+  and freshness reads for six dependency failures. Each region shows its error,
+  only actual CLI provenance, and no retained result; explicit Refresh recovers.
+  The existing fixture controls cause failures before iframe navigation. No read
+  response is substituted. Repository/index/HEAD preservation remains checked.
+- Verification: browser-failures passed 7 tests, including six initial-failure
+  subcases (34.117 s); Node passed 69 tests; git diff --check passed.
+- Next: initial detail failures, history/evidence error-code coverage, and
+  incompatible-output reconciliation remain open. Design is unchanged; plan and
+  steps record this evidence limit. No production, dependency, component, CLI,
+  or Clojure changes were needed.

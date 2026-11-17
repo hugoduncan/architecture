@@ -35,7 +35,13 @@ class BrowserFailureTests(RepoFixture):
     def test_missing_conflict_input_refresh_and_explicit_recovery(self):
         self.check_failed_refresh('invalid-conflict')
 
-    def check_failed_refresh(self, error_code):
+    def test_initial_failures_and_explicit_recovery(self):
+        for error_code in ('writer-busy', 'recovery-required', 'invalid-conflict',
+                           'unavailable-cli', 'timeout', 'disconnected'):
+            with self.subTest(error_code=error_code):
+                self.check_failed_refresh(error_code, initial=True)
+
+    def check_failed_refresh(self, error_code, initial=False):
         browser = (os.environ.get('CHROMIUM') or shutil.which('chromium')
                    or '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome')
         if not Path(browser).is_file():
@@ -110,6 +116,44 @@ try {
 } catch (error) { outcome = 'FAIL: ' + error.message; }
 await fetch('/test-result', {method: 'POST', body: outcome});
 </script>'''.replace(b'EXPECTED_ERROR', error_code.encode('ascii'))
+
+        if initial:
+            page = page.replace(b'<iframe src="/" id="app">', b'<iframe id="app">')
+            page = page.replace(
+                b"await new Promise(resolve => frame.addEventListener('load', resolve));",
+                b"""await fetch('/test-cli/remove', {method: 'POST'});
+await new Promise(resolve => {
+  frame.addEventListener('load', resolve, {once: true});
+  frame.src = '/';
+});""")
+            start = page.index(b"  const regions =")
+            end = page.index(b"  outcome = 'PASS: browser reads';")
+            page = page[:start] + b"""
+  const regions = ['graph', 'structural', 'freshness'];
+  const observation = id => doc.querySelector(`#${id}-observation`);
+  const state = (id, value) => observation(id).querySelector(`[data-state="${value}"]`);
+  await until(() => state('freshness', 'failed'));
+  const cliFailure = ['writer-busy', 'recovery-required', 'invalid-conflict'].includes('EXPECTED_ERROR');
+  regions.forEach(id => {
+    const panel = state(id, 'failed');
+    assert(panel, id + ' initial failure');
+    assert(panel.textContent.includes('EXPECTED_ERROR'), id + ' error code');
+    assert(!panel.textContent.includes('Retained result'), id + ' no invented retained result');
+    assert(panel.querySelectorAll('details').length === (cliFailure ? 1 : 0),
+      id + ' only real failure provenance');
+    if (!cliFailure) assert(panel.textContent.includes('Reported state: unavailable (service failure).'),
+      id + ' service failure label');
+  });
+  assert(!doc.querySelector('#list button'), 'no invented proposition');
+  assert(!doc.querySelector('#detail pre'), 'no invented definition');
+  const response = await fetch('/test-cli/restore', {method: 'POST'});
+  assert(response.ok, 'restore dependency');
+  regions.forEach(id => assert(state(id, 'failed'), id + ' restoration does not retry'));
+  doc.querySelector('#refresh').click();
+  await until(() => state('freshness', 'ready'));
+  regions.forEach(id => assert(state(id, 'ready'), id + ' explicit recovery'));
+  assert(doc.querySelector('#list button'), 'recovery supplies propositions');
+""".replace(b'EXPECTED_ERROR', error_code.encode('ascii')) + page[end:]
 
         class TestPageHandler(ViewerHandler):
             def do_POST(self):
