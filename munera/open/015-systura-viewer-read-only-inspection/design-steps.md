@@ -327,7 +327,7 @@
   (block `failed`), or whether the part then has no block. Add the Refresh case to
   acceptance item 6 or 7. Edit "Read-state label"; avoid growth in
   `link-evidence.md` (991 ramora words).
-- [ ] Define when a read has "started", and what a part shows while its read waits.
+- [x] Define when a read has "started", and what a part shows while its read waits.
   "Read-state label" gives a part an observation block "only when its read has
   started for the latest change that loads the part". `data-state` `loading`
   means "the read is in progress". The change table lists each change's reads "in
@@ -349,7 +349,7 @@
   with no earlier result and with a kept result. Keep the read 4 dependency: read 4
   cannot start before read 1 returns. Align acceptance item 7.
   `representation-selection.md` is at 987 ramora words: trim an equal amount.
-- [ ] Align the `stale` frame with a kept basis after a failed read 4.
+- [x] Align the `stale` frame with a kept basis after a failed read 4.
   "Styling hooks" (`priority-hooks-and-skill.md`) says: "The value is the frame of
   the latest read of that block", and `stale` means "the read succeeded, but its
   result is marked stale". "Read-state label" (`representation-selection.md`)

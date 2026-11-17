@@ -29,7 +29,14 @@ to each item.
    the edge facts `working`, the evidence source and current panes `head`, and the
    retained-basis part (basis occurrence list and basis pane), the retained-history
    list, and the historical text `retained`. A `retained` label shows only when the
-   read of its part has started or the part keeps an earlier result. On a first
+   read of its part has started for the latest change that loads the part, or the
+   part keeps an earlier result. While the item 6 entry barrier holds read 1 of a
+   first evidence open, the edge facts block shows `working` with `data-state`
+   `loading`. The source, current, and retained-basis parts each show only
+   “Waiting for earlier reads.”, with no block. During a Refresh after a good
+   evidence load, while the barrier holds read 1, the retained-basis block shows
+   the kept basis with its stale label, “Waiting for earlier reads.”, and
+   `data-state` `stale`. On a first
    evidence open with a failed status read, the retained-basis part shows only
    “Basis unavailable: no single status entry for this edge.” Before Load, the
    history disclosure shows only the Load control. Neither has a state label or

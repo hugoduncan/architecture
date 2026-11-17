@@ -33,17 +33,12 @@ state given in [refresh regions](../read-boundary.md#refresh-regions): selected,
 `head`, `working`, or retained. The [read-state label](#read-state-label) shows
 that state. A failed read gives no representation. The review
 representation can take these values from more than one observation. Each value
-then shows its read and state.
-In link evidence, endpoint revision and lifecycle come from the head node read, and
-pending flags come from the working status read (see
-[link evidence](../link-evidence.md#displayed-evidence)).
+then shows its read and state (see [link evidence](../link-evidence.md#displayed-evidence)).
 
 Values from the same state are the same when no repository change occurs between
-their reads. Values from different states can differ. For example, for a pending
-proposition with working state selected, the detail region shows the working
-revision. The evidence region shows the committed revision from the `head` read.
-Each value shows the state and provenance of its observation, so such a difference
-stays traceable. Source and target labels in the neighborhood diagram are ID
+their reads. Values from different states can differ, for example the working and
+committed revisions of a pending proposition. Each value shows the state and
+provenance of its observation, so the difference stays traceable. Source and target labels in the neighborhood diagram are ID
 labels, not proposition representations (see
 [overview](../exploration-and-findings/state-filters-and-overview.md#overview)).
 
@@ -52,7 +47,7 @@ labels, not proposition representations (see
 Each read shows its state in one observation block. The block contains the
 task-014 provenance of the read. The state is visible text in the block. The other
 provenance fields can be in a collapsed disclosure inside the block; the state is
-not. A
+not. While its read is in progress, the block shows the requested state. A
 failure display is in the same place and shows the reported state beside the
 requested state (see [contract validation](../read-boundary.md#contract-validation)).
 A stale result keeps its own state label ([failure retention](../read-boundary.md#refresh-rules)).
@@ -72,12 +67,11 @@ block at its start, whatever the state of its region. The parts are the rows of
 - Evidence: the region has no block of its own. The edge facts have the `working`
   block of read 1. The source pane and the current pane each have a `head` block
   (reads 2 and 3). The retained-basis part (basis occurrence list and basis pane)
-  has the `retained` block of read 4. A part whose read has not started and that
-  keeps no earlier result has no block (see below).
+  has the `retained` block of read 4.
 
 A part has an observation block only when its read has started for the latest
 change that loads the part (see
-[reads for each change](../read-boundary.md#reads-for-each-change)), or the part
+[execution and ordering](../read-boundary.md#execution-and-ordering)), or the part
 keeps an earlier result of its read. Otherwise the part has no read whose state it can
 show (VIEW-R4), so it has no block, no state label, and no `data-state`. It shows
 only its text that states why no content shows, if any. For example:
@@ -88,20 +82,25 @@ only its text that states why no content shows, if any. For example:
   this edge.” (see [link evidence](../link-evidence.md#displayed-evidence)).
 - History list, before a Load for the selected proposition: the Load control only.
 - Historical text, before a revision is selected in the history list.
+- A waiting part, that is, a part that the latest change loads, from the change
+  until its read starts or is known not to run: “Waiting for earlier reads.”
+
+A waiting part that keeps an earlier result keeps its block. The result shows with
+its stale label and “Waiting for earlier reads.” A change that loads a part removes
+its earlier failure display, which is not a kept result.
 
 When read 4 does not run on a Refresh and an earlier basis is kept, the part keeps
 its `retained` block with the frame `stale` (see
 [styling hooks](priority-hooks-and-skill.md#styling-hooks)). The no-pin and
-no-single-entry texts above do not show, because a basis shows. Beside the stale
+no-single-entry texts above do not show. Beside the stale
 label, the block shows why the basis was not read again:
 
 - Read 1 failed, or it gave no entry or more than one entry with the edge key:
   “Basis not read again: no single status entry for this edge.”
 - The single entry has no pin: “Basis not read again: the status entry has no pin.”
 
-An earlier read 4 failure display is not a kept result: it is removed when read
-4 does not run. A basis kept beside it stays as above. With no kept basis, the
-part has no block and shows the reason text of the list above.
+With no kept basis, the part has no block and shows the reason text of the list
+above, also after an earlier read 4 failure.
 
 Detail freshness entries are inside the relationship entries of the detail node
 part. Their status block is separate (see

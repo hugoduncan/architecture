@@ -673,3 +673,23 @@
   "a failed read with a kept stale result gives `failed`" (eighth-round choice);
   only the case with the failure display removed changes. Resolve after the
   "started" step, because both edit the frame list.
+
+## Eleventh-round design step resolution
+
+- 2026-11-17 both eleventh-round steps resolved; none was a `SCOPE_QUESTION:`.
+  - Choices made (no scope change): a read starts when the browser sends it; the
+    browser sends the reads of one change one at a time in change-table order
+    (read-boundary "Execution and ordering"), as task-014 `viewer/app.mjs` does.
+    A waiting part shows “Waiting for earlier reads.”: with no kept result it has
+    no block; with a kept result it keeps its block, stale label, frame `stale`.
+    A `loading` block shows the requested state. A change that loads a part removes
+    its earlier failure display (task-014 `refresh` clears `graph-failure`).
+    `data-state` now follows what the block shows (first match: `loading`,
+    `failed`, `stale`, `ready`), not "the latest read".
+  - Implementation consequence: sequential sends keep the item 6 barrier test
+    deterministic (reads 1 and 2 finish before read 3 waits). Item 7 now asserts
+    the waiting display while the barrier holds read 1.
+  - Trims (facts kept here): read-boundary dropped "`--` accepted before the
+    positional argument" (the table shows it), "`node` supplies the `current`
+    fields", and the 2026-11-17 CLI-check note. Ramora measure: read-boundary 998,
+    representation-selection 984. Both need a trim or a split for any addition.

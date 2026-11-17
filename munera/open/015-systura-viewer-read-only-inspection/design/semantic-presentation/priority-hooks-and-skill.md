@@ -28,14 +28,20 @@ Each hook carries one value set. `data-state` carries only the load-state frame.
 Each observation block (see
 [read-state label](representation-selection.md#read-state-label)) sets it, and
 no other element does. A failure display in the place of a block is that block.
-The value is the frame of the latest read of that block:
+The value follows what the block shows now. The first value in this list that
+applies is the value:
 
-- `loading`: the read is in progress.
-- `failed`: the read failed. A kept earlier result shows only with its stale label.
-- `stale`: the read succeeded, but its result is marked stale and is not read
-  again, for example a loaded history list after Refresh, or a kept basis when
-  read 4 does not run.
-- `ready`: the read succeeded, and its result is not marked stale.
+- `loading`: the read of the block has started (see
+  [execution and ordering](../read-boundary.md#execution-and-ordering)) and has
+  not returned. A kept earlier result shows only with its stale label.
+- `failed`: the block shows the failure display of its latest read. A kept earlier
+  result shows only with its stale label.
+- `stale`: the block shows a kept good result with its stale label and no failure
+  display. Examples: a loaded history list after Refresh; a kept result while its
+  read waits to start; a kept basis when read 4 does not run, also when an earlier
+  read 4 failure display was removed.
+- `ready`: the block shows the result of its latest read, which succeeded and is
+  not marked stale.
 
 A part with no observation block sets no `data-state` (see
 [read-state label](representation-selection.md#read-state-label)).

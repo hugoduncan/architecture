@@ -18,9 +18,7 @@ explicit `--root`, argument arrays, and no shell (VIEW-D7). `S` is `working` or 
 | Evidence status | `status --state working -- ID` | working |
 
 Do not add `find`, `current`, or `resolve --commit`. Search stays a browser filter
-over the graph observation. `node` supplies the `current` fields. One
-`resolve --content` read supplies all occurrences, so occurrence choice needs no
-second read. Each listed command accepts `--` before its positional argument.
+over the graph observation. One `resolve --content` read supplies all occurrences.
 
 Reject every other operation, flag, or state at the service, independent of UI
 controls. Write commands (`preview-*`, `apply-*`, `init-marker`) are never allowed.
@@ -28,7 +26,7 @@ controls. Write commands (`preview-*`, `apply-*`, `init-marker`) are never allow
 ## Input validation
 
 - **ID:** the task-014 pattern. The service never interprets an ID beyond syntax.
-- **N:** a positive decimal, no leading zero, at most 100 digits (CLI limit).
+- **N:** a positive decimal, no leading zero, at most 100 digits.
 - **State:** exactly `working` or `head`.
 
 An invalid value returns `invalid-request` and starts no CLI process.
@@ -71,10 +69,9 @@ the working tree, for example an uncommitted malformed pin (`ID@x`), therefore
 fails every read in this boundary: `graph`, `validate`, `status`, `node`, `history`,
 and `resolve`, with every state argument. Each read returns an `invalid-catalog`
 error envelope with exactly one `error` diagnostic. The envelope reports state
-`working`, also for `--state head` and retained reads (checked against the CLI on
-2026-11-17).
+`working`, also for `--state head` and retained reads.
 
-The viewer keeps each envelope as an error (task-014 failure rule):
+The viewer keeps each envelope as an error:
 
 - Each region that issues a read shows its own failed read with the CLI error and
   its diagnostics. This includes the history and evidence regions, although their
@@ -86,6 +83,10 @@ The viewer keeps each envelope as an error (task-014 failure rule):
 
 The service keeps one serialized runner, so viewer reads never contend for the
 CLI lock. External CLI use can still cause `writer-busy`.
+
+A read starts when the browser sends it. The browser sends the reads of one
+change in the order of [reads for each change](#reads-for-each-change), each after
+the previous one returns, failed or not.
 
 ## Refresh regions
 
