@@ -22,6 +22,7 @@ Required procedure:
 3. Execute the next concrete implementation slice for the task based on `steps.md`.
 4. Keep `design.md`, `plan.md`, and `steps.md` synchronized with what you learned and changed.
 5. Add or refine tests as required by the task design, where needed to meet acceptance criteria.
+   Testing depth should be consistent with project maturity.
 6. Run relevant verification for the affected area.
 7. Mark completed checklist items done in `steps.md`; add new implementation follow-up items when discovered.
 8. Ask yourself: "What would the next slice need to know about the work
