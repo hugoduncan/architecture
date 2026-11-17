@@ -47,7 +47,15 @@ class BrowserFailureTests(RepoFixture):
             with self.subTest(error_code=error_code):
                 self.check_failed_refresh(error_code, initial_detail=True)
 
-    def check_failed_refresh(self, error_code, initial=False, initial_detail=False):
+    def test_history_failures_and_explicit_recovery(self):
+        for retained in (False, True):
+            for error_code in ('writer-busy', 'recovery-required', 'invalid-conflict',
+                               'unavailable-cli', 'timeout', 'disconnected'):
+                with self.subTest(error_code=error_code, retained=retained):
+                    self.check_failed_refresh(error_code, history=True, retained=retained)
+
+    def check_failed_refresh(self, error_code, initial=False, initial_detail=False,
+                             history=False, retained=False):
         browser = (os.environ.get('CHROMIUM') or shutil.which('chromium')
                    or '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome')
         if not Path(browser).is_file():
@@ -196,6 +204,53 @@ await new Promise(resolve => {
   detailRegions.forEach(id => assert(state(id, 'ready'), id + ' explicit recovery'));
   assert(doc.querySelector('#detail pre'), 'recovery supplies definition');
 """.replace(b'EXPECTED_ERROR', error_code.encode('ascii')) + page[end:]
+
+        if history:
+            start = page.index(b"  const list = doc.querySelector('#list').textContent;")
+            end = page.index(b"  outcome = 'PASS: browser reads';")
+            page = page[:start] + b"""
+  const modelObservations = regions.map(id => observation(id).textContent);
+  doc.querySelector('#retained-history').open = true;
+  const load = () => doc.querySelector('#load-history').click();
+  const content = () => doc.querySelector('#history-content').innerHTML;
+  const retained = RETAINED;
+  let previousContent, previousProvenance;
+  if (retained) {
+    load();
+    await until(() => state('history', 'ready'));
+    previousContent = content();
+    previousProvenance = observation('history').querySelector('details').textContent;
+  }
+  await control('remove');
+  load();
+  await until(() => state('history', 'failed'));
+  const panel = state('history', 'failed');
+  const cliFailure = ['writer-busy', 'recovery-required', 'invalid-conflict'].includes('EXPECTED_ERROR');
+  assert(panel.textContent.includes('EXPECTED_ERROR'), 'history error code');
+  assert(panel.textContent.includes('Requested state: retained'), 'requested retained state');
+  const disclosures = [...panel.querySelectorAll('details')];
+  assert(disclosures.length === Number(cliFailure) + Number(retained), 'only actual provenance');
+  if (retained) {
+    assert(content() === previousContent, 'history content retained');
+    assert(panel.textContent.includes('Retained result is stale.'), 'stale history label');
+    assert(panel.textContent.includes('Retained result state: retained'), 'retained content state');
+    assert(disclosures.at(-1).textContent === previousProvenance, 'retained provenance unchanged');
+  } else {
+    assert(!doc.querySelector('#history-content article'), 'no invented occurrence');
+    assert(!panel.textContent.includes('Retained result'), 'no invented retained result');
+  }
+  if (!cliFailure) assert(panel.textContent.includes('Reported state: unavailable (service failure).'),
+    'service failure has no invented CLI state');
+  regions.forEach((id, index) => assert(observation(id).textContent === modelObservations[index],
+    id + ' independent observation unchanged'));
+  await control('restore');
+  assert(state('history', 'failed'), 'restoration alone does not retry');
+  load();
+  await until(() => state('history', 'ready'));
+  assert(doc.querySelector('#history-content article'), 'explicit recovery supplies occurrences');
+  assert(!observation('history').textContent.includes('Retained result is stale.'), 'recovered current result');
+""".replace(b'EXPECTED_ERROR', error_code.encode('ascii')).replace(
+                b'RETAINED', b'true' if retained else b'false') + page[end:]
 
         class TestPageHandler(ViewerHandler):
             def do_POST(self):

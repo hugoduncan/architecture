@@ -2778,3 +2778,18 @@
 - Next: history/evidence error-code coverage and incompatible-output reconciliation
   remain open. Design is unchanged; plan and checklist record this coverage. No
   production changes, dependencies, components, CLI, or Clojure changes were needed.
+
+
+## Slice 8 — history-list dependency failures (2026-11-17)
+
+- Added real Chromium/service/CLI checks for initial and retained history-list
+  failures under six dependency failures. Only actual failure provenance appears;
+  earlier occurrences keep stale retained provenance. Model observations stay
+  unchanged, and dependency restoration requires explicit Load to recover.
+- Verification: browser-failures passed 9 tests, including 12 new history subcases
+  (75.232 s); Node passed 69 tests; git diff --check passed. Repository/index/HEAD
+  preservation remains checked without mocks.
+- Next: historical-text/evidence error-code coverage and incompatible-output
+  reconciliation remain open. Design is unchanged; plan and steps record this
+  evidence limit. No production changes, dependencies, components, CLI behavior,
+  or Clojure changes were needed.
