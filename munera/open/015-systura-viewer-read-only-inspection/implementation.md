@@ -1909,3 +1909,17 @@
 - Next: history lifecycle and failure checks through app controls remain open,
   including queued Refresh staleness and catalog-state mismatch. Design and plan
   remain unchanged. No new components, dependencies, CLI, or Clojure changes.
+
+
+## Slice 6 — loaded history lifecycle (2026-11-17)
+
+- Extended real app/Chromium coverage for same-ID selection without a Back entry,
+  state changes without retained reads, immediate Refresh staleness, independent
+  explicit reloads, and immediate removal on a different ID. Back does not restore
+  removed history. Exact HTTP reads and repository/index/HEAD preservation hold.
+- Verification: browser-history-app passed 1 test (6.457 s); browser-history and
+  browser-app passed 2 tests (7.357 s); Node passed 56 tests; diff check passed.
+  No mocks, production changes, dependencies, CLI, or Clojure changes.
+- Next: queued/in-flight history Refresh barriers and history failure checks remain
+  open. This pass verifies completed-result lifecycle only. Existing production
+  transitions meet these checks; design and plan remain unchanged.

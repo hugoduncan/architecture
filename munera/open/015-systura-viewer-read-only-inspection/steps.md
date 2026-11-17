@@ -83,7 +83,8 @@ dated evidence in implementation.md, and a commit. Slices 1–2 and 4 are comple
 - [x] Connect explicit history Load and occurrence rendering to the app-owned retained observation.
 - [x] Render literal resolve occurrences with historical labels, exact identities, semantic hooks, and full commit disclosures; verify real retained data in Chromium.
 - [x] Connect revision selection and literal resolve occurrences in a distinct app-owned historical part; test exact identities and numbers.
-- [ ] Implement history lifecycle rules; verify Refresh stales queued/results, state changes preserve them, different IDs remove them, and same-ID selection preserves history without a Back entry.
+- [x] Verify loaded history lifecycle through app controls: Refresh stales results, state changes preserve them, different IDs remove them, and same-ID selection preserves history without a Back entry.
+- [ ] Verify Refresh stales queued and in-flight history results through app controls with real entry barriers.
 - [ ] Run history failure and lifecycle browser tests; record results and commit slice 6.
 
 ## Slice 7 — Link evidence

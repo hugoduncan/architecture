@@ -24,6 +24,7 @@ class BrowserHistoryAppTests(RepoFixture):
         head = self.repo.git('rev-parse', 'HEAD')
         completed = threading.Event()
         outcomes = []
+        reads = []
         page = Path('viewer/index.html').read_text().replace('</body>', r"""
 <script type="module">
 const assert = (value, message) => { if (!value) throw Error(message); };
@@ -66,6 +67,48 @@ try {
   }
   assert(!document.querySelector('#detail').textContent.includes('Historical text:'),
     'historical text separate from current detail');
+  const retainedMarkup = document.querySelector('#history-content').innerHTML;
+  const historicalMarkup = document.querySelector('#historical-text-content').innerHTML;
+  const preserved = () => {
+    assert(document.querySelector('#history-content').innerHTML === retainedMarkup,
+      'history content preserved');
+    assert(document.querySelector('#historical-text-content').innerHTML === historicalMarkup,
+      'historical text preserved');
+  };
+  const select = id => [...document.querySelectorAll('#list button')]
+    .find(b => b.textContent.startsWith(id + ':')).click();
+  select('A');
+  await wait(() => ready('detail-status'));
+  assert(document.querySelector('#back').disabled, 'same ID adds no Back entry');
+  assert(ready('history') && ready('historical-text'), 'same ID does not stale history');
+  preserved();
+  document.querySelector('#state').value = 'head';
+  document.querySelector('#state').dispatchEvent(new Event('change'));
+  await wait(() => ready('freshness'));
+  assert(ready('history') && ready('historical-text'), 'state change does not stale history');
+  preserved();
+  document.querySelector('#refresh').click();
+  for (const id of ['history', 'historical-text']) {
+    assert(document.querySelector(`#${id}-observation [data-state="stale"]`),
+      'Refresh immediately stales ' + id);
+  }
+  await wait(() => ready('freshness'));
+  preserved();
+  document.querySelector('#load-history').click();
+  await wait(() => ready('history'));
+  assert(document.querySelector('#historical-text-observation [data-state="stale"]'),
+    'history reload does not reload historical text');
+  document.querySelector('#history-content button').click();
+  await wait(() => ready('historical-text'));
+  select('B');
+  assert(!document.querySelector('#history-content article'), 'different ID removes history immediately');
+  assert(!document.querySelector('#historical-text-content article'), 'different ID removes text immediately');
+  await wait(() => ready('detail-status'));
+  document.querySelector('#back').click();
+  await wait(() => ready('detail-status'));
+  assert(document.querySelector('#back').disabled, 'Back returns to A once');
+  assert(!document.querySelector('#history-content article'), 'Back does not restore old history');
+  assert(!document.querySelector('#historical-text-content article'), 'Back does not restore old text');
   outcome = 'PASS: browser history';
 } catch (error) { outcome = 'FAIL: ' + error.message; }
 await fetch('/test-result', {method: 'POST', body: outcome});
@@ -81,6 +124,8 @@ await fetch('/test-result', {method: 'POST', body: outcome});
                     super().do_POST()
 
             def do_GET(self):
+                if self.path.startswith('/api/'):
+                    reads.append(self.path)
                 if self.path == '/test-page':
                     self.send_bytes(200, page, 'text/html; charset=utf-8')
                 else:
@@ -110,3 +155,14 @@ await fetch('/test-result', {method: 'POST', body: outcome});
                 thread.join()
         self.assertEqual(before, tree_state(self.repo.root))
         self.assertEqual(head, self.repo.git('rev-parse', 'HEAD'))
+
+        model = lambda state: [f'/api/graph?state={state}',
+                               f'/api/validate?state={state}',
+                               f'/api/status?all=true&state={state}']
+        detail = lambda ident, state: [f'/api/node?id={ident}&state={state}',
+                                      f'/api/status?id={ident}&state={state}']
+        retained = ['/api/history?id=A', '/api/resolve?id=A&revision=9007199254740993']
+        head_reads = [model('head')[0], *detail('A', 'head'), *model('head')[1:]]
+        self.assertEqual([*model('working'), *detail('A', 'working'), *retained,
+                          *detail('A', 'working'), *head_reads, *head_reads,
+                          *retained, *detail('B', 'head'), *detail('A', 'head')], reads)
