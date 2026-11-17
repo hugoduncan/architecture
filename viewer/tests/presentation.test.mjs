@@ -118,13 +118,23 @@ test('neighborhood uses only node detail and preserves typed arrows and cycles',
   assert.deepEqual(view.outgoing.map(row => [row.edge.kind, row.endpoint.id]),
     [['addresses', 'A'], ['depends-on', 'A'], ['depends-on', 'ISO'], ['refines', 'A']]);
   for (const row of view.incoming) {
-    assert.equal(row.from.x, 80);
-    assert.equal(row.to.x, 400);
+    assert.ok(row.from.x < view.center.x);
+    assert.equal(row.to.x, view.center.x);
   }
   for (const row of view.outgoing) {
-    assert.equal(row.from.x, 400);
-    assert.equal(row.to.x, 720);
-    assert.deepEqual(Object.keys(row.endpoint).sort(), ['id', 'x', 'y']);
+    assert.equal(row.from.x, view.center.x);
+    assert.ok(row.to.x > view.center.x);
+  }
+  for (const row of [...view.incoming, ...view.outgoing]) {
+    assert.equal(row.endpoint.id, row.edge.endpoint);
+    for (const field of ['title', 'revision', 'lifecycle', 'pending',
+      'pending_states', 'committed_reference', 'entity', 'type', 'content']) {
+      assert.ok(!(field in row.endpoint), `endpoint must not borrow ${field}`);
+    }
+    for (const point of [row.from, row.to]) {
+      assert.ok(point.x > 0 && point.x < view.width);
+      assert.ok(point.y > 0 && point.y < view.height);
+    }
   }
   assert.equal(view.outgoing[0].edge.pinLabel, huge);
   assert.equal(view.outgoing[3].edge.meaning, 'Child-to-parent');
@@ -135,12 +145,19 @@ test('neighborhood uses only node detail and preserves typed arrows and cycles',
 
 test('neighborhood includes isolated centers and does not cap relationship rows', () => {
   const input = detail({node: isolated, incoming: [], outgoing: [], scope: 'node'}, 'now');
-  assert.equal(neighborhood(input).height, 160);
+  const empty = neighborhood(input);
+  assert.ok(empty.center.x > 0 && empty.center.x < empty.width);
+  assert.ok(empty.center.y > 0 && empty.center.y < empty.height);
   assert.deepEqual(neighborhood(input).outgoing, []);
   input.outgoing = Array.from({length: 150}, (_, index) => ({
     kind: 'depends-on', endpoint: `R${index}`, pinLabel: huge,
   }));
   const view = neighborhood(input);
   assert.equal(view.outgoing.length, 150);
-  assert.ok(view.outgoing.every(row => row.endpoint.y < view.height));
+  assert.deepEqual(view.outgoing.map(row => row.edge),
+    [...input.outgoing].sort((a, b) => a.endpoint < b.endpoint ? -1 : 1));
+  assert.ok(view.outgoing.every((row, index, rows) =>
+    row.endpoint.y > 0 && row.endpoint.y < view.height &&
+    (index === 0 || rows[index - 1].endpoint.y < row.endpoint.y)));
+  assert.deepEqual(neighborhood(input), view);
 });

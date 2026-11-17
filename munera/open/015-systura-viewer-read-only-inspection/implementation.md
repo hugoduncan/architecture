@@ -3496,3 +3496,8 @@
 
 - Addressed 1 review step: removed seven fixture-only tests. Kept exact retained text, commit grouping, pre-numbering provenance, and direct-only freshness assertions at the viewer contract boundary. Existing adapter, facet, findings, and catalog checks cover the other viewer behavior; fixture helpers are unchanged.
 - Verification: contract and process passed 35 tests; diff check passed.
+
+## Test review follow-up 2 — 2026-11-17
+
+- Addressed 1 review step: neighborhood tests now check relative direction, bounds, deterministic edge order, uncapped rows, and absence of borrowed proposition fields. Coordinates and additional layout metadata are unconstrained.
+- Verification: Node passed 69 tests; diff check passed.

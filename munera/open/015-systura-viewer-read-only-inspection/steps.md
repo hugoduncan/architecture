@@ -279,7 +279,7 @@ dated evidence in implementation.md, and a commit. All nine implementation slice
   fixture-only tests rather than adding another test layer. Preserve necessary
   public CLI contract checks in tests of the viewer's contract boundary.
 
-- [ ] Replace exact neighborhood geometry assertions with design invariants in
+- [x] Replace exact neighborhood geometry assertions with design invariants in
   `viewer/tests/presentation.test.mjs`. The neighborhood tests require x values
   `80`, `400`, and `720`, an isolated height of `160`, and an exact endpoint
   property set. The design requires left/center/right ordering, deterministic
