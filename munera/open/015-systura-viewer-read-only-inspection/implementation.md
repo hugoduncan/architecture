@@ -18,6 +18,17 @@
     no endpoint revision, lifecycle, or pending fields; `validate` reports
     `node_count`, `edge_count`, `reviewable_count`, `incomplete_count`.
 
+- 2026-11-17 second architecture review (after all 12 steps were resolved) added
+  1 new design step.
+  - The resolved design fits VIEW-R4/R6/R9/R12, VIEW-D2/D5–D10, and the semantic-UI
+    skill. The agreement check omits repository/worktree, but VIEW-D6 binds one
+    worktree per service, so the value cannot differ between reads.
+  - Finding: the decision 4 handoff uses "refine", a Systura relation that only
+    links requirements. Classified as architectural because it concerns conformance
+    of the Systura handoff to the protocol, not wording.
+  - All task files are under the ramora 1000-word split limit (counted words:
+    project-decisions.md 968, exploration-and-findings.md 961).
+
 ## Guidance for addressing the design steps
 
 - Principles: resolve each step without changing scope, adding CLI reads, or

@@ -81,3 +81,12 @@
   proposition in working state, detail and review show different revisions. State
   that shared values must match only within one observation (or one state), and
   write acceptance item 7 to match.
+- [ ] Replace "refine" in the decision 4 handoff rule with a Systura-valid relation.
+  The completion handoff in `project-decisions.md` says "Decision 4 must refine, not
+  silently rewrite, VIEW-D8". In the Systura protocol, Refines is a requirement-to-
+  requirement relation only (`systura-protocol/relationships.md`). A decision cannot
+  refine a decision. Decision 4 already lists "Depends on VIEW-D8" as a candidate
+  link. State the handoff rule with that relation: record decision 4 as a new
+  `systura-viewer` decision that depends on VIEW-D8 and supplies the defaults,
+  overrides, precedence, and fallback that VIEW-D8 leaves open. Do not edit VIEW-D8
+  silently. Do not change scope.
