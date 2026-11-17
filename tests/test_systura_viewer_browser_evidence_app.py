@@ -25,6 +25,8 @@ class BrowserEvidenceAppTests(RepoFixture):
         completed = threading.Event()
         outcomes = []
         reads = []
+        preserved = []
+        repo = self.repo
         page = Path('viewer/index.html').read_text().replace('</body>', r"""
 <script type="module">
 const assert = (value, message) => { if (!value) throw Error(message); };
@@ -78,6 +80,23 @@ try {
     'committed source still loads');
   assert(byId('evidence-comparison').querySelector('[data-role="current-pane"] pre'),
     'committed target still loads');
+  // Keep the HEAD relationship control, but remove its working status entry.
+  byId('close-evidence').click();
+  await fetch('/test-remove-edge', {method: 'POST'});
+  inspect().click();
+  await wait(() => ready('evidence-source') &&
+    byId('evidence-comparison').querySelector('[data-role="current-pane"] [data-state="ready"]'));
+  assert(ready('evidence-status'), 'empty status is a successful read');
+  assert(byId('evidence-agreement').textContent.includes('Evidence incomplete'), 'missing entry is incomplete');
+  assert(byId('evidence-agreement').textContent.includes('Edge not found in this status read'),
+    'absence is attributed to this read');
+  assert(byId('evidence-basis-message').textContent ===
+    'Basis unavailable: no single status entry for this edge.', 'missing entry skips basis');
+  assert(!byId('evidence-comparison').querySelector('[data-role="basis-pane"] [data-state], [data-role="basis-pane"] pre'),
+    'missing entry invents neither basis content nor observation');
+  assert(byId('evidence-source-content').querySelector('pre') &&
+    byId('evidence-comparison').querySelector('[data-role="current-pane"] pre'),
+    'both committed endpoints remain available without a status entry');
   outcome = 'PASS: browser evidence';
 } catch (error) { outcome = 'FAIL: ' + error.message; }
 await fetch('/test-result', {method: 'POST', body: outcome});
@@ -85,7 +104,13 @@ await fetch('/test-result', {method: 'POST', body: outcome});
 
         class TestPageHandler(ViewerHandler):
             def do_POST(self):
-                if self.path == '/test-result':
+                if self.path == '/test-remove-edge':
+                    preserved.append(tree_state(repo.root) == before)
+                    repo.write({'A': {}, 'B': {'links': [('Depends on', 'A@1', 'A')]},
+                                'C': {}})
+                    preserved.append(tree_state(repo.root))
+                    self.send_bytes(200, b'ok', 'text/plain')
+                elif self.path == '/test-result':
                     outcomes.append(self.rfile.read(int(self.headers['Content-Length'])).decode())
                     self.send_bytes(200, b'ok', 'text/plain')
                     completed.set()
@@ -121,7 +146,8 @@ await fetch('/test-result', {method: 'POST', body: outcome});
             finally:
                 server.shutdown()
                 thread.join()
-        self.assertEqual(before, tree_state(self.repo.root))
+        self.assertTrue(preserved[0], "Reads changed the repository before the fixture mutation")
+        self.assertEqual(preserved[1], tree_state(self.repo.root))
         self.assertEqual(head, self.repo.git('rev-parse', 'HEAD'))
         evidence = ['/api/status?id=B&state=working', '/api/node?id=B&state=head',
                     '/api/node?id=A&state=head', '/api/resolve?id=A&revision=1']
@@ -132,5 +158,7 @@ await fetch('/test-result', {method: 'POST', body: outcome});
             '/api/validate?state=head', '/api/status?all=true&state=head',
             '/api/node?id=A&state=head', '/api/status?id=A&state=head', *evidence,
             '/api/node?id=C&state=head', '/api/status?id=C&state=head',
+            '/api/status?id=C&state=working', '/api/node?id=C&state=head',
+            '/api/node?id=A&state=head',
             '/api/status?id=C&state=working', '/api/node?id=C&state=head',
             '/api/node?id=A&state=head'], reads)
