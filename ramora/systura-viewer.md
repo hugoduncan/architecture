@@ -39,3 +39,15 @@ establish full product conformance. Review judgments, pin reconciliation, and
 repository writes are deferred. Editing, whole-model spatial graph layout, and persistent
 browser state are not implemented. Git diffs, staging, and commits remain in
 separate Git tools.
+
+### Read infrastructure
+
+`ReadTransport` in `viewer/reads.mjs` owns Fetch access and response decoding.
+`ReadDriver` accepts `{transport, clock}`; defaults use the real transport and Date.
+A null transport disables network reads with `transport-disabled` errors and no
+CLI provenance. A null clock disables wall-time sampling. A host can also inject
+`new ReadTransport({fetch})`; null Fetch disables that transport. These are
+production constructor options, not response substitution or test-only modes.
+Browser startup uses enabled defaults. Narrow disabled-state tests supplement,
+but do not replace, real transport and CLI entry-barrier checks. See
+[VIEW-D22](../systura/systura-viewer/decisions/VIEW-D22-inject-nullable-read-infrastructure.md).

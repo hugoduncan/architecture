@@ -288,7 +288,7 @@ dated evidence in implementation.md, and a commit. All nine implementation slice
   borrowed proposition fields instead. A spacing change or harmless layout
   metadata addition must not fail the tests while those requirements still hold.
 
-- [ ] Make the new `ReadDriver` infrastructure dependencies injectable and nullable
+- [x] Make the new `ReadDriver` infrastructure dependencies injectable and nullable
   without mocks, substituted behavior, or test-only production options.
   `viewer/driver.mjs` directly imports `readRequest` and reads `new Date()`;
   `viewer/reads.mjs` directly calls global `fetch`. Thus driver tests such as

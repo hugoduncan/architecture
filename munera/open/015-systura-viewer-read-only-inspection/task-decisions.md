@@ -125,3 +125,9 @@ product choices.
 Keep these choices consistent with design.md. Record changed choices and evidence
 in implementation.md. At completion, list remaining deferred work. Apply the project
 decision handoff only to project-level choices.
+
+## Test review — 2026-11-17
+
+Use disabled production infrastructure for narrow scheduling checks. Keep the real
+transport and CLI entry-barrier checks unchanged. Disabled reads report failure,
+not synthetic success. See VIEW-D22 in project-decisions.md.

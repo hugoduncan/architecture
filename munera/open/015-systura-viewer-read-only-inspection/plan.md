@@ -151,3 +151,12 @@ VIEW-D16 depends on VIEW-D8 without changing it. All reviewable links remain
 unassessed and unpinned. The project-decisions mapping gives canonical paths.
 Relationship build/apply, check, and CLI validation pass. Final record, index, documentation-link, and task-evidence reconciliation is complete.
 Design is unchanged. See evidence-acceptance.md for final checks and evidence limits.
+
+## Test-review follow-ups
+
+Remove fixture-only acceptance tests; retain unique assertions at the viewer
+contract boundary. Check neighborhood invariants rather than coordinates. Inject
+ReadTransport and clock into ReadDriver, with explicit null infrastructure state
+(VIEW-D22). Add narrow state-based driver checks without replacing real transport
+or entry-barrier acceptance tests. Null-mode evidence does not cover successful
+reads or in-flight ordering.

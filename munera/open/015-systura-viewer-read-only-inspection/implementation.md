@@ -3501,3 +3501,9 @@
 
 - Addressed 1 review step: neighborhood tests now check relative direction, bounds, deterministic edge order, uncapped rows, and absence of borrowed proposition fields. Coordinates and additional layout metadata are unconstrained.
 - Verification: Node passed 69 tests; diff check passed.
+
+## Test review follow-up 3 — 2026-11-17
+
+- Addressed 1 review step: injected nullable ReadTransport and clock dependencies. Disabled reads fail without CLI evidence; narrow tests check waiting replacement, draining after failure, conditional basis skipping, and Close. Real transport and entry-barrier tests are unchanged. VIEW-D22 records the new component; plan and architecture documentation describe its limits.
+- Verification: Node passed 72 tests; real driver/app ordering passed 4 tests; browser observations and HTTP policy passed 7 tests; working catalog validation and diff check passed. Full regression was not rerun.
+- Initial integration failures exposed an unbound browser Fetch receiver; bound the default Fetch to globalThis. Corrected an initial test module name. Init preview requires a marker-free draft; corrected it before preview/apply publication. No simulated responses or test-only production options remain.

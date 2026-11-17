@@ -43,6 +43,9 @@ links remain unassessed. VIEW-R11 requires basic accessibility only; spoken
 screen-reader checks are not required. Offline operation is verified as: no external
 networking needed, packaged assets, local CLI reads, and repository preservation.
 Browser background requests are not covered. No full viewer conformance is claimed.
+[VIEW-D22](../systura/systura-viewer/decisions/VIEW-D22-inject-nullable-read-infrastructure.md)
+records injectable read transport and clock dependencies with explicit disabled
+states; narrow driver checks supplement real transport and entry-barrier tests.
 For viewer tasks after task 015,
 [VIEW-D21](../systura/systura-viewer/decisions/VIEW-D21-limit-verification-of-prototype-viewer-tasks-to-a-test-budget.md)
 sets a prototype test budget. Use pure logic tests, contract and HTTP-policy tests,

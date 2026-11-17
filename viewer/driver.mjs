@@ -2,11 +2,20 @@
 import {emptyQueue, queueChange, takeRead, skipRead, completeRead} from './queue.mjs';
 import {planChange} from './changes.mjs';
 import {basisRequest} from './basis.mjs';
-import {readRequest} from './reads.mjs';
+import {ReadTransport} from './reads.mjs';
 
 export class ReadDriver extends EventTarget {
   #queue = emptyQueue();
   #running = null;
+  #transport;
+  #clock;
+
+  // Null clock disables wall-time sampling; null transport disables network I/O.
+  constructor({transport = new ReadTransport(), clock = Date} = {}) {
+    super();
+    this.#transport = transport ?? new ReadTransport({fetch: null});
+    this.#clock = clock;
+  }
 
   get state() { return this.#queue; }
 
@@ -47,11 +56,11 @@ export class ReadDriver extends EventTarget {
       this.#notify();
       let outcome;
       try {
-        outcome = {result: await readRequest(request)};
+        outcome = {result: await this.#transport.readRequest(request)};
       } catch (error) {
         outcome = {error};
       }
-      this.#queue = completeRead(this.#queue, entry, outcome, new Date().toISOString());
+      this.#queue = completeRead(this.#queue, entry, outcome, this.#clock === null ? null : new this.#clock().toISOString());
       this.#notify();
     }
   }

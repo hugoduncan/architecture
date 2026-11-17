@@ -9,32 +9,50 @@ export class ReadError extends Error {
   }
 }
 
-async function read(path) {
-  let response;
-  try {
-    response = await fetch(path, { cache: 'no-store', redirect: 'error' });
-  } catch {
-    throw new ReadError('disconnected', 'The local service could not be reached.');
+// A null transport disables network access. It reports no CLI observation.
+// Injection also permits a host to supply its own real Fetch implementation.
+export class ReadTransport {
+  #fetch;
+
+  constructor({fetch = globalThis.fetch?.bind(globalThis)} = {}) { this.#fetch = fetch; }
+
+  get enabled() { return this.#fetch != null; }
+
+  readRequest({operation, parameters}) {
+    return this.read(readPath(operation, parameters));
   }
-  let result;
-  try {
-    result = await response.json();
-  } catch {
-    throw new ReadError('incompatible-output', 'The service did not return JSON.');
+
+  async read(path) {
+    if (!this.enabled) throw new ReadError('transport-disabled', 'Read transport is disabled.');
+    let response;
+    try {
+      response = await this.#fetch(path, { cache: 'no-store', redirect: 'error' });
+    } catch {
+      throw new ReadError('disconnected', 'The local service could not be reached.');
+    }
+    let result;
+    try {
+      result = await response.json();
+    } catch {
+      throw new ReadError('incompatible-output', 'The service did not return JSON.');
+    }
+    if (result?.error && typeof result.error.code === 'string' &&
+        typeof result.error.message === 'string') {
+      throw new ReadError(result.error.code, result.error.message,
+        result.format === 'systura/1' ? result : null);
+    }
+    if (!response.ok) {
+      throw new ReadError('http-error', `The service returned HTTP ${response.status}.`);
+    }
+    if (result?.format !== 'systura/1') {
+      throw new ReadError('incompatible-output', 'The service returned an unsupported result.');
+    }
+    return result;
   }
-  if (result?.error && typeof result.error.code === 'string' &&
-      typeof result.error.message === 'string') {
-    throw new ReadError(result.error.code, result.error.message,
-      result.format === 'systura/1' ? result : null);
-  }
-  if (!response.ok) {
-    throw new ReadError('http-error', `The service returned HTTP ${response.status}.`);
-  }
-  if (result?.format !== 'systura/1') {
-    throw new ReadError('incompatible-output', 'The service returned an unsupported result.');
-  }
-  return result;
 }
+
+const transport = new ReadTransport();
+const read = path => transport.read(path);
 
 // URLSearchParams keeps authored IDs and exact decimal revisions as values.
 export function readPath(operation, parameters = {}) {

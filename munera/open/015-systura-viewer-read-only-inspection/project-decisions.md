@@ -43,3 +43,9 @@ No reviewed pins were added.
 | 6 | [VIEW-D18](../../../systura/systura-viewer/decisions/VIEW-D18-provide-a-model-summary-and-a-neighborhood-diagram-as-the-overview.md) | New decision, revision 1; links unassessed. |
 | 7 | [VIEW-D19](../../../systura/systura-viewer/decisions/VIEW-D19-use-one-global-state-selector-for-model-reads.md) | New decision, revision 1; links unassessed. |
 | 8 | [VIEW-D20](../../../systura/systura-viewer/decisions/VIEW-D20-accept-known-conflict-files-only-at-startup.md) | New decision, revision 1; links unassessed. |
+
+## Test-review infrastructure decision
+
+[VIEW-D22](../../../systura/systura-viewer/decisions/VIEW-D22-inject-nullable-read-infrastructure.md)
+records the new ReadTransport component and nullable constructor dependencies.
+New decision, revision 1; no approval or reviewed pins are asserted.
