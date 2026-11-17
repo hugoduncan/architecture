@@ -46,13 +46,23 @@ cannot change the root. Browser state is disposable and is not saved across relo
 ## Explore
 
 - Choose Working (default) or HEAD for model reads. Filter by entity, type,
-  lifecycle, and ID/title search. Filters combine; Clear all filters resets them.
-  The model summary describes the whole loaded graph, not only the filtered list.
+  lifecycle, and ID/title search. A proposition must match all active filters.
+  Each “Hidden by” count uses the whole loaded graph independently. Counts can
+  overlap, so their sum can exceed the total number hidden. The model summary
+  also describes the whole loaded graph, not only the filtered list.
+  Selected facets remain active after Refresh or a state change, even when their
+  values are absent from the new graph. An empty filtered result does not mean
+  the model is empty. Clear all filters resets search and facets; Clear search
+  resets only search.
 - Select a proposition for literal definition text, relationships, a neighborhood
   diagram, and outgoing freshness. Select endpoints to navigate; Back reads the
   previous ID. Hidden or absent list membership does not prevent a detail read.
 - Inspect structural and freshness findings in separate streams. Category filters
-  do not change model reads. CLI statuses are information, not approval judgments.
+  persist across Refresh and state changes, even when the selected category is
+  absent from the new read. They are independent of proposition search and
+  facets and do not change model reads. Use Show all findings in each stream to
+  reset its category filter; Clear all filters does not reset these categories.
+  CLI statuses are information, not approval judgments.
 - Open retained history and select Load, then a revision to read its literal text.
   Commit disclosures show complete occurrence provenance.
 - Select Inspect evidence on a reviewable link. The viewer reads working status,

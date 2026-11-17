@@ -3537,3 +3537,8 @@
 ## Documentation review — 2026-11-17
 
 - Added 2 steps to be addressed.
+
+## Documentation follow-up 1 — 2026-11-17
+
+- Addressed 1 review step: documented overlapping filter counts, retained facet/category selections, and separate reset controls; aligned the Ramora usage link. Design and plan are unchanged.
+- Verification: checked guidance against presentation, rendering, and app state; 9 presentation tests passed. Relative file links and Explore anchor resolve; diff check passed. No code or model definition changed.

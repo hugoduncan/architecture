@@ -14,7 +14,7 @@ opens board data in a browser without a local service.
 Use the [viewer usage guide](../viewer/README.md) for:
 
 - [Startup and shutdown](../viewer/README.md#start-and-stop).
-- [Exploration and manual refresh](../viewer/README.md#explore).
+- [Exploration, filter counts and resets, and manual refresh](../viewer/README.md#explore).
 - [Errors and retry](../viewer/README.md#errors-and-retry).
 - [Read boundaries and limits](../viewer/README.md#read-boundary-and-limits).
 - [Test commands, evidence, and verification limits](../viewer/README.md#verification-evidence).

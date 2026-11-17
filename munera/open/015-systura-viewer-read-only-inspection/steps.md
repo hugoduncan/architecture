@@ -328,7 +328,7 @@ dated evidence in implementation.md, and a commit. All nine implementation slice
 
 ## Documentation review follow-ups — 2026-11-17
 
-- [ ] Explain filter counts and retained filter state in `viewer/README.md`.
+- [x] Explain filter counts and retained filter state in `viewer/README.md`.
   The Explore section says filters combine, but does not explain that each
   “Hidden by” count uses the whole graph independently, so counts can overlap
   and their sum can exceed the total hidden count. It also omits that selected
