@@ -323,3 +323,31 @@
     `--root` sentence (still task-014 behavior, `canonical_root`), the "focus
     loads first" sentence (the change table gives the order), and two "checked
     on 2026-11-17" notes (facts recorded above in this file).
+
+## Guidance for the sixth-round design steps
+
+- Principles: the earlier guidance still applies (no scope, CLI, or read changes;
+  one source observation for each value; no verdict). Do not reopen the 23
+  resolved steps. The browser owns filters as disposable state (design.md
+  "Ownership and invariants").
+- Category-filter step:
+  - Model the rule on the facet-filter rule ("Facet filters and counts" in
+    `design/exploration-and-findings.md`). Edit "Summaries and filters" there.
+  - A successful `validate` has only severity `incomplete`, so the severity count
+    list can become empty. Freshness counts are a fixed set of four and can show 0.
+  - Authority: VIEW-R12
+    (`systura/systura-viewer/requirements/VIEW-R12-make-loading-and-failure-states-explicit.md`):
+    "valid empty" and "no filter matches" need distinct explanations.
+  - Add the case to acceptance item 4 (`design/acceptance/exploration-and-findings.md`).
+  - Word budget (ramora measure): `exploration-and-findings.md` 997. Trim an
+    equal amount, or split the file by the ramora rule.
+- Selected-state step:
+  - Edit "Representation selection" in `design/semantic-presentation.md` (710
+    words, room to add) and item 7 in `design/acceptance/evidence-and-presentation.md`.
+  - The state of each region's read is already listed in read-boundary
+    "Refresh regions". Refer to that table; do not restate it.
+  - Identity fields are defined only for Proposition and Relationship. Occurrence
+    and Finding values (history list, basis, edge facts) still need one named source
+    observation (invariant 2).
+  - "Shows that state" must agree with read-boundary "Contract validation": a
+    failure shows the reported state beside the requested state.
