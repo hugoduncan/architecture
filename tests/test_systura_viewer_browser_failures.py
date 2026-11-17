@@ -86,6 +86,12 @@ class BrowserFailureTests(RepoFixture):
                 self.check_failed_refresh('recovery-required', evidence=True,
                                           retained=retained, basis_only=True)
 
+    def test_basis_missing_conflict_and_explicit_recovery(self):
+        for retained in (False, True):
+            with self.subTest(retained=retained):
+                self.check_failed_refresh('invalid-conflict', evidence=True,
+                                          retained=retained, basis_only=True)
+
     def test_basis_service_failures_and_explicit_recovery(self):
         for error_code in ('unavailable-cli', 'timeout'):
             for retained in (False, True):
@@ -387,7 +393,7 @@ await new Promise(resolve => {
     'basis failure does not change agreement rows');
   const panel = frameState(3, 'failed');
   assert(panel.textContent.includes('EXPECTED_ERROR'), 'basis failure code');
-  const cliFailure = ['writer-busy', 'recovery-required'].includes('EXPECTED_ERROR');
+  const cliFailure = ['writer-busy', 'recovery-required', 'invalid-conflict'].includes('EXPECTED_ERROR');
   assert(panel.textContent.includes('Requested state: retained'), 'basis requested state');
   assert(panel.textContent.includes(cliFailure ? 'Reported state: null' :
     'Reported state: unavailable (service failure).'), 'actual basis failure state: ' + panel.textContent);
@@ -409,7 +415,7 @@ await new Promise(resolve => {
             def do_POST(self):
                 if self.path == '/test-cli/remove':
                     if basis_only and error_code in ('writer-busy', 'recovery-required',
-                                                     'unavailable-cli', 'timeout'):
+                                                     'unavailable-cli', 'timeout', 'invalid-conflict'):
                         basis_failure.set()
                     elif error_code == 'writer-busy':
                         held_lock.enter_context(publish.operation_lock(adapter.root))
@@ -456,6 +462,8 @@ await new Promise(resolve => {
                         held_lock.enter_context(publish.operation_lock(adapter.root))
                     elif error_code == 'recovery-required':
                         journal.write_text('{}')
+                    elif error_code == 'invalid-conflict':
+                        conflict.unlink()
                     else:
                         adapter.cli = failed_cli
                         if error_code == 'timeout':

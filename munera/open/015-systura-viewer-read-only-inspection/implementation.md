@@ -2881,3 +2881,17 @@
 - Next: conditional basis invalid-conflict and incompatible-output reconciliation
   remain open. Design is unchanged; plan and steps record this coverage. No
   production changes, dependencies, components, CLI, or Clojure changes were needed.
+
+
+## Slice 8 — conditional basis invalid-conflict (2026-11-17)
+
+- Added real Chromium/service/CLI checks for a startup conflict file removed at
+  resolve admission, with initial and retained basis results. Status/endpoints and
+  agreement stay ready; failure provenance reports null state. Earlier text stays
+  stale, and only explicit Inspect recovers. Repository/index/HEAD stay unchanged.
+- Verification: basis invalid-conflict passed 1 test (7.590 s); basis service
+  failures and model invalid-conflict passed 2 tests (17.857 s); Node passed
+  69 tests; git diff --check passed. No mocks or production changes were needed.
+- Next: incompatible-output and final failure-coverage reconciliation remain open.
+  Design is unchanged; plan and steps record this coverage. No dependencies,
+  components, CLI behavior, or Clojure changes were needed.
