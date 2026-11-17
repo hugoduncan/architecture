@@ -2693,3 +2693,17 @@
   remain open. The evidence map now records cross-representation coverage; design
   and approach are unchanged. No production changes, dependencies, components,
   CLI behavior, or Clojure changes were needed.
+
+
+## Slice 3 — focused scheduling and state regression (2026-11-17)
+
+- Updated five task-014 HTTP-response ordering tests for explicit state URLs,
+  serial replacement reads, and regional completion/error displays. Initial failures
+  exposed obsolete test assumptions, not a production change.
+- Verification: all ordering modules passed 21 tests (64.175 s); app, observations,
+  and pending-app passed 7 tests (42.523 s); Node passed 69 tests; diff check passed.
+  Real CLI/HTTP/browser reads remain in use without mocks.
+- Slice 3 is complete. Next: slice-5 Inspect reconciliation, slice-7 safety boundary,
+  and slice-8 integrated checks. Task-014 empty/change/keyboard assertion updates
+  remain in slice 9. Design is unchanged; plan and evidence map record the adjusted
+  test procedure. No dependencies, production, components, or Clojure changes.

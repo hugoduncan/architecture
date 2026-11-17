@@ -98,7 +98,9 @@ Use targeted mutations to prove ordering and refresh tests detect missing behavi
 
 Run focused Python modules and Node presentation tests per slice. The combined
 slice-7 results and remaining acceptance-6–7 obligations are mapped in
-[evidence-acceptance.md](evidence-acceptance.md). The map also records cross-representation checks in both selected states.
+[evidence-acceptance.md](evidence-acceptance.md). The map also records cross-representation checks in both selected states and the
+focused slice-3 regression run. Task-014 ordering tests now use explicit state URLs
+and release held responses before waiting for queued replacement reads.
 A passing feature run does not complete the separate safety and cross-representation checks. Finish with
 `python3 -m unittest discover -s tests -p 'test_systura*.py'` and
 `node --test viewer/tests/*.test.mjs`. Record actual versions, commands, results,

@@ -2,7 +2,7 @@
 
 Execute in order under [plan.md](plan.md). Acceptance numbers refer to
 [design/acceptance.md](design/acceptance.md). Each slice ends with focused tests,
-dated evidence in implementation.md, and a commit. Slices 1–2 and 4 are complete; slice 3 is in progress.
+dated evidence in implementation.md, and a commit. Slices 1–4 are complete. Later slices retain the open checks below.
 
 ## Slice 1 — Fixtures and contract evidence
 
@@ -47,7 +47,7 @@ dated evidence in implementation.md, and a commit. Slices 1–2 and 4 are comple
 - [x] Verify catalog-state mismatch through app Refresh: requested HEAD, reported working, and separate stale HEAD results in all connected regions.
 - [x] Connect history/evidence observation parts when added; verify their catalog-state mismatch.
 - [x] Verify list/detail/overview identity, revision, lifecycle, and pending values through app controls in both selected states with unchanged repository inputs, including pending changes.
-- [ ] Run focused queue, presentation, and browser-state tests; record results and commit slice 3.
+- [x] Run focused queue, presentation, and browser-state tests; record results and commit slice 3.
 
 ## Slice 4 — Exploration
 

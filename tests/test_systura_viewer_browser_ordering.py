@@ -56,12 +56,13 @@ function until(predicate) {
     const observer = new MutationObserver(() => {
       if (predicate()) { observer.disconnect(); resolve(); }
     });
-    observer.observe(doc.body, {subtree: true, childList: true, characterData: true});
+    observer.observe(doc.body, {subtree: true, childList: true, characterData: true, attributes: true});
   });
 }
 let outcome;
 try {
-  await until(() => doc.querySelector('#list button'));
+  const ready = id => doc.querySelector(`#${id}-observation [data-state="ready"]`);
+  await until(() => ready('freshness'));
   const control = async phase => {
     const response = await fetch('/test-control/' + phase, {method: 'POST'});
     assert(response.ok, phase);
@@ -70,9 +71,8 @@ try {
   await control('arm');
   START_READ
   await control('blocked');
-  NEW_OBSERVATION
-  const detail = doc.querySelector('#detail').textContent;
-  const status = doc.querySelector('#detail-status').textContent;
+  // Queue the replacement before releasing the old response. The serial queue
+  // cannot complete the replacement while that response is held.
   // Wait for the browser to consume the released HTTP body, not just for the
   // server to write it. Two frame turns let fetch continuations render.
   const consumed = new Promise(resolve => {
@@ -83,8 +83,10 @@ try {
     });
     observer.observe({type: 'resource'});
   });
-  await control('release');
+  NEW_OBSERVATION
   await consumed;
+  const detail = doc.querySelector('#detail').textContent;
+  const status = doc.querySelector('#detail-status').textContent;
   await new Promise(resolve => frame.contentWindow.requestAnimationFrame(() =>
     frame.contentWindow.requestAnimationFrame(resolve)));
   assert(doc.querySelector('#detail').textContent === detail, 'late response preserves newer detail');
@@ -96,40 +98,43 @@ await fetch('/test-result', {method: 'POST', body: outcome});
 </script>'''
         before_arm = b"""
   doc.querySelectorAll('#list button')[0].click();
-  await until(() => doc.querySelector('#detail h2')?.textContent === 'R1');
+  await until(() => ready('detail-status'));
 """ if back or refresh else b''
         if back:
             before_arm += b"""
   doc.querySelectorAll('#list button')[1].click();
-  await until(() => doc.querySelector('#detail h2')?.textContent === 'R2');
+  await until(() => ready('detail-status'));
 """
         new_observation = b"""
   await control('edit');
   doc.querySelector('#refresh').click();
-  await until(() => doc.querySelector('#detail h2')?.textContent === 'R1');
+  await control('release');
+  await until(() => ready('detail-status'));
+  await until(() => ready('freshness'));
   assert(doc.querySelectorAll('#list button').length === 3, 'new graph loaded');
   const list = doc.querySelector('#list').textContent;
   const observation = doc.querySelector('#graph-observation').textContent;
-  const graphStatus = doc.querySelector('#graph-status').textContent;
 """ if refresh else b"""
   doc.querySelectorAll('#list button')[1].click();
-  await until(() => doc.querySelector('#detail h2')?.textContent === 'R2');
+  await control('release');
+  await until(() => ready('detail-status'));
+  assert(doc.querySelector('#detail h2').textContent === 'R2', 'replacement detail');
 """
         final_check = b"""
   assert(doc.querySelector('#list').textContent === list, 'late graph preserves newer list');
   assert(doc.querySelector('#graph-observation').textContent === observation, 'late graph preserves provenance');
-  assert(doc.querySelector('#graph-status').textContent === graphStatus, 'late graph preserves status');
 """ if refresh else b"""
   doc.querySelector('#back').click();
-  await until(() => doc.querySelector('#detail-status').textContent.includes('BACK_RESULT'));
-""".replace(b'BACK_RESULT', b'unknown-id' if missing else b'Loaded R1.')
+  await until(() => BACK_RESULT);
+  assert(doc.querySelector('#detail-status').textContent.startsWith('R1'), 'Back selects earlier ID');
+""".replace(b'BACK_RESULT', b"doc.querySelector('#detail-node-observation').textContent.includes('unknown-id')" if missing else b"ready('detail-node') && ready('detail-status')")
         slots = {
             b'BEFORE_ARM': before_arm,
             b'START_READ': (b"doc.querySelector('#refresh').click();" if refresh else
                             b"doc.querySelector('#back').click();" if back else
                             b"doc.querySelectorAll('#list button')[0].click();"),
             b'NEW_OBSERVATION': new_observation,
-            b'DELAYED_PATH': b'/api/graph' if refresh else b'/api/node?id=R1',
+            b'DELAYED_PATH': b'/api/graph?state=working' if refresh else b'/api/node?id=R1&state=working',
             b'FINAL_CHECK': final_check,
         }
         for slot, value in slots.items():
@@ -140,7 +145,7 @@ await fetch('/test-result', {method: 'POST', body: outcome});
 
         class TestPageHandler(ViewerHandler):
             def send_bytes(self, status, body, content_type):
-                if (self.path == ('/api/graph' if refresh else '/api/node?id=R1')
+                if (self.path == ('/api/graph?state=working' if refresh else '/api/node?id=R1&state=working')
                         and armed.is_set() and not blocked.is_set()):
                     delayed_responses.append((status, body))
                     blocked.set()

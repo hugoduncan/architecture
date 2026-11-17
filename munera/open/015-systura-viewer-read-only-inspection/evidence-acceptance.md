@@ -56,3 +56,16 @@ pending-retirement inputs. The checks also verify separate owning state labels,
 normal representation intents, and no fallback. Repository bytes, index, and HEAD
 remain unchanged during browser reads. Observations passed 1 test (3.490 seconds);
 Node passed 69 tests. Safety and remaining integrated acceptance stay open.
+
+## Scheduling and browser-state regression — 2026-11-17
+
+- `python3 -m unittest discover -s tests -p 'test_systura_viewer*ordering.py'`: 21 tests passed (64.175 seconds). Includes app, driver, evidence, history, and task-014 HTTP-response barriers.
+- Browser app, observations, and pending-app modules: 7 tests passed (42.523 seconds).
+- `node --test viewer/tests/*.test.mjs`: 69 passed, no failures or skips.
+
+The first ordering run failed five task-014 tests. Their barrier URLs omitted the
+selected state, and their waits assumed concurrent browser sends. Updated tests
+queue replacement actions before release, then wait for regional completion.
+They retain real response bodies and repository/HEAD preservation checks. App and
+driver entry-barrier tests separately check obsolete display rejection and send order.
+This completes the focused slice-3 run, not full integrated acceptance.
