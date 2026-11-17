@@ -71,6 +71,14 @@
   display vs stale retention).
   - Acceptance item 12 section names match the headings in
     `integration-boundary.md` (checked).
+- 2026-11-17 fifth architecture review (after the fourth-round steps were
+  resolved): no architectural review feedback.
+  - Checked the failure retention rule against VIEW-R12 and the task-014 rule, the
+    catalog-error record (decisions 5, 7, 8) against VIEW-R4, and the ramora splits
+    of `project-decisions.md` and `acceptance.md` (index plus section directory).
+    Candidate links stay valid (Related to permits any types).
+  - Recording the catalog-error limit under decision 5 was the fourth-round
+    guidance; do not refile it as a traceability misfit.
 
 ## Guidance for addressing the design steps
 
