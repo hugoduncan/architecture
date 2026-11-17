@@ -20,6 +20,8 @@ class BrowserAppTests(RepoFixture):
             self.skipTest('Set CHROMIUM to a current Chromium executable')
         self.repo.commit('model', {'R1': {'revision': 10**99 + 7},
                                    'R2': {'links': [('Depends on', 'R1@' + str(10**99 + 7), 'R1')]}})
+        self.repo.write({'R1': {'revision': 10**99 + 7},
+                         'R2': {'links': [('Depends on', 'R1', 'R1')]}})
         before = tree_state(self.repo.root)
         head = self.repo.git('rev-parse', 'HEAD')
         completed = threading.Event()
@@ -45,13 +47,25 @@ try {
   const findings = () => document.querySelector('#freshness-content');
   const category = label => [...findings().querySelectorAll('fieldset button')]
     .find(button => button.textContent === label);
-  category('pending: 0').click();
+  category('fresh: 0').click();
   assert(findings().textContent.includes('No items match this filter'), 'zero category');
   assert(findings().textContent.includes('Showing 0 of 1; hidden: 1.'), 'filtered counts');
-  assert(category('pending: 0').getAttribute('aria-pressed') === 'true', 'active category');
+  assert(category('fresh: 0').getAttribute('aria-pressed') === 'true', 'active category');
   category('Show all findings').click();
   assert(findings().querySelectorAll('article').length === 1, 'restore full stream');
-  category('fresh: 1').click();
+  category('pending: 1').click();
+  const structural = () => document.querySelector('#structural-content');
+  const severity = label => [...structural().querySelectorAll('fieldset button')]
+    .find(button => button.textContent === label);
+  severity('incomplete: 1').click();
+  assert(structural().querySelectorAll('article').length === 1, 'selected severity');
+  category('fresh: 0').click();
+  assert(structural().querySelectorAll('article').length === 1, 'status leaves severity items');
+  assert(severity('incomplete: 1').getAttribute('aria-pressed') === 'true', 'independent severity');
+  severity('Show all findings').click();
+  assert(category('fresh: 0').getAttribute('aria-pressed') === 'true', 'severity leaves status');
+  severity('incomplete: 1').click();
+  category('pending: 1').click();
   const search = document.querySelector('#search');
   search.value = 'missing proposition';
   search.dispatchEvent(new Event('input'));
@@ -73,11 +87,21 @@ try {
   for (const id of ['graph', 'detail-node', 'detail-status', 'structural', 'freshness']) {
     assert(ready(id) && document.querySelector(`#${id}-observation`).textContent.includes('Read state: head'), id + ' HEAD');
   }
-  assert(category('fresh: 1').getAttribute('aria-pressed') === 'true', 'category survives state change');
+  assert(category('pending: 1').getAttribute('aria-pressed') === 'true', 'category survives state change');
+  assert(structural().textContent.includes('Severity incomplete is not in this read.'), 'absent severity');
+  assert(structural().textContent.includes('Active severity: incomplete'), 'absent filter retained');
+  assert(!severity('incomplete: 0'), 'absent severity has no count');
+  assert(structural().textContent.includes('validate reported no structural diagnostics.'), 'valid empty stream');
+  assert(!structural().textContent.includes('No items match this filter'), 'empty is not no-match');
+  assert(findings().querySelectorAll('article').length === 1, 'independent populated stream');
+  severity('Show all findings').click();
+  assert(structural().textContent.includes('Active severity: All'), 'clear absent severity');
+  assert(category('pending: 1').getAttribute('aria-pressed') === 'true', 'clear leaves status');
+  category('pending: 1').click();
   assert(!document.querySelector('#detail [aria-label="Detail observation"]'), 'one detail observation');
   document.querySelector('#refresh').click();
   await wait(() => ready('freshness'));
-  assert(category('fresh: 1').getAttribute('aria-pressed') === 'true', 'category survives refresh');
+  assert(category('pending: 1').getAttribute('aria-pressed') === 'true', 'category survives refresh');
   await fetch('/test-corrupt-catalog', {method: 'POST'});
   document.querySelector('#refresh').click();
   const failed = id => document.querySelector(`#${id}-observation [data-state="failed"]`);
@@ -95,7 +119,7 @@ try {
   }
   assert(document.querySelector('#detail h2').textContent === 'R1', 'retained same-ID detail');
   assert(document.querySelectorAll('#list button').length === 2, 'retained graph list');
-  assert(category('fresh: 1').getAttribute('aria-pressed') === 'true', 'category survives failure');
+  assert(category('pending: 1').getAttribute('aria-pressed') === 'true', 'category survives failure');
   assert(findings().querySelectorAll('article').length === 1, 'filtered retained findings');
   outcome = 'PASS: app controls';
 } catch (error) { outcome = 'FAIL: ' + error.message; }

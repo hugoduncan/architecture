@@ -1778,3 +1778,18 @@
 - Next: browser coverage for absent structural severity and simultaneous independent
   categories remains open; pure input tests already cover absent severity. Detail
   freshness and evidence controls also remain open. Design and plan are unchanged.
+
+
+## Slice 5 — independent and absent finding categories (2026-11-17)
+
+- Extended real app/Chromium coverage with a working-only unpinned edge. Both
+  stream filters stay independent; HEAD removes the structural severity count
+  but keeps its selected filter and valid empty-result text. Clear restores All
+  without changing the other stream. Exact reads and repository preservation hold.
+- The fixture remains pending even in HEAD status: selecting HEAD changes content,
+  not pending metadata. Initial status-count expectations were corrected to this
+  CLI behavior before verification passed.
+- Verification: browser-app and browser-observations passed 2 tests (6.698 s);
+  Node passed 49 tests; git diff --check passed. No mocks, production changes,
+  dependencies, or Clojure changes. Design and plan remain unchanged.
+- Next: outgoing detail freshness and full-stream failure coverage remain open.
