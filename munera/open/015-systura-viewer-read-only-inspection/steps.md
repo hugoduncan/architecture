@@ -299,3 +299,29 @@ dated evidence in implementation.md, and a commit. All nine implementation slice
   transport integration and the design-required entry-barrier acceptance checks;
   do not replace them with stubs or relax their ordering assertions. Record any
   new component decision under the project rules.
+
+## Test-shaper review follow-ups — 2026-11-17
+
+- [ ] Replace source-text rewriting in the browser failure scenarios with explicit
+  scenario functions and data parameters. In
+  `tests/test_systura_viewer_browser_failures.py`, `check_failed_refresh` combines
+  seven Boolean options and repeatedly uses `page.index`, byte slices, and
+  `replace` to turn the retained-model scenario into initial, detail, history,
+  historical-text, evidence, and basis scenarios. Historical text rewrites the
+  history scenario, and basis rewrites the evidence scenario. A reader cannot
+  inspect the executed scenario locally; an unrelated source-string edit can
+  break its construction or silently omit a replacement. Keep common browser and
+  real-service setup, but give each scenario an explicit entry point and pass
+  error code and retention state as data. Preserve current assertions, real
+  failure mechanisms, and repository-preservation checks; do not add more cases.
+
+- [ ] Make failed browser waits identify the unmet condition. The `until` helper
+  in `tests/test_systura_viewer_browser_failures.py` has no deadline or description.
+  If a required ready/failed state never appears, the JavaScript catch block never
+  reports the failure; Python eventually reports only “Browser did not report a
+  result” after 20 seconds. Add named, bounded waits that reject with the expected
+  region/state and current observation text, and disconnect their observers on
+  success or failure. Keep an outer process watchdog. Check that an intentionally
+  unmet state produces the specific diagnostic instead of only the watchdog
+  message, then restore the scenario and run representative initial, retained,
+  and conditional-basis cases. Do not replace state-based waits with sleeps.

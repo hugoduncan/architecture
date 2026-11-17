@@ -3513,3 +3513,7 @@
 - No new actionable issues found. Verification passed 72 Node tests and 65 focused
   Python tests without skips. Full Python discovery and OS-isolated offline checks
   were not rerun.
+
+## Test-shaper review — 2026-11-17
+
+- Added 2 steps to be addressed.
