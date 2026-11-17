@@ -2678,3 +2678,18 @@
 - Next: reconcile cross-representation coverage and remaining integrated acceptance.
   Design and plan remain unchanged; direct inputs meet their existing semantic
   contract. No new component or project decision was needed.
+
+
+## Slice 3 — cross-representation identity in both states (2026-11-17)
+
+- Extended real Chromium/CLI app checks to compare list, detail, and overview ID,
+  revision, lifecycle, and pending values in both selected states. Normal intents,
+  owning observations, and absence of fallback are checked across five fixtures.
+- Verification: pending-app passed 5 tests (35.364 s); observations passed 1 test
+  (3.490 s); Node passed 69 tests; diff check passed. Repository/index/HEAD
+  preservation remains checked without mocks. An initial assertion treated the
+  boolean pending field as a map; corrected to use pending_states before passing.
+- Next: focused slice-3 browser-state reconciliation and integrated safety checks
+  remain open. The evidence map now records cross-representation coverage; design
+  and approach are unchanged. No production changes, dependencies, components,
+  CLI behavior, or Clojure changes were needed.

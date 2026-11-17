@@ -37,8 +37,8 @@ Runtime versions: Python 3.14.6 and Node v26.12.0. `git diff --check` passed.
 
 Do not mark acceptance 6–7 complete from this run alone. The combined run does not
 establish the absence of write routes or confirmation controls. Slice 8 must verify
-that boundary. Slice 3 still needs reconciliation of overview semantic inputs and
-cross-representation identity checks in both selected states. Basic accessibility,
+that boundary. Overview semantic inputs are covered by the observations module. Cross-representation
+identity checks in both selected states are covered by the pending-app module. Basic accessibility,
 full failure coverage, offline operation, and full regressions remain separate
 checklist obligations.
 
@@ -46,3 +46,13 @@ Successful CLI occurrences always contain exact text. False exact availability h
 direct renderer evidence only. Duplicate edge keys fail catalog validation; a
 successful ambiguous status entry has pure-test evidence only. These limits remain
 as recorded in plan.md.
+
+## Cross-representation check — 2026-11-17
+
+The pending-app module passed 5 tests (35.364 seconds). Each fixture now compares
+list, detail, and neighborhood-center ID, revision, lifecycle, and pending values
+in working and HEAD states. Fixtures include committed, pending-source, and
+pending-retirement inputs. The checks also verify separate owning state labels,
+normal representation intents, and no fallback. Repository bytes, index, and HEAD
+remain unchanged during browser reads. Observations passed 1 test (3.490 seconds);
+Node passed 69 tests. Safety and remaining integrated acceptance stay open.

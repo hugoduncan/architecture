@@ -87,6 +87,32 @@ try {
     [...document.querySelectorAll('#list button')]
       .find(button => button.textContent.startsWith('B:')).click();
     await wait(() => ready('detail-status'));
+    const listRow = [...document.querySelectorAll('#list [data-role="proposition"]')]
+      .find(row => row.querySelector('button').textContent.startsWith('B:'));
+    const detailRow = document.querySelector('#detail article[data-role="proposition"]');
+    const center = document.querySelector('#detail .neighborhood [data-role="proposition"]');
+    const listFields = fields(listRow);
+    const detailFields = fields(detailRow);
+    assert(detailFields.id === 'B' && center.querySelector('text').textContent === 'B',
+      state + ': all representations keep proposition identity');
+    for (const key of ['revision', 'lifecycle', 'pending']) {
+      assert(listFields[key] === detailFields[key], state + ': list/detail ' + key);
+    }
+    const pending = JSON.parse(detailFields.pending);
+    const pendingStates = JSON.parse(detailFields.pending_states);
+    assert(pending === (pendingStates.length > 0), 'pending flag matches named pending states');
+    const labels = [...center.querySelectorAll('text')].map(label => label.textContent);
+    assert(labels.includes('Revision: ' + detailFields.revision)
+      && labels.includes('Lifecycle: ' + detailFields.lifecycle),
+      state + ': overview revision and lifecycle match detail');
+    assert(labels.includes('Pending: ' + (pendingStates.join(', ') || 'Not pending')),
+      state + ': overview pending state matches list and detail');
+    assert(listRow.dataset.intent === 'list-item' && detailRow.dataset.intent === 'detail'
+      && center.dataset.intent === 'overview', 'distinct normal representations');
+    assert(byId('graph-observation').textContent.includes('Read state: ' + state)
+      && byId('detail-node-observation').textContent.includes('Read state: ' + state),
+      'each representation has its owning selected-state observation');
+    assert(!document.querySelector('[data-fallback]'), 'normal representations have no fallback');
     document.querySelector('#detail [data-inspect-location]').click();
     await wait(() => byId('evidence-comparison').querySelector('[data-role="basis-pane"] [data-state="ready"]'));
     const facts = byId('evidence-status-content');
