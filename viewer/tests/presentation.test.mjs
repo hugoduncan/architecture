@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { listItems, detail, observation, modelSummary } from '../presentation.mjs';
+import { listItems, detail, observation, modelSummary, listMembership } from '../presentation.mjs';
 
 const huge = '9'.repeat(100);
 const isolated = { id: 'ISO', title: 'Isolated', lifecycle: 'active', revision: huge };
@@ -90,4 +90,13 @@ test('summary counts the complete graph and counts dual pending in both states',
   assert.deepEqual(modelSummary({nodes: []}), {
     entity: [], type: [], lifecycle: [], pending: {index: 0, working: 0, notPending: 0},
   });
+});
+
+test('membership distinguishes hidden endpoints from absent graph membership', () => {
+  const listed = listItems(facetedGraph, 'alpha');
+  assert.equal(listMembership(facetedGraph, listed, 'A'), '');
+  assert.equal(listMembership(facetedGraph, listed, 'B'), 'Hidden by current filters');
+  assert.equal(listMembership(facetedGraph, listed, 'unknown'), 'Not in loaded graph');
+  assert.equal(listMembership(null, {items: []}, 'A'), 'Not in loaded graph');
+  assert.equal(listMembership(facetedGraph, listItems(facetedGraph), 'B'), '');
 });

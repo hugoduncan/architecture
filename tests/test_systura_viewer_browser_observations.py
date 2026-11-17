@@ -27,7 +27,7 @@ class BrowserObservationTests(RepoFixture):
         page = b'''<!doctype html><div id="part"></div><pre id="result">NOT RUN</pre>
 <script type="module">
 import {readGraph} from '/reads.mjs';
-import {renderRegionObservation, renderList, renderDetail} from '/render.mjs';
+import {renderRegionObservation, renderList, renderDetail, renderMembership} from '/render.mjs';
 import {listItems, detail} from '/presentation.mjs';
 import {emptyRegion, prepareRegion, startRegion, finishRegion, failRegion,
   regionDisplay, skipRegion} from '/regions.mjs';
@@ -121,6 +121,13 @@ try {
     'detail entities do not claim read frames');
   edge.querySelector('button').click();
   assert(JSON.stringify(opened) === '["R1"]', 'outgoing navigation');
+  renderMembership(part, result, listItems(result, 'R2'));
+  assert(edge.textContent.includes('Hidden by current filters'), 'hidden endpoint label');
+  renderMembership(part, {nodes: []}, {items: []});
+  assert(edge.textContent.includes('Not in loaded graph')
+    && !edge.textContent.includes('Hidden by current filters'), 'absent endpoint label');
+  renderMembership(part, result, listItems(result));
+  assert(!edge.querySelector('[data-list-endpoint]').textContent, 'visible endpoint has no label');
   const meaning = edge.textContent;
   const definition = proposition.textContent;
   renderDetail(part, {...selected, stale: true,

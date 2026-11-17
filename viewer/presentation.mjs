@@ -104,3 +104,9 @@ export function prioritize(items, priorityMap = priority) {
   return items.map(item => ({item, priority: priorityMap(item)}))
     .sort((left, right) => rank[left.priority] - rank[right.priority]);
 }
+
+// Membership describes the loaded list only, never relationship validity.
+export function listMembership(graph, listed, id) {
+  if (!graph?.nodes.some(node => node.id === id)) return 'Not in loaded graph';
+  return listed.items.some(node => node.id === id) ? '' : 'Hidden by current filters';
+}

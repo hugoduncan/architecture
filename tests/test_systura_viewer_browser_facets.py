@@ -104,6 +104,19 @@ try {
   assert(count().includes('Showing 2 of 7'), 'HEAD excludes new proposition');
   assert(summary.textContent.includes('Pending index: 2; working: 1; not pending: 5.'),
     'HEAD retains index and working indicators for committed propositions');
+  click('D1');
+  await wait(() => ready('detail-status'));
+  const labels = () => [...document.querySelectorAll('#detail [data-list-endpoint]')];
+  assert(labels().some(label => label.dataset.listEndpoint === 'R1'
+    && label.textContent === 'Hidden by current filters'), 'detail uses current type filter');
+  const definition = document.querySelector('#detail pre').textContent;
+  document.querySelector('#clear-filters').click();
+  assert(labels().every(label => label.textContent === ''), 'clear updates endpoint membership');
+  search.value = 'D1'; search.dispatchEvent(new Event('input'));
+  assert(labels().every(label => label.textContent === 'Hidden by current filters'),
+    'search updates every endpoint label');
+  assert(document.querySelector('#detail pre').textContent === definition,
+    'membership does not change node content');
   outcome = 'PASS: app controls';
 } catch (error) { outcome = 'FAIL: ' + error.message; }
 await fetch('/test-result', {method: 'POST', body: outcome});
@@ -174,6 +187,7 @@ await fetch('/test-result', {method: 'POST', body: outcome});
             '/api/status?all=true&state=working',
             '/api/graph?state=head', '/api/validate?state=head',
             '/api/status?all=true&state=head',
+            '/api/node?id=D1&state=head', '/api/status?id=D1&state=head',
         ], reads)
         self.assertEqual(before, mutation_states[0])
         self.assertNotEqual(before, mutation_states[1])

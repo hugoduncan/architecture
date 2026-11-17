@@ -1,4 +1,4 @@
-import {representation, priority, regionIntents} from './presentation.mjs';
+import {representation, priority, regionIntents, listMembership} from './presentation.mjs';
 
 // DOM boundary: authored values enter textContent only, never markup or URLs.
 function element(document, tag, text) {
@@ -131,6 +131,9 @@ export function renderDetail(container, input, select, {includeObservation = tru
         direction: edge.direction, kind: edge.kind, pin: edge.pinLabel,
         meaning: edge.meaning }),
       button(document, `Open ${edge.endpoint}`, edge.endpoint, select));
+      const membership = element(document, 'p');
+      membership.dataset.listEndpoint = edge.endpoint;
+      row.append(membership);
       section.append(row);
     }
     container.append(section);
@@ -179,4 +182,11 @@ export function renderRegionObservation(container, display) {
       display.content.observation);
   }
   container.append(block);
+}
+
+// Update only list annotations: node fields and navigation retain their observation.
+export function renderMembership(container, graph, listed) {
+  for (const label of container.querySelectorAll('[data-list-endpoint]')) {
+    label.textContent = listMembership(graph, listed, label.dataset.listEndpoint);
+  }
 }

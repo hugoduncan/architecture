@@ -2,7 +2,7 @@
 
 Execute in order under [plan.md](plan.md). Acceptance numbers refer to
 [design/acceptance.md](design/acceptance.md). Each slice ends with focused tests,
-dated evidence in implementation.md, and a commit. Slices 1–2 are complete; slice 3 is next.
+dated evidence in implementation.md, and a commit. Slices 1–2 are complete; slices 3–4 are in progress.
 
 ## Slice 1 — Fixtures and contract evidence
 
@@ -54,7 +54,8 @@ dated evidence in implementation.md, and a commit. Slices 1–2 are complete; sl
 - [x] Add AND-combined facets/search and clear controls; verify overlapping hidden counts and retained absent-value filters after refresh.
 - [x] Add whole-graph summary controls and non-interactive pending counts; verify filter independence, facet application, and not-pending totals in Chromium.
 - [x] Verify dual-pending summary totals through real browser reads (acceptance 2), including filter independence and HEAD pending indicators.
-- [ ] Add relationship membership labels and the node-only neighborhood diagram; verify typed parallel arrows, Refines direction, text alternative, cycles, and one-step navigation.
+- [x] Add relationship membership labels; verify visible, hidden, and absent endpoints, filter updates without node reads, and preserved node content/navigation.
+- [ ] Add the node-only neighborhood diagram; verify typed parallel arrows, Refines direction, text alternative, cycles, and one-step navigation.
 - [ ] Run exploration browser tests in both states, including pending/no-committed-reference cases; record results and commit slice 4.
 
 ## Slice 5 — Findings and detail freshness

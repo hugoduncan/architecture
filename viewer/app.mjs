@@ -1,7 +1,7 @@
 import {ReadDriver} from './driver.mjs';
 import {listItems, modelSummary, detail} from './presentation.mjs';
 import {emptyRegion, regionDisplay} from './regions.mjs';
-import {renderSummary, renderFilters, renderList, renderRegionObservation, renderDetail} from './render.mjs';
+import {renderMembership, renderSummary, renderFilters, renderList, renderRegionObservation, renderDetail} from './render.mjs';
 
 const byId = id => document.getElementById(id);
 const driver = new ReadDriver();
@@ -19,6 +19,13 @@ function showList() {
   const input = listItems(graph, byId('search').value, filters);
   renderFilters(byId('filters'), byId('filter-counts'), input, byId('search').value);
   renderList(byId('list'), input, select);
+  showMembership();
+}
+
+function showMembership() {
+  const graph = region('graph').good?.result;
+  renderMembership(byId('detail'), graph,
+    graph ? listItems(graph, byId('search').value, filters) : {items: []});
 }
 
 function show() {
@@ -41,6 +48,7 @@ function show() {
       renderDetail(byId('detail'), detail(node.result, node.observation.loadedAt), select,
         {includeObservation: false});
     } else byId('detail').replaceChildren();
+    showMembership();
   }
   const absent = graph && selected !== null && !graph.result.nodes.some(node => node.id === selected);
   byId('detail-status').textContent = selected === null ? 'Select a proposition.'

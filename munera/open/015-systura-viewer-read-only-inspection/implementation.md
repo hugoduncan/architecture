@@ -1654,3 +1654,16 @@
   43 tests; git diff --check passed. No mocks, dependencies, production changes,
   or Clojure changes. Design and plan remain unchanged.
 - Next: relationship membership labels and the node-only neighborhood diagram.
+
+
+## Slice 4 — relationship list membership (2026-11-17)
+
+- Detail endpoints now show list-membership annotations from the loaded graph and
+  current filters. Updates change only annotation text, not node fields, provenance,
+  or controls. No graph is treated as no loaded membership, not a structural error.
+- Verification: browser-observations, browser-app, and browser-facets passed 3 tests
+  (11.406 s); expanded browser-facets passed (4.168 s); Node passed 44 tests;
+  git diff --check passed. Real Chromium checks cover all three labels and filter
+  controls; exact request assertions verify that filter changes add no node reads.
+- Next: the node-only neighborhood diagram remains open. Design and plan remain
+  unchanged. No mocks, dependencies, CLI behavior, or Clojure code changed.
