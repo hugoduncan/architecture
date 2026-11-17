@@ -2319,3 +2319,19 @@
   remain open. Design and plan remain unchanged: existing production behavior meets
   this Close case. The new test uses later completed detail reads, not timing waits,
   to establish that the obsolete response has been consumed.
+
+
+## Slice 7 — same-key Inspect during status (2026-11-17)
+
+- Extended the real CLI entry-barrier test with repeated same-key Inspect while
+  status is in flight. Replacement evidence completes and agrees; exact HTTP/CLI
+  order proves older unsent endpoint/basis reads drop and sends stay sequential.
+  Close restores the latest Inspect focus. Repository/index/HEAD stay unchanged.
+- Verification: evidence-ordering, evidence-app, and pending-app passed 4 tests
+  (20.705 s); Node passed 69 tests; git diff --check passed. An initial assertion
+  mistook unavailable-input explanatory text for status fields; corrected to check
+  that no literal fields appear before release. No mocks or production changes.
+- Next: different-key overlap and distinguishable obsolete status results remain
+  open. This same-key fixture cannot distinguish the two successful status values;
+  it proves scheduling, not stale-value rejection. Design and plan remain unchanged.
+  No dependencies, components, CLI behavior, or Clojure changes were needed.

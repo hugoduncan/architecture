@@ -17,6 +17,12 @@ from tests.systura_viewer_barriers import cli_barrier
 
 class EvidenceOrderingTests(RepoFixture):
     def test_close_discards_in_flight_status_and_drops_unsent_evidence(self):
+        self.check_status_overlap('close')
+
+    def test_same_key_inspect_supersedes_in_flight_status(self):
+        self.check_status_overlap('same-key')
+
+    def check_status_overlap(self, action):
         browser = (os.environ.get('CHROMIUM') or shutil.which('chromium')
                    or '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome')
         if not Path(browser).is_file():
@@ -68,6 +74,27 @@ try {
 } catch (error) { outcome = 'FAIL: ' + error.message; }
 await fetch('/result', {method: 'POST', body: outcome});
 </script></body>""")
+        if action == 'same-key':
+            start = page.index("  document.querySelector('#close-evidence').click();")
+            end = page.index("  outcome = 'PASS';", start)
+            page = page[:start] + r"""
+  inspect.click();
+  assert(!document.querySelector('#evidence').hidden, 'same-key Inspect stays open');
+  assert(!document.querySelector('#evidence-status-content pre'),
+    'no status fields before entry release');
+  await fetch('/release', {method: 'POST'});
+  await wait(() => document.querySelector(
+    '#evidence-comparison [data-role="basis-pane"] [data-state="ready"]'));
+  assert(document.querySelector('#evidence-agreement').textContent.includes(
+    'Evidence reads agree on revisions and pin.'), 'replacement evidence agrees');
+  assert(document.querySelector('#evidence-source-content').textContent.includes('R2'),
+    'replacement source completes');
+  assert(document.querySelector('#evidence-comparison').textContent.includes('R1@1'),
+    'replacement retained basis completes');
+  document.querySelector('#close-evidence').click();
+  assert(document.querySelector('#evidence').hidden, 'Close hides replacement evidence');
+  assert(document.activeElement === inspect, 'Close restores latest Inspect focus');
+""" + page[end:]
         page = page.encode()
         initial_reads = [
             '/api/graph?state=working', '/api/validate?state=working',
@@ -78,6 +105,14 @@ await fetch('/result', {method: 'POST', body: outcome});
             '/api/status?id=R2&state=working',
             '/api/node?id=R1&state=working', '/api/status?id=R1&state=working',
         ]
+
+        if action == 'same-key':
+            expected_reads = [
+                '/api/status?id=R2&state=working',
+                '/api/status?id=R2&state=working',
+                '/api/node?id=R2&state=head', '/api/node?id=R1&state=head',
+                '/api/resolve?id=R1&revision=1',
+            ]
 
         class Handler(ViewerHandler):
             def do_GET(self):
@@ -159,7 +194,9 @@ await fetch('/result', {method: 'POST', body: outcome});
             self.assertFalse(worker.is_alive())
         self.assertEqual([], errors)
         self.assertEqual(initial_reads + expected_reads, reads)
-        self.assertEqual(['graph', 'validate', 'status', 'node', 'status',
-                          'status', 'node', 'status'], [args[2] for args in arguments])
+        commands = (['status', 'node', 'status'] if action == 'close' else
+                    ['status', 'status', 'node', 'node', 'resolve'])
+        self.assertEqual(['graph', 'validate', 'status', 'node', 'status'] + commands,
+                         [args[2] for args in arguments])
         self.assertEqual(before, tree_state(self.repo.root))
         self.assertEqual(head, self.repo.git('rev-parse', 'HEAD'))
