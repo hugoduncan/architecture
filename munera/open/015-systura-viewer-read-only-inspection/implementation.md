@@ -3372,3 +3372,20 @@
 - Next: reconcile structural finding controls and remaining acceptance-10 evidence
   before closing accessibility; Systura handoff remains open. Design is unchanged;
   no dependencies, components, CLI behavior, or Clojure changes were needed.
+
+
+## Slice 8 — keyboard structural findings (2026-11-17)
+
+- Added a focused real Chromium/HTTP/CLI scenario for an unpinned Depends on
+  diagnostic. Keyboard severity selection/reset and both endpoints preserve stream
+  provenance; navigation produces new detail observations. Names and visible focus
+  are checked. Repository/index/HEAD checks remain in use without mocks.
+- Initial combined-fixture attempts timed out; isolated the structural scenario
+  with one unpinned edge instead of changing the existing evidence scenario.
+  An initial verification module name was corrected. No production change was needed.
+- Verification: keyboard and browser-observations passed 4 tests (22.689 s);
+  Node passed 69 tests without skips. The final focused run is recorded below.
+- Next: final acceptance-10 reconciliation and Systura handoff remain open. Design
+  is unchanged; no dependencies, components, CLI, or Clojure changes were needed.
+- Final focused structural keyboard test passed (1 test, 2.024 s), including
+  endpoint accessibility-tree names; git diff --check passed.

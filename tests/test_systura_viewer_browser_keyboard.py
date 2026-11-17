@@ -19,13 +19,17 @@ class BrowserKeyboardTests(RepoFixture):
     def test_keyboard_occurrence_choice(self):
         self.run_keyboard(occurrences=True)
 
-    def run_keyboard(self, occurrences=False):
+    def test_keyboard_structural_findings(self):
+        self.run_keyboard(structural=True)
+
+    def run_keyboard(self, occurrences=False, structural=False):
         browser = (os.environ.get('CHROMIUM') or shutil.which('chromium')
                    or '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome')
         if not Path(browser).is_file() or not shutil.which('node'):
             self.skipTest('Current Chromium and Node are required')
         self.repo.commit('keyboard model', {
-            'R1': {'links': [('Depends on', 'R2@1', 'R2')]}, 'R2': {'body': 'First keyboard basis.'}})
+            'R1': {'links': [('Depends on', 'R2' if structural else 'R2@1', 'R2')]},
+            'R2': {'body': 'First keyboard basis.'}})
         if occurrences:
             self.repo.commit('second keyboard basis', {
                 'R1': {'links': [('Depends on', 'R2@1', 'R2')]},
@@ -40,11 +44,13 @@ class BrowserKeyboardTests(RepoFixture):
             try:
                 with tempfile.TemporaryDirectory() as profile:
                     result = subprocess.run([
-                        'node', str(Path(__file__).resolve().parents[1] / ('viewer/tests/keyboard-occurrences.mjs' if occurrences else 'viewer/tests/keyboard.mjs')),
+                        'node', str(Path(__file__).resolve().parents[1] / ('viewer/tests/keyboard-structural.mjs' if structural else 'viewer/tests/keyboard-occurrences.mjs' if occurrences else 'viewer/tests/keyboard.mjs')),
                         browser, profile, f'http://127.0.0.1:{server.server_port}/',
                     ], capture_output=True, text=True, timeout=60)
                     self.assertEqual(0, result.returncode, result.stdout + result.stderr)
-                    if occurrences:
+                    if structural:
+                        self.assertIn('PASS: keyboard structural findings', result.stdout)
+                    elif occurrences:
                         self.assertIn('PASS: keyboard occurrence choice', result.stdout)
                     else:
                         self.assertIn('PASS: keyboard finding endpoint navigation', result.stdout)
