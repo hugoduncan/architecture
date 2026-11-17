@@ -19,3 +19,5 @@ A model of project architecture
 Use @systura.md for all system development work.
 
 Add project-decisions.md and task-decisions.md to each munera task.  Record decisions in a format suitable for later inclusion in a systura model.
+
+The creation of a component, whether design, architectural or software implementation, is a systura recordable decision.  Components should become systura modeled entities.
