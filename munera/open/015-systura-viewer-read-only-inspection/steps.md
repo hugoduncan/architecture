@@ -7,7 +7,7 @@ dated evidence in implementation.md, and a commit. Slice 1 is in progress; later
 ## Slice 1 — Fixtures and contract evidence
 
 - [x] Run the existing Python and Node suites; record baseline results and tool versions.
-- [ ] Add temporary-repository fixtures for staged-only changes, new/retired/isolated nodes, typed parallel edges, cycles, and overlapping facets; verify real graph/node outputs.
+- [x] Add temporary-repository fixtures for staged-only changes, new/retired/isolated nodes, typed parallel edges, cycles, and overlapping facets; verify real graph/node outputs.
 - [ ] Add fixture transitions for all freshness statuses, unavailable history, malformed pins, known conflicts, same-revision occurrences, and large numbers; verify real CLI outputs.
 - [x] Extend the entry barrier to report CLI arguments before the real CLI runs; verify ordered release and cleanup without a production route or option.
 

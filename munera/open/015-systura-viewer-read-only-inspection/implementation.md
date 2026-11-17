@@ -1226,3 +1226,17 @@
 - Next: finish the two slice-1 fixture items before the service boundary changes.
   Design and plan remain unchanged; this pass completes only the baseline and
   barrier part of slice 1.
+
+## Slice 1 — exploration fixtures (2026-11-17)
+
+- Added reusable `exploration_model` and `stage_exploration_changes` in
+  `tests/systura_viewer_fixtures.py`. They cover overlapping facets, isolation,
+  retirement, parallel relationship kinds, a dependency cycle, index-only and
+  dual-pending changes, and a new proposition without a committed reference.
+- Real graph/node tests verify both states and preserve repository bytes, index,
+  and HEAD. HEAD content still reports index/working pending states; do not assume
+  that selecting HEAD clears pending indicators. Literal node reads need `--content`.
+- Verification: `python3 -m unittest tests.test_systura_viewer_fixtures
+  tests.test_systura_viewer_contract` passed 9 tests (2.886 s).
+- Design and plan remain unchanged. Next: the remaining slice-1 freshness/history
+  fixture transitions, before extending the service boundary.
