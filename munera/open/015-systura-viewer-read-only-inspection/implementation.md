@@ -2469,3 +2469,19 @@
 - Next: semantic overrides and remaining integrated acceptance checks stay open.
   Existing production behavior meets this Refresh case. Design and plan remain
   unchanged; no dependencies, components, CLI behavior, or Clojure changes.
+
+
+## Slice 7 — evidence endpoint semantic overrides (2026-11-17)
+
+- Extended real Chromium/CLI renderer coverage for all supported source intents,
+  nested detail defaults, unchanged committed fields and literal text, independent
+  priority, local unsupported-intent diagnostics, and clean normal rerender.
+  Sibling status and target panes stay unchanged. Overrides are direct renderer
+  inputs over real reads; no browser response is replaced.
+- Verification: evidence-attribution passed 1 test (1.887 s); evidence-app and
+  pending-app passed 3 tests (20.105 s); Node passed 69 tests; diff check passed.
+  Repository/index/HEAD preservation remains checked without mocks.
+- Next: occurrence/finding semantic overrides and remaining integrated acceptance
+  remain open. This slice does not complete all acceptance-7 representations.
+  Design and plan remain unchanged; existing production behavior meets these
+  checks. No dependencies, components, CLI, or Clojure changes were needed.

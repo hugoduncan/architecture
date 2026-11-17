@@ -66,6 +66,45 @@ try {
   assert(byId('source').querySelector('pre').textContent === source.content
     && byId('target').querySelector('pre').textContent === target.content, 'literal HEAD content');
   const basis = await readResolve('A', '1');
+  // Direct semantic inputs change presentation, never the real read values.
+  const sourceText = byId('source').textContent;
+  const sourceFields = JSON.stringify(fields(byId('source')));
+  const targetMarkup = byId('target').innerHTML;
+  const factsMarkup = byId('facts').innerHTML;
+  assert(byId('facts').querySelector('[data-role="finding"]').dataset.intent === 'detail',
+    'edge facts override the evidence review default');
+  assert(byId('source').querySelector('article').dataset.intent === 'detail'
+    && byId('target').querySelector('article').dataset.intent === 'detail',
+    'endpoint panes use their nested detail default');
+  assert(!document.querySelector('[data-fallback]'), 'normal evidence has no fallback');
+  for (const intent of ['overview', 'list-item', 'detail', 'review']) {
+    renderEvidenceEndpoint(byId('source'), {...input.source, intent}, 'source', input.sourceNote);
+    assert(byId('source').querySelector('article').dataset.intent === intent,
+      'explicit supported source intent is selected');
+    assert(byId('source').textContent === sourceText
+      && JSON.stringify(fields(byId('source'))) === sourceFields,
+      'source identity, committed fields, literal text, and note stay unchanged');
+    assert(byId('target').innerHTML === targetMarkup && byId('facts').innerHTML === factsMarkup,
+      'nested override does not change sibling parts');
+  }
+  renderEvidenceEndpoint(byId('source'), {...input.source, stale: true}, 'source', input.sourceNote);
+  assert(byId('source').querySelector('article').dataset.priority === 'medium'
+    && byId('source').textContent === sourceText, 'priority changes emphasis without meaning');
+  renderEvidenceEndpoint(byId('source'), {...input.source, intent: 'unsupported'}, 'source', input.sourceNote);
+  assert(byId('source').querySelector('[data-fallback="true"]').dataset.intent === 'list-item',
+    'unsupported source intent uses list item fallback');
+  assert(byId('source').textContent.includes(
+    'Unsupported representation: unsupported for proposition; list item shown.'),
+    'fallback diagnostic is visible');
+  assert(JSON.stringify(fields(byId('source'))) === sourceFields
+    && byId('source').querySelector('pre').textContent === source.content,
+    'fallback preserves exact committed identity and content');
+  assert(byId('target').innerHTML === targetMarkup && byId('facts').innerHTML === factsMarkup,
+    'fallback stays local to its source pane');
+  renderEvidenceEndpoint(byId('source'), input.source, 'source', input.sourceNote);
+  assert(!document.querySelector('[data-fallback]')
+    && byId('source').querySelector('article').dataset.priority === 'low',
+    'normal rerender clears fallback and priority override');
   const frame = document.createElement('iframe');
   frame.title = 'Evidence comparison layout';
   frame.style.width = '1000px';
