@@ -477,3 +477,36 @@
   decisions. Read-boundary is at 998 ramora words: trim an equal amount, or put the
   rule in `design/exploration-and-findings/relationships-and-detail.md` and refer to
   it. Add the case to item 8 if a test must show it.
+- [ ] Define "Inspect evidence" while an evidence region is already open.
+  Link-evidence "Opening and identity" says "One evidence region is open at a
+  time", and the read-boundary row "Inspect evidence" lists reads 1–4 with no
+  other effects. Not stated:
+  (a) Same edge key (for example the user activates “Inspect evidence” again on
+  that edge in detail or findings): whether this is a fresh open that clears the
+  occurrence choice, or a re-read that keeps it by commit list, as link-evidence
+  "Refresh" does. Project decision 2 requires an explicit choice. The two readings
+  give a different basis pane and test (two same-revision occurrences, occurrence
+  2 chosen, then Inspect again).
+  (b) Different edge key: whether the region and the occurrence choice are
+  replaced at once (the earlier results removed, as for Close), or the earlier
+  content stays until the new reads return. Failure retention keeps no result for
+  another edge key, but it covers failed reads only.
+  Recommended: (b) replaces at once, as Close then Inspect; for (a) state the
+  choice and its reason (compare task decision 9 for same-ID selection). Record it
+  in task decisions. Word budget (ramora measure): link-evidence 994, read-boundary
+  998; trim an equal amount, or refer from the change-table row.
+- [ ] Define where Close puts focus when the opening control no longer exists.
+  Link-evidence "Opening and identity" says Close "returns focus to the control
+  that opened it", and that endpoint controls in the region select a proposition in
+  detail while the region stays open. After the user selects the target endpoint,
+  detail shows another proposition, so a “Inspect evidence” control opened from the
+  earlier detail is gone. A Refresh or state change can also re-render the
+  findings list, or remove the edge from it, so a control opened from findings
+  can be gone or replaced. A second Inspect on another edge (step above) also
+  changes which control "opened it". Acceptance item 10 requires keyboard use
+  with visible focus, so the Close target must be testable. State the fallback
+  target (for example the matching “Inspect evidence” control for the same edge
+  key, if one is shown, else the detail heading or the findings region), and
+  whether "the control that opened it" means the latest Inspect. Add the case to
+  item 10 if a test must show it. Task-014 sets focus only for Clear search
+  (`viewer/app.mjs`).

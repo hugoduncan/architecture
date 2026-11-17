@@ -1014,3 +1014,11 @@
   - Checked "Back never gives a same-ID selection": task-014 pushes only a
     different ID, so adjacent Back entries differ and the top differs from the
     current ID (induction over push and pop).
+
+- 2026-11-17 sixteenth ambiguity review added 2 new design steps (Inspect evidence
+  while evidence is open; Close focus when the opening control is gone).
+  - Both follow from the fourteenth/fifteenth-round lifecycle rules: the evidence
+    region outlives the detail and findings that opened it, and the same-key case
+    mirrors task decision 9 (same-ID selection).
+  - Not filed: a different-ID selection removes history and drops its queued
+    reads (the "loads or removes" generation rule covers it); Back is never same-ID.
