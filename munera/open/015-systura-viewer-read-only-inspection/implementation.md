@@ -1793,3 +1793,16 @@
   Node passed 49 tests; git diff --check passed. No mocks, production changes,
   dependencies, or Clojure changes. Design and plan remain unchanged.
 - Next: outgoing detail freshness and full-stream failure coverage remain open.
+
+
+## Slice 5 — detail freshness inputs (2026-11-17)
+
+- Added pure detailFreshness inputs: complete edge-key matching, unchanged status
+  entries, separate exact node pins, disagreement text, and incoming-source guidance.
+  An unavailable observation is distinct from a successful read with no entry.
+- Verification: Node suite passed 53 tests; git diff --check passed. Tests use
+  real pure functions without mocks. No dependencies, CLI, or Clojure changes.
+- Next: render these inputs under the detail status observation, with its own
+  provenance and failure retention. Node relationships must stay visible on status
+  failure. No visible UI change is claimed. Design and plan remain unchanged;
+  steps split the completed inputs from pending browser integration.

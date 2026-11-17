@@ -69,7 +69,8 @@ dated evidence in implementation.md, and a commit. Slices 1–2 and 4 are comple
 - [ ] Complete freshness Inspect evidence controls with slice 7; verify full stream failure diagnostics and retained observations in acceptance 4.
 - [x] Add persistent per-stream category controls with existing priority, counts, and endpoint rendering; verify zero status, search independence, and retention through state changes, Refresh, and failed reads in Chromium.
 - [x] Extend browser category coverage to absent structural severity and independent simultaneous stream filters (pure inputs already tested).
-- [ ] Add outgoing detail freshness matched by edge key; test pin disagreement, failed status with visible node relationships, and incoming-source navigation.
+- [x] Add pure detail freshness inputs matched by the complete edge key; test exact pin disagreement, absent observations/entries, and incoming-source guidance.
+- [ ] Render outgoing detail freshness with separate status provenance; test pin disagreement, failed status with visible node relationships, and incoming-source navigation in Chromium.
 - [ ] Exercise the acceptance-4 fixture transitions, including A–B–C direct-only freshness and catalog failures; record results and commit slice 5.
 
 ## Slice 6 — Retained history

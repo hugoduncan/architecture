@@ -160,3 +160,20 @@ export function freshnessFindings(result, selected = '', priorityMap = priority)
     ['pending', 'unassessed', 'stale', 'fresh'], priorityMap),
     diagnostics: result.diagnostics};
 }
+
+// Node relationships and status entries remain separate observations. The caller
+// owns loading/failure displays and must pass only that region's good result.
+export function detailFreshness(edge, statusResult = null) {
+  if (!edge.reviewable) return {entries: [], source: null,
+    message: 'No freshness stream for this kind.'};
+  if (edge.direction === 'incoming') return {entries: [], source: edge.source,
+    message: `Freshness belongs to source ${edge.source}`};
+  if (!statusResult) return {entries: [], source: null, message: ''};
+  const entries = [...statusResult.dependencies, ...statusResult.addresses]
+    .filter(entry => entry.source === edge.source && entry.kind === edge.kind
+      && entry.target === edge.target)
+    .map(entry => ({entry, nodePin: edge.pin, disagreement: entry.pin !== edge.pin,
+      message: entry.pin !== edge.pin ? 'Reads disagree; refresh.' : ''}));
+  return {entries, source: null,
+    message: entries.length === 0 ? 'No freshness entry in status read.' : ''};
+}
