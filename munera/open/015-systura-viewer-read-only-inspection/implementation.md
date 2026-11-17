@@ -926,9 +926,9 @@
     relationship, evidence endpoint, Back; findings source/target controls too).
     Item 8 asserts the open order.
   - Implementation consequence: replaces task-014 open behavior (module-level
-    `refresh()` reads only `graph`). Open must not call the Refresh path as is,
-    because Refresh also marks history stale; give open its own queue entry list.
-    On open, the findings parts are waiting parts (no block, “Waiting for earlier
+    `refresh()` reads only `graph`). With no selection, no evidence, and no
+    history, the Refresh list gives the same three reads, so open can reuse the
+    task-015 Refresh path. On open, the findings parts are waiting parts (no block, “Waiting for earlier
     reads.”) until their reads start. Detail keeps the task-014 “Select a
     proposition.” text with no block. Task-014 Back is disabled when its history is
     empty, so Back always selects a proposition.
