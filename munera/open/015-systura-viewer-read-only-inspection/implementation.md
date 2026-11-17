@@ -446,3 +446,26 @@
     out of the disclosure; the other provenance fields can stay in it.
   - `data-state` values are still undefined (read state or load frame). The
     resolution does not use the hook; the state label is visible text.
+
+## Guidance for the eighth-round design step
+
+- Principles: the earlier guidance still applies (no scope, CLI, or read changes;
+  one source observation for each value; no verdict). Do not reopen the 26
+  resolved steps. One hook carries one value set. Hooks are styling inputs only:
+  visible text keeps all meaning (VIEW-R11, "not through color alone").
+- Files to edit: `design/semantic-presentation/priority-hooks-and-skill.md`
+  ("Styling hooks"; the skill table says "two frames"), and
+  `design/semantic-presentation/vocabulary-and-regions.md` ("Vocabulary", if a
+  hook name or value set is added). Refer to "Read-state label" in
+  `representation-selection.md`; do not restate it. Add a hook check to item 7
+  (`design/acceptance/evidence-and-presentation.md`) only if the hook carries
+  meaning that tests must see.
+- Authority: the semantic-UI skill (`.psi/skills/semantic-ui/SKILL.md`) lists
+  `loading` and `workflow-step` as frames, so the load state and `inspect` are
+  frames. The read state (`working`/`head`/`retained`) is provenance data, not a
+  frame (eighth architecture review). The vocabulary must not grow
+  (`¬inflate(vocabulary)`).
+- Current code: task-014 `viewer/` (`render.mjs`, `presentation.mjs`,
+  `viewer.css`) sets no `data-*` hooks. No current behavior constrains the choice.
+- Word budget (ramora measure): priority-hooks-and-skill 222,
+  vocabulary-and-regions 182. Both have room.
