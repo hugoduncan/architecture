@@ -180,3 +180,14 @@
   control and the "Inspect evidence" controls stay available while the detail node
   read has failed and shows only stale content. Say what "in both selected states"
   checks for the history and evidence regions, which a state change does not read.
+- [ ] Reconcile "Show no counts or partial list" with stale retention of findings.
+  `exploration-and-findings.md` ("Failed stream read") says that a failed `validate`
+  or `status --all` read shows "no counts or partial list", and acceptance item 4
+  says the structural region shows "no counts". But read-boundary ("Catalog errors"
+  and "Refresh rules"), link-evidence "Refresh", acceptance item 8, and the task-014
+  failure rule keep an earlier good result after a failed read, with a stale label
+  and the failure. After a good load and a failed Refresh, the two rules give
+  different findings displays. State the one rule: the failed read supplies no
+  counts or entries of its own; an earlier good result of that stream stays only
+  with a stale label beside the error, or is removed. Write acceptance item 4 to
+  match, including whether its fixture starts from a good load.

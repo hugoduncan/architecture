@@ -67,6 +67,10 @@
     concerns the traceability of the Systura handoff to VIEW-R4, not wording.
 - 2026-11-17 fourth ambiguity review added 1 new design step (catalog-error test
   sequence for history and evidence).
+- 2026-11-17 fourth inconsistency review added 1 new design step (failed-stream
+  display vs stale retention).
+  - Acceptance item 12 section names match the headings in
+    `integration-boundary.md` (checked).
 
 ## Guidance for addressing the design steps
 
