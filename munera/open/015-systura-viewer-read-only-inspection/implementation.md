@@ -2171,3 +2171,17 @@
   Refresh and catalog failure still need app coverage. Existing checklist items
   retain these verification obligations; wiring alone does not complete them.
   Design and plan remain unchanged. No new component or product decision was needed.
+
+
+## Slice 7 — unpinned app evidence (2026-11-17)
+
+- Extended real Chromium/CLI coverage from a pinned edge to a different unpinned
+  edge. Old basis content clears immediately; both HEAD endpoints load, null pins
+  agree, and no resolve request or basis read frame is created. Exact request order
+  and repository/index/HEAD preservation remain checked without mocks.
+- Verification: evidence-app, evidence-attribution, and observations passed 3 tests
+  (11.671 s); Node passed 69 tests; git diff --check passed. An initial test used
+  a content-only selector for an empty pane; corrected to the pane selector.
+- Next: absent/ambiguous/failed status and overlap coverage remain open. Existing
+  production behavior meets this unpinned case. Design and plan remain unchanged;
+  no dependencies, components, CLI behavior, or Clojure changes were needed.

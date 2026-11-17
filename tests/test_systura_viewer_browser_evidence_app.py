@@ -18,7 +18,8 @@ class BrowserEvidenceAppTests(RepoFixture):
                    or '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome')
         if not Path(browser).is_file():
             self.skipTest('Set CHROMIUM to a current Chromium executable')
-        self.repo.commit('evidence model', {'A': {}, 'B': {'links': [('Depends on', 'A@1', 'A')]}})
+        self.repo.commit('evidence model', {'A': {}, 'B': {'links': [('Depends on', 'A@1', 'A')]},
+                                            'C': {'links': [('Depends on', 'A', 'A')]}})
         before = tree_state(self.repo.root)
         head = self.repo.git('rev-parse', 'HEAD')
         completed = threading.Event()
@@ -62,6 +63,21 @@ try {
   inspect().click();
   await wait(() => byId('evidence-comparison').querySelector('[data-role="retained-basis"] pre'));
   assert(byId('detail-status').textContent === 'A', 'Inspect keeps selected target');
+  // A different, unpinned edge must not inherit the earlier retained basis.
+  [...document.querySelectorAll('#list button')].find(b => b.textContent.startsWith('C:')).click();
+  await wait(() => ready('detail-status'));
+  inspect().click();
+  assert(!byId('evidence-comparison').querySelector('[data-role="retained-basis"] pre'),
+    'different edge removes old basis immediately');
+  await wait(() => byId('evidence-agreement').textContent.includes('Evidence reads agree on revisions and pin.'));
+  assert(byId('evidence-basis-message').textContent === 'No pin. There is no retained basis to compare.',
+    'absent pin explains skipped basis');
+  const unpinnedBasis = byId('evidence-comparison').querySelector('[data-role="basis-pane"]');
+  assert(!unpinnedBasis.querySelector('pre, [data-state]'), 'no invented basis content or read frame');
+  assert(ready('evidence-source') && byId('evidence-source-content').textContent.includes('C'),
+    'committed source still loads');
+  assert(byId('evidence-comparison').querySelector('[data-role="current-pane"] pre'),
+    'committed target still loads');
   outcome = 'PASS: browser evidence';
 } catch (error) { outcome = 'FAIL: ' + error.message; }
 await fetch('/test-result', {method: 'POST', body: outcome});
@@ -114,4 +130,7 @@ await fetch('/test-result', {method: 'POST', body: outcome});
             '/api/node?id=B&state=working', '/api/status?id=B&state=working', *evidence,
             '/api/graph?state=head', '/api/node?id=B&state=head', '/api/status?id=B&state=head',
             '/api/validate?state=head', '/api/status?all=true&state=head',
-            '/api/node?id=A&state=head', '/api/status?id=A&state=head', *evidence], reads)
+            '/api/node?id=A&state=head', '/api/status?id=A&state=head', *evidence,
+            '/api/node?id=C&state=head', '/api/status?id=C&state=head',
+            '/api/status?id=C&state=working', '/api/node?id=C&state=head',
+            '/api/node?id=A&state=head'], reads)

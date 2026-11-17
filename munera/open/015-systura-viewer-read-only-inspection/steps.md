@@ -96,7 +96,8 @@ dated evidence in implementation.md, and a commit. Slices 1–2 and 4 are comple
 
 - [x] Add optional Inspect controls to detail relationship and freshness renderers; verify exact edge identity, incoming direction, location hooks, kind eligibility, and no navigation in Chromium.
 - [x] Connect app Inspect, evidence observations, agreement, comparison panes, occurrence choice, endpoint selection, and Close; verify ordinary fixed-state reads, state exclusion, and replacement-control focus in Chromium.
-- [ ] Extend app evidence coverage to absent/ambiguous/failed status, absent pin, and continued endpoint reads.
+- [x] Verify app evidence for an absent pin: continued HEAD endpoint reads, skipped resolve, no invented basis frame, and removal of another edge's retained basis.
+- [ ] Extend app evidence coverage to absent/ambiguous/failed status and continued endpoint reads.
 - [x] Add pure four-row evidence agreement inputs and result precedence; test null pins, missing edge, unavailable endpoints, pending-pin disagreement, and unchanged-HEAD-independent agreement.
 - [x] Add agreement renderer with four attributed value pairs and per-value provenance; verify real reads and unavailable-input displays in Chromium. App integration remains below.
 - [ ] Connect agreement inputs to evidence observations and rendering; verify real between-read changes and per-value provenance in Chromium.
