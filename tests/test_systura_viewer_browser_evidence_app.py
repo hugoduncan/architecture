@@ -97,6 +97,23 @@ try {
   assert(byId('evidence-source-content').querySelector('pre') &&
     byId('evidence-comparison').querySelector('[data-role="current-pane"] pre'),
     'both committed endpoints remain available without a status entry');
+  // A valid working catalog with an unavailable pin fails status, not HEAD nodes.
+  byId('close-evidence').click();
+  await fetch('/test-unavailable-pin', {method: 'POST'});
+  inspect().click();
+  await wait(() => ready('evidence-source') &&
+    byId('evidence-comparison').querySelector('[data-role="current-pane"] [data-state="ready"]'));
+  assert(byId('evidence-status-observation').querySelector('[data-state="failed"]'),
+    'status failure has its own frame');
+  assert(byId('evidence-status-observation').textContent.includes('revision-unavailable'),
+    'real CLI status error remains visible');
+  assert(byId('evidence-agreement').textContent.includes('Evidence incomplete'),
+    'failed status cannot establish agreement');
+  assert(!byId('evidence-comparison').querySelector('[data-role="basis-pane"] [data-state], [data-role="basis-pane"] pre'),
+    'failed status skips basis without an invented observation');
+  assert(byId('evidence-source-content').querySelector('pre') &&
+    byId('evidence-comparison').querySelector('[data-role="current-pane"] pre'),
+    'both committed endpoints load after status failure');
   outcome = 'PASS: browser evidence';
 } catch (error) { outcome = 'FAIL: ' + error.message; }
 await fetch('/test-result', {method: 'POST', body: outcome});
@@ -108,6 +125,12 @@ await fetch('/test-result', {method: 'POST', body: outcome});
                     preserved.append(tree_state(repo.root) == before)
                     repo.write({'A': {}, 'B': {'links': [('Depends on', 'A@1', 'A')]},
                                 'C': {}})
+                    preserved.append(tree_state(repo.root))
+                    self.send_bytes(200, b'ok', 'text/plain')
+                elif self.path == '/test-unavailable-pin':
+                    preserved.append(tree_state(repo.root) == preserved[1])
+                    repo.write({'A': {}, 'B': {'links': [('Depends on', 'A@1', 'A')]},
+                                'C': {'links': [('Depends on', 'A@999', 'A')]}})
                     preserved.append(tree_state(repo.root))
                     self.send_bytes(200, b'ok', 'text/plain')
                 elif self.path == '/test-result':
@@ -147,7 +170,8 @@ await fetch('/test-result', {method: 'POST', body: outcome});
                 server.shutdown()
                 thread.join()
         self.assertTrue(preserved[0], "Reads changed the repository before the fixture mutation")
-        self.assertEqual(preserved[1], tree_state(self.repo.root))
+        self.assertTrue(preserved[2], "Reads changed the repository between fixture mutations")
+        self.assertEqual(preserved[3], tree_state(self.repo.root))
         self.assertEqual(head, self.repo.git('rev-parse', 'HEAD'))
         evidence = ['/api/status?id=B&state=working', '/api/node?id=B&state=head',
                     '/api/node?id=A&state=head', '/api/resolve?id=A&revision=1']
@@ -158,6 +182,8 @@ await fetch('/test-result', {method: 'POST', body: outcome});
             '/api/validate?state=head', '/api/status?all=true&state=head',
             '/api/node?id=A&state=head', '/api/status?id=A&state=head', *evidence,
             '/api/node?id=C&state=head', '/api/status?id=C&state=head',
+            '/api/status?id=C&state=working', '/api/node?id=C&state=head',
+            '/api/node?id=A&state=head',
             '/api/status?id=C&state=working', '/api/node?id=C&state=head',
             '/api/node?id=A&state=head',
             '/api/status?id=C&state=working', '/api/node?id=C&state=head',

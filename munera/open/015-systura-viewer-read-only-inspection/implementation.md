@@ -2200,3 +2200,17 @@
 - Next: ambiguous/failed status and overlap coverage remain open. Existing
   production behavior meets this absent-entry case. Design and plan remain
   unchanged; the checklist separates completed absence coverage from open cases.
+
+
+## Slice 7 — failed app status read (2026-11-17)
+
+- Extended real Chromium/CLI coverage with a valid working catalog whose pin has
+  no retained revision. Inspect shows revision-unavailable and incomplete agreement,
+  still loads both HEAD endpoints, and skips resolve without a basis observation.
+- Verification: browser-evidence-app passed 1 test (6.354 s); evidence-attribution
+  and observations passed 2 tests (4.807 s); Node passed 69 tests; diff check passed.
+  Exact reads and repository/index preservation are checked around each deliberate
+  mutation; HEAD stays unchanged. No mocks, production changes, or dependencies.
+- Next: ambiguous status and overlapping Inspect coverage remain open. Existing
+  production behavior meets this failure case. Design and plan remain unchanged;
+  no component, CLI behavior, or Clojure code changed.

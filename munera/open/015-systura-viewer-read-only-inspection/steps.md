@@ -98,7 +98,8 @@ dated evidence in implementation.md, and a commit. Slices 1–2 and 4 are comple
 - [x] Connect app Inspect, evidence observations, agreement, comparison panes, occurrence choice, endpoint selection, and Close; verify ordinary fixed-state reads, state exclusion, and replacement-control focus in Chromium.
 - [x] Verify app evidence for an absent pin: continued HEAD endpoint reads, skipped resolve, no invented basis frame, and removal of another edge's retained basis.
 - [x] Verify absent status entry through app Inspect: successful empty status, continued HEAD endpoint reads, incomplete agreement, and skipped basis without an invented observation.
-- [ ] Extend app evidence coverage to ambiguous/failed status and continued endpoint reads.
+- [x] Verify failed working status through app Inspect: real revision-unavailable error, continued HEAD endpoint reads, incomplete agreement, and skipped basis without an invented observation.
+- [ ] Extend app evidence coverage to ambiguous status and continued endpoint reads.
 - [x] Add pure four-row evidence agreement inputs and result precedence; test null pins, missing edge, unavailable endpoints, pending-pin disagreement, and unchanged-HEAD-independent agreement.
 - [x] Add agreement renderer with four attributed value pairs and per-value provenance; verify real reads and unavailable-input displays in Chromium. App integration remains below.
 - [ ] Connect agreement inputs to evidence observations and rendering; verify real between-read changes and per-value provenance in Chromium.
