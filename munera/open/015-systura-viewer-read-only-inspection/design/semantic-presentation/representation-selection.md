@@ -72,8 +72,8 @@ block at its start, whatever the state of its region. The parts are the rows of
 A part has an observation block only when its read has started for the latest
 change that loads the part (see
 [execution and ordering](../read-boundary.md#execution-and-ordering)), or the part
-keeps an earlier result of its read. Otherwise the part has no read whose state it can
-show (VIEW-R4), so it has no block, no state label, and no `data-state`. It shows
+keeps an earlier result of its read. Otherwise the part has no read whose state it
+can show (VIEW-R4): no block, no state label, and no `data-state`. It shows
 only its text that states why no content shows, if any. For example:
 
 - Retained-basis part, when read 4 does not run and no earlier basis for the same
@@ -82,9 +82,9 @@ only its text that states why no content shows, if any. For example:
   this edge.” (see [link evidence](../link-evidence.md#displayed-evidence)).
 - History list, before a Load for the selected proposition: the Load control only.
 - Historical text, before a revision is selected in the history list.
-- A waiting part, that is, a part that the latest change loads, from the change
-  until its read starts or is known not to run: “Waiting for earlier reads.” The
-  earlier reads can belong to earlier changes (see
+- A waiting part, that is, a part whose read for the latest change that loads the
+  part is queued, until it starts or is known not to run: “Waiting for earlier
+  reads.” The earlier reads can belong to other changes (see
   [execution and ordering](../read-boundary.md#execution-and-ordering)).
 
 A waiting part that keeps an earlier result keeps its block. The result shows with
@@ -111,4 +111,4 @@ If the two blocks show different states, for example when one result is stale fr
 an earlier state, each freshness entry also shows the state of its read.
 
 In the edge facts, “working” and “committed” beside each revision are field labels
-of the one status read. They are not read-state labels.
+of the one status read, not read-state labels.

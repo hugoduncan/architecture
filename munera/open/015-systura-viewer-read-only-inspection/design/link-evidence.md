@@ -11,7 +11,8 @@ verdict, or write.
 “Inspect evidence” opens an evidence region for one edge key (source, kind, target).
 It is available for every Depends on and Addresses edge from detail or findings.
 Opening it does not change the selected proposition or Back history. One evidence
-region is open at a time. Close returns focus to the control that opened it.
+region is open at a time. Close ([a change](read-boundary.md#reads-for-each-change))
+returns focus to the control that opened it.
 Endpoint controls in the region select that proposition in detail. The evidence
 region stays open.
 

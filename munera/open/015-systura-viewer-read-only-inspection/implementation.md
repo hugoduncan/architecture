@@ -843,3 +843,25 @@
   read-boundary 1000, representation-selection 996, link-evidence 992, design.md
   896. Trim an equal amount for each addition in the first three, or split by the
   ramora rule.
+
+- 2026-11-17 thirteenth-round design steps resolved (3/3; no `SCOPE_QUESTION:` items).
+  - Ownership: design.md now gives the browser read scheduling (queue, send order,
+    drop rule, region generations). The service has no queue or drop rule.
+    `systura_viewer_process.py` serializes with a plain `threading.Lock`, which is
+    not FIFO. So the design claims no service order; the browser sends one read at
+    a time, and the order comes from that.
+  - Close: new read-boundary row "Close evidence" (reads —). It removes the
+    evidence regions and their results, so the existing generation and drop rules
+    apply: unsent reads 2–4 are dropped, and a late read 1 response is discarded.
+    Reopening is Inspect evidence (no kept stale content). Item 8 asserts it with
+    the entry barrier. Task decision 8 text was not changed (the row only extends
+    its rule).
+  - Waiting part: now "a part whose read for the latest change that loads the part
+    is queued". A dropped read is not queued, so a part removed by a later change
+    is not waiting.
+  - Trims: read-boundary dropped "with every state argument" (catalog errors; the
+    next sentence covers head and retained), "or verdict" (invariant 3), and "keep
+    their results and labels" (state-change row; implied). representation-selection
+    merged two sentences.
+  - Ramora measure: read-boundary 998, representation-selection 994,
+    link-evidence 994, design.md 954.

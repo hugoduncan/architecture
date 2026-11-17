@@ -69,9 +69,14 @@ changes it explicitly.
 
 The CLI owns model interpretation, freshness status, and history. The repository and
 Git are authoritative. The service owns the fixed read allowlist, input validation,
-serialized execution, and startup configuration. The browser owns only disposable
-state: state selection, filters, selection, Back history, open evidence, and
-occurrence choice.
+serialized execution, and startup configuration. Serialized execution runs one read
+at a time, so viewer reads do not contend for the CLI lock. The service has no read
+queue, send order, or drop rule. The browser owns read scheduling: the read queue,
+its send order and drop rule, and the region generation counters (see
+[execution and ordering](design/read-boundary.md#execution-and-ordering) and
+[refresh regions](design/read-boundary.md#refresh-regions)). Apart from this, the
+browser owns only disposable state: state selection, filters, selection, Back
+history, open evidence, and occurrence choice.
 
 1. The viewer reads model data only through the public CLI reads in the
    [read boundary](design/read-boundary.md). It does not parse model files or indexes.

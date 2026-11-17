@@ -66,8 +66,8 @@ requested state. This difference is not `incompatible-output`.
 
 Because the CLI loads the catalogs of both states for every read, a structural
 error in the working tree, for example an uncommitted malformed pin (`ID@x`),
-fails every read in this boundary, with every state argument. Each read returns an
-`invalid-catalog` error envelope with exactly one `error` diagnostic. The envelope reports state
+fails every read in this boundary. Each read returns an `invalid-catalog` error
+envelope with exactly one `error` diagnostic. The envelope reports state
 `working`, also for `--state head` and retained reads.
 
 The viewer keeps each envelope as an error:
@@ -75,7 +75,7 @@ The viewer keeps each envelope as an error:
 - Each region that issues a read shows its own failed read with the CLI error and
   its diagnostics. This includes the history and evidence regions.
 - Each region applies the [failure retention rule](#refresh-rules).
-- The viewer does not combine the failures into one status or verdict.
+- The viewer does not combine the failures into one status.
 
 ## Execution and ordering
 
@@ -113,11 +113,12 @@ discarded. A failed read affects only its region. The regions and their reads ar
 | Change | Reads, in this order | Other effects |
 |---|---|---|
 | Refresh control | graph; detail node, then detail status, when a proposition is selected; evidence reads 1–4, when evidence is open; validate; status --all | History list and historical text become stale, also when their reads have not returned. They are not read again. |
-| State change | graph; detail node, then detail status, when a proposition is selected; validate; status --all | Evidence and history regions keep their results and labels. They are not read again or marked stale. |
+| State change | graph; detail node, then detail status, when a proposition is selected; validate; status --all | Evidence and history regions are not read again or marked stale. |
 | Select a proposition | detail node, then detail status | The earlier proposition's history list and historical text are removed. |
 | Load history | history list | — |
 | Select a historical revision | historical text | — |
 | Inspect evidence | evidence reads 1–4 | — |
+| Close evidence | — | The evidence regions and their results are removed. |
 
 Evidence read 4 runs only as stated in [link evidence](link-evidence.md).
 

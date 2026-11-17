@@ -400,7 +400,7 @@
   different one (flag after the positional, no `--`). Write the detail text as
   `resolve --content -- ID@N`, or as the short form `resolve ID@N` that the
   refresh-regions table uses, with a link to the read table. Word-neutral.
-- [ ] Assign read scheduling to the browser in "Ownership and invariants".
+- [x] Assign read scheduling to the browser in "Ownership and invariants".
   `design.md` ("Ownership and invariants") gives the service "serialized
   execution" and gives the browser "only disposable state" (state selection,
   filters, selection, Back history, open evidence, occurrence choice). Task
@@ -413,7 +413,7 @@
   and the region generations) to the browser's responsibilities. Keep "serialized
   execution" with the service as the CLI-lock guarantee. Edit `design.md` only (896
   ramora words, room to add); refer to read-boundary, do not restate the rule.
-- [ ] Define what Close of the evidence region does to its queued and running reads.
+- [x] Define what Close of the evidence region does to its queued and running reads.
   Link-evidence "Opening and identity" gives the region a Close control, but the
   read-boundary change table ("Reads for each change") does not list Close as a
   change. "Execution and ordering" drops unsent reads only for regions whose
@@ -430,7 +430,7 @@
   the case to item 6 or 8. Task decision 8 is user-confirmed: extend its rule only
   by this case, without changing its choice. Word budget (ramora measure):
   read-boundary 1000 (trim an equal amount for a table row), link-evidence 992.
-- [ ] Align the waiting-part definition with the cross-change read queue.
+- [x] Align the waiting-part definition with the cross-change read queue.
   "Read-state label" (`design/semantic-presentation/representation-selection.md`)
   defines a waiting part as "a part that the latest change loads". The block rule
   in the same section uses "the latest change that loads the part", and

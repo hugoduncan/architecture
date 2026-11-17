@@ -10,7 +10,10 @@ to each item.
    newer state. With evidence closed, the item 6 entry barrier holds the graph read
    of a Refresh, and the user selects another proposition. The CLI reads then run
    in this order: graph, validate, status --all, then node and status for the new
-   proposition. No detail read for the earlier proposition runs. New reads show CLI errors, including `writer-busy`,
+   proposition. No detail read for the earlier proposition runs. While the
+   barrier holds read 1 of a first evidence open, the user closes the evidence
+   region, and the test then releases read 1. Read 1 runs, its response shows
+   nowhere, and evidence reads 2–4 do not run. New reads show CLI errors, including `writer-busy`,
    `recovery-required`, `timeout`, `invalid-conflict`, and `incompatible-output`.
    A missing known-conflict file does not stop startup; reads show
    `invalid-conflict`. A relative known-conflict path resolves against the
