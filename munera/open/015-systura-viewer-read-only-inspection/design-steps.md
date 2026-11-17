@@ -90,3 +90,20 @@
   `systura-viewer` decision that depends on VIEW-D8 and supplies the defaults,
   overrides, precedence, and fallback that VIEW-D8 leaves open. Do not edit VIEW-D8
   silently. Do not change scope.
+- [ ] Define the count rule for overlapping categories in the list and summary.
+  "The number hidden by each active filter and by search" has no rule for a
+  proposition that more than one active filter hides. State whether each count is
+  the number that the filter alone excludes (counts can overlap and their sum can
+  exceed T − V), or a different attribution. Also define the model-summary
+  pending-state counts. The graph gives `pending_states` as a list, so one
+  proposition can have both `index` and `working`. State whether each count is the
+  number of propositions whose list contains that value, and whether a
+  "not pending" count shows. Acceptance item 2 needs exact expected numbers.
+- [ ] Define the commit that acceptance item 6 uses for "Evidence disagrees".
+  "A commit between evidence reads shows 'Evidence disagrees'" is true only when
+  the commit changes a compared value. VIEW-D2 says that a changed HEAD alone does
+  not invalidate agreement, and the agreement check compares values only. State
+  that the commit changes a compared value (for example, a material target revision
+  committed after read 1 and before read 3), and that a commit that changes no
+  compared value gives "Evidence reads agree on revisions and pin." State how the
+  test places the commit between two reads of one evidence load.

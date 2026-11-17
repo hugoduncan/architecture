@@ -29,6 +29,10 @@
   - All task files are under the ramora 1000-word split limit (counted words:
     project-decisions.md 968, exploration-and-findings.md 961).
 
+- 2026-11-17 second ambiguity review added 2 new design steps.
+  - Graph nodes carry `pending` (bool) and `pending_states` (list); checked on
+    the CLI 2026-11-17. The current repository has no pending propositions.
+
 ## Guidance for addressing the design steps
 
 - Principles: resolve each step without changing scope, adding CLI reads, or
