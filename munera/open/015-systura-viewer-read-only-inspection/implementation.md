@@ -1498,3 +1498,20 @@
   driver/UI integration. No visible UI change is claimed. Design and plan remain
   unchanged; steps separate this foundation from DOM integration. No dependencies,
   Clojure code, or CLI behavior changed.
+
+
+## Slice 3 — regional observation DOM (2026-11-17)
+
+- Added `renderRegionObservation` in render.mjs. It consumes `regionDisplay`,
+  puts load state on the observation block only, and keeps state labels outside
+  collapsed provenance. Service failures show no invented reported observation;
+  retained content keeps its own state and metadata. Error text stays literal.
+- Real Chromium tests cover waiting, loading, ready, stale, service/CLI failure,
+  skipped reads, and retained provenance using real graph and failed node reads.
+  This does not yet test a catalog-state mismatch or app controls.
+- Verification: browser-observations passed 1 test; HTTP passed 8 tests;
+  Node suite passed 40 tests; `git diff --check` passed. No mocks, dependencies,
+  Clojure code, or CLI changes. Design and plan remain unchanged.
+- Next: connect this renderer and the driver to app-owned parts. The renderer
+  owns only an observation container, not entity content; callers must put that
+  container at the start of the read-owned part. No visible app change is claimed.

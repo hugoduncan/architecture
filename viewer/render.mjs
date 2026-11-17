@@ -77,3 +77,47 @@ export function renderDetail(container, input, select) {
     container.append(section);
   }
 }
+
+// Render the observation at the start of a read-owned part. Content rendering
+// remains with its entity renderer; this function never combines observations.
+export function renderRegionObservation(container, display) {
+  const document = container.ownerDocument;
+  container.replaceChildren();
+  if (!display.hasBlock) {
+    if (display.message) container.append(element(document, 'p', display.message));
+    return;
+  }
+  const block = element(document, 'section');
+  block.dataset.role = 'observation';
+  block.dataset.state = display.frame;
+  block.setAttribute('aria-label', 'Read observation');
+  if (display.message) block.append(element(document, 'p', display.message));
+  if (display.request) {
+    block.append(element(document, 'p', `Requested state: ${display.request.state}`));
+  }
+  function provenance(label, value) {
+    block.append(element(document, 'p', `${label}: ${value.state}`));
+    const disclosure = element(document, 'details');
+    disclosure.append(element(document, 'summary', 'Observation provenance'));
+    const metadata = element(document, 'div');
+    const {state, ...rest} = value;
+    renderObservation(metadata, rest);
+    disclosure.append(metadata);
+    block.append(disclosure);
+  }
+  if (display.failure) {
+    block.append(element(document, 'p',
+      `${display.failure.code}: ${display.failure.message}`));
+    if (display.failure.observation) {
+      provenance('Reported state', display.failure.observation);
+    } else {
+      block.append(element(document, 'p', 'Reported state: unavailable (service failure).'));
+    }
+  }
+  if (display.content) {
+    if (display.content.label) block.append(element(document, 'p', display.content.label));
+    provenance(display.content.stale ? 'Retained result state' : 'Read state',
+      display.content.observation);
+  }
+  container.append(block);
+}

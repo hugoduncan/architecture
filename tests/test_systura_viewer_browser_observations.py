@@ -1,0 +1,125 @@
+"""Real Chromium fetches through the production HTTP and CLI boundaries."""
+
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import tempfile
+import threading
+
+from scripts.systura_viewer_http import ViewerHandler, ViewerServer
+from scripts.systura_viewer_process import ReadAdapter
+from tests.systura_fixtures import RepoFixture, tree_state
+
+
+class BrowserObservationTests(RepoFixture):
+    def test_regional_observation_dom(self):
+        browser = (os.environ.get('CHROMIUM') or shutil.which('chromium')
+                   or '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome')
+        if not Path(browser).is_file():
+            self.skipTest('Set CHROMIUM to a current Chromium executable')
+        self.repo.commit('model', {'R1': {'revision': 10**99 + 7},
+                                   'R2': {'links': [('Depends on', 'R1@' + str(10**99 + 7), 'R1')]}})
+        before = tree_state(self.repo.root)
+        head = self.repo.git('rev-parse', 'HEAD')
+        completed = threading.Event()
+        outcomes = []
+        page = b'''<!doctype html><div id="part"></div><pre id="result">NOT RUN</pre>
+<script type="module">
+import {readGraph} from '/reads.mjs';
+import {renderRegionObservation} from '/render.mjs';
+import {emptyRegion, prepareRegion, startRegion, finishRegion, failRegion,
+  regionDisplay, skipRegion} from '/regions.mjs';
+const assert = (value, message) => { if (!value) throw Error(message); };
+const part = document.querySelector('#part');
+const show = region => renderRegionObservation(part, regionDisplay(region));
+const text = () => part.textContent;
+const frame = () => part.querySelector('[data-state]')?.dataset.state;
+try {
+  let region = emptyRegion();
+  show(region);
+  assert(!frame() && text() === '', 'idle has no block');
+  region = prepareRegion(region, 'graph', 'working');
+  show(region);
+  assert(!frame() && text() === 'Waiting for earlier reads.', 'waiting has no block');
+  region = startRegion(region, region.generation);
+  show(region);
+  assert(frame() === 'loading' && text().includes('Requested state: working'), 'loading');
+  const result = await readGraph();
+  region = finishRegion(region, region.generation, result, 'first observation');
+  show(region);
+  assert(frame() === 'ready' && text().includes('Read state: working'), 'ready state');
+  assert(text().includes(result.repository) && text().includes(result.head), 'provenance');
+  assert(!part.querySelector('details').open, 'metadata can collapse');
+  assert(!part.querySelector('details').textContent.includes('Read state:'), 'state stays visible');
+  region = prepareRegion(region, 'graph', 'head');
+  show(region);
+  assert(frame() === 'stale' && text().includes('Waiting for earlier reads.')
+    && text().includes('Retained result state: working'), 'waiting retains provenance');
+  region = startRegion(region, region.generation);
+  show(region);
+  assert(frame() === 'loading' && text().includes('Requested state: head')
+    && text().includes('Retained result is stale.'), 'loading precedes stale');
+  region = failRegion(region, region.generation,
+    {code: 'disconnected', message: '<img src=x onerror=alert(1)>'}, 'failure time');
+  show(region);
+  assert(frame() === 'failed' && text().includes('Reported state: unavailable')
+    && text().includes('Retained result state: working'), 'service failure separation');
+  assert(!part.querySelector('img') && text().includes('<img'), 'literal error');
+  // Obtain a real CLI failure and preserve its reported provenance.
+  const {readNode} = await import('/reads.mjs');
+  let failure;
+  try { await readNode('missing', 'head'); } catch (error) { failure = error; }
+  region = startRegion(prepareRegion(region, 'graph', 'head'), region.generation + 1);
+  region = failRegion(region, region.generation, failure, 'second failure');
+  show(region);
+  assert(frame() === 'failed' && text().includes('Requested state: head')
+    && text().includes('Reported state: ' + failure.cliResult.state), 'CLI error provenance');
+  region = prepareRegion(region, 'other', 'retained');
+  region = skipRegion(region, region.generation);
+  show(region);
+  assert(!frame() && text() === '', 'skipped read clears earlier display');
+  document.querySelector('#result').textContent = 'PASS: browser observations';
+} catch (error) { document.querySelector('#result').textContent = 'FAIL: ' + error.message; }
+await fetch('/test-result', {method: 'POST', body: document.querySelector('#result').textContent});
+</script>'''
+
+        class TestPageHandler(ViewerHandler):
+            def do_POST(self):
+                if self.path == '/test-result':
+                    outcomes.append(self.rfile.read(int(self.headers['Content-Length'])).decode())
+                    self.send_bytes(200, b'ok', 'text/plain')
+                    completed.set()
+                else:
+                    super().do_POST()
+
+            def do_GET(self):
+                if self.path == '/test-page':
+                    self.send_bytes(200, page, 'text/html; charset=utf-8')
+                else:
+                    super().do_GET()
+
+        adapter = ReadAdapter(self.repo.root)
+        self.addCleanup(adapter.close)
+        with ViewerServer(adapter) as server:
+            server.RequestHandlerClass = TestPageHandler
+            thread = threading.Thread(target=server.serve_forever)
+            thread.start()
+            try:
+                with tempfile.TemporaryDirectory() as profile:
+                    process = subprocess.Popen([
+                        browser, '--headless', '--no-first-run',
+                        '--disable-background-networking', f'--user-data-dir={profile}',
+                        f'http://127.0.0.1:{server.server_port}/test-page',
+                    ], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                    try:
+                        self.assertTrue(completed.wait(20), 'Browser did not report a result')
+                        self.assertEqual(['PASS: browser observations'], outcomes)
+                    finally:
+                        process.terminate()
+                        process.wait(timeout=10)
+            finally:
+                server.shutdown()
+                thread.join()
+        self.assertEqual(before, tree_state(self.repo.root))
+        self.assertEqual(head, self.repo.git('rev-parse', 'HEAD'))

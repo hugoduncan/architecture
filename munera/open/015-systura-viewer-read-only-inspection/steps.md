@@ -37,7 +37,8 @@ dated evidence in implementation.md, and a commit. Slices 1–2 are complete; sl
 - [x] Add pure representation selection, region defaults, nested overrides, fallback diagnostics, and independent priority mapping; test every supported pair and unchanged meaning under priority changes.
 - [ ] Connect representation selection and priority to entity renderers, visible fallback text, and styling hooks.
 - [x] Add pure regional display inputs; test waiting without a block, separate requested/reported states, stale content provenance, and failure precedence.
-- [ ] Render visible observation state and load hooks; test waiting/no-read blocks, failure precedence, stale retained content, and requested/reported state labels.
+- [x] Add regional observation DOM rendering; verify waiting/no-read blocks, load hooks, failure precedence, retained provenance, and requested/reported state labels in real Chromium.
+- [ ] Connect regional observation rendering to app parts; verify state labels through control-driven reads, including catalog-state mismatch.
 - [ ] Run focused queue, presentation, and browser-state tests; record results and commit slice 3.
 
 ## Slice 4 — Exploration
