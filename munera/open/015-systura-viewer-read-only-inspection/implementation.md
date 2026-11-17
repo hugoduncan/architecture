@@ -1208,3 +1208,21 @@
 - If a later review adds a design step: the plan follows the design and must not
   restate it. Keep plan.md for approach, decisions, and risks only; it changes
   only when the approach changes. Do not edit steps.md for a design-only fix.
+
+## Slice 1 — baseline and entry barrier (2026-11-17)
+
+- Baseline: `python3 -m unittest discover -s tests -p 'test_systura*.py'`
+  passed 335 tests (363.842 s); `node --test viewer/tests/*.test.mjs`
+  passed 11 tests. Versions: Python 3.14.6, Node v26.12.0, Git 2.56.0.
+- `cli_barrier(..., report_arguments=True)` preserves the PID first line and
+  adds a JSON argv second line before release. Existing callers keep the PID-only
+  protocol. No production route or option changed.
+- A real graph/node release test exposed a latent harness fault: `runpy.run_path`
+  did not put the CLI scripts directory on `sys.path`. The barrier now adds that
+  directory before executing the bundled CLI. Tests verify exact canonical-root
+  arguments, release, successful CLI output, child reaping, and unchanged repository.
+- Focused verification: `python3 -m unittest tests.test_systura_viewer_process`
+  passed 14 tests (7.814 s), including timeout and shutdown cleanup.
+- Next: finish the two slice-1 fixture items before the service boundary changes.
+  Design and plan remain unchanged; this pass completes only the baseline and
+  barrier part of slice 1.

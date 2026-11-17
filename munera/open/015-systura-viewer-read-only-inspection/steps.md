@@ -2,14 +2,14 @@
 
 Execute in order under [plan.md](plan.md). Acceptance numbers refer to
 [design/acceptance.md](design/acceptance.md). Each slice ends with focused tests,
-dated evidence in implementation.md, and a commit. No implementation is complete yet.
+dated evidence in implementation.md, and a commit. Slice 1 is in progress; later slices have not started.
 
 ## Slice 1 — Fixtures and contract evidence
 
-- [ ] Run the existing Python and Node suites; record baseline results and tool versions.
+- [x] Run the existing Python and Node suites; record baseline results and tool versions.
 - [ ] Add temporary-repository fixtures for staged-only changes, new/retired/isolated nodes, typed parallel edges, cycles, and overlapping facets; verify real graph/node outputs.
 - [ ] Add fixture transitions for all freshness statuses, unavailable history, malformed pins, known conflicts, same-revision occurrences, and large numbers; verify real CLI outputs.
-- [ ] Extend the entry barrier to report CLI arguments before the real CLI runs; verify ordered release and cleanup without a production route or option.
+- [x] Extend the entry barrier to report CLI arguments before the real CLI runs; verify ordered release and cleanup without a production route or option.
 
 ## Slice 2 — Service read boundary
 

@@ -133,6 +133,36 @@ class AdapterTests(RepoFixture):
                     os.kill(second_pid, 0)
         self.assertEqual(before, tree_state(self.repo.root))
 
+    def test_argument_barrier_releases_real_reads_in_order(self):
+        before = tree_state(self.repo.root)
+        with tempfile.TemporaryDirectory() as directory, socket.socket() as listener:
+            listener.bind(('127.0.0.1', 0))
+            listener.listen()
+            listener.settimeout(5)
+            self.adapter.cli = Path(directory) / 'arguments.py'
+            cli_barrier(self.adapter.cli, listener, report_arguments=True)
+            with ThreadPoolExecutor(max_workers=1) as executor:
+                for operation, ident in [('graph', None), ('node', 'R1')]:
+                    with self.subTest(operation=operation):
+                        result = executor.submit(self.adapter.read, operation, ident)
+                        connection, _ = listener.accept()
+                        with connection, connection.makefile('rb') as stream:
+                            pid = int(stream.readline())
+                            arguments = json.loads(stream.readline())
+                            expected = ['--root', str(self.repo.root.resolve()), operation,
+                                        '--state', 'working']
+                            if ident:
+                                expected += ['--content', '--', ident]
+                            self.assertEqual(expected, arguments)
+                            self.assertFalse(result.done())
+                            connection.sendall(b'x')
+                            payload = result.result(timeout=5)
+                            self.assertEqual('systura/1', payload['format'])
+                            self.assertEqual('working', payload['state'])
+                        with self.assertRaises(ProcessLookupError):
+                            os.kill(pid, 0)
+        self.assertEqual(before, tree_state(self.repo.root))
+
     def test_adapter_timeout_reaps_active_child(self):
         cli = self.adapter.cli
         with tempfile.TemporaryDirectory() as directory, socket.socket() as listener:

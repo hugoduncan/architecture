@@ -6,13 +6,16 @@ import os
 from tests.systura_fixtures import REVIEW
 
 
-def cli_barrier(path, listener):
-    """Pause before the real CLI, reporting its process identity over a socket."""
+def cli_barrier(path, listener, *, report_arguments=False):
+    """Pause before the real CLI; optionally send argv as a second JSON line."""
     Path(path).write_text(
-        'import os, socket, runpy\n'
+        'import json, os, socket, runpy, sys\n'
         f'with socket.create_connection({listener.getsockname()!r}) as connection:\n'
         '    connection.sendall((str(os.getpid()) + "\\n").encode())\n'
-        '    assert connection.recv(1) == b"x"\n'
+        + ('    connection.sendall((json.dumps(sys.argv[1:]) + "\\n").encode())\n'
+           if report_arguments else '')
+        + '    assert connection.recv(1) == b"x"\n'
+        f'sys.path.insert(0, {str(REVIEW.parent)!r})\n'
         f'runpy.run_path({str(REVIEW)!r}, run_name="__main__")\n')
 
 
