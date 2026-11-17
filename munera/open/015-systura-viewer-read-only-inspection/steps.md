@@ -155,8 +155,9 @@ dated evidence in implementation.md, and a commit. Slices 1–4 are complete. La
 - [x] Verify initial detail-node and detail-status failures for the six dependency failures: no invented retained content/provenance, unchanged model regions, and explicit Refresh recovery.
 - [x] Verify initial and retained history-list failures for the six dependency failures: actual provenance only, unchanged model regions, stale retained occurrences, and explicit Load recovery.
 - [x] Verify initial and retained historical-text failures for the six dependency failures: actual provenance only, unchanged model/history observations, stale retained text, and explicit revision-selection recovery.
+- [x] Verify initial and retained evidence status/source/target failures for the six dependency failures: actual provenance only, unchanged model observations, stale retained evidence, skipped basis without invented reads, and explicit Inspect recovery.
 - [ ] Verify initial and retained-result failures per region, including catalog-state mismatch, writer-busy, recovery-required, timeout, invalid-conflict, disconnection, and incompatible-output.
-  Model-region retained and initial failures are covered; evidence error-code coverage and incompatible-output reconciliation remain open.
+  Model and history failures and evidence status/source/target dependency failures are covered; failures during the conditional basis read and incompatible-output reconciliation remain open.
 - [ ] Verify hostile historical content, injection rejection, exact large numbers, complete provenance, HTTP policy, and absence of write routes or confirmation controls.
 - [ ] Verify keyboard labels/focus, Close fallback, text states, and narrow layouts for all new controls and panes (acceptance 10).
 - [ ] Verify repository bytes, Git index, and HEAD preservation in ordinary and linked worktrees, allowing only the documented lock.

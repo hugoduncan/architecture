@@ -2807,3 +2807,18 @@
 - Next: evidence error-code coverage and incompatible-output reconciliation remain
   open. Design is unchanged; plan and steps record this coverage. No production,
   dependency, component, CLI behavior, or Clojure changes were needed.
+
+
+## Slice 8 — evidence dependency failures (2026-11-17)
+
+- Added real Chromium/service/CLI checks for initial and retained evidence status,
+  source, and target failures under six dependency failures. Failed status cannot
+  reuse retained agreement inputs. Basis is skipped: earlier text keeps stale
+  provenance, and first inspection invents no basis read. Model observations stay
+  unchanged; dependency restoration requires explicit Inspect to recover.
+- Verification: browser-failures passed 11 tests (148.460 s), including 12 new
+  evidence subcases; Node passed 69 tests; git diff --check passed. Repository,
+  index, and HEAD preservation remain checked without mocks.
+- Next: failures during conditional basis reads and incompatible-output remain
+  open. Design is unchanged; plan and checklist record this coverage limit. No
+  production, dependency, component, CLI behavior, or Clojure changes were needed.

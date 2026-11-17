@@ -61,13 +61,21 @@ class BrowserFailureTests(RepoFixture):
                 with self.subTest(error_code=error_code, retained=retained):
                     self.check_failed_refresh(error_code, historical_text=True, retained=retained)
 
+    def test_evidence_failures_and_explicit_recovery(self):
+        for retained in (False, True):
+            for error_code in ('writer-busy', 'recovery-required', 'invalid-conflict',
+                               'unavailable-cli', 'timeout', 'disconnected'):
+                with self.subTest(error_code=error_code, retained=retained):
+                    self.check_failed_refresh(error_code, evidence=True, retained=retained)
+
     def check_failed_refresh(self, error_code, initial=False, initial_detail=False,
-                             history=False, retained=False, historical_text=False):
+                             history=False, retained=False, historical_text=False, evidence=False):
         browser = (os.environ.get('CHROMIUM') or shutil.which('chromium')
                    or '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome')
         if not Path(browser).is_file():
             self.skipTest('Set CHROMIUM to a current Chromium executable')
-        self.repo.commit('model', {'R1': {}, 'R2': {}})
+        self.repo.commit('model', {'R1': {'links': [('Depends on', 'R2@1', 'R2')]}
+                                 if evidence else {}, 'R2': {}})
         before = tree_state(self.repo.root)
         head = self.repo.git('rev-parse', 'HEAD')
         completed = threading.Event()
@@ -276,6 +284,69 @@ await new Promise(resolve => {
                 b"const load = () => doc.querySelector('#load-history').click();",
                 b"const load = () => doc.querySelector('#history-content button').click();")
             page = page[:start] + scenario + page[end:]
+
+        if evidence:
+            start = page.index(b"  const list = doc.querySelector('#list').textContent;")
+            end = page.index(b"  outcome = 'PASS: browser reads';")
+            page = page[:start] + b"""
+  const modelObservations = regions.map(id => observation(id).textContent);
+  const inspect = () => doc.querySelector('#detail [data-inspect-location]').click();
+  const parts = [
+    [doc.querySelector('#evidence-status-observation'), doc.querySelector('#evidence-status-content')],
+    [doc.querySelector('#evidence-source-observation'), doc.querySelector('#evidence-source-content')],
+    [...doc.querySelector('[data-role="current-pane"]').children].slice(1),
+    [...doc.querySelector('[data-role="basis-pane"]').children].slice(1),
+  ];
+  const frameState = (index, value) => parts[index][0].querySelector(`[data-state="${value}"]`);
+  const retained = RETAINED;
+  let content, provenance;
+  if (retained) {
+    inspect();
+    await until(() => frameState(3, 'ready'));
+    content = parts.map(part => part[1].textContent);
+    provenance = parts.map(part => part[0].querySelector('details').textContent);
+  }
+  await control('remove');
+  inspect();
+  await until(() => frameState(2, 'failed'));
+  const cliFailure = ['writer-busy', 'recovery-required', 'invalid-conflict'].includes('EXPECTED_ERROR');
+  parts.slice(0, 3).forEach((part, index) => {
+    const panel = frameState(index, 'failed');
+    assert(panel && panel.textContent.includes('EXPECTED_ERROR'), 'evidence error ' + index);
+    const disclosures = [...panel.querySelectorAll('details')];
+    assert(disclosures.length === Number(cliFailure) + Number(retained), 'actual provenance ' + index);
+    if (retained) {
+      assert(part[1].textContent === content[index], 'retained evidence content ' + index);
+      assert(panel.textContent.includes('Retained result is stale.'), 'stale evidence ' + index);
+      assert(disclosures.at(-1).textContent === provenance[index], 'retained provenance ' + index);
+    } else {
+      assert(!part[1].querySelector('pre'), 'no invented evidence fields ' + index);
+      assert(!panel.textContent.includes('Retained result'), 'no invented retained result ' + index);
+    }
+    if (!cliFailure) assert(panel.textContent.includes('Reported state: unavailable (service failure).'),
+      'no invented CLI state ' + index);
+  });
+  assert(doc.querySelector('#evidence-agreement').textContent.includes('Evidence incomplete'),
+    'failed status cannot use retained agreement inputs');
+  if (retained) {
+    assert(parts[3][1].textContent === content[3], 'skipped basis retains text');
+    assert(parts[3][0].textContent.includes('Retained result is stale.'), 'skipped basis stale');
+    assert(parts[3][0].querySelector('details').textContent === provenance[3], 'basis provenance unchanged');
+  } else {
+    assert(!parts[3][0].querySelector('[data-state]'), 'skipped basis has no read frame');
+    assert(!parts[3][1].querySelector('pre'), 'no invented basis');
+  }
+  regions.forEach((id, index) => assert(observation(id).textContent === modelObservations[index],
+    id + ' independent observation unchanged'));
+  await control('restore');
+  assert(frameState(2, 'failed'), 'restoration alone does not retry');
+  inspect();
+  await until(() => frameState(3, 'ready'));
+  parts.forEach((part, index) => assert(frameState(index, 'ready'), 'explicit recovery ' + index));
+  assert(doc.querySelector('#evidence-agreement').textContent.includes('Evidence reads agree'),
+    'recovery uses new successful evidence');
+""".replace(b'EXPECTED_ERROR', error_code.encode('ascii')).replace(
+                b'RETAINED', b'true' if retained else b'false') + page[end:]
 
         class TestPageHandler(ViewerHandler):
             def do_POST(self):
