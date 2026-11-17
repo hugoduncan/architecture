@@ -422,3 +422,29 @@ export function renderBasis(container, result, selection, choose) {
     }
   }
 }
+
+// Each comparison value keeps its owning read's provenance. The caller supplies
+// only successful current reads; retained stale results are not agreement inputs.
+export function renderEvidenceAgreement(container, input, observations) {
+  const document = container.ownerDocument;
+  container.replaceChildren();
+  if (!input) return;
+  container.append(element(document, 'h3', input.result), element(document, 'p', input.note));
+  if (input.reason) container.append(element(document, 'p', input.reason));
+  for (const row of input.rows) {
+    const section = element(document, 'section');
+    section.append(element(document, 'h4', row.value), element(document, 'p', row.outcome));
+    for (const [read, value] of [['status', row.statusValue], [row.read, row.nodeValue]]) {
+      const part = element(document, 'section');
+      part.dataset.read = read;
+      part.append(element(document, 'h5', read === 'status'
+        ? 'Working status read' : `${read === 'source' ? 'Source' : 'Target'} HEAD node read`));
+      part.append(element(document, 'p', value === undefined ? 'Value unavailable'
+        : value === null ? 'null (no pin or committed revision)' : String(value)));
+      if (observations[read]) renderObservation(part.appendChild(element(document, 'div')), observations[read]);
+      else part.append(element(document, 'p', 'Read unavailable'));
+      section.append(part);
+    }
+    container.append(section);
+  }
+}

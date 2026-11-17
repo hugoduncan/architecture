@@ -27,9 +27,9 @@ class BrowserObservationTests(RepoFixture):
         outcomes = []
         page = b'''<!doctype html><div id="part"></div><pre id="result">NOT RUN</pre>
 <script type="module">
-import {readGraph} from '/reads.mjs';
-import {renderDetailFreshness, renderFreshnessFindings, renderStructuralFindings, renderRegionObservation, renderList, renderDetail, renderMembership} from '/render.mjs';
-import {freshnessFindings, structuralFindings, listItems, detail} from '/presentation.mjs';
+import {readGraph, readStatus, readNode} from '/reads.mjs';
+import {renderEvidenceAgreement, renderDetailFreshness, renderFreshnessFindings, renderStructuralFindings, renderRegionObservation, renderList, renderDetail, renderMembership} from '/render.mjs';
+import {evidenceAgreement, observation, freshnessFindings, structuralFindings, listItems, detail} from '/presentation.mjs';
 import {emptyRegion, prepareRegion, startRegion, finishRegion, failRegion,
   regionDisplay, skipRegion} from '/regions.mjs';
 const assert = (value, message) => { if (!value) throw Error(message); };
@@ -38,6 +38,39 @@ const show = region => renderRegionObservation(part, regionDisplay(region));
 const text = () => part.textContent;
 const frame = () => part.querySelector('[data-state]')?.dataset.state;
 try {
+  {
+  const edge = {source: 'R2', kind: 'depends-on', target: 'R1'};
+  const status = await readStatus('R2', 'working');
+  const source = await readNode('R2', 'head');
+  const target = await readNode('R1', 'head');
+  const provenance = {status: observation(status, 'status time'),
+    source: observation(source, 'source time'), target: observation(target, 'target time')};
+  const agreement = evidenceAgreement(edge, status, source, target);
+  renderEvidenceAgreement(part, agreement, provenance);
+  assert(text().includes('Evidence reads agree on revisions and pin.'), 'agreement result');
+  assert(text().includes('This does not prove identical text or approval.'), 'no verdict');
+  assert(part.querySelectorAll('[data-read]').length === 8, 'four attributed pairs');
+  for (const value of part.querySelectorAll('[data-read]')) {
+    const read = value.dataset.read;
+    assert(value.textContent.includes(provenance[read].repository)
+      && value.textContent.includes(provenance[read].head)
+      && value.textContent.includes(read + ' time')
+      && value.textContent.includes(read === 'status' ? 'working' : 'head'),
+      'each value has its own read provenance');
+  }
+  assert(text().includes(target.node.revision), 'exact large revision');
+  renderEvidenceAgreement(part, evidenceAgreement(edge, status, null, target),
+    {...provenance, source: null});
+  assert(text().includes('Evidence incomplete') && text().includes('Value unavailable')
+    && text().includes('Read unavailable') && !text().includes('source time'),
+    'unavailable source does not borrow provenance');
+  renderEvidenceAgreement(part, evidenceAgreement(edge, null, source, target),
+    {...provenance, status: null});
+  assert(text().includes('Status read unavailable') && !text().includes('status time'),
+    'unavailable status is separate from endpoint values');
+  renderEvidenceAgreement(part, null, {});
+  assert(text() === '', 'removed agreement clears all values');
+  }
   let region = emptyRegion();
   show(region);
   assert(!frame() && text() === '', 'idle has no block');
@@ -69,7 +102,6 @@ try {
     && text().includes('Retained result state: working'), 'service failure separation');
   assert(!part.querySelector('img') && text().includes('<img'), 'literal error');
   // Obtain a real CLI failure and preserve its reported provenance.
-  const {readNode} = await import('/reads.mjs');
   let failure;
   try { await readNode('missing', 'head'); } catch (error) { failure = error; }
   region = startRegion(prepareRegion(region, 'graph', 'head'), region.generation + 1);
@@ -195,7 +227,7 @@ try {
   renderStructuralFindings(part, null, id => opened.push(id), {failed: true});
   assert(text() === 'Structural findings unavailable' && !part.querySelector('article'),
     'initial failure invents no findings or counts');
-  const {readStatus, readAllStatus} = await import('/reads.mjs');
+  const {readAllStatus} = await import('/reads.mjs');
   const detailStatus = await readStatus('R2', 'working');
   renderDetailFreshness(part, selected, detailStatus, id => opened.push(id));
   assert(text().includes('fresh') && text().includes(detailStatus.dependencies[0].pin),

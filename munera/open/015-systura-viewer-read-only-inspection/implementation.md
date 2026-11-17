@@ -2050,3 +2050,18 @@
 - Next: app evidence integration remains open; these renderer checks do not prove
   selection retention across app reads. Design and plan remain unchanged because
   this is planned slice-7 coverage, not a change to behavior or approach.
+
+
+## Slice 7 — agreement display (2026-11-17)
+
+- Added renderEvidenceAgreement: four value pairs retain their separate read labels
+  and complete observation metadata. Missing values and reads remain explicit;
+  endpoint evidence does not borrow status provenance. The caller must supply only
+  successful current reads, not stale retained inputs.
+- Verification: browser-observations passed 1 real Chromium/CLI test (2.794 s);
+  Node passed 65 tests; git diff --check passed. Repository/index/HEAD preservation
+  remains checked. Initial test variable collisions were fixed before the passing run.
+- Next: app Inspect controls and agreement integration remain open, including real
+  between-read changes and Refresh. This renderer does not establish integrated
+  evidence acceptance. Design and plan remain unchanged. No mocks, dependencies,
+  components, CLI behavior, or Clojure changes were needed.
