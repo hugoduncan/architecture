@@ -25,7 +25,10 @@ class BrowserEvidencePendingAppTests(RepoFixture):
     def test_stale_addresses_shows_appropriateness_question(self):
         self.check_attribution(False, 'Addresses')
 
-    def check_attribution(self, adverse, stale_kind=None):
+    def test_pending_source_pin_disagrees_with_committed_source(self):
+        self.check_attribution(False, changed_pin=True)
+
+    def check_attribution(self, adverse, stale_kind=None, changed_pin=False):
         browser = (os.environ.get('CHROMIUM') or shutil.which('chromium')
                    or '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome')
         if not Path(browser).is_file():
@@ -40,7 +43,12 @@ class BrowserEvidencePendingAppTests(RepoFixture):
                 'Adverse review: source is not valid under this target. '
                 '<strong>Do not approve.</strong>')
         self.repo.commit('committed active endpoints', records)
-        if stale_kind:
+        if changed_pin:
+            records['A'].update(revision=2, body='Revised committed target.')
+            self.repo.commit('advance target before pending pin change', records)
+            records['B']['links'] = [('Depends on', 'A@2', 'A')]
+            self.repo.write(records)
+        elif stale_kind:
             records['A'].update(revision=2, body='Revised committed target.')
             self.repo.commit('advance target without reviewing source', records)
         elif not adverse:
@@ -84,7 +92,22 @@ try {
     const facts = byId('evidence-status-content');
     const source = byId('evidence-source-content');
     const target = byId('evidence-comparison').querySelector('[data-role="current-target"]');
-    if (STALE_KIND) {
+    if (CHANGED_PIN) {
+      assert(fields(facts).status === 'pending', 'uncommitted source pin makes status pending');
+      assert(facts.textContent.includes('source B pending (working status read): true'),
+        'pending pin belongs to working source');
+      assert(source.querySelector('pre').textContent.includes('A@1'),
+        'committed source keeps its old pin');
+      assert(!source.querySelector('pre').textContent.includes('A@2'),
+        'working pin does not replace committed source text');
+      assert(target.querySelector('pre').textContent.includes('Revised committed target.'),
+        'current target is revision 2');
+      const basis = byId('evidence-comparison').querySelector('[data-role="basis-pane"]');
+      assert(basis.textContent.includes('Revised committed target.'),
+        'basis resolves the working status pin');
+      assert(byId('evidence-agreement').textContent.includes('Evidence disagrees'),
+        'pending source pin disagrees with HEAD source pin');
+    } else if (STALE_KIND) {
       assert(fields(facts).status === 'stale', 'target advance makes the edge stale');
       const question = STALE_KIND === 'Addresses'
         ? 'Is this decision appropriate for this requirement revision?'
@@ -125,7 +148,7 @@ try {
     assert(byId('evidence-status-observation').textContent.includes('Read state: working'), 'status provenance');
     assert(byId('evidence-source-observation').textContent.includes('Read state: head'), 'source provenance');
     assert(byId('evidence-comparison').querySelector('[data-role="current-pane"]').textContent.includes('Read state: head'), 'target provenance');
-    assert(byId('evidence-agreement').textContent.includes('Evidence reads agree on revisions and pin.'),
+    if (!CHANGED_PIN) assert(byId('evidence-agreement').textContent.includes('Evidence reads agree on revisions and pin.'),
       'working lifecycle and revision differences do not change committed agreement');
   }
   // All six fixed-state regions stay unchanged through model state selection.
@@ -154,7 +177,7 @@ try {
   outcome = 'PASS: app evidence attribution';
 } catch (error) { outcome = 'FAIL: ' + error.message; }
 await fetch('/test-result', {method: 'POST', body: outcome});
-</script></body>""").replace('ADVERSE', 'true' if adverse else 'false').replace(
+</script></body>""").replace('CHANGED_PIN', 'true' if changed_pin else 'false').replace('ADVERSE', 'true' if adverse else 'false').replace(
             'STALE_KIND', repr(stale_kind) if stale_kind else 'null').encode()
 
         class TestPageHandler(ViewerHandler):

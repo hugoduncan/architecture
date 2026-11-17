@@ -2608,3 +2608,18 @@
 - Next: remaining integrated acceptance and handoff remain open. Design and plan
   remain unchanged; existing production behavior meets these acceptance-6 cases.
   No dependencies, components, CLI behavior, or Clojure changes were needed.
+
+
+## Slice 7 — pending source pin disagreement (2026-11-17)
+
+- Added real Chromium/CLI app coverage in both selector states for an uncommitted
+  source pin change from revision 1 to retained revision 2. Working status is
+  pending; HEAD source keeps its old pin; basis uses the working pin; agreement
+  disagrees. Fixed-state exclusion and repository/index/HEAD preservation still hold.
+- Verification: pending-app, evidence-agreement, and evidence-app passed 9 tests
+  (55.269 s); Node passed 69 tests; git diff --check passed. The initial assertion
+  expected fresh status; corrected to the CLI's pending status for changed endpoints.
+- Next: combined acceptance-6–7 completion and remaining integrated acceptance
+  stay open. Design and plan remain unchanged; existing production behavior meets
+  this pending-pin case. No mocks, dependencies, components, CLI behavior, or
+  Clojure changes were needed.
