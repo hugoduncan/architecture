@@ -510,3 +510,14 @@
   whether "the control that opened it" means the latest Inspect. Add the case to
   item 10 if a test must show it. Task-014 sets focus only for Clear search
   (`viewer/app.mjs`).
+- [ ] Move the dated "Planning review — 2026-11-17" section out of plan.md.
+  plan.md says: "Record dated evidence and unexpected CLI limits in
+  implementation.md". Under the Munera split, plan.md holds approach, decisions,
+  and risks, and implementation.md holds discoveries. All 17 earlier review rounds
+  wrote their outcomes in implementation.md. But plan.md ends with a dated review
+  log. That log claims "No blocking ambiguity or inconsistency found" before the
+  plan-review session ran, and its "30 checked documents" check has no entry in
+  implementation.md. A later reader can take it for a plan-review result. Remove
+  the section from plan.md. If its link check is worth keeping, put one dated line
+  in implementation.md ("Plan reviews"), such as "planner self-check: local links
+  resolve". Do not change the approach, the slices, or the risks.

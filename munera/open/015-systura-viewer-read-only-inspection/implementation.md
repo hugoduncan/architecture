@@ -1143,3 +1143,13 @@
     review.
   - Barrier fact: task-014 `cli_barrier` reports only the PID. Slice 1 must add
     the CLI arguments so that tests can identify read 3 (acceptance item 6).
+- 2026-11-17 first plan inconsistency review added 1 new design step (move the
+  plan.md "Planning review" log out of plan.md).
+  - Not filed: slice 5 says it exercises the acceptance item 4 catalog failures,
+    but the item 4 sequence needs history loaded (slice 6) and evidence open
+    (slice 7). Slice 8 ("retained-result failures per region, including
+    catalog-state mismatch") completes it. Run the full item 4 sequence in slice 8.
+  - Checked: the plan follows the read, region, and change tables, task decisions
+    2 and 4–10, acceptance items 1–12, the handoff rule in project-decisions.md, and
+    the integration-boundary section names. All local links in the 32 task files
+    resolve (checked by script).
