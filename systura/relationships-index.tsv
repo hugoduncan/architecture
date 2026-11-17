@@ -317,6 +317,8 @@ VIEW-D2	addresses	VIEW-R8
 VIEW-D20	addresses	VIEW-R13
 VIEW-D20	addresses	VIEW-R6
 VIEW-D20	related-to	VIEW-D6
+VIEW-D21	addresses	VIEW-R14
+VIEW-D21	related-to	VIEW-D12
 VIEW-D3	addresses	VIEW-R13
 VIEW-D3	related-to	VIEW-D1
 VIEW-D4	addresses	VIEW-R14

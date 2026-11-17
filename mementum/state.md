@@ -43,6 +43,11 @@ links remain unassessed. VIEW-R11 requires basic accessibility only; spoken
 screen-reader checks are not required. Offline operation is verified as: no external
 networking needed, packaged assets, local CLI reads, and repository preservation.
 Browser background requests are not covered. No full viewer conformance is claimed.
+For viewer tasks after task 015,
+[VIEW-D21](../systura/systura-viewer/decisions/VIEW-D21-limit-verification-of-prototype-viewer-tasks-to-a-test-budget.md)
+sets a prototype test budget. Use pure logic tests, contract and HTTP-policy tests,
+and a small browser smoke set. Keep direct evidence for preservation and write
+safety. Do not write one browser test for each acceptance clause.
 
 Review and writes remain deferred. VIEW-D2 selects same repository/worktree and
 edge, unchanged old pin and endpoint revisions, and committed non-pending endpoints

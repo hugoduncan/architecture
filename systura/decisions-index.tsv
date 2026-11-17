@@ -40,6 +40,7 @@ VIEW-D18	systura-viewer	Provide a model summary and a neighborhood diagram as th
 VIEW-D19	systura-viewer	Use one global state selector for model reads	systura/systura-viewer/decisions/VIEW-D19-use-one-global-state-selector-for-model-reads.md
 VIEW-D2	systura-viewer	Check Material Revisions and Pins Before Confirmation	systura/systura-viewer/decisions/VIEW-D2-check-material-revisions-and-pins-before-confirmation.md
 VIEW-D20	systura-viewer	Accept known-conflict files only at startup	systura/systura-viewer/decisions/VIEW-D20-accept-known-conflict-files-only-at-startup.md
+VIEW-D21	systura-viewer	Limit verification of prototype viewer tasks to a test budget	systura/systura-viewer/decisions/VIEW-D21-limit-verification-of-prototype-viewer-tasks-to-a-test-budget.md
 VIEW-D3	systura-viewer	Use a Request Token and Localhost by Default	systura/systura-viewer/decisions/VIEW-D3-use-a-request-token-and-localhost-by-default.md
 VIEW-D4	systura-viewer	Use a Dependency-light Python and Browser Stack	systura/systura-viewer/decisions/VIEW-D4-use-a-dependency-light-python-and-browser-stack.md
 VIEW-D5	systura-viewer	Use Same-origin HTTP and JSON	systura/systura-viewer/decisions/VIEW-D5-use-same-origin-http-and-json.md

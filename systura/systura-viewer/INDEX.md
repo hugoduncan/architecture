@@ -89,6 +89,13 @@ Task 015 adds these decisions. Reviewable links remain unassessed and unpinned.
 - [VIEW-D19 — Use one global state selector for model reads](decisions/VIEW-D19-use-one-global-state-selector-for-model-reads.md)
 - [VIEW-D20 — Accept known-conflict files only at startup](decisions/VIEW-D20-accept-known-conflict-files-only-at-startup.md)
 
+This decision applies to viewer tasks after task 015:
+
+- [VIEW-D21 — Limit verification of prototype viewer tasks to a test budget](decisions/VIEW-D21-limit-verification-of-prototype-viewer-tasks-to-a-test-budget.md)
+  — pure logic tests, contract and HTTP-policy tests, a small browser smoke set,
+  and direct evidence for the obligations that VIEW-R14 does not waive. It does
+  not remove the task-014 and task-015 tests.
+
 ## Product maturity
 
 [VIEW-R14 — Maintain Prototype Maturity](requirements/VIEW-R14-maintain-prototype-maturity.md)
