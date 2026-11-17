@@ -137,3 +137,15 @@
   (task-014 rule: error envelopes stay errors). State the expected display of the
   other regions in that case. Write acceptance item 4 to match. Do not add reads or
   change the CLI.
+- [ ] Align the evidence region statement with the edge facts.
+  In `link-evidence.md`, the region states: "Committed definitions, revisions, and
+  lifecycles are shown. Pending flags come from the working-tree status read." But
+  the edge facts show "the status entry fields, as text". These include the working
+  `source_revision`/`target_revision` and the working `source_lifecycle`/
+  `target_lifecycle`. Displayed evidence also says "The edge facts show the
+  working-state lifecycles of the status entry", and acceptance item 7 requires the
+  working lifecycle in the edge facts. So the region statement is false for the edge
+  facts, and VIEW-R4 requires provenance to be correct. Change the statement so that
+  it limits "committed" to the endpoint and definition displays. Also state that
+  the edge facts show working-state values from the status read. Keep acceptance
+  item 7 aligned.

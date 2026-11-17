@@ -56,6 +56,7 @@
     successful read, `validate` and `status` diagnostics are only
     `incomplete-pin`/`incomplete`. A duplicate edge key fails the catalog
     (`invalid-catalog`), so detail freshness cannot get two entries for one key.
+- 2026-11-17 third inconsistency review added 1 new design step (evidence region statement).
 
 ## Guidance for addressing the design steps
 
