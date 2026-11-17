@@ -2109,3 +2109,17 @@
 - Next: attributed evidence rendering and app Inspect integration remain open.
   Design and plan are unchanged: this fixes an implementation mismatch with the
   existing edge-key contract, not a product decision or new component.
+
+## Slice 7 — attributed evidence renderers (2026-11-17)
+
+- Added separate working-fact and HEAD endpoint renderers. Pending flags stay in
+  the status-owned container; committed fields and literal source/current text stay
+  in endpoint containers. Revision labels distinguish working, committed, and pin
+  values. The caller must supply each container's regional observation.
+- Verification: browser-observations passed 1 real Chromium/CLI test (3.685 s);
+  Node passed 69 tests; git diff --check passed. The initial test had a non-ASCII
+  bytes literal; corrected before the passing run. No mocks or dependencies.
+- Next: connect these renderers to app observations and the basis/current layout;
+  distinct pending/lifecycle transitions still need browser coverage. No app
+  integration is claimed. Design and plan remain unchanged; steps separate the
+  completed renderers from integration. No new components, CLI, or Clojure changes.

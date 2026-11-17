@@ -461,3 +461,51 @@ export function renderEvidenceAgreement(container, input, observations) {
     container.append(section);
   }
 }
+
+// Each container belongs to one read observation. Pending flags stay with the
+// working status facts, never inside a HEAD-owned endpoint container.
+export function renderEvidenceFacts(container, input) {
+  const document = container.ownerDocument;
+  container.replaceChildren();
+  if (!input) return;
+  container.append(element(document, 'p', input.question),
+    element(document, 'p', input.judgmentNote));
+  if (!input.facts) {
+    container.append(element(document, 'p', 'Edge facts and pending flags unavailable: no single status entry for this edge.'));
+    return;
+  }
+  const row = element(document, 'article');
+  semanticEntity(row, 'finding', nestedIntents.edgeFacts, input.facts.entry);
+  row.append(element(document, 'h3', 'Edge facts — working status read'),
+    fields(document, Object.fromEntries(Object.entries(input.facts.entry).map(([key, value]) =>
+      [key.endsWith('_revision')
+        ? `${key} (${key.includes('committed') ? 'committed' : key === 'pinned_revision' ? 'retained pin' : 'working'}; status read)`
+        : key, value]))));
+  for (const role of ['source', 'target']) {
+    const endpoint = input[role];
+    row.append(element(document, 'p', `${role} ${endpoint.id} pending (working status read): ${endpoint.pending.value}`));
+    if (endpoint.message) row.append(element(document, 'p', endpoint.message));
+  }
+  container.append(row);
+}
+
+export function renderEvidenceEndpoint(container, endpoint, role, sourceNote = '') {
+  const document = container.ownerDocument;
+  container.replaceChildren();
+  if (!endpoint) return;
+  const pane = element(document, 'article');
+  semanticEntity(pane, 'proposition', role === 'source'
+    ? nestedIntents.sourcePane : nestedIntents.currentPane, endpoint);
+  pane.dataset.role = role === 'source' ? 'source-definition' : 'current-target';
+  const title = role === 'source' ? 'Source definition' : 'Current committed';
+  pane.append(element(document, 'h3', `${title} — ${endpoint.id}${endpoint.committed ? '@' + endpoint.committed.revision : ''}`),
+    element(document, 'p', `${role === 'source' ? 'Source' : 'Target'} HEAD node read`));
+  if (endpoint.committed) {
+    pane.append(fields(document, {id: endpoint.id,
+      'Committed revision (HEAD node read)': endpoint.committed.revision,
+      'Lifecycle (HEAD node read)': endpoint.committed.lifecycle}),
+    element(document, 'pre', endpoint.committed.content));
+  } else pane.append(element(document, 'p', endpoint.unavailable));
+  if (role === 'source') pane.append(element(document, 'p', sourceNote));
+  container.append(pane);
+}

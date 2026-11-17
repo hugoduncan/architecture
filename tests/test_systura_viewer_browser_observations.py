@@ -28,7 +28,7 @@ class BrowserObservationTests(RepoFixture):
         page = b'''<!doctype html><div id="part"></div><pre id="result">NOT RUN</pre>
 <script type="module">
 import {readGraph, readStatus, readNode} from '/reads.mjs';
-import {renderEvidenceAgreement, renderDetailFreshness, renderFreshnessFindings, renderStructuralFindings, renderRegionObservation, renderList, renderDetail, renderMembership} from '/render.mjs';
+import {renderEvidenceFacts, renderEvidenceEndpoint, renderEvidenceAgreement, renderDetailFreshness, renderFreshnessFindings, renderStructuralFindings, renderRegionObservation, renderList, renderDetail, renderMembership} from '/render.mjs';
 import {evidenceDetails, evidenceAgreement, observation, freshnessFindings, structuralFindings, listItems, detail} from '/presentation.mjs';
 import {emptyRegion, prepareRegion, startRegion, finishRegion, failRegion,
   regionDisplay, skipRegion} from '/regions.mjs';
@@ -50,6 +50,33 @@ try {
   assert(details.question === 'Is the source valid and applicable under this target revision?',
     'CLI edge kind selects the informational review question');
   assert(details.facts.entry.kind === 'depends-on', 'working facts retain canonical kind');
+  renderEvidenceFacts(part, details);
+  assert(text().includes(details.question) && text().includes(details.judgmentNote),
+    'review question is information, not a control');
+  assert(part.querySelector('[data-role="finding"]').dataset.intent === 'detail',
+    'edge facts use nested finding semantics');
+  assert(text().includes('working status read') && text().includes(agreement.entry.target_revision),
+    'status facts retain exact revision and attribution');
+  assert(!part.querySelector('button'), 'no judgment controls');
+  renderEvidenceEndpoint(part, details.source, 'source', details.sourceNote);
+  assert(part.querySelector('pre').textContent === source.content
+    && text().includes(details.sourceNote), 'source is literal with authored-note guidance');
+  assert(part.querySelector('[data-role="source-definition"]').dataset.intent === 'detail',
+    'source pane semantic override');
+  renderEvidenceEndpoint(part, details.target, 'target');
+  assert(part.querySelector('pre').textContent === target.content
+    && text().includes('Current committed \\u2014 R1@' + target.node.revision)
+    && text().includes('Lifecycle (HEAD node read)'), 'target content and identity belong to HEAD');
+  assert(!text().includes('pending'), 'HEAD pane does not borrow working pending flags');
+  const unavailableDetails = evidenceDetails(edge, null, null, null);
+  renderEvidenceFacts(part, unavailableDetails);
+  assert(text().includes('pending flags unavailable') && !part.querySelector('dl'),
+    'absent status does not invent facts');
+  renderEvidenceEndpoint(part, unavailableDetails.target, 'target');
+  assert(text().includes('Committed endpoint unavailable.') && !part.querySelector('pre')
+    && !part.querySelector('dl'), 'absent HEAD clears committed fields and text');
+  renderEvidenceEndpoint(part, null, 'target');
+  assert(text() === '', 'removed endpoint clears all content');
   renderEvidenceAgreement(part, agreement, provenance);
   assert(text().includes('Evidence reads agree on revisions and pin.'), 'agreement result');
   assert(text().includes('This does not prove identical text or approval.'), 'no verdict');

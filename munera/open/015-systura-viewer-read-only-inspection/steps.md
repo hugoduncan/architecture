@@ -101,7 +101,8 @@ dated evidence in implementation.md, and a commit. Slices 1–2 and 4 are comple
 - [ ] Connect agreement inputs to evidence observations and rendering; verify real between-read changes and per-value provenance in Chromium.
 - [x] Add pure evidence detail inputs with separate working facts/pending flags and HEAD endpoint fields, literal source text, and informational review questions; test unavailable and ambiguous inputs without borrowed values.
 - [x] Align evidence review questions with canonical CLI edge kinds; verify real depends-on input and unit coverage for addresses and unsupported kinds.
-- [ ] Render attributed edge facts, endpoint values, review questions, and literal source/basis/current panes; verify distinct pending and lifecycle values across states.
+- [x] Add attributed evidence fact and HEAD endpoint renderers with informational review questions and literal source/current text; verify real reads and unavailable inputs in Chromium.
+- [ ] Connect attributed facts and source/basis/current panes to app observations and comparison layout; verify distinct pending and lifecycle values across states.
 - [x] Add pure basis selection and retention by complete commit list; test changed occurrence sets, unavailable exact content, and no default among multiple occurrences.
 - [x] Add retained-basis occurrence renderer and explicit commit-list controls; verify real same-revision choices, full commits, exact content, and single-occurrence display in Chromium.
 - [x] Verify retained-basis renderer choice retention after reordering, choice reset for changed occurrence sets, and unavailable exact content in Chromium. Explicit display inputs cover unavailable content; no CLI response is replaced.
