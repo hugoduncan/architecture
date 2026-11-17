@@ -32,6 +32,9 @@ class BrowserFailureTests(RepoFixture):
     def test_unfinished_journal_refresh_and_explicit_recovery(self):
         self.check_failed_refresh('recovery-required')
 
+    def test_missing_conflict_input_refresh_and_explicit_recovery(self):
+        self.check_failed_refresh('invalid-conflict')
+
     def check_failed_refresh(self, error_code):
         browser = (os.environ.get('CHROMIUM') or shutil.which('chromium')
                    or '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome')
@@ -63,47 +66,46 @@ function until(predicate) {
 }
 let outcome;
 try {
-  await until(() => doc.querySelector('#list button'));
-  const status = id => doc.querySelector(id).textContent;
+  const regions = ['graph', 'detail-node', 'detail-status', 'structural', 'freshness'];
+  const observation = id => doc.querySelector(`#${id}-observation`);
+  const state = (id, value) => observation(id).querySelector(`[data-state="${value}"]`);
+  await until(() => state('freshness', 'ready'));
   const control = async phase => {
     const response = await fetch('/test-cli/' + phase, {method: 'POST'});
     assert(response.ok, 'CLI configuration change');
   };
   doc.querySelector('#list button').click();
-  await until(() => doc.querySelector('#detail h2'));
-  const list = status('#list');
-  const provenance = status('#graph-observation');
+  await until(() => state('detail-status', 'ready'));
+  const list = doc.querySelector('#list').textContent;
+  const detail = doc.querySelector('#detail').textContent;
+  const provenance = regions.map(id => observation(id).querySelector('details').textContent);
   await control('remove');
   doc.querySelector('#refresh').click();
-  assert(!doc.querySelector('#detail h2'), 'refresh immediately invalidates detail');
-  await until(() => status('#graph-status').includes('EXPECTED_ERROR') &&
-    status('#detail-status').includes('EXPECTED_ERROR'));
-  assert(status('#list') === list, 'failed read retains list, not empty model');
-  assert(status('#graph-observation') === provenance, 'retained provenance');
-  assert(status('#graph-status').includes('Retained list is stale'), 'explicit stale label');
-  assert(status('#graph-status').includes('Retry with Refresh'), 'explicit retry');
-  assert(status('#detail-status').includes('R1'), 'requested identity retained');
-  assert(!doc.querySelector('#detail h2'), 'failed detail has no previous content');
-  const cliFailure = ['writer-busy', 'recovery-required'].includes('EXPECTED_ERROR');
-  for (const selector of ['#graph-failure', '#detail']) {
-    const panel = doc.querySelector(selector);
-    if (cliFailure) {
-      assert(panel.textContent.includes('repository'), 'CLI failure preserves provenance');
-      assert(panel.textContent.includes('Diagnostic scope is unavailable'), 'nullable CLI scope');
-      assert(panel.querySelector('h3')?.textContent === 'Diagnostics' && panel.querySelector('pre'), 'CLI provenance and diagnostics');
-      assert(!panel.textContent.includes('undefined'), 'no invented CLI fields');
-    } else {
-      assert(panel.childElementCount === 0, 'service failure has no observation or diagnostics');
-    }
-  }
+  await until(() => state('freshness', 'failed'));
+  const cliFailure = ['writer-busy', 'recovery-required', 'invalid-conflict'].includes('EXPECTED_ERROR');
+  regions.forEach((id, index) => {
+    const panel = state(id, 'failed');
+    assert(panel, id + ' failed');
+    assert(panel.textContent.includes('EXPECTED_ERROR'), id + ' error code');
+    assert(panel.textContent.includes('Retained result is stale.'), id + ' stale label');
+    assert(panel.textContent.includes('Retained result state: working'), id + ' retained state');
+    const disclosures = [...panel.querySelectorAll('details')];
+    assert(disclosures.at(-1).textContent === provenance[index], id + ' retained provenance');
+    assert(disclosures.length === (cliFailure ? 2 : 1), id + ' no invented failure provenance');
+    if (!cliFailure) assert(panel.textContent.includes('Reported state: unavailable (service failure).'),
+      id + ' service failure label');
+  });
+  assert(doc.querySelector('#list').textContent === list, 'failed read retains list');
+  assert(doc.querySelector('#detail').textContent === detail, 'same identity retains detail');
   await control('restore');
-  assert(status('#graph-status').includes('EXPECTED_ERROR'), 'restoration alone does not retry');
-  assert(!doc.querySelector('#detail h2'), 'restoration alone does not restore detail');
+  regions.forEach(id => assert(state(id, 'failed'), id + ' restoration alone does not retry'));
   doc.querySelector('#refresh').click();
-  await until(() => doc.querySelector('#detail h2')?.textContent === 'R1');
-  assert(status('#graph-status').startsWith('Graph loaded.'), 'successful explicit recovery');
-  assert(!status('#graph-status').includes('stale'), 'new observation is current');
-  assert(status('#list') === list, 'recovered list');
+  await until(() => state('freshness', 'ready'));
+  regions.forEach(id => {
+    assert(state(id, 'ready'), id + ' explicit recovery');
+    assert(!observation(id).textContent.includes('Retained result is stale.'), id + ' current result');
+  });
+  assert(doc.querySelector('#list').textContent === list, 'recovered list');
   outcome = 'PASS: browser reads';
 } catch (error) { outcome = 'FAIL: ' + error.message; }
 await fetch('/test-result', {method: 'POST', body: outcome});
@@ -116,6 +118,8 @@ await fetch('/test-result', {method: 'POST', body: outcome});
                         held_lock.enter_context(publish.operation_lock(adapter.root))
                     elif error_code == 'recovery-required':
                         journal.write_text('{}')
+                    elif error_code == 'invalid-conflict':
+                        conflict.unlink()
                     elif error_code == 'disconnected':
                         disconnected.set()
                     else:
@@ -134,6 +138,8 @@ await fetch('/test-result', {method: 'POST', body: outcome});
                             self.send_bytes(500, b'journal changed', 'text/plain')
                             return
                         journal.unlink()
+                    if error_code == 'invalid-conflict':
+                        conflict.write_text(conflict_text)
                     disconnected.clear()
                     adapter.cli = cli
                     adapter.runner.timeout = 30
@@ -156,7 +162,11 @@ await fetch('/test-result', {method: 'POST', body: outcome});
                 else:
                     super().do_GET()
 
-        adapter = ReadAdapter(self.repo.root)
+        conflict = self.repo.root.parent / 'viewer-conflicts.json'
+        conflict_text = '{"format": "systura-conflicts/1", "conflicts": []}'
+        conflict.write_text(conflict_text)
+        adapter = ReadAdapter(self.repo.root, known_conflicts=[conflict]
+                              if error_code == 'invalid-conflict' else [])
         cli = adapter.cli
         # Missing dependency state, not a replacement executable.
         failure_directory = tempfile.TemporaryDirectory()

@@ -2735,3 +2735,17 @@
   not establish error-code coverage or the later targeted mutation checks. Design
   remains unchanged; plan and steps now distinguish this completed reconciliation.
   No dependencies, components, CLI behavior, or Clojure changes were needed.
+
+
+## Slice 8 — regional failure regression (2026-11-17)
+
+- Updated task-014 failure tests to the regional retention contract: all five model
+  regions keep their own stale content/provenance, distinguish CLI from service
+  failures, and recover only on explicit Refresh. Added removed startup conflict
+  input coverage for invalid-conflict. No responses are substituted.
+- Verification: browser-failures passed 6 tests (21.822 s); Node passed 69 tests;
+  git diff --check passed. Repository/index/HEAD preservation remains checked.
+- Next: initial failures, history/evidence error-code coverage, and incompatible
+  output remain open. Design is unchanged; plan and checklist state this evidence
+  limit. No production changes, dependencies, components, CLI behavior, or Clojure
+  changes were needed.
