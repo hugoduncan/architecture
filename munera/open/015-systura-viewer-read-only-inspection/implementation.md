@@ -3487,3 +3487,7 @@
 
 - No new actionable issues found. Focused verification passed 53 Python tests
   and 69 Node tests without skips. Full Python regression was not rerun.
+
+## Test review — 2026-11-17
+
+- Added 3 steps to be addressed.

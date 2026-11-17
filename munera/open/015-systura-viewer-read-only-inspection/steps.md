@@ -266,3 +266,36 @@ dated evidence in implementation.md, and a commit. All nine implementation slice
   retained status after failure. A real Chromium probe using the existing
   `test_systura_viewer_detail_freshness.py` fixture confirmed the missing label;
   the existing 69 Node and 28 focused Python checks passed without detecting it.
+
+## Test review follow-ups — 2026-11-17
+
+- [ ] Remove standalone tests of task-015 fixture helpers from viewer acceptance
+  coverage. `tests/test_systura_viewer_fixtures.py` tests
+  `exploration_model`, `stage_freshness_changes`, and
+  `commit_retained_occurrences` by calling the unchanged CLI directly. None of
+  these tests exercises viewer production code. Keep the fixture helpers, but
+  move any unique viewer-relevant assertions into the existing adapter, contract,
+  presentation, or browser tests that consume their state. Remove redundant
+  fixture-only tests rather than adding another test layer. Preserve necessary
+  public CLI contract checks in tests of the viewer's contract boundary.
+
+- [ ] Replace exact neighborhood geometry assertions with design invariants in
+  `viewer/tests/presentation.test.mjs`. The neighborhood tests require x values
+  `80`, `400`, and `720`, an isolated height of `160`, and an exact endpoint
+  property set. The design requires left/center/right ordering, deterministic
+  layout, ID-only endpoint labels, and no edge cap, not these coordinates or this
+  object shape. Assert relative positions, bounds, edge identity/order, and no
+  borrowed proposition fields instead. A spacing change or harmless layout
+  metadata addition must not fail the tests while those requirements still hold.
+
+- [ ] Make the new `ReadDriver` infrastructure dependencies injectable and nullable
+  without mocks, substituted behavior, or test-only production options.
+  `viewer/driver.mjs` directly imports `readRequest` and reads `new Date()`;
+  `viewer/reads.mjs` directly calls global `fetch`. Thus driver tests such as
+  `tests/test_systura_viewer_driver_ordering.py` require a live browser, HTTP
+  service, CLI, and Git repository even to check scheduling transitions. Provide
+  a production-supported boundary whose disabled infrastructure is controlled
+  by explicit state, and use that state for narrow driver checks. Keep real
+  transport integration and the design-required entry-barrier acceptance checks;
+  do not replace them with stubs or relax their ordering assertions. Record any
+  new component decision under the project rules.
