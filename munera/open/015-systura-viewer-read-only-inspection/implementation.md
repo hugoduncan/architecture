@@ -807,3 +807,7 @@
   - Not filed: a read 4 entry is queued with reads 1–3 and is skipped when its
     turn comes, because read 1 has returned by then. Item 8 order (graph, validate,
     status --all, new node, new status) follows from the drop rule.
+- 2026-11-17 thirteenth inconsistency review added 1 new design step
+  (waiting-part definition vs the cross-change queue).
+  - Checked the twelfth-round edits against task decisions 5 and 8, item 8, the
+    `stale` frame ("history after Refresh"), and failure retention: consistent.

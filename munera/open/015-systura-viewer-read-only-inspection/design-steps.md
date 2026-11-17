@@ -430,3 +430,17 @@
   the case to item 6 or 8. Task decision 8 is user-confirmed: extend its rule only
   by this case, without changing its choice. Word budget (ramora measure):
   read-boundary 1000 (trim an equal amount for a table row), link-evidence 992.
+- [ ] Align the waiting-part definition with the cross-change read queue.
+  "Read-state label" (`design/semantic-presentation/representation-selection.md`)
+  defines a waiting part as "a part that the latest change loads". The block rule
+  in the same section uses "the latest change that loads the part", and
+  read-boundary "Execution and ordering" keeps the queued reads of an earlier change
+  when a later change does not load their regions. Example: Inspect evidence, then
+  Select a proposition before read 1 is sent. The evidence reads stay queued, but
+  the latest change (Select) does not load the evidence parts. So they are not
+  waiting parts, and with no kept result they have no block. They then show no
+  text, against "Never show an empty region without a reason" (same file) and task
+  decision 8 ("a defined 'Waiting for earlier reads.' display"). Use the block
+  rule's wording ("the latest change that loads the part") in the waiting-part
+  definition. Word-neutral: representation-selection is at 996 ramora words.
+  Check item 7 (`design/acceptance/evidence-and-presentation.md`) still agrees.
