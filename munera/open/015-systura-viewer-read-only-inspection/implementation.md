@@ -954,3 +954,9 @@
   - Not filed: reload while reads are sent (the page and its queue go away; the
     service finishes a sent read, and no browser reads its response). Initial loading
     stays distinct: the graph part has a `loading` block with no kept result.
+- 2026-11-17 fifteenth inconsistency review: no inconsistency review feedback.
+  - Checked the open row and "any control" row against item 8 (open order; Refresh
+    plus selection order follows from the drop rule), the default state, task
+    decisions 2, 5, 6, and 8, link-evidence "Opening and identity", findings
+    source/target controls, and the design.md ownership anchor: consistent. The
+    same-ID selection gap is the open ambiguity step.
