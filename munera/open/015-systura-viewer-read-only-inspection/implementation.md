@@ -937,3 +937,13 @@
     browser filter" (task-014 rule; facet filters), "never interprets an ID beyond
     syntax", and the serialized-runner sentence (now a link to design.md ownership).
     Ramora measure: read-boundary 998. Any addition needs a trim or a split.
+
+- 2026-11-17 fifteenth architecture review (after the fourteenth-round step was
+  resolved): no architectural review feedback.
+  - The "Open or reload the viewer page" row fits the ownership split: reload
+    discards browser-owned disposable state (task-014 Back history is an
+    in-memory array in `viewer/app.mjs`, not URL state), and saved preferences are
+    out of scope. Findings reads on open support VIEW-R1/R10 and add no service
+    behavior. Back as "Select a proposition" fits VIEW-R2 (return to prior selection).
+  - The trims lose no authority: the allowlist and task decision 2 exclude
+    `find`/`current`/`--commit`; ownership gives model interpretation to the CLI.
