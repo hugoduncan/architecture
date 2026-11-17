@@ -364,3 +364,28 @@
   result with no failure display gives `stale`). Add the case to acceptance item 7
   only if a test must assert it. `representation-selection.md` is at 987 ramora
   words: put any added text in `priority-hooks-and-skill.md` (405 `wc -w`).
+- [ ] Define the send order when a new change starts before an earlier change ends.
+  Read-boundary "Execution and ordering" says that the browser sends the reads of
+  one change one at a time, each after the previous one returns. It does not say
+  what happens to the unsent reads of an earlier change when the user makes a new
+  change, or how the reads of two changes are ordered. A Refresh can issue up to
+  ten reads, so a user can select a proposition, change state, open evidence, or
+  press Refresh again while it runs. Examples:
+  - Refresh, then Select a proposition while the Refresh graph read runs. Either
+    the Refresh still sends its detail node and detail status reads for the
+    earlier proposition (their responses are then discarded by the generation
+    counter), or it skips them. Either the new detail reads wait until the
+    Refresh sequence ends, or they are sent at once and both sequences share the
+    service runner. Task-014 `viewer/app.mjs` sends a selection read at once,
+    while a refresh runs.
+  - Refresh, then a state change. Either the Refresh still sends validate and
+    status --all for the earlier state, or the state change replaces them.
+  The readings give different read counts, different waiting times, and different
+  “Waiting for earlier reads.” displays ("Read-state label" says "earlier reads"
+  without saying whether they can belong to another change). State whether a new
+  change cancels the unsent reads of an earlier change for the regions that it
+  loads, and whether the sequences of different changes run one after the other or
+  side by side. Keep the generation rule and the read 4 dependency. Align item 8
+  ("Late responses do not replace newer state") if a test must show the order.
+  `read-boundary.md` is at 998 ramora words: trim an equal amount, or put the rule
+  in "Read-state label" (984) with the same constraint.

@@ -708,3 +708,8 @@
     or traceability to an authority is lost.
   - Ramora measure: read-boundary 998, representation-selection 984,
     link-evidence 992 (`wc -w` 1147, 1014, 1039). Any addition needs a trim or a split.
+- 2026-11-17 twelfth ambiguity review added 1 new design step (send order of
+  overlapping changes).
+  - The eleventh-round "one at a time" rule covers one change only. Task-014
+    `app.mjs` is no guide for overlap: it runs a selection read at once beside a
+    refresh, with one generation counter per region.
