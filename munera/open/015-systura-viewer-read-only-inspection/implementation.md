@@ -2984,3 +2984,18 @@
   checks stay open. Design is unchanged; existing production behavior meets this
   case. No mocks, production changes, dependencies, components, CLI behavior, or
   Clojure changes were needed.
+
+
+## Slice 8 — new-read injection and write-route rejection (2026-11-17)
+
+- Added live HTTP checks for invalid IDs, revisions, states, and extra parameters
+  across the new reads. A closed real runner distinguishes early rejection from
+  process admission; valid requests reach the runner and return 503. Write-route
+  attempts return 404 for GET and 405 for mutation methods. Repository/index/HEAD
+  remain unchanged. No mocks or production changes were needed.
+- Verification: HTTP, HTTP policy, and browser policy passed 17 tests (12.936 s);
+  Node passed 69 tests; git diff --check passed.
+- Next: confirmation-control and complete provenance reconciliation remain open,
+  followed by accessibility, preservation, offline, and mutation checks. Design
+  is unchanged; plan and checklist record this bounded safety evidence. No new
+  dependencies, components, CLI behavior, or Clojure changes were needed.

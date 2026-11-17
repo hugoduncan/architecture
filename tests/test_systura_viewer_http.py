@@ -108,6 +108,50 @@ class HttpTests(RepoFixture):
                                              [('Host', self.host)])[0])
         self.assertEqual(503, self.request('/api/graph')[0])
 
+    def test_new_read_injection_and_write_routes_precede_process_admission(self):
+        # A closed runner is a real admission sentinel: valid reads return 503.
+        # Invalid inputs must fail earlier, without invoking any CLI command.
+        before = tree_state(self.repo.root)
+        head = self.repo.git('rev-parse', 'HEAD')
+        self.adapter.close()
+        for value in ('%00', '%ff', 'a%20b', 'R1%0A--root', 'R1%09--help'):
+            for route in ('status?id=', 'history?id=', 'resolve?revision=1&id='):
+                with self.subTest(route=route, value=value):
+                    self.assertEqual(400, self.request('/api/' + route + value)[0])
+        for value in ('1%3Becho', '%24%28echo%29', '--help', '1%0A2',
+                      '1%26root%3D%2F', '%00', '%ff', '1.0', '1e2'):
+            with self.subTest(revision=value):
+                self.assertEqual(400, self.request(
+                    '/api/resolve?id=R1&revision=' + value)[0])
+        for route in ('graph', 'validate', 'node?id=R1', 'status?id=R1',
+                      'status?all=true'):
+            separator = '&' if '?' in route else '?'
+            for value in ('head%3Becho', '--help', '%00', '%ff', 'HEAD'):
+                with self.subTest(route=route, state=value):
+                    self.assertEqual(400, self.request(
+                        '/api/' + route + separator + 'state=' + value)[0])
+        for route in ('validate', 'status?all=true', 'history?id=R1',
+                      'resolve?id=R1&revision=1'):
+            separator = '&' if '?' in route else '?'
+            for extra in ('command=apply-pin', 'root=%2F', 'known-conflict=x',
+                          'commit=HEAD', 'write=true'):
+                with self.subTest(route=route, extra=extra):
+                    self.assertEqual(400, self.request(
+                        '/api/' + route + separator + extra)[0])
+        for operation in ('apply-pin', 'confirm', 'record', 'revise', 'retire',
+                          'restore', 'reindex', 'recover', 'write'):
+            with self.subTest(operation=operation):
+                self.assertEqual(404, self.request('/api/' + operation)[0])
+                for method in ('POST', 'PUT', 'PATCH', 'DELETE'):
+                    self.assertEqual(405, self.request(
+                        '/api/' + operation, method=method)[0])
+        for route in ('graph', 'validate', 'node?id=R1', 'status?id=R1',
+                      'status?all=true', 'history?id=R1',
+                      'resolve?id=R1&revision=1'):
+            self.assertEqual(503, self.request('/api/' + route)[0])
+        self.assertEqual(before, tree_state(self.repo.root))
+        self.assertEqual(head, self.repo.git('rev-parse', 'HEAD'))
+
     def test_header_rejections_start_no_child(self):
         marker = self.repo.root / '.git' / 'viewer-git-trace'
         git_trace(self, marker)
