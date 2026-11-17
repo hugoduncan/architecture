@@ -2152,3 +2152,22 @@
 - Next: connect the layout and regional observations to app Inspect and Close.
   This pass proves renderer layout, not app evidence acceptance. Design and plan
   remain unchanged. No dependencies, new components, CLI, or Clojure changes.
+
+
+## Slice 7 — app evidence integration (2026-11-17)
+
+- Connected Inspect to the existing four-region driver and attributed renderers.
+  Agreement accepts only completed current reads; retained content keeps separate
+  stale observations. Basis choices use complete commit lists. Close clears content
+  and finds the current control by edge key/location, with a focusable fallback.
+- Real app/Chromium checks cover fixed working/HEAD/retained reads, agreement,
+  state-selector exclusion, endpoint navigation without closing evidence, and Close
+  focus after detail replacement. Exact request order and repository/index/HEAD
+  preservation are checked without mocks.
+- Verification: evidence-app, browser-app, and browser-history-app passed 3 tests;
+  evidence-app, evidence-attribution, and observations passed 3 tests; Node passed
+  69 tests; git diff --check passed. No dependencies or Clojure changes.
+- Next: adverse evidence reads, same/different-key overlap, occurrence-set changes,
+  Refresh and catalog failure still need app coverage. Existing checklist items
+  retain these verification obligations; wiring alone does not complete them.
+  Design and plan remain unchanged. No new component or product decision was needed.

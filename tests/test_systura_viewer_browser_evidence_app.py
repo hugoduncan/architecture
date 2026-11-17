@@ -1,0 +1,117 @@
+"""Real Chromium fetches through the production HTTP and CLI boundaries."""
+
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import tempfile
+import threading
+
+from scripts.systura_viewer_http import ViewerHandler, ViewerServer
+from scripts.systura_viewer_process import ReadAdapter
+from tests.systura_fixtures import RepoFixture, tree_state
+
+
+class BrowserEvidenceAppTests(RepoFixture):
+    def test_inspect_fixed_states_and_close(self):
+        browser = (os.environ.get('CHROMIUM') or shutil.which('chromium')
+                   or '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome')
+        if not Path(browser).is_file():
+            self.skipTest('Set CHROMIUM to a current Chromium executable')
+        self.repo.commit('evidence model', {'A': {}, 'B': {'links': [('Depends on', 'A@1', 'A')]}})
+        before = tree_state(self.repo.root)
+        head = self.repo.git('rev-parse', 'HEAD')
+        completed = threading.Event()
+        outcomes = []
+        reads = []
+        page = Path('viewer/index.html').read_text().replace('</body>', r"""
+<script type="module">
+const assert = (value, message) => { if (!value) throw Error(message); };
+const wait = predicate => new Promise(resolve => {
+  if (predicate()) return resolve();
+  const observer = new MutationObserver(() => {
+    if (predicate()) { observer.disconnect(); resolve(); }
+  });
+  observer.observe(document.body, {subtree: true, childList: true, attributes: true});
+});
+const byId = id => document.getElementById(id);
+const ready = id => document.querySelector(`#${id}-observation [data-state="ready"]`);
+const inspect = () => document.querySelector('#detail [data-inspect-location]');
+let outcome;
+try {
+  await wait(() => ready('freshness'));
+  [...document.querySelectorAll('#list button')].find(b => b.textContent.startsWith('B:')).click();
+  await wait(() => ready('detail-status'));
+  inspect().click();
+  assert(!byId('evidence').hidden && byId('back').disabled, 'Inspect does not navigate');
+  await wait(() => byId('evidence-comparison').querySelector('[data-role="retained-basis"] pre'));
+  assert(byId('evidence-agreement').textContent.includes('Evidence reads agree on revisions and pin.'), 'agreement');
+  assert(byId('evidence-status-observation').textContent.includes('Read state: working'), 'fixed working');
+  assert(byId('evidence-source-observation').textContent.includes('Read state: head'), 'fixed HEAD');
+  const basis = byId('evidence-comparison').innerHTML;
+  byId('state').value = 'head';
+  byId('state').dispatchEvent(new Event('change'));
+  await wait(() => ready('freshness'));
+  assert(byId('evidence-comparison').innerHTML === basis, 'state change leaves evidence intact');
+  byId('evidence-select-target').click();
+  await wait(() => ready('detail-status'));
+  assert(!byId('evidence').hidden && !byId('back').disabled, 'endpoint selection keeps evidence');
+  byId('close-evidence').click();
+  assert(byId('evidence').hidden, 'Close hides evidence');
+  assert(document.activeElement === inspect(), 'Close finds replacement incoming control');
+  inspect().click();
+  await wait(() => byId('evidence-comparison').querySelector('[data-role="retained-basis"] pre'));
+  assert(byId('detail-status').textContent === 'A', 'Inspect keeps selected target');
+  outcome = 'PASS: browser evidence';
+} catch (error) { outcome = 'FAIL: ' + error.message; }
+await fetch('/test-result', {method: 'POST', body: outcome});
+</script></body>""").encode()
+
+        class TestPageHandler(ViewerHandler):
+            def do_POST(self):
+                if self.path == '/test-result':
+                    outcomes.append(self.rfile.read(int(self.headers['Content-Length'])).decode())
+                    self.send_bytes(200, b'ok', 'text/plain')
+                    completed.set()
+                else:
+                    super().do_POST()
+
+            def do_GET(self):
+                if self.path.startswith('/api/'):
+                    reads.append(self.path)
+                if self.path == '/test-page':
+                    self.send_bytes(200, page, 'text/html; charset=utf-8')
+                else:
+                    super().do_GET()
+        adapter = ReadAdapter(self.repo.root)
+        self.addCleanup(adapter.close)
+        with ViewerServer(adapter) as server:
+            server.RequestHandlerClass = TestPageHandler
+            thread = threading.Thread(target=server.serve_forever)
+            thread.start()
+            try:
+                with tempfile.TemporaryDirectory() as profile:
+                    process = subprocess.Popen([
+                        browser, '--headless', '--no-first-run',
+                        '--disable-background-networking', f'--user-data-dir={profile}',
+                        f'http://127.0.0.1:{server.server_port}/test-page',
+                    ], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                    try:
+                        self.assertTrue(completed.wait(20), 'Browser did not report a result')
+                        self.assertEqual(['PASS: browser evidence'], outcomes)
+                    finally:
+                        process.terminate()
+                        process.wait(timeout=10)
+            finally:
+                server.shutdown()
+                thread.join()
+        self.assertEqual(before, tree_state(self.repo.root))
+        self.assertEqual(head, self.repo.git('rev-parse', 'HEAD'))
+        evidence = ['/api/status?id=B&state=working', '/api/node?id=B&state=head',
+                    '/api/node?id=A&state=head', '/api/resolve?id=A&revision=1']
+        self.assertEqual([
+            '/api/graph?state=working', '/api/validate?state=working', '/api/status?all=true&state=working',
+            '/api/node?id=B&state=working', '/api/status?id=B&state=working', *evidence,
+            '/api/graph?state=head', '/api/node?id=B&state=head', '/api/status?id=B&state=head',
+            '/api/validate?state=head', '/api/status?all=true&state=head',
+            '/api/node?id=A&state=head', '/api/status?id=A&state=head', *evidence], reads)
