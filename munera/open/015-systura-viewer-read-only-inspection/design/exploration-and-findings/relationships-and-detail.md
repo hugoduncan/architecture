@@ -37,6 +37,6 @@ The detail region has a “Retained history” disclosure with a Load control. A
 reads `history ID`. List each occurrence: revision, title, location, lifecycle,
 exact availability, and number of commits. Put the full commit list in a nested
 disclosure. Show the number of pre-numbering commits. Selecting a revision reads
-`resolve ID@N --content` and shows each occurrence as labeled literal text:
+`resolve --content -- ID@N` and shows each occurrence as labeled literal text:
 “ID@N, occurrence k of n”. Historical text is always labeled as historical and is
 never placed where current detail text appears.

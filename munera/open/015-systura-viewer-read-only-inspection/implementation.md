@@ -751,3 +751,25 @@
   The authority is the read table in `design/read-boundary.md`; do not edit it.
 - Ramora measure: count tokens that contain a letter or digit
   (`tr -s '[:space:]' '\n' < f | grep -c '[[:alnum:]]'`).
+
+## Twelfth-round design step resolution
+
+- 2026-11-17 both twelfth-round steps resolved; none was a `SCOPE_QUESTION:`.
+  - Choices made (no scope change): one browser queue for the reads of all
+    changes, sent one at a time (changes never run side by side). A change starts
+    a new generation for each region that it loads or removes (Select removes the
+    history regions, so it also discards a pending history read of the earlier
+    proposition). It drops the unsent reads of older generations, then appends its
+    own reads. Sent reads are not withdrawn (no cancel route); their responses are
+    discarded by generation. History results from reads that have not returned at
+    a Refresh also become stale.
+  - Implementation consequence: this replaces task-014 `app.mjs` behavior, where
+    `loadSelection` runs at once beside a running `refresh()`. A new detail
+    selection now waits behind the remaining reads of a running Refresh. Item 8
+    asserts the CLI read order with the entry barrier.
+  - Trims (facts kept elsewhere or implied): read-boundary dropped the read list
+    in "Catalog errors" (the table has it), "although their states are fixed",
+    "Presentation decides how to show them" (commit lists), and "That read shows
+    its own result" (stale-content controls). The catalog-loading cause stays.
+  - Ramora measure: read-boundary 1000, representation-selection 996,
+    link-evidence 992. Any addition needs a trim or a split.

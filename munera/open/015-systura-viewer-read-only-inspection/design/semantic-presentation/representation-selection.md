@@ -83,7 +83,9 @@ only its text that states why no content shows, if any. For example:
 - History list, before a Load for the selected proposition: the Load control only.
 - Historical text, before a revision is selected in the history list.
 - A waiting part, that is, a part that the latest change loads, from the change
-  until its read starts or is known not to run: “Waiting for earlier reads.”
+  until its read starts or is known not to run: “Waiting for earlier reads.” The
+  earlier reads can belong to earlier changes (see
+  [execution and ordering](../read-boundary.md#execution-and-ordering)).
 
 A waiting part that keeps an earlier result keeps its block. The result shows with
 its stale label and “Waiting for earlier reads.” A change that loads a part removes

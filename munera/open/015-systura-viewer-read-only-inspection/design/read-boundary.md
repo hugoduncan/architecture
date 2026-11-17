@@ -35,14 +35,14 @@ An invalid value returns `invalid-request` and starts no CLI process.
 
 Keep `--root` and `--port` from task 014. Add the repeatable startup option
 `--known-conflict FILE`. At startup, the service makes each relative path absolute
-against the service's current directory, not against `--root`. The service passes
+against the service's current directory, not against `--root`. It passes
 the absolute paths, in the given order, to every CLI read as global options. The
 browser cannot supply or change these files.
 
-The service does not open, read, or validate the files, and it does not check that
-they exist. A missing, unreadable, or invalid file does not stop startup. Each CLI
-read then reports `invalid-conflict`, and the viewer shows this error. The CLI also
-reports `known-conflict`, and the viewer shows it.
+The service does not open, read, or validate the files, or check that they exist.
+A missing, unreadable, or invalid file does not stop startup. Each CLI read then
+reports `invalid-conflict`. The viewer shows it and each `known-conflict`
+error.
 
 ## Contract validation
 
@@ -50,7 +50,7 @@ Extend the task-014 validator with the required fields of each new result. Valid
 before integer-to-string conversion. Apply the task-014 rules: the format marker
 alone does not establish compatibility, error envelopes stay errors, and a result
 for another ID, revision, state, or scope is `incompatible-output`. Keep long commit
-lists complete in transport. Presentation decides how to show them.
+lists complete in transport.
 
 Expected scopes: `complete` (graph), `validate`, `relationship-freshness` (status),
 `node`, `history`, and `resolve`. The history and resolve envelopes report state
@@ -64,18 +64,16 @@ requested state. This difference is not `incompatible-output`.
 
 ## Catalog errors
 
-The CLI loads the catalogs of both states for every read. A structural error in
-the working tree, for example an uncommitted malformed pin (`ID@x`), therefore
-fails every read in this boundary: `graph`, `validate`, `status`, `node`, `history`,
-and `resolve`, with every state argument. Each read returns an `invalid-catalog`
-error envelope with exactly one `error` diagnostic. The envelope reports state
+Because the CLI loads the catalogs of both states for every read, a structural
+error in the working tree, for example an uncommitted malformed pin (`ID@x`),
+fails every read in this boundary, with every state argument. Each read returns an
+`invalid-catalog` error envelope with exactly one `error` diagnostic. The envelope reports state
 `working`, also for `--state head` and retained reads.
 
 The viewer keeps each envelope as an error:
 
 - Each region that issues a read shows its own failed read with the CLI error and
-  its diagnostics. This includes the history and evidence regions, although their
-  states are fixed.
+  its diagnostics. This includes the history and evidence regions.
 - Each region applies the [failure retention rule](#refresh-rules).
 - The viewer does not combine the failures into one status or verdict.
 
@@ -84,14 +82,17 @@ The viewer keeps each envelope as an error:
 The service keeps one serialized runner, so viewer reads never contend for the
 CLI lock. External CLI use can still cause `writer-busy`.
 
-A read starts when the browser sends it. The browser sends the reads of one
-change in the order of [reads for each change](#reads-for-each-change), each after
-the previous one returns, failed or not.
+A read starts when the browser sends it. The browser sends the reads of all
+changes from one queue, one at a time, each after the previous one returns, failed
+or not. A change drops the unsent reads of older
+[generations](#refresh-regions), then queues its own reads in the order of
+[reads for each change](#reads-for-each-change). Sent reads are not withdrawn.
 
 ## Refresh regions
 
-Each region has its own generation counter. A late response for an older generation
-is discarded. A failed read affects only its region. The regions and their reads are:
+Each region has its own generation counter. A change starts a new generation for
+each region that it loads or removes. A late response for an older generation is
+discarded. A failed read affects only its region. The regions and their reads are:
 
 | Region | Read | State |
 |---|---|---|
@@ -111,9 +112,9 @@ is discarded. A failed read affects only its region. The regions and their reads
 
 | Change | Reads, in this order | Other effects |
 |---|---|---|
-| Refresh control | graph; detail node, then detail status, when a proposition is selected; evidence reads 1–4, when evidence is open; validate; status --all | Loaded history list and historical text become stale. They are not read again. |
-| State change | graph; detail node, then detail status, when a proposition is selected; validate; status --all | Evidence and history regions keep their results and labels. They are not read again and do not become stale. |
-| Select a proposition | detail node, then detail status | The history list and historical text of the earlier proposition are removed. |
+| Refresh control | graph; detail node, then detail status, when a proposition is selected; evidence reads 1–4, when evidence is open; validate; status --all | History list and historical text become stale, also when their reads have not returned. They are not read again. |
+| State change | graph; detail node, then detail status, when a proposition is selected; validate; status --all | Evidence and history regions keep their results and labels. They are not read again or marked stale. |
+| Select a proposition | detail node, then detail status | The earlier proposition's history list and historical text are removed. |
 | Load history | history list | — |
 | Select a historical revision | historical text | — |
 | Inspect evidence | evidence reads 1–4 | — |
@@ -122,7 +123,7 @@ Evidence read 4 runs only as stated in [link evidence](link-evidence.md).
 
 ## Refresh rules
 
-- A full refresh is the Refresh control. A state change is not a full refresh.
+- A full refresh is the Refresh control, not a state change.
 - The user reloads a stale history list explicitly.
 - Failure retention (all regions): a failed read supplies no data, counts, or
   entries of its own. The region keeps its last good result, if any, only with a
@@ -133,5 +134,4 @@ Evidence read 4 runs only as stated in [link evidence](link-evidence.md).
   label.
 - Controls in stale content stay available, for example relationship, history
   Load, and “Inspect evidence” controls. Each starts a new read by ID or edge key.
-  That read shows its own result.
 - No automatic watching or retry.

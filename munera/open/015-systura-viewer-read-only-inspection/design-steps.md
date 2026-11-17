@@ -364,7 +364,7 @@
   result with no failure display gives `stale`). Add the case to acceptance item 7
   only if a test must assert it. `representation-selection.md` is at 987 ramora
   words: put any added text in `priority-hooks-and-skill.md` (405 `wc -w`).
-- [ ] Define the send order when a new change starts before an earlier change ends.
+- [x] Define the send order when a new change starts before an earlier change ends.
   Read-boundary "Execution and ordering" says that the browser sends the reads of
   one change one at a time, each after the previous one returns. It does not say
   what happens to the unsent reads of an earlier change when the user makes a new
@@ -389,7 +389,7 @@
   ("Late responses do not replace newer state") if a test must show the order.
   `read-boundary.md` is at 998 ramora words: trim an equal amount, or put the rule
   in "Read-state label" (984) with the same constraint.
-- [ ] Align the historical-text read in "Retained history" with the read table.
+- [x] Align the historical-text read in "Retained history" with the read table.
   `design/exploration-and-findings/relationships-and-detail.md` ("Retained
   history") says that selecting a revision reads `resolve ID@N --content`. The
   read-boundary table ("Allowed CLI reads") gives `resolve --content -- ID@N`,

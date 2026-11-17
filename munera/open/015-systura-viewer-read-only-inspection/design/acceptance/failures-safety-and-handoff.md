@@ -7,7 +7,10 @@ to each item.
    result only with a stale label, unless that result is for another proposition,
    historical revision, or edge key. A failed detail read for a newly selected
    proposition shows no detail of the earlier one. Late responses do not replace
-   newer state. New reads show CLI errors, including `writer-busy`,
+   newer state. With evidence closed, the item 6 entry barrier holds the graph read
+   of a Refresh, and the user selects another proposition. The CLI reads then run
+   in this order: graph, validate, status --all, then node and status for the new
+   proposition. No detail read for the earlier proposition runs. New reads show CLI errors, including `writer-busy`,
    `recovery-required`, `timeout`, `invalid-conflict`, and `incompatible-output`.
    A missing known-conflict file does not stop startup; reads show
    `invalid-conflict`. A relative known-conflict path resolves against the
