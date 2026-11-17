@@ -204,3 +204,13 @@ list totals and all five model observations stay unchanged. Keyboard reset follo
 Keyboard (including retained occurrence choice) and observations passed 3 tests
 (19.344 s); Node passed 69 tests without skips. Repository/index/HEAD preservation
 remains checked. Final acceptance-10 reconciliation and Systura handoff remain open.
+
+
+## Narrow occurrence choices — 2026-11-17
+
+The real keyboard occurrence scenario now uses a 320 CSS pixel viewport. Both
+choices remain keyboard-operable with accessible names and visible focus. The page
+and evidence controls fit before selection and after each choice with expanded
+commit lists; distinct exact text and Close focus remain checked. Keyboard and
+layout passed 3 tests (18.673 s); Node passed 69 tests without skips. This closes
+the multiple-choice narrow-layout gap, not final acceptance-10 reconciliation.

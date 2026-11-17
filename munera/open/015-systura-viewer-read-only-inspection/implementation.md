@@ -3331,3 +3331,17 @@
 - Next: final acceptance-10 reconciliation and Systura handoff remain open. Design
   is unchanged; plan and steps record the added evidence. No dependencies,
   components, CLI behavior, or Clojure changes were needed.
+
+
+## Slice 8 — narrow occurrence-choice controls (2026-11-17)
+
+- Reconciliation found that narrow-layout evidence covered one basis, not multiple
+  occurrence choices. The real keyboard occurrence scenario now runs at 320 CSS
+  pixels and checks page width and evidence controls before selection and after
+  each choice with expanded commits. Exact text, names, focus, and Close still pass.
+- Verification: keyboard and layout passed 3 tests (18.673 s); Node passed 69
+  tests without skips; git diff --check passed. Repository/index/HEAD preservation
+  remains checked without mocks. No production changes were needed.
+- Next: final acceptance-10 reconciliation and Systura handoff remain open. Design
+  is unchanged; plan and steps record the added evidence. No dependencies,
+  components, CLI behavior, or Clojure changes were needed.

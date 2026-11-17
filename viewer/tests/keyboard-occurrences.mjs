@@ -41,6 +41,17 @@ try {
     }
     assert.fail(`Keyboard cannot reach ${selector}`);
   }
+  await send('Emulation.setDeviceMetricsOverride', {
+    width: 320, height: 800, deviceScaleFactor: 1, mobile: false,
+  });
+  async function fits(label) {
+    assert.equal(await evaluate(`document.documentElement.clientWidth`), 320);
+    assert.equal(await evaluate(`document.documentElement.scrollWidth <= 320`), true, label);
+    assert.deepEqual(await evaluate(`Array.from(document.querySelectorAll('#evidence button, #evidence summary')).filter(control => {
+      const bounds = control.getBoundingClientRect();
+      return bounds.width && (bounds.left < 0 || bounds.right > 320);
+    }).map(control => control.textContent)`), [], label + ': clipped controls');
+  }
   await send('Page.navigate', {url});
   await until(`document.querySelector('#list button')`);
   await focus('#list button');
@@ -56,6 +67,7 @@ try {
     assert.equal(tree.nodes.some(node => !node.ignored && node.role?.value === 'button'
       && node.name?.value === `Choose R2@1, occurrence ${position} of 2`), true);
   }
+  await fits('unselected occurrences');
   const observation = await evaluate(`document.querySelector('[data-role="basis-pane"] > div:first-of-type').textContent`);
   const texts = [];
   for (const position of [1, 2]) {
@@ -67,6 +79,7 @@ try {
     await focus(`${basis} article:nth-of-type(${position}) summary`);
     await enter();
     assert.equal(await evaluate(`document.activeElement.parentElement.open`), true);
+    await fits(`chosen occurrence ${position} and expanded commits`);
     assert.equal(await evaluate(`document.querySelector('[data-role="basis-pane"] > div:first-of-type').textContent`), observation);
   }
   assert.notEqual(texts[0], texts[1]);
