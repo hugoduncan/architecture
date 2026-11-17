@@ -400,3 +400,16 @@
   different one (flag after the positional, no `--`). Write the detail text as
   `resolve --content -- ID@N`, or as the short form `resolve ID@N` that the
   refresh-regions table uses, with a link to the read table. Word-neutral.
+- [ ] Assign read scheduling to the browser in "Ownership and invariants".
+  `design.md` ("Ownership and invariants") gives the service "serialized
+  execution" and gives the browser "only disposable state" (state selection,
+  filters, selection, Back history, open evidence, occurrence choice). Task
+  decision 8 and read-boundary "Execution and ordering" now give the browser a
+  cross-change read queue: send order, one read at a time, dropping the unsent
+  reads of older generations, and one generation counter for each region. The
+  ownership statement, which is the design's component split, does not assign this
+  responsibility. An implementer can then put the drop rule or the ordering in the
+  service, which would need a new service behavior. Add read scheduling (the queue
+  and the region generations) to the browser's responsibilities. Keep "serialized
+  execution" with the service as the CLI-lock guarantee. Edit `design.md` only (896
+  ramora words, room to add); refer to read-boundary, do not restate the rule.

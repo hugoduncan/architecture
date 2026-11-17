@@ -781,3 +781,20 @@
   behavior, where `loadSelection` runs at once beside a running `refresh()`.
   Recorded as [task decision 8](task-decisions.md). The design files did not change.
   The `a18e73f` edits still need a design review.
+
+- 2026-11-17 thirteenth architecture review (after the twelfth-round steps and
+  task decision 8) added 1 new design step (read scheduling in the ownership split).
+  - `ramora/META.md` and `doc/architecture.md` still do not exist; same sources as
+    the first review.
+  - The browser queue fits VIEW-D6/VIEW-D7 (service serialization stays; no cancel
+    route or new option) and VIEW-R12. Slower detail response during a Refresh
+    does not conflict with an authority: the integration boundary claims no
+    latency target.
+  - Finding: the queue and region generations are a browser responsibility that
+    the design.md ownership statement does not list. Classified as architectural
+    because it concerns the component split, not wording.
+  - Not filed: the queue is a task decision, not a project decision. The user
+    confirmed that classification (task decision 8).
+  - For the ambiguity turn: Refresh does not start a history generation, so an
+    unsent history read stays queued before the Refresh reads. It then reads the
+    repository after the Refresh click, but the change table labels it stale.
