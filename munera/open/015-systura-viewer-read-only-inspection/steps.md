@@ -136,6 +136,7 @@ dated evidence in implementation.md, and a commit. Slices 1–2 and 4 are comple
 - [x] Verify basis occurrence semantic overrides in Chromium: supported intents, independent priority, complete choice identity, local fallback, unchanged chosen text and sibling/provenance, and restored defaults.
 - [x] Verify structural and freshness finding semantic overrides with real CLI inputs in Chromium: supported intents, independent priority, local fallback, unchanged literal fields, endpoint/Inspect identity, sibling isolation, and restored defaults.
 - [x] Verify evidence-fact semantic overrides with real CLI inputs in Chromium: supported intents, separate priority signals, literal status fields and pending flags, local fallback, unchanged HEAD siblings, and restored defaults.
+- [x] Verify stale Depends on and Addresses edges through real app Inspect in both selector states: distinct informational review questions, pinned basis versus advanced current text, agreement, and no viewer judgment.
 - [ ] Run acceptance 6–7 with read-3 commit barriers, kept-basis no-read states, adverse prose, and semantic overrides; record results and commit slice 7.
 
 ## Slice 8 — Integrated acceptance

@@ -2595,3 +2595,16 @@
 - Next: remaining integrated acceptance and handoff remain open. Plan now records
   the renderer-only evidence limit: current successful CLI occurrences always have
   exact content. Design remains unchanged; this verifies its existing choice rule.
+
+
+## Slice 7 — stale edge review questions (2026-11-17)
+
+- Added real Chromium/CLI app checks for stale Depends on and Addresses edges in
+  both selector states. Each shows its own informational question, unchanged pinned
+  basis, advanced committed target, agreeing read values, and no viewer judgment.
+- Verification: pending-app passed 4 tests (27.961 s); evidence-app and
+  evidence-attribution passed 2 tests (11.457 s); Node passed 69 tests; diff check
+  passed. Repository/index/HEAD preservation is checked without mocks.
+- Next: remaining integrated acceptance and handoff remain open. Design and plan
+  remain unchanged; existing production behavior meets these acceptance-6 cases.
+  No dependencies, components, CLI behavior, or Clojure changes were needed.

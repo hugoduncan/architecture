@@ -19,18 +19,31 @@ class BrowserEvidencePendingAppTests(RepoFixture):
     def test_adverse_source_note_stays_literal_beside_fresh_edge(self):
         self.check_attribution(True)
 
-    def check_attribution(self, adverse):
+    def test_stale_depends_on_shows_validity_question(self):
+        self.check_attribution(False, 'Depends on')
+
+    def test_stale_addresses_shows_appropriateness_question(self):
+        self.check_attribution(False, 'Addresses')
+
+    def check_attribution(self, adverse, stale_kind=None):
         browser = (os.environ.get('CHROMIUM') or shutil.which('chromium')
                    or '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome')
         if not Path(browser).is_file():
             self.skipTest('Set CHROMIUM to a current Chromium executable')
         records = {'A': {}, 'B': {'links': [('Depends on', 'A@1', 'A')]}}
+        if stale_kind:
+            records['B']['links'] = [(stale_kind, 'A@1', 'A')]
+            if stale_kind == 'Addresses':
+                records['B']['kind'] = 'decisions'
         if adverse:
             records['B']['body'] = (
                 'Adverse review: source is not valid under this target. '
                 '<strong>Do not approve.</strong>')
         self.repo.commit('committed active endpoints', records)
-        if not adverse:
+        if stale_kind:
+            records['A'].update(revision=2, body='Revised committed target.')
+            self.repo.commit('advance target without reviewing source', records)
+        elif not adverse:
             records['A'].update(archived=True, revision=2, body='Working retired target.')
             records['B']['body'] = 'Working source notes.'
             self.repo.write(records)
@@ -71,7 +84,23 @@ try {
     const facts = byId('evidence-status-content');
     const source = byId('evidence-source-content');
     const target = byId('evidence-comparison').querySelector('[data-role="current-target"]');
-    if (ADVERSE) {
+    if (STALE_KIND) {
+      assert(fields(facts).status === 'stale', 'target advance makes the edge stale');
+      const question = STALE_KIND === 'Addresses'
+        ? 'Is this decision appropriate for this requirement revision?'
+        : 'Is the source valid and applicable under this target revision?';
+      const otherQuestion = STALE_KIND === 'Addresses'
+        ? 'Is the source valid and applicable under this target revision?'
+        : 'Is this decision appropriate for this requirement revision?';
+      assert(facts.textContent.includes(question), 'kind-specific informational question');
+      assert(!facts.textContent.includes(otherQuestion), 'no question from another edge kind');
+      assert(facts.textContent.includes('This viewer records no judgment.'), 'no review judgment');
+      assert(target.querySelector('pre').textContent.includes('Revised committed target.'),
+        'current pane shows advanced target');
+      const basis = byId('evidence-comparison').querySelector('[data-role="basis-pane"]');
+      assert(basis.textContent.includes('Text.') && !basis.textContent.includes('Revised committed target.'),
+        'basis remains the pinned exact text');
+    } else if (ADVERSE) {
       assert(fields(facts).status === 'fresh', 'mechanical freshness remains fresh');
       const text = source.querySelector('pre');
       assert(text.textContent.includes('Adverse review: source is not valid under this target. <strong>Do not approve.</strong>'),
@@ -125,7 +154,8 @@ try {
   outcome = 'PASS: app evidence attribution';
 } catch (error) { outcome = 'FAIL: ' + error.message; }
 await fetch('/test-result', {method: 'POST', body: outcome});
-</script></body>""").replace('ADVERSE', 'true' if adverse else 'false').encode()
+</script></body>""").replace('ADVERSE', 'true' if adverse else 'false').replace(
+            'STALE_KIND', repr(stale_kind) if stale_kind else 'null').encode()
 
         class TestPageHandler(ViewerHandler):
             def do_POST(self):
