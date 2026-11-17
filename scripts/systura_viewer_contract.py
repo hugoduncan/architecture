@@ -82,6 +82,23 @@ def diagnostic(value):
             (type(value["line"]) is int and value["line"] > 0), "line")
 
 
+def freshness_entry(value):
+    edge(value)
+    fields(value, "source_revision target_revision source_committed_revision "
+           "target_committed_revision source_lifecycle target_lifecycle "
+           "source_pending target_pending status comparison reason", "freshness entry")
+    for endpoint in ("source", "target"):
+        revision(value[f"{endpoint}_revision"], f"{endpoint}_revision")
+        revision(value[f"{endpoint}_committed_revision"],
+                 f"{endpoint}_committed_revision", True)
+        require(value[f"{endpoint}_lifecycle"] in ("active", "retired"), "lifecycle")
+        require(type(value[f"{endpoint}_pending"]) is bool, "pending")
+    require(value["status"] in ("fresh", "stale", "unassessed", "pending"), "status")
+    require(value["comparison"] in ("missing", "match", "mismatch", "no-committed-target"),
+            "comparison")
+    text(value["reason"], "reason")
+
+
 def occurrence(value, ident, number, content):
     fields(value, "id revision commits metadata outgoing exact_available", "occurrence")
     require(value["id"] == ident, "occurrence identity")
@@ -107,7 +124,7 @@ def occurrence(value, ident, number, content):
 def validate(payload, operation, repository, ident=None, returncode=0,
              state="working", number=None):
     """Return the unchanged envelope, or raise; CLI errors remain envelopes."""
-    require(operation in ("graph", "node", "history", "resolve"), "operation")
+    require(operation in ("graph", "node", "history", "resolve", "validate", "status"), "operation")
     fields(payload, "format repository head state scope effect pending diagnostics", "envelope")
     require(payload["format"] == "systura/1", "format")
     failed = "error" in payload
@@ -125,7 +142,8 @@ def validate(payload, operation, repository, ident=None, returncode=0,
     require(payload["state"] == expected_state or
             (failed and payload["state"] is None), "state")
     require(payload["scope"] == (None if failed else
-            "complete" if operation == "graph" else operation), "scope")
+            "complete" if operation == "graph" else
+            "relationship-freshness" if operation == "status" else operation), "scope")
     require(payload["effect"] == "read", "effect")
     strings(payload["pending"], "pending")
     array(payload["diagnostics"], diagnostic, "diagnostics")
@@ -135,8 +153,22 @@ def validate(payload, operation, repository, ident=None, returncode=0,
         text(payload["error"]["message"], "error.message")
         require(isinstance(payload["error"]["detail"], dict), "error.detail")
         require(not {"nodes", "edges", "node", "content", "incoming", "outgoing",
-                     "occurrences", "pre_numbering_commits", "revision"} & payload.keys(),
+                     "occurrences", "pre_numbering_commits", "revision", "dependencies",
+                     "addresses", "node_count", "edge_count", "reviewable_count",
+                     "incomplete_count"} & payload.keys(),
                 "error payload")
+    elif operation == "validate":
+        counts = "node_count edge_count reviewable_count incomplete_count"
+        fields(payload, counts, "validate result")
+        for key in counts.split():
+            require(type(payload[key]) is int and payload[key] >= 0, key)
+    elif operation == "status":
+        fields(payload, "id dependencies addresses", "status result")
+        require(payload["id"] == ident, "selected identity")
+        for group, kind in (("dependencies", "depends-on"), ("addresses", "addresses")):
+            array(payload[group], freshness_entry, group)
+            require(all(e["kind"] == kind and (ident is None or e["source"] == ident)
+                        for e in payload[group]), group)
     elif operation == "graph":
         fields(payload, "nodes edges reviewable_kinds", "graph")
         array(payload["nodes"], node, "nodes")

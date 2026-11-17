@@ -198,3 +198,98 @@ class RetainedContractTests(RepoFixture):
             changed = {**result, "scope": operation}
             with self.assertRaises(IncompatibleOutput):
                 self.checked(changed, operation, returncode=2, state="head")
+
+
+class FindingsContractTests(RepoFixture):
+    def setUp(self):
+        super().setUp()
+        from tests.systura_viewer_fixtures import stage_freshness_changes
+        self.records = stage_freshness_changes(self.repo)
+
+    def checked(self, result, operation, ident=None, **options):
+        return decode(json.dumps(result), operation=operation,
+                      repository=self.repo.root.resolve(), ident=ident, **options)
+
+    def test_real_findings_scopes_states_and_statuses(self):
+        before = tree_state(self.repo.root)
+        head = self.repo.git("rev-parse", "HEAD")
+        for state in ("working", "head"):
+            for operation, args, ident, scope in (
+                    ("validate", [], None, "validate"),
+                    ("status", ["--all"], None, "relationship-freshness"),
+                    ("status", ["B"], "B", "relationship-freshness")):
+                with self.subTest(operation=operation, ident=ident, state=state):
+                    result = self.checked(self.repo.cli(operation, "--state", state, *args),
+                                          operation, ident, state=state)
+                    self.assertEqual(scope, result["scope"])
+                    self.assertEqual(state, result["state"])
+                    if operation == "validate":
+                        self.assertEqual((7, 5, 4, 1), tuple(result[k] for k in
+                                         ("node_count", "edge_count", "reviewable_count", "incomplete_count")))
+                    elif ident is None:
+                        self.assertEqual({"fresh", "stale", "pending", "unassessed"},
+                                         {e["status"] for e in result["dependencies"] + result["addresses"]})
+                    else:
+                        self.assertEqual(["B"], [e["source"] for e in result["dependencies"]])
+        self.assertEqual(before, tree_state(self.repo.root))
+        self.assertEqual(head, self.repo.git("rev-parse", "HEAD"))
+
+    def test_required_fields_and_invalid_types_are_rejected(self):
+        for operation, args in (("validate", []), ("status", ["--all"])):
+            result = self.repo.cli(operation, "--state", "working", *args)
+            for key in result:
+                changed = {**result}
+                del changed[key]
+                with self.subTest(operation=operation, missing=key), self.assertRaises(IncompatibleOutput):
+                    self.checked(changed, operation)
+        for key in result["dependencies"][0]:
+            changed = copy.deepcopy(result)
+            del changed["dependencies"][0][key]
+            with self.subTest(missing=key), self.assertRaises(IncompatibleOutput):
+                self.checked(changed, "status")
+        for key, value in (("source_revision", True), ("target_revision", None),
+                           ("target_committed_revision", 0), ("source_pending", 1),
+                           ("target_lifecycle", "gone"), ("status", "approved"),
+                           ("comparison", "valid"), ("reason", None), ("kind", "addresses")):
+            changed = copy.deepcopy(result)
+            changed["dependencies"][0][key] = value
+            with self.subTest(field=key), self.assertRaises(IncompatibleOutput):
+                self.checked(changed, "status")
+        counts = self.repo.cli("validate", "--state", "working")
+        for value in (True, -1, "7", None):
+            with self.subTest(count=value), self.assertRaises(IncompatibleOutput):
+                self.checked({**counts, "node_count": value}, "validate")
+
+    def test_status_identity_scope_and_ownership_must_match(self):
+        result = self.repo.cli("status", "B")
+        for changed, ident in ((result, None), (result, "C"),
+                               ({**result, "scope": "status"}, "B")):
+            with self.subTest(ident=ident, scope=changed["scope"]), self.assertRaises(IncompatibleOutput):
+                self.checked(changed, "status", ident)
+        result["dependencies"][0]["source"] = "C"
+        with self.assertRaises(IncompatibleOutput):
+            self.checked(result, "status", "B")
+
+    def test_catalog_errors_keep_reported_state_and_no_findings(self):
+        self.records["B"]["links"] = [("Depends on", "A@x", "A")]
+        self.repo.write(self.records)
+        for operation, args, ident in (("validate", [], None), ("status", ["--all"], None),
+                                       ("status", ["B"], "B")):
+            result = self.repo.cli(operation, "--state", "head", *args, code=2)
+            checked = self.checked(result, operation, ident, state="head", returncode=2)
+            self.assertEqual("working", checked["state"])
+            self.assertIsNone(checked["scope"])
+            for key, value in (("scope", "validate"), ("dependencies", []), ("node_count", 0)):
+                with self.subTest(operation=operation, field=key), self.assertRaises(IncompatibleOutput):
+                    self.checked({**result, key: value}, operation, ident, state="head", returncode=2)
+
+    def test_large_status_revisions_and_counts_convert_without_rounding(self):
+        from tests.systura_viewer_fixtures import LARGE_REVISION, retained_model
+        self.repo.commit("large revisions", retained_model())
+        result = browser_value(self.checked(self.repo.cli("status", "B"), "status", "B"))
+        entry = result["dependencies"][0]
+        for key in ("pin", "target_revision", "target_committed_revision"):
+            self.assertEqual(str(LARGE_REVISION), entry[key])
+        self.assertIs(entry["target_pending"], False)
+        counts = browser_value(self.checked(self.repo.cli("validate", "--state", "working"), "validate"))
+        self.assertEqual("2", counts["node_count"])

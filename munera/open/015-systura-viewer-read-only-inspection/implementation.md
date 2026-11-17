@@ -1290,3 +1290,21 @@
   options, and HTTP routes. The adapter still exposes only working graph/node;
   no new operation is reachable through HTTP yet. No CLI or dependency changes.
   Design and plan remain unchanged; the checklist splits this completed part.
+
+## Slice 2 — findings read contracts (2026-11-17)
+
+- Added validate counts and both status forms to contract validation. Status uses
+  scope `relationship-freshness`; `ident=None` selects the all-entries contract.
+  Each group checks relationship kind and, for one ID, source ownership.
+  Status/reason values remain CLI observations, not viewer-derived judgments.
+- Real CLI tests cover both states, all four statuses, counts, exact large
+  revisions, malformed fields, mismatched identity/scope, and working catalog
+  errors for requested HEAD reads. Error envelopes reject findings/count data.
+- CLI validate defaults to HEAD, unlike the viewer's working default. Tests must
+  pass `--state working` explicitly when checking the default viewer contract.
+- Verification: `python3 -m unittest tests.test_systura_viewer_contract
+  tests.test_systura_viewer_fixtures tests.test_systura_viewer_process
+  tests.test_systura_status` passed 54 tests (32.644 s); `git diff --check` passed.
+- Next: extend adapter parameters and startup conflict options, then HTTP routes.
+  New reads are not yet reachable through the service. No CLI or dependency
+  changes. Design and plan remain unchanged.
