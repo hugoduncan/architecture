@@ -3452,3 +3452,8 @@
 ## Implementation review — 2026-11-17
 
 - Added 4 steps to be addressed.
+
+## Review follow-up 1 — 2026-11-17
+
+- Addressed 1 review step: render only changed regional inputs; retain disclosures and restore replaced control focus. Real keyboard checks cover category activation and unrelated detail reads with graph/basis disclosures open.
+- Verification: keyboard passed 3 tests; Node passed 69 tests; diff check passed. No new component or model decision; design is unchanged.

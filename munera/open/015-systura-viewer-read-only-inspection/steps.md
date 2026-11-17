@@ -209,7 +209,7 @@ dated evidence in implementation.md, and a commit. All nine implementation slice
 
 ## Implementation review follow-ups — 2026-11-17
 
-- [ ] Preserve keyboard focus and open disclosures when unrelated regions update.
+- [x] Preserve keyboard focus and open disclosures when unrelated regions update.
   `viewer/app.mjs` calls `show()` for every queue notification and category change;
   it rebuilds all observation blocks, both findings streams, and most evidence
   content even when their inputs have not changed. In real Chromium, focusing and

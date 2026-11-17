@@ -21,6 +21,33 @@ let shownHistoricalText = null;
 const region = name => driver.state.regions[name] || emptyRegion();
 const context = () => ({selected, evidence, state: byId('state').value});
 
+// Each render boundary owns its inputs and its local interaction state.
+const shownInputs = new WeakMap();
+function update(container, inputs, render) {
+  const previous = shownInputs.get(container);
+  if (previous && inputs.every((value, index) => value === previous[index])) return;
+  shownInputs.set(container, inputs);
+  const disclosures = [...container.querySelectorAll('details')].map(item => item.open);
+  const active = container.contains(document.activeElement) ? document.activeElement : null;
+  const controls = [...container.querySelectorAll('button, summary')];
+  const activeIndex = controls.indexOf(active);
+  const label = active?.textContent;
+  render();
+  [...container.querySelectorAll('details')].forEach((item, index) => {
+    if (disclosures[index] !== undefined) item.open = disclosures[index];
+  });
+  if (active && !active.isConnected) {
+    const replacements = [...container.querySelectorAll('button, summary')];
+    const replacement = replacements[activeIndex]?.textContent === label
+      ? replacements[activeIndex] : replacements.find(item => item.textContent === label);
+    (replacement || container).focus();
+  }
+}
+
+function showObservation(container, value) {
+  update(container, [value], () => renderRegionObservation(container, regionDisplay(value)));
+}
+
 function showList() {
   const graph = region('graph').good?.result;
   if (!graph) return;
@@ -58,7 +85,7 @@ function showEvidence() {
     target: comparison.current, basis: comparison.basis,
   };
   for (const [name, part] of Object.entries(parts)) {
-    renderRegionObservation(part.observation, regionDisplay(region(`evidence-${name}`)));
+    showObservation(part.observation, region(`evidence-${name}`));
   }
   // Agreement uses only completed current reads. Retained content stays under
   // its own regional stale observation and is never a current comparison input.
@@ -68,15 +95,18 @@ function showEvidence() {
   };
   const status = current('status'), source = current('source'), target = current('target');
   const agreement = evidenceAgreement(evidence, status?.result, source?.result, target?.result);
-  renderEvidenceAgreement(byId('evidence-agreement'), agreement,
-    {status: status?.observation, source: source?.observation, target: target?.observation});
+  update(byId('evidence-agreement'), [evidence, status, source, target], () =>
+    renderEvidenceAgreement(byId('evidence-agreement'), agreement,
+      {status: status?.observation, source: source?.observation, target: target?.observation}));
   const retainedStatus = region('evidence-status').good?.result;
   const entry = evidenceAgreement(evidence, retainedStatus, null, null).entry;
   const input = evidenceDetails(evidence, entry, region('evidence-source').good?.result,
     region('evidence-target').good?.result);
-  renderEvidenceFacts(parts.status.content, input);
-  renderEvidenceEndpoint(parts.source.content, input.source, 'source', input.sourceNote);
-  renderEvidenceEndpoint(parts.target.content, input.target, 'target');
+  update(parts.status.content, [evidence, retainedStatus], () => renderEvidenceFacts(parts.status.content, input));
+  update(parts.source.content, [evidence, region('evidence-source').good], () =>
+    renderEvidenceEndpoint(parts.source.content, input.source, 'source', input.sourceNote));
+  update(parts.target.content, [evidence, region('evidence-target').good], () =>
+    renderEvidenceEndpoint(parts.target.content, input.target, 'target'));
   const basis = region('evidence-basis');
   byId('evidence-basis-message').textContent = basis.good && basis.phase === 'idle' && !basis.failure && basis.stale
     ? agreement.entry?.pin === null
@@ -95,27 +125,27 @@ function showEvidence() {
 }
 
 function showBasis() {
-  renderBasis(comparison.basis.content, shownBasis?.result, basisChoice, commits => {
+  update(comparison.basis.content, [shownBasis, basisChoice], () => renderBasis(comparison.basis.content, shownBasis?.result, basisChoice, commits => {
     basisChoice = basisSelection(shownBasis.result, shownBasis.result, commits);
     showBasis();
-  });
+  }));
 }
 
 function show() {
   showEvidence();
   for (const name of ['graph', 'detail-node', 'detail-status', 'structural', 'freshness', 'history', 'historical-text']) {
-    renderRegionObservation(byId(`${name}-observation`), regionDisplay(region(name)));
+    showObservation(byId(`${name}-observation`), region(name));
   }
   const structural = region('structural');
-  renderStructuralFindings(byId('structural-content'),
+  update(byId('structural-content'), [structural.good, structural.failure, categories.structural], () => renderStructuralFindings(byId('structural-content'),
     structural.good ? structuralFindings(structural.good.result, categories.structural) : null, select,
     {failed: Boolean(structural.failure),
-      changeCategory: value => { categories.structural = value; show(); }});
+      changeCategory: value => { categories.structural = value; show(); }}));
   const freshness = region('freshness');
-  renderFreshnessFindings(byId('freshness-content'),
+  update(byId('freshness-content'), [freshness.good, freshness.failure, categories.freshness], () => renderFreshnessFindings(byId('freshness-content'),
     freshness.good ? freshnessFindings(freshness.good.result, categories.freshness) : null, select,
     {failed: Boolean(freshness.failure), inspect,
-      changeCategory: value => { categories.freshness = value; show(); }});
+      changeCategory: value => { categories.freshness = value; show(); }}));
   const graph = region('graph').good;
   if (graph !== shownGraph) {
     shownGraph = graph;
@@ -135,9 +165,9 @@ function show() {
     showMembership();
   }
   const detailStatus = region('detail-status');
-  renderDetailFreshness(byId('detail-freshness-content'),
+  update(byId('detail-freshness-content'), [node, detailStatus.good, detailStatus.failure], () => renderDetailFreshness(byId('detail-freshness-content'),
     node ? detail(node.result, node.observation.loadedAt) : null,
-    detailStatus.good?.result, select, {failed: Boolean(detailStatus.failure)});
+    detailStatus.good?.result, select, {failed: Boolean(detailStatus.failure)}));
   byId('retained-history').hidden = selected === null;
   const retained = region('history').good;
   if (retained !== shownHistory) {
@@ -196,6 +226,7 @@ byId('close-evidence').addEventListener('click', () => {
   for (const id of ['evidence-status-content', 'evidence-source-content', 'evidence-agreement']) byId(id).replaceChildren();
   comparison.basis.content.replaceChildren();
   comparison.current.content.replaceChildren();
+  for (const container of [byId('evidence-status-content'), byId('evidence-source-content'), byId('evidence-agreement'), comparison.basis.content, comparison.current.content]) shownInputs.delete(container);
   driver.change('close');
   const control = [...document.querySelectorAll('[data-inspect-location]')].find(item =>
     item.dataset.inspectLocation === location && item.dataset.edgeKey === key);

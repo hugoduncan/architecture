@@ -111,11 +111,16 @@ try {
   await enter();
   await until(`document.querySelector('[data-role="retained-basis"] pre')`);
   // Source navigation must also work by keyboard, not just expose a named button.
+  await focus('#graph-observation summary');
+  await enter();
+  await focus('[data-role="basis-pane"] details summary');
+  await enter();
   const targetDetailTime = await evaluate(`document.querySelector('#detail-node-observation').textContent`);
   await focus('#evidence-select-source');
   await enter();
   await until(`document.querySelector('#detail h2')?.textContent === 'R1' && document.querySelector('#detail-status-observation [data-state="ready"]')`);
   assert.notEqual(await evaluate(`document.querySelector('#detail-node-observation').textContent`), targetDetailTime);
+  assert.equal(await evaluate(`document.querySelector('#graph-observation details').open && document.querySelector('[data-role="basis-pane"] details').open`), true, 'unrelated reads preserve graph and evidence disclosures');
   assert.equal(await evaluate(`!document.querySelector('#evidence').hidden && Boolean(document.querySelector('[data-role="retained-basis"] pre'))`), true);
   await focus('#close-evidence');
   await enter();
@@ -141,6 +146,7 @@ try {
   assert.ok(staleIndex > 0);
   await focus(`#freshness-content fieldset button:nth-of-type(${staleIndex})`);
   await enter();
+  assert.equal(await evaluate(`document.activeElement.matches('#freshness-content fieldset button[aria-pressed="true"]')`), true, 'category activation retains keyboard focus');
   assert.equal(await evaluate(`!document.querySelector('#freshness-content [data-inspect-location]') && !document.querySelector('#evidence').hidden && Boolean(document.querySelector('[data-role="retained-basis"] pre'))`), true);
   await focus('#close-evidence');
   await enter();
