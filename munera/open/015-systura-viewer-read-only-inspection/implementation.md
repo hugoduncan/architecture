@@ -2652,3 +2652,15 @@
 - Next: combined acceptance-6–7 reconciliation and integrated acceptance remain
   open. Design and plan remain unchanged; this verifies their explicit Refresh
   case. No dependencies, components, CLI behavior, or Clojure changes were needed.
+
+## Slice 7 — combined evidence acceptance run (2026-11-17)
+
+- Ran all evidence modules together: 20 real Chromium/CLI tests passed (92.825 s).
+  History passed 2 tests; observations passed 1 test; Node passed 69 tests.
+  Added evidence-acceptance.md to map acceptance clauses to executed modules and
+  distinguish feature evidence from remaining safety and semantic obligations.
+- Next: reconcile overview/cross-representation coverage in slice 3 and verify
+  no-write/no-confirmation in slice 8 before closing acceptance 6–7. The checklist
+  now separates the completed combined run from those remaining checks. Design
+  remains unchanged; plan links the evidence map. No production changes, mocks,
+  dependencies, components, CLI behavior, or Clojure changes were needed.
