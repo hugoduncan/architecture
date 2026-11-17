@@ -49,6 +49,13 @@
     `project-decisions.md` (1056), because table pipes and dashes count as words.
     The ramora measure recorded above (tokens with a letter or digit) gives under
     1000. Do not file this again unless real prose grows.
+- 2026-11-17 third ambiguity review added 1 new design step (structural error display).
+  - CLI facts: `CatalogError` is raised while the catalogs load, and
+    `read_capture` loads both states for every read. So a structural error in the
+    working tree fails all reads, `--state head` and `history` included. In a
+    successful read, `validate` and `status` diagnostics are only
+    `incomplete-pin`/`incomplete`. A duplicate edge key fails the catalog
+    (`invalid-catalog`), so detail freshness cannot get two entries for one key.
 
 ## Guidance for addressing the design steps
 

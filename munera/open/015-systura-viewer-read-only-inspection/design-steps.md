@@ -123,3 +123,17 @@
   pin. Decision 1 says that each evidence view uses four reads. Write "up to four
   reads" and state the condition for the basis read, so that the Systura handoff
   record matches the design.
+- [ ] Define how the viewer shows a structural error.
+  The structural stream lists diagnostics with a count for each `severity`, and
+  priority maps structural `error` to `high`. Acceptance item 4 needs "a structural
+  error" as one finding case. But a successful `validate` read contains only
+  `incomplete` diagnostics. A structural error (for example a malformed pin) makes
+  the CLI fail the whole read with an `invalid-catalog` error envelope. That
+  envelope has one `error` diagnostic. A working-tree error also makes every other
+  read fail: `graph`, `node`, `status`, `history`, and `resolve` in both states
+  (checked on the CLI 2026-11-17). State how the structural region shows a failed
+  `validate` read. Say whether it lists the envelope diagnostic as a finding with an
+  `error` count, or shows "Structural findings unavailable" with the CLI error
+  (task-014 rule: error envelopes stay errors). State the expected display of the
+  other regions in that case. Write acceptance item 4 to match. Do not add reads or
+  change the CLI.
