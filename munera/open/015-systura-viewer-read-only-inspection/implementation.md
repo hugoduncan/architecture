@@ -889,3 +889,30 @@
     link-evidence "Opening and identity" and "Refresh", items 7–8, and task
     decisions 5 and 8: consistent. The item 8 Refresh order and Close case follow
     from the drop rule.
+
+## Guidance for the fourteenth-round design step
+
+- Principles: the earlier guidance still applies (no scope, CLI, or read changes;
+  one source observation for each value; no verdict; no new frame, hook, or state
+  value). Do not reopen the 38 resolved steps. Task decision 8 is user-confirmed;
+  an open row only applies its queue, drop, and generation rules. State the rule
+  once, in the read-boundary change table; other files refer to it.
+- Task-014 facts (`viewer/app.mjs`): page open calls the same `refresh()` as the
+  Refresh control (module-level `refresh();`), and that function reads only
+  `graph`. The Back button pops the browser history and calls `loadSelection`, the
+  same path as a list click. So with task 015 rules, Back is "Select a
+  proposition" (it removes the earlier history regions). Task-014 Back rule:
+  `munera/closed/014-systura-viewer-skeleton/design/exploration-and-observations.md`
+  (traversal and Back request the endpoint by ID). That file also requires a
+  distinct "initial loading" display (VIEW-R12).
+- An open row has no selection and no evidence, so its read list is the Refresh
+  list without the detail and evidence entries, in the default state ("Working
+  tree", `state-filters-and-overview.md`). With no kept results, the parts on open
+  follow the no-block and waiting rules in "Read-state label"
+  (`design/semantic-presentation/representation-selection.md`, 994 ramora words).
+- Word budget: `design/read-boundary.md` is 998 (ramora measure). Add the row with
+  an equal trim, or split the file by the ramora rule. Possible trims: "Search
+  stays a browser filter over the graph observation." (task-014 rule), and the
+  ID clause "The service never interprets an ID beyond syntax."
+- If a test must show the open order, add it to item 8
+  (`design/acceptance/failures-safety-and-handoff.md`, which has room).
