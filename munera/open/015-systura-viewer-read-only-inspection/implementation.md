@@ -547,3 +547,17 @@
     part also has no block. Removing history on a new selection returns the
     history parts to no block.
   - Ramora measure (wc -w): representation-selection 870, evidence-and-presentation 565.
+
+- 2026-11-17 tenth architecture review (after the ninth-round steps were
+  resolved) added 1 new design step (review-step context in decision 4).
+  - The no-block rule for a part with no read fits VIEW-R4 (show only reported
+    state) and the semantic-UI skill. Removing the review-step frame fits VIEW-R9
+    ("Use only context needed by actual workflows").
+  - Finding: decision 4 records the omitted capability context but not the
+    omitted review-step context, although VIEW-R9 lists both. Classified as
+    architectural because it concerns the traceability of the Systura handoff to
+    VIEW-R9, not wording. The ninth-round guidance said decision 4 needed no
+    change because it names no frames; this review overrides that note, because
+    VIEW-R9 names review step as a context.
+  - Ramora measure (tokens with a letter or digit): read-boundary 996,
+    link-evidence 991; all other task files are under 900.

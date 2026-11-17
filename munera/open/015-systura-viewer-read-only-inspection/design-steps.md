@@ -294,3 +294,18 @@
   its first Load. Also make item 7 refer to the `data-state` rule. "Load-state frame
   of its visible load status" can mean `stale` for a failed read with a kept stale
   result, but the rule gives `failed`.
+- [ ] Record the omitted review-step context in project decision 4 for handoff.
+  VIEW-R9 lists the semantic contexts "available space, interaction mode,
+  capabilities, loading state, and review step", and permits "only context needed
+  by actual workflows". The ninth-round resolution removed the review-step frame
+  (`vocabulary-and-regions.md`: "A review-step frame is not modeled"). Project
+  decision 4 is the handoff record that "Addresses VIEW-R9". It records "Space is
+  CSS only; no capability context until writes exist", but it does not record the
+  review-step omission. So the Systura handoff does not trace this VIEW-R9 choice.
+  In the chosen alternative of
+  `project-decisions/4-resolve-representation-by-override-region-default-then-fallback.md`,
+  state how the design handles each VIEW-R9 context: space by CSS only, interaction
+  mode by native controls, load state as the only frame, and no capability or
+  review-step context until the write task. Relate the omission to the VIEW-R9
+  clause "Use only context needed by actual workflows". Do not change the design
+  rule or scope.
