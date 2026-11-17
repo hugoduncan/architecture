@@ -1544,3 +1544,23 @@
 - Next: driver/control and regional observation integration remain open. New
   feature renderers still need semantic wiring when added. Design and plan remain
   unchanged; this pass does not claim state-selection or evidence UI completion.
+
+## Slice 3 — app controls and regional observations (2026-11-17)
+
+- App controls now use ReadDriver: open, selection, Back, Refresh, and Working/HEAD.
+  Graph, detail node/status, and both findings streams show separate observations.
+  Finding entries and detail freshness entries remain for slice 5; only their
+  observation blocks are connected here. Detail suppresses its old duplicate
+  provenance block when the app supplies the regional block.
+- Real control tests found a driver drain race: a MutationObserver can enqueue
+  after the last completion notification but before promise cleanup. Cleanup now
+  restarts draining if pending reads remain. The control test failed before this
+  fix and passes with it; no timing sleeps or mocks are used.
+- Verification: browser-app, browser-observations, driver-ordering, and HTTP
+  modules passed 12 tests (16.790 s); Node suite passed 40 tests; diff check passed.
+  App test checks exact request order, state labels, Back, and repository/index/HEAD
+  preservation. Driver barrier tests still pass, but control-driven barriers and
+  catalog-state mismatch remain open. No dependencies, CLI, or Clojure changes.
+- Design and plan are unchanged. Next: control-driven barrier/failure coverage,
+  then remaining slice-3 integration. Existing task-014 browser scenarios may need
+  their old status/observation selectors updated to the new regional displays.

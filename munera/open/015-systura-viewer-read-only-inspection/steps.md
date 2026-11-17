@@ -32,15 +32,18 @@ dated evidence in implementation.md, and a commit. Slices 1–2 are complete; sl
 - [x] Add the browser queue driver and verify change-table reads, conditional basis resolution, and failure continuation through real Chromium/service/CLI reads.
 - [x] Verify driver Refresh/selection overlap with a real CLI entry barrier: sequential sends, superseded unsent detail drops, and remaining findings before new detail.
 - [x] Verify an obsolete sent detail response is discarded at the driver boundary with a real CLI entry barrier; the replacement detail and status complete.
-- [ ] Connect the driver to app controls and regional rendering; verify control-driven overlap and obsolete sent responses with real entry barriers.
-- [ ] Add Working/HEAD selection and page-open scheduling; verify graph, validate, status-all open order and fixed-state exclusion on state changes.
+- [x] Connect the driver to app controls and regional rendering; verify selection, Back, Refresh, and state changes with real browser reads.
+- [ ] Verify control-driven overlap and obsolete sent responses with real entry barriers.
+- [x] Add Working/HEAD selection and page-open scheduling; verify graph, validate, status-all open order and selected-state reads.
+- [ ] Verify fixed-state exclusion through app controls when history and evidence are connected.
 - [x] Add pure representation selection, region defaults, nested overrides, fallback diagnostics, and independent priority mapping; test every supported pair and unchanged meaning under priority changes.
 - [x] Connect proposition list rendering to semantic selection, priority, visible fallback, and styling hooks; verify identity fields and unchanged meaning in Chromium.
 - [x] Connect existing detail proposition and relationship renderers to semantic inputs and hooks; verify literal identity, emphasis, fallback, and navigation in Chromium.
 - [ ] Connect new finding, occurrence, overview, and evidence renderers to semantic inputs as those features are added.
 - [x] Add pure regional display inputs; test waiting without a block, separate requested/reported states, stale content provenance, and failure precedence.
 - [x] Add regional observation DOM rendering; verify waiting/no-read blocks, load hooks, failure precedence, retained provenance, and requested/reported state labels in real Chromium.
-- [ ] Connect regional observation rendering to app parts; verify state labels through control-driven reads, including catalog-state mismatch.
+- [x] Connect regional observations to graph, detail node/status, and findings parts; verify state labels through controls.
+- [ ] Verify catalog-state mismatch and connect history/evidence observation parts when added.
 - [ ] Run focused queue, presentation, and browser-state tests; record results and commit slice 3.
 
 ## Slice 4 — Exploration

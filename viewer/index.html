@@ -12,22 +12,27 @@
     <p>Read-only prototype.</p>
     <button id="refresh" type="button">Refresh</button>
     <button id="back" type="button" disabled>Back</button>
+    <label for="state">Model state</label>
+    <select id="state"><option value="working">Working tree</option><option value="head">Committed (HEAD)</option></select>
     <div class="explorer">
       <section aria-label="Proposition list">
         <h2>Propositions</h2>
         <label for="search">Search ID or title</label>
         <input id="search" type="search">
         <button id="clear-search" type="button">Clear search</button>
-        <p id="graph-status" role="status"></p>
-        <section aria-label="Failed graph read"><div id="graph-failure"></div></section>
+        <div id="graph-observation" aria-live="polite"></div>
         <div id="list"></div>
-        <details><summary>Graph observation</summary><div id="graph-observation"></div></details>
+
       </section>
       <section aria-label="Selected proposition">
         <p id="detail-status" role="status">Select a proposition.</p>
+        <div id="detail-node-observation" aria-live="polite"></div>
         <div id="detail"></div>
+        <section aria-label="Detail freshness"><div id="detail-status-observation"></div></section>
       </section>
     </div>
+    <section aria-label="Structural findings"><h2>Structural findings</h2><div id="structural-observation"></div></section>
+    <section aria-label="Freshness findings"><h2>Freshness findings</h2><div id="freshness-observation"></div></section>
   </main>
   <script type="module" src="/app.mjs"></script>
 </body>

@@ -68,7 +68,7 @@ export function renderList(container, input, select) {
   counts.textContent = `${input.visible} / ${input.total} propositions. ${status}`;
 }
 
-export function renderDetail(container, input, select) {
+export function renderDetail(container, input, select, {includeObservation = true} = {}) {
   const document = container.ownerDocument;
   const provenance = element(document, 'section');
   provenance.setAttribute('aria-label', 'Detail observation');
@@ -78,7 +78,8 @@ export function renderDetail(container, input, select) {
   proposition.append(element(document, 'h2', input.node.id),
     fields(document, input.node), element(document, 'h3', 'Definition'),
     element(document, 'pre', input.content));
-  container.replaceChildren(proposition, provenance);
+  container.replaceChildren(proposition);
+  if (includeObservation) container.append(provenance);
   for (const direction of ['incoming', 'outgoing']) {
     const section = element(document, 'section');
     section.setAttribute('aria-label', `${direction} relationships`);

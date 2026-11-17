@@ -12,11 +12,20 @@ export class ReadDriver extends EventTarget {
 
   change(action, context) {
     this.#queue = queueChange(this.#queue, planChange(action, context));
-    if (!this.#running) {
-      this.#running = Promise.resolve().then(() => this.#drain())
-        .finally(() => { this.#running = null; });
-    }
+    this.#start();
     this.#notify();
+    return this.#running;
+  }
+
+  #start() {
+    if (this.#running) return;
+    this.#running = Promise.resolve().then(() => this.#drain())
+      .finally(() => {
+        this.#running = null;
+        // A DOM observer can queue a change after the last completion notification
+        // but before this promise settles. Do not leave that change waiting.
+        if (this.#queue.pending.length) return this.#start();
+      });
     return this.#running;
   }
 

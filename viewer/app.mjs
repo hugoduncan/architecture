@@ -1,66 +1,50 @@
-import {readGraph, readNode} from './reads.mjs';
-import {listItems, observation, detail} from './presentation.mjs';
-import {renderList, renderObservation, renderDetail} from './render.mjs';
+import {ReadDriver} from './driver.mjs';
+import {listItems, detail} from './presentation.mjs';
+import {emptyRegion, regionDisplay} from './regions.mjs';
+import {renderList, renderRegionObservation, renderDetail} from './render.mjs';
 
 const byId = id => document.getElementById(id);
-let graph = null;
+const driver = new ReadDriver();
 let selected = null;
 const history = [];
-let graphGeneration = 0;
-let selectionGeneration = 0;
-
-function failure(error) {
-  return `${error.code || 'read-error'}: ${error.message}`;
-}
+let shownGraph = null;
+let shownDetail = null;
+const region = name => driver.state.regions[name] || emptyRegion();
+const context = () => ({selected, state: byId('state').value});
 
 function showList() {
+  const graph = region('graph').good?.result;
   if (graph) renderList(byId('list'), listItems(graph, byId('search').value), select);
 }
 
-async function loadSelection(id) {
-  const generation = ++selectionGeneration;
-  byId('detail').replaceChildren();
-  byId('detail-status').textContent = `Loading ${id}…`;
-  byId('back').disabled = history.length === 0;
-  try {
-    const result = await readNode(id);
-    if (generation !== selectionGeneration) return;
-    renderDetail(byId('detail'), detail(result, new Date().toISOString()), select);
-    const absent = graph && !graph.nodes.some(node => node.id === id);
-    byId('detail-status').textContent = `Loaded ${id}.${absent ? ' Not in loaded list.' : ''}`;
-  } catch (error) {
-    if (generation !== selectionGeneration) return;
-    byId('detail-status').textContent = `${id} — ${failure(error)} Retry with Refresh.`;
-    if (error.cliResult) renderObservation(byId('detail'), observation(error.cliResult, new Date().toISOString()));
+function show() {
+  for (const name of ['graph', 'detail-node', 'detail-status', 'structural', 'freshness']) {
+    renderRegionObservation(byId(`${name}-observation`), regionDisplay(region(name)));
   }
+  const graph = region('graph').good;
+  if (graph !== shownGraph) {
+    shownGraph = graph;
+    showList();
+  }
+  const node = region('detail-node').good;
+  if (node !== shownDetail) {
+    shownDetail = node;
+    if (node) {
+      renderDetail(byId('detail'), detail(node.result, node.observation.loadedAt), select,
+        {includeObservation: false});
+    } else byId('detail').replaceChildren();
+  }
+  const absent = graph && selected !== null && !graph.result.nodes.some(node => node.id === selected);
+  byId('detail-status').textContent = selected === null ? 'Select a proposition.'
+    : absent ? `${selected}: Not in loaded list.` : selected;
+  byId('back').disabled = history.length === 0;
 }
 
 function select(id) {
+  const previousSelected = selected;
   if (selected !== null && selected !== id) history.push(selected);
   selected = id;
-  return loadSelection(id);
-}
-
-async function refresh() {
-  const generation = ++graphGeneration;
-  ++selectionGeneration;
-  byId('detail').replaceChildren();
-  byId('detail-status').textContent = selected === null ? 'Select a proposition.' : 'Detail invalidated. Refreshing…';
-  byId('graph-failure').replaceChildren();
-  byId('graph-status').textContent = graph ? 'Loading graph. Retained list is stale.' : 'Loading graph…';
-  try {
-    const result = await readGraph();
-    if (generation !== graphGeneration) return;
-    graph = result;
-    showList();
-    renderObservation(byId('graph-observation'), observation(result, new Date().toISOString()));
-    byId('graph-status').textContent = 'Graph loaded. Graph and detail are separate observations.';
-  } catch (error) {
-    if (generation !== graphGeneration) return;
-    if (error.cliResult) renderObservation(byId('graph-failure'), observation(error.cliResult, new Date().toISOString()));
-    byId('graph-status').textContent = `${failure(error)}${graph ? ' Retained list is stale.' : ''} Retry with Refresh.`;
-  }
-  if (selected !== null) await loadSelection(selected);
+  return driver.change('select', {...context(), previousSelected});
 }
 
 byId('search').addEventListener('input', showList);
@@ -71,8 +55,11 @@ byId('clear-search').addEventListener('click', () => {
 });
 byId('back').addEventListener('click', () => {
   if (!history.length) return;
+  const previousSelected = selected;
   selected = history.pop();
-  loadSelection(selected);
+  driver.change('select', {...context(), previousSelected});
 });
-byId('refresh').addEventListener('click', refresh);
-refresh();
+byId('refresh').addEventListener('click', () => driver.change('refresh', context()));
+byId('state').addEventListener('change', () => driver.change('state', context()));
+driver.addEventListener('change', show);
+driver.change('open');

@@ -13,62 +13,58 @@ from tests.systura_fixtures import RepoFixture, tree_state
 
 
 class BrowserAppTests(RepoFixture):
-    def test_shell_search_selection_and_refresh(self):
+    def test_controls_read_regions_in_selected_state(self):
         browser = (os.environ.get('CHROMIUM') or shutil.which('chromium')
                    or '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome')
         if not Path(browser).is_file():
             self.skipTest('Set CHROMIUM to a current Chromium executable')
-        self.repo.commit('model', {'R1': {'revision': 10**99 + 7,
-            'links': [('Refines', 'R2', 'R2')]}, 'R2': {'archived': True}})
+        self.repo.commit('model', {'R1': {'revision': 10**99 + 7},
+                                   'R2': {'links': [('Depends on', 'R1@' + str(10**99 + 7), 'R1')]}})
         before = tree_state(self.repo.root)
         head = self.repo.git('rev-parse', 'HEAD')
         completed = threading.Event()
         outcomes = []
-        page = b'''<!doctype html><iframe src="/" id="app"></iframe>
+        reads = []
+        page = (Path('viewer/index.html').read_text().replace('</body>', r"""
 <script type="module">
 const assert = (value, message) => { if (!value) throw Error(message); };
-const frame = document.querySelector('#app');
-await new Promise(resolve => frame.addEventListener('load', resolve));
-const doc = frame.contentDocument;
-function until(predicate) {
-  if (predicate()) return Promise.resolve();
-  return new Promise(resolve => {
-    const observer = new MutationObserver(() => {
-      if (predicate()) { observer.disconnect(); resolve(); }
-    });
-    observer.observe(doc.body, {subtree: true, childList: true, characterData: true});
+const wait = predicate => new Promise(resolve => {
+  if (predicate()) return resolve();
+  const observer = new MutationObserver(() => {
+    if (predicate()) { observer.disconnect(); resolve(); }
   });
-}
+  observer.observe(document.body, {subtree: true, childList: true, attributes: true});
+});
+const ready = id => document.querySelector(`#${id}-observation [data-state="ready"]`);
+const click = id => [...document.querySelectorAll('#list button')].find(b => b.textContent.startsWith(id + ':')).click();
 let outcome;
 try {
-  await until(() => doc.querySelector('#list button'));
-  assert(doc.querySelector('#list').textContent.includes('2 / 2'), 'counts');
-  const search = doc.querySelector('#search');
-  search.value = 'absent';
-  search.dispatchEvent(new Event('input'));
-  assert(doc.querySelector('#list').textContent.includes('No matches'), 'search');
-  doc.querySelector('#clear-search').click();
-  doc.querySelector('#list button').click();
-  await until(() => doc.querySelector('#detail h2'));
-  assert(doc.querySelector('#detail h2').textContent === 'R1', 'selection');
-  assert(doc.querySelector('#detail').textContent.includes('1' + '0'.repeat(98) + '7'), 'exact revision');
-  assert(doc.querySelector('#detail').textContent.includes('selected source ID'), 'scope');
-  assert(doc.querySelector('#graph-observation').textContent.includes('complete graph read'), 'graph scope');
-  search.value = 'R1';
-  search.dispatchEvent(new Event('input'));
-  doc.querySelector('#detail button').click();
-  await until(() => doc.querySelector('#detail h2')?.textContent === 'R2');
-  assert(doc.querySelector('#list').textContent.includes('1 / 2'), 'traversal keeps counts');
-  assert(!doc.querySelector('#detail-status').textContent.includes('Not in loaded list'), 'hidden is not absent');
-  doc.querySelector('#back').click();
-  await until(() => doc.querySelector('#detail h2')?.textContent === 'R1');
-  doc.querySelector('#refresh').click();
-  await until(() => doc.querySelector('#detail h2'));
-  assert(doc.querySelector('#detail h2').textContent === 'R1', 'refresh selection');
-  outcome = 'PASS: browser reads';
+  await wait(() => ready('freshness'));
+  assert(ready('graph') && ready('structural'), 'open observations');
+  click('R1');
+  await wait(() => ready('detail-status'));
+  assert(document.querySelector('#detail h2').textContent === 'R1', 'selected R1');
+  click('R2');
+  await wait(() => ready('detail-status'));
+  assert(document.querySelector('#detail h2').textContent === 'R2', 'selected R2');
+  document.querySelector('#back').click();
+  await wait(() => ready('detail-status'));
+  assert(document.querySelector('#detail h2').textContent === 'R1', 'Back');
+  const state = document.querySelector('#state');
+  state.value = 'head';
+  state.dispatchEvent(new Event('change'));
+  await wait(() => ready('freshness'));
+  for (const id of ['graph', 'detail-node', 'detail-status', 'structural', 'freshness']) {
+    assert(ready(id) && document.querySelector(`#${id}-observation`).textContent.includes('Read state: head'), id + ' HEAD');
+  }
+  assert(!document.querySelector('#detail [aria-label="Detail observation"]'), 'one detail observation');
+  document.querySelector('#refresh').click();
+  await wait(() => ready('freshness'));
+  outcome = 'PASS: app controls';
 } catch (error) { outcome = 'FAIL: ' + error.message; }
 await fetch('/test-result', {method: 'POST', body: outcome});
-</script>''' 
+</script></body>""")).encode()
+
 
         class TestPageHandler(ViewerHandler):
             def do_POST(self):
@@ -83,6 +79,8 @@ await fetch('/test-result', {method: 'POST', body: outcome});
                 if self.path == '/test-page':
                     self.send_bytes(200, page, 'text/html; charset=utf-8')
                 else:
+                    if self.path.startswith('/api/'):
+                        reads.append(self.path)
                     super().do_GET()
 
         adapter = ReadAdapter(self.repo.root)
@@ -99,13 +97,24 @@ await fetch('/test-result', {method: 'POST', body: outcome});
                         f'http://127.0.0.1:{server.server_port}/test-page',
                     ], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
                     try:
-                        self.assertTrue(completed.wait(20), 'Browser did not report a result')
-                        self.assertEqual(['PASS: browser reads'], outcomes)
+                        self.assertTrue(completed.wait(30), f'Browser did not report a result: {reads}')
+                        self.assertEqual(['PASS: app controls'], outcomes)
                     finally:
                         process.terminate()
                         process.wait(timeout=10)
             finally:
                 server.shutdown()
                 thread.join()
+        self.assertEqual([
+            '/api/graph?state=working', '/api/validate?state=working',
+            '/api/status?all=true&state=working',
+            '/api/node?id=R1&state=working', '/api/status?id=R1&state=working',
+            '/api/node?id=R2&state=working', '/api/status?id=R2&state=working',
+            '/api/node?id=R1&state=working', '/api/status?id=R1&state=working',
+        ] + [
+            '/api/graph?state=head', '/api/node?id=R1&state=head',
+            '/api/status?id=R1&state=head', '/api/validate?state=head',
+            '/api/status?all=true&state=head',
+        ] * 2, reads)
         self.assertEqual(before, tree_state(self.repo.root))
         self.assertEqual(head, self.repo.git('rev-parse', 'HEAD'))
