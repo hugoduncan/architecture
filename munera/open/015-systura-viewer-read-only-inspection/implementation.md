@@ -1079,3 +1079,17 @@
     so focus after an endpoint selection usually finds a control.
   - Ramora measure: read-boundary 999, representation-selection 991, link-evidence
     files under 470. Any read-boundary addition needs a trim or a split.
+
+- 2026-11-17 seventeenth architecture review (after the sixteenth-round steps were
+  resolved): no architectural review feedback.
+  - Task decision 10 fits the ownership split: open evidence, occurrence choice,
+    and the opening control (edge key, location) are browser-owned disposable
+    state; no read, route, or service behavior is added. Removing another edge's
+    content at once keeps one source edge per region (invariants 2 and 6). Keeping
+    the choice on a same-key Inspect matches link-evidence "Refresh" and project
+    decision 2 (no default, not "no kept choice").
+  - Close focus by (edge key, location) fits VIEW-R11 (keyboard, visible focus) and
+    the `replaceChildren` re-render. "Detail or freshness findings" matches
+    findings.md: only freshness entries have “Inspect evidence”.
+  - Task decision 10 as a task decision (not a project decision) follows the
+    task decisions 8–9 pattern; not filed.
