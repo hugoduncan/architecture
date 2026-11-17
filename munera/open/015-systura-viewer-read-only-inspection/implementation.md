@@ -381,3 +381,28 @@
     unchanged. Ramora measure: findings 513, semantic-presentation 799.
   - Implementation consequence: keep the category filter outside each stream's
     result, so a new read or a failure does not reset it.
+
+## Guidance for the seventh-round design step
+
+- Principles: the earlier guidance still applies (no scope, CLI, or read changes;
+  one source observation for each value; no verdict). Do not reopen the 25
+  resolved steps. State the rule once, in `design/semantic-presentation.md`
+  ("Representation selection"). Other files refer to it.
+- Files to align: `design/semantic-presentation.md`,
+  `design/exploration-and-findings/state-filters-and-overview.md` ("State
+  selection": "Every observation panel shows its state"), and item 7 in
+  `design/acceptance/evidence-and-presentation.md`.
+- Authority for a per-observation label: the task-014 rule
+  (`munera/closed/014-systura-viewer-skeleton/design/exploration-and-observations.md`,
+  "Observations and failures") shows repository, HEAD, state, scope, and
+  load status "for each result", which is one provenance block for each read. The
+  semantic-UI skill (`.psi/skills/semantic-ui/SKILL.md`, "set high, act low")
+  also favors one label at the observation level. Do not put a state on each list item.
+- Keep the review exception: endpoint values from more than one read keep a state
+  for each value (`design/link-evidence.md`, "Displayed evidence").
+- `data-state` is listed as a styling hook in semantic-presentation, but its
+  values are not defined. If the resolution uses it, state whether it carries the
+  read state or the load frame (`loading`/`ready`/`stale`/`failed`). Do not use
+  one hook for both.
+- Word budget (ramora measure): semantic-presentation 799,
+  state-filters-and-overview 387, evidence-and-presentation 415. Each has room.
