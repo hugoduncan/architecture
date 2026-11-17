@@ -2,7 +2,8 @@
 
 from tests.systura_fixtures import RepoFixture, tree_state
 from tests.systura_viewer_fixtures import (
-    exploration_model, stage_exploration_changes, stage_freshness_changes,
+    LARGE_REVISION, commit_retained_occurrences, exploration_model,
+    stage_exploration_changes, stage_freshness_changes, write_known_conflict,
 )
 
 
@@ -117,3 +118,51 @@ class FreshnessFixtureTests(RepoFixture):
                 self.assertEqual("invalid-catalog", result["error"]["code"])
                 self.assertEqual("working", result["state"])
         self.assertEqual(before, tree_state(self.repo.root))
+
+
+class RetainedFixtureTests(RepoFixture):
+    def test_occurrences_keep_exact_large_revision_content_and_all_commits(self):
+        pre, first, second, repeated = commit_retained_occurrences(self.repo)
+        before = tree_state(self.repo.root)
+        history = self.repo.cli("history", "A")
+        resolved = self.repo.cli("resolve", "--content", "--", f"A@{LARGE_REVISION}")
+        self.assertEqual([pre], history["pre_numbering_commits"])
+        for result, scope in ((history, "history"), (resolved, "resolve")):
+            self.assertEqual(("retained", scope), (result["state"], result["scope"]))
+            self.assertEqual([LARGE_REVISION, LARGE_REVISION],
+                             [o["revision"] for o in result["occurrences"]])
+            self.assertEqual(sorted([[first], sorted([second, repeated])]),
+                             sorted(o["commits"] for o in result["occurrences"]))
+        for occurrence in resolved["occurrences"]:
+            expected = "First literal basis." if first in occurrence["commits"] else "Second literal basis."
+            self.assertEqual(f"# A A\n\nRevision: {LARGE_REVISION}\n\n{expected}\n",
+                             occurrence["content"])
+        node = self.repo.cli("node", "A")
+        self.assertEqual(LARGE_REVISION, node["node"]["committed_revision"])
+        status = self.repo.cli("status", "B")
+        self.assertEqual(LARGE_REVISION, status["dependencies"][0]["pin"])
+        self.assertEqual(before, tree_state(self.repo.root))
+        self.assertEqual(repeated, self.repo.git("rev-parse", "HEAD"))
+
+    def test_known_conflict_blocks_retained_and_freshness_not_structure(self):
+        *_, head = commit_retained_occurrences(self.repo)
+        conflict = write_known_conflict(self.repo.root.parent / "conflicts.json")
+        flags = ("--known-conflict", str(conflict))
+        before = tree_state(self.repo.root)
+        conflict_bytes = conflict.read_bytes()
+        for args in (("history", "A"), ("resolve", "--content", f"A@{LARGE_REVISION}"),
+                     ("status", "--all"), ("status", "B")):
+            with self.subTest(args=args):
+                result = self.repo.cli(*flags, *args, code=2)
+                self.assertEqual("known-conflict", result["error"]["code"])
+                self.assertEqual(("A", LARGE_REVISION),
+                                 (result["error"]["detail"]["id"],
+                                  result["error"]["detail"]["revision"]))
+                self.assertIsNone(result["scope"])
+                self.assertNotIn("occurrences", result)
+                self.assertNotIn("dependencies", result)
+        for args in (("graph",), ("node", "A"), ("validate",)):
+            self.repo.cli(*flags, *args)
+        self.assertEqual(before, tree_state(self.repo.root))
+        self.assertEqual(conflict_bytes, conflict.read_bytes())
+        self.assertEqual(head, self.repo.git("rev-parse", "HEAD"))

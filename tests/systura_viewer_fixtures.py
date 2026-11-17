@@ -1,5 +1,7 @@
 """Reusable real-repository scenarios for read-only viewer acceptance."""
 
+import json
+
 
 def exploration_model():
     """Overlapping facets, isolation, parallel kinds, and a dependency cycle."""
@@ -50,3 +52,34 @@ def stage_freshness_changes(repo):
     records["P"]["body"] = "Pending endpoint text."
     repo.write(records)
     return records
+
+
+LARGE_REVISION = 9007199254740993
+
+
+def retained_model(revision=LARGE_REVISION, body="First literal basis."):
+    """An exactly representable Python integer beyond JavaScript's safe range."""
+    return {
+        "A": {"revision": revision, "body": body},
+        "B": {"links": [("Depends on", f"A@{revision}", "A")]},
+    }
+
+
+def commit_retained_occurrences(repo, revision=LARGE_REVISION):
+    """Two exact states at one revision, with repeated commit provenance."""
+    pre = repo.commit("before numbering", {"A": {"revision": None},
+                                          "B": {"revision": None}})
+    first = repo.commit("first basis", retained_model(revision))
+    second = repo.commit("second basis", retained_model(revision, "Second literal basis."))
+    repeated = repo.commit("unchanged basis")
+    return pre, first, second, repeated
+
+
+def write_known_conflict(path, ident="A", revision=LARGE_REVISION):
+    """Write external conflict input usable by service and browser fixtures."""
+    path.write_text(json.dumps({
+        "format": "systura-conflicts/1",
+        "conflicts": [{"id": ident, "revision": revision,
+                       "note": "Unresolved meanings"}],
+    }), encoding="utf-8")
+    return path

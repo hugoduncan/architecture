@@ -1255,3 +1255,18 @@
   (14.885 s). No mocks or production changes. Design and plan remain unchanged.
 - Next: finish known-conflict, same-revision occurrence, and large-number fixtures
   before slice 2. Split the original checklist item to show completed coverage.
+
+## Slice 1 — retained occurrences and conflicts (2026-11-17)
+
+- Added reusable retained-history and external known-conflict fixtures. Two exact
+  states share revision 9007199254740993; one state has two commits. The fixture
+  also supplies pre-numbering history for later browser tests.
+- Real CLI checks preserve exact revision/pin integers, literal content, complete
+  commit groups, repository bytes, index, HEAD, and external conflict input.
+  Known conflicts block history, resolve, and both status forms as whole reads;
+  graph, node, and validate still succeed with valid conflict input.
+- Verification: `python3 -m unittest tests.test_systura_viewer_fixtures
+  tests.test_systura_viewer_contract tests.test_systura_conflicts` passed 28 tests
+  (15.949 s). No mocks, production changes, or new dependencies.
+- Slice 1 is complete. Next: slice 2 service contracts. Node committed fields are
+  inside `node`, not at envelope level. Design and plan need no change.
