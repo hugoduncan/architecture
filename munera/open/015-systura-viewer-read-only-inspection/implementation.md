@@ -1414,3 +1414,17 @@
   without mocks. They do not establish actual browser request order.
 - Design and plan remain unchanged. The checklist separates the completed request
   planning foundation from browser integration. No dependencies or CLI changes.
+
+## Slice 3 — conditional basis request (2026-11-17)
+
+- Added packaged `basis.mjs`: `basisRequest` returns a resolve request or a
+  no-read reason. It requires a completed, successful, non-stale status for the
+  same edge identity and exactly one matching entry. Pins stay decimal strings.
+- Repeated Inspect cannot borrow the retained status pin while its replacement
+  is waiting, loading, or failed. Tests use real plans and queue transitions,
+  without mocks. Missing, ambiguous, unpinned, and different-edge cases skip.
+- Verification: Node suite passed 34 tests; HTTP module passed 8 tests (7.530 s);
+  `git diff --check` passed. Design and plan remain unchanged.
+- Next: call this resolver when the basis entry reaches the queue front, then
+  send or skip it. Browser driver and UI integration remain open; these tests
+  do not establish real browser send order. No dependencies or CLI changes.

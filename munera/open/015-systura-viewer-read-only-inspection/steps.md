@@ -28,6 +28,7 @@ dated evidence in implementation.md, and a commit. Slices 1–2 are complete; sl
   Pure transitions are tested; connect them to the queue and UI in the following items.
 - [x] Implement pure queue transitions; test sequential admission, superseded unsent drops, obsolete response rejection, continuation after failure, removal, and conditional skips.
 - [x] Add pure change-table request planning; test read order, fixed states, identities, history retention, and evidence removal with the real queue transitions.
+- [x] Add send-time basis request resolution; test exact pins and rejection of missing, ambiguous, unpinned, or retained stale status.
 - [ ] Connect the planned changes and queue to browser reads; verify actual sequential sends and conditional basis resolution with real service reads.
 - [ ] Add Working/HEAD selection and page-open scheduling; verify graph, validate, status-all open order and fixed-state exclusion on state changes.
 - [ ] Implement representation selection, nested overrides, fallback diagnostics, and independent priority mapping; test every supported pair and unchanged meaning under priority changes.

@@ -19,6 +19,7 @@ _ASSETS = {
     '/render.mjs': ('render.mjs', 'text/javascript; charset=utf-8'),
     '/reads.mjs': ('reads.mjs', 'text/javascript; charset=utf-8'),
     '/queue.mjs': ('queue.mjs', 'text/javascript; charset=utf-8'),
+    '/basis.mjs': ('basis.mjs', 'text/javascript; charset=utf-8'),
     '/changes.mjs': ('changes.mjs', 'text/javascript; charset=utf-8'),
     '/regions.mjs': ('regions.mjs', 'text/javascript; charset=utf-8'),
 }
