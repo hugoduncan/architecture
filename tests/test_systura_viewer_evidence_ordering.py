@@ -25,7 +25,10 @@ class EvidenceOrderingTests(RepoFixture):
     def test_different_key_inspect_discards_in_flight_status(self):
         self.check_status_overlap('different-key')
 
-    def check_status_overlap(self, action):
+    def test_different_key_inspect_clears_loaded_evidence_during_status(self):
+        self.check_status_overlap('different-key', loaded=True)
+
+    def check_status_overlap(self, action, loaded=False):
         browser = (os.environ.get('CHROMIUM') or shutil.which('chromium')
                    or '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome')
         if not Path(browser).is_file():
@@ -136,12 +139,45 @@ await fetch('/result', {method: 'POST', body: outcome});
     .find(control => JSON.parse(control.dataset.edgeKey).source === 'R3');
   assert(document.activeElement === currentControl, 'Close finds latest opening location and edge');
 """ + page[end:]
+        if loaded:
+            page = page.replace("  await fetch('/arm', {method: 'POST'});", r"""
+  document.querySelector('#detail [data-inspect-location]').click();
+  await wait(() => document.querySelector(
+    '#evidence-comparison [data-role="basis-pane"] [data-state="ready"]'));
+  assert(document.querySelector('#evidence-source-content').textContent.includes('R2'),
+    'old source loaded before overlap');
+  assert(document.querySelector('#evidence-comparison [data-role="basis-pane"]').textContent
+    .includes('R1@1'), 'old basis loaded before overlap');
+  await fetch('/arm', {method: 'POST'});
+""")
+            page = page.replace("  const replacement =", r"""
+  assert(document.querySelector('#evidence-source-content').textContent.includes('R2'),
+    'same-key repeat retains old source while waiting');
+  assert(document.querySelector('#evidence-comparison [data-role="basis-pane"]').textContent
+    .includes('R1@1'), 'same-key repeat retains old basis while waiting');
+  const replacement =""")
+            page = page.replace("  await fetch('/release', {method: 'POST'});", r"""
+  assert(!document.querySelector('#evidence-comparison [data-role="basis-pane"]').textContent
+    .includes('R1@1'), 'different key clears loaded basis immediately');
+  await fetch('/release', {method: 'POST'});
+""")
+            page = page.replace("  await fetch('/replacement-release', {method: 'POST'});", r"""
+  assert(!document.querySelector('#evidence-comparison [data-role="basis-pane"]').textContent
+    .includes('R1@1'), 'late response cannot restore removed basis');
+  await fetch('/replacement-release', {method: 'POST'});
+""")
         page = page.encode()
         initial_reads = [
             '/api/graph?state=working', '/api/validate?state=working',
             '/api/status?all=true&state=working',
             '/api/node?id=R2&state=working', '/api/status?id=R2&state=working',
         ]
+        if loaded:
+            initial_reads += [
+                '/api/status?id=R2&state=working',
+                '/api/node?id=R2&state=head', '/api/node?id=R1&state=head',
+                '/api/resolve?id=R1&revision=1',
+            ]
         expected_reads = [
             '/api/status?id=R2&state=working',
             '/api/node?id=R1&state=working', '/api/status?id=R1&state=working',
@@ -255,7 +291,10 @@ await fetch('/result', {method: 'POST', body: outcome});
         self.assertEqual(initial_reads + expected_reads, reads)
         commands = (['status', 'node', 'status'] if action == 'close' else
                     ['status', 'status', 'node', 'node', 'resolve'])
-        self.assertEqual(['graph', 'validate', 'status', 'node', 'status'] + commands,
+        initial_commands = ['graph', 'validate', 'status', 'node', 'status']
+        if loaded:
+            initial_commands += ['status', 'node', 'node', 'resolve']
+        self.assertEqual(initial_commands + commands,
                          [args[2] for args in arguments])
         self.assertEqual(before, tree_state(self.repo.root))
         self.assertEqual(head, self.repo.git('rev-parse', 'HEAD'))

@@ -2351,3 +2351,18 @@
   open, as do between-read agreement changes. This test starts without retained
   evidence. Design and plan remain unchanged; existing production behavior meets
   this case. No mocks, dependencies, components, CLI, or Clojure changes were needed.
+
+
+## Slice 7 — different-key overlap with loaded evidence (2026-11-17)
+
+- Extended the real CLI entry-barrier test to load evidence before repeating Inspect.
+  The repeat keeps source and basis content; switching keys removes both immediately.
+  A second barrier proves the late old response cannot restore them. Exact read
+  order, replacement completion, Close focus, and repository/index/HEAD preservation
+  remain checked without mocks.
+- Verification: evidence-ordering passed 4 tests (11.288 s); evidence-app and
+  pending-app passed 2 tests (14.447 s); Node passed 69 tests; diff check passed.
+- Next: overlap with an explicit occurrence choice and between-read agreement
+  changes remain open. This fixture has one basis occurrence, so it does not prove
+  choice retention or removal. Design and plan remain unchanged; existing production
+  behavior meets this case. No dependencies, components, CLI, or Clojure changes.
