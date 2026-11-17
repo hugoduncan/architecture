@@ -1398,3 +1398,19 @@
   changed; these tests establish scheduling logic, not actual browser send order.
   The checklist separates that integration work. Design and plan are unchanged;
   no dependencies or CLI behavior changed.
+
+## Slice 3 — change-table request plans (2026-11-17)
+
+- Added packaged `viewer/changes.mjs`. `planChange` maps each change-table action
+  to ordered queue descriptors, removals, and stale-history markers. Region
+  identity excludes selected state; evidence identity includes the complete edge
+  key. Historical revision parameters remain exact strings.
+- Evidence basis descriptors deliberately have no revision yet. The application
+  must resolve or skip them at send time from the current generation's successful
+  status read, never from a retained stale status result. That integration remains
+  open, as does the browser queue driver; app.mjs is unchanged.
+- Verification: Node suite passed 30 tests; HTTP module passed 8 tests (7.650 s);
+  `git diff --check` passed. Tests use pure plans with real queue transitions,
+  without mocks. They do not establish actual browser request order.
+- Design and plan remain unchanged. The checklist separates the completed request
+  planning foundation from browser integration. No dependencies or CLI changes.
