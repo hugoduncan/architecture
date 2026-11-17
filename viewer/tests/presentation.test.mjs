@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { listItems, detail, observation, modelSummary, listMembership } from '../presentation.mjs';
+import { listItems, detail, observation, modelSummary, listMembership, neighborhood } from '../presentation.mjs';
 
 const huge = '9'.repeat(100);
 const isolated = { id: 'ISO', title: 'Isolated', lifecycle: 'active', revision: huge };
@@ -99,4 +99,48 @@ test('membership distinguishes hidden endpoints from absent graph membership', (
   assert.equal(listMembership(facetedGraph, listed, 'unknown'), 'Not in loaded graph');
   assert.equal(listMembership(null, {items: []}, 'A'), 'Not in loaded graph');
   assert.equal(listMembership(facetedGraph, listItems(facetedGraph), 'B'), '');
+});
+
+test('neighborhood uses only node detail and preserves typed arrows and cycles', () => {
+  const edge = (source, kind, target, pin = huge) => ({source, kind, target,
+    pin, reviewable: kind !== 'refines'});
+  const result = {node: isolated, incoming: [edge('Z', 'refines', 'ISO', null),
+    edge('B', 'depends-on', 'ISO'), edge('A', 'depends-on', 'ISO')],
+    outgoing: [edge('ISO', 'refines', 'A', null), edge('ISO', 'depends-on', 'A'),
+      edge('ISO', 'addresses', 'A'), edge('ISO', 'depends-on', 'ISO')], scope: 'node'};
+  const input = detail(result, 'now');
+  const before = structuredClone(input);
+  const view = neighborhood(input);
+  assert.deepEqual(input, before);
+  assert.deepEqual(view.center.node, isolated);
+  assert.equal(view.center.intent, 'overview');
+  assert.deepEqual(view.incoming.map(row => row.endpoint.id), ['A', 'B', 'Z']);
+  assert.deepEqual(view.outgoing.map(row => [row.edge.kind, row.endpoint.id]),
+    [['addresses', 'A'], ['depends-on', 'A'], ['depends-on', 'ISO'], ['refines', 'A']]);
+  for (const row of view.incoming) {
+    assert.equal(row.from.x, 80);
+    assert.equal(row.to.x, 400);
+  }
+  for (const row of view.outgoing) {
+    assert.equal(row.from.x, 400);
+    assert.equal(row.to.x, 720);
+    assert.deepEqual(Object.keys(row.endpoint).sort(), ['id', 'x', 'y']);
+  }
+  assert.equal(view.outgoing[0].edge.pinLabel, huge);
+  assert.equal(view.outgoing[3].edge.meaning, 'Child-to-parent');
+  assert.match(view.alternative, /3 incoming and 4 outgoing/);
+  assert.match(view.alternative, /relationship lists for navigation/);
+  assert.deepEqual(neighborhood(input), view);
+});
+
+test('neighborhood includes isolated centers and does not cap relationship rows', () => {
+  const input = detail({node: isolated, incoming: [], outgoing: [], scope: 'node'}, 'now');
+  assert.equal(neighborhood(input).height, 160);
+  assert.deepEqual(neighborhood(input).outgoing, []);
+  input.outgoing = Array.from({length: 150}, (_, index) => ({
+    kind: 'depends-on', endpoint: `R${index}`, pinLabel: huge,
+  }));
+  const view = neighborhood(input);
+  assert.equal(view.outgoing.length, 150);
+  assert.ok(view.outgoing.every(row => row.endpoint.y < view.height));
 });

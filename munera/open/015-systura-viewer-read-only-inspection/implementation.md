@@ -1667,3 +1667,16 @@
   controls; exact request assertions verify that filter changes add no node reads.
 - Next: the node-only neighborhood diagram remains open. Design and plan remain
   unchanged. No mocks, dependencies, CLI behavior, or Clojure code changed.
+
+## Slice 4 — neighborhood layout inputs (2026-11-17)
+
+- Added pure `neighborhood` inputs beside detail presentation. Each edge gets a
+  separate row sorted by kind and endpoint ID. Coordinates preserve source-to-target
+  direction; endpoint labels contain only IDs, never borrowed graph metadata.
+- Verification: `node --test viewer/tests/*.test.mjs` passed 46 tests;
+  `git diff --check` passed. Tests cover cycles, parallel kinds, Refines direction,
+  exact pins, isolated centers, deterministic layout, and uncapped rows without mocks.
+- Next: render these inputs as non-interactive SVG with semantic center hooks,
+  text alternative, and narrow-layout behavior; verify real browser navigation.
+  No visible UI change is claimed. Design and plan remain unchanged. No components,
+  dependencies, CLI behavior, or Clojure code were added or changed.
