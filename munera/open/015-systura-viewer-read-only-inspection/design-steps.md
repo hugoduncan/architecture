@@ -149,3 +149,19 @@
   it limits "committed" to the endpoint and definition displays. Also state that
   the edge facts show working-state values from the status read. Keep acceptance
   item 7 aligned.
+- [ ] Record the catalog-error consequence in the project decisions for handoff.
+  Read-boundary "Catalog errors" now states that one working-tree structural error
+  (for example an uncommitted malformed pin) fails every read in every state, so
+  all regions fail, the `head` selection included. The Systura handoff record does
+  not say this. Decision 5 records only the freshness-stream consequence. Decision
+  7 implies that `head` gives a committed view. Decision 8 says that `graph`,
+  `node`, and `validate` stay available and that VIEW-R4 allows the failure because
+  unavailable evidence "blocks confirmation, not all exploration". With a catalog
+  error, all exploration stops. Add this as a consequence of decision 5 (and refer
+  to it from decision 7): under current CLI behavior, a working-tree catalog error
+  blocks all exploration, committed state included; the viewer shows explicit
+  failures (VIEW-R12, VIEW-R18). State that this is a CLI limit, not a viewer
+  choice, and relate it to VIEW-R4. Limit the decision 8 "stay available" sentence
+  to the case without catalog errors. Do not change the CLI or scope.
+  `project-decisions.md` is at 997 counted words: trim an equal amount, or split it
+  by the ramora rule.

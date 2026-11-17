@@ -57,6 +57,14 @@
     `incomplete-pin`/`incomplete`. A duplicate edge key fails the catalog
     (`invalid-catalog`), so detail freshness cannot get two entries for one key.
 - 2026-11-17 third inconsistency review added 1 new design step (evidence region statement).
+- 2026-11-17 fourth architecture review (after the third-round steps were resolved)
+  added 1 new design step (catalog-error consequence in project decisions).
+  - The new design text fits VIEW-R4/R12/R19 and the task-014 failure rule. Showing
+    the reported error-envelope state is faithful to the CLI; it is not a misfit.
+  - Finding: the handoff record (decisions 5, 7, 8) does not state that a
+    working-tree catalog error stops all exploration, `head` included. Decision 8
+    claims the opposite for its case. Classified as architectural because it
+    concerns the traceability of the Systura handoff to VIEW-R4, not wording.
 
 ## Guidance for addressing the design steps
 
