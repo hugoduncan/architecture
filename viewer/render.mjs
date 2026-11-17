@@ -23,6 +23,17 @@ function button(document, label, id, select) {
   return control;
 }
 
+// Store only identity and location so Close can find a replacement control.
+function inspectControl(row, edge, location, inspect) {
+  if (!inspect || !['depends-on', 'addresses'].includes(edge.kind)) return;
+  const key = {source: edge.source, kind: edge.kind, target: edge.target};
+  const control = button(row.ownerDocument, 'Inspect evidence', key,
+    value => inspect(value, location));
+  control.dataset.edgeKey = JSON.stringify(key);
+  control.dataset.inspectLocation = location;
+  row.append(control);
+}
+
 export function renderObservation(container, input) {
   const document = container.ownerDocument;
   const { diagnostics, diagnosticCoverage, ...metadata } = input;
@@ -107,7 +118,7 @@ export function renderList(container, input, select) {
   counts.textContent = `Showing ${input.visible} of ${input.total}. ${status}`;
 }
 
-export function renderDetail(container, input, select, {includeObservation = true} = {}) {
+export function renderDetail(container, input, select, {includeObservation = true, inspect} = {}) {
   const document = container.ownerDocument;
   const provenance = element(document, 'section');
   provenance.setAttribute('aria-label', 'Detail observation');
@@ -131,6 +142,7 @@ export function renderDetail(container, input, select, {includeObservation = tru
         direction: edge.direction, kind: edge.kind, pin: edge.pinLabel,
         meaning: edge.meaning }),
       button(document, `Open ${edge.endpoint}`, edge.endpoint, select));
+      inspectControl(row, edge, 'detail', inspect);
       const membership = element(document, 'p');
       membership.dataset.listEndpoint = edge.endpoint;
       row.append(membership);
@@ -284,7 +296,7 @@ export function renderStructuralFindings(container, input, select, {failed = fal
 }
 
 // Status content remains independent of validate and of proposition filters.
-export function renderFreshnessFindings(container, input, select, {failed = false, changeCategory} = {}) {
+export function renderFreshnessFindings(container, input, select, {failed = false, changeCategory, inspect} = {}) {
   const document = container.ownerDocument;
   container.replaceChildren();
   if (failed) container.append(element(document, 'p', 'Freshness unavailable'));
@@ -305,6 +317,7 @@ export function renderFreshnessFindings(container, input, select, {failed = fals
     for (const endpoint of ['source', 'target']) {
       row.append(button(document, `Open ${endpoint} ${item[endpoint]}`, item[endpoint], select));
     }
+    inspectControl(row, item, 'freshness', inspect);
     container.append(row);
   }
   const diagnostics = element(document, 'section');

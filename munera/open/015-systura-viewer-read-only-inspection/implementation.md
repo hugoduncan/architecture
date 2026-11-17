@@ -2065,3 +2065,19 @@
   between-read changes and Refresh. This renderer does not establish integrated
   evidence acceptance. Design and plan remain unchanged. No mocks, dependencies,
   components, CLI behavior, or Clojure changes were needed.
+
+
+## Slice 7 — Inspect renderer controls (2026-11-17)
+
+- Detail relationship and freshness renderers accept an optional Inspect callback.
+  Controls pass only source/kind/target and location, with matching DOM hooks for
+  later focus lookup. Incoming edges keep source-to-target identity; Refines has
+  no Inspect. Without a callback, no inert control is shown.
+- Verification: browser-observations passed 1 real Chromium/CLI test (3.401 s);
+  Node passed 65 tests; git diff --check passed. Explicit display inputs cover
+  Addresses/Refines eligibility; real reads cover both directions and findings.
+  Repository/index/HEAD preservation remains checked. No mocks or dependencies.
+- Next: pass the callback from app.mjs and connect evidence state, observations,
+  and Close focus lookup. No app evidence behavior is claimed. Design and plan
+  remain unchanged; steps separate renderer completion from app integration.
+  No new components, CLI behavior, or Clojure code changed.

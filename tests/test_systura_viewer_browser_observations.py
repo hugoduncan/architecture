@@ -276,6 +276,47 @@ try {
   renderFreshnessFindings(part, freshnessFindings(await readStatus('R1', 'working')), () => {});
   assert(text().includes('status reported no relationship freshness entries.')
     && !text().includes('No items match'), 'real empty status');
+  // Controls report identity only; the app owns reads and focus restoration.
+  const inspected = [];
+  const inspect = (key, location) => inspected.push({key, location});
+  const expectedKey = {source: 'R2', kind: 'depends-on', target: 'R1'};
+  for (const id of ['R2', 'R1']) {
+    renderDetail(part, detail(await readNode(id), 'inspect observation'),
+      value => opened.push(value), {inspect});
+    const control = part.querySelector('[data-inspect-location="detail"]');
+    assert(control.textContent === 'Inspect evidence' && control.type === 'button',
+      'labeled non-submit detail control');
+    assert(control.dataset.edgeKey === JSON.stringify(expectedKey),
+      'incoming and outgoing controls keep source-to-target identity');
+    const beforeNavigation = opened.length;
+    control.click();
+    assert(opened.length === beforeNavigation, 'Inspect does not navigate');
+    assert(JSON.stringify(inspected.at(-1)) === JSON.stringify({key: expectedKey,
+      location: 'detail'}), 'detail reports exact key and location');
+  }
+  renderFreshnessFindings(part, freshness, () => {}, {inspect});
+  for (const [index, {item}] of freshness.items.entries()) {
+    const control = part.querySelectorAll('[data-inspect-location="freshness"]')[index];
+    control.click();
+    assert(JSON.stringify(inspected.at(-1)) === JSON.stringify({key: {
+      source: item.source, kind: item.kind, target: item.target}, location: 'freshness'}),
+      'freshness control excludes status and pin from identity');
+  }
+  renderFreshnessFindings(part, freshnessFindings(status, 'stale'), () => {}, {inspect});
+  assert(!part.querySelector('[data-edge-key]'), 'filtered-out entries have no focus target');
+  // Explicit display inputs cover kind eligibility without replacing read responses.
+  for (const kind of ['addresses', 'refines']) {
+    renderDetail(part, {...selected, outgoing: selected.outgoing.map(edge => ({...edge, kind}))},
+      () => {}, {inspect});
+    const control = part.querySelector('[data-edge-key]');
+    assert(Boolean(control) === (kind === 'addresses'), 'only reviewable kinds have Inspect');
+    if (control) {
+      control.click();
+      assert(inspected.at(-1).key.kind === kind, 'Addresses identity is unchanged');
+    }
+  }
+  renderDetail(part, selected, () => {});
+  assert(!part.querySelector('[data-edge-key]'), 'unconnected renderer has no inert Inspect');
   document.querySelector('#result').textContent = 'PASS: browser observations';
 } catch (error) { document.querySelector('#result').textContent = 'FAIL: ' + error.message; }
 await fetch('/test-result', {method: 'POST', body: document.querySelector('#result').textContent});

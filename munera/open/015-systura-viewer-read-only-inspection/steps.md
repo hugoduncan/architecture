@@ -94,7 +94,8 @@ dated evidence in implementation.md, and a commit. Slices 1–2 and 4 are comple
 
 ## Slice 7 — Link evidence
 
-- [ ] Add Inspect controls and four fixed-state reads with conditional basis resolution; test absent/ambiguous/failed status, absent pin, and continued endpoint reads.
+- [x] Add optional Inspect controls to detail relationship and freshness renderers; verify exact edge identity, incoming direction, location hooks, kind eligibility, and no navigation in Chromium.
+- [ ] Connect Inspect controls to the app and four fixed-state reads with conditional basis resolution; test absent/ambiguous/failed status, absent pin, and continued endpoint reads.
 - [x] Add pure four-row evidence agreement inputs and result precedence; test null pins, missing edge, unavailable endpoints, pending-pin disagreement, and unchanged-HEAD-independent agreement.
 - [x] Add agreement renderer with four attributed value pairs and per-value provenance; verify real reads and unavailable-input displays in Chromium. App integration remains below.
 - [ ] Connect agreement inputs to evidence observations and rendering; verify real between-read changes and per-value provenance in Chromium.
