@@ -1444,3 +1444,17 @@
   app remains unchanged. Overlapping actions still need entry-barrier tests;
   these request-order checks alone do not prove the absence of concurrent sends.
   Design and plan remain unchanged.
+
+## Slice 3 — driver overlap entry barrier (2026-11-17)
+
+- Added a real Chromium/service/CLI test holding Refresh at graph entry, then
+  selecting R2 instead of R1. The browser sends graph, validate, status-all,
+  R2 node, R2 status; unsent R1 reads are dropped. The test checks waiting state,
+  completed regional results, exact CLI operation order, and repository/index/HEAD
+  preservation. No mocks, production hooks, or dependencies were added.
+- Verification: driver-ordering, browser-reads, and HTTP modules passed 10 tests
+  (12.586 s); Node suite passed 34 tests; `git diff --check` passed.
+- Next: app controls still use the old scheduling. Connect them to the driver and
+  regional rendering; test obsolete sent responses and control-driven overlap.
+  This test establishes driver overlap, not UI acceptance. Design and plan remain
+  unchanged; steps now distinguish this evidence from the pending integration.
