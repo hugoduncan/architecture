@@ -19,7 +19,7 @@ class BrowserKeyboardTests(RepoFixture):
         if not Path(browser).is_file() or not shutil.which('node'):
             self.skipTest('Current Chromium and Node are required')
         self.repo.commit('keyboard model', {
-            'R1': {'links': [('Refines', 'R2', 'R2')]}, 'R2': {}})
+            'R1': {'links': [('Depends on', 'R2@1', 'R2')]}, 'R2': {}})
         before = tree_state(self.repo.root)
         head = self.repo.git('rev-parse', 'HEAD')
         adapter = ReadAdapter(self.repo.root)
@@ -32,8 +32,9 @@ class BrowserKeyboardTests(RepoFixture):
                     result = subprocess.run([
                         'node', str(Path(__file__).resolve().parents[1] / 'viewer/tests/keyboard.mjs'),
                         browser, profile, f'http://127.0.0.1:{server.server_port}/',
-                    ], capture_output=True, text=True, timeout=30)
+                    ], capture_output=True, text=True, timeout=60)
                     self.assertEqual(0, result.returncode, result.stdout + result.stderr)
+                    self.assertIn('PASS: keyboard history and evidence', result.stdout)
                     self.assertIn('PASS: keyboard', result.stdout)
                     self.assertIn('PASS: accessibility tree', result.stdout)
                     self.assertIn('PASS: accessible disconnection status', result.stdout)

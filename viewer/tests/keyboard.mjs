@@ -13,7 +13,7 @@ let onPaused;
 const {command} = devtoolsPipe(chrome, message => {
   if (message.method === 'Fetch.requestPaused') onPaused?.(message.params);
 });
-const timeout = setTimeout(() => { console.error('Keyboard check timed out'); chrome.kill(); process.exitCode = 1; }, 20000);
+const timeout = setTimeout(() => { console.error('Keyboard check timed out'); chrome.kill(); process.exitCode = 1; }, 45000);
 try {
   const {targetId} = await command('Target.createTarget', {url: 'about:blank'});
   const {sessionId} = await command('Target.attachToTarget', {targetId, flatten: true});
@@ -65,6 +65,40 @@ try {
   await enter();
   assert.equal(await evaluate(`document.activeElement.id`), 'search');
   await until(`document.querySelector('#list [role="status"]').textContent.includes('Showing 2 of 2')`);
+  // New retained reads and evidence use real keyboard activation as well.
+  await focus('#retained-history > summary');
+  await enter();
+  await focus('#load-history');
+  await enter();
+  await until(`document.querySelector('#history-observation [data-state="ready"]')`);
+  await focus('#history-content button');
+  assert.equal(await evaluate(`document.activeElement.textContent`), 'Read historical R1@1');
+  await enter();
+  await until(`document.querySelector('#historical-text-observation [data-state="ready"]')`);
+  assert.equal(await evaluate(`Boolean(document.querySelector('#historical-text-content pre'))`), true);
+  await focus('#history-content summary');
+  await enter();
+  assert.equal(await evaluate(`document.activeElement.parentElement.open`), true);
+  await focus('#detail [data-inspect-location]');
+  await enter();
+  await until(`document.querySelector('[data-role="retained-basis"] pre')`);
+  assert.equal(await evaluate(`document.querySelector('#evidence-agreement').textContent.includes('Evidence reads agree on revisions and pin.')`), true);
+  await focus('#close-evidence');
+  await enter();
+  assert.equal(await evaluate(`document.querySelector('#evidence').hidden && document.activeElement.matches('#detail [data-inspect-location]')`), true);
+  // Selecting the target replaces detail controls; Close must find the same edge.
+  await enter();
+  await until(`document.querySelector('[data-role="retained-basis"] pre')`);
+  await focus('#evidence-select-target');
+  await enter();
+  await until(`document.querySelector('#detail h2')?.textContent === 'R2' && document.querySelector('#detail-status-observation [data-state="ready"]')`);
+  await focus('#close-evidence');
+  await enter();
+  assert.equal(await evaluate(`document.querySelector('#evidence').hidden && document.activeElement.matches('#detail [data-inspect-location]')`), true);
+  await focus('#back');
+  await enter();
+  await until(`document.querySelector('#detail h2')?.textContent === 'R1' && document.querySelector('#detail-status-observation [data-state="ready"]')`);
+  console.log('PASS: keyboard history and evidence, including replacement-control Close focus');
   // Inspect Chromium's actual accessibility tree, not inferred DOM semantics.
   const {nodes} = await send('Accessibility.getFullAXTree');
   const exposed = nodes.filter(node => !node.ignored);

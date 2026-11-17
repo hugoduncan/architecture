@@ -3044,3 +3044,18 @@
   existing exploration coverage, not acceptance-10 completion. Design is unchanged;
   plan and checklist state this limit. No dependencies, components, CLI behavior,
   or Clojure changes were needed.
+
+
+## Slice 8 — keyboard retained reads and evidence (2026-11-17)
+
+- Extended real Chromium keyboard coverage to history Load, revision selection,
+  full commit disclosure, evidence Inspect, and target selection. Close restores
+  focus to the original detail control and to its replacement in target detail.
+  The fixture now uses a pinned Depends on edge instead of Refines. No DOM clicks,
+  mocks, or substituted responses are used; repository/index/HEAD stay unchanged.
+- Verification: keyboard passed 1 test (8.483 s); history-app and evidence-app
+  passed 2 tests (18.885 s); Node passed 69 tests; diff check passed.
+- Next: remaining control labels/keyboard paths, findings Close fallback, and
+  narrow layouts need reconciliation before acceptance 10 is complete. Design
+  remains unchanged; plan and steps record this bounded evidence. No production
+  changes, dependencies, components, CLI behavior, or Clojure changes were needed.
