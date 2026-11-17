@@ -503,3 +503,32 @@
     (Refresh marks history stale; a state change does not), failure retention,
     link-evidence refresh (a kept basis gives `stale`), and project decision 4.
     The two open steps (`inspect` frame, item 7 wording) already cover the gaps.
+
+## Guidance for the ninth-round design steps
+
+- Principles: the earlier guidance still applies (no scope, CLI, or read changes;
+  one source observation for each value; no verdict). Do not reopen the 27
+  resolved steps. One hook carries one value set; visible text keeps all meaning.
+  Do not add a frame, hook, or state value only to fill the no-read case. A part
+  with no read has no reported state to show (VIEW-R4: show only reported state).
+- `inspect` step: edit "Vocabulary" in
+  `design/semantic-presentation/vocabulary-and-regions.md`, the "two frames" row
+  and the closing `inspect` sentence in "Styling hooks" in
+  `priority-hooks-and-skill.md`. Authority: `.psi/skills/semantic-ui/SKILL.md`
+  (`small_explicit_vocabulary`, `grow_incrementally_from(real_use_cases)`), and
+  the capability-context sentence in the same "Vocabulary" section. Project
+  decision 4 does not name frames, so it needs no change.
+- No-read block step: the rule belongs in "Read-state label"
+  (`design/semantic-presentation/representation-selection.md`) and "Styling
+  hooks" (`priority-hooks-and-skill.md`); refer to them, do not restate. The
+  no-read texts are in `design/link-evidence.md` ("Displayed evidence", Retained
+  basis list). History before Load is in
+  `design/exploration-and-findings/relationships-and-detail.md` ("Retained
+  history"). Align item 7 in `design/acceptance/evidence-and-presentation.md`
+  and check item 6 (failed status read, no basis read) against the result.
+- A kept basis after read 4 does not run already gives `stale`; only the first
+  open with no earlier content is undefined.
+- Word budget (ramora measure, tokens with a letter or digit): `read-boundary.md`
+  996 and `link-evidence.md` near 1000; avoid edits there. Room in
+  representation-selection (`wc -w` 703), priority-hooks-and-skill (405),
+  vocabulary-and-regions (216), evidence-and-presentation (487).
