@@ -693,3 +693,18 @@
     positional argument" (the table shows it), "`node` supplies the `current`
     fields", and the 2026-11-17 CLI-check note. Ramora measure: read-boundary 998,
     representation-selection 984. Both need a trim or a split for any addition.
+
+- 2026-11-17 twelfth architecture review (after the eleventh-round steps were
+  resolved): no architectural review feedback.
+  - Sequential browser sends ("a read starts when the browser sends it") fit the
+    ownership split: the service still owns serialized execution, and the browser
+    adds only send order (read 4 depends on read 1 by data). The content-based
+    `data-state` and the “Waiting for earlier reads.” text add no frame, hook, or
+    state value; they fit VIEW-R12 (readable loading text, kept view only with a
+    stale label) and VIEW-R4 (no state label for a read that has not started).
+    VIEW-R11 requires no spoken announcement, so no live-region rule is needed.
+  - The trims dropped only references (task-014 failure rule, CLI limit, CLI-check
+    date). The base clause in design.md keeps task-014 behavior, so no behavior
+    or traceability to an authority is lost.
+  - Ramora measure: read-boundary 998, representation-selection 984,
+    link-evidence 992 (`wc -w` 1147, 1014, 1039). Any addition needs a trim or a split.
