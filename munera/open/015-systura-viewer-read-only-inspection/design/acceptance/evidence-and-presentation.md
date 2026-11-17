@@ -22,7 +22,12 @@ to each item.
    control or write route exists.
 7. **Semantic presentation.** With no repository change between reads, one
    proposition shows the same ID, revision, lifecycle, and pending state in its
-   overview, list-item, and detail representations in each selected state. A
+   overview, list-item, and detail representations in the selected-state regions
+   (proposition list and detail), in each selected state. With working state
+   selected, each fixed-state representation shows the state of its read: the
+   evidence source and current panes show `head`, the edge facts show `working`,
+   and the retained-history list, basis occurrence list, and basis pane show
+   `retained`. A
    committed, non-pending proposition shows the same values in its review
    representation, where each revision, lifecycle, and pending value shows its read
    and state. After an uncommitted retirement of an

@@ -40,7 +40,14 @@ to each item.
    earlier `working` result only as stale, labeled `working`. History and
    evidence are not read again and keep their display.
    Each category count goes to its items and shows hidden counts. CLI totals are
-   not controls. Facet filters and search leave the findings lists unchanged. For
+   not controls. Facet filters and search leave the findings lists unchanged.
+   Category filter sequence: filter the structural stream by `incomplete`, add
+   the pin of the last incomplete reviewable edge in the working tree, then Refresh. The filter stays, the
+   list states that `incomplete` is not in this read, and it shows the valid
+   empty text, not “No items match this filter”. Filter the freshness stream by a
+   status, then make that status count 0 while other entries remain, and Refresh:
+   the count shows 0, and the list shows “No items match this filter” with its
+   counts. Both filters stay after a state change. For
    A ← B ← C, a change to A flags only B. Refines has no freshness. Successful
    validation shows no approval text.
 5. **Detail freshness and history.** Outgoing reviewable edges show the status from

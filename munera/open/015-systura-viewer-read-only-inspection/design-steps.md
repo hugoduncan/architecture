@@ -206,7 +206,7 @@
   the earlier proposition's detail to stay stale after a failed read for a newly
   selected proposition, which the rule forbids. `read-boundary.md` is at 1000
   counted words: trim an equal amount.
-- [ ] Define how a findings category filter behaves across Refresh and state change.
+- [x] Define how a findings category filter behaves across Refresh and state change.
   The facet filters have a rule: "If a selected value is absent after refresh, keep
   the filter and state that the value is not in the loaded graph." The findings
   category filters ("Summaries and filters" in `exploration-and-findings.md`) have
@@ -220,7 +220,7 @@
   a fixed set, so a zero count can stay. Add the case to acceptance item 4.
   `exploration-and-findings.md` is near the ramora 1000-word limit: trim an equal
   amount.
-- [ ] Limit the "selected state" rule for representations to the selected-state reads.
+- [x] Limit the "selected state" rule for representations to the selected-state reads.
   `semantic-presentation.md` says: "The overview, list-item, and detail
   representations take these values [revision, lifecycle, pending state, pin] from
   one observation in the selected state." Other rules in the design use these

@@ -351,3 +351,20 @@
     observation (invariant 2).
   - "Shows that state" must agree with read-boundary "Contract validation": a
     failure shows the reported state beside the requested state.
+
+## Sixth-round design step resolution
+
+- 2026-11-17 both sixth-round steps resolved; none was a `SCOPE_QUESTION:`.
+  - Choices made (no scope change): an active category filter stays across Refresh
+    and state change, whatever the result; an absent severity gets no count and the
+    note “Severity S is not in this read”. “No items match this filter” shows only
+    when the stream has items; an empty stream shows its valid empty text (new
+    freshness text: “status reported no relationship freshness entries.”). Each
+    overview/list-item/detail representation shows the state of the read that
+    supplies it, per the read-boundary "Refresh regions" table.
+  - `design/exploration-and-findings.md` split by the ramora rule into an index and
+    `design/exploration-and-findings/` (`state-filters-and-overview.md`,
+    `relationships-and-detail.md`, `findings.md`); section headings and anchors
+    unchanged. Ramora measure: findings 513, semantic-presentation 799.
+  - Implementation consequence: keep the category filter outside each stream's
+    result, so a new read or a failure does not reset it.

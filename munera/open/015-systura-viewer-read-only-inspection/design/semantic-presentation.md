@@ -57,9 +57,18 @@ never changes it.
 
 ID and edge key are the same in all representations (invariant 6). Each displayed
 revision, lifecycle, pending state, and pin has one named source observation
-(invariant 2). The overview, list-item, and detail representations take these
-values from one observation in the selected state. The review representation can
-take them from more than one observation. Each value then shows its read and state.
+(invariant 2). This applies to every entity kind, also occurrences and findings.
+Each overview, list-item, and detail representation takes these values from one
+observation: the read that supplies its region or nested part. That read has the
+state given in [refresh regions](read-boundary.md#refresh-regions): selected,
+`head`, `working`, or retained. The representation shows that state. For example,
+with working state selected, the evidence source pane (`detail`) shows `head`, the
+edge facts (`detail`) show `working` and label each revision as working or
+committed, and the retained-history list (`list-item`) shows `retained`. A failed read gives no representation. Its failure display shows
+the reported state beside the requested state (see
+[contract validation](read-boundary.md#contract-validation)). The review
+representation can take these values from more than one observation. Each value
+then shows its read and state.
 In link evidence, endpoint revision and lifecycle come from the head node read, and
 pending flags come from the working status read (see
 [link evidence](link-evidence.md#displayed-evidence)).
@@ -71,7 +80,7 @@ revision. The evidence region shows the committed revision from the `head` read.
 Each value shows the state and provenance of its observation, so such a difference
 stays traceable. Source and target labels in the neighborhood diagram are ID
 labels, not proposition representations (see
-[overview](exploration-and-findings.md#overview)).
+[overview](exploration-and-findings/state-filters-and-overview.md#overview)).
 
 ## Priority (separate from representation)
 
