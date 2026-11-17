@@ -1806,3 +1806,17 @@
   provenance and failure retention. Node relationships must stay visible on status
   failure. No visible UI change is claimed. Design and plan remain unchanged;
   steps split the completed inputs from pending browser integration.
+
+
+## Slice 5 — detail freshness rendering (2026-11-17)
+
+- Connected detail freshness beneath its status observation, separate from node
+  relationships. Complete edge-key matches display CLI fields; disagreement shows
+  labeled node/status pins. Incoming edges provide source guidance and navigation.
+- Verification: browser-observations and browser-app passed 2 tests (7.206 s);
+  Node passed 53 tests; git diff --check passed. Real CLI/Chromium checks cover
+  status fields, incoming navigation, and absent/retained status rendering without
+  mocks. No dependencies, CLI, or Clojure changes.
+- Next: test real between-read pin changes and status failure through app controls.
+  Current renderer checks do not establish these full app scenarios. Design and
+  plan remain unchanged; the checklist separates this pending evidence.

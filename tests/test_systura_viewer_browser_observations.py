@@ -28,7 +28,7 @@ class BrowserObservationTests(RepoFixture):
         page = b'''<!doctype html><div id="part"></div><pre id="result">NOT RUN</pre>
 <script type="module">
 import {readGraph} from '/reads.mjs';
-import {renderFreshnessFindings, renderStructuralFindings, renderRegionObservation, renderList, renderDetail, renderMembership} from '/render.mjs';
+import {renderDetailFreshness, renderFreshnessFindings, renderStructuralFindings, renderRegionObservation, renderList, renderDetail, renderMembership} from '/render.mjs';
 import {freshnessFindings, structuralFindings, listItems, detail} from '/presentation.mjs';
 import {emptyRegion, prepareRegion, startRegion, finishRegion, failRegion,
   regionDisplay, skipRegion} from '/regions.mjs';
@@ -196,6 +196,22 @@ try {
   assert(text() === 'Structural findings unavailable' && !part.querySelector('article'),
     'initial failure invents no findings or counts');
   const {readStatus, readAllStatus} = await import('/reads.mjs');
+  const detailStatus = await readStatus('R2', 'working');
+  renderDetailFreshness(part, selected, detailStatus, id => opened.push(id));
+  assert(text().includes('fresh') && text().includes(detailStatus.dependencies[0].pin),
+    'detail displays real status fields');
+  assert(!text().includes('Reads disagree'), 'matching pins agree');
+  const incomingDetail = detail(await readNode('R1'), 'incoming');
+  renderDetailFreshness(part, incomingDetail, null, id => opened.push(id));
+  assert(text().includes('Freshness belongs to source R2'), 'incoming source guidance');
+  part.querySelector('button').click();
+  assert(opened.at(-1) === 'R2', 'incoming source navigation');
+  renderDetailFreshness(part, selected, detailStatus, () => {}, {failed: true});
+  assert(text().includes('Freshness unavailable') && text().includes('fresh'),
+    'failure keeps status content for its separate retained observation');
+  renderDetailFreshness(part, selected, null, () => {}, {failed: true});
+  assert(text().includes('Freshness unavailable') && !text().includes('No freshness entry'),
+    'no successful observation is not a missing entry');
   const status = await readAllStatus('working');
   const freshness = freshnessFindings(status);
   renderFreshnessFindings(part, freshness, id => opened.push(id));

@@ -1,4 +1,4 @@
-import {representation, priority, regionIntents, listMembership, neighborhood} from './presentation.mjs';
+import {representation, priority, regionIntents, listMembership, neighborhood, detailFreshness} from './presentation.mjs';
 
 // DOM boundary: authored values enter textContent only, never markup or URLs.
 function element(document, tag, text) {
@@ -308,4 +308,28 @@ export function renderFreshnessFindings(container, input, select, {failed = fals
   diagnostics.append(element(document, 'h3', 'Stream diagnostics'));
   for (const item of input.diagnostics) diagnostics.append(fields(document, item));
   container.append(diagnostics);
+}
+
+// Status fields stay in the status-owned part, apart from node relationships.
+export function renderDetailFreshness(container, input, status, select, {failed = false} = {}) {
+  const document = container.ownerDocument;
+  container.replaceChildren();
+  if (failed) container.append(element(document, 'p', 'Freshness unavailable'));
+  if (!input) return;
+  for (const edge of [...input.outgoing, ...input.incoming]) {
+    const freshness = detailFreshness(edge, status);
+    const row = element(document, 'article');
+    semanticEntity(row, 'relationship', regionIntents.detail, edge);
+    row.append(fields(document, {source: edge.source, kind: edge.kind,
+      target: edge.target, direction: edge.direction}));
+    if (freshness.message) row.append(element(document, 'p', freshness.message));
+    if (freshness.source) row.append(button(document,
+      `Open source ${freshness.source}`, freshness.source, select));
+    for (const {entry, nodePin, disagreement, message} of freshness.entries) {
+      row.append(fields(document, entry));
+      if (disagreement) row.append(fields(document, {'Node read pin': nodePin,
+        'Status read pin': entry.pin}), element(document, 'p', message));
+    }
+    container.append(row);
+  }
 }

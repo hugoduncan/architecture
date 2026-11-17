@@ -1,7 +1,7 @@
 import {ReadDriver} from './driver.mjs';
 import {listItems, modelSummary, detail, structuralFindings, freshnessFindings} from './presentation.mjs';
 import {emptyRegion, regionDisplay} from './regions.mjs';
-import {renderFreshnessFindings, renderStructuralFindings, renderMembership, renderSummary, renderFilters, renderList, renderRegionObservation, renderDetail} from './render.mjs';
+import {renderDetailFreshness, renderFreshnessFindings, renderStructuralFindings, renderMembership, renderSummary, renderFilters, renderList, renderRegionObservation, renderDetail} from './render.mjs';
 
 const byId = id => document.getElementById(id);
 const driver = new ReadDriver();
@@ -61,6 +61,10 @@ function show() {
     } else byId('detail').replaceChildren();
     showMembership();
   }
+  const detailStatus = region('detail-status');
+  renderDetailFreshness(byId('detail-freshness-content'),
+    node ? detail(node.result, node.observation.loadedAt) : null,
+    detailStatus.good?.result, select, {failed: Boolean(detailStatus.failure)});
   const absent = graph && selected !== null && !graph.result.nodes.some(node => node.id === selected);
   byId('detail-status').textContent = selected === null ? 'Select a proposition.'
     : absent ? `${selected}: Not in loaded list.` : selected;
