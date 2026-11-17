@@ -1,0 +1,131 @@
+# Implementation plan
+
+## Basis and scope
+
+[design.md](design.md) and its linked design files are authoritative. Extend the
+closed task-014 implementation, not a replacement viewer. Keep its behavior except
+for explicit task-015 changes. Implement no CLI changes, writes, confirmation,
+automatic retries, computed diffs, or general context framework.
+
+The design is ready: all design follow-ups are resolved. The queue, same-ID
+selection, and repeated Inspect behavior are settled by task decisions 8–10.
+[steps.md](steps.md) is the execution checklist. Record dated evidence and
+unexpected CLI limits in implementation.md; do not use mementum/state.md as a log.
+Commit each completed implementation slice with its tests and task evidence.
+
+## Approach
+
+### Public read boundary
+
+Extend scripts/systura_viewer.py, systura_viewer_process.py,
+systura_viewer_contract.py, and systura_viewer_http.py. Keep the bounded serialized
+runner and HTTP admission policy. Add only the operations in the
+[read table](design/read-boundary.md#allowed-cli-reads). Validate operation-specific
+parameters before process execution; construct argument arrays, never shell text.
+Use fixed GET routes for graph, node, validate, status, history, and resolve.
+Status selects either one ID or all entries, never both; resolve takes an ID and
+revision, never a path or commit selector. Preserve existing graph/node requests
+with working-state defaults. New browser model requests send their selected state
+explicitly; retained requests have no state parameter.
+
+Resolve repeatable conflict-file paths against startup cwd and forward them as
+ordered global CLI options. Do not inspect those files in the service. Validate
+successful identity, revision, state, scope, and required fields before decimal
+string conversion. Preserve error envelopes and their reported state, including
+working-state catalog errors returned for requested HEAD or retained reads. Service
+failures carry no fabricated CLI provenance.
+
+### Browser observations and scheduling
+
+Extend viewer/reads.mjs and app.mjs with one browser read queue and the eleven
+regions in the [region table](design/read-boundary.md#refresh-regions). Keep each
+region's request identity, generation, last good result, failure, and load state
+separate. Queue change-table reads in order; drop superseded unsent reads and
+ignore obsolete responses. Continue after errors. Never cancel sent requests or
+add service scheduling or cancellation endpoints.
+
+Keep result provenance with that result. Apply retention by proposition, historical
+revision, or edge key. Separate requested state from reported state. Implement
+waiting, loading, failed, stale, ready, and no-read displays exactly as specified;
+`data-state` carries only the four load frames, not read state. Refresh marks
+history stale, including queued history reads; state changes leave history and
+evidence untouched. Same-ID selection keeps history and adds no Back entry.
+
+### Presentation and features
+
+Extend presentation.mjs, render.mjs, index.html, and viewer.css with direct semantic
+inputs. Keep pure representation selection, priority mapping, and comparison logic
+separate from DOM rendering and scheduling. Add small feature modules only where
+needed; register any new packaged modules in the fixed asset allowlist.
+
+Graph supplies list facets and summary counts. Node supplies detail, relationships,
+and the deterministic neighborhood diagram. Validate and status supply separate
+findings streams; detail status has its own observation. History and resolve supply
+retained content on demand. Never borrow graph fields for node endpoints or turn
+missing graph membership into a structural judgment.
+
+Evidence uses working status, two HEAD nodes, and conditional retained resolve.
+Compare only the design's four agreement rows. Resolve is contract-checked, not an
+agreement row. Preserve explicit occurrence choice by commit list when the
+occurrence set is unchanged. Keep basis and current text in labeled literal panes.
+Close removes evidence generations and restores focus by edge key and location.
+
+## Slice order
+
+Each slice includes focused tests before the next slice starts. Acceptance numbers
+refer to [acceptance](design/acceptance.md).
+
+| Slice | Deliverable | Acceptance |
+|---|---|---|
+| 1 | Real repository fixtures, CLI contract coverage, argument-aware entry barriers | Foundation for 1–12 |
+| 2 | Validated service reads, startup conflict options, fixed HTTP routes | 8–9 |
+| 3 | Browser queue, regional observations, state selection, semantic rendering foundation | 1, 7–8 |
+| 4 | Facets, model summary, relationship labels, neighborhood diagram | 2–3 |
+| 5 | Separate findings streams and detail freshness | 4–5 |
+| 6 | On-demand retained history and literal historical text | 5, 7–8 |
+| 7 | Link evidence, agreement, occurrence selection, Close focus | 6–7, 10 |
+| 8 | Integrated ordering, failure, safety, accessibility, preservation, offline checks | 1–11 |
+| 9 | Full regression evidence, Systura reconciliation, documentation handoff | 12 |
+
+## Verification strategy
+
+Use temporary Git repositories, real CLI processes, HTTP, and Chromium without
+mocks. Extend the task-014 harness, including tests/systura_viewer_barriers.py, to
+identify CLI arguments before running the real CLI. Use barriers, not timing
+sleeps, to place commits and overlapping actions. Prove new observations by request
+progress and provenance; release obsolete responses and verify their consumption.
+Use targeted mutations to prove ordering and refresh tests detect missing behavior.
+
+Run focused Python modules and Node presentation tests per slice. Finish with
+`python3 -m unittest discover -s tests -p 'test_systura*.py'` and
+`node --test viewer/tests/*.test.mjs`. Record actual versions, commands, results,
+and acceptance coverage, including manual or OS-isolated evidence.
+
+## Risks and limits
+
+- One unavailable/conflicting edge fails a whole status read; malformed working
+  catalogs fail all read states. These are explicit CLI limits, not plan blockers.
+- Sequential history reads delay later actions. Keep the existing process deadline;
+  claim no latency target and add no parallel bypass.
+- Generation, stale-content, and no-read transitions can misattribute evidence.
+  Test every change-table transition and keep last good data separate from failures.
+- Large numeric values and commit lists can be damaged in transport. Preserve
+  decimal strings and full lists; disclose rather than truncate provenance.
+- Chromium or OS isolation may be unavailable. Report missing evidence explicitly;
+  do not replace required integration evidence with mocks or widen offline scope.
+- Handoff must not imply approval. Reconcile all eight project choices, allocate
+  IDs only after discovery, and leave candidate reviewable links unassessed.
+
+No unresolved design ambiguity blocks execution. Full viewer conformance, write
+binding, whole-model spatial layout, and browser-wide network silence remain outside
+this task. Existing integration text describes task 014 and is updated only after
+implementation evidence exists.
+
+## Planning review — 2026-11-17
+
+Reviewed the plan for ambiguity with steps.md as read-only context. Checked design
+consistency against its linked files, task decisions, task-014 behavior, viewer
+requirements/decisions, and the public CLI contract. No blocking ambiguity or
+inconsistency found. All 30 checked documents have existing local link targets;
+all design follow-ups are checked. Implementation and runtime verification remain
+future work, not evidence supplied by this planning pass.

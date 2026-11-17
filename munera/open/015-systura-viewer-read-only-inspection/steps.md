@@ -1,0 +1,78 @@
+# Implementation checklist
+
+Execute in order under [plan.md](plan.md). Acceptance numbers refer to
+[design/acceptance.md](design/acceptance.md). Each slice ends with focused tests,
+dated evidence in implementation.md, and a commit. No implementation is complete yet.
+
+## Slice 1 — Fixtures and contract evidence
+
+- [ ] Run the existing Python and Node suites; record baseline results and tool versions.
+- [ ] Add temporary-repository fixtures for staged-only changes, new/retired/isolated nodes, typed parallel edges, cycles, and overlapping facets; verify real graph/node outputs.
+- [ ] Add fixture transitions for all freshness statuses, unavailable history, malformed pins, known conflicts, same-revision occurrences, and large numbers; verify real CLI outputs.
+- [ ] Extend the entry barrier to report CLI arguments before the real CLI runs; verify ordered release and cleanup without a production route or option.
+
+## Slice 2 — Service read boundary
+
+- [ ] Extend contract validation for validate, both status forms, history, and resolve; test real success scopes, retained state, identity, revision, required fields, and complete commit lists.
+- [ ] Add negative contract tests for mismatched results and malformed payloads; verify error scope, requested/reported state differences, and exact integer conversion.
+- [ ] Extend ReadAdapter with the fixed read table and parameter checks; test invalid IDs, revisions, states, flags, and write operations start no process.
+- [ ] Add repeatable startup conflict-file options; test cwd-relative absolute paths, preserved order on every command, and startup success with invalid or missing files.
+- [ ] Add fixed GET read routes and browser request encoding; test permitted parameters, duplicate/unknown parameters, HTTP admission, and rejected methods before CLI execution.
+- [ ] Run launcher, adapter, contract, HTTP, and process-cleanup tests; record results and commit slice 2 with slice-1 evidence if not already committed.
+
+## Slice 3 — Scheduling and semantic foundation
+
+- [ ] Implement regional result state with separate good result, failure, identity, generation, and provenance; test identity-scoped stale retention and service failures without invented observations.
+- [ ] Implement one browser queue from the change table; test sequential sends, superseded unsent drops, obsolete response rejection, and continuation after failure.
+- [ ] Add Working/HEAD selection and page-open scheduling; verify graph, validate, status-all open order and fixed-state exclusion on state changes.
+- [ ] Implement representation selection, nested overrides, fallback diagnostics, and independent priority mapping; test every supported pair and unchanged meaning under priority changes.
+- [ ] Render visible observation state and load hooks; test waiting/no-read blocks, failure precedence, stale retained content, and requested/reported state labels.
+- [ ] Run focused queue, presentation, and browser-state tests; record results and commit slice 3.
+
+## Slice 4 — Exploration
+
+- [ ] Add AND-combined facets/search and clear controls; verify overlapping hidden counts and retained absent-value filters after refresh.
+- [ ] Add whole-graph summary controls and non-interactive pending counts; verify dual-pending and not-pending totals (acceptance 2).
+- [ ] Add relationship membership labels and the node-only neighborhood diagram; verify typed parallel arrows, Refines direction, text alternative, cycles, and one-step navigation.
+- [ ] Run exploration browser tests in both states, including pending/no-committed-reference cases; record results and commit slice 4.
+
+## Slice 5 — Findings and detail freshness
+
+- [ ] Render separate structural and freshness streams with supplied diagnostics, totals, status/reason text, and explicit unavailable/empty states; verify no approval verdict.
+- [ ] Add persistent per-stream category filters, priority ordering, counts, and endpoint controls; test absent severity, zero status, and independence from proposition filters.
+- [ ] Add outgoing detail freshness matched by edge key; test pin disagreement, failed status with visible node relationships, and incoming-source navigation.
+- [ ] Exercise the acceptance-4 fixture transitions, including A–B–C direct-only freshness and catalog failures; record results and commit slice 5.
+
+## Slice 6 — Retained history
+
+- [ ] Add explicit history Load, occurrence metadata, full commit disclosures, and pre-numbering counts; verify retained provenance.
+- [ ] Add revision selection and literal resolve occurrences in a distinct historical part; test exact identities and numbers.
+- [ ] Implement history lifecycle rules; verify Refresh stales queued/results, state changes preserve them, different IDs remove them, and same-ID selection preserves history without a Back entry.
+- [ ] Run history failure and lifecycle browser tests; record results and commit slice 6.
+
+## Slice 7 — Link evidence
+
+- [ ] Add Inspect controls and four fixed-state reads with conditional basis resolution; test absent/ambiguous/failed status, absent pin, and continued endpoint reads.
+- [ ] Implement four agreement rows and result precedence; verify null pins, missing edge, unavailable endpoints, pending-pin disagreement, and unchanged-HEAD-independent agreement.
+- [ ] Render attributed edge facts, endpoint values, review questions, and literal source/basis/current panes; verify distinct pending and lifecycle values across states.
+- [ ] Add explicit occurrence choice and retention by commit list; test changed occurrence sets, unavailable exact content, and no default among multiple occurrences.
+- [ ] Implement same-key/different-key Inspect and Close; verify immediate removal, dropped reads, discarded late responses, and focus lookup/fallback after re-render.
+- [ ] Run acceptance 6–7 with read-3 commit barriers, kept-basis no-read states, adverse prose, and semantic overrides; record results and commit slice 7.
+
+## Slice 8 — Integrated acceptance
+
+- [ ] Verify acceptance-8 overlapping Refresh/selection order, Close during read 1, same-ID selection, and stale history responses with real barriers.
+- [ ] Verify initial and retained-result failures per region, including catalog-state mismatch, writer-busy, recovery-required, timeout, invalid-conflict, disconnection, and incompatible-output.
+- [ ] Verify hostile historical content, injection rejection, exact large numbers, complete provenance, HTTP policy, and absence of write routes or confirmation controls.
+- [ ] Verify keyboard labels/focus, Close fallback, text states, and narrow layouts for all new controls and panes (acceptance 10).
+- [ ] Verify repository bytes, Git index, and HEAD preservation in ordinary and linked worktrees, allowing only the documented lock.
+- [ ] Run bounded OS-isolated offline exploration through every new read; record packaged-asset/local-read evidence without browser-wide silence claims.
+- [ ] Apply and revert targeted test mutations for ignored Refresh, omitted reads, and obsolete-response handling; record detection and commit slice 8.
+
+## Slice 9 — Handoff
+
+- [ ] Run both complete regression suites; record versions, results, acceptance-1–12 coverage, and remaining evidence gaps.
+- [ ] Reconcile all eight project decisions with implementation and Systura indexes; record new/existing IDs and paths, including a new decision dependent on VIEW-D8, without inventing reviewed pins.
+- [ ] Update viewer/README.md with operations, startup options, limits, prototype status, and actual verification evidence.
+- [ ] Update ramora/systura-viewer.md, viewer-model INDEX status, integration-boundary read/remaining-work sections, and the concise mementum/state.md snapshot.
+- [ ] Validate Systura records, indexes, and documentation links; record deferred work and final evidence in task artifacts, then commit slice 9 without claiming full conformance.
