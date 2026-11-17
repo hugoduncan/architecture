@@ -385,3 +385,40 @@ export function renderHistoricalText(container, input) {
     container.append(row);
   }
 }
+
+// The caller owns basis selection and the retained observation. Controls return
+// complete commit lists, not indexes that can change after a reload.
+export function renderBasis(container, result, selection, choose) {
+  const document = container.ownerDocument;
+  container.replaceChildren();
+  if (!result) return;
+  if (selection.message) container.append(element(document, 'p', selection.message));
+  for (const [index, occurrence] of result.occurrences.entries()) {
+    const row = element(document, 'article');
+    semanticEntity(row, 'occurrence', nestedIntents.basisOccurrences, occurrence);
+    const label = `${occurrence.id}@${occurrence.revision}, occurrence ${index + 1} of ${result.occurrences.length}`;
+    const {content, commits, ...metadata} = occurrence;
+    row.append(element(document, 'h3', label), fields(document, metadata),
+      element(document, 'p', `Commits: ${commits.length}.`));
+    const disclosure = element(document, 'details');
+    disclosure.append(element(document, 'summary', 'Full commit list'));
+    const list = element(document, 'ul');
+    for (const commit of commits) list.append(element(document, 'li', commit));
+    disclosure.append(list);
+    row.append(disclosure);
+    const selected = JSON.stringify(selection.chosenCommits) === JSON.stringify(commits);
+    if (result.occurrences.length > 1) {
+      const control = button(document, `Choose ${label}`, commits, value => choose([...value]));
+      control.setAttribute('aria-pressed', String(selected));
+      row.append(control);
+    }
+    container.append(row);
+    if (selected) {
+      const pane = element(document, 'section');
+      pane.dataset.role = 'retained-basis';
+      pane.append(element(document, 'h3', `Retained basis — ${label}`));
+      if (selection.content !== null) pane.append(element(document, 'pre', selection.content));
+      container.append(pane);
+    }
+  }
+}

@@ -2023,3 +2023,16 @@
   successful basis results only; failed or skipped reads must retain their earlier
   view under regional stale labels. Browser integration remains open. Design and
   plan remain unchanged; the checklist separates this foundation from UI evidence.
+
+## Slice 7 — retained basis controls (2026-11-17)
+
+- Added renderBasis with explicit complete-commit-list choices, no default for
+  multiple occurrences, direct single-occurrence display, literal basis text,
+  and occurrence list-item semantics. The caller owns selection and provenance.
+- Verification: browser-history passed 1 real Chromium/CLI test; Node passed
+  65 tests; git diff --check passed. An initial Python bytes-literal error was
+  corrected before the passing run. No mocks or dependencies were added.
+- Next: connect these controls to app evidence observations and retained selection;
+  unavailable-content and changed-set browser checks remain open. No app integration
+  is claimed. Design and plan remain unchanged; no new component, CLI behavior,
+  or Clojure change was needed.

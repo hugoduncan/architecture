@@ -27,8 +27,8 @@ class BrowserHistoryTests(RepoFixture):
         page = b'''<!doctype html><div id="part"></div><pre id="result">NOT RUN</pre>
 <script type="module">
 import {readHistory, readResolve} from '/reads.mjs';
-import {retainedHistory, historicalText} from '/presentation.mjs';
-import {renderHistory, renderHistoricalText, renderRegionObservation} from '/render.mjs';
+import {retainedHistory, historicalText, basisSelection} from '/presentation.mjs';
+import {renderHistory, renderHistoricalText, renderRegionObservation, renderBasis} from '/render.mjs';
 import {emptyRegion, prepareRegion, startRegion, finishRegion, regionDisplay} from '/regions.mjs';
 const assert = (value, message) => { if (!value) throw Error(message); };
 try {
@@ -64,6 +64,28 @@ try {
     assert(revision === '9007199254740993', 'exact revision control');
   }
   const resolved = await readResolve('A', revision);
+  let choice = basisSelection(resolved);
+  const choose = commits => {
+    choice = basisSelection(resolved, resolved, commits);
+    renderBasis(part, resolved, choice, choose);
+  };
+  renderBasis(part, resolved, choice, choose);
+  assert(!part.querySelector('pre') && part.querySelectorAll('button').length === 2,
+    'multiple basis occurrences require explicit choice');
+  assert(part.textContent.includes('Choose a retained occurrence.'), 'choice instruction');
+  part.querySelectorAll('button')[1].click();
+  assert(part.querySelector('pre').textContent === resolved.occurrences[1].content,
+    'chosen basis is literal exact content');
+  assert(part.querySelector('[data-role="retained-basis"] h3').textContent
+    === 'Retained basis \\u2014 A@9007199254740993, occurrence 2 of 2', 'basis identity');
+  assert(part.querySelectorAll('article')[1].dataset.intent === 'list-item', 'basis occurrence override');
+  assert(JSON.stringify([...part.querySelectorAll('article')[1].querySelectorAll('li')]
+    .map(item => item.textContent)) === JSON.stringify(resolved.occurrences[1].commits),
+    'basis full commits');
+  const single = {...resolved, occurrences: [resolved.occurrences[0]]};
+  renderBasis(part, single, basisSelection(single), choose);
+  assert(!part.querySelector('button') && part.querySelector('pre').textContent
+    === single.occurrences[0].content, 'single basis displayed directly');
   const texts = historicalText(resolved);
   renderHistoricalText(part, texts);
   const panes = [...part.querySelectorAll('article')];
