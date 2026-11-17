@@ -1,0 +1,149 @@
+"""Real Chromium fetches through the production HTTP and CLI boundaries."""
+
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import tempfile
+import threading
+
+from scripts.systura_viewer_http import ViewerHandler, ViewerServer
+from scripts.systura_viewer_process import ReadAdapter
+from tests.systura_fixtures import RepoFixture, tree_state
+from tests.systura_viewer_fixtures import exploration_model
+
+
+class BrowserNeighborhoodTests(RepoFixture):
+    def test_neighborhood_shapes_and_narrow_navigation(self):
+        browser = (os.environ.get('CHROMIUM') or shutil.which('chromium')
+                   or '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome')
+        if not Path(browser).is_file():
+            self.skipTest('Set CHROMIUM to a current Chromium executable')
+        self.repo.commit('model', exploration_model())
+        before = tree_state(self.repo.root)
+        head = self.repo.git('rev-parse', 'HEAD')
+        completed = threading.Event()
+        outcomes = []
+        reads = []
+        page = r'''<!doctype html><html><body>
+<iframe title="Viewer under test" src="/" style="width:1000px;height:900px"></iframe>
+<script type="module">
+const assert = (value, message) => { if (!value) throw Error(message); };
+const frame = document.querySelector('iframe');
+await new Promise(resolve => frame.addEventListener('load', resolve));
+const doc = frame.contentDocument;
+const wait = predicate => new Promise(resolve => {
+  if (predicate()) return resolve();
+  const observer = new MutationObserver(() => {
+    if (predicate()) { observer.disconnect(); resolve(); }
+  });
+  observer.observe(doc.body, {subtree:true, childList:true, attributes:true});
+});
+const ready = id => doc.querySelector(`#${id}-observation [data-state="ready"]`);
+const select = async id => {
+  [...doc.querySelectorAll('#list button')].find(b => b.textContent.startsWith(id + ':')).click();
+  await wait(() => ready('detail-status'));
+};
+const diagram = () => doc.querySelector('.neighborhood svg');
+const rows = () => [...diagram().querySelectorAll('g')].filter(g => g.querySelector('line'));
+const endpoint = row => row.querySelector('text').textContent;
+const label = row => row.querySelectorAll('text')[1].textContent;
+const forward = row => Number(row.querySelector('line').getAttribute('x1')) < Number(row.querySelector('line').getAttribute('x2'));
+let outcome;
+try {
+  await wait(() => ready('freshness'));
+  for (const state of ['working', 'head']) {
+    if (state === 'head') {
+      const control = doc.querySelector('#state');
+      control.value = state; control.dispatchEvent(new Event('change'));
+      await wait(() => ready('freshness'));
+    }
+    await select('D1');
+    assert(rows().length === 4 && diagram().querySelectorAll('polygon').length === 4, 'cycle and parallel edges are separate arrows');
+    const outgoing = rows().filter(row => row.querySelector('line').getAttribute('x1') === '400');
+    assert(outgoing.length === 3, 'three outgoing edges');
+    const parallel = outgoing.filter(row => endpoint(row) === 'D0');
+    assert(parallel.length === 2 && parallel.some(row => label(row).includes('depends-on'))
+      && parallel.some(row => label(row).includes('related-to')), 'parallel kinds preserved');
+    assert(rows().every(forward), 'arrows follow source to target');
+    assert(frame.contentWindow.getComputedStyle(diagram()).display !== 'none', 'wide diagram visible');
+    assert(!diagram().querySelector('a,button,[tabindex]'), 'non-interactive diagram');
+    const navigate = id => [...doc.querySelectorAll('#detail [data-role="relationship"] button')]
+      .find(button => button.textContent.includes(id)).click();
+    navigate('D0'); await wait(() => ready('detail-status'));
+    assert(diagram().querySelector('[data-role="proposition"]').textContent.startsWith('D0'), 'cycle first step');
+    navigate('D1'); await wait(() => ready('detail-status'));
+    assert(diagram().querySelector('[data-role="proposition"]').textContent.startsWith('D1'), 'cycle return step');
+    await select('R2');
+    assert(rows().length === 1 && endpoint(rows()[0]) === 'R1'
+      && label(rows()[0]).includes('refines') && forward(rows()[0])
+      && rows()[0].querySelector('line').getAttribute('x1') === '400', 'Refines child to parent');
+    frame.style.width = '400px';
+    await new Promise(resolve => frame.contentWindow.requestAnimationFrame(resolve));
+    assert(frame.contentWindow.matchMedia('(max-width:45rem)').matches, 'narrow viewport');
+    assert(frame.contentWindow.getComputedStyle(diagram()).display === 'none', 'narrow diagram hidden');
+    assert(doc.querySelector('.neighborhood p').textContent ===
+      '0 incoming and 1 outgoing relationships. Use the relationship lists for navigation.', 'narrow text alternative');
+    navigate('R1'); await wait(() => ready('detail-status'));
+    assert(rows().some(row => endpoint(row) === 'R2' && label(row).includes('refines')
+      && row.querySelector('line').getAttribute('x2') === '400'), 'incoming Refines and narrow navigation');
+    await select('R9');
+    assert(rows().length === 0 && diagram().querySelector('[data-role="proposition"]').textContent.startsWith('R9'), 'isolated center');
+    assert(doc.querySelector('.neighborhood p').textContent.startsWith('0 incoming and 0 outgoing'), 'isolated text');
+    frame.style.width = '1000px';
+    await new Promise(resolve => frame.contentWindow.requestAnimationFrame(resolve));
+  }
+  outcome = 'PASS: neighborhood';
+} catch (error) { outcome = 'FAIL: ' + error.message; }
+await fetch('/test-result', {method:'POST', body:outcome});
+</script></body></html>'''.encode()
+
+        class TestPageHandler(ViewerHandler):
+            def do_POST(self):
+                if self.path == '/test-result':
+                    outcomes.append(self.rfile.read(int(self.headers['Content-Length'])).decode())
+                    self.send_bytes(200, b'ok', 'text/plain')
+                    completed.set()
+                else:
+                    super().do_POST()
+
+            def do_GET(self):
+                if self.path == '/test-page':
+                    self.send_bytes(200, page, 'text/html; charset=utf-8')
+                else:
+                    if self.path.startswith('/api/'):
+                        reads.append(self.path)
+                    super().do_GET()
+
+        adapter = ReadAdapter(self.repo.root)
+        self.addCleanup(adapter.close)
+        with ViewerServer(adapter) as server:
+            server.RequestHandlerClass = TestPageHandler
+            thread = threading.Thread(target=server.serve_forever)
+            thread.start()
+            try:
+                with tempfile.TemporaryDirectory() as profile:
+                    process = subprocess.Popen([
+                        browser, '--headless', '--no-first-run',
+                        '--disable-background-networking', f'--user-data-dir={profile}',
+                        f'http://127.0.0.1:{server.server_port}/test-page',
+                    ], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                    try:
+                        self.assertTrue(completed.wait(30), f'Browser did not report a result: {reads}')
+                        self.assertEqual(['PASS: neighborhood'], outcomes)
+                    finally:
+                        process.terminate()
+                        process.wait(timeout=10)
+            finally:
+                server.shutdown()
+                thread.join()
+        self.assertEqual(before, tree_state(self.repo.root))
+        self.assertEqual(head, self.repo.git('rev-parse', 'HEAD'))
+        for state in ('working', 'head'):
+            expected = ['D1', 'D0', 'D1', 'R2', 'R1', 'R9']
+            if state == 'head':
+                expected.insert(0, 'R9')  # State change reloads the selection.
+            self.assertEqual(
+                [f'/api/node?id={ident}&state={state}' for ident in expected],
+                [path for path in reads if path.startswith('/api/node?')
+                 and path.endswith('state=' + state)])

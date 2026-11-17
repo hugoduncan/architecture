@@ -1694,3 +1694,18 @@
   nodes, and narrow layouts. Pure layout tests cover these graph shapes, but this
   pass does not claim their full browser acceptance. Project decision 6 remains
   the existing overview decision for the planned Systura handoff.
+
+
+## Slice 4 — neighborhood browser coverage (2026-11-17)
+
+- Added real app/Chromium coverage in both states for parallel kinds, directed
+  cycle traversal, child-to-parent Refines, isolated centers, and narrow layouts.
+  A same-origin iframe changes the actual viewport: SVG hides while the text
+  alternative and relationship navigation remain usable. No mocks or production
+  hooks were added; repository bytes, index, and HEAD remain unchanged.
+- Verification: browser-neighborhood, browser-facets, and browser-observations
+  passed 3 tests (11.891 s); Node passed 46 tests; git diff --check passed.
+  The first test run exposed an incorrect expected read count; explicit ID order
+  now accounts for the selected R9 reload on a state change.
+- Next: finish slice-4 pending/no-committed-reference detail coverage, then findings.
+  Design and plan remain unchanged. No dependencies, CLI, or Clojure changes.
