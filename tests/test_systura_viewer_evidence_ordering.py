@@ -22,16 +22,26 @@ class EvidenceOrderingTests(RepoFixture):
     def test_same_key_inspect_supersedes_in_flight_status(self):
         self.check_status_overlap('same-key')
 
+    def test_different_key_inspect_discards_in_flight_status(self):
+        self.check_status_overlap('different-key')
+
     def check_status_overlap(self, action):
         browser = (os.environ.get('CHROMIUM') or shutil.which('chromium')
                    or '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome')
         if not Path(browser).is_file():
             self.skipTest('Set CHROMIUM to a current Chromium executable')
         self.repo.commit('model', {'R1': {}, 'R2': {'links': [('Depends on', 'R1@1', 'R1')]}})
+        if action == 'different-key':
+            self.repo.commit('second edge', {
+                'R1': {}, 'R2': {'links': [('Depends on', 'R1@1', 'R1')]},
+                'R3': {'links': [('Depends on', 'R1@1', 'R1')]},
+            })
         before = tree_state(self.repo.root)
         head = self.repo.git('rev-parse', 'HEAD')
         blocked = threading.Event()
         release = threading.Event()
+        replacement_blocked = threading.Event()
+        replacement_release = threading.Event()
         completed = threading.Event()
         outcomes, reads, arguments, errors = [], [], [], []
         armed = threading.Event()
@@ -95,6 +105,37 @@ await fetch('/result', {method: 'POST', body: outcome});
   assert(document.querySelector('#evidence').hidden, 'Close hides replacement evidence');
   assert(document.activeElement === inspect, 'Close restores latest Inspect focus');
 """ + page[end:]
+        if action == 'different-key':
+            start = page.index("  document.querySelector('#close-evidence').click();")
+            end = page.index("  outcome = 'PASS';", start)
+            page = page[:start] + r"""
+  const replacement = [...document.querySelectorAll('#freshness-content [data-inspect-location]')]
+    .find(control => JSON.parse(control.dataset.edgeKey).source === 'R3');
+  replacement.click();
+  assert(!document.querySelector('#evidence').hidden, 'replacement stays open');
+  assert(!document.querySelector('#evidence-status-content pre'), 'old status removed immediately');
+  assert(!document.querySelector('#evidence-source-content dl'), 'old source removed immediately');
+  await fetch('/release', {method: 'POST'});
+  assert((await fetch('/replacement-blocked', {method: 'POST'})).ok, 'replacement CLI barrier');
+  // Sending the replacement proves the old response was consumed. Its distinct
+  // R2 status must not appear while the new R3 status is still held.
+  assert(!document.querySelector('#evidence-status-content pre'), 'late old status discarded');
+  assert(!document.querySelector('#evidence-source-content dl'), 'no obsolete endpoint result');
+  await fetch('/replacement-release', {method: 'POST'});
+  await wait(() => document.querySelector(
+    '#evidence-comparison [data-role="basis-pane"] [data-state="ready"]'));
+  assert(document.querySelector('#evidence-agreement').textContent.includes(
+    'Evidence reads agree on revisions and pin.'), 'new edge agrees');
+  assert(document.querySelector('#evidence-source-content').textContent.includes('R3'),
+    'new source completes');
+  assert(!document.querySelector('#evidence-status-content').textContent.includes('R2'),
+    'status belongs only to new edge');
+  document.querySelector('#close-evidence').click();
+  assert(document.querySelector('#evidence').hidden, 'Close hides new evidence');
+  const currentControl = [...document.querySelectorAll('#freshness-content [data-inspect-location]')]
+    .find(control => JSON.parse(control.dataset.edgeKey).source === 'R3');
+  assert(document.activeElement === currentControl, 'Close finds latest opening location and edge');
+""" + page[end:]
         page = page.encode()
         initial_reads = [
             '/api/graph?state=working', '/api/validate?state=working',
@@ -111,6 +152,14 @@ await fetch('/result', {method: 'POST', body: outcome});
                 '/api/status?id=R2&state=working',
                 '/api/status?id=R2&state=working',
                 '/api/node?id=R2&state=head', '/api/node?id=R1&state=head',
+                '/api/resolve?id=R1&revision=1',
+            ]
+
+        if action == 'different-key':
+            expected_reads = [
+                '/api/status?id=R2&state=working',
+                '/api/status?id=R3&state=working',
+                '/api/node?id=R3&state=head', '/api/node?id=R1&state=head',
                 '/api/resolve?id=R1&revision=1',
             ]
 
@@ -134,6 +183,11 @@ await fetch('/result', {method: 'POST', body: outcome});
                     if reads != initial_reads + expected_reads[:1]:
                         errors.append('concurrent browser sends: ' + repr(reads))
                     release.set()
+                    self.send_bytes(200, b'', 'text/plain')
+                elif self.path == '/replacement-blocked':
+                    self.send_bytes(200 if replacement_blocked.wait(10) else 500, b'', 'text/plain')
+                elif self.path == '/replacement-release':
+                    replacement_release.set()
                     self.send_bytes(200, b'', 'text/plain')
                 elif self.path == '/result':
                     outcomes.append(self.rfile.read(int(self.headers['Content-Length'])).decode())
@@ -162,6 +216,10 @@ await fetch('/result', {method: 'POST', body: outcome});
                                 blocked.set()
                                 if not release.wait(15):
                                     raise TimeoutError('Entry was not released')
+                            if action == 'different-key' and index == len(initial_reads) + 1:
+                                replacement_blocked.set()
+                                if not replacement_release.wait(15):
+                                    raise TimeoutError('Replacement entry was not released')
                             connection.sendall(b'x')
                             stream.close()
                 except Exception as error:
@@ -185,6 +243,7 @@ await fetch('/result', {method: 'POST', body: outcome});
                     self.assertEqual(['PASS'], outcomes)
                 finally:
                     release.set()
+                    replacement_release.set()
                     process.terminate()
                     process.wait(timeout=10)
                     adapter.close()

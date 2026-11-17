@@ -2335,3 +2335,19 @@
   open. This same-key fixture cannot distinguish the two successful status values;
   it proves scheduling, not stale-value rejection. Design and plan remain unchanged.
   No dependencies, components, CLI behavior, or Clojure changes were needed.
+
+
+## Slice 7 — different-key Inspect during status (2026-11-17)
+
+- Added real app/Chromium coverage with two CLI entry barriers. Inspect switches
+  from R2 to R3 while R2 status is held. Holding replacement status proves the old
+  response was consumed without displaying its distinct fields. Old unsent reads
+  drop; replacement evidence agrees; Close finds the re-rendered findings control.
+- Verification: evidence-ordering, evidence-app, and pending-app passed 5 tests
+  (25.125 s); Node passed 69 tests; git diff --check passed. Repository/index/HEAD
+  remain unchanged. The first run incorrectly compared focus with a replaced DOM
+  element; the corrected assertion finds the current control by edge and location.
+- Next: overlap with previously loaded evidence and an occurrence choice remains
+  open, as do between-read agreement changes. This test starts without retained
+  evidence. Design and plan remain unchanged; existing production behavior meets
+  this case. No mocks, dependencies, components, CLI, or Clojure changes were needed.

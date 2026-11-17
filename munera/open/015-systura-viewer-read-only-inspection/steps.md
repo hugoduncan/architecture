@@ -121,7 +121,8 @@ dated evidence in implementation.md, and a commit. Slices 1–2 and 4 are comple
 - [x] Verify findings Inspect without detail selection, replacement-control Close focus, category-hidden control fallback, retained evidence during filtering, and no filter/Close reads.
 - [x] Verify Close during evidence status read 1 with a real entry barrier: immediate removal, restored focus, dropped unsent endpoint/basis reads, and discarded late status after subsequent detail reads complete.
 - [x] Verify same-key Inspect during the first status read with a real CLI barrier: replacement evidence completes, older unsent reads drop, sequential sends hold, and Close restores focus.
-- [ ] Complete same-key/different-key Inspect overlap verification: immediate removal for another key, dropped reads, discarded late responses, and focus lookup/fallback after re-render.
+- [x] Verify different-key Inspect during status with two real CLI entry barriers: immediate empty replacement, distinguishable late status rejection, dropped old endpoint/basis reads, completed replacement, and Close lookup after findings re-render.
+- [ ] Complete same-key/different-key Inspect overlap verification with previously loaded evidence and occurrence choice: immediate removal for another key, dropped reads, discarded late responses, and focus lookup/fallback after re-render.
 - [ ] Run acceptance 6–7 with read-3 commit barriers, kept-basis no-read states, adverse prose, and semantic overrides; record results and commit slice 7.
 
 ## Slice 8 — Integrated acceptance
