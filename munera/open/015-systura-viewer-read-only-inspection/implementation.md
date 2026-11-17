@@ -111,6 +111,16 @@
     pending state beside the endpoint pending flags from the status entry. This is
     not a conflict: each value shows its read (invariant 2).
 
+- 2026-11-17 eighth architecture review (after the seventh-round step was
+  resolved): no architectural review feedback.
+  - One visible state label for each read, with the other provenance in a
+    disclosure, fits VIEW-R4 (task-014 already collapsed repository/HEAD/scope)
+    and the semantic-UI "set high, act low" rule. Read state is provenance data,
+    not a semantic frame, so the vocabulary does not grow.
+  - The undefined `data-state` value set (read state or load frame) is an
+    ambiguity, not an architectural misfit; left for the ambiguity turn.
+  - No links point to the old `semantic-presentation.md` anchors after its split.
+
 ## Guidance for addressing the design steps
 
 - Principles: resolve each step without changing scope, adding CLI reads, or
