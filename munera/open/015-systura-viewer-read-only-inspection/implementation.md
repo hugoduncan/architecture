@@ -1093,3 +1093,13 @@
     findings.md: only freshness entries have “Inspect evidence”.
   - Task decision 10 as a task decision (not a project decision) follows the
     task decisions 8–9 pattern; not filed.
+- 2026-11-17 seventeenth ambiguity review: no ambiguity review feedback.
+  - Checked task decision 10, "Inspect while open", and "Close and focus" against
+    the change table, generation and failure retention rules, "Read-state label",
+    and items 6 and 10.
+  - Not filed: focus when “Inspect evidence” opens the region. The design sets no
+    programmatic move, so focus stays on the control, as for every task-014
+    control except Clear search. Item 10 passes either way.
+  - Not filed: Close while the target detail read is pending. Rule 1 uses
+    whatever the location shows at Close time ("rendered"), so the result is
+    determined.
