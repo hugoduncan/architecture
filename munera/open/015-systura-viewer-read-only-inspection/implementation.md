@@ -1381,3 +1381,20 @@
 - Next: implement the single browser queue and connect these transitions. The
   existing app is unchanged; no new UI behavior is claimed. Design and plan
   remain unchanged because this is the planned regional-state foundation.
+
+## Slice 3 — queue transitions (2026-11-17)
+
+- Added packaged `viewer/queue.mjs`: pure scheduling over regional transitions.
+  `queueChange` accepts ordered read descriptors plus removed/stale regions;
+  `takeRead` admits one entry, and `completeRead` consumes its outcome. Removal
+  does not withdraw a sent read. Completion requires the active entry object,
+  so duplicate completions cannot release a later request.
+- Conditional basis decisions belong at send time: inspect the next pending
+  entry after earlier outcomes, then skip it or send it. No skip can cancel an
+  active read. Refresh can stale pending history without replacing its generation.
+- Verification: Node suite passed 24 tests; HTTP module passed 8 tests (8.689 s).
+  Tests exercise pure transitions with real regional logic, without mocks.
+- Next: connect this queue to app.mjs and the read functions. The app is not yet
+  changed; these tests establish scheduling logic, not actual browser send order.
+  The checklist separates that integration work. Design and plan are unchanged;
+  no dependencies or CLI behavior changed.

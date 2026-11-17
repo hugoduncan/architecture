@@ -26,7 +26,8 @@ dated evidence in implementation.md, and a commit. Slices 1–2 are complete; sl
 
 - [x] Implement regional result state with separate good result, failure, identity, generation, and provenance; test identity-scoped stale retention and service failures without invented observations.
   Pure transitions are tested; connect them to the queue and UI in the following items.
-- [ ] Implement one browser queue from the change table; test sequential sends, superseded unsent drops, obsolete response rejection, and continuation after failure.
+- [x] Implement pure queue transitions; test sequential admission, superseded unsent drops, obsolete response rejection, continuation after failure, removal, and conditional skips.
+- [ ] Connect the queue to browser reads and change-table actions; verify actual sequential sends and conditional basis resolution with real service reads.
 - [ ] Add Working/HEAD selection and page-open scheduling; verify graph, validate, status-all open order and fixed-state exclusion on state changes.
 - [ ] Implement representation selection, nested overrides, fallback diagnostics, and independent priority mapping; test every supported pair and unchanged meaning under priority changes.
 - [ ] Render visible observation state and load hooks; test waiting/no-read blocks, failure precedence, stale retained content, and requested/reported state labels.
