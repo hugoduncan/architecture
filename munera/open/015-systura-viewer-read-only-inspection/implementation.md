@@ -2304,3 +2304,18 @@
 - Next: overlapping Inspect and between-read agreement changes remain open.
   Existing production behavior meets these focus checks. Design and plan remain
   unchanged; no mocks, dependencies, components, CLI, or Clojure changes.
+
+## Slice 7 — Close during evidence status (2026-11-17)
+
+- Added real app/Chromium coverage with a CLI entry barrier on evidence read 1.
+  Close hides and clears evidence immediately and restores Inspect focus. Subsequent
+  detail reads prove consumption of the late status; it does not restore evidence.
+  Exact HTTP/CLI order proves unsent endpoint and basis reads are dropped.
+- Verification: evidence-ordering passed 1 test (2.639 s); evidence-app and
+  pending-app passed 2 tests (14.658 s); Node passed 69 tests; diff check passed.
+  Repository/index/HEAD preservation is checked without mocks. No production,
+  dependency, component, CLI, or Clojure changes were needed.
+- Next: same-key/different-key Inspect overlaps and between-read agreement changes
+  remain open. Design and plan remain unchanged: existing production behavior meets
+  this Close case. The new test uses later completed detail reads, not timing waits,
+  to establish that the obsolete response has been consumed.

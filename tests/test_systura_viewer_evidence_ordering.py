@@ -1,0 +1,165 @@
+"""App control overlap at real CLI entry, without replacement read results."""
+
+import json
+import os
+from pathlib import Path
+import shutil
+import socket
+import subprocess
+import tempfile
+import threading
+
+from scripts.systura_viewer_http import ViewerHandler, ViewerServer
+from scripts.systura_viewer_process import ReadAdapter
+from tests.systura_fixtures import RepoFixture, tree_state
+from tests.systura_viewer_barriers import cli_barrier
+
+
+class EvidenceOrderingTests(RepoFixture):
+    def test_close_discards_in_flight_status_and_drops_unsent_evidence(self):
+        browser = (os.environ.get('CHROMIUM') or shutil.which('chromium')
+                   or '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome')
+        if not Path(browser).is_file():
+            self.skipTest('Set CHROMIUM to a current Chromium executable')
+        self.repo.commit('model', {'R1': {}, 'R2': {'links': [('Depends on', 'R1@1', 'R1')]}})
+        before = tree_state(self.repo.root)
+        head = self.repo.git('rev-parse', 'HEAD')
+        blocked = threading.Event()
+        release = threading.Event()
+        completed = threading.Event()
+        outcomes, reads, arguments, errors = [], [], [], []
+        armed = threading.Event()
+        page = Path('viewer/index.html').read_text().replace('</body>', r"""
+<script type="module">
+const assert = (value, message) => { if (!value) throw Error(message); };
+const wait = predicate => new Promise(resolve => {
+  if (predicate()) return resolve();
+  const observer = new MutationObserver(() => {
+    if (predicate()) { observer.disconnect(); resolve(); }
+  });
+  observer.observe(document.body, {subtree: true, childList: true, attributes: true});
+});
+const ready = id => document.querySelector(`#${id}-observation [data-state="ready"]`);
+const click = id => [...document.querySelectorAll('#list button')]
+  .find(button => button.textContent.startsWith(id + ':')).click();
+let outcome;
+try {
+  await wait(() => ready('freshness'));
+  click('R2');
+  await wait(() => ready('detail-status'));
+  await fetch('/arm', {method: 'POST'});
+  const inspect = document.querySelector('#detail [data-inspect-location]');
+  inspect.click();
+  assert((await fetch('/blocked', {method: 'POST'})).ok, 'CLI entry barrier');
+  document.querySelector('#close-evidence').click();
+  assert(document.querySelector('#evidence').hidden, 'Close hides evidence immediately');
+  assert(document.activeElement === inspect, 'Close returns focus to Inspect');
+  assert(!document.querySelector('#evidence-status-content').textContent, 'Close clears status');
+  // A later model read proves the held response was consumed by the browser queue.
+  click('R1');
+  await fetch('/release', {method: 'POST'});
+  await wait(() => ready('detail-status'));
+  assert(document.querySelector('#detail').textContent.includes('R1'), 'new detail completes');
+  assert(document.querySelector('#evidence').hidden, 'late status does not reopen evidence');
+  assert(!document.querySelector('#evidence-status-content').textContent, 'late status discarded');
+  assert(!document.querySelector('#evidence-source-content').textContent, 'no source evidence');
+  assert(!document.querySelector('#evidence-agreement').textContent, 'no agreement after Close');
+  outcome = 'PASS';
+} catch (error) { outcome = 'FAIL: ' + error.message; }
+await fetch('/result', {method: 'POST', body: outcome});
+</script></body>""")
+        page = page.encode()
+        initial_reads = [
+            '/api/graph?state=working', '/api/validate?state=working',
+            '/api/status?all=true&state=working',
+            '/api/node?id=R2&state=working', '/api/status?id=R2&state=working',
+        ]
+        expected_reads = [
+            '/api/status?id=R2&state=working',
+            '/api/node?id=R1&state=working', '/api/status?id=R1&state=working',
+        ]
+
+        class Handler(ViewerHandler):
+            def do_GET(self):
+                if self.path == '/test':
+                    self.send_bytes(200, page, 'text/html')
+                else:
+                    if self.path.startswith('/api/'):
+                        reads.append(self.path)
+                    super().do_GET()
+
+            def do_POST(self):
+                if self.path == '/arm':
+                    armed.set()
+                    self.send_bytes(200, b'', 'text/plain')
+                elif self.path == '/blocked':
+                    self.send_bytes(200 if blocked.wait(10) else 500, b'', 'text/plain')
+                elif self.path == '/release':
+                    # No later request may reach HTTP while the first CLI is held.
+                    if reads != initial_reads + expected_reads[:1]:
+                        errors.append('concurrent browser sends: ' + repr(reads))
+                    release.set()
+                    self.send_bytes(200, b'', 'text/plain')
+                elif self.path == '/result':
+                    outcomes.append(self.rfile.read(int(self.headers['Content-Length'])).decode())
+                    self.send_bytes(200, b'', 'text/plain')
+                    completed.set()
+                else:
+                    super().do_POST()
+
+        with tempfile.TemporaryDirectory() as temporary, socket.socket() as listener:
+            listener.bind(('127.0.0.1', 0))
+            listener.listen()
+            listener.settimeout(15)
+            wrapper = Path(temporary) / 'entry.py'
+            cli_barrier(wrapper, listener, report_arguments=True)
+
+            def entries():
+                try:
+                    for index in range(len(initial_reads) + len(expected_reads)):
+                        with listener.accept()[0] as connection:
+                            stream = connection.makefile('rb')
+                            stream.readline()  # PID precedes the argument record.
+                            arguments.append(json.loads(stream.readline()))
+                            if index == len(initial_reads):
+                                if not armed.is_set():
+                                    raise AssertionError("Overlap read started before control action")
+                                blocked.set()
+                                if not release.wait(15):
+                                    raise TimeoutError('Entry was not released')
+                            connection.sendall(b'x')
+                            stream.close()
+                except Exception as error:
+                    errors.append(str(error))
+
+            adapter = ReadAdapter(self.repo.root)
+            adapter.cli = wrapper
+            worker = threading.Thread(target=entries)
+            worker.start()
+            with ViewerServer(adapter) as server:
+                server.RequestHandlerClass = Handler
+                serving = threading.Thread(target=server.serve_forever)
+                serving.start()
+                process = subprocess.Popen([
+                    browser, '--headless', '--no-first-run', '--disable-background-networking',
+                    f'--user-data-dir={temporary}/profile',
+                    f'http://127.0.0.1:{server.server_port}/test',
+                ], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                try:
+                    self.assertTrue(completed.wait(25), 'Browser did not report')
+                    self.assertEqual(['PASS'], outcomes)
+                finally:
+                    release.set()
+                    process.terminate()
+                    process.wait(timeout=10)
+                    adapter.close()
+                    server.shutdown()
+                    serving.join()
+                    worker.join(timeout=20)
+            self.assertFalse(worker.is_alive())
+        self.assertEqual([], errors)
+        self.assertEqual(initial_reads + expected_reads, reads)
+        self.assertEqual(['graph', 'validate', 'status', 'node', 'status',
+                          'status', 'node', 'status'], [args[2] for args in arguments])
+        self.assertEqual(before, tree_state(self.repo.root))
+        self.assertEqual(head, self.repo.git('rev-parse', 'HEAD'))
