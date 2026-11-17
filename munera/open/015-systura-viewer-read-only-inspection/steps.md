@@ -35,7 +35,8 @@ dated evidence in implementation.md, and a commit. Slices 1–2 are complete; sl
 - [ ] Connect the driver to app controls and regional rendering; verify control-driven overlap and obsolete sent responses with real entry barriers.
 - [ ] Add Working/HEAD selection and page-open scheduling; verify graph, validate, status-all open order and fixed-state exclusion on state changes.
 - [x] Add pure representation selection, region defaults, nested overrides, fallback diagnostics, and independent priority mapping; test every supported pair and unchanged meaning under priority changes.
-- [ ] Connect representation selection and priority to entity renderers, visible fallback text, and styling hooks.
+- [x] Connect proposition list rendering to semantic selection, priority, visible fallback, and styling hooks; verify identity fields and unchanged meaning in Chromium.
+- [ ] Connect remaining entity renderers to representation selection, priority, fallback text, and styling hooks.
 - [x] Add pure regional display inputs; test waiting without a block, separate requested/reported states, stale content provenance, and failure precedence.
 - [x] Add regional observation DOM rendering; verify waiting/no-read blocks, load hooks, failure precedence, retained provenance, and requested/reported state labels in real Chromium.
 - [ ] Connect regional observation rendering to app parts; verify state labels through control-driven reads, including catalog-state mismatch.

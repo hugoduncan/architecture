@@ -27,7 +27,8 @@ class BrowserObservationTests(RepoFixture):
         page = b'''<!doctype html><div id="part"></div><pre id="result">NOT RUN</pre>
 <script type="module">
 import {readGraph} from '/reads.mjs';
-import {renderRegionObservation} from '/render.mjs';
+import {renderRegionObservation, renderList} from '/render.mjs';
+import {listItems} from '/presentation.mjs';
 import {emptyRegion, prepareRegion, startRegion, finishRegion, failRegion,
   regionDisplay, skipRegion} from '/regions.mjs';
 const assert = (value, message) => { if (!value) throw Error(message); };
@@ -79,6 +80,27 @@ try {
   region = skipRegion(region, region.generation);
   show(region);
   assert(!frame() && text() === '', 'skipped read clears earlier display');
+  const listed = listItems(result);
+  renderList(part, listed, () => {});
+  const rows = [...part.querySelectorAll('[data-role="proposition"]')];
+  assert(rows.length === result.nodes.length, 'one representation per proposition');
+  for (const [index, row] of rows.entries()) {
+    const item = result.nodes[index];
+    assert(row.dataset.intent === 'list-item' && row.dataset.priority === 'low', 'list defaults');
+    assert(row.textContent.includes(item.id) && row.textContent.includes(item.revision)
+      && row.textContent.includes(item.lifecycle)
+      && row.textContent.includes(JSON.stringify(item.pending)), 'identity fields');
+    assert(!row.hasAttribute('data-state'), 'entities do not claim read frames');
+  }
+  const original = rows[0].textContent;
+  renderList(part, {...listed, items: [{...listed.items[0], stale: true}]}, () => {});
+  assert(part.querySelector('li').dataset.priority === 'medium'
+    && part.querySelector('li').textContent === original, 'emphasis preserves meaning');
+  renderList(part, {...listed, items: [{...listed.items[0], intent: 'unsupported'}]}, () => {});
+  const fallback = part.querySelector('li');
+  assert(fallback.dataset.fallback === 'true' && fallback.dataset.intent === 'list-item'
+    && fallback.textContent.includes('Unsupported representation: unsupported for proposition; list item shown.')
+    && fallback.querySelector('button'), 'visible fallback keeps navigation');
   document.querySelector('#result').textContent = 'PASS: browser observations';
 } catch (error) { document.querySelector('#result').textContent = 'FAIL: ' + error.message; }
 await fetch('/test-result', {method: 'POST', body: document.querySelector('#result').textContent});

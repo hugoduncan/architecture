@@ -1,3 +1,5 @@
+import {representation, priority, regionIntents} from './presentation.mjs';
+
 // DOM boundary: authored values enter textContent only, never markup or URLs.
 function element(document, tag, text) {
   const node = document.createElement(tag);
@@ -30,13 +32,26 @@ export function renderObservation(container, input) {
     element(document, 'pre', JSON.stringify(diagnostics, null, 2)));
 }
 
+function semanticEntity(node, kind, defaultIntent, input) {
+  const selected = representation(kind, defaultIntent, input.intent);
+  node.dataset.role = kind;
+  node.dataset.intent = selected.intent;
+  node.dataset.priority = priority(input);
+  if (selected.fallback) {
+    node.dataset.fallback = 'true';
+    node.append(element(node.ownerDocument, 'p', selected.diagnostic));
+  }
+}
+
 export function renderList(container, input, select) {
   const document = container.ownerDocument;
   const list = element(document, 'ul');
   for (const item of input.items) {
     const row = element(document, 'li');
+    semanticEntity(row, 'proposition', regionIntents.propositions, item);
     row.append(button(document, `${item.id}: ${item.title}`, item.id, select),
-      element(document, 'span', ` — ${item.lifecycle}`));
+      fields(document, {revision: item.revision, lifecycle: item.lifecycle,
+        pending: item.pending}));
     list.append(row);
   }
   const status = input.status === 'empty-model' ? 'Empty model.'

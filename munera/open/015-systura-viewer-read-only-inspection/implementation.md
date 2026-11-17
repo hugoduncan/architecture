@@ -1515,3 +1515,17 @@
 - Next: connect this renderer and the driver to app-owned parts. The renderer
   owns only an observation container, not entity content; callers must put that
   container at the start of the read-owned part. No visible app change is claimed.
+
+
+## Slice 3 — proposition list semantics (2026-11-17)
+
+- List rows now use direct representation and priority inputs, semantic styling
+  hooks, and visible unsupported-intent fallback. Revision, lifecycle, and pending
+  fields come from the same graph node as the ID. Emphasis does not change controls
+  or meaning; entity rows do not set a read-state frame.
+- Verification: browser-observations passed 1 real Chromium test; Node suite passed
+  40 tests; `git diff --check` passed. Tests use real graph data without mocks.
+- Next: extend semantic rendering to the remaining entity renderers, then finish
+  driver/control and regional observation integration. This pass changes only list
+  rendering, not detail or relationship rendering. Design and plan remain unchanged.
+  No dependencies, Clojure code, or CLI behavior changed.
