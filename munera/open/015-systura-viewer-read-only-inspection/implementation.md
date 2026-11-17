@@ -1189,3 +1189,14 @@
     `tests/test_systura*.py` CLI and viewer module. Task-014 `/api/graph` accepts
     no query fields and `/api/node` only `id`, so slice 2 widens these route
     checks for an optional `state` (absent means working).
+- 2026-11-17 second plan inconsistency review: no inconsistency review feedback.
+  - Checked plan.md and steps.md against task decisions 2 and 5–10, "Task
+    completion", the project-decisions handoff, the change table, and acceptance
+    items 6–12. The steps' "disconnection" failure comes from the task-014 base
+    (design.md, failure rule); it is not a new case.
+  - Not filed: plan.md says that Close "removes evidence generations". The rule is
+    read-boundary "Refresh regions": a change that removes a region starts a new
+    generation for it. Do not delete or reset the counters, or a late read 1
+    response can match again (item 8 Close case).
+  - Not filed: implementation.md and design-steps.md are above the ramora 1000-word
+    limit. They are append-only logs; plan.md 925, steps.md 951 (ramora measure).
