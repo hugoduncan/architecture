@@ -191,3 +191,14 @@
   counts or entries of its own; an earlier good result of that stream stays only
   with a stale label beside the error, or is removed. Write acceptance item 4 to
   match, including whether its fixture starts from a good load.
+- [ ] Define "earlier selection" in the failure retention rule for a state change.
+  Read-boundary "Refresh rules" says: "A result for an earlier selection or edge
+  key is not kept." The design also defines "State selection" as a concept, so
+  "selection" can mean the selected state as well as the selected proposition or
+  historical revision. The two readings give different displays after a state
+  change whose reads fail. Example (acceptance item 4): after a good working load,
+  a catalog error, and a switch to HEAD, the graph, detail, and findings regions
+  either keep the working-state result as stale beside the `head` failure, or show
+  only the failure. State which applies. Name the selections that the rule covers
+  (proposition, historical revision, state). Write the HEAD step of acceptance
+  item 4 to match. `read-boundary.md` is at 1000 counted words: trim an equal amount.

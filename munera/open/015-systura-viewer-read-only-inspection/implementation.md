@@ -79,6 +79,10 @@
     Candidate links stay valid (Related to permits any types).
   - Recording the catalog-error limit under decision 5 was the fourth-round
     guidance; do not refile it as a traceability misfit.
+- 2026-11-17 fifth ambiguity review added 1 new design step (retention after a
+  state change).
+  - The fourth-round resolution note meant "proposition or historical revision" by
+    "earlier selection", but the design text does not say so.
 
 ## Guidance for addressing the design steps
 
