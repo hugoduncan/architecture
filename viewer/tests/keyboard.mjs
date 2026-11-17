@@ -156,6 +156,20 @@ try {
     await focus(selector);
   }
   console.log('PASS: accessible selector and retained-read names and keyboard focus');
+  // Clear all filters must also clear search through keyboard activation.
+  const observationsBeforeFilters = await evaluate(`['graph', 'detail-node', 'detail-status', 'structural', 'freshness'].map(region => document.querySelector('#' + region + '-observation').textContent)`);
+  await focus('#search');
+  await send('Input.insertText', {text:'R1'});
+  await until(`document.querySelector('#list [role="status"]').textContent.includes('Showing 1 of 2')`);
+  await focus('#clear-filters');
+  await enter();
+  await until(`document.querySelector('#list [role="status"]').textContent.includes('Showing 2 of 2')`);
+  for (const selector of ['#search', '#filter-entity', '#filter-type', '#filter-lifecycle']) {
+    assert.equal(await evaluate(`document.querySelector('${selector}').value`), '');
+  }
+  assert.deepEqual(await evaluate(`['graph', 'detail-node', 'detail-status', 'structural', 'freshness'].map(region => document.querySelector('#' + region + '-observation').textContent)`), observationsBeforeFilters);
+  console.log('PASS: keyboard clear all filters preserves read observations');
+
   const statuses = exposed.filter(node => node.role?.value === 'status');
   assert.ok(statuses.length >= 2, 'Selection and list status must be exposed');
   const byNodeId = new Map(nodes.map(node => [node.nodeId, node]));

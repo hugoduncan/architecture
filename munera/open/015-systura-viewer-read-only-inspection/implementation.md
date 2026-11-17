@@ -3086,3 +3086,18 @@
 - Next: remaining keyboard activation and narrow-layout reconciliation stay open.
   Design is unchanged; plan and checklist record this bounded evidence. No production
   changes, dependencies, components, CLI behavior, or Clojure changes were needed.
+
+
+## Slice 8 — keyboard Clear all filters (2026-11-17)
+
+- Added real Chromium keyboard coverage for Clear all filters with active search:
+  the full list returns, all filter values are empty, and model observations remain
+  unchanged. Repository/index/HEAD preservation remains checked without mocks.
+- Verification: keyboard and observations passed 2 tests (17.228 s); Node passed
+  69 tests; git diff --check passed. No production changes were needed.
+- Native-select activation attempts timed out because the DevTools key sequences
+  left the value unchanged on macOS Chromium. Removed these unsuccessful assertions;
+  a focused follow-up remains open, not a product defect or human blocker.
+- Next: native-select activation and narrow-layout reconciliation remain open.
+  Design is unchanged; plan and steps record the evidence limit. No dependencies,
+  components, CLI behavior, or Clojure changes were needed.
