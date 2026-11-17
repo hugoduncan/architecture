@@ -2,7 +2,7 @@
 
 Execute in order under [plan.md](plan.md). Acceptance numbers refer to
 [design/acceptance.md](design/acceptance.md). Each slice ends with focused tests,
-dated evidence in implementation.md, and a commit. Slices 1–2 are complete; slices 3–4 are in progress.
+dated evidence in implementation.md, and a commit. Slices 1–2 and 4 are complete; slice 3 is in progress.
 
 ## Slice 1 — Fixtures and contract evidence
 
@@ -58,7 +58,7 @@ dated evidence in implementation.md, and a commit. Slices 1–2 are complete; sl
 - [x] Add pure node-only neighborhood layout inputs; verify deterministic ordering, typed parallel arrows, cycles, isolated nodes, exact pins, and uncapped rows.
 - [x] Render the node-only neighborhood SVG; verify exact pins, overview center, text alternative, non-interactivity, and preserved list navigation in Chromium.
 - [x] Extend diagram browser coverage to typed parallel arrows, Refines direction, cycles, isolated nodes, and narrow layouts.
-- [ ] Run exploration browser tests in both states, including pending/no-committed-reference cases; record results and commit slice 4.
+- [x] Run exploration browser tests in both states, including pending/no-committed-reference cases; record results and commit slice 4.
 
 ## Slice 5 — Findings and detail freshness
 

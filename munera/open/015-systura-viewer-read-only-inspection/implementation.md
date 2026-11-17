@@ -1709,3 +1709,18 @@
   now accounts for the selected R9 reload on a state change.
 - Next: finish slice-4 pending/no-committed-reference detail coverage, then findings.
   Design and plan remain unchanged. No dependencies, CLI, or Clojure changes.
+
+
+## Slice 4 — pending detail coverage (2026-11-17)
+
+- Extended real Chromium exploration checks for index-only R1, dual-pending D1,
+  and NEW with a null committed reference. HEAD keeps pending metadata but excludes
+  pending definition text; working detail shows working, not staged, text.
+- Verification: browser-facets, browser-neighborhood, and browser-observations
+  passed 3 tests (14.956 s); Node passed 46 tests; git diff --check passed.
+  Exact request order and repository/index/HEAD preservation are checked. Initial
+  test expectations were corrected for the active type filter and the specified
+  state-change order (graph, detail, findings).
+- Slice 4 is complete. Next: slice 5 findings and detail freshness; slice-3
+  history/evidence integration checks remain open. Design and plan remain unchanged.
+  No mocks, production changes, dependencies, CLI, or Clojure changes were needed.

@@ -95,6 +95,23 @@ try {
     'dual pending contributes to both counts');
   assert(![...summary.querySelectorAll('button')].some(b => /pending/i.test(b.textContent)),
     'pending totals remain non-interactive');
+  const nodeFields = () => Object.fromEntries([...document.querySelectorAll(
+    '#detail > [data-role="proposition"] > dl > dt')].map(term =>
+      [term.textContent, term.nextElementSibling.textContent]));
+  for (const [id, pending, reference] of [
+    ['R1', '["index"]', 'R1@1'],
+    ['NEW', '["working"]', 'null'],
+    ['D1', '["index","working"]', 'D1@1'],
+  ]) {
+    click(id); await wait(() => ready('detail-status'));
+    const fields = nodeFields();
+    assert(fields.id === id && fields.pending_states === pending, id + ' pending detail');
+    assert(fields.committed_reference === reference, id + ' committed reference');
+    assert(document.querySelector('#detail-node-observation').textContent.includes('working'),
+      id + ' working observation');
+  }
+  assert(document.querySelector('#detail pre').textContent.includes('Working decision text.'),
+    'working definition is not staged text');
   set('type', 'decisions');
   assert(count().includes('Showing 2 of 8'), 'filter pending graph');
   assert(summary.textContent.includes('Pending index: 2; working: 2; not pending: 5.'),
@@ -104,8 +121,17 @@ try {
   assert(count().includes('Showing 2 of 7'), 'HEAD excludes new proposition');
   assert(summary.textContent.includes('Pending index: 2; working: 1; not pending: 5.'),
     'HEAD retains index and working indicators for committed propositions');
-  click('D1');
   await wait(() => ready('detail-status'));
+  assert(nodeFields().pending_states === '["index","working"]'
+    && nodeFields().committed_reference === 'D1@1', 'HEAD keeps pending metadata');
+  assert(!document.querySelector('#detail pre').textContent.includes('Working decision text.')
+    && !document.querySelector('#detail pre').textContent.includes('Staged decision text.'),
+    'HEAD definition excludes pending text');
+  document.querySelector('#clear-filters').click();
+  click('R1'); await wait(() => ready('detail-status'));
+  assert(nodeFields().pending_states === '["index"]', 'HEAD index-only pending detail');
+  click('D1'); await wait(() => ready('detail-status'));
+  set('type', 'decisions');
   const labels = () => [...document.querySelectorAll('#detail [data-list-endpoint]')];
   assert(labels().some(label => label.dataset.listEndpoint === 'R1'
     && label.textContent === 'Hidden by current filters'), 'detail uses current type filter');
@@ -185,8 +211,13 @@ await fetch('/test-result', {method: 'POST', body: outcome});
         ] + [
             '/api/graph?state=working', '/api/validate?state=working',
             '/api/status?all=true&state=working',
-            '/api/graph?state=head', '/api/validate?state=head',
-            '/api/status?all=true&state=head',
+            '/api/node?id=R1&state=working', '/api/status?id=R1&state=working',
+            '/api/node?id=NEW&state=working', '/api/status?id=NEW&state=working',
+            '/api/node?id=D1&state=working', '/api/status?id=D1&state=working',
+            '/api/graph?state=head',
+            '/api/node?id=D1&state=head', '/api/status?id=D1&state=head',
+            '/api/validate?state=head', '/api/status?all=true&state=head',
+            '/api/node?id=R1&state=head', '/api/status?id=R1&state=head',
             '/api/node?id=D1&state=head', '/api/status?id=D1&state=head',
         ], reads)
         self.assertEqual(before, mutation_states[0])
