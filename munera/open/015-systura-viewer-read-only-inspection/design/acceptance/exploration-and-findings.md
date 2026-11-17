@@ -35,8 +35,10 @@ to each item.
    The structural region shows “Structural findings unavailable”, the error, and
    its `error` diagnostic. History stays stale and unread. Its Load control and
    the stale “Inspect evidence” controls stay available; Load shows a failed read.
-   Switch to HEAD: the selected-state regions fail again, with reported state
-   `working`. History and evidence are not read again and keep their display.
+   Switch to HEAD: the selected-state regions fail again. Each failure shows
+   requested state `head` and reported state `working`. Each region keeps its
+   earlier `working` result only as stale, labeled `working`. History and
+   evidence are not read again and keep their display.
    Each category count goes to its items and shows hidden counts. CLI totals are
    not controls. Facet filters and search leave the findings lists unchanged. For
    A ← B ← C, a change to A flags only B. Refines has no freshness. Successful

@@ -20,8 +20,7 @@ explicit `--root`, argument arrays, and no shell (VIEW-D7). `S` is `working` or 
 Do not add `find`, `current`, or `resolve --commit`. Search stays a browser filter
 over the graph observation. `node` supplies the `current` fields. One
 `resolve --content` read supplies all occurrences, so occurrence choice needs no
-second read. Each listed command accepts `--` before its positional argument
-(checked against the CLI on 2026-11-17).
+second read. Each listed command accepts `--` before its positional argument.
 
 Reject every other operation, flag, or state at the service, independent of UI
 controls. Write commands (`preview-*`, `apply-*`, `init-marker`) are never allowed.
@@ -38,9 +37,9 @@ An invalid value returns `invalid-request` and starts no CLI process.
 
 Keep `--root` and `--port` from task 014. Add the repeatable startup option
 `--known-conflict FILE`. At startup, the service makes each relative path absolute
-against the service's current directory, not against `--root`. A relative
-`--root` and the CLI's path resolution use this base too. The service passes
-the absolute paths, in the given order, to every CLI read as global options. The browser cannot supply or change these files.
+against the service's current directory, not against `--root`. The service passes
+the absolute paths, in the given order, to every CLI read as global options. The
+browser cannot supply or change these files.
 
 The service does not open, read, or validate the files, and it does not check that
 they exist. A missing, unreadable, or invalid file does not stop startup. Each CLI
@@ -57,14 +56,13 @@ lists complete in transport. Presentation decides how to show them.
 
 Expected scopes: `complete` (graph), `validate`, `relationship-freshness` (status),
 `node`, `history`, and `resolve`. The history and resolve envelopes report state
-`retained`. These values were checked against the CLI on 2026-11-17. Contract tests
-must assert them against real CLI output.
+`retained`. Contract tests must assert these values against real CLI output.
 
 The ID, revision, state, and scope checks apply to successful results only. An error
 envelope has scope `null`. Its state is `error.detail.input_state` when supplied,
 else the requested state, so it can differ from the requested state (see
-[catalog errors](#catalog-errors)). The viewer shows the reported state. This
-difference is not `incompatible-output`.
+[catalog errors](#catalog-errors)). The viewer shows the reported state beside the
+requested state. This difference is not `incompatible-output`.
 
 ## Catalog errors
 
@@ -86,8 +84,8 @@ The viewer keeps each envelope as an error (task-014 failure rule):
 
 ## Execution and ordering
 
-The service keeps one serialized runner. Viewer reads therefore never contend with
-each other for the CLI lock. External CLI use can still cause `writer-busy`.
+The service keeps one serialized runner, so viewer reads never contend for the
+CLI lock. External CLI use can still cause `writer-busy`.
 
 ## Refresh regions
 
@@ -114,13 +112,12 @@ is discarded. A failed read affects only its region. The regions and their reads
 |---|---|---|
 | Refresh control | graph; detail node, then detail status, when a proposition is selected; evidence reads 1–4, when evidence is open; validate; status --all | Loaded history list and historical text become stale. They are not read again. |
 | State change | graph; detail node, then detail status, when a proposition is selected; validate; status --all | Evidence and history regions keep their results and labels. They are not read again and do not become stale. |
-| Select a proposition | detail node, then detail status | The history list and historical text of the earlier selection are removed. |
+| Select a proposition | detail node, then detail status | The history list and historical text of the earlier proposition are removed. |
 | Load history | history list | — |
 | Select a historical revision | historical text | — |
 | Inspect evidence | evidence reads 1–4 | — |
 
-The user's focus loads first. Evidence read 4 runs only as stated in
-[link evidence](link-evidence.md).
+Evidence read 4 runs only as stated in [link evidence](link-evidence.md).
 
 ## Refresh rules
 
@@ -129,8 +126,10 @@ The user's focus loads first. Evidence read 4 runs only as stated in
 - Failure retention (all regions): a failed read supplies no data, counts, or
   entries of its own. The region keeps its last good result, if any, only with a
   stale label beside the failure. Without one, it shows only the failure, never an
-  empty result or zero counts. A result for an earlier selection or edge key is
-  not kept.
+  empty result or zero counts. It does not keep a result for a proposition,
+  historical revision, or edge key other than that of the failed read. After a
+  state change, the result from the earlier state stays stale with its own state
+  label.
 - Controls in stale content stay available, for example relationship, history
   Load, and “Inspect evidence” controls. Each starts a new read by ID or edge key.
   That read shows its own result.

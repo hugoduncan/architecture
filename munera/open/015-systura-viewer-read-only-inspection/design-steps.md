@@ -191,7 +191,7 @@
   counts or entries of its own; an earlier good result of that stream stays only
   with a stale label beside the error, or is removed. Write acceptance item 4 to
   match, including whether its fixture starts from a good load.
-- [ ] Define "earlier selection" in the failure retention rule for a state change.
+- [x] Define "earlier selection" in the failure retention rule for a state change.
   Read-boundary "Refresh rules" says: "A result for an earlier selection or edge
   key is not kept." The design also defines "State selection" as a concept, so
   "selection" can mean the selected state as well as the selected proposition or

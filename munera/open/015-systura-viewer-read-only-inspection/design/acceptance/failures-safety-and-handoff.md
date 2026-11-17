@@ -3,12 +3,15 @@
 Part of the [acceptance criteria](../acceptance.md). The evidence rules there apply
 to each item.
 
-8. **Failures and ordering.** Each region keeps its last good result only with a
-   stale label after a failed read. Late responses do not replace newer state. New
-   reads show CLI errors, including `writer-busy`, `recovery-required`, `timeout`,
-   `invalid-conflict`, and `incompatible-output`. A missing known-conflict file
-   does not stop startup; reads show `invalid-conflict`. A relative known-conflict
-   path resolves against the service's current directory.
+8. **Failures and ordering.** After a failed read, each region keeps its last good
+   result only with a stale label, unless that result is for another proposition,
+   historical revision, or edge key. A failed detail read for a newly selected
+   proposition shows no detail of the earlier one. Late responses do not replace
+   newer state. New reads show CLI errors, including `writer-busy`,
+   `recovery-required`, `timeout`, `invalid-conflict`, and `incompatible-output`.
+   A missing known-conflict file does not stop startup; reads show
+   `invalid-conflict`. A relative known-conflict path resolves against the
+   service's current directory.
 9. **Safety.** New parameters reject injection and invalid values before a CLI
    starts. Hostile historical text stays inert. New routes follow the task-014 HTTP
    policy. Large revisions, pins, and history numbers display exactly.

@@ -297,3 +297,19 @@
 - Word budget (ramora measure): `read-boundary.md` 1000. Trim an equal amount.
   Candidate trims: "A relative `--root` and the CLI's path resolution use this base
   too." (startup), or "The user's focus loads first." (reads for each change).
+
+## Fifth-round design step resolution
+
+- 2026-11-17 the fifth-round step resolved; it was not a `SCOPE_QUESTION:`.
+  - Choice made (no scope change): failure retention matches on proposition,
+    historical revision, and edge key only, not on state. After a state change, a
+    failed region keeps the earlier-state result stale with its own state label.
+    Every failure display shows the reported state beside the requested state
+    (read-boundary "Contract validation"), so a catalog-error `head` failure
+    reporting `working` still shows `head`.
+  - Implementation consequence: the browser must keep the requested state with
+    each region result and failure, not only the envelope state.
+  - Trims in read-boundary (now 996, ramora measure): removed the relative
+    `--root` sentence (still task-014 behavior, `canonical_root`), the "focus
+    loads first" sentence (the change table gives the order), and two "checked
+    on 2026-11-17" notes (facts recorded above in this file).
