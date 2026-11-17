@@ -3522,3 +3522,8 @@
 
 - Addressed 1 review step: seven explicit browser scenario functions take error and retention data. Common setup and real failure mechanisms remain unchanged; no cases were added. No production component or model decision changed.
 - Verification: browser failures passed all 19 tests before and after extraction (256.522 s and 250.861 s); repository-preservation assertions remain in place.
+
+## Test-shaper follow-up 2 — 2026-11-17
+
+- Addressed 1 review step: named state waits have an eight-second deadline, report current observations, and disconnect observers on success or failure. The outer 20-second watchdog remains. Python displays the complete browser diagnostic.
+- Verification: an intentionally unmet freshness state failed with its specific name and current observation text before the watchdog; restored the scenario. All 19 browser failure tests then passed (243.960 s), including initial, retained, and conditional-basis cases. Diff check passed. Full regression was not rerun.

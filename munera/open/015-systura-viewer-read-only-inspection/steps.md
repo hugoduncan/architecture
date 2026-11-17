@@ -315,7 +315,7 @@ dated evidence in implementation.md, and a commit. All nine implementation slice
   error code and retention state as data. Preserve current assertions, real
   failure mechanisms, and repository-preservation checks; do not add more cases.
 
-- [ ] Make failed browser waits identify the unmet condition. The `until` helper
+- [x] Make failed browser waits identify the unmet condition. The `until` helper
   in `tests/test_systura_viewer_browser_failures.py` has no deadline or description.
   If a required ready/failed state never appears, the JavaScript catch block never
   reports the failure; Python eventually reports only “Browser did not report a

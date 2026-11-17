@@ -3,15 +3,15 @@ const assert = (value, message) => { if (!value) throw Error(message); };
 
 async function retainedModel({doc, state, observation, until, control, errorCode, retained}) {
   const regions = ['graph', 'detail-node', 'detail-status', 'structural', 'freshness'];
-  await until(() => state('freshness', 'ready'));
+  await until('freshness ready', () => state('freshness', 'ready'));
   doc.querySelector('#list button').click();
-  await until(() => state('detail-status', 'ready'));
+  await until('detail-status ready', () => state('detail-status', 'ready'));
   const list = doc.querySelector('#list').textContent;
   const detail = doc.querySelector('#detail').textContent;
   const provenance = regions.map(id => observation(id).querySelector('details').textContent);
   await control('remove');
   doc.querySelector('#refresh').click();
-  await until(() => state('freshness', 'failed'));
+  await until('freshness failed', () => state('freshness', 'failed'));
   const cliFailure = ['writer-busy', 'recovery-required', 'invalid-conflict', 'invalid-catalog'].includes(errorCode);
   regions.forEach((id, index) => {
     const panel = state(id, 'failed');
@@ -30,7 +30,7 @@ async function retainedModel({doc, state, observation, until, control, errorCode
   await control('restore');
   regions.forEach(id => assert(state(id, 'failed'), id + ' restoration alone does not retry'));
   doc.querySelector('#refresh').click();
-  await until(() => state('freshness', 'ready'));
+  await until('freshness ready', () => state('freshness', 'ready'));
   regions.forEach(id => {
     assert(state(id, 'ready'), id + ' explicit recovery');
     assert(!observation(id).textContent.includes('Retained result is stale.'), id + ' current result');
@@ -41,7 +41,7 @@ async function retainedModel({doc, state, observation, until, control, errorCode
 async function initialModel({doc, state, observation, until, control, errorCode, retained}) {
 
   const regions = ['graph', 'structural', 'freshness'];
-  await until(() => state('freshness', 'failed'));
+  await until('freshness failed', () => state('freshness', 'failed'));
   const cliFailure = ['writer-busy', 'recovery-required', 'invalid-conflict', 'invalid-catalog'].includes(errorCode);
   regions.forEach(id => {
     const panel = state(id, 'failed');
@@ -58,21 +58,21 @@ async function initialModel({doc, state, observation, until, control, errorCode,
   await control('restore');
   regions.forEach(id => assert(state(id, 'failed'), id + ' restoration does not retry'));
   doc.querySelector('#refresh').click();
-  await until(() => state('freshness', 'ready'));
+  await until('freshness ready', () => state('freshness', 'ready'));
   regions.forEach(id => assert(state(id, 'ready'), id + ' explicit recovery'));
   assert(doc.querySelector('#list button'), 'recovery supplies propositions');
 }
 
 async function initialDetail({doc, state, observation, until, control, errorCode, retained}) {
   const regions = ['graph', 'detail-node', 'detail-status', 'structural', 'freshness'];
-  await until(() => state('freshness', 'ready'));
+  await until('freshness ready', () => state('freshness', 'ready'));
 
   const modelRegions = ['graph', 'structural', 'freshness'];
   const modelObservations = modelRegions.map(id => observation(id).textContent);
   const list = doc.querySelector('#list').textContent;
   await control('remove');
   doc.querySelector('#list button').click();
-  await until(() => state('detail-status', 'failed'));
+  await until('detail-status failed', () => state('detail-status', 'failed'));
   const cliFailure = ['writer-busy', 'recovery-required', 'invalid-conflict', 'invalid-catalog'].includes(errorCode);
   const detailRegions = ['detail-node', 'detail-status'];
   detailRegions.forEach(id => {
@@ -94,16 +94,16 @@ async function initialDetail({doc, state, observation, until, control, errorCode
   await control('restore');
   detailRegions.forEach(id => assert(state(id, 'failed'), id + ' restoration does not retry'));
   doc.querySelector('#refresh').click();
-  await until(() => state('freshness', 'ready') && state('detail-status', 'ready'));
+  await until('freshness ready and detail-status ready', () => state('freshness', 'ready') && state('detail-status', 'ready'));
   detailRegions.forEach(id => assert(state(id, 'ready'), id + ' explicit recovery'));
   assert(doc.querySelector('#detail pre'), 'recovery supplies definition');
 }
 
 async function history({doc, state, observation, until, control, errorCode, retained}) {
   const regions = ['graph', 'detail-node', 'detail-status', 'structural', 'freshness'];
-  await until(() => state('freshness', 'ready'));
+  await until('freshness ready', () => state('freshness', 'ready'));
   doc.querySelector('#list button').click();
-  await until(() => state('detail-status', 'ready'));
+  await until('detail-status ready', () => state('detail-status', 'ready'));
 
   const modelObservations = regions.map(id => observation(id).textContent);
   doc.querySelector('#retained-history').open = true;
@@ -112,13 +112,13 @@ async function history({doc, state, observation, until, control, errorCode, reta
   let previousContent, previousProvenance;
   if (retained) {
     load();
-    await until(() => state('history', 'ready'));
+    await until('history ready', () => state('history', 'ready'));
     previousContent = content();
     previousProvenance = observation('history').querySelector('details').textContent;
   }
   await control('remove');
   load();
-  await until(() => state('history', 'failed'));
+  await until('history failed', () => state('history', 'failed'));
   const panel = state('history', 'failed');
   const cliFailure = ['writer-busy', 'recovery-required', 'invalid-conflict', 'invalid-catalog'].includes(errorCode);
   assert(panel.textContent.includes(errorCode), 'history error code');
@@ -141,19 +141,19 @@ async function history({doc, state, observation, until, control, errorCode, reta
   await control('restore');
   assert(state('history', 'failed'), 'restoration alone does not retry');
   load();
-  await until(() => state('history', 'ready'));
+  await until('history ready', () => state('history', 'ready'));
   assert(doc.querySelector('#history-content article'), 'explicit recovery supplies occurrences');
   assert(!observation('history').textContent.includes('Retained result is stale.'), 'recovered current result');
 }
 
 async function historicalText({doc, state, observation, until, control, errorCode, retained}) {
   const regions = ['graph', 'detail-node', 'detail-status', 'structural', 'freshness'];
-  await until(() => state('freshness', 'ready'));
+  await until('freshness ready', () => state('freshness', 'ready'));
   doc.querySelector('#list button').click();
-  await until(() => state('detail-status', 'ready'));
+  await until('detail-status ready', () => state('detail-status', 'ready'));
 
   doc.querySelector('#load-history').click();
-  await until(() => state('history', 'ready'));
+  await until('history ready', () => state('history', 'ready'));
   regions.push('history');
   const modelObservations = regions.map(id => observation(id).textContent);
   doc.querySelector('#retained-history').open = true;
@@ -162,13 +162,13 @@ async function historicalText({doc, state, observation, until, control, errorCod
   let previousContent, previousProvenance;
   if (retained) {
     load();
-    await until(() => state('historical-text', 'ready'));
+    await until('historical-text ready', () => state('historical-text', 'ready'));
     previousContent = content();
     previousProvenance = observation('historical-text').querySelector('details').textContent;
   }
   await control('remove');
   load();
-  await until(() => state('historical-text', 'failed'));
+  await until('historical-text failed', () => state('historical-text', 'failed'));
   const panel = state('historical-text', 'failed');
   const cliFailure = ['writer-busy', 'recovery-required', 'invalid-conflict', 'invalid-catalog'].includes(errorCode);
   assert(panel.textContent.includes(errorCode), 'history error code');
@@ -191,16 +191,16 @@ async function historicalText({doc, state, observation, until, control, errorCod
   await control('restore');
   assert(state('historical-text', 'failed'), 'restoration alone does not retry');
   load();
-  await until(() => state('historical-text', 'ready'));
+  await until('historical-text ready', () => state('historical-text', 'ready'));
   assert(doc.querySelector('#historical-text-content article'), 'explicit recovery supplies occurrences');
   assert(!observation('historical-text').textContent.includes('Retained result is stale.'), 'recovered current result');
 }
 
 async function evidence({doc, state, observation, until, control, errorCode, retained}) {
   const regions = ['graph', 'detail-node', 'detail-status', 'structural', 'freshness'];
-  await until(() => state('freshness', 'ready'));
+  await until('freshness ready', () => state('freshness', 'ready'));
   doc.querySelector('#list button').click();
-  await until(() => state('detail-status', 'ready'));
+  await until('detail-status ready', () => state('detail-status', 'ready'));
 
   const modelObservations = regions.map(id => observation(id).textContent);
   const inspect = () => doc.querySelector('#detail [data-inspect-location]').click();
@@ -214,13 +214,13 @@ async function evidence({doc, state, observation, until, control, errorCode, ret
   let content, provenance;
   if (retained) {
     inspect();
-    await until(() => frameState(3, 'ready'));
+    await until('evidence basis ready', () => frameState(3, 'ready'));
     content = parts.map(part => part[1].textContent);
     provenance = parts.map(part => part[0].querySelector('details').textContent);
   }
   await control('remove');
   inspect();
-  await until(() => frameState(2, 'failed'));
+  await until('evidence current target failed', () => frameState(2, 'failed'));
   const cliFailure = ['writer-busy', 'recovery-required', 'invalid-conflict', 'invalid-catalog'].includes(errorCode);
   parts.slice(0, 3).forEach((part, index) => {
     const panel = frameState(index, 'failed');
@@ -253,7 +253,7 @@ async function evidence({doc, state, observation, until, control, errorCode, ret
   await control('restore');
   assert(frameState(2, 'failed'), 'restoration alone does not retry');
   inspect();
-  await until(() => frameState(3, 'ready'));
+  await until('evidence basis ready', () => frameState(3, 'ready'));
   parts.forEach((part, index) => assert(frameState(index, 'ready'), 'explicit recovery ' + index));
   assert(doc.querySelector('#evidence-agreement').textContent.includes('Evidence reads agree'),
     'recovery uses new successful evidence');
@@ -261,9 +261,9 @@ async function evidence({doc, state, observation, until, control, errorCode, ret
 
 async function basis({doc, state, observation, until, control, errorCode, retained}) {
   const regions = ['graph', 'detail-node', 'detail-status', 'structural', 'freshness'];
-  await until(() => state('freshness', 'ready'));
+  await until('freshness ready', () => state('freshness', 'ready'));
   doc.querySelector('#list button').click();
-  await until(() => state('detail-status', 'ready'));
+  await until('detail-status ready', () => state('detail-status', 'ready'));
 
   const modelObservations = regions.map(id => observation(id).textContent);
   const inspect = () => doc.querySelector('#detail [data-inspect-location]').click();
@@ -277,14 +277,14 @@ async function basis({doc, state, observation, until, control, errorCode, retain
   let content, provenance;
   if (retained) {
     inspect();
-    await until(() => frameState(3, 'ready'));
+    await until('evidence basis ready', () => frameState(3, 'ready'));
     content = parts.map(part => part[1].textContent);
     provenance = parts.map(part => part[0].querySelector('details').textContent);
   }
   await control('remove');
   inspect();
 
-  await until(() => frameState(3, 'failed'));
+  await until('evidence basis failed', () => frameState(3, 'failed'));
   parts.slice(0, 3).forEach((part, index) => {
     assert(frameState(index, 'ready'), 'successful evidence input ' + index);
     assert(part[1].textContent.includes(index === 0 ? 'fresh' : 'R'), 'real evidence fields ' + index);
@@ -312,7 +312,7 @@ async function basis({doc, state, observation, until, control, errorCode, retain
   await control('restore');
   assert(frameState(3, 'failed'), 'restoration alone does not retry');
   inspect();
-  await until(() => frameState(3, 'ready'));
+  await until('evidence basis ready', () => frameState(3, 'ready'));
   parts.forEach((part, index) => assert(frameState(index, 'ready'), 'explicit recovery ' + index));
   assert(doc.querySelector('#evidence-agreement').textContent.includes('Evidence reads agree'),
     'recovery uses new successful evidence');
@@ -330,13 +330,28 @@ try {
   const doc = frame.contentDocument;
   const observation = id => doc.querySelector(`#${id}-observation`);
   const state = (id, value) => observation(id).querySelector(`[data-state="${value}"]`);
-  function until(predicate) {
-    if (predicate()) return Promise.resolve();
-    return new Promise(resolve => {
-      const observer = new MutationObserver(() => {
-        if (predicate()) { observer.disconnect(); resolve(); }
+  function until(description, predicate) {
+    return new Promise((resolve, reject) => {
+      let observer, timer;
+      const finish = error => {
+        observer?.disconnect();
+        clearTimeout(timer);
+        if (error) reject(error); else resolve();
+      };
+      const check = () => {
+        try { if (predicate()) finish(); }
+        catch (error) { finish(error); }
+      };
+      observer = new MutationObserver(check);
+      observer.observe(doc.body, {
+        subtree: true, childList: true, characterData: true, attributes: true,
       });
-      observer.observe(doc.body, {subtree: true, childList: true, characterData: true});
+      timer = setTimeout(() => {
+        const observations = [...doc.querySelectorAll('[data-state]')]
+          .map(panel => panel.textContent).join(' | ');
+        finish(Error(`Timed out waiting for ${description}. Current observations: ${observations || '(none)'}`));
+      }, 8000);
+      check();
     });
   }
   const control = async phase => {

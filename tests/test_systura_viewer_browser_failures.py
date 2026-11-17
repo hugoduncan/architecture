@@ -257,7 +257,8 @@ class BrowserFailureTests(RepoFixture):
                     ], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
                     try:
                         self.assertTrue(completed.wait(20), 'Browser did not report a result')
-                        self.assertEqual(['PASS: browser reads'], outcomes)
+                        self.assertEqual(['PASS: browser reads'], outcomes,
+                                         '\n'.join(outcomes))
                     finally:
                         process.terminate()
                         process.wait(timeout=10)
