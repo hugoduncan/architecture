@@ -107,3 +107,19 @@
   committed after read 1 and before read 3), and that a commit that changes no
   compared value gives "Evidence reads agree on revisions and pin." State how the
   test places the commit between two reads of one evidence load.
+- [ ] Reconcile "one observation in one state" with the evidence endpoint fields.
+  Semantic presentation says that revision, lifecycle, pending state, and pin "are
+  values of one observation in one state". In the evidence region, an endpoint
+  shows its revision from the `node --state head` read and its pending flags from
+  the `status --state working` read ("Pending flags come from the working-tree
+  status read"). Lifecycle is in both reads, and link evidence does not say which
+  read supplies it. The two reads can differ, for example after an uncommitted
+  retirement. Change the semantic-presentation rule so that each shared field
+  keeps one named source observation, and allow the review representation to show
+  fields from more than one observation with their states. Name the lifecycle
+  source in link evidence. Keep acceptance item 7 aligned.
+- [ ] Correct "Four reads per evidence view" in project decision 1.
+  Link evidence runs read 4 only when exactly one status entry exists and it has a
+  pin. Decision 1 says that each evidence view uses four reads. Write "up to four
+  reads" and state the condition for the basis read, so that the Systura handoff
+  record matches the design.

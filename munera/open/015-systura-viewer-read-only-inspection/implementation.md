@@ -33,6 +33,8 @@
   - Graph nodes carry `pending` (bool) and `pending_states` (list); checked on
     the CLI 2026-11-17. The current repository has no pending propositions.
 
+- 2026-11-17 second inconsistency review added 2 new design steps.
+
 ## Guidance for addressing the design steps
 
 - Principles: resolve each step without changing scope, adding CLI reads, or
