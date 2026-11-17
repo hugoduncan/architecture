@@ -126,6 +126,12 @@
   - Task-014 `viewer/` sets no `data-*` hooks, so no current behavior decides
     the value set.
 
+- 2026-11-17 eighth inconsistency review: no inconsistency review feedback.
+  - Checked the read-state label rule against detail freshness ("provenance
+    separately"), link-evidence endpoints (review exception), acceptance items 1
+    and 7, project decision 4, and the task-014 provenance rule. No stale
+    "observation panel" text remains.
+
 ## Guidance for addressing the design steps
 
 - Principles: resolve each step without changing scope, adding CLI reads, or
