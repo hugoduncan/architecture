@@ -2837,3 +2837,18 @@
 - Next: other conditional basis failure codes and incompatible-output reconciliation
   remain open. Design is unchanged; plan and steps record this limited coverage.
   No production changes, dependencies, components, CLI, or Clojure changes.
+
+
+## Slice 8 — conditional basis writer-busy (2026-11-17)
+
+- Added real Chromium/service/CLI checks that acquire the operation lock at resolve
+  admission. Initial and retained basis failures leave status, endpoints, and
+  agreement intact; only explicit Inspect recovers. Repository/index/HEAD remain
+  unchanged. No response substitution or production changes were needed.
+- Verification: basis-busy, basis-disconnection, and model-busy passed 3 tests
+  (17.862 s); Node passed 69 tests; git diff --check passed. Initial assertions
+  expected a read state; the actual pre-read CLI error reports null state/scope.
+  Retained provenance is the last disclosure, after failure provenance.
+- Next: other conditional basis failure codes and incompatible-output reconciliation
+  remain open. Design is unchanged; plan and checklist record the added coverage.
+  No dependencies, components, CLI behavior, or Clojure changes were needed.

@@ -74,6 +74,12 @@ class BrowserFailureTests(RepoFixture):
                 self.check_failed_refresh('disconnected', evidence=True,
                                           retained=retained, basis_only=True)
 
+    def test_basis_busy_and_explicit_recovery(self):
+        for retained in (False, True):
+            with self.subTest(retained=retained):
+                self.check_failed_refresh('writer-busy', evidence=True,
+                                          retained=retained, basis_only=True)
+
     def check_failed_refresh(self, error_code, initial=False, initial_detail=False,
                              history=False, retained=False, historical_text=False, evidence=False, basis_only=False):
         browser = (os.environ.get('CHROMIUM') or shutil.which('chromium')
@@ -87,6 +93,7 @@ class BrowserFailureTests(RepoFixture):
         completed = threading.Event()
         outcomes = []
         disconnected = threading.Event()
+        basis_failure = threading.Event()
         held_lock = ExitStack()
         self.addCleanup(held_lock.close)
         journal = publish.journal_path(self.repo.root)
@@ -366,27 +373,31 @@ await new Promise(resolve => {
   assert(doc.querySelector('#evidence-agreement').textContent.includes('Evidence reads agree'),
     'basis failure does not change agreement rows');
   const panel = frameState(3, 'failed');
-  assert(panel.textContent.includes('disconnected'), 'basis connection failure');
+  assert(panel.textContent.includes('EXPECTED_ERROR'), 'basis failure code');
+  const cliFailure = 'EXPECTED_ERROR' === 'writer-busy';
   assert(panel.textContent.includes('Requested state: retained'), 'basis requested state');
-  assert(panel.textContent.includes('Reported state: unavailable (service failure).'),
-    'basis failure has no invented CLI state');
-  assert(panel.querySelectorAll('details').length === Number(retained), 'only retained provenance');
+  assert(panel.textContent.includes(cliFailure ? 'Reported state: null' :
+    'Reported state: unavailable (service failure).'), 'actual basis failure state: ' + panel.textContent);
+  assert(panel.querySelectorAll('details').length === Number(retained) + Number(cliFailure),
+    'only actual basis provenance');
   if (retained) {
     assert(parts[3][1].textContent === content[3], 'failed basis retains literal text');
     assert(panel.textContent.includes('Retained result is stale.'), 'basis stale label');
-    assert(panel.querySelector('details').textContent === provenance[3], 'basis retained provenance');
+    assert([...panel.querySelectorAll('details')].at(-1).textContent === provenance[3], 'basis retained provenance');
   } else {
     assert(!parts[3][1].querySelector('pre'), 'no invented basis text');
     assert(!panel.textContent.includes('Retained result'), 'no invented retained basis');
   }
-""" + page[end:]
+""".replace(b'EXPECTED_ERROR', error_code.encode('ascii')) + page[end:]
             page = page.replace(b"assert(frameState(2, 'failed'), 'restoration alone does not retry');",
                                 b"assert(frameState(3, 'failed'), 'restoration alone does not retry');")
 
         class TestPageHandler(ViewerHandler):
             def do_POST(self):
                 if self.path == '/test-cli/remove':
-                    if error_code == 'writer-busy':
+                    if basis_only and error_code == 'writer-busy':
+                        basis_failure.set()
+                    elif error_code == 'writer-busy':
                         held_lock.enter_context(publish.operation_lock(adapter.root))
                     elif error_code == 'recovery-required':
                         journal.write_text('{}')
@@ -402,6 +413,7 @@ await new Promise(resolve => {
                             adapter.cli = failed_cli
                     self.send_bytes(200, b'ok', 'text/plain')
                 elif self.path == '/test-cli/restore':
+                    basis_failure.clear()
                     held_lock.close()
                     if error_code == 'recovery-required':
                         # Only the fixture removes its journal; viewer reads must
@@ -424,6 +436,9 @@ await new Promise(resolve => {
                     super().do_POST()
 
             def do_GET(self):
+                if basis_failure.is_set() and self.path.startswith('/api/resolve?'):
+                    basis_failure.clear()
+                    held_lock.enter_context(publish.operation_lock(adapter.root))
                 # Close real API connections without an HTTP response. Keep the
                 # test control channel available for deterministic reconnection.
                 if (disconnected.is_set() and self.path.startswith('/api/')
