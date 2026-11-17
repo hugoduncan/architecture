@@ -1029,3 +1029,30 @@
     retention rules, task decision 6, link-evidence "Opening and identity", and the
     exploration index: consistent. The open evidence-lifecycle gaps are the two
     sixteenth ambiguity steps.
+
+## Guidance for the sixteenth-round design steps
+
+- Principles: the earlier guidance still applies (no scope, CLI, or read changes;
+  one source observation for each value; no verdict; no new frame, hook, or state
+  value). Do not reopen the 40 resolved steps. Task decision 8 (queue, drop,
+  generations) is user-confirmed: an Inspect-while-open rule only applies it. A
+  new Inspect starts new generations for the four evidence regions, so unsent
+  reads of the earlier Inspect or Refresh are dropped already; only content,
+  occurrence choice, and focus need a rule. State each rule once and refer to it.
+- Analogies to keep consistent: Close (change table: regions and results removed);
+  link-evidence "Refresh" (occurrence choice kept by commit list unless the
+  occurrence set changes); task decision 9 (same-ID selection keeps valid results).
+  Project decision 2 forbids a default occurrence, not keeping a user's choice.
+  Record the choices as task decision 10 (task-014 has no evidence, so decision 6
+  is not involved), unless a choice changes project decision 2.
+- Focus facts (task-014 `viewer/render.mjs`, `viewer/app.mjs`): detail and the list
+  re-render with `replaceChildren`, so every re-render replaces control elements.
+  Any "return to the control" rule must find the control again by identity (edge
+  key and location), not keep an element reference. The detail heading is an `h2`
+  with the ID (`render.mjs`); it is not focusable now (no `tabindex`). Task-014 sets
+  focus only for Clear search.
+- Where: "Opening and identity" in `design/link-evidence.md` (994 ramora words:
+  trim an equal amount); the "Inspect evidence" row in `design/read-boundary.md`
+  (998: link word-neutrally); item 10 in
+  `design/acceptance/failures-safety-and-handoff.md` (433) and item 6 in
+  `design/acceptance/evidence-and-presentation.md` (698) for test cases.
