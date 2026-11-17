@@ -52,13 +52,14 @@ product choices.
   needed for most selections. The serialized runner would delay other reads.
 - **Boundary:** No performance target is claimed.
 
-## 6. Build on task 014 after its implementation review
+## 6. Build on the closed task-014 implementation
 
-- **Alternatives:** Start now; start after task-014 review; rewrite the skeleton.
-- **Choice:** Start after task-014 implementation review is complete. Extend its
-  modules, tests, and harness.
-- **Reason:** Review changes to task 014 could otherwise conflict with this work.
+- **Alternatives:** Extend the task-014 code as it is; rewrite the skeleton.
+- **Choice:** Extend the task-014 modules, tests, and harness in their current state.
+- **Reason:** Task 014 is closed, so no review changes can conflict with this work.
+  The skeleton already supplies the service, HTTP boundary, and test harness.
 - **Boundary:** Keep task-014 behavior unless this design changes it explicitly.
+  Closing task 014 does not establish its acceptance.
 
 ## 7. Verify with the task-014 method
 

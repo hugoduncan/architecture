@@ -1,6 +1,6 @@
 # Exploration and findings
 
-The task-014 [exploration rules](../../014-systura-viewer-skeleton/design/exploration-and-observations.md)
+The task-014 [exploration rules](../../../closed/014-systura-viewer-skeleton/design/exploration-and-observations.md)
 remain in force. This document adds to them.
 
 ## State selection

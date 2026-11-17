@@ -45,8 +45,8 @@ Coverage is partial. VIEW-R7/R8 and the write parts of VIEW-R1/R12/R13/R18 are
 not addressed. The [CLI contract](../../../systura/systura/revision-tooling.md)
 supplies all reads.
 
-**Precondition:** task 014 implementation review is complete. This task extends
-the task-014 code and tests. It keeps all task-014 behavior unless this design
+**Base:** task 014 is closed. This task extends the task-014 code and tests in
+their current state. It keeps all task-014 behavior unless this design
 changes it explicitly.
 
 ## Minimum concepts

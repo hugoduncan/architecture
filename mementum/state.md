@@ -4,7 +4,7 @@
 
 - [Systura rules](../systura.md): required for system development.
 - [Development model](../systura/INDEX.md): requirements, decisions, and qualities.
-- [Munera plan](../munera/plan.md): no open tasks; all tasks are closed.
+- [Munera plan](../munera/plan.md): task status and next work; task 015 is open.
 - [Ramora index](../ramora/INDEX.md): subject documentation; the architecture model
   is under `ramora/system-design/`.
 - [Skill vocabulary](../skills/terminology.md): shared terminology and method mappings.
