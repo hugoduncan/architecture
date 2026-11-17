@@ -996,9 +996,10 @@
     text as they are (no generation, no stale label; a stale history stays stale).
     Rule in "Same-ID selection" (`relationships-and-detail.md`); the read-boundary
     row links to it word-neutrally. Item 8 asserts the list-click case.
-  - Implementation consequence: the history removal in `loadSelection` must test
-    `id !== selected` before it clears history; task-014 `select` already does this
-    test for Back. Back never gives a same-ID selection: the top of the task-014
-    Back stack always differs from the current ID.
+  - Implementation consequence: task-014 `select` (`viewer/app.mjs`) and Back set
+    `selected` before they call `loadSelection`, so compare the IDs before that
+    assignment (as `select` does for its Back push), not in `loadSelection`. Back
+    never gives a same-ID selection: the top of the Back stack always differs from
+    the current ID.
   - Ramora measure: read-boundary 998, relationships-and-detail 426,
     failures-safety-and-handoff 433.
