@@ -2381,3 +2381,16 @@
 - Next: completed same-key choice retention, changed occurrence sets, and between-read
   agreement changes remain open. Design and plan remain unchanged; this is planned
   overlap evidence, not a behavior or architecture change.
+
+
+## Slice 7 — completed same-key occurrence choice (2026-11-17)
+
+- Extended real CLI entry-barrier coverage to a same-key retry with an explicit
+  retained occurrence choice. The choice and exact text remain while status is
+  held and after replacement reads complete. Both occurrences remain available.
+- Verification: evidence-ordering passed 6 tests (19.651 s); evidence-app and
+  pending-app passed 2 tests (13.885 s); Node passed 69 tests; diff check passed.
+  Exact read order and repository/index/HEAD preservation are checked without mocks.
+- Next: changed occurrence sets and between-read agreement changes remain open.
+  Existing production behavior meets unchanged-set retention; design and plan remain
+  unchanged. No dependencies, components, CLI behavior, or Clojure changes were needed.

@@ -116,6 +116,7 @@ dated evidence in implementation.md, and a commit. Slices 1–2 and 4 are comple
 - [x] Add pure basis selection and retention by complete commit list; test changed occurrence sets, unavailable exact content, and no default among multiple occurrences.
 - [x] Add retained-basis occurrence renderer and explicit commit-list controls; verify real same-revision choices, full commits, exact content, and single-occurrence display in Chromium.
 - [x] Verify retained-basis renderer choice retention after reordering, choice reset for changed occurrence sets, and unavailable exact content in Chromium. Explicit display inputs cover unavailable content; no CLI response is replaced.
+- [x] Verify completed same-key Inspect retains the explicit occurrence choice and exact text when the occurrence set is unchanged, using real CLI reads and an entry barrier.
 - [ ] Connect explicit occurrence controls and retention to app evidence rendering; verify changed occurrence sets, unavailable exact content, and no default among multiple occurrences in Chromium.
 - [x] Verify Close focus fallback after detail changes to an unrelated edge, hidden evidence, cleared content, and no Close reads through real app controls.
 - [x] Verify findings Inspect without detail selection, replacement-control Close focus, category-hidden control fallback, retained evidence during filtering, and no filter/Close reads.
@@ -124,7 +125,7 @@ dated evidence in implementation.md, and a commit. Slices 1–2 and 4 are comple
 - [x] Verify different-key Inspect during status with two real CLI entry barriers: immediate empty replacement, distinguishable late status rejection, dropped old endpoint/basis reads, completed replacement, and Close lookup after findings re-render.
 - [x] Verify different-key Inspect during a repeated status read with loaded evidence: same-key retention, immediate source/basis removal for another key, late-response rejection, dropped reads, and findings Close focus.
 - [x] Verify different-key overlap with an explicit real retained occurrence choice: same-key retention while held, immediate choice removal on key change, late-response rejection, and no inherited choice after replacement completes.
-- [ ] Complete same-key/different-key Inspect overlap verification with previously loaded evidence and occurrence choice: immediate removal for another key, dropped reads, discarded late responses, and focus lookup/fallback after re-render.
+- [x] Complete same-key/different-key Inspect overlap verification with previously loaded evidence and occurrence choice: immediate removal for another key, dropped reads, discarded late responses, and focus lookup/fallback after re-render.
 - [ ] Run acceptance 6–7 with read-3 commit barriers, kept-basis no-read states, adverse prose, and semantic overrides; record results and commit slice 7.
 
 ## Slice 8 — Integrated acceptance

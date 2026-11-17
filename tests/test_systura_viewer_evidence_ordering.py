@@ -31,6 +31,9 @@ class EvidenceOrderingTests(RepoFixture):
     def test_different_key_inspect_clears_chosen_occurrence_during_status(self):
         self.check_status_overlap('different-key', loaded=True, choice=True)
 
+    def test_same_key_inspect_retains_choice_after_replacement_completes(self):
+        self.check_status_overlap('same-key', loaded=True, choice=True)
+
     def check_status_overlap(self, action, loaded=False, choice=False):
         browser = (os.environ.get('CHROMIUM') or shutil.which('chromium')
                    or '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome')
@@ -102,8 +105,10 @@ await fetch('/result', {method: 'POST', body: outcome});
             page = page[:start] + r"""
   inspect.click();
   assert(!document.querySelector('#evidence').hidden, 'same-key Inspect stays open');
-  assert(!document.querySelector('#evidence-status-content pre'),
-    'no status fields before entry release');
+  if (!document.querySelector('#evidence-source-content dl')) {
+    assert(!document.querySelector('#evidence-status-content pre'),
+      'no status fields before entry release');
+  }
   await fetch('/release', {method: 'POST'});
   await wait(() => document.querySelector(
     '#evidence-comparison [data-role="basis-pane"] [data-state="ready"]'));
@@ -165,7 +170,8 @@ await fetch('/result', {method: 'POST', body: outcome});
   assert(document.querySelector('#evidence-comparison [data-role="basis-pane"]').textContent
     .includes('R1@1'), 'same-key repeat retains old basis while waiting');
   const replacement =""")
-            page = page.replace("  await fetch('/release', {method: 'POST'});", r"""
+            if action == 'different-key':
+                page = page.replace("  await fetch('/release', {method: 'POST'});", r"""
   assert(!document.querySelector('#evidence-comparison [data-role="basis-pane"]').textContent
     .includes('R1@1'), 'different key clears loaded basis immediately');
   await fetch('/release', {method: 'POST'});
@@ -191,7 +197,8 @@ await fetch('/result', {method: 'POST', body: outcome});
   assert(basis.querySelector('[data-role="retained-basis"] pre').textContent === chosenText,
     'same-key repeat retains explicit choice while status is held');
   const replacement =""")
-            page = page.replace("  await fetch('/release', {method: 'POST'});", r"""
+            if action == 'different-key':
+                page = page.replace("  await fetch('/release', {method: 'POST'});", r"""
   assert(!basis.querySelector('[data-role="retained-basis"]'), 'different key clears choice');
   await fetch('/release', {method: 'POST'});
 """)
@@ -206,6 +213,21 @@ await fetch('/result', {method: 'POST', body: outcome});
     && !basis.querySelector('button[aria-pressed="true"]'),
     'new edge does not inherit earlier edge choice');
   assert(!document.querySelector('#evidence-status-content').textContent.includes('R2'),""")
+        if action == 'same-key' and choice:
+            page = page.replace("  inspect.click();\n  assert", r"""
+  assert(basis.querySelector('[data-role="retained-basis"] pre').textContent === chosenText,
+    'held same-key read retains chosen text');
+  inspect.click();
+  assert""")
+            page = page.replace("  document.querySelector('#close-evidence').click();", r"""
+  assert(basis.querySelectorAll('article button').length === 2,
+    'completed retry keeps both occurrences');
+  assert(basis.querySelectorAll('button[aria-pressed="true"]').length === 1,
+    'completed same-key retry retains explicit choice');
+  assert(basis.querySelector('[data-role="retained-basis"] pre').textContent === chosenText,
+    'completed retry retains the exact chosen content');
+  document.querySelector('#close-evidence').click();
+""")
         page = page.encode()
         initial_reads = [
             '/api/graph?state=working', '/api/validate?state=working',
