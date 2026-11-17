@@ -221,7 +221,7 @@ dated evidence in implementation.md, and a commit. All nine implementation slice
   checks as the local pattern. Add a focused regression for category activation and
   unrelated selection/read completion, including evidence commit disclosures.
 
-- [ ] Show the required pending-state and absent-committed-reference information.
+- [x] Show the required pending-state and absent-committed-reference information.
   `renderList` in `viewer/render.mjs` shows only the Boolean `pending`, not the
   `index`/`working` values supplied by `pending_states`. `renderDetail` prints
   `committed_reference: null` rather than “No committed reference”. The design's

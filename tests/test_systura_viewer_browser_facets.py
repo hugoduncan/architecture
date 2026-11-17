@@ -100,9 +100,13 @@ try {
       [term.textContent, term.nextElementSibling.textContent]));
   for (const [id, pending, reference] of [
     ['R1', '["index"]', 'R1@1'],
-    ['NEW', '["working"]', 'null'],
+    ['NEW', '["working"]', 'No committed reference'],
     ['D1', '["index","working"]', 'D1@1'],
   ]) {
+    const listRow = [...document.querySelectorAll('#list li')].find(row => row.querySelector('button').textContent.startsWith(id + ':'));
+    const listFields = Object.fromEntries([...listRow.querySelectorAll('dt')].map(term =>
+      [term.textContent, term.nextElementSibling.textContent]));
+    assert(listFields.pending_states === pending, id + ' pending list states');
     click(id); await wait(() => ready('detail-status'));
     const fields = nodeFields();
     assert(fields.id === id && fields.pending_states === pending, id + ' pending detail');

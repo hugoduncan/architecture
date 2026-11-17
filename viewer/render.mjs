@@ -101,7 +101,7 @@ export function renderList(container, input, select) {
     semanticEntity(row, 'proposition', regionIntents.propositions, item);
     row.append(button(document, `${item.id}: ${item.title}`, item.id, select),
       fields(document, {revision: item.revision, lifecycle: item.lifecycle,
-        pending: item.pending}));
+        pending: item.pending, pending_states: item.pending_states}));
     list.append(row);
   }
   const status = input.status === 'empty-model' ? 'Empty model.'
@@ -126,7 +126,8 @@ export function renderDetail(container, input, select, {includeObservation = tru
   const proposition = element(document, 'article');
   semanticEntity(proposition, 'proposition', regionIntents.detail, input);
   proposition.append(element(document, 'h2', input.node.id),
-    fields(document, input.node), element(document, 'h3', 'Definition'),
+    fields(document, {...input.node, committed_reference: input.node.committed_reference === null
+      ? 'No committed reference' : input.node.committed_reference}), element(document, 'h3', 'Definition'),
     element(document, 'pre', input.content));
   container.replaceChildren(proposition);
   if (includeObservation) container.append(provenance);
