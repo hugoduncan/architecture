@@ -100,6 +100,7 @@ dated evidence in implementation.md, and a commit. Slices 1–2 and 4 are comple
 - [x] Verify absent status entry through app Inspect: successful empty status, continued HEAD endpoint reads, incomplete agreement, and skipped basis without an invented observation.
 - [x] Verify failed working status through app Inspect: real revision-unavailable error, continued HEAD endpoint reads, incomplete agreement, and skipped basis without an invented observation.
 - [x] Verify same-key Inspect after status failure keeps stale basis and status, continues HEAD reads, skips resolve, and recovers on explicit retry.
+- [x] Verify same-key Inspect after pin removal keeps stale basis with the no-pin reason, continues HEAD reads, reports pin disagreement, and recovers after explicit repinning.
 - [ ] Extend app evidence coverage to ambiguous status and continued endpoint reads.
 - [x] Add pure four-row evidence agreement inputs and result precedence; test null pins, missing edge, unavailable endpoints, pending-pin disagreement, and unchanged-HEAD-independent agreement.
 - [x] Add agreement renderer with four attributed value pairs and per-value provenance; verify real reads and unavailable-input displays in Chromium. App integration remains below.

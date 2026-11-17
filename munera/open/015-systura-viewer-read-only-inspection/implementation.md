@@ -2230,3 +2230,18 @@
 - Next: overlapping Inspect, no-pin retained basis, and ambiguous-status evidence
   remain open. Design and plan remain unchanged; this fixes the specified retained
   basis text, not the product contract or architecture.
+
+
+## Slice 7 — same-key unpinned retained basis (2026-11-17)
+
+- Added real app/Chromium coverage for removing the working pin of the open edge.
+  Status succeeds, HEAD reads continue, the pin comparison disagrees, and retained
+  basis text stays stale with the specific no-pin reason. Explicit repinning and
+  Inspect recover agreement and ready basis. Exact read order proves resolve is
+  skipped while unpinned; repository/index/HEAD preservation is checked.
+- Verification: evidence-app, evidence-attribution, and observations passed 3 tests
+  (14.470 s); Node passed 69 tests; diff check passed. An initial assertion used
+  the wrong disagreement label; corrected to the specified display text.
+- Next: ambiguous status and overlapping Inspect coverage remain open. Existing
+  production behavior meets this case. Design and plan remain unchanged; no mocks,
+  dependencies, components, CLI behavior, or Clojure changes were needed.

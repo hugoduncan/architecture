@@ -27,6 +27,7 @@ class BrowserEvidenceAppTests(RepoFixture):
         reads = []
         preserved = []
         repeat_preserved = []
+        unpinned_preserved = []
         repo = self.repo
         page = Path('viewer/index.html').read_text().replace('</body>', r"""
 <script type="module">
@@ -79,6 +80,27 @@ try {
     'explicit same-key retry recovers agreement');
   assert(!byId('evidence-status-observation').textContent.includes('revision-unavailable'),
     'retry clears earlier failure');
+  // Removing this edge's working pin keeps its earlier basis, but not agreement.
+  await fetch('/test-unpin-same-edge', {method: 'POST'});
+  inspect().click();
+  assert(keptBasis.querySelector('[data-role="retained-basis"] pre').textContent === originalBasis,
+    'unpin same edge keeps basis immediately');
+  await wait(() => ready('evidence-source') &&
+    byId('evidence-comparison').querySelector('[data-role="current-pane"] [data-state="ready"]'));
+  assert(ready('evidence-status'), 'unpinned status succeeds');
+  assert(byId('evidence-agreement').textContent.includes('Evidence disagrees'),
+    'working null pin disagrees with committed pin');
+  assert(byId('evidence-basis-message').textContent ===
+    'Basis not read again: the status entry has no pin.', 'kept basis explains absent pin');
+  assert(keptBasis.querySelector('[data-state="stale"]') &&
+    keptBasis.textContent.includes('Retained result state: retained'), 'unpinned basis stays stale');
+  assert(keptBasis.querySelector('[data-role="retained-basis"] pre').textContent === originalBasis,
+    'unpinned status preserves exact basis');
+  await fetch('/test-repin-same-edge', {method: 'POST'});
+  inspect().click();
+  await wait(() => keptBasis.querySelector('[data-state="ready"]'));
+  assert(byId('evidence-agreement').textContent.includes('Evidence reads agree on revisions and pin.'),
+    'explicit retry after repinning restores agreement and basis');
   const basis = byId('evidence-comparison').innerHTML;
   byId('state').value = 'head';
   byId('state').dispatchEvent(new Event('change'));
@@ -161,6 +183,18 @@ await fetch('/test-result', {method: 'POST', body: outcome});
                                 'C': {'links': [('Depends on', 'A', 'A')]}})
                     repeat_preserved.append(tree_state(repo.root) == before)
                     self.send_bytes(200, b'ok', 'text/plain')
+                elif self.path == '/test-unpin-same-edge':
+                    unpinned_preserved.append(tree_state(repo.root) == before)
+                    repo.write({'A': {}, 'B': {'links': [('Depends on', 'A', 'A')]},
+                                'C': {'links': [('Depends on', 'A', 'A')]}})
+                    unpinned_preserved.append(tree_state(repo.root))
+                    self.send_bytes(200, b'ok', 'text/plain')
+                elif self.path == '/test-repin-same-edge':
+                    unpinned_preserved.append(tree_state(repo.root) == unpinned_preserved[1])
+                    repo.write({'A': {}, 'B': {'links': [('Depends on', 'A@1', 'A')]},
+                                'C': {'links': [('Depends on', 'A', 'A')]}})
+                    unpinned_preserved.append(tree_state(repo.root) == before)
+                    self.send_bytes(200, b'ok', 'text/plain')
                 elif self.path == '/test-remove-edge':
                     preserved.append(tree_state(repo.root) == before)
                     repo.write({'A': {}, 'B': {'links': [('Depends on', 'A@1', 'A')]},
@@ -210,6 +244,7 @@ await fetch('/test-result', {method: 'POST', body: outcome});
                 server.shutdown()
                 thread.join()
         self.assertEqual([True, True, True], [repeat_preserved[i] for i in (0, 2, 3)])
+        self.assertEqual([True, True, True], [unpinned_preserved[i] for i in (0, 2, 3)])
         self.assertTrue(preserved[0], "Reads changed the repository before the fixture mutation")
         self.assertTrue(preserved[2], "Reads changed the repository between fixture mutations")
         self.assertEqual(preserved[3], tree_state(self.repo.root))
@@ -219,7 +254,7 @@ await fetch('/test-result', {method: 'POST', body: outcome});
         self.assertEqual([
             '/api/graph?state=working', '/api/validate?state=working', '/api/status?all=true&state=working',
             '/api/node?id=B&state=working', '/api/status?id=B&state=working', *evidence,
-            *evidence[:3], *evidence,
+            *evidence[:3], *evidence, *evidence[:3], *evidence,
             '/api/graph?state=head', '/api/node?id=B&state=head', '/api/status?id=B&state=head',
             '/api/validate?state=head', '/api/status?all=true&state=head',
             '/api/node?id=A&state=head', '/api/status?id=A&state=head', *evidence,
