@@ -2664,3 +2664,17 @@
   now separates the completed combined run from those remaining checks. Design
   remains unchanged; plan links the evidence map. No production changes, mocks,
   dependencies, components, CLI behavior, or Clojure changes were needed.
+
+
+## Slice 3 — neighborhood semantic overrides (2026-11-17)
+
+- renderDetail now accepts optional overviewSemantics for the node-owned center.
+  Fallback diagnostics use the containing HTML section, not an HTML paragraph
+  inside SVG. Overrides leave identity labels, detail, relationships, and provenance
+  unchanged. Normal callers retain overview intent and low priority.
+- Verification: observations and neighborhood passed 2 real Chromium/CLI tests
+  (12.096 s); Node passed 69 tests; git diff --check passed. Repository/index/HEAD
+  preservation remains checked without mocks. No dependencies or Clojure changes.
+- Next: reconcile cross-representation coverage and remaining integrated acceptance.
+  Design and plan remain unchanged; direct inputs meet their existing semantic
+  contract. No new component or project decision was needed.

@@ -40,6 +40,7 @@ dated evidence in implementation.md, and a commit. Slices 1–2 and 4 are comple
 - [x] Connect proposition list rendering to semantic selection, priority, visible fallback, and styling hooks; verify identity fields and unchanged meaning in Chromium.
 - [x] Connect existing detail proposition and relationship renderers to semantic inputs and hooks; verify literal identity, emphasis, fallback, and navigation in Chromium.
 - [ ] Connect new finding, occurrence, overview, and evidence renderers to semantic inputs as those features are added.
+- [x] Verify neighborhood-center semantic overrides with real CLI inputs in Chromium: supported intents, independent priority, unchanged identity and siblings, visible HTML fallback, and restored defaults.
 - [x] Add pure regional display inputs; test waiting without a block, separate requested/reported states, stale content provenance, and failure precedence.
 - [x] Add regional observation DOM rendering; verify waiting/no-read blocks, load hooks, failure precedence, retained provenance, and requested/reported state labels in real Chromium.
 - [x] Connect regional observations to graph, detail node/status, and findings parts; verify state labels through controls.

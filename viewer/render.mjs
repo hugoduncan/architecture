@@ -43,14 +43,14 @@ export function renderObservation(container, input) {
     element(document, 'pre', JSON.stringify(diagnostics, null, 2)));
 }
 
-function semanticEntity(node, kind, defaultIntent, input) {
+function semanticEntity(node, kind, defaultIntent, input, diagnostics = node) {
   const selected = representation(kind, defaultIntent, input.intent);
   node.dataset.role = kind;
   node.dataset.intent = selected.intent;
   node.dataset.priority = priority(input);
   if (selected.fallback) {
     node.dataset.fallback = 'true';
-    node.append(element(node.ownerDocument, 'p', selected.diagnostic));
+    diagnostics.append(element(node.ownerDocument, 'p', selected.diagnostic));
   }
 }
 
@@ -118,7 +118,7 @@ export function renderList(container, input, select) {
   counts.textContent = `Showing ${input.visible} of ${input.total}. ${status}`;
 }
 
-export function renderDetail(container, input, select, {includeObservation = true, inspect} = {}) {
+export function renderDetail(container, input, select, {includeObservation = true, inspect, overviewSemantics = {}} = {}) {
   const document = container.ownerDocument;
   const provenance = element(document, 'section');
   provenance.setAttribute('aria-label', 'Detail observation');
@@ -150,7 +150,7 @@ export function renderDetail(container, input, select, {includeObservation = tru
     }
     container.append(section);
   }
-  renderNeighborhood(container, neighborhood(input));
+  renderNeighborhood(container, neighborhood(input), overviewSemantics);
 }
 
 // Render the observation at the start of a read-owned part. Content rendering
@@ -209,7 +209,7 @@ export function renderMembership(container, graph, listed) {
 }
 
 // SVG is a view of this node read only; relationship lists own navigation.
-function renderNeighborhood(container, input) {
+function renderNeighborhood(container, input, semantics) {
   const document = container.ownerDocument;
   const section = element(document, 'section');
   section.className = 'neighborhood';
@@ -239,7 +239,7 @@ function renderNeighborhood(container, input) {
     diagram.append(group);
   }
   const center = svg('g');
-  semanticEntity(center, 'proposition', input.center.intent, {});
+  semanticEntity(center, 'proposition', input.center.intent, semantics, section);
   const node = input.center.node;
   const labels = [node.id, `Revision: ${node.revision}`, `Lifecycle: ${node.lifecycle}`,
     `Pending: ${node.pending_states.join(", ") || "Not pending"}`];
