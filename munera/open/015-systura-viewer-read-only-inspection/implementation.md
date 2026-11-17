@@ -1344,3 +1344,21 @@
   passed. No mocks, dependencies, or CLI changes. Design and plan are unchanged.
 - Next: fixed GET routes and browser request encoding. Conflict files remain
   startup-only; no request parameter can set them.
+
+## Slice 2 — HTTP routes and browser requests (2026-11-17)
+
+- Added fixed GET routes for all six operations. Model routes accept optional
+  `state` (default working); status requires `id` or `all=true`, never both.
+  Resolve requires `id` and `revision`; retained routes reject state. Duplicate,
+  unknown, and invalid parameters fail before process admission.
+- Browser read functions now encode selected state explicitly. History and resolve
+  omit state; revisions remain decimal strings. `readPath` supplies pure URL
+  encoding, tested with hostile IDs and 100-digit revisions without mocks.
+- Live HTTP tests cover scopes/states, retained reads, repository/index/HEAD
+  preservation, admission and method rules. A closed real runner verifies invalid
+  requests are rejected before execution; a valid request is the positive control.
+- Verification: launcher, process, contract, and HTTP modules passed 47 tests
+  (28.547 s); Node suite passed 12 tests; `git diff --check` passed.
+- Slice 2 is complete. Next: slice 3 regional observations and the browser queue.
+  The new browser functions are available but not yet connected to new UI regions.
+  Design and plan remain unchanged; no CLI changes or dependencies were needed.

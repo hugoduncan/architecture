@@ -78,18 +78,40 @@ class ViewerHandler(BaseHTTPRequestHandler):
                 raise ValueError('Expected a local read route.')
             params = parse_qs(target.query, keep_blank_values=True,
                               strict_parsing=True, errors='strict', max_num_fields=2)
-            if target.path == '/api/graph' and not params:
-                operation, ident = 'graph', None
-            elif target.path == '/api/node' and set(params) == {'id'} and len(params['id']) == 1:
-                operation, ident = 'node', params['id'][0]
-            else:
-                self.fail(404, 'unknown-route', 'Unknown read route or parameters.')
+            operation = target.path.removeprefix('/api/')
+            fields = set(params)
+            allowed = {
+                'graph': ({'state'}, set()),
+                'validate': ({'state'}, set()),
+                'node': ({'id', 'state'}, {'id'}),
+                'status': ({'id', 'all', 'state'}, set()),
+                'history': ({'id'}, {'id'}),
+                'resolve': ({'id', 'revision'}, {'id', 'revision'}),
+            }
+            if not target.path.startswith('/api/') or operation not in allowed:
+                self.fail(404, 'unknown-route', 'Unknown read route.')
                 return
+            permitted, required = allowed[operation]
+            if (not required <= fields or not fields <= permitted or
+                    any(len(values) != 1 for values in params.values())):
+                raise ValueError('Invalid read parameters.')
+            if operation == 'status' and (
+                    ('id' in fields) == ('all' in fields) or
+                    ('all' in fields and params['all'] != ['true'])):
+                raise ValueError('Status requires an ID or all=true.')
+            ident = params.get('id', [None])[0]
+            options = {}
+            if 'state' in fields:
+                options['state'] = params['state'][0]
+            if 'revision' in fields:
+                options['number'] = params['revision'][0]
+            if 'all' in fields:
+                options['all_entries'] = True
         except (ValueError, UnicodeError):
             self.fail(400, 'invalid-request', 'Invalid read route or parameters.')
             return
         try:
-            result = self.server.adapter.read(operation, ident)
+            result = self.server.adapter.read(operation, ident, **options)
         except ReadFailure as exc:
             self.fail(400 if exc.code == 'invalid-request' else 503, exc.code, str(exc))
         except IncompatibleOutput as exc:

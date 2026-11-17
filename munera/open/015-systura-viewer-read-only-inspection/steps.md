@@ -2,7 +2,7 @@
 
 Execute in order under [plan.md](plan.md). Acceptance numbers refer to
 [design/acceptance.md](design/acceptance.md). Each slice ends with focused tests,
-dated evidence in implementation.md, and a commit. Slice 1 is complete; slice 2 is in progress.
+dated evidence in implementation.md, and a commit. Slices 1–2 are complete; slice 3 is next.
 
 ## Slice 1 — Fixtures and contract evidence
 
@@ -19,8 +19,8 @@ dated evidence in implementation.md, and a commit. Slice 1 is complete; slice 2 
 - [x] Add negative contract tests for mismatched results and malformed payloads; verify error scope, requested/reported state differences, and exact integer conversion.
 - [x] Extend ReadAdapter with the fixed read table and parameter checks; test invalid IDs, revisions, states, flags, and write operations start no process.
 - [x] Add repeatable startup conflict-file options; test cwd-relative absolute paths, preserved order on every command, and startup success with invalid or missing files.
-- [ ] Add fixed GET read routes and browser request encoding; test permitted parameters, duplicate/unknown parameters, HTTP admission, and rejected methods before CLI execution.
-- [ ] Run launcher, adapter, contract, HTTP, and process-cleanup tests; record results and commit slice 2 with slice-1 evidence if not already committed.
+- [x] Add fixed GET read routes and browser request encoding; test permitted parameters, duplicate/unknown parameters, HTTP admission, and rejected methods before CLI execution.
+- [x] Run launcher, adapter, contract, HTTP, and process-cleanup tests; record results and commit slice 2 with slice-1 evidence if not already committed.
 
 ## Slice 3 — Scheduling and semantic foundation
 

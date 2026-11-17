@@ -36,10 +36,36 @@ async function read(path) {
   return result;
 }
 
-export function readGraph() {
-  return read('/api/graph');
+// URLSearchParams keeps authored IDs and exact decimal revisions as values.
+export function readPath(operation, parameters = {}) {
+  const query = new URLSearchParams(parameters).toString();
+  return `/api/${operation}${query ? `?${query}` : ''}`;
 }
 
-export function readNode(id) {
-  return read(`/api/node?id=${encodeURIComponent(id)}`);
+export function readGraph(state = 'working') {
+  return read(readPath('graph', { state }));
+}
+
+export function readNode(id, state = 'working') {
+  return read(readPath('node', { id, state }));
+}
+
+export function readValidate(state = 'working') {
+  return read(readPath('validate', { state }));
+}
+
+export function readStatus(id, state = 'working') {
+  return read(readPath('status', { id, state }));
+}
+
+export function readAllStatus(state = 'working') {
+  return read(readPath('status', { all: 'true', state }));
+}
+
+export function readHistory(id) {
+  return read(readPath('history', { id }));
+}
+
+export function readResolve(id, revision) {
+  return read(readPath('resolve', { id, revision }));
 }

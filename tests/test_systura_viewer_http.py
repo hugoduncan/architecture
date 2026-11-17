@@ -62,6 +62,52 @@ class HttpTests(RepoFixture):
         self.assertEqual(before, tree_state(self.repo.root))
         self.assertEqual(head, self.repo.git('rev-parse', 'HEAD'))
 
+    def test_extended_reads_preserve_scopes_states_and_exact_revisions(self):
+        before = tree_state(self.repo.root)
+        head = self.repo.git('rev-parse', 'HEAD')
+        for state in ('working', 'head'):
+            for route, scope in (('graph', 'complete'), ('validate', 'validate'),
+                                 ('node?id=R1', 'node'),
+                                 ('status?id=R1', 'relationship-freshness'),
+                                 ('status?all=true', 'relationship-freshness')):
+                separator = '&' if '?' in route else '?'
+                with self.subTest(route=route, state=state):
+                    code, result = self.request('/api/' + route + separator + 'state=' + state)
+                    self.assertEqual(200, code)
+                    self.assertEqual(scope, result['scope'])
+                    self.assertEqual(state, result['state'])
+        for route, scope in (('history?id=R1', 'history'),
+                             ('resolve?id=R1&revision=' + str(10**99 + 7), 'resolve')):
+            code, result = self.request('/api/' + route)
+            self.assertEqual(200, code)
+            self.assertEqual(scope, result['scope'])
+            self.assertEqual('retained', result['state'])
+        self.assertEqual(before, tree_state(self.repo.root))
+        self.assertEqual(head, self.repo.git('rev-parse', 'HEAD'))
+
+    def test_extended_parameter_rejections_precede_process_admission(self):
+        # A closed real runner makes any accidentally admitted read fail as 503.
+        self.adapter.close()
+        routes = ('graph?state=', 'validate?state=retained',
+                  'graph?state=head&state=working', 'status', 'status?all=false',
+                  'status?id=R1&all=true', 'status?all=true&all=true',
+                  'status?id=', 'history?id=R1&state=head',
+                  'resolve?id=R1', 'resolve?id=R1&revision=0',
+                  'resolve?id=R1&revision=01', 'resolve?id=R1&revision=-1',
+                  'resolve?id=R1&revision=' + '1' * 101,
+                  'resolve?id=R1&commit=HEAD', 'history?id=R1&known-conflict=x',
+                  'validate?root=/', 'apply-pin?id=R1')
+        for route in routes:
+            with self.subTest(route=route):
+                self.assertIn(self.request('/api/' + route)[0], (400, 404))
+        for route in ('validate', 'status?all=true', 'history?id=R1',
+                      'resolve?id=R1&revision=1'):
+            for method in ('POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'):
+                self.assertEqual(405, self.request('/api/' + route, method=method)[0])
+            self.assertEqual(403, self.request('/api/' + route,
+                                             [('Host', self.host)])[0])
+        self.assertEqual(503, self.request('/api/graph')[0])
+
     def test_header_rejections_start_no_child(self):
         marker = self.repo.root / '.git' / 'viewer-git-trace'
         git_trace(self, marker)
