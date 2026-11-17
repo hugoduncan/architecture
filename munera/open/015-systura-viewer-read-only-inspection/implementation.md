@@ -798,3 +798,12 @@
   - For the ambiguity turn: Refresh does not start a history generation, so an
     unsent history read stays queued before the Refresh reads. It then reads the
     repository after the Refresh click, but the change table labels it stale.
+- 2026-11-17 thirteenth ambiguity review added 1 new design step (evidence Close
+  and the read queue).
+  - Not filed: an unsent history read queued before a Refresh is not dropped
+    (Refresh starts no history generation). It runs after the click but still
+    gets the stale label ("also when their reads have not returned"). The text
+    decides this case, and the label is conservative (VIEW-R12).
+  - Not filed: a read 4 entry is queued with reads 1–3 and is skipped when its
+    turn comes, because read 1 has returned by then. Item 8 order (graph, validate,
+    status --all, new node, new status) follows from the drop rule.

@@ -413,3 +413,20 @@
   and the region generations) to the browser's responsibilities. Keep "serialized
   execution" with the service as the CLI-lock guarantee. Edit `design.md` only (896
   ramora words, room to add); refer to read-boundary, do not restate the rule.
+- [ ] Define what Close of the evidence region does to its queued and running reads.
+  Link-evidence "Opening and identity" gives the region a Close control, but the
+  read-boundary change table ("Reads for each change") does not list Close as a
+  change. "Execution and ordering" drops unsent reads only for regions whose
+  generation a change starts ("each region that it loads or removes"). So it is
+  not stated whether Close removes the four evidence regions: whether it starts
+  new evidence generations, whether the unsent evidence reads of an Inspect or a
+  Refresh still go to the CLI, and whether their late responses are discarded.
+  Example: the item 6 entry barrier holds read 1, and the user closes the region.
+  One reading sends reads 2–4 later; the other drops them. Task decision 8 gives
+  "exact read counts" as its reason, so the count must be defined. Recommended:
+  Close is a change that removes the evidence regions (new generations, unsent
+  evidence reads dropped, sent reads not withdrawn, late responses discarded).
+  Reopening always reads again (Inspect evidence). If a test must show it, add
+  the case to item 6 or 8. Task decision 8 is user-confirmed: extend its rule only
+  by this case, without changing its choice. Word budget (ramora measure):
+  read-boundary 1000 (trim an equal amount for a table row), link-evidence 992.
