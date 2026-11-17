@@ -103,6 +103,8 @@
     envelopes carry `state: retained` (checked 2026-11-17), so the read-state rule
     shows the reported state (VIEW-R4). Category filters as browser state fit the
     ownership split. The exploration-and-findings split left no links to old anchors.
+- 2026-11-17 seventh ambiguity review added 1 new design step (where a
+  representation shows its read state).
 
 ## Guidance for addressing the design steps
 

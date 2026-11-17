@@ -238,3 +238,19 @@
   that supplies it (selected, `head`, `working`, or retained), and shows that state.
   Keep the review exception for values from more than one read. Keep acceptance
   item 7 ("in each selected state") limited to the selected-state regions.
+- [ ] State where a representation shows the state of its read.
+  `semantic-presentation.md` ("Representation selection") says: "The
+  representation shows that state." Acceptance item 7 says that "each fixed-state
+  representation shows the state of its read", and it names list representations:
+  the retained-history list and the basis occurrence list. But
+  `state-filters-and-overview.md` says that "Every observation panel shows its
+  state", which is one label for each region observation. Literally, the new rule
+  puts a state label on every list item in the proposition list, the findings
+  lists, and the history and basis lists. The two readings give different DOM and
+  different test assertions. State whether one state label for each observation
+  (region or nested part) is sufficient for the representations that it supplies,
+  or whether each representation instance shows its own label. If labels are per
+  observation, state where the label goes for a nested part that has a different
+  state from its region. Examples: the edge facts (`working`) and the basis pane
+  (`retained`) inside the evidence region, and the retained-history list inside the
+  detail region (selected state). Write acceptance item 7 to match.
