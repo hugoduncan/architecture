@@ -27,8 +27,8 @@ class BrowserObservationTests(RepoFixture):
         page = b'''<!doctype html><div id="part"></div><pre id="result">NOT RUN</pre>
 <script type="module">
 import {readGraph} from '/reads.mjs';
-import {renderRegionObservation, renderList} from '/render.mjs';
-import {listItems} from '/presentation.mjs';
+import {renderRegionObservation, renderList, renderDetail} from '/render.mjs';
+import {listItems, detail} from '/presentation.mjs';
 import {emptyRegion, prepareRegion, startRegion, finishRegion, failRegion,
   regionDisplay, skipRegion} from '/regions.mjs';
 const assert = (value, message) => { if (!value) throw Error(message); };
@@ -101,6 +101,52 @@ try {
   assert(fallback.dataset.fallback === 'true' && fallback.dataset.intent === 'list-item'
     && fallback.textContent.includes('Unsupported representation: unsupported for proposition; list item shown.')
     && fallback.querySelector('button'), 'visible fallback keeps navigation');
+  const selected = detail(await readNode('R2'), 'detail observation');
+  const opened = [];
+  renderDetail(part, selected, id => opened.push(id));
+  const proposition = part.querySelector('[data-role="proposition"]');
+  const edge = part.querySelector('[data-role="relationship"]');
+  assert(proposition.dataset.intent === 'detail' && proposition.dataset.priority === 'low',
+    'detail proposition defaults');
+  for (const value of [selected.node.id, selected.node.revision, selected.node.lifecycle,
+      JSON.stringify(selected.node.pending), selected.content]) {
+    assert(proposition.textContent.includes(value), 'detail identity and literal content');
+  }
+  assert(edge.dataset.intent === 'detail' && edge.dataset.priority === 'low',
+    'relationship default is supplied by detail region');
+  for (const value of ['R2', 'R1', selected.outgoing[0].kind, selected.outgoing[0].pin]) {
+    assert(edge.textContent.includes(value), 'edge key and exact pin');
+  }
+  assert(!proposition.hasAttribute('data-state') && !edge.hasAttribute('data-state'),
+    'detail entities do not claim read frames');
+  edge.querySelector('button').click();
+  assert(JSON.stringify(opened) === '["R1"]', 'outgoing navigation');
+  const meaning = edge.textContent;
+  const definition = proposition.textContent;
+  renderDetail(part, {...selected, stale: true,
+    outgoing: selected.outgoing.map(item => ({...item, status: 'pending'}))},
+    id => opened.push(id));
+  assert(part.querySelector('[data-role="proposition"]').dataset.priority === 'medium'
+    && part.querySelector('[data-role="proposition"]').textContent === definition,
+    'detail emphasis keeps definition');
+  assert(part.querySelector('[data-role="relationship"]').dataset.priority === 'high'
+    && part.querySelector('[data-role="relationship"]').textContent === meaning,
+    'relationship emphasis keeps meaning');
+  renderDetail(part, {...selected, intent: 'unsupported',
+    outgoing: selected.outgoing.map(item => ({...item, intent: 'unsupported'}))},
+    id => opened.push(id));
+  for (const kind of ['proposition', 'relationship']) {
+    const fallback = part.querySelector(`[data-role="${kind}"]`);
+    assert(fallback.dataset.intent === 'list-item' && fallback.dataset.fallback === 'true'
+      && fallback.textContent.includes(`Unsupported representation: unsupported for ${kind}; list item shown.`),
+      'visible detail fallback');
+  }
+  part.querySelector('[data-role="relationship"] button').click();
+  assert(JSON.stringify(opened) === '["R1","R1"]', 'fallback preserves navigation');
+  renderDetail(part, detail(await readNode('R1'), 'incoming observation'),
+    id => opened.push(id));
+  part.querySelector('[data-role="relationship"] button').click();
+  assert(opened.at(-1) === 'R2', 'incoming navigation');
   document.querySelector('#result').textContent = 'PASS: browser observations';
 } catch (error) { document.querySelector('#result').textContent = 'FAIL: ' + error.message; }
 await fetch('/test-result', {method: 'POST', body: document.querySelector('#result').textContent});

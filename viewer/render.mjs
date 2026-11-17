@@ -73,9 +73,12 @@ export function renderDetail(container, input, select) {
   const provenance = element(document, 'section');
   provenance.setAttribute('aria-label', 'Detail observation');
   renderObservation(provenance, input.observation);
-  container.replaceChildren(element(document, 'h2', input.node.id),
+  const proposition = element(document, 'article');
+  semanticEntity(proposition, 'proposition', regionIntents.detail, input);
+  proposition.append(element(document, 'h2', input.node.id),
     fields(document, input.node), element(document, 'h3', 'Definition'),
-    element(document, 'pre', input.content), provenance);
+    element(document, 'pre', input.content));
+  container.replaceChildren(proposition, provenance);
   for (const direction of ['incoming', 'outgoing']) {
     const section = element(document, 'section');
     section.setAttribute('aria-label', `${direction} relationships`);
@@ -83,6 +86,7 @@ export function renderDetail(container, input, select) {
     if (!input[direction].length) section.append(element(document, 'p', 'None.'));
     for (const edge of input[direction]) {
       const row = element(document, 'article');
+      semanticEntity(row, 'relationship', regionIntents.detail, edge);
       row.append(fields(document, { source: edge.source, target: edge.target,
         direction: edge.direction, kind: edge.kind, pin: edge.pinLabel,
         meaning: edge.meaning }),

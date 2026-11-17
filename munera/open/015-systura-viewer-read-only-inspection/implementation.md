@@ -1529,3 +1529,18 @@
   driver/control and regional observation integration. This pass changes only list
   rendering, not detail or relationship rendering. Design and plan remain unchanged.
   No dependencies, Clojure code, or CLI behavior changed.
+
+
+## Slice 3 — detail and relationship semantics (2026-11-17)
+
+- Existing detail proposition and relationship articles now use direct semantic
+  inputs and hooks. Relationship defaults come from the detail region; explicit
+  edge intents remain local. Observation markup stays outside the proposition.
+- Real Chromium checks use node reads for both relationship directions, exact
+  pins, literal content, identity fields, priority-only changes, fallback text,
+  and working navigation. Repository bytes and HEAD remain unchanged.
+- Verification: browser-observations passed 1 test; Node suite passed 40 tests;
+  `git diff --check` passed. No mocks, dependencies, Clojure, or CLI changes.
+- Next: driver/control and regional observation integration remain open. New
+  feature renderers still need semantic wiring when added. Design and plan remain
+  unchanged; this pass does not claim state-selection or evidence UI completion.
