@@ -603,3 +603,24 @@
     also be traced there.
   - Add the Refresh case to item 6 or 7 in
     `design/acceptance/evidence-and-presentation.md` (565 `wc -w`).
+
+## Tenth-round design step resolution
+
+- 2026-11-17 both tenth-round steps resolved; none was a `SCOPE_QUESTION:`.
+  - Decision 4 now lists each VIEW-R9 context (space, interaction mode, loading
+    state, capabilities, review step) in "Chosen alternative" and traces the
+    omissions to "Use only context needed by actual workflows" in "Rationale".
+  - Choice made (no scope change): with a kept basis when read 4 does not run, the
+    first-open reason texts do not show. The block shows “Basis not read again:
+    …” beside the stale label (no single status entry, read 1 failed included; or
+    no pin). An earlier read 4 failure display is not a kept result and is removed.
+    A part has a block only when its read started for the latest change that loads
+    it, or it keeps an earlier good result. Rule in "Read-state label"; Refresh
+    case added to item 7.
+  - Implementation consequence: the basis part keeps its last good result apart
+    from its last failure display, so a no-read Refresh can drop the failure and
+    keep the basis. Removing a source pin also makes the pin agreement row
+    disagree (status `null` vs head pin).
+  - Ramora measure: representation-selection 987, link-evidence 992 (the
+    link-evidence Refresh state-change sentence lost its read-boundary link to
+    stay word-neutral). Any addition there needs an equal trim or a split.

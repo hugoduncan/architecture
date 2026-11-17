@@ -75,19 +75,33 @@ block at its start, whatever the state of its region. The parts are the rows of
   has the `retained` block of read 4. A part whose read has not started and that
   keeps no earlier result has no block (see below).
 
-A part has an observation block only when its read has started or the part keeps
-an earlier result of its read. Otherwise the part has no read whose state it can
+A part has an observation block only when its read has started for the latest
+change that loads the part (see
+[reads for each change](../read-boundary.md#reads-for-each-change)), or the part
+keeps an earlier result of its read. Otherwise the part has no read whose state it can
 show (VIEW-R4), so it has no block, no state label, and no `data-state`. It shows
 only its text that states why no content shows, if any. For example:
 
 - Retained-basis part, when read 4 does not run and no earlier basis for the same
   edge key is kept, for example on a first evidence open: “No pin. There is no
   retained basis to compare.” or “Basis unavailable: no single status entry for
-  this edge.” (see [link evidence](../link-evidence.md#displayed-evidence)). A kept
-  earlier basis keeps its `retained` block, with the frame from
-  [styling hooks](priority-hooks-and-skill.md#styling-hooks).
+  this edge.” (see [link evidence](../link-evidence.md#displayed-evidence)).
 - History list, before a Load for the selected proposition: the Load control only.
 - Historical text, before a revision is selected in the history list.
+
+When read 4 does not run on a Refresh and an earlier basis is kept, the part keeps
+its `retained` block with the frame `stale` (see
+[styling hooks](priority-hooks-and-skill.md#styling-hooks)). The no-pin and
+no-single-entry texts above do not show, because a basis shows. Beside the stale
+label, the block shows why the basis was not read again:
+
+- Read 1 failed, or it gave no entry or more than one entry with the edge key:
+  “Basis not read again: no single status entry for this edge.”
+- The single entry has no pin: “Basis not read again: the status entry has no pin.”
+
+An earlier read 4 failure display is not a kept result: it is removed when read
+4 does not run. A basis kept beside it stays as above. With no kept basis, the
+part has no block and shows the reason text of the list above.
 
 Detail freshness entries are inside the relationship entries of the detail node
 part. Their status block is separate (see

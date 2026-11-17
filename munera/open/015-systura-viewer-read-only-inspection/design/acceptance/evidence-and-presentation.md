@@ -33,7 +33,11 @@ to each item.
    evidence open with a failed status read, the retained-basis part shows only
    “Basis unavailable: no single status entry for this edge.” Before Load, the
    history disclosure shows only the Load control. Neither has a state label or
-   `data-state`. The evidence region has no
+   `data-state`. After a good evidence load, an uncommitted edit that removes the
+   source pin, and a Refresh, the retained-basis part keeps the earlier basis
+   with its stale label, its `retained` block, and `data-state` `stale`. It shows
+   “Basis not read again: the status entry has no pin.”, not “No pin. There is
+   no retained basis to compare.” The evidence region has no
    region-level state label. Items in the proposition, findings, history, and basis
    occurrence lists show no state label of their own. Each state label is visible
    when its part is visible, without opening a provenance disclosure. Each

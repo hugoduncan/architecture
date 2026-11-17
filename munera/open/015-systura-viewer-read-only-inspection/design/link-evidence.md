@@ -120,5 +120,6 @@ text never appears in the basis pane.
 A full refresh reads the evidence again for the same edge key. It clears the
 occurrence choice when the basis read changes the occurrence set. Otherwise it keeps
 the choice by commit list. Failed reads, and a basis read that does not run, keep
-earlier content only with stale labels ([failure retention](read-boundary.md#refresh-rules)).
-A state change does not read the evidence again (see [read boundary](read-boundary.md)).
+earlier content only with stale labels ([failure retention](read-boundary.md#refresh-rules);
+kept-basis texts: [read-state label](semantic-presentation/representation-selection.md#read-state-label)).
+A state change does not read the evidence again.

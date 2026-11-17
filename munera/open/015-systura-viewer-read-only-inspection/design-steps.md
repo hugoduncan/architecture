@@ -294,7 +294,7 @@
   its first Load. Also make item 7 refer to the `data-state` rule. "Load-state frame
   of its visible load status" can mean `stale` for a failed read with a kept stale
   result, but the rule gives `failed`.
-- [ ] Record the omitted review-step context in project decision 4 for handoff.
+- [x] Record the omitted review-step context in project decision 4 for handoff.
   VIEW-R9 lists the semantic contexts "available space, interaction mode,
   capabilities, loading state, and review step", and permits "only context needed
   by actual workflows". The ninth-round resolution removed the review-step frame
@@ -309,7 +309,7 @@
   review-step context until the write task. Relate the omission to the VIEW-R9
   clause "Use only context needed by actual workflows". Do not change the design
   rule or scope.
-- [ ] Define the retained-basis text when read 4 does not run and a basis is kept.
+- [x] Define the retained-basis text when read 4 does not run and a basis is kept.
   Link-evidence "Refresh" keeps an earlier basis stale when read 4 does not run.
   "Read-state label" gives the reason texts ("No pin. There is no retained basis to
   compare." and "Basis unavailable: no single status entry for this edge.") only
