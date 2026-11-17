@@ -117,8 +117,8 @@
   - Commit-between-reads test: the task-014 helper `cli_barrier`
     (`tests/systura_viewer_barriers.py`) reports only the PID. To find read 3, the
     test must get its arguments, for example from `ps -o args= -p PID`, or by
-    extending the helper to send argv. Reads 2–4 have no fixed order in the
-    serialized runner.
+    extending the helper to send argv. The read-boundary change table issues
+    evidence reads in order 1–4; arguments still identify read 3 without a count.
   - Word counts (tokens with a letter or digit, the ramora measure):
     `exploration-and-findings.md` 999, `project-decisions.md` 997. Any addition
     needs an equal trim, or a split by the ramora rule.
