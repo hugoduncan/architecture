@@ -2999,3 +2999,18 @@
   followed by accessibility, preservation, offline, and mutation checks. Design
   is unchanged; plan and checklist record this bounded safety evidence. No new
   dependencies, components, CLI behavior, or Clojure changes were needed.
+
+
+## Slice 8 — loaded read-only control boundary (2026-11-17)
+
+- Extended real CLI/HTTP/Chromium hostile-content coverage with loaded exploration,
+  history, and evidence controls: no judgment/write controls, confirmation inputs,
+  submission forms, or editable content. All observed API requests use fixed read
+  routes and GET without write payloads, including failure and recovery phases.
+- Verification: hostile browser passed 1 test (5.624 s); HTTP/browser policy passed
+  8 tests (3.698 s); Node passed 69 tests; git diff --check passed. Repository/index/
+  HEAD preservation remains checked without mocks. No production changes were needed.
+- Next: complete provenance reconciliation remains open before safety and slice-7
+  closure. These checks cover the loaded scenario, not every possible UI state.
+  Design remains unchanged; plan and steps record this bounded evidence. No new
+  dependencies, components, CLI behavior, or Clojure changes were needed.

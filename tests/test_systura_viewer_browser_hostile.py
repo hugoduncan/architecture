@@ -90,6 +90,18 @@ try {
   assert(doc.querySelector('#evidence-agreement').textContent.includes(
     'Evidence reads agree on revisions and pin.'), 'large revision agreement');
   assert(!frame.contentWindow.authoredExecuted, 'no evidence script execution');
+  const controls = [...doc.querySelectorAll(
+    'button, input, select, textarea, [role="button"], [role="checkbox"], [role="switch"]')];
+  assert(controls.length > 20, 'loaded exploration, history, and evidence controls');
+  for (const control of controls) {
+    const label = control.getAttribute('aria-label') || control.textContent || control.value || '';
+    assert(!/^(confirm|approve|publish|save|commit|write|update pin|no source change needed)\b/i.test(
+      label.trim()), 'no judgment or write control: ' + label);
+  }
+  assert(!doc.querySelector('textarea, input[type="checkbox"], [role="checkbox"], [role="switch"]'),
+    'no review confirmation inputs');
+  assert(!doc.querySelector('form[action], [contenteditable="true"]'),
+    'no submission or authored-content editing surface');
   doc.querySelector('#close-evidence').click();
   const successfulObservation = doc.querySelector('#graph-observation details pre').textContent;
   const changed = await fetch('/test-invalid-pin', {method: 'POST'});

@@ -169,6 +169,7 @@ dated evidence in implementation.md, and a commit. Slices 1–4 are complete. La
 - [x] Verify hostile historical text and diagnostics through real CLI/HTTP/Chromium reads: literal markup, exact large historical revision, no active elements or external page requests, stale regional provenance, and explicit recovery.
 - [x] Verify hostile source, current target, and retained basis text through real CLI/HTTP/Chromium evidence reads: inert markup, exact large revisions and pin, agreement, and no external page requests.
 - [x] Verify new-read invalid ID, revision, state, and extra-parameter rejection before process admission; reject write-route attempts and run live HTTP/browser policy regression. Confirmation-control and complete provenance reconciliation remain below.
+- [x] Verify loaded exploration/history/evidence has no judgment, write, or confirmation controls, and every observed API request uses GET on a fixed read route without a write payload.
 - [ ] Verify hostile historical content, injection rejection, exact large numbers, complete provenance, HTTP policy, and absence of write routes or confirmation controls.
 - [ ] Verify keyboard labels/focus, Close fallback, text states, and narrow layouts for all new controls and panes (acceptance 10).
 - [ ] Verify repository bytes, Git index, and HEAD preservation in ordinary and linked worktrees, allowing only the documented lock.

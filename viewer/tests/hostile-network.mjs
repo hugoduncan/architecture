@@ -10,11 +10,16 @@ const chrome = spawn(browser, ['--headless', '--no-first-run',
   'about:blank'],
 {stdio: ['ignore', 'ignore', 'inherit', 'pipe', 'pipe']});
 const requests = [];
+const apiRequests = [];
 const {command} = devtoolsPipe(chrome, message => {
   if (message.method === 'Network.loadingFailed') {
     console.error('Page request failed:', message.params.errorText);
   }
-  if (message.method === 'Network.requestWillBeSent') requests.push(message.params.request.url);
+  if (message.method === 'Network.requestWillBeSent') {
+    const request = message.params.request;
+    requests.push(request.url);
+    if (new URL(request.url).pathname.startsWith('/api/')) apiRequests.push(request);
+  }
 });
 const timeout = setTimeout(() => {
   console.error('Hostile-content page check timed out');
@@ -49,6 +54,14 @@ try {
   assert.equal(paths.filter(path => path === '/api/node').length, 5, 'all detail and evidence endpoint reads');
   assert.equal(paths.filter(path => path === '/api/history').length, 1, 'history read');
   assert.equal(paths.filter(path => path === '/api/resolve').length, 2, 'historical text and basis reads');
+  const readRoutes = new Set(['/api/graph', '/api/node', '/api/validate',
+    '/api/status', '/api/history', '/api/resolve']);
+  assert(apiRequests.length > 0, 'API request positive control');
+  for (const request of apiRequests) {
+    assert.equal(request.method, 'GET', 'inspection sends only read requests');
+    assert(readRoutes.has(new URL(request.url).pathname), 'only fixed read routes');
+    assert.equal(request.postData, undefined, 'no write payload');
+  }
   assert(paths.includes('/test-invalid-pin'), 'failed-refresh fixture phase');
   assert(paths.includes('/test-repair'), 'explicit recovery phase');
   assert(requests.every(value => new URL(value).origin === new URL(url).origin),
