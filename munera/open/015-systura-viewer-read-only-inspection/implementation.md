@@ -1111,3 +1111,13 @@
     `stale` frame and kept-basis rule (a different-key Inspect keeps no basis),
     findings.md (only freshness entries have “Inspect evidence”), and items 6 and
     10: consistent.
+
+## Seventeenth-round outcome
+
+- 2026-11-17 all three seventeenth-round reviews gave no feedback, and no design step
+  is open (42 resolved). The design is stable for `create-task-plan`.
+- For the plan: the "Implementation consequence" bullets in each resolution
+  section above list the task-014 code changes the design requires
+  (`viewer/app.mjs`, `viewer/render.mjs`, `viewer/index.html`). Read them first.
+- If a later review reopens the design: read-boundary is at 999 (ramora measure).
+  Any addition there needs an equal trim or a split by the ramora rule.
