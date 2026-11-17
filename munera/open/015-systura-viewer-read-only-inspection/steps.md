@@ -130,6 +130,7 @@ dated evidence in implementation.md, and a commit. Slices 1–2 and 4 are comple
 - [x] Complete same-key/different-key Inspect overlap verification with previously loaded evidence and occurrence choice: immediate removal for another key, dropped reads, discarded late responses, and focus lookup/fallback after re-render.
 - [x] Verify an adverse committed source note beside a fresh edge through app Inspect in both selector states: literal markup, visible note, and no viewer judgment.
 - [x] Verify full Refresh replaces disagreeing evidence after a between-read commit, with exact model/detail/evidence/findings CLI order and repository preservation.
+- [x] Verify full Refresh keeps an explicit occurrence choice for an unchanged set: stale chosen text while evidence status is held, completed replacement reads, exact read order, and Close focus after detail replacement.
 - [ ] Run acceptance 6–7 with read-3 commit barriers, kept-basis no-read states, adverse prose, and semantic overrides; record results and commit slice 7.
 
 ## Slice 8 — Integrated acceptance

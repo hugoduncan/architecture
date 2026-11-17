@@ -37,7 +37,11 @@ class EvidenceOrderingTests(RepoFixture):
     def test_same_key_inspect_clears_choice_when_occurrence_set_changes(self):
         self.check_status_overlap('same-key', loaded=True, choice=True, changed_set=True)
 
-    def check_status_overlap(self, action, loaded=False, choice=False, changed_set=False):
+    def test_refresh_retains_choice_after_evidence_reads_complete(self):
+        self.check_status_overlap('same-key', loaded=True, choice=True, refresh=True)
+
+    def check_status_overlap(self, action, loaded=False, choice=False, changed_set=False,
+                             refresh=False):
         browser = (os.environ.get('CHROMIUM') or shutil.which('chromium')
                    or '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome')
         if not Path(browser).is_file():
@@ -250,6 +254,22 @@ await fetch('/result', {method: 'POST', body: outcome});
     && basis.querySelector('[data-role="retained-basis"] pre'),
     'a new explicit choice shows exact content');
 """ + page[end:]
+        if refresh:
+            page = page.replace("  inspect.click();", "  document.querySelector('#refresh').click();", 1)
+            page = page.replace("  inspect.click();\n  assert", "  assert")
+            page = page.replace("  await fetch('/release', {method: 'POST'});", r"""
+  assert(basis.querySelector('[data-state="stale"]'), 'Refresh marks retained basis stale');
+  assert(basis.textContent.includes('Waiting for earlier reads.'),
+    'basis waits behind held evidence status');
+  assert(basis.querySelector('[data-role="retained-basis"] pre').textContent === chosenText,
+    'Refresh retains chosen basis while status is held');
+  await fetch('/release', {method: 'POST'});
+""")
+            page = page.replace("  document.querySelector('#close-evidence').click();", """
+  await wait(() => ready('freshness'));
+  document.querySelector('#close-evidence').click();
+""")
+            page = page.replace("assert(document.activeElement === inspect,", "assert(document.activeElement === document.querySelector('#detail [data-inspect-location]'),")
         page = page.encode()
         initial_reads = [
             '/api/graph?state=working', '/api/validate?state=working',
@@ -283,6 +303,16 @@ await fetch('/result', {method: 'POST', body: outcome});
                 '/api/resolve?id=R1&revision=1',
             ]
 
+        if refresh:
+            expected_reads = [
+                '/api/graph?state=working',
+                '/api/node?id=R2&state=working', '/api/status?id=R2&state=working',
+                '/api/status?id=R2&state=working',
+                '/api/node?id=R2&state=head', '/api/node?id=R1&state=head',
+                '/api/resolve?id=R1&revision=1',
+                '/api/validate?state=working', '/api/status?all=true&state=working',
+            ]
+        held_offset = 3 if refresh else 0
         repository = self.repo
         checkpoints = []
 
@@ -312,7 +342,7 @@ await fetch('/result', {method: 'POST', body: outcome});
                     self.send_bytes(200 if blocked.wait(10) else 500, b'', 'text/plain')
                 elif self.path == '/release':
                     # No later request may reach HTTP while the first CLI is held.
-                    if reads != initial_reads + expected_reads[:1]:
+                    if reads != initial_reads + expected_reads[:held_offset + 1]:
                         errors.append('concurrent browser sends: ' + repr(reads))
                     release.set()
                     self.send_bytes(200, b'', 'text/plain')
@@ -342,7 +372,7 @@ await fetch('/result', {method: 'POST', body: outcome});
                             stream = connection.makefile('rb')
                             stream.readline()  # PID precedes the argument record.
                             arguments.append(json.loads(stream.readline()))
-                            if index == len(initial_reads):
+                            if index == len(initial_reads) + held_offset:
                                 if not armed.is_set():
                                     raise AssertionError("Overlap read started before control action")
                                 blocked.set()
@@ -387,6 +417,9 @@ await fetch('/result', {method: 'POST', body: outcome});
         self.assertEqual(initial_reads + expected_reads, reads)
         commands = (['status', 'node', 'status'] if action == 'close' else
                     ['status', 'status', 'node', 'node', 'resolve'])
+        if refresh:
+            commands = ['graph', 'node', 'status', 'status', 'node', 'node',
+                        'resolve', 'validate', 'status']
         initial_commands = ['graph', 'validate', 'status', 'node', 'status']
         if loaded:
             initial_commands += ['status', 'node', 'node', 'resolve']

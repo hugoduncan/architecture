@@ -2455,3 +2455,17 @@
 - Next: Refresh occurrence-choice and semantic override checks remain open. Design
   and plan remain unchanged; this verifies the existing Refresh contract. No
   production changes, dependencies, components, CLI, or Clojure changes were needed.
+
+
+## Slice 7 — Refresh occurrence choice (2026-11-17)
+
+- Added real Chromium/CLI barrier coverage for full Refresh with two retained
+  occurrences and an explicit choice. While evidence status is held, chosen text
+  remains under stale retained provenance and waiting text. Completion keeps the
+  choice; final findings and Close focus use the replaced detail control.
+- Verification: evidence-ordering and evidence-agreement passed 11 tests (39.082 s);
+  Node passed 69 tests; git diff --check passed. Exact read order and repository,
+  index, and HEAD preservation are checked without mocks.
+- Next: semantic overrides and remaining integrated acceptance checks stay open.
+  Existing production behavior meets this Refresh case. Design and plan remain
+  unchanged; no dependencies, components, CLI behavior, or Clojure changes.
