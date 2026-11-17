@@ -2721,3 +2721,17 @@
 - Next: slice-8 safety and integrated acceptance remain open before slice-7 closure.
   Design and approach remain unchanged; plan links this reconciliation evidence.
   No production, dependency, component, CLI, or Clojure changes were needed.
+
+
+## Slice 8 — integrated ordering reconciliation (2026-11-17)
+
+- Audited the existing real CLI entry-barrier and history-app tests against each
+  acceptance-8 ordering clause; added the clause-to-test map to evidence-acceptance.md.
+  No missing ordering case required a new test or production change.
+- Verification: app ordering, history ordering, evidence ordering, and history-app
+  passed 15 tests (59.624 s); Node passed 69 tests; diff check passed. No mocks or
+  skips. Repository/index/HEAD preservation remains checked by these modules.
+- Next: regional failure coverage is the next slice-8 item. Ordering completion does
+  not establish error-code coverage or the later targeted mutation checks. Design
+  remains unchanged; plan and steps now distinguish this completed reconciliation.
+  No dependencies, components, CLI behavior, or Clojure changes were needed.

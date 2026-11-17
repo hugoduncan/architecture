@@ -147,7 +147,9 @@ dated evidence in implementation.md, and a commit. Slices 1–4 are complete. La
 
 ## Slice 8 — Integrated acceptance
 
-- [ ] Verify acceptance-8 overlapping Refresh/selection order, Close during read 1, same-ID selection, and stale history responses with real barriers.
+- [x] Verify acceptance-8 overlapping Refresh/selection order, Close during read 1, same-ID selection, and stale history responses with real barriers.
+  The combined 15-test run is mapped in evidence-acceptance.md; failure-code and
+  mutation-detection checks remain separate open obligations.
 - [ ] Verify initial and retained-result failures per region, including catalog-state mismatch, writer-busy, recovery-required, timeout, invalid-conflict, disconnection, and incompatible-output.
 - [ ] Verify hostile historical content, injection rejection, exact large numbers, complete provenance, HTTP policy, and absence of write routes or confirmation controls.
 - [ ] Verify keyboard labels/focus, Close fallback, text states, and narrow layouts for all new controls and panes (acceptance 10).

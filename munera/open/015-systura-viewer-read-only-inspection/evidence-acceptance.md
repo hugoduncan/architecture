@@ -81,3 +81,26 @@ The catalog sequence covers malformed pins with loaded history and evidence,
 including requested HEAD/reported working failures. Exact request order and
 repository/index/HEAD preservation are checked. Node passed 69 tests without skips;
 `git diff --check` passed. This completes slice 5, not integrated acceptance 8–12.
+
+## Integrated ordering reconciliation — 2026-11-17
+
+The following command passed 15 tests in 59.624 seconds, with no skips:
+
+```sh
+python3 -m unittest tests.test_systura_viewer_app_ordering tests.test_systura_viewer_history_ordering tests.test_systura_viewer_evidence_ordering tests.test_systura_viewer_browser_history_app
+```
+
+| Acceptance-8 ordering clause | Executed evidence |
+|---|---|
+| Page-open graph, validate, status-all order; Refresh graph held while another proposition is selected; old unsent detail drops | App ordering, real CLI entry barrier and exact HTTP/CLI order |
+| Obsolete sent detail cannot replace a new selection | App ordering, entry barrier and display observation through replacement completion |
+| Close during evidence read 1; no late display or reads 2–4 | Evidence ordering, entry barrier followed by completed detail reads to prove late-response consumption |
+| Same-ID selection rereads node/status, keeps loaded history/text ready, and adds no Back entry | Browser history app, exact HTTP sequence and unchanged history/text |
+| Refresh stales queued and sent history/text results, with explicit reload recovery | Four history ordering cases, real CLI entry barriers and retained provenance |
+
+Each module checks repository bytes, index, and HEAD preservation. No read response
+is replaced. Same-ID retention uses completed real reads, not a barrier; barriers
+control the overlapping cases. Node passed 69 tests with no failures or skips;
+`git diff --check` passed. No additional tests or production changes were needed.
+This completes the slice-8 ordering item only. Error-code coverage, targeted
+mutations, safety, accessibility, linked-worktree and offline checks remain open.

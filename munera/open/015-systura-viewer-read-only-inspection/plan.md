@@ -101,7 +101,9 @@ slice-7 results and remaining acceptance-6–7 obligations are mapped in
 [evidence-acceptance.md](evidence-acceptance.md). The map also records cross-representation checks in both selected states and the
 focused slice-3 regression run and completed slice-5 findings integration.
 The findings run verifies Inspect from stale stream entries without reusing their
-status as current evidence. Task-014 ordering tests now use explicit state URLs
+status as current evidence. The slice-8 ordering reconciliation maps the combined
+app, history, evidence-barrier, and same-ID history run to acceptance 8; it does not
+complete failure-code or mutation-detection verification. Task-014 ordering tests now use explicit state URLs
 and release held responses before waiting for queued replacement reads.
 A passing feature run does not complete the separate safety and cross-representation checks. Finish with
 `python3 -m unittest discover -s tests -p 'test_systura*.py'` and
