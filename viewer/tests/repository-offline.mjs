@@ -24,7 +24,7 @@ const {command, pendingMethods} = devtoolsPipe(chrome, message => {
   if (message.method === 'Network.requestWillBeSent') requests.push(message.params.request.url);
   if (message.method === 'Fetch.requestPaused') onPaused?.(message.params);
 });
-const timeout = setTimeout(() => { console.error(`Repository check timed out at ${stage}; pending: ${pendingMethods().join(', ')}`); chrome.kill(); process.exitCode = 1; }, 20000);
+const timeout = setTimeout(() => { console.error(`Repository check timed out at ${stage}; pending: ${pendingMethods().join(', ')}`); chrome.kill(); process.exitCode = 1; }, 90000);
 let scenarioError;
 try {
   markStage('create target');
@@ -54,7 +54,9 @@ try {
   markStage('navigate to viewer');
   const navigation = await send('Page.navigate', {url});
   assert.equal(navigation.errorText, undefined, JSON.stringify(navigation));
+  const ready = id => `document.querySelector('#${id}-observation [data-state="ready"]')`;
   markStage('wait for initial graph');
+  await until(ready('freshness'));
   await until(`document.querySelector('#list button')`);
   markStage('search VIEW-R1');
   await evaluate(`document.querySelector('#search').value = 'VIEW-R1'; document.querySelector('#search').dispatchEvent(new Event('input'))`);
@@ -75,11 +77,40 @@ try {
   markStage('Back');
   await evaluate(`document.querySelector('#back').click()`);
   await until(`document.querySelector('#detail h2')?.textContent === 'VIEW-R1'`);
+  await until(ready('detail-status'));
+  markStage('retained history and exact text');
+  await evaluate(`document.querySelector('#retained-history').open = true; document.querySelector('#load-history').click()`);
+  await until(ready('history'));
+  await evaluate(`document.querySelector('#history-content button').click()`);
+  await until(ready('historical-text'));
+  assert(await evaluate(`Boolean(document.querySelector('#historical-text-content pre')?.textContent)`));
+  markStage('reviewable link evidence');
+  await evaluate(`document.querySelector('#clear-search').click(); document.querySelector('#search').value = 'KAOS-D2'; document.querySelector('#search').dispatchEvent(new Event('input'))`);
+  await until(`[...document.querySelectorAll('#list button')].some(b => b.textContent.startsWith('KAOS-D2:'))`);
+  await evaluate(`[...document.querySelectorAll('#list button')].find(b => b.textContent.startsWith('KAOS-D2:')).click()`);
+  await until(`${ready('detail-status')} && document.querySelector('#detail h2')?.textContent === 'KAOS-D2'`);
+  markStage('Inspect KAOS-D2');
+  await evaluate(`document.querySelector('#detail [data-inspect-location]').click()`);
+  await until(`document.querySelector('[data-role="retained-basis"] pre')`);
+  assert(await evaluate(`Boolean(document.querySelector('#evidence-source-content pre')?.textContent)`));
+  const previous = await evaluate(`document.querySelector('#graph-observation').textContent`);
   markStage('refresh');
   await evaluate(`document.querySelector('#refresh').click()`);
-  await until(`document.querySelector('#detail h2')?.textContent === 'VIEW-R1' && document.querySelector('#graph-status').textContent.startsWith('Graph loaded.')`);
-  assert(requests.some(value => new URL(value).pathname === '/api/graph'));
-  assert(requests.some(value => new URL(value).pathname === '/api/node'));
+  await until(`${ready('freshness')} && ${ready('detail-status')} && document.querySelector('#graph-observation').textContent !== ${JSON.stringify(previous)}`);
+  await until(`document.querySelector('[data-role="retained-basis"] pre')`);
+  markStage('committed state');
+  await evaluate(`document.querySelector('#state').value = 'head'; document.querySelector('#state').dispatchEvent(new Event('change'))`);
+  await until(`${ready('freshness')} && ${ready('detail-status')} && document.querySelector('#graph-observation').textContent.includes('Read state: head')`);
+  for (const path of ['/api/graph', '/api/node', '/api/validate', '/api/status', '/api/history', '/api/resolve']) {
+    assert(requests.some(value => new URL(value).pathname === path), `Missing offline read ${path}`);
+  }
+  for (const path of ['/api/graph', '/api/node', '/api/validate', '/api/status']) {
+    for (const state of ['working', 'head']) {
+      assert(requests.some(value => { const request = new URL(value);
+        return request.pathname === path && request.searchParams.get('state') === state;
+      }), `Missing offline ${state} read ${path}`);
+    }
+  }
   assert(requests.every(value => new URL(value).origin === new URL(url).origin), JSON.stringify(requests));
   console.log(JSON.stringify({result: 'PASS', endpoint, requests}, null, 2));
 } catch (error) {

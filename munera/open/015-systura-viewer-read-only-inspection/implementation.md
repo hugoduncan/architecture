@@ -3162,3 +3162,23 @@
   mutations. Existing offline smoke assertions still use the task-014 graph-status
   text and need regional observation checks before reuse. Design is unchanged.
   No mocks, dependencies, production components, CLI, or Clojure changes.
+
+
+## Slice 8 — bounded offline new reads (2026-11-17)
+
+- Updated the repository smoke check for regional observations, retained history,
+  exact historical text, pinned KAOS-D2 evidence, Refresh, and HEAD selection.
+  Route/state checks cover every new read. Real CLI/HTTP/Chromium runs under the
+  existing macOS network policy; IPv4 and IPv6 external controls return EPERM.
+- Verification: isolated repository scenario passed twice, including the final
+  route/state assertions; Node passed 69 tests; diff check passed. Worktree bytes,
+  index bytes/entries, and HEAD remain unchanged. Page requests stay local; browser
+  background silence is not claimed. Use PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=.
+  CHROMIUM="$PWD/viewer/tests/offline-chromium-macos.sh" with sandbox-exec -f
+  viewer/tests/offline-macos.sb python3 viewer/tests/repository_offline.py.
+- Initial runs exposed test assumptions: CLI-D1 has no pin, and successful regional
+  provenance says Read state, not Requested state. Corrected the scenario; no
+  production changes or mocks. The longer bounded timeout accommodates real history.
+- Next: native-select activation, accessibility reconciliation, targeted mutations,
+  and handoff remain open. Design is unchanged; no dependencies, components, CLI,
+  or Clojure changes were needed.

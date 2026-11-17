@@ -28,7 +28,7 @@ try:
                     (default / 'Preferences').write_text(json.dumps({
                         'net': {'network_prediction_options': 2},
                     }), encoding='utf-8')
-                result = subprocess.run(['node', 'viewer/tests/repository-offline.mjs', os.environ.get('CHROMIUM', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'), profile, f'http://127.0.0.1:{server.server_port}/'], capture_output=True, text=True, timeout=40)
+                result = subprocess.run(['node', 'viewer/tests/repository-offline.mjs', os.environ.get('CHROMIUM', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'), profile, f'http://127.0.0.1:{server.server_port}/'], capture_output=True, text=True, timeout=110)
                 print(result.stdout, result.stderr)
                 assert result.returncode == 0
         finally:
