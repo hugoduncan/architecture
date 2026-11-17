@@ -309,3 +309,21 @@
   review-step context until the write task. Relate the omission to the VIEW-R9
   clause "Use only context needed by actual workflows". Do not change the design
   rule or scope.
+- [ ] Define the retained-basis text when read 4 does not run and a basis is kept.
+  Link-evidence "Refresh" keeps an earlier basis stale when read 4 does not run.
+  "Read-state label" gives the reason texts ("No pin. There is no retained basis to
+  compare." and "Basis unavailable: no single status entry for this edge.") only
+  for the case with no kept basis. It does not say whether the part also shows the
+  reason text beside a kept stale basis. Example: after a good evidence load,
+  an uncommitted edit removes the source pin, and the user refreshes. Read 1 gives
+  an entry with no pin, and read 4 does not run. The basis part either shows the
+  stale basis with no reason, or shows the stale basis and "No pin. There is no
+  retained basis to compare.", which reads as false beside a shown basis. For a
+  failed read, failure retention puts the stale label "beside the failure"; no rule
+  gives the equivalent for a read that does not run. State which text shows with a
+  kept stale basis in each no-read case (no pin; no single status entry; read 1
+  failed), and adjust the wording if it shows beside a basis. Also state whether an
+  earlier failed read 4 display counts as "an earlier result" that the part keeps
+  (block `failed`), or whether the part then has no block. Add the Refresh case to
+  acceptance item 6 or 7. Edit "Read-state label"; avoid growth in
+  `link-evidence.md` (991 ramora words).

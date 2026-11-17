@@ -561,3 +561,5 @@
     VIEW-R9 names review step as a context.
   - Ramora measure (tokens with a letter or digit): read-boundary 996,
     link-evidence 991; all other task files are under 900.
+- 2026-11-17 tenth ambiguity review added 1 new design step (retained-basis text
+  beside a kept stale basis when read 4 does not run).
