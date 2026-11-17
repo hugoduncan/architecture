@@ -624,3 +624,14 @@
   - Ramora measure: representation-selection 987, link-evidence 992 (the
     link-evidence Refresh state-change sentence lost its read-boundary link to
     stay word-neutral). Any addition there needs an equal trim or a split.
+
+- 2026-11-17 eleventh architecture review (after the tenth-round steps were
+  resolved): no architectural review feedback.
+  - Decision 4 now traces each VIEW-R9 context, and it matches "Vocabulary"
+    (one load-state frame; no capability or review-step context). The kept-basis
+    rule ("Basis not read again: …" beside the stale label; a read 4 failure
+    display is not a kept result) fits VIEW-R12 (stale labeling, no failure shown
+    as success) and VIEW-R4 (block only for a read that started or a kept result).
+  - Ramora measure: representation-selection 987, link-evidence 992,
+    read-boundary 996. All are under the limit, but the next addition to any of
+    them needs a trim or a split.
