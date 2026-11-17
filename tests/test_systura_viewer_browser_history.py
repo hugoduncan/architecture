@@ -78,6 +78,32 @@ try {
     assert(JSON.stringify([...pane.querySelectorAll('li')].map(item => item.textContent))
       === JSON.stringify(resolved.occurrences[index].commits), 'resolved full commits');
   }
+  // Direct renderer input, not a substituted CLI response: the current CLI
+  // returns exact_available=true for every successful retained occurrence.
+  const unavailable = {
+    id: 'LOST', revision: '9007199254740993', exact_available: false,
+    metadata: {entity: 'example', type: 'requirements', title: 'Unavailable text',
+      lifecycle: 'retired', location: 'systura/example/requirements/archived/LOST.md'},
+    outgoing: [], commits: ['a'.repeat(40)],
+    content: '<script>must not appear<' + '/script>',
+  };
+  renderHistoricalText(part, historicalText({occurrences: [unavailable]}));
+  const missing = part.querySelector('article');
+  assert(missing.textContent.includes('Historical text: LOST@9007199254740993, occurrence 1 of 1'),
+    'unavailable occurrence retains historical identity');
+  assert(missing.textContent.includes('Exact historical content is unavailable.'),
+    'explicit unavailable-content message');
+  assert(!missing.querySelector('pre') && !missing.querySelector('script')
+    && !missing.textContent.includes('must not appear'), 'unavailable content is not displayed');
+  assert(missing.textContent.includes('retired')
+    && missing.querySelector('li').textContent === unavailable.commits[0],
+    'unavailable occurrence retains metadata and complete provenance');
+  assert(missing.dataset.role === 'occurrence' && missing.dataset.intent === 'detail'
+    && !missing.hasAttribute('data-state'), 'availability is not a read failure frame');
+  renderHistoricalText(part, texts);
+  assert(part.querySelectorAll('pre').length === 2
+    && !part.textContent.includes('Exact historical content is unavailable.'),
+    'available rendering replaces unavailable content');
   renderHistoricalText(part, []);
   assert(part.textContent.includes('No retained occurrences.'), 'empty resolve');
   renderHistoricalText(part, null);

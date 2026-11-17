@@ -1981,3 +1981,18 @@
 - Next: unavailable-content browser coverage remains open before evidence
   integration. Existing production behavior meets this failure check; design and
   plan remain unchanged.
+
+## Slice 6 — unavailable historical content display (2026-11-17)
+
+- Added Chromium renderer coverage for false exact availability: historical identity,
+  metadata, and commits remain; content is suppressed; availability does not become
+  a read-failure frame. A later available input replaces the unavailable display.
+- Evidence limit: the current CLI emits true availability for every successful
+  occurrence. This branch uses explicit renderer input, not a replaced CLI response.
+  Existing real CLI reads and app failure tests remain separate evidence.
+- Verification: browser-history and browser-history-app passed 2 tests (7.841 s);
+  Node passed 56 tests; git diff --check passed. The first run exposed an inline
+  script terminator in test data; split that literal before the passing run.
+- Slice 6 is complete. Next: slice 7 Inspect controls and evidence integration.
+  Design and plan remain unchanged. No mocks, production changes, dependencies,
+  CLI behavior, or Clojure changes were needed.
