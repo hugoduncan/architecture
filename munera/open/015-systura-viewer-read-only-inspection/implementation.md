@@ -2895,3 +2895,17 @@
 - Next: incompatible-output and final failure-coverage reconciliation remain open.
   Design is unchanged; plan and steps record this coverage. No dependencies,
   components, CLI behavior, or Clojure changes were needed.
+
+
+## Slice 8 — incompatible error envelope contracts (2026-11-17)
+
+- Added pure contract checks over real CLI invalid-conflict results for graph,
+  validate, both status forms, working/HEAD nodes, history, and resolve. Mixed
+  success/error payloads, changed format/effect/scope, malformed error detail, and
+  exit-status mismatch raise IncompatibleOutput. Repository/index/HEAD stay unchanged.
+- Verification: contract and process modules passed 35 tests (21.399 s); Node
+  passed 69 tests; git diff --check passed. No mocks or substituted responses.
+- Next: browser incompatible-output and final failure-coverage reconciliation remain
+  open. These checks prove rejection at the pure boundary, not regional browser
+  recovery. Design remains unchanged; plan and steps state this evidence limit.
+  No production, dependency, component, CLI, or Clojure changes were needed.

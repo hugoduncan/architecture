@@ -54,6 +54,48 @@ class ViewerContractTests(RepoFixture):
         self.assertEqual(before, tree_state(self.repo.root))
         self.assertEqual(head, self.repo.git("rev-parse", "HEAD"))
 
+    def test_incompatible_error_envelopes_fail_for_every_read_region(self):
+        # Validate actual CLI errors as values, without substituting a process or
+        # browser response. Error envelopes must never carry successful content.
+        before = tree_state(self.repo.root)
+        head = self.repo.git('rev-parse', 'HEAD')
+        index = self.repo.git('ls-files', '--stage')
+        adapter = ReadAdapter(self.repo.root, known_conflicts=[
+            self.repo.root.parent / 'absent-contract-conflicts.json'])
+        self.addCleanup(adapter.close)
+        reads = [('graph', None, {}), ('validate', None, {}),
+                 ('status', None, {'all_entries': True}),
+                 ('node', 'D1', {}), ('status', 'D1', {}),
+                 ('node', 'R1', {'state': 'head'}),
+                 ('history', 'R1', {}),
+                 ('resolve', 'R1', {'number': str(self.large)})]
+        success_fields = {'nodes': [], 'edges': [], 'node': {}, 'content': '',
+                          'incoming': [], 'outgoing': [], 'occurrences': [],
+                          'pre_numbering_commits': [], 'revision': 1,
+                          'dependencies': [], 'addresses': [], 'node_count': 0,
+                          'edge_count': 0, 'reviewable_count': 0, 'incomplete_count': 0}
+        for operation, ident, options in reads:
+            result = adapter.read(operation, ident, **options)
+            context = dict(operation=operation, ident=ident,
+                           repository=self.repo.root.resolve(), returncode=2,
+                           state=options.get('state', 'working'),
+                           number=self.large if operation == 'resolve' else None)
+            self.assertEqual('invalid-conflict', result['error']['code'])
+            self.assertEqual(result, decode(json.dumps(result), **context))
+            changes = [*success_fields.items(), ('effect', 'write'),
+                       ('format', 'systura/2'), ('scope', operation),
+                       ('error', {'code': 'invalid-conflict', 'message': 'bad', 'detail': []})]
+            for field, value in changes:
+                with self.subTest(operation=operation, ident=ident, field=field):
+                    with self.assertRaises(IncompatibleOutput):
+                        decode(json.dumps({**result, field: value}), **context)
+            with self.subTest(operation=operation, exit_status=True):
+                with self.assertRaises(IncompatibleOutput):
+                    decode(json.dumps(result), **{**context, 'returncode': 0})
+        self.assertEqual(before, tree_state(self.repo.root))
+        self.assertEqual(head, self.repo.git('rev-parse', 'HEAD'))
+        self.assertEqual(index, self.repo.git('ls-files', '--stage'))
+
     def test_pending_new_and_staged_only_nodes(self):
         self.records["R1"]["body"] = "staged change"
         self.repo.write(self.records)
