@@ -92,6 +92,12 @@ class BrowserFailureTests(RepoFixture):
                 self.check_failed_refresh('invalid-conflict', evidence=True,
                                           retained=retained, basis_only=True)
 
+    def test_basis_catalog_failure_and_explicit_recovery(self):
+        for retained in (False, True):
+            with self.subTest(retained=retained):
+                self.check_failed_refresh('invalid-catalog', evidence=True,
+                                          retained=retained, basis_only=True)
+
     def test_basis_service_failures_and_explicit_recovery(self):
         for error_code in ('unavailable-cli', 'timeout'):
             for retained in (False, True):
@@ -130,6 +136,8 @@ class BrowserFailureTests(RepoFixture):
         held_lock = ExitStack()
         self.addCleanup(held_lock.close)
         journal = publish.journal_path(self.repo.root)
+        catalog = self.repo.root / 'systura/requirements-index.tsv'
+        catalog_text = catalog.read_text()
         page = b'''<!doctype html><iframe src="/" id="app"></iframe>
 <script type="module">
 const assert = (value, message) => { if (!value) throw Error(message); };
@@ -163,7 +171,7 @@ try {
   await control('remove');
   doc.querySelector('#refresh').click();
   await until(() => state('freshness', 'failed'));
-  const cliFailure = ['writer-busy', 'recovery-required', 'invalid-conflict'].includes('EXPECTED_ERROR');
+  const cliFailure = ['writer-busy', 'recovery-required', 'invalid-conflict', 'invalid-catalog'].includes('EXPECTED_ERROR');
   regions.forEach((id, index) => {
     const panel = state(id, 'failed');
     assert(panel, id + ' failed');
@@ -208,7 +216,7 @@ await new Promise(resolve => {
   const observation = id => doc.querySelector(`#${id}-observation`);
   const state = (id, value) => observation(id).querySelector(`[data-state="${value}"]`);
   await until(() => state('freshness', 'failed'));
-  const cliFailure = ['writer-busy', 'recovery-required', 'invalid-conflict'].includes('EXPECTED_ERROR');
+  const cliFailure = ['writer-busy', 'recovery-required', 'invalid-conflict', 'invalid-catalog'].includes('EXPECTED_ERROR');
   regions.forEach(id => {
     const panel = state(id, 'failed');
     assert(panel, id + ' initial failure');
@@ -240,7 +248,7 @@ await new Promise(resolve => {
   await control('remove');
   doc.querySelector('#list button').click();
   await until(() => state('detail-status', 'failed'));
-  const cliFailure = ['writer-busy', 'recovery-required', 'invalid-conflict'].includes('EXPECTED_ERROR');
+  const cliFailure = ['writer-busy', 'recovery-required', 'invalid-conflict', 'invalid-catalog'].includes('EXPECTED_ERROR');
   const detailRegions = ['detail-node', 'detail-status'];
   detailRegions.forEach(id => {
     const panel = state(id, 'failed');
@@ -286,7 +294,7 @@ await new Promise(resolve => {
   load();
   await until(() => state('history', 'failed'));
   const panel = state('history', 'failed');
-  const cliFailure = ['writer-busy', 'recovery-required', 'invalid-conflict'].includes('EXPECTED_ERROR');
+  const cliFailure = ['writer-busy', 'recovery-required', 'invalid-conflict', 'invalid-catalog'].includes('EXPECTED_ERROR');
   assert(panel.textContent.includes('EXPECTED_ERROR'), 'history error code');
   assert(panel.textContent.includes('Requested state: retained'), 'requested retained state');
   const disclosures = [...panel.querySelectorAll('details')];
@@ -355,7 +363,7 @@ await new Promise(resolve => {
   await control('remove');
   inspect();
   await until(() => frameState(2, 'failed'));
-  const cliFailure = ['writer-busy', 'recovery-required', 'invalid-conflict'].includes('EXPECTED_ERROR');
+  const cliFailure = ['writer-busy', 'recovery-required', 'invalid-conflict', 'invalid-catalog'].includes('EXPECTED_ERROR');
   parts.slice(0, 3).forEach((part, index) => {
     const panel = frameState(index, 'failed');
     assert(panel && panel.textContent.includes('EXPECTED_ERROR'), 'evidence error ' + index);
@@ -407,9 +415,9 @@ await new Promise(resolve => {
     'basis failure does not change agreement rows');
   const panel = frameState(3, 'failed');
   assert(panel.textContent.includes('EXPECTED_ERROR'), 'basis failure code');
-  const cliFailure = ['writer-busy', 'recovery-required', 'invalid-conflict'].includes('EXPECTED_ERROR');
+  const cliFailure = ['writer-busy', 'recovery-required', 'invalid-conflict', 'invalid-catalog'].includes('EXPECTED_ERROR');
   assert(panel.textContent.includes('Requested state: retained'), 'basis requested state');
-  assert(panel.textContent.includes(cliFailure ? 'Reported state: null' :
+  assert(panel.textContent.includes('EXPECTED_ERROR' === 'invalid-catalog' ? 'Reported state: working' : cliFailure ? 'Reported state: null' :
     'Reported state: unavailable (service failure).'), 'actual basis failure state: ' + panel.textContent);
   assert(panel.querySelectorAll('details').length === Number(retained) + Number(cliFailure),
     'only actual basis provenance');
@@ -429,7 +437,7 @@ await new Promise(resolve => {
             def do_POST(self):
                 if self.path == '/test-cli/remove':
                     if basis_only and error_code in ('writer-busy', 'recovery-required',
-                                                     'unavailable-cli', 'timeout', 'invalid-conflict', 'incompatible-output'):
+                                                     'unavailable-cli', 'timeout', 'invalid-conflict', 'invalid-catalog', 'incompatible-output'):
                         basis_failure.set()
                     elif error_code == 'writer-busy':
                         held_lock.enter_context(publish.operation_lock(adapter.root))
@@ -456,6 +464,11 @@ await new Promise(resolve => {
                             self.send_bytes(500, b'journal changed', 'text/plain')
                             return
                         journal.unlink()
+                    if error_code == 'invalid-catalog':
+                        if catalog.read_text() != 'malformed index\n':
+                            self.send_bytes(500, b'catalog changed', 'text/plain')
+                            return
+                        catalog.write_text(catalog_text)
                     if error_code == 'invalid-conflict':
                         conflict.write_text(conflict_text)
                     disconnected.clear()
@@ -478,6 +491,8 @@ await new Promise(resolve => {
                         journal.write_text('{}')
                     elif error_code == 'invalid-conflict':
                         conflict.unlink()
+                    elif error_code == 'invalid-catalog':
+                        catalog.write_text('malformed index\n')
                     else:
                         adapter.cli = failed_cli
                         if error_code == 'timeout':

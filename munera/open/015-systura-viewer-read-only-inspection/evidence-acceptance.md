@@ -104,3 +104,19 @@ control the overlapping cases. Node passed 69 tests with no failures or skips;
 `git diff --check` passed. No additional tests or production changes were needed.
 This completes the slice-8 ordering item only. Error-code coverage, targeted
 mutations, safety, accessibility, linked-worktree and offline checks remain open.
+
+## Regional failure regression — 2026-11-17
+
+Browser failures, catalog sequence, and history app passed together: 20 tests
+(234.628 seconds), without skips. Node passed 69 tests; diff check passed.
+The failure module covers initial and retained results for the six dependency
+failures and non-JSON incompatible output. Catalog sequence and history app cover
+retained catalog-state mismatch; history app also covers initial history failure.
+
+The added conditional-basis test changes the real catalog only at resolve admission.
+Status and endpoints remain successful, and agreement stays unchanged. Both initial
+and retained basis failures report requested retained/reported working state. The
+malformed index stays unchanged until fixture restoration; only explicit Inspect
+recovers. Repository bytes, index, and HEAD match the original state after restoration.
+No response is substituted. Initial catalog failures in the remaining regions still
+need reconciliation; this run does not complete the whole failure checklist item.

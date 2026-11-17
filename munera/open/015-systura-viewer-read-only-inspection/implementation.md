@@ -2925,3 +2925,17 @@
   non-JSON rejection; malformed envelope variants retain pure contract evidence.
   Design remains unchanged. No production changes, dependencies, components, CLI
   behavior, or Clojure changes were needed.
+
+
+## Slice 8 — conditional basis catalog mismatch (2026-11-17)
+
+- Reconciliation found missing catalog-error coverage at conditional resolve admission.
+  Added real Chromium/CLI initial and retained-basis cases: requested retained/reported
+  working, unchanged successful agreement inputs, stale earlier text, preserved malformed
+  index, and explicit Inspect recovery. No mocks or production changes were needed.
+- Verification: failures, catalog sequence, and history app passed 20 tests (234.628 s);
+  Node passed 69 tests; git diff --check passed. Repository/index/HEAD preservation
+  remains checked around deliberate fixture mutation and restoration.
+- Next: reconcile initial catalog failures in remaining regions before closing the
+  failure item. Design is unchanged; plan, checklist, and evidence map record this
+  limit. No dependencies, components, CLI behavior, or Clojure changes were needed.
