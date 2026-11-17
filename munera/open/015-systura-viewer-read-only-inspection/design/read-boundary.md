@@ -17,15 +17,14 @@ explicit `--root`, argument arrays, and no shell (VIEW-D7). `S` is `working` or 
 | Evidence definitions | `node --state head --content -- ID` | head |
 | Evidence status | `status --state working -- ID` | working |
 
-Do not add `find`, `current`, or `resolve --commit`. Search stays a browser filter
-over the graph observation. One `resolve --content` read supplies all occurrences.
+One `resolve --content` read supplies all occurrences.
 
 Reject every other operation, flag, or state at the service, independent of UI
 controls. Write commands (`preview-*`, `apply-*`, `init-marker`) are never allowed.
 
 ## Input validation
 
-- **ID:** the task-014 pattern. The service never interprets an ID beyond syntax.
+- **ID:** the task-014 pattern.
 - **N:** a positive decimal, no leading zero, at most 100 digits.
 - **State:** exactly `working` or `head`.
 
@@ -35,7 +34,7 @@ An invalid value returns `invalid-request` and starts no CLI process.
 
 Keep `--root` and `--port` from task 014. Add the repeatable startup option
 `--known-conflict FILE`. At startup, the service makes each relative path absolute
-against the service's current directory, not against `--root`. It passes
+against its current directory, not against `--root`. It passes
 the absolute paths, in the given order, to every CLI read as global options. The
 browser cannot supply or change these files.
 
@@ -79,8 +78,8 @@ The viewer keeps each envelope as an error:
 
 ## Execution and ordering
 
-The service keeps one serialized runner, so viewer reads never contend for the
-CLI lock. External CLI use can still cause `writer-busy`.
+The service runs one read at a time ([ownership](../design.md#ownership-and-invariants)).
+External CLI use can still cause `writer-busy`.
 
 A read starts when the browser sends it. The browser sends the reads of all
 changes from one queue, one at a time, each after the previous one returns, failed
@@ -112,15 +111,16 @@ discarded. A failed read affects only its region. The regions and their reads ar
 
 | Change | Reads, in this order | Other effects |
 |---|---|---|
+| Open or reload the viewer page | graph; validate; status --all, in the default [state](exploration-and-findings/state-filters-and-overview.md#state-selection) | No proposition is selected and no evidence is open. |
 | Refresh control | graph; detail node, then detail status, when a proposition is selected; evidence reads 1–4, when evidence is open; validate; status --all | History list and historical text become stale, also when their reads have not returned. They are not read again. |
 | State change | graph; detail node, then detail status, when a proposition is selected; validate; status --all | Evidence and history regions are not read again or marked stale. |
-| Select a proposition | detail node, then detail status | The earlier proposition's history list and historical text are removed. |
+| Select a proposition (any control, for example list, relationship, evidence endpoint, or Back) | detail node, then detail status | The earlier proposition's history list and historical text are removed. |
 | Load history | history list | — |
 | Select a historical revision | historical text | — |
 | Inspect evidence | evidence reads 1–4 | — |
 | Close evidence | — | The evidence regions and their results are removed. |
 
-Evidence read 4 runs only as stated in [link evidence](link-evidence.md).
+Read 4 runs only as stated in [link evidence](link-evidence.md).
 
 ## Refresh rules
 

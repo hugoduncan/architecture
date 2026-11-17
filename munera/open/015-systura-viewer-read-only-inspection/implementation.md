@@ -916,3 +916,24 @@
   ID clause "The service never interprets an ID beyond syntax."
 - If a test must show the open order, add it to item 8
   (`design/acceptance/failures-safety-and-handoff.md`, which has room).
+
+## Fourteenth-round design step resolution
+
+- 2026-11-17 the fourteenth-round step resolved; it was not a `SCOPE_QUESTION:`.
+  - Choice made (no scope change): new read-boundary row "Open or reload the viewer
+    page": graph; validate; status --all, in the default state, no selection, no
+    evidence. "Select a proposition" now covers any selecting control (list,
+    relationship, evidence endpoint, Back; findings source/target controls too).
+    Item 8 asserts the open order.
+  - Implementation consequence: replaces task-014 open behavior (module-level
+    `refresh()` reads only `graph`). Open must not call the Refresh path as is,
+    because Refresh also marks history stale; give open its own queue entry list.
+    On open, the findings parts are waiting parts (no block, “Waiting for earlier
+    reads.”) until their reads start. Detail keeps the task-014 “Select a
+    proposition.” text with no block. Task-014 Back is disabled when its history is
+    empty, so Back always selects a proposition.
+  - Trims in read-boundary (facts kept elsewhere): the `find`/`current`/`--commit`
+    exclusion (task decision 2; the allowlist rejects them), "Search stays a
+    browser filter" (task-014 rule; facet filters), "never interprets an ID beyond
+    syntax", and the serialized-runner sentence (now a link to design.md ownership).
+    Ramora measure: read-boundary 998. Any addition needs a trim or a split.

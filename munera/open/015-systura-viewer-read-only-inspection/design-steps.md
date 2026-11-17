@@ -444,7 +444,7 @@
   rule's wording ("the latest change that loads the part") in the waiting-part
   definition. Word-neutral: representation-selection is at 996 ramora words.
   Check item 7 (`design/acceptance/evidence-and-presentation.md`) still agrees.
-- [ ] Define the reads of the initial open in the change table.
+- [x] Define the reads of the initial open in the change table.
   Read-boundary "Reads for each change" lists every change that sends reads, and
   "Execution and ordering" queues reads only by that table. The table has no row
   for opening (or reloading) the viewer page. So the reads, their order, and the
