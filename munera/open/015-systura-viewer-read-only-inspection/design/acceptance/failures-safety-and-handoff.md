@@ -1,0 +1,33 @@
+# Acceptance: Failures, safety, and handoff
+
+Part of the [acceptance criteria](../acceptance.md). The evidence rules there apply
+to each item.
+
+8. **Failures and ordering.** Each region keeps its last good result only with a
+   stale label after a failed read. Late responses do not replace newer state. New
+   reads show CLI errors, including `writer-busy`, `recovery-required`, `timeout`,
+   `invalid-conflict`, and `incompatible-output`. A missing known-conflict file
+   does not stop startup; reads show `invalid-conflict`. A relative known-conflict
+   path resolves against the service's current directory.
+9. **Safety.** New parameters reject injection and invalid values before a CLI
+   starts. Hostile historical text stays inert. New routes follow the task-014 HTTP
+   policy. Large revisions, pins, and history numbers display exactly.
+10. **Basic accessibility.** New controls work by keyboard with visible focus and
+    labels. States show as text. A narrow layout reaches all information and
+    controls, including evidence.
+11. **Preservation and offline operation.** Model files, Git index, and HEAD stay
+    unchanged, except for the documented lock file. The bounded offline criterion of
+    task 014 passes for the new reads.
+12. **Handoff.** Existing CLI and viewer tests pass. The README documents new reads,
+    limits, prototype maturity, and evidence with tested versions. Project decisions
+    are reconciled and recorded in Systura under their handoff rules. Update these
+    derived descriptions of the task-014 read subset to match the implemented read
+    boundary and the recorded decisions:
+    - `ramora/systura-viewer.md`;
+    - the status text in `systura/systura-viewer/INDEX.md`;
+    - the “Implemented read boundary” section of
+      `systura/systura-viewer/INDEX/integration-boundary.md`;
+    - the “Remaining decisions and integration work” section of the same file,
+      without comparison layout and occurrence selection once their decisions are
+      recorded;
+    - `mementum/state.md`.

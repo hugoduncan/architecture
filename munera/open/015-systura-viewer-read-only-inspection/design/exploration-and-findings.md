@@ -87,8 +87,9 @@ target revision. It is not approval. Statuses are direct; nothing is propagated.
 
 **Failed stream read.** Show “Structural findings unavailable” or “Freshness
 unavailable” with the CLI error, including any attributed edge, and its
-diagnostics. These diagnostics are not findings. Show no counts or partial list.
-Freshness fails, for example, on `revision-unavailable` or `known-conflict`. A
+diagnostics. These diagnostics are not findings. Counts and entries follow the
+[failure retention rule](read-boundary.md#refresh-rules). Freshness fails, for
+example, on `revision-unavailable` or `known-conflict`. A
 structural error fails `validate` and every other read (see
 [catalog errors](read-boundary.md#catalog-errors)).
 

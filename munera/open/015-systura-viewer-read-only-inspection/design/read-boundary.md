@@ -38,10 +38,9 @@ An invalid value returns `invalid-request` and starts no CLI process.
 
 Keep `--root` and `--port` from task 014. Add the repeatable startup option
 `--known-conflict FILE`. At startup, the service makes each relative path absolute
-against the service's current directory, not against `--root`. This is the same
-base that the service uses for a relative `--root` and that the CLI uses for these
-paths. The service passes the absolute paths, in the given order, to every CLI read
-as global options. The browser cannot supply or change these files.
+against the service's current directory, not against `--root`. A relative
+`--root` and the CLI's path resolution use this base too. The service passes
+the absolute paths, in the given order, to every CLI read as global options. The browser cannot supply or change these files.
 
 The service does not open, read, or validate the files, and it does not check that
 they exist. A missing, unreadable, or invalid file does not stop startup. Each CLI
@@ -82,8 +81,7 @@ The viewer keeps each envelope as an error (task-014 failure rule):
 - Each region that issues a read shows its own failed read with the CLI error and
   its diagnostics. This includes the history and evidence regions, although their
   states are fixed.
-- A region keeps an earlier good result only with a stale label and the failure.
-- No region shows an empty model, empty lists, or zero counts in place of the error.
+- Each region applies the [failure retention rule](#refresh-rules).
 - The viewer does not combine the failures into one status or verdict.
 
 ## Execution and ordering
@@ -121,13 +119,19 @@ is discarded. A failed read affects only its region. The regions and their reads
 | Select a historical revision | historical text | — |
 | Inspect evidence | evidence reads 1–4 | — |
 
-The user's current focus therefore loads first. Evidence read 4 runs only as stated
-in [link evidence](link-evidence.md).
+The user's focus loads first. Evidence read 4 runs only as stated in
+[link evidence](link-evidence.md).
 
 ## Refresh rules
 
 - A full refresh is the Refresh control. A state change is not a full refresh.
 - The user reloads a stale history list explicitly.
-- A region keeps its last good result after a failure only with a stale label and
-  the failure. It never shows a failed read as an empty result.
+- Failure retention (all regions): a failed read supplies no data, counts, or
+  entries of its own. The region keeps its last good result, if any, only with a
+  stale label beside the failure. Without one, it shows only the failure, never an
+  empty result or zero counts. A result for an earlier selection or edge key is
+  not kept.
+- Controls in stale content stay available, for example relationship, history
+  Load, and “Inspect evidence” controls. Each starts a new read by ID or edge key.
+  That read shows its own result.
 - No automatic watching or retry.

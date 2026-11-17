@@ -149,7 +149,7 @@
   it limits "committed" to the endpoint and definition displays. Also state that
   the edge facts show working-state values from the status read. Keep acceptance
   item 7 aligned.
-- [ ] Record the catalog-error consequence in the project decisions for handoff.
+- [x] Record the catalog-error consequence in the project decisions for handoff.
   Read-boundary "Catalog errors" now states that one working-tree structural error
   (for example an uncommitted malformed pin) fails every read in every state, so
   all regions fail, the `head` selection included. The Systura handoff record does
@@ -165,7 +165,7 @@
   to the case without catalog errors. Do not change the CLI or scope.
   `project-decisions.md` is at 997 counted words: trim an equal amount, or split it
   by the ramora rule.
-- [ ] Define how acceptance item 4 makes history and evidence show a catalog error.
+- [x] Define how acceptance item 4 makes history and evidence show a catalog error.
   Item 4 says that with an uncommitted malformed pin, "in both selected states",
   other regions, "history and evidence included, show their failed reads". The
   refresh rules do not say how these regions get a read in that case. With every
@@ -180,7 +180,7 @@
   control and the "Inspect evidence" controls stay available while the detail node
   read has failed and shows only stale content. Say what "in both selected states"
   checks for the history and evidence regions, which a state change does not read.
-- [ ] Reconcile "Show no counts or partial list" with stale retention of findings.
+- [x] Reconcile "Show no counts or partial list" with stale retention of findings.
   `exploration-and-findings.md` ("Failed stream read") says that a failed `validate`
   or `status --all` read shows "no counts or partial list", and acceptance item 4
   says the structural region shows "no counts". But read-boundary ("Catalog errors"

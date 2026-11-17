@@ -240,3 +240,20 @@
   equal amount for each addition. Candidate trims: the decision 8 "stay available"
   sentence (rewrite, do not extend), and acceptance item 4 text that restates
   read-boundary.
+
+## Fourth-round design step resolution
+
+- 2026-11-17 all 3 fourth-round steps resolved; none was a `SCOPE_QUESTION:`.
+  - Choices made (no scope change): the one failure retention rule is in
+    read-boundary "Refresh rules"; other files refer to it. A result for an earlier
+    selection (proposition or historical revision) or edge key is not kept stale.
+    A basis read that does not run (read 1 failed or gave no single pinned entry)
+    keeps earlier basis content stale. Controls in stale content stay available;
+    each starts its own read.
+  - Files split by the ramora rule: `project-decisions.md` is now an index with one
+    file per decision in `project-decisions/` (numbers 1–8 unchanged; handoff text
+    stays in the index). `design/acceptance.md` is now an index; items 1–12 keep
+    their numbers in `design/acceptance/*.md` (item 4 is in
+    `exploration-and-findings.md` there, not the design file of that name).
+  - Ramora measure after edits: read-boundary 1000 (at the limit; any addition
+    needs a trim or a split), exploration-and-findings 997, link-evidence 991.

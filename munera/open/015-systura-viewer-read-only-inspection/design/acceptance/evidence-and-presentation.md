@@ -1,0 +1,37 @@
+# Acceptance: Evidence and presentation
+
+Part of the [acceptance criteria](../acceptance.md). The evidence rules there apply
+to each item.
+
+6. **Link evidence.** A stale Depends on edge and a stale Addresses edge show their
+   different review questions. A target with several same-revision exact states
+   needs an explicit occurrence choice and shows commit provenance. Basis and current
+   panes stay distinguishable at all widths. A pending endpoint shows as pending. A
+   startup known-conflict file produces a displayed `known-conflict` error. A
+   new target revision committed after read 1 and before read 3 shows “Evidence
+   disagrees”, with each value. A commit between the same reads that changes no
+   compared value, for example to an unrelated proposition, shows “Evidence reads
+   agree on revisions and pin.” The test places the commit with the task-014
+   entry barrier (`tests/systura_viewer_barriers.py`): `ReadAdapter.cli` is a
+   test-owned script that pauses each read before the real CLI. The test
+   identifies read 3 by its CLI arguments, commits while read 3 waits, then
+   releases it. The test adds no service route or option. A
+   pending source with a changed pin shows the pin row as disagreeing. A failed
+   evidence status read shows “Evidence incomplete” and starts no basis read. An
+   adverse note in source text stays visible beside a fresh edge. No confirmation
+   control or write route exists.
+7. **Semantic presentation.** With no repository change between reads, one
+   proposition shows the same ID, revision, lifecycle, and pending state in its
+   overview, list-item, and detail representations in each selected state. A
+   committed, non-pending proposition shows the same values in its review
+   representation, where each revision, lifecycle, and pending value shows its read
+   and state. After an uncommitted retirement of an
+   endpoint, the evidence endpoint shows the committed lifecycle from the head
+   read. The edge facts show the working lifecycle from the status read and label
+   each revision as working or committed. With working state selected, a
+   proposition with a pending revision change shows its working revision in the
+   detail region and its committed revision in the evidence region, each with its
+   state. Normal evidence and history
+   display shows no fallback. A nested override does not change sibling regions. A
+   priority change does not change any meaning field. An unsupported intent shows
+   the fallback and a diagnostic.
