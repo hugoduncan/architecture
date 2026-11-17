@@ -97,6 +97,12 @@
   filter across refresh).
 - 2026-11-17 sixth inconsistency review added 1 new design step (selected-state
   rule vs fixed-state `detail`/`list-item` representations).
+- 2026-11-17 seventh architecture review (after the sixth-round steps were
+  resolved): no architectural review feedback.
+  - The `retained` state label is CLI-reported: successful `history` and `resolve`
+    envelopes carry `state: retained` (checked 2026-11-17), so the read-state rule
+    shows the reported state (VIEW-R4). Category filters as browser state fit the
+    ownership split. The exploration-and-findings split left no links to old anchors.
 
 ## Guidance for addressing the design steps
 
