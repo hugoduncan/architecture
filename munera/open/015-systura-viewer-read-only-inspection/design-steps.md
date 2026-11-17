@@ -510,7 +510,7 @@
   whether "the control that opened it" means the latest Inspect. Add the case to
   item 10 if a test must show it. Task-014 sets focus only for Clear search
   (`viewer/app.mjs`).
-- [ ] Move the dated "Planning review — 2026-11-17" section out of plan.md.
+- [x] Move the dated "Planning review — 2026-11-17" section out of plan.md.
   plan.md says: "Record dated evidence and unexpected CLI limits in
   implementation.md". Under the Munera split, plan.md holds approach, decisions,
   and risks, and implementation.md holds discoveries. All 17 earlier review rounds

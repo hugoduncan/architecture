@@ -1166,3 +1166,13 @@
 - Rule source for the split: the Munera `task_dir`/`temporal_split` rules in the
   project prompt (AGENTS.md context). Plan.md changes only when the approach
   changes.
+
+## First plan-review design step resolution
+
+- 2026-11-17 the step resolved; it was not a `SCOPE_QUESTION:`. Removed only the
+  "Planning review — 2026-11-17" section from plan.md. The approach, slices, risks,
+  and the closing "Risks and limits" paragraph did not change; steps.md did not
+  change. No second link-check line was added (the first plan inconsistency review
+  entry records it). No file linked to the removed section.
+  - Rule for later passes: plan.md holds only approach, decisions, and risks.
+    Write review outcomes and dated evidence here, under "Plan reviews".

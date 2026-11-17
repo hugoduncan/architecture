@@ -120,12 +120,3 @@ No unresolved design ambiguity blocks execution. Full viewer conformance, write
 binding, whole-model spatial layout, and browser-wide network silence remain outside
 this task. Existing integration text describes task 014 and is updated only after
 implementation evidence exists.
-
-## Planning review — 2026-11-17
-
-Reviewed the plan for ambiguity with steps.md as read-only context. Checked design
-consistency against its linked files, task decisions, task-014 behavior, viewer
-requirements/decisions, and the public CLI contract. No blocking ambiguity or
-inconsistency found. All 30 checked documents have existing local link targets;
-all design follow-ups are checked. Implementation and runtime verification remain
-future work, not evidence supplied by this planning pass.
