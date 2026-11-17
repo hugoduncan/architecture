@@ -2291,3 +2291,16 @@
 - Next: overlapping Inspect and between-read agreement changes remain open. Existing
   production behavior meets this attribution check. Design and plan remain unchanged;
   no mocks, dependencies, components, CLI behavior, or Clojure changes were needed.
+
+
+## Slice 7 — findings evidence and filtered Close focus (2026-11-17)
+
+- Added real app/Chromium coverage for Inspect from freshness findings without
+  detail selection. Close finds the re-rendered control; when a category hides
+  that control, Close focuses the findings region. Filtering keeps evidence intact.
+- Verification: findings-evidence passed 1 test; evidence-app and pending-app
+  passed 2 tests; Node passed 69 tests; git diff --check passed. Exact read order
+  proves filters and Close add no reads. Repository/index/HEAD remain unchanged.
+- Next: overlapping Inspect and between-read agreement changes remain open.
+  Existing production behavior meets these focus checks. Design and plan remain
+  unchanged; no mocks, dependencies, components, CLI, or Clojure changes.
