@@ -96,6 +96,22 @@ try {
     keptBasis.textContent.includes('Retained result state: retained'), 'unpinned basis stays stale');
   assert(keptBasis.querySelector('[data-role="retained-basis"] pre').textContent === originalBasis,
     'unpinned status preserves exact basis');
+  // Full Refresh must keep the same no-read basis state, not only Inspect.
+  byId('refresh').click();
+  assert(keptBasis.querySelector('[data-state="stale"]'), 'Refresh immediately stales kept basis');
+  await wait(() => ready('freshness'));
+  assert(ready('evidence-status') && ready('evidence-source') &&
+    byId('evidence-comparison').querySelector('[data-role="current-pane"] [data-state="ready"]'),
+    'Refresh completes new evidence observations before findings');
+  assert(byId('evidence-agreement').textContent.includes('Evidence disagrees'),
+    'Refresh preserves working versus committed pin disagreement');
+  assert(byId('evidence-basis-message').textContent ===
+    'Basis not read again: the status entry has no pin.', 'Refresh explains skipped basis');
+  assert(keptBasis.querySelector('[data-state="stale"]') &&
+    keptBasis.textContent.includes('Retained result state: retained'),
+    'Refresh keeps retained provenance stale without a new basis read');
+  assert(keptBasis.querySelector('[data-role="retained-basis"] pre').textContent === originalBasis,
+    'Refresh preserves exact earlier basis text');
   await fetch('/test-repin-same-edge', {method: 'POST'});
   inspect().click();
   await wait(() => keptBasis.querySelector('[data-state="ready"]'));
@@ -291,7 +307,10 @@ await fetch('/test-result', {method: 'POST', body: outcome});
         self.assertEqual([
             '/api/graph?state=working', '/api/validate?state=working', '/api/status?all=true&state=working',
             '/api/node?id=B&state=working', '/api/status?id=B&state=working', *evidence,
-            *evidence[:3], *evidence, *evidence[:3], *evidence,
+            *evidence[:3], *evidence, *evidence[:3],
+            '/api/graph?state=working', '/api/node?id=B&state=working',
+            '/api/status?id=B&state=working', *evidence[:3],
+            '/api/validate?state=working', '/api/status?all=true&state=working', *evidence,
             '/api/graph?state=head', '/api/node?id=B&state=head', '/api/status?id=B&state=head',
             '/api/validate?state=head', '/api/status?all=true&state=head',
             '/api/node?id=A&state=head', '/api/status?id=A&state=head', *evidence,

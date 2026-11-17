@@ -2638,3 +2638,17 @@
 - Next: combined acceptance-6–7 completion and integrated acceptance remain open.
   Design and plan remain unchanged; this supplies their required startup-conflict
   evidence. No dependencies, components, CLI behavior, or Clojure changes.
+
+
+## Slice 7 — full Refresh with removed pin (2026-11-17)
+
+- Extended real Chromium/CLI app coverage from same-key Inspect to full Refresh
+  after working pin removal. Earlier basis text and retained provenance stay stale;
+  the no-pin reason remains, new endpoint reads complete, and agreement disagrees.
+  Exact request order proves resolve is skipped. Repository/index/HEAD stay unchanged
+  around the deliberate fixture changes. No mocks or production changes.
+- Verification: evidence-app passed 1 test (11.277 s); evidence-agreement passed
+  3 tests (10.744 s); Node passed 69 tests; git diff --check passed.
+- Next: combined acceptance-6–7 reconciliation and integrated acceptance remain
+  open. Design and plan remain unchanged; this verifies their explicit Refresh
+  case. No dependencies, components, CLI behavior, or Clojure changes were needed.
