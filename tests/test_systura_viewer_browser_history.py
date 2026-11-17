@@ -119,6 +119,53 @@ try {
     assert(JSON.stringify([...pane.querySelectorAll('li')].map(item => item.textContent))
       === JSON.stringify(resolved.occurrences[index].commits), 'resolved full commits');
   }
+  // Semantic inputs wrap real retained values; no read response is replaced.
+  const observationMarkup = observation.innerHTML;
+  for (const kind of ['history', 'historical text']) {
+    const values = kind === 'history' ? input.items : texts;
+    const render = items => kind === 'history'
+      ? renderHistory(part, {...input, items}, value => { revision = value; })
+      : renderHistoricalText(part, items);
+    render(values);
+    const original = [...part.querySelectorAll('article')];
+    const meaning = original[0].textContent;
+    const sibling = original[1].outerHTML;
+    const defaultIntent = kind === 'history' ? 'list-item' : 'detail';
+    for (const intent of ['list-item', 'detail']) {
+      render(values.map((item, index) => index === 0 ? {...item, intent} : item));
+      const row = part.querySelector('article');
+      assert(row.dataset.intent === intent && row.textContent === meaning
+        && !row.hasAttribute('data-fallback'), kind + ' supported intent preserves meaning');
+      assert(part.querySelectorAll('article')[1].outerHTML === sibling,
+        kind + ' override leaves sibling unchanged');
+    }
+    render(values.map((item, index) => index === 0 ? {...item, stale: true} : item));
+    assert(part.querySelector('article').dataset.priority === 'medium'
+      && part.querySelector('article').textContent === meaning,
+      kind + ' priority does not change meaning');
+    render(values.map((item, index) => index === 0 ? {...item, intent: 'review'} : item));
+    const fallback = part.querySelector('article');
+    const diagnostic = 'Unsupported representation: review for occurrence; list item shown.';
+    assert(fallback.dataset.fallback === 'true' && fallback.dataset.intent === 'list-item'
+      && fallback.textContent === diagnostic + meaning,
+      kind + ' visible fallback preserves complete occurrence');
+    assert(part.querySelectorAll('article')[1].outerHTML === sibling
+      && observation.innerHTML === observationMarkup,
+      kind + ' fallback leaves sibling and owning provenance unchanged');
+    assert(!part.querySelector('[data-state]') && !part.textContent.includes('Read state:'),
+      kind + ' occurrences do not invent observation labels');
+    if (kind === 'history') {
+      revision = null;
+      fallback.querySelector('button').click();
+      assert(revision === '9007199254740993', 'fallback retains exact revision navigation');
+    }
+    render(values);
+    assert(!part.querySelector('[data-fallback]')
+      && part.querySelector('article').dataset.intent === defaultIntent
+      && part.querySelector('article').dataset.priority === 'low'
+      && part.querySelector('article').textContent === meaning,
+      kind + ' normal rerender restores defaults');
+  }
   // Direct renderer input, not a substituted CLI response: the current CLI
   // returns exact_available=true for every successful retained occurrence.
   const unavailable = {

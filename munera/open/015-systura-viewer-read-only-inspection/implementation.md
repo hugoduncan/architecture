@@ -2485,3 +2485,19 @@
   remain open. This slice does not complete all acceptance-7 representations.
   Design and plan remain unchanged; existing production behavior meets these
   checks. No dependencies, components, CLI, or Clojure changes were needed.
+
+
+## Slice 7 — history occurrence semantic overrides (2026-11-17)
+
+- Extended real Chromium/CLI renderer coverage for history-list and historical-text
+  occurrences: both supported intents, unchanged complete text, exact revision
+  navigation, independent priority, visible local fallback, and clean normal rerender.
+  Sibling occurrences and owning retained provenance stay unchanged. Direct semantic
+  inputs wrap real read values; no response is replaced.
+- Verification: browser-history passed 1 test (1.450 s); browser-history-app and
+  evidence-attribution passed 2 tests (8.057 s); Node passed 69 tests; diff check
+  passed. Repository/index/HEAD preservation remains checked without mocks.
+- Next: basis-occurrence and finding semantic overrides, and remaining integrated
+  acceptance checks stay open. Design and plan remain unchanged; existing production
+  behavior meets these checks. No dependencies, components, CLI behavior, or Clojure
+  changes were needed.
