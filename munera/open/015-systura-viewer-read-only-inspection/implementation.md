@@ -1176,3 +1176,16 @@
   entry records it). No file linked to the removed section.
   - Rule for later passes: plan.md holds only approach, decisions, and risks.
     Write review outcomes and dated evidence here, under "Plan reviews".
+
+- 2026-11-17 second plan ambiguity review: no ambiguity review feedback.
+  - Checked plan.md and steps.md (after the planning-log removal in `ce7c53d`)
+    against the read, region, and change tables, link-evidence reads and
+    agreement, findings, relationships and detail, "Read-state label", acceptance
+    items 1–12, project-decisions.md handoff, and task-014 code/tests.
+  - Not filed: slice 4 "one-step navigation" is the task-014 single-step
+    traversal of the relationship lists (item 3); the neighborhood diagram stays
+    non-interactive.
+  - Facts: the plan's two suite commands match `viewer/README.md` and cover every
+    `tests/test_systura*.py` CLI and viewer module. Task-014 `/api/graph` accepts
+    no query fields and `/api/node` only `id`, so slice 2 widens these route
+    checks for an optional `state` (absent means working).
