@@ -214,6 +214,25 @@ try {
   assert.deepEqual(await evaluate(`['graph', 'detail-node', 'detail-status', 'structural', 'freshness'].map(region => document.querySelector('#' + region + '-observation').textContent)`), observationsBeforeFilters);
   console.log('PASS: keyboard clear all filters preserves read observations');
 
+  // Summary buttons apply the same facets without reading the model again.
+  const summaryTree = await send('Accessibility.getFullAXTree');
+  for (const [index, facet, value] of [
+    [1, 'entity', 'ex'], [2, 'type', 'requirements'], [3, 'lifecycle', 'active'],
+  ]) {
+    const label = `${value}: 2`;
+    assert.equal(summaryTree.nodes.some(node => !node.ignored &&
+      node.role?.value === 'button' && node.name?.value === label), true,
+    `Missing named summary control: ${label}`);
+    await focus(`#model-summary fieldset:nth-of-type(${index}) button`);
+    await enter();
+    assert.equal(await evaluate(`document.querySelector('#filter-${facet}').value`), value);
+    assert.equal(await evaluate(`document.querySelector('#list [role="status"]').textContent.includes('Showing 2 of 2')`), true);
+  }
+  assert.deepEqual(await evaluate(`['graph', 'detail-node', 'detail-status', 'structural', 'freshness'].map(region => document.querySelector('#' + region + '-observation').textContent)`), observationsBeforeFilters);
+  await focus('#clear-filters');
+  await enter();
+  console.log('PASS: keyboard model summary facets and accessible names');
+
   const statuses = exposed.filter(node => node.role?.value === 'status');
   assert.ok(statuses.length >= 2, 'Selection and list status must be exposed');
   const byNodeId = new Map(nodes.map(node => [node.nodeId, node]));

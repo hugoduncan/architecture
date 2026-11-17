@@ -47,6 +47,7 @@ class BrowserKeyboardTests(RepoFixture):
                     if occurrences:
                         self.assertIn('PASS: keyboard occurrence choice', result.stdout)
                     else:
+                        self.assertIn('PASS: keyboard model summary facets and accessible names', result.stdout)
                         self.assertIn('PASS: native selector keyboard activation', result.stdout)
                         self.assertIn('PASS: keyboard history and evidence', result.stdout)
                         self.assertIn('PASS: keyboard evidence source navigation', result.stdout)

@@ -3318,3 +3318,16 @@
   is unchanged; no production changes, dependencies, components, CLI behavior, or
   Clojure changes were needed. The new scenario covers successful exact occurrences;
   unavailable-content evidence retains its existing renderer-only limit.
+
+
+## Slice 8 — keyboard model-summary controls (2026-11-17)
+
+- Reconciliation found an activation gap for model-summary buttons. Added real
+  Chromium keyboard checks for all three facet groups: accessible names, visible
+  focus, selected facet values, unchanged totals/observations, and keyboard reset.
+- Verification: keyboard and observations passed 3 tests (19.344 s); Node passed
+  69 tests without skips; git diff --check passed. Repository/index/HEAD checks
+  remain in place. No mocks or production changes were needed.
+- Next: final acceptance-10 reconciliation and Systura handoff remain open. Design
+  is unchanged; plan and steps record the added evidence. No dependencies,
+  components, CLI behavior, or Clojure changes were needed.

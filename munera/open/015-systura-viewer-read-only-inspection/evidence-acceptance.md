@@ -193,3 +193,14 @@ and Back traversal. The target-detail Close check remains in place. Keyboard and
 observations passed 2 tests (16.451 s); Node passed 69 tests without skips. This
 closes the source-button activation gap, not all of acceptance 10. Occurrence-choice
 keyboard coverage still needs reconciliation.
+
+
+## Model-summary keyboard controls — 2026-11-17
+
+Reconciliation found no keyboard activation check for model-summary buttons.
+The real Chromium test now checks names in the accessibility tree, visible focus,
+and activation for entity, type, and lifecycle counts. Each applies its facet;
+list totals and all five model observations stay unchanged. Keyboard reset follows.
+Keyboard (including retained occurrence choice) and observations passed 3 tests
+(19.344 s); Node passed 69 tests without skips. Repository/index/HEAD preservation
+remains checked. Final acceptance-10 reconciliation and Systura handoff remain open.
