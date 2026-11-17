@@ -3462,3 +3462,8 @@
 
 - Addressed 1 review step: list pending states and explicit No committed reference detail label. Raw CLI inputs are unchanged.
 - Verification: facet and renderer checks passed 2 tests; diff check passed.
+
+## Review follow-up 3 — 2026-11-17
+
+- Addressed 1 review step: detail status entries use Finding semantics; read observations and agreement displays use the existing priority function. Meaning and read provenance stay separate.
+- Verification: renderer and keyboard passed 4 tests; Node passed 69 tests; diff check passed. DOM checks cover disagreement/failed high priority and unassessed/stale medium priority.

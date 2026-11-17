@@ -231,7 +231,7 @@ dated evidence in implementation.md, and a commit. All nine implementation slice
   current facet test explicitly accepts the raw string `null` and does not catch
   this omission.
 
-- [ ] Connect the priority rules to actual detail freshness, agreement, and read
+- [x] Connect the priority rules to actual detail freshness, agreement, and read
   displays, not only to the pure priority function. `renderDetailFreshness` applies
   relationship semantics to the node edge and appends status fields without a
   Finding representation. A real between-read pin disagreement therefore has

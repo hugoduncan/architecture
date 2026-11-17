@@ -2,7 +2,7 @@
 <div id="list"></div><div id="detail"></div><pre id="result">NOT RUN</pre>
 <script type="module">
 import { listItems, detail } from '../presentation.mjs';
-import { renderList, renderDetail } from '../render.mjs';
+import { renderList, renderDetail, renderDetailFreshness, renderRegionObservation, renderEvidenceAgreement } from '../render.mjs';
 const assert = (value, message) => { if (!value) throw Error(message); };
 try {
   const hostile = '<img src="https://example.invalid/attack" onerror="alert(1)">';
@@ -45,6 +45,27 @@ try {
   assert(!list.querySelector('button'), 'old controls removed');
   renderList(list, listItems({nodes: []}), select);
   assert(list.textContent.includes('Empty model.'), 'empty model');
+  const statusEdge = {source: 'R1', target: 'R2', kind: 'depends-on',
+    pin: '1', reviewable: true, direction: 'outgoing'};
+  for (const [status, pin, expected] of [['fresh', '2', 'high'], ['unassessed', '1', 'medium']]) {
+    renderDetailFreshness(target, {outgoing: [statusEdge], incoming: []},
+      {dependencies: [{...statusEdge, status, pin, reason: 'literal reason'}], addresses: []}, select);
+    const finding = target.querySelector('[data-role="finding"]');
+    assert(finding.dataset.priority === expected, 'detail finding priority');
+    assert(finding.textContent.includes(status) && finding.textContent.includes('literal reason'), 'finding meaning');
+    if (pin === '2') assert(finding.textContent.includes('Reads disagree; refresh.'), 'pin disagreement');
+  }
+  for (const failed of [false, true]) {
+    renderRegionObservation(target, {hasBlock: true, frame: failed ? 'failed' : 'stale',
+      failure: failed ? {code: 'read-error', message: 'Read failed'} : null,
+      content: {stale: true, label: 'Retained result is stale.', observation: {state: 'working'}}});
+    assert(target.querySelector('[data-role="observation"]').dataset.priority === (failed ? 'high' : 'medium'), 'read priority');
+    assert(target.textContent.includes('Retained result is stale.'), 'retained label');
+  }
+  renderEvidenceAgreement(target, {result: 'Evidence disagrees', note: 'Not approval',
+    rows: [{value: 'Pin', outcome: 'disagree', read: 'source', statusValue: '1', nodeValue: '2'}]}, {});
+  assert(target.dataset.priority === 'high', 'agreement priority');
+  assert(target.textContent.includes('Evidence disagrees') && target.textContent.includes('Not approval'), 'agreement meaning');
   document.querySelector('#result').textContent = 'PASS: renderer';
 } catch (error) {
   document.querySelector('#result').textContent = 'FAIL: ' + error.message;

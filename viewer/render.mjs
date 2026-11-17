@@ -166,6 +166,7 @@ export function renderRegionObservation(container, display) {
   const block = element(document, 'section');
   block.dataset.role = 'observation';
   block.dataset.state = display.frame;
+  block.dataset.priority = priority({failed: Boolean(display.failure), stale: Boolean(display.content?.stale)});
   block.setAttribute('aria-label', 'Read observation');
   if (display.message) block.append(element(document, 'p', display.message));
   if (display.request) {
@@ -344,9 +345,12 @@ export function renderDetailFreshness(container, input, status, select, {failed 
     if (freshness.source) row.append(button(document,
       `Open source ${freshness.source}`, freshness.source, select));
     for (const {entry, nodePin, disagreement, message} of freshness.entries) {
-      row.append(fields(document, entry));
-      if (disagreement) row.append(fields(document, {'Node read pin': nodePin,
+      const finding = element(document, 'section');
+      semanticEntity(finding, 'finding', regionIntents.findings, {...entry, disagreement});
+      finding.append(fields(document, entry));
+      if (disagreement) finding.append(fields(document, {'Node read pin': nodePin,
         'Status read pin': entry.pin}), element(document, 'p', message));
+      row.append(finding);
     }
     container.append(row);
   }
@@ -442,11 +446,13 @@ export function renderBasis(container, result, selection, choose, semantics = []
 export function renderEvidenceAgreement(container, input, observations) {
   const document = container.ownerDocument;
   container.replaceChildren();
+  container.dataset.priority = priority({disagreement: input?.rows.some(row => row.outcome === 'disagree')});
   if (!input) return;
   container.append(element(document, 'h3', input.result), element(document, 'p', input.note));
   if (input.reason) container.append(element(document, 'p', input.reason));
   for (const row of input.rows) {
     const section = element(document, 'section');
+    section.dataset.priority = priority({disagreement: row.outcome === 'disagree'});
     section.append(element(document, 'h4', row.value), element(document, 'p', row.outcome));
     for (const [read, value] of [['status', row.statusValue], [row.read, row.nodeValue]]) {
       const part = element(document, 'section');
