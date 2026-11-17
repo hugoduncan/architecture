@@ -105,6 +105,15 @@ class BrowserFailureTests(RepoFixture):
                     self.check_failed_refresh(error_code, evidence=True,
                                               retained=retained, basis_only=True)
 
+    def test_catalog_failures_and_explicit_recovery(self):
+        cases = [{}, {'initial': True}, {'initial_detail': True}]
+        for region in ('history', 'historical_text', 'evidence'):
+            for retained in (False, True):
+                cases.append({region: True, 'retained': retained})
+        for options in cases:
+            with self.subTest(options=options):
+                self.check_failed_refresh('invalid-catalog', **options)
+
     def test_incompatible_output_and_explicit_recovery(self):
         cases = [({}, 'retained model'), ({'initial': True}, 'initial model'),
                  ({'initial_detail': True}, 'initial detail')]
@@ -433,6 +442,22 @@ await new Promise(resolve => {
             page = page.replace(b"assert(frameState(2, 'failed'), 'restoration alone does not retry');",
                                 b"assert(frameState(3, 'failed'), 'restoration alone does not retry');")
 
+        if error_code == 'invalid-catalog':
+            # Check each failed region before fixture restoration. HEAD endpoint
+            # and retained requests must not hide the CLI's working catalog state.
+            check = b"""
+  doc.querySelectorAll('[data-state="failed"]').forEach(panel => {
+    assert(panel.textContent.includes('Reported state: working'),
+      'catalog failure reports working state: ' + panel.textContent);
+  });
+"""
+            if initial:
+                page = page.replace(b"  const response = await fetch('/test-cli/restore'",
+                                    check + b"  const response = await fetch('/test-cli/restore'")
+            else:
+                page = page.replace(b"  await control('restore');",
+                                    check + b"  await control('restore');")
+
         class TestPageHandler(ViewerHandler):
             def do_POST(self):
                 if self.path == '/test-cli/remove':
@@ -445,6 +470,8 @@ await new Promise(resolve => {
                         journal.write_text('{}')
                     elif error_code == 'invalid-conflict':
                         conflict.unlink()
+                    elif error_code == 'invalid-catalog':
+                        catalog.write_text('malformed index\n')
                     elif error_code == 'disconnected':
                         disconnected.set()
                     else:

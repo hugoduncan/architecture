@@ -2939,3 +2939,19 @@
 - Next: reconcile initial catalog failures in remaining regions before closing the
   failure item. Design is unchanged; plan, checklist, and evidence map record this
   limit. No dependencies, components, CLI behavior, or Clojure changes were needed.
+
+
+## Slice 8 — regional catalog failure reconciliation (2026-11-17)
+
+- Added real Chromium/CLI catalog failures for nine initial/retained model, detail,
+  history, historical-text, and evidence cases. A malformed index reaches the real
+  CLI; every failed region reports working state. Earlier results keep their own
+  provenance; restoration requires explicit action. Repository/index/HEAD stay
+  unchanged after fixture restoration. No responses are replaced.
+- Verification: catalog failures passed 1 test with nine subcases (23.880 s);
+  conditional basis catalog and catalog-sequence passed 2 tests (11.870 s); Node
+  passed 69 tests; git diff --check passed. No mocks or production changes.
+- Regional failure reconciliation is complete. Next: slice-8 safety checks, then
+  accessibility, preservation, offline, and targeted mutations. Design is unchanged;
+  plan and steps record the coverage. No dependencies, components, CLI behavior,
+  or Clojure changes were needed.

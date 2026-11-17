@@ -120,3 +120,12 @@ malformed index stays unchanged until fixture restoration; only explicit Inspect
 recovers. Repository bytes, index, and HEAD match the original state after restoration.
 No response is substituted. Initial catalog failures in the remaining regions still
 need reconciliation; this run does not complete the whole failure checklist item.
+
+## Regional catalog failure reconciliation
+
+`test_systura_viewer_browser_failures` now covers initial and retained catalog
+failures for model, detail, history, historical text, and evidence (nine subcases).
+Each failed region reports working state; retained provenance remains separate,
+and recovery needs an explicit action. Conditional basis catalog failures and the
+integrated catalog sequence also pass. These checks complete regional failure
+coverage, not the remaining safety, accessibility, or mutation obligations.
