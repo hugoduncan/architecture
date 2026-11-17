@@ -201,4 +201,8 @@
   either keep the working-state result as stale beside the `head` failure, or show
   only the failure. State which applies. Name the selections that the rule covers
   (proposition, historical revision, state). Write the HEAD step of acceptance
-  item 4 to match. `read-boundary.md` is at 1000 counted words: trim an equal amount.
+  item 4 to match. Also align acceptance item 8 ("Each region keeps its last good
+  result only with a stale label after a failed read"): as written, it requires
+  the earlier proposition's detail to stay stale after a failed read for a newly
+  selected proposition, which the rule forbids. `read-boundary.md` is at 1000
+  counted words: trim an equal amount.

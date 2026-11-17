@@ -83,6 +83,10 @@
   state change).
   - The fourth-round resolution note meant "proposition or historical revision" by
     "earlier selection", but the design text does not say so.
+- 2026-11-17 fifth inconsistency review added no new step; it extended the
+  retention step to align acceptance item 8 with the earlier-selection rule.
+  - Checked task decisions, semantic-presentation priority, and project decision 1
+    against the fourth-round retention and catalog-error text: consistent.
 
 ## Guidance for addressing the design steps
 
