@@ -3507,3 +3507,9 @@
 - Addressed 1 review step: injected nullable ReadTransport and clock dependencies. Disabled reads fail without CLI evidence; narrow tests check waiting replacement, draining after failure, conditional basis skipping, and Close. Real transport and entry-barrier tests are unchanged. VIEW-D22 records the new component; plan and architecture documentation describe its limits.
 - Verification: Node passed 72 tests; real driver/app ordering passed 4 tests; browser observations and HTTP policy passed 7 tests; working catalog validation and diff check passed. Full regression was not rerun.
 - Initial integration failures exposed an unbound browser Fetch receiver; bound the default Fetch to globalThis. Corrected an initial test module name. Init preview requires a marker-free draft; corrected it before preview/apply publication. No simulated responses or test-only production options remain.
+
+## Test re-review — 2026-11-17
+
+- No new actionable issues found. Verification passed 72 Node tests and 65 focused
+  Python tests without skips. Full Python discovery and OS-isolated offline checks
+  were not rerun.
