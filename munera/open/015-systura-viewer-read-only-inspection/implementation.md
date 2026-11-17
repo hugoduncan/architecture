@@ -3073,3 +3073,16 @@
 - Next: remaining keyboard activation, findings Close fallback, and narrow-layout
   checks remain open. Design is unchanged; plan and steps state the coverage limit.
   No production changes, dependencies, components, CLI, or Clojure changes.
+
+
+## Slice 8 — keyboard findings Close fallback (2026-11-17)
+
+- Extended real Chromium keyboard coverage to findings Inspect, category selection,
+  and reset. Close returns to the current opener or the findings stream when the
+  category hides that opener. Filtering keeps loaded evidence intact; Close clears it.
+- Verification: keyboard and findings-evidence passed 2 tests (12.442 s); Node
+  passed 69 tests; git diff --check passed. Repository/index/HEAD preservation
+  remains checked without mocks.
+- Next: remaining keyboard activation and narrow-layout reconciliation stay open.
+  Design is unchanged; plan and checklist record this bounded evidence. No production
+  changes, dependencies, components, CLI behavior, or Clojure changes were needed.

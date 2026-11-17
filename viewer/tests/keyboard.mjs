@@ -112,6 +112,27 @@ try {
   await enter();
   await until(`document.querySelector('#detail h2')?.textContent === 'R1' && document.querySelector('#detail-status-observation [data-state="ready"]')`);
   console.log('PASS: keyboard history and evidence, including replacement-control Close focus');
+  // Findings use keyboard activation too, including a hidden opener fallback.
+  await focus('#freshness-content [data-inspect-location]');
+  await enter();
+  await until(`document.querySelector('[data-role="retained-basis"] pre')`);
+  await focus('#close-evidence');
+  await enter();
+  assert.equal(await evaluate(`document.querySelector('#evidence').hidden && document.activeElement.matches('#freshness-content [data-inspect-location]')`), true);
+  await enter();
+  await until(`document.querySelector('[data-role="retained-basis"] pre')`);
+  const staleIndex = await evaluate(`[...document.querySelectorAll('#freshness-content fieldset button')].findIndex(button => button.textContent.startsWith('stale:')) + 1`);
+  assert.ok(staleIndex > 0);
+  await focus(`#freshness-content fieldset button:nth-of-type(${staleIndex})`);
+  await enter();
+  assert.equal(await evaluate(`!document.querySelector('#freshness-content [data-inspect-location]') && !document.querySelector('#evidence').hidden && Boolean(document.querySelector('[data-role="retained-basis"] pre'))`), true);
+  await focus('#close-evidence');
+  await enter();
+  assert.equal(await evaluate(`document.querySelector('#evidence').hidden && document.activeElement.id === 'freshness-content' && !document.querySelector('#evidence-agreement').textContent`), true);
+  await focus('#freshness-content fieldset button:last-child');
+  await enter();
+  assert.equal(await evaluate(`Boolean(document.querySelector('#freshness-content [data-inspect-location]'))`), true);
+  console.log('PASS: keyboard findings Inspect, category, Close fallback, and reset');
   // Inspect Chromium's actual accessibility tree, not inferred DOM semantics.
   const {nodes} = await send('Accessibility.getFullAXTree');
   const exposed = nodes.filter(node => !node.ignored);
