@@ -3244,3 +3244,18 @@
 - Next: native-select activation/accessibility and Systura/project documentation
   handoff remain open. Design is unchanged; no production, tests, dependencies,
   components, CLI behavior, or Clojure changes were needed.
+
+## Slice 9 — architecture and status documentation (2026-11-17)
+
+- Updated Ramora, viewer-model status, integration read/remaining-work sections,
+  and the concise working-state snapshot for the implemented read-only features.
+  Clarified that write-token rejection is a future obligation, not current behavior.
+  Removed completed comparison-layout/occurrence-choice work from open design items.
+- Verification: launcher passed 5 tests (0.911 s); relative file links in all four
+  project documents resolve; git diff --check passed. This prose-only slice does
+  not rerun or enlarge the recorded full regression evidence.
+- Next: native-select activation, final accessibility reconciliation, eight-choice
+  Systura decision handoff, and final record/link validation remain open. No definition,
+  reviewed pin, production code, dependency, or component changed. Design remains
+  unchanged; plan and checklist now reflect completed documentation work. Clojure
+  standards required no code changes; verification used real processes without mocks.

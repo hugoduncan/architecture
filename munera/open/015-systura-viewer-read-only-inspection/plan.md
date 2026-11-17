@@ -140,5 +140,6 @@ and acceptance coverage, including manual or OS-isolated evidence.
 No unresolved design ambiguity blocks execution. Full viewer conformance, write
 binding, whole-model spatial layout, and browser-wide network silence remain outside
 this task. The viewer README now describes task-015 operations and the recorded evidence,
-including the open accessibility check. Other integration text still describes
-task 014 and remains part of the documentation handoff.
+including the open accessibility check. Architecture, viewer-model status, integration-boundary text, and the working-state
+snapshot now describe the implemented read-only features and remaining evidence
+gaps. Systura decision reconciliation and final handoff validation remain open.

@@ -6,14 +6,20 @@ Proposed requirements for `systura-viewer`: explore a Systura model, its links, 
 its consistency findings; explicitly reconcile an outdated reviewable link when
 no source change is needed. The user requested this model and use of the
 [semantic-UI skill](../../.psi/skills/semantic-ui/SKILL.md) to propose requirements.
-Browser-based local delivery is selected in VIEW-D1 below. Task 014 implements a
-[read-only prototype](../../viewer/README.md): search, literal definition detail,
-relationship traversal, and manual refresh through public CLI reads. Review and
-writes are not implemented. Bounded offline acceptance passes: exploration uses
-packaged assets and local CLI reads with external networking unavailable, and
-repository preservation checks pass. Browser background requests and resolver probes
-are outside task scope. VIEW-D12 requires basic accessibility checks, not spoken
-screen-reader checks. No full product conformance, approval, or measured benefit is claimed.
+Browser-based local delivery is selected in VIEW-D1 below. Task 014 supplies the
+[read-only prototype](../../viewer/README.md); task 015 extends it with Working/HEAD
+selection, facets, a summary and neighborhood diagram, separate findings streams,
+retained history, and link evidence from separately attributed reads. Review
+judgments and writes are not implemented. Multiple retained occurrences require
+explicit choice; agreement of revision and pin values is not approval.
+
+The [task-015 evidence map](../../munera/open/015-systura-viewer-read-only-inspection/evidence-acceptance.md)
+records regression, bounded offline, and ordinary/linked-worktree preservation
+checks. Native-select keyboard activation, final accessibility reconciliation, and
+Systura decision handoff remain open. VIEW-D12 requires basic accessibility checks,
+not spoken screen-reader checks. Offline evidence covers packaged assets and local
+CLI reads with external networking unavailable, not browser background silence.
+No full product conformance, approval, or measured benefit is claimed.
 
 This is separate from the [CLI product model](../systura-cli/INDEX.md), task-012
 implementation model, and EventStorming viewer. In particular, the EventStorming

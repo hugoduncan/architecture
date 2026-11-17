@@ -32,29 +32,45 @@ safeguards remain; expected revision/pin binding for the viewer is still separat
 
 Selected request protection: [VIEW-D3](../decisions/VIEW-D3-use-a-request-token-and-localhost-by-default.md)
 requires a secret request token for repository writes and localhost-only listening by
-default. The service rejects missing or invalid write tokens. Token delivery must not
+default. A future write service must reject missing or invalid write tokens. Token delivery must not
 disclose the secret to unrelated websites. This token is separate from CLI preview/apply
 tokens; remote access remains outside scope.
 
 ## Implemented read boundary
 
-Task 014 implements the stack, transport, lifecycle, CLI integration, presentation,
-literal rendering, HTTP boundary, and browser baseline in VIEW-D4–D10 and VIEW-D12. See the
+Task 014 supplies the stack and service boundary in VIEW-D4–D10 and VIEW-D12.
+Task 015 extends the read-only features. See the
 [decision map](../INDEX.md#architecture-decisions) and
 [usage guide](../../../viewer/README.md). One foreground service binds to
-127.0.0.1 for one canonical worktree, uses the same-checkout CLI through public
-`systura/1` graph/node reads, and serves packaged assets and JSON on one origin.
-Python 3.10+, Git, and current desktop Chromium are the selected baseline.
-Read API admission checks Host, optional Origin, and same-origin fetch metadata;
-it is not authentication of local programs. No write route or token is implemented.
+127.0.0.1 for one canonical worktree and serves packaged assets and JSON on one
+origin. Python 3.10+, Git, and current desktop Chromium are the selected baseline.
 
-Keyboard, narrow-layout, accessibility-tree, and browser HTTP checks pass. VIEW-D12
-does not require spoken screen-reader checks. Bounded offline acceptance passes:
-OS-isolated exploration uses packaged assets and local CLI reads with external
-networking unavailable, and repository preservation checks pass. Browser background
-requests and resolver probes are outside task scope, not passed silence checks.
-See the [task acceptance evidence](../../../munera/closed/014-systura-viewer-skeleton/acceptance.md)
-for tested versions and limits.
+The same-checkout CLI supplies validated `systura/1` results through six fixed
+commands: graph, node, validate, status, history, and resolve. Model reads use the
+selected working or HEAD state. History and resolve use retained state. Evidence
+uses working status, HEAD source and target nodes, and conditional retained resolve.
+Known-conflict paths are startup-only inputs forwarded to each CLI call.
+
+The browser sends reads through one queue. Each region retains its own observation,
+including separate earlier content and failure provenance. Evidence compares shared
+revision and pin values; it is not an atomic snapshot or a review judgment. Basis
+and current target appear as labeled literal panes. Multiple retained occurrences
+require explicit choice, preserved by complete commit list for an unchanged set.
+Refresh rereads model regions and open evidence but only marks loaded history stale.
+State selection leaves retained history and open evidence unchanged.
+
+Read API admission checks Host, optional Origin, and same-origin fetch metadata;
+it is not authentication of local programs. No write route, confirmation control,
+or write token is implemented. The viewer does not parse repository model files.
+
+The [task-015 acceptance evidence](../../../munera/open/015-systura-viewer-read-only-inspection/evidence-acceptance.md)
+records real CLI/HTTP/Chromium checks and limitations. Keyboard, accessibility-tree,
+and narrow-layout checks cover the added regions, but native-select activation and
+final accessibility reconciliation remain open. VIEW-D12 does not require spoken
+screen-reader checks. Bounded OS-isolated offline exploration covers the new reads;
+ordinary and linked-worktree checks preserve worktree bytes, index, and HEAD.
+Neither browser background silence nor unchanged Git metadata beyond that oracle
+is claimed. Systura reconciliation of the eight task-015 project choices remains open.
 
 ## Remaining decisions and integration work
 
@@ -65,11 +81,9 @@ for tested versions and limits.
   later reads require a token. Verify protection against unrelated websites.
 - How unresolved/adverse review prose is authored and saved without becoming a second
   authoritative review ledger; read access must preserve existing prose regardless.
-- Comparison layout and exact historical-occurrence selection when a revision has
-  several retained states; no unique exact review basis is inferred from a pin alone.
 - Optional imported snapshots, additional browser/device support, representative
   model sizes, latency targets, and user evaluation conditions. No performance or
   usability threshold is claimed yet.
 
-Spatial graph layout, review, and writes remain deferred. The read-only implementation
+Whole-model spatial graph layout, review judgments, and writes remain deferred. The read-only implementation
 and recorded choices do not establish full viewer conformance or accept CLI tasks 012/013.

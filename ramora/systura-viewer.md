@@ -2,8 +2,9 @@
 
 The Systura viewer is a read-only prototype for inspecting propositions and typed
 relationships in a local Git worktree. A local Python service uses public Systura
-CLI reads and serves packaged browser assets. It supports search, literal definition
-text, relationship traversal, and manual refresh.
+CLI reads and serves packaged browser assets. It supports Working/HEAD selection, search and facets, a model summary and
+neighborhood diagram, separate structural and freshness findings, literal detail,
+retained history, link evidence, and manual refresh.
 
 This is separate from the [EventStorming viewer](event-storming-viewer.md), which
 opens board data in a browser without a local service.
@@ -18,14 +19,21 @@ Use the [viewer usage guide](../viewer/README.md) for:
 - [Read boundaries and limits](../viewer/README.md#read-boundary-and-limits).
 - [Test commands, evidence, and verification limits](../viewer/README.md#verification-evidence).
 
-Graph and detail reads are separate observations. Retained results can be stale;
-valid structure and current pins do not establish approval.
+Each read is a separate observation with its own provenance. Evidence compares
+working status, HEAD endpoints, and a retained pinned basis; agreement is not
+approval. Multiple retained occurrences require explicit choice. Earlier results
+can remain visibly stale after failure. Refresh marks loaded history stale; history
+reload and failed-read retries require explicit action.
+
+The [task-015 evidence map](../munera/open/015-systura-viewer-read-only-inspection/evidence-acceptance.md)
+records executed checks and their limits. Native-select keyboard activation, final
+accessibility reconciliation, and Systura decision handoff remain open.
 
 ## Product scope
 
 The [Systura viewer product model](../systura/systura-viewer/INDEX.md) links to the
 authoritative requirements and decisions. The implemented prototype does not
 establish full product conformance. Review judgments, pin reconciliation, and
-repository writes are deferred. Editing, spatial graph layout, and persistent
+repository writes are deferred. Editing, whole-model spatial graph layout, and persistent
 browser state are not implemented. Git diffs, staging, and commits remain in
 separate Git tools.
