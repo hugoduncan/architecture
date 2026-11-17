@@ -509,3 +509,22 @@ export function renderEvidenceEndpoint(container, endpoint, role, sourceNote = '
   if (role === 'source') pane.append(element(document, 'p', sourceNote));
   container.append(pane);
 }
+
+// Build read-owned panes once; callers update observations and content separately.
+export function renderEvidenceComparison(container) {
+  const document = container.ownerDocument;
+  container.replaceChildren();
+  container.classList.add('evidence-comparison');
+  const parts = {};
+  for (const [role, label] of [['basis', 'Retained basis'], ['current', 'Current committed target']]) {
+    const pane = element(document, 'section');
+    pane.dataset.role = `${role}-pane`;
+    pane.append(element(document, 'h3', label));
+    const observation = element(document, 'div');
+    const content = element(document, 'div');
+    pane.append(observation, content);
+    container.append(pane);
+    parts[role] = {observation, content};
+  }
+  return parts;
+}

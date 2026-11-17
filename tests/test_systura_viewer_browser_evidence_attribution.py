@@ -29,9 +29,9 @@ class BrowserEvidenceAttributionTests(RepoFixture):
         outcomes = []
         page = b'''<!doctype html><div id="facts"></div><div id="source"></div><div id="target"></div><pre id="result">NOT RUN</pre>
 <script type="module">
-import {readStatus, readNode} from '/reads.mjs';
-import {evidenceDetails, evidenceAgreement} from '/presentation.mjs';
-import {renderEvidenceFacts, renderEvidenceEndpoint} from '/render.mjs';
+import {readStatus, readNode, readResolve} from '/reads.mjs';
+import {evidenceDetails, evidenceAgreement, basisSelection} from '/presentation.mjs';
+import {renderEvidenceFacts, renderEvidenceEndpoint, renderEvidenceComparison, renderBasis} from '/render.mjs';
 const assert = (value, message) => { if (!value) throw Error(message); };
 const byId = id => document.getElementById(id);
 const fields = container => Object.fromEntries([...container.querySelectorAll('dt')]
@@ -65,6 +65,37 @@ try {
     'pending explanation is visible');
   assert(byId('source').querySelector('pre').textContent === source.content
     && byId('target').querySelector('pre').textContent === target.content, 'literal HEAD content');
+  const basis = await readResolve('A', '1');
+  const frame = document.createElement('iframe');
+  frame.title = 'Evidence comparison layout';
+  frame.style.width = '1000px';
+  const loaded = new Promise(resolve => frame.addEventListener('load', resolve, {once: true}));
+  frame.srcdoc = '<!doctype html><link rel="stylesheet" href="/viewer.css"><main></main>';
+  document.body.append(frame);
+  await loaded;
+  const comparison = frame.contentDocument.querySelector('main');
+  const panes = renderEvidenceComparison(comparison);
+  renderBasis(panes.basis.content, basis, basisSelection(basis), () => {});
+  renderEvidenceEndpoint(panes.current.content, input.target, 'target');
+  panes.basis.observation.textContent = 'Retained observation';
+  panes.current.observation.textContent = 'HEAD observation';
+  assert(panes.basis.content.querySelector('pre').textContent === basis.occurrences[0].content,
+    'basis text stays in basis pane');
+  assert(panes.current.content.querySelector('pre').textContent === target.content,
+    'current text stays in current pane');
+  assert(comparison.querySelector('[data-role="retained-basis"]')
+    && comparison.querySelector('[data-role="current-target"]'), 'distinct role hooks');
+  const bounds = () => [...comparison.children].map(pane => pane.getBoundingClientRect());
+  let boxes = bounds();
+  assert(boxes[0].top === boxes[1].top && boxes[0].right < boxes[1].left,
+    'wide comparison panes are side by side');
+  frame.style.width = '360px';
+  await new Promise(resolve => frame.contentWindow.requestAnimationFrame(resolve));
+  boxes = bounds();
+  assert(boxes[0].bottom < boxes[1].top && boxes[0].left === boxes[1].left,
+    'narrow comparison panes stack');
+  assert(comparison.scrollWidth <= frame.contentDocument.documentElement.clientWidth,
+    'narrow panes do not overflow');
   document.querySelector('#result').textContent = 'PASS: evidence attribution';
 } catch (error) { document.querySelector('#result').textContent = 'FAIL: ' + error.message; }
 await fetch('/test-result', {method: 'POST', body: document.querySelector('#result').textContent});

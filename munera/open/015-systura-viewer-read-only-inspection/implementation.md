@@ -2137,3 +2137,18 @@
   changes. Design and plan remain unchanged.
 - Next: app observations, comparison layout, Inspect, and Close integration remain
   open. This test establishes renderer attribution, not app evidence acceptance.
+
+
+## Slice 7 — comparison pane layout (2026-11-17)
+
+- Added renderEvidenceComparison in the existing renderer. It returns separate
+  basis/current observation and content containers. Callers create the layout once
+  and update each read-owned part independently; wide panes sit side by side and
+  narrow panes stack. Existing occurrence and endpoint renderers supply the text.
+- Verification: browser-evidence-attribution passed 1 test (2.134 s);
+  browser-observations passed 1 test (3.392 s); Node passed 69 tests; diff check
+  passed. Real CLI/Chromium checks cover pane ownership, geometry at 1000/360 px,
+  no horizontal overflow, and repository/index/HEAD preservation without mocks.
+- Next: connect the layout and regional observations to app Inspect and Close.
+  This pass proves renderer layout, not app evidence acceptance. Design and plan
+  remain unchanged. No dependencies, new components, CLI, or Clojure changes.
