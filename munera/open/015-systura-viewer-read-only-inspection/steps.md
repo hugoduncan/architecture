@@ -77,6 +77,8 @@ dated evidence in implementation.md, and a commit. Slices 1–2 and 4 are comple
 
 ## Slice 6 — Retained history
 
+- [x] Add pure history and historical-text inputs; test separate same-revision occurrences, exact references, complete metadata/commits, literal content, and empty results.
+
 - [ ] Add explicit history Load, occurrence metadata, full commit disclosures, and pre-numbering counts; verify retained provenance.
 - [ ] Add revision selection and literal resolve occurrences in a distinct historical part; test exact identities and numbers.
 - [ ] Implement history lifecycle rules; verify Refresh stales queued/results, state changes preserve them, different IDs remove them, and same-ID selection preserves history without a Back entry.

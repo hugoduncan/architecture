@@ -177,3 +177,18 @@ export function detailFreshness(edge, statusResult = null) {
   return {entries, source: null,
     message: entries.length === 0 ? 'No freshness entry in status read.' : ''};
 }
+
+// Keep retained occurrences in CLI order, including distinct states at one revision.
+// The observation belongs to the enclosing read, not to an individual occurrence.
+export function retainedHistory(result) {
+  return {items: result.occurrences.map(occurrence => ({occurrence,
+    reference: `${occurrence.id}@${occurrence.revision}`,
+    commitCount: occurrence.commits.length})),
+  preNumberingCount: result.pre_numbering_commits.length};
+}
+
+export function historicalText(result) {
+  return result.occurrences.map((occurrence, index) => ({occurrence,
+    label: `${occurrence.id}@${occurrence.revision}, occurrence ${index + 1} of ${result.occurrences.length}`,
+    historical: true}));
+}

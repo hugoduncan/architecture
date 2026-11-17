@@ -1852,3 +1852,17 @@
   controls. Design and plan remain unchanged. No mocks, dependencies, CLI behavior,
   or Clojure changes. The initial browser test failed on missing error attribution
   and passed after the fix.
+
+
+## Slice 6 — retained history inputs (2026-11-17)
+
+- Added pure retainedHistory and historicalText inputs in presentation.mjs. They
+  preserve CLI occurrence order and complete occurrence objects, including separate
+  states at the same revision. References remain exact strings; text labels identify
+  every occurrence as historical without changing content or availability.
+- Verification: Node suite passed 56 tests; viewer-contract passed 16 tests
+  (8.570 s); git diff --check passed. Tests use real functions without mocks.
+- Next: connect explicit Load and revision controls, occurrence disclosures, and
+  separate regional observations. No visible history behavior is claimed. Design
+  and plan remain unchanged. No new components, dependencies, CLI behavior, or
+  Clojure changes were needed.
