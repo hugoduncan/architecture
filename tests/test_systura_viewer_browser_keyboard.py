@@ -34,6 +34,7 @@ class BrowserKeyboardTests(RepoFixture):
                         browser, profile, f'http://127.0.0.1:{server.server_port}/',
                     ], capture_output=True, text=True, timeout=60)
                     self.assertEqual(0, result.returncode, result.stdout + result.stderr)
+                    self.assertIn('PASS: native selector keyboard activation', result.stdout)
                     self.assertIn('PASS: keyboard history and evidence', result.stdout)
                     self.assertIn('PASS: keyboard', result.stdout)
                     self.assertIn('PASS: accessibility tree', result.stdout)

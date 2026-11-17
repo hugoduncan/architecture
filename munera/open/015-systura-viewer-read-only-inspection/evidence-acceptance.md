@@ -172,3 +172,14 @@ evidence in implementation.md. This full run supplies the regression part of
 acceptance 12, not its Systura and documentation handoff. Renderer-only unavailable
 occurrence evidence and browser non-JSON versus pure malformed-envelope evidence
 retain the limits stated above. No full viewer conformance is claimed.
+
+
+## Native selector keyboard activation — 2026-11-17
+
+Keyboard and observations passed 2 tests (14.988 seconds); Node passed 69 tests,
+without skips. Real key/character events select Working tree and Committed (HEAD),
+then entity, type, and lifecycle facets. Facet changes preserve observations;
+keyboard Clear all filters resets them. Type-ahead uses displayed labels, not
+internal option values. No DOM change events or read substitutions are used.
+This closes native-select activation. Final acceptance-10 reconciliation and the
+Systura handoff remain open.

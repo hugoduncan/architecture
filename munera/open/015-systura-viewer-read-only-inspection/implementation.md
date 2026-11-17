@@ -3273,3 +3273,19 @@
 - Next: investigate native popup event handling rather than repeating these target
   activation paths. Accessibility reconciliation and Systura handoff remain open.
   Design is unchanged; plan and steps record the additional evidence limit.
+
+
+## Slice 8 — native selector keyboard activation (2026-11-17)
+
+- Real Chromium key/character events now select both model states and all three
+  facets. Type-ahead matches visible labels: `c` selects Committed (HEAD), not
+  `h` for the internal value. No popup flags, DOM changes, or mocks are needed.
+- Facet activation preserves regional observations; keyboard Clear all filters
+  resets the selected facets and search. The Python wrapper requires the new
+  success marker. Design and dependencies are unchanged; no Clojure code changed.
+- Verification: keyboard and observations passed 2 tests (14.988 s); Node passed
+  69 tests with no skips; git diff --check passed. Earlier character `h` and
+  external-popup-feature experiments failed and were removed.
+- Next: reconcile the remaining acceptance-10 controls/panes, then complete the
+  eight-choice Systura handoff and final record/link validation. This closes the
+  native-select item only, not all accessibility or task acceptance.

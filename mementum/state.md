@@ -36,8 +36,7 @@ The [Systura viewer](../systura/systura-viewer/INDEX.md) has an implemented
 assets, Working/HEAD selection, facets, summary/neighborhood views, findings,
 literal detail, retained history, link evidence, and manual refresh through six
 fixed public CLI reads. Separate observations retain their own provenance; evidence
-agreement is not approval. Task 015 still needs native-select keyboard verification,
-final accessibility reconciliation, and Systura decision handoff. VIEW-D4–D10 and VIEW-D12 record stack, transport,
+agreement is not approval. Task 015 still needs final accessibility reconciliation and Systura decision handoff. VIEW-D4–D10 and VIEW-D12 record stack, transport,
 lifecycle, CLI, presentation, rendering, HTTP safety, and Chromium choices; Addresses
 links remain unassessed. VIEW-R11 requires basic accessibility only; spoken
 screen-reader checks are not required. Offline operation is verified as: no external

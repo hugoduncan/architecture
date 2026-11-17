@@ -156,6 +156,34 @@ try {
     await focus(selector);
   }
   console.log('PASS: accessible selector and retained-read names and keyboard focus');
+  // Native type-ahead matches visible labels: Committed (HEAD), not value head.
+  await focus('#state');
+  await key('c', 'KeyC', 67);
+  await send('Input.dispatchKeyEvent', {type:'char', text:'c'});
+  await tab();
+  assert.equal(await evaluate(`document.querySelector('#state').value`), 'head');
+  await until(`document.querySelector('#freshness-observation [data-state="ready"]') && document.querySelector('#detail-status-observation [data-state="ready"]')`);
+  await focus('#state');
+  await key('w', 'KeyW', 87);
+  await send('Input.dispatchKeyEvent', {type:'char', text:'w'});
+  await tab();
+  assert.equal(await evaluate(`document.querySelector('#state').value`), 'working');
+  await until(`document.querySelector('#freshness-observation [data-state="ready"]') && document.querySelector('#detail-status-observation [data-state="ready"]')`);
+
+  const beforeFacets = await evaluate(`['graph', 'detail-node', 'detail-status', 'structural', 'freshness'].map(region => document.querySelector('#' + region + '-observation').textContent)`);
+  for (const [selector, letter, code, value] of [
+    ['#filter-entity', 'e', 69, 'ex'],
+    ['#filter-type', 'r', 82, 'requirements'],
+    ['#filter-lifecycle', 'a', 65, 'active'],
+  ]) {
+    await focus(selector);
+    await key(letter, 'Key' + letter.toUpperCase(), code);
+    await send('Input.dispatchKeyEvent', {type:'char', text:letter});
+    await tab();
+    assert.equal(await evaluate(`document.querySelector('${selector}').value`), value);
+  }
+  assert.deepEqual(await evaluate(`['graph', 'detail-node', 'detail-status', 'structural', 'freshness'].map(region => document.querySelector('#' + region + '-observation').textContent)`), beforeFacets);
+  console.log('PASS: native selector keyboard activation');
   // Clear all filters must also clear search through keyboard activation.
   const observationsBeforeFilters = await evaluate(`['graph', 'detail-node', 'detail-status', 'structural', 'freshness'].map(region => document.querySelector('#' + region + '-observation').textContent)`);
   await focus('#search');
