@@ -29,7 +29,7 @@ class BrowserObservationTests(RepoFixture):
 <script type="module">
 import {readGraph, readStatus, readNode} from '/reads.mjs';
 import {renderEvidenceAgreement, renderDetailFreshness, renderFreshnessFindings, renderStructuralFindings, renderRegionObservation, renderList, renderDetail, renderMembership} from '/render.mjs';
-import {evidenceAgreement, observation, freshnessFindings, structuralFindings, listItems, detail} from '/presentation.mjs';
+import {evidenceDetails, evidenceAgreement, observation, freshnessFindings, structuralFindings, listItems, detail} from '/presentation.mjs';
 import {emptyRegion, prepareRegion, startRegion, finishRegion, failRegion,
   regionDisplay, skipRegion} from '/regions.mjs';
 const assert = (value, message) => { if (!value) throw Error(message); };
@@ -46,6 +46,10 @@ try {
   const provenance = {status: observation(status, 'status time'),
     source: observation(source, 'source time'), target: observation(target, 'target time')};
   const agreement = evidenceAgreement(edge, status, source, target);
+  const details = evidenceDetails(edge, agreement.entry, source, target);
+  assert(details.question === 'Is the source valid and applicable under this target revision?',
+    'CLI edge kind selects the informational review question');
+  assert(details.facts.entry.kind === 'depends-on', 'working facts retain canonical kind');
   renderEvidenceAgreement(part, agreement, provenance);
   assert(text().includes('Evidence reads agree on revisions and pin.'), 'agreement result');
   assert(text().includes('This does not prove identical text or approval.'), 'no verdict');

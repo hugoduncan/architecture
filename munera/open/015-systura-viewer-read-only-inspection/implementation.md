@@ -2095,3 +2095,17 @@
   these inputs into evidence rendering with each region's own observation. App
   Inspect integration remains open; this pass claims no visible UI change. Design
   and plan remain unchanged; steps separate inputs from pending rendering.
+
+
+## Slice 7 — canonical evidence kinds (2026-11-17)
+
+- Corrected evidenceDetails review-question selection to use CLI edge kinds
+  `depends-on` and `addresses`, not display names. Earlier pure tests repeated
+  the display-name error; they now use canonical keys.
+- Verification: Node passed 69 tests; browser-observations passed 1 real
+  Chromium/CLI test (3.533 s); git diff --check passed. The browser test passes
+  a real status entry through agreement and detail inputs. No mocks, dependencies,
+  CLI behavior, or Clojure changes.
+- Next: attributed evidence rendering and app Inspect integration remain open.
+  Design and plan are unchanged: this fixes an implementation mismatch with the
+  existing edge-key contract, not a product decision or new component.

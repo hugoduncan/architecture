@@ -255,9 +255,9 @@ export function evidenceDetails(edge, entry, sourceResult, targetResult) {
       ? 'Uncommitted changes; committed content shown' : '',
     unavailable: result ? '' : 'Committed endpoint unavailable.'});
   return {edge, facts: entry ? {read: 'status', state: 'working', entry} : null,
-    question: edge.kind === 'Depends on'
+    question: edge.kind === 'depends-on'
       ? 'Is the source valid and applicable under this target revision?'
-      : edge.kind === 'Addresses'
+      : edge.kind === 'addresses'
         ? 'Is this decision appropriate for this requirement revision?' : '',
     judgmentNote: 'This viewer records no judgment.',
     sourceNote: 'Authored review notes are part of the definition text. The viewer does not classify them.',

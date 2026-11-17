@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {evidenceAgreement, evidenceDetails} from '../presentation.mjs';
 
-const edge = {source: 'D1', kind: 'Addresses', target: 'R1'};
+const edge = {source: 'D1', kind: 'addresses', target: 'R1'};
 const entry = {...edge, source_pending: true, target_pending: false,
   source_lifecycle: 'retired', target_lifecycle: 'active', source_revision: '3'};
 const source = {node: {revision: '2', lifecycle: 'active'},
@@ -51,7 +51,7 @@ test('review questions are informational and do not classify authored prose', ()
   assert.equal(result.judgmentNote, 'This viewer records no judgment.');
   assert.equal(result.sourceNote,
     'Authored review notes are part of the definition text. The viewer does not classify them.');
-  assert.equal(evidenceDetails({...edge, kind: 'Depends on'}, null, null, null).question,
+  assert.equal(evidenceDetails({...edge, kind: 'depends-on'}, null, null, null).question,
     'Is the source valid and applicable under this target revision?');
   assert.equal(evidenceDetails({...edge, kind: 'refines'}, null, null, null).question, '');
 });
