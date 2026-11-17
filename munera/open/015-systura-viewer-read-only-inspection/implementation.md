@@ -210,3 +210,33 @@
     traversal) and the removed acceptance closing line (still in `design.md`).
     Ramora measure: acceptance 998, exploration-and-findings 995, read-boundary 973,
     link-evidence 981, project-decisions 997.
+
+## Guidance for the fourth-round design steps
+
+- Principles: the earlier guidance still applies (no scope, CLI, or read changes;
+  one source observation for each value; no verdict). Do not reopen the 19
+  resolved steps.
+- Related steps: resolve the stale-retention step before the acceptance-item-4
+  sequence step. Both edit acceptance item 4, and the retention rule decides what
+  "Refresh after a good load" shows. State the retention rule once, in
+  read-boundary "Catalog errors" or "Refresh rules". Make "Failed stream read" in
+  `exploration-and-findings.md` refer to it; do not restate it.
+- Retention authority favors keeping the stale result, not removing it:
+  - VIEW-R12 (`systura/systura-viewer/requirements/VIEW-R12-make-loading-and-failure-states-explicit.md`):
+    "Keep the last usable view only with explicit stale or snapshot labeling" and
+    "Do not clear selections or findings in a way that presents a failed read as
+    success".
+  - Task-014 rule (`munera/closed/014-systura-viewer-skeleton/design/exploration-and-observations.md`,
+    "Observations and failures"): retain only with a stale label and a retry action.
+  So "no counts" can only mean "no counts from the failed read".
+- Catalog-error consequence step: VIEW-R4
+  (`systura/systura-viewer/requirements/VIEW-R4-identify-model-state-and-evidence-scope.md`)
+  says unavailable evidence "blocks confirmation, not all exploration". VIEW-R18
+  accepts "an explicit failure" after an external edit. Record the catalog-error
+  limit as a CLI limit (the CLI loads both catalogs on every read), as decision 5
+  does for `revision-unavailable`. Do not present it as a viewer choice.
+- Word budgets (ramora measure) from the third-round note still apply:
+  acceptance 998, exploration-and-findings 995, project-decisions 997. Trim an
+  equal amount for each addition. Candidate trims: the decision 8 "stay available"
+  sentence (rewrite, do not extend), and acceptance item 4 text that restates
+  read-boundary.
