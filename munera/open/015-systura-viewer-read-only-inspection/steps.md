@@ -29,7 +29,8 @@ dated evidence in implementation.md, and a commit. Slices 1–2 are complete; sl
 - [x] Implement pure queue transitions; test sequential admission, superseded unsent drops, obsolete response rejection, continuation after failure, removal, and conditional skips.
 - [x] Add pure change-table request planning; test read order, fixed states, identities, history retention, and evidence removal with the real queue transitions.
 - [x] Add send-time basis request resolution; test exact pins and rejection of missing, ambiguous, unpinned, or retained stale status.
-- [ ] Connect the planned changes and queue to browser reads; verify actual sequential sends and conditional basis resolution with real service reads.
+- [x] Add the browser queue driver and verify change-table reads, conditional basis resolution, and failure continuation through real Chromium/service/CLI reads.
+- [ ] Connect the driver to app controls and regional rendering; verify overlapping changes and sequential sends with real entry barriers.
 - [ ] Add Working/HEAD selection and page-open scheduling; verify graph, validate, status-all open order and fixed-state exclusion on state changes.
 - [ ] Implement representation selection, nested overrides, fallback diagnostics, and independent priority mapping; test every supported pair and unchanged meaning under priority changes.
 - [ ] Render visible observation state and load hooks; test waiting/no-read blocks, failure precedence, stale retained content, and requested/reported state labels.

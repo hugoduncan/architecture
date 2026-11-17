@@ -69,3 +69,8 @@ export function readHistory(id) {
 export function readResolve(id, revision) {
   return read(readPath('resolve', { id, revision }));
 }
+
+// Queue descriptors use the same fixed transport as individual read helpers.
+export function readRequest({operation, parameters}) {
+  return read(readPath(operation, parameters));
+}

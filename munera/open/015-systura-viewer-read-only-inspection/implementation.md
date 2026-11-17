@@ -1428,3 +1428,19 @@
 - Next: call this resolver when the basis entry reaches the queue front, then
   send or skip it. Browser driver and UI integration remain open; these tests
   do not establish real browser send order. No dependencies or CLI changes.
+
+## Slice 3 — browser read driver (2026-11-17)
+
+- Added packaged `driver.mjs`: `ReadDriver.change` queues a planned change and
+  returns the drain promise; `state` exposes regional results and `change` events
+  notify consumers. One fetch completes before the next starts. Basis parameters
+  are resolved at send time; failures do not stop the queue.
+- Real Chromium tests exercise open, pinned evidence with a 100-digit revision,
+  and missing-source evidence. They check HTTP request order, retained basis,
+  continued target reads, skipped basis, and repository/index/HEAD preservation.
+- Verification: browser-read and HTTP modules passed 9 tests (10.759 s); Node
+  suite passed 34 tests; `git diff --check` passed. No mocks or dependencies.
+- Next: wire the driver into app.mjs controls and regional rendering. The current
+  app remains unchanged. Overlapping actions still need entry-barrier tests;
+  these request-order checks alone do not prove the absence of concurrent sends.
+  Design and plan remain unchanged.

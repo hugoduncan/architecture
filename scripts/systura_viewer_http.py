@@ -18,6 +18,7 @@ _ASSETS = {
     '/presentation.mjs': ('presentation.mjs', 'text/javascript; charset=utf-8'),
     '/render.mjs': ('render.mjs', 'text/javascript; charset=utf-8'),
     '/reads.mjs': ('reads.mjs', 'text/javascript; charset=utf-8'),
+    '/driver.mjs': ('driver.mjs', 'text/javascript; charset=utf-8'),
     '/queue.mjs': ('queue.mjs', 'text/javascript; charset=utf-8'),
     '/basis.mjs': ('basis.mjs', 'text/javascript; charset=utf-8'),
     '/changes.mjs': ('changes.mjs', 'text/javascript; charset=utf-8'),
