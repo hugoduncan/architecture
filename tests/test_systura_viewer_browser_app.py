@@ -24,6 +24,7 @@ class BrowserAppTests(RepoFixture):
         head = self.repo.git('rev-parse', 'HEAD')
         completed = threading.Event()
         outcomes = []
+        mutation_states = []
         reads = []
         page = (Path('viewer/index.html').read_text().replace('</body>', r"""
 <script type="module">
@@ -60,15 +61,40 @@ try {
   assert(!document.querySelector('#detail [aria-label="Detail observation"]'), 'one detail observation');
   document.querySelector('#refresh').click();
   await wait(() => ready('freshness'));
+  await fetch('/test-corrupt-catalog', {method: 'POST'});
+  document.querySelector('#refresh').click();
+  const failed = id => document.querySelector(`#${id}-observation [data-state="failed"]`);
+  await wait(() => failed('freshness'));
+  for (const id of ['graph', 'detail-node', 'detail-status', 'structural', 'freshness']) {
+    const block = failed(id);
+    assert(block, id + ' failed');
+    const text = block.textContent;
+    assert(text.includes('invalid-catalog'), id + ' catalog error');
+    assert(text.includes('Requested state: head'), id + ' requested HEAD');
+    assert(text.includes('Reported state: working'), id + ' reported working');
+    assert(text.includes('Retained result state: head'), id + ' retained HEAD');
+    assert(text.includes('Retained result is stale.'), id + ' stale label');
+    assert(block.querySelectorAll('details').length === 2, id + ' separate provenance');
+  }
+  assert(document.querySelector('#detail h2').textContent === 'R1', 'retained same-ID detail');
+  assert(document.querySelectorAll('#list button').length === 2, 'retained graph list');
   outcome = 'PASS: app controls';
 } catch (error) { outcome = 'FAIL: ' + error.message; }
 await fetch('/test-result', {method: 'POST', body: outcome});
 </script></body>""")).encode()
 
 
+        repo = self.repo
+
         class TestPageHandler(ViewerHandler):
             def do_POST(self):
-                if self.path == '/test-result':
+                if self.path == '/test-corrupt-catalog':
+                    mutation_states.append(tree_state(repo.root))
+                    repo.write({'R1': {'revision': 10**99 + 7},
+                                'R2': {'links': [('Depends on', 'R1@x', 'R1')]}})
+                    mutation_states.append(tree_state(repo.root))
+                    self.send_bytes(200, b'ok', 'text/plain')
+                elif self.path == '/test-result':
                     outcomes.append(self.rfile.read(int(self.headers['Content-Length'])).decode())
                     self.send_bytes(200, b'ok', 'text/plain')
                     completed.set()
@@ -115,6 +141,8 @@ await fetch('/test-result', {method: 'POST', body: outcome});
             '/api/graph?state=head', '/api/node?id=R1&state=head',
             '/api/status?id=R1&state=head', '/api/validate?state=head',
             '/api/status?all=true&state=head',
-        ] * 2, reads)
-        self.assertEqual(before, tree_state(self.repo.root))
+        ] * 3, reads)
+        self.assertEqual(before, mutation_states[0])
+        self.assertNotEqual(before, mutation_states[1])
+        self.assertEqual(mutation_states[1], tree_state(self.repo.root))
         self.assertEqual(head, self.repo.git('rev-parse', 'HEAD'))

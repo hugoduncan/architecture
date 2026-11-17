@@ -43,7 +43,8 @@ dated evidence in implementation.md, and a commit. Slices 1–2 are complete; sl
 - [x] Add pure regional display inputs; test waiting without a block, separate requested/reported states, stale content provenance, and failure precedence.
 - [x] Add regional observation DOM rendering; verify waiting/no-read blocks, load hooks, failure precedence, retained provenance, and requested/reported state labels in real Chromium.
 - [x] Connect regional observations to graph, detail node/status, and findings parts; verify state labels through controls.
-- [ ] Verify catalog-state mismatch and connect history/evidence observation parts when added.
+- [x] Verify catalog-state mismatch through app Refresh: requested HEAD, reported working, and separate stale HEAD results in all connected regions.
+- [ ] Connect history/evidence observation parts when added; verify their catalog-state mismatch.
 - [ ] Run focused queue, presentation, and browser-state tests; record results and commit slice 3.
 
 ## Slice 4 — Exploration

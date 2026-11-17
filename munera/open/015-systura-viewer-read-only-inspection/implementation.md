@@ -1579,3 +1579,21 @@
 - No production changes, dependencies, or Clojure changes. Design and plan remain
   unchanged. Next: catalog-state mismatch coverage and the remaining feature
   renderers; history/evidence control integration is still pending.
+
+
+## Slice 3 — app catalog-state mismatch (2026-11-17)
+
+- Extended the real app-control test: after successful HEAD reads, a test-only
+  endpoint writes a malformed working pin, then Refresh runs all five reads.
+  Each region shows invalid-catalog, requested HEAD, reported working, and its
+  separate retained HEAD provenance with a stale label. List and detail remain.
+- Repository preservation is checked before and after the deliberate fixture
+  mutation; HEAD remains unchanged. No production hooks, mocks, or dependencies.
+- Verification: browser-app, browser-observations, and app-ordering passed 4 tests
+  (12.223 s); Node suite passed 40 tests; git diff --check passed. An initial
+  command used a nonexistent browser-app-ordering module; the corrected command
+  above passed. The stale-label assertion was corrected to the actual text.
+- Next: history/evidence observations and fixed-state control checks remain open,
+  along with new feature renderers. This covers only the five connected regions,
+  not the full acceptance-4 sequence. Design and plan remain unchanged; no CLI
+  behavior or Clojure code changed.
