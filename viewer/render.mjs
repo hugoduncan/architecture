@@ -234,3 +234,30 @@ function renderNeighborhood(container, input) {
   section.append(diagram);
   container.append(section);
 }
+
+// Structural content is supplied only by validate; failures keep their separate
+// observation and do not turn error diagnostics into structural findings.
+export function renderStructuralFindings(container, input, select, {failed = false} = {}) {
+  const document = container.ownerDocument;
+  container.replaceChildren();
+  if (failed) container.append(element(document, 'p', 'Structural findings unavailable'));
+  if (!input) return;
+  container.append(fields(document, input.totals), element(document, 'p',
+    `Showing ${input.visible} of ${input.total}; hidden: ${input.hidden}.`));
+  if (input.absent) container.append(element(document, 'p',
+    `Severity ${input.selected} is not in this read.`));
+  if (input.status === 'empty') container.append(element(document, 'p',
+    'validate reported no structural diagnostics. This is not approval or satisfaction.'));
+  if (input.status === 'no-match') container.append(element(document, 'p',
+    'No items match this filter'));
+  for (const {item} of input.items) {
+    const row = element(document, 'article');
+    semanticEntity(row, 'finding', regionIntents.findings, item);
+    row.append(fields(document, item));
+    for (const endpoint of ['source', 'target']) {
+      if (item[endpoint]) row.append(button(document,
+        `Open ${endpoint} ${item[endpoint]}`, item[endpoint], select));
+    }
+    container.append(row);
+  }
+}

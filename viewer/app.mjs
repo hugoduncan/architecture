@@ -1,7 +1,7 @@
 import {ReadDriver} from './driver.mjs';
-import {listItems, modelSummary, detail} from './presentation.mjs';
+import {listItems, modelSummary, detail, structuralFindings} from './presentation.mjs';
 import {emptyRegion, regionDisplay} from './regions.mjs';
-import {renderMembership, renderSummary, renderFilters, renderList, renderRegionObservation, renderDetail} from './render.mjs';
+import {renderStructuralFindings, renderMembership, renderSummary, renderFilters, renderList, renderRegionObservation, renderDetail} from './render.mjs';
 
 const byId = id => document.getElementById(id);
 const driver = new ReadDriver();
@@ -32,6 +32,10 @@ function show() {
   for (const name of ['graph', 'detail-node', 'detail-status', 'structural', 'freshness']) {
     renderRegionObservation(byId(`${name}-observation`), regionDisplay(region(name)));
   }
+  const structural = region('structural');
+  renderStructuralFindings(byId('structural-content'),
+    structural.good ? structuralFindings(structural.good.result) : null, select,
+    {failed: Boolean(structural.failure)});
   const graph = region('graph').good;
   if (graph !== shownGraph) {
     shownGraph = graph;

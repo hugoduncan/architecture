@@ -19,7 +19,8 @@ class BrowserObservationTests(RepoFixture):
         if not Path(browser).is_file():
             self.skipTest('Set CHROMIUM to a current Chromium executable')
         self.repo.commit('model', {'R1': {'revision': 10**99 + 7},
-                                   'R2': {'links': [('Depends on', 'R1@' + str(10**99 + 7), 'R1')]}})
+                                   'R2': {'links': [('Depends on', 'R1@' + str(10**99 + 7), 'R1')]},
+                                   'R3': {'links': [('Depends on', 'R4', 'R4')]}, 'R4': {}})
         before = tree_state(self.repo.root)
         head = self.repo.git('rev-parse', 'HEAD')
         completed = threading.Event()
@@ -27,8 +28,8 @@ class BrowserObservationTests(RepoFixture):
         page = b'''<!doctype html><div id="part"></div><pre id="result">NOT RUN</pre>
 <script type="module">
 import {readGraph} from '/reads.mjs';
-import {renderRegionObservation, renderList, renderDetail, renderMembership} from '/render.mjs';
-import {listItems, detail} from '/presentation.mjs';
+import {renderStructuralFindings, renderRegionObservation, renderList, renderDetail, renderMembership} from '/render.mjs';
+import {structuralFindings, listItems, detail} from '/presentation.mjs';
 import {emptyRegion, prepareRegion, startRegion, finishRegion, failRegion,
   regionDisplay, skipRegion} from '/regions.mjs';
 const assert = (value, message) => { if (!value) throw Error(message); };
@@ -166,6 +167,34 @@ try {
     id => opened.push(id));
   part.querySelector('[data-role="relationship"] button').click();
   assert(opened.at(-1) === 'R2', 'incoming navigation');
+  const {readValidate} = await import('/reads.mjs');
+  const validation = await readValidate('working');
+  const findings = structuralFindings(validation);
+  renderStructuralFindings(part, findings, id => opened.push(id));
+  assert(text().includes('Showing ' + findings.total + ' of ' + findings.total),
+    'structural counts from validate');
+  assert(part.querySelectorAll('[data-role="finding"]').length === validation.diagnostics.length,
+    'each CLI diagnostic has a finding representation');
+  if (!validation.diagnostics.length) assert(text().includes(
+    'validate reported no structural diagnostics. This is not approval or satisfaction.'),
+    'empty is not approval');
+  const diagnostic = validation.diagnostics[0];
+  const finding = part.querySelector('[data-role="finding"]');
+  assert(finding && finding.dataset.intent === 'list-item'
+    && finding.dataset.priority === 'medium' && !finding.hasAttribute('data-state'),
+    'incomplete diagnostic semantic hooks');
+  for (const value of Object.values(diagnostic)) assert(finding.textContent.includes(String(value)),
+    'all supplied diagnostic fields are literal');
+  finding.querySelector('button').click();
+  assert(opened.at(-1) === diagnostic.source, 'diagnostic source navigation');
+  finding.querySelectorAll('button')[1].click();
+  assert(opened.at(-1) === diagnostic.target, 'diagnostic target navigation');
+  renderStructuralFindings(part, findings, id => opened.push(id), {failed: true});
+  assert(text().includes('Structural findings unavailable') && text().includes('Showing'),
+    'failure retains good findings separately');
+  renderStructuralFindings(part, null, id => opened.push(id), {failed: true});
+  assert(text() === 'Structural findings unavailable' && !part.querySelector('article'),
+    'initial failure invents no findings or counts');
   document.querySelector('#result').textContent = 'PASS: browser observations';
 } catch (error) { document.querySelector('#result').textContent = 'FAIL: ' + error.message; }
 await fetch('/test-result', {method: 'POST', body: document.querySelector('#result').textContent});

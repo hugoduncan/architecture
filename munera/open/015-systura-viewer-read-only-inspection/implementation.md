@@ -1737,3 +1737,16 @@
 - Next: connect these inputs to separate stream renderers and persistent controls.
   No visible findings behavior is claimed. Design and plan remain unchanged. No
   new components, dependencies, CLI behavior, or Clojure code were introduced.
+
+## Slice 5 — structural findings rendering (2026-11-17)
+
+- Connected validate results to structural content with CLI totals, literal
+  diagnostic fields, semantic hooks, and source/target navigation. Failed reads
+  show unavailable text while retained content stays under its own observation.
+- Verification: browser-observations and browser-app passed 2 tests (6.775 s);
+  Node passed 49 tests; git diff --check passed. Real CLI diagnostics exercise
+  field preservation and endpoint controls. Fixture corrections use a separate
+  unpinned Depends on edge so existing neighborhood assertions remain unchanged.
+- Next: persistent category controls and freshness rendering remain open, as do
+  full stream failure and empty-result acceptance checks. Design and plan remain
+  unchanged. No mocks, dependencies, components, CLI, or Clojure changes.
