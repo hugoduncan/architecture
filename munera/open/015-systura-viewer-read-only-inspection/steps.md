@@ -106,7 +106,8 @@ dated evidence in implementation.md, and a commit. Slices 1–2 and 4 are comple
   cover that defensive branch without substituting browser read responses.
 - [x] Add pure four-row evidence agreement inputs and result precedence; test null pins, missing edge, unavailable endpoints, pending-pin disagreement, and unchanged-HEAD-independent agreement.
 - [x] Add agreement renderer with four attributed value pairs and per-value provenance; verify real reads and unavailable-input displays in Chromium. App integration remains below.
-- [ ] Connect agreement inputs to evidence observations and rendering; verify real between-read changes and per-value provenance in Chromium.
+- [x] Connect agreement inputs to evidence observations and rendering; verify a real target revision commit before read 3, per-value HEAD provenance, disagreement, and explicit retry in Chromium.
+- [x] Verify a read-3 commit that changes text and HEAD but no compared value still agrees, with separate old/new provenance and retained basis text.
 - [x] Add pure evidence detail inputs with separate working facts/pending flags and HEAD endpoint fields, literal source text, and informational review questions; test unavailable and ambiguous inputs without borrowed values.
 - [x] Align evidence review questions with canonical CLI edge kinds; verify real depends-on input and unit coverage for addresses and unsupported kinds.
 - [x] Add attributed evidence fact and HEAD endpoint renderers with informational review questions and literal source/current text; verify real reads and unavailable inputs in Chromium.

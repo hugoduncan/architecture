@@ -2410,3 +2410,19 @@
   open. False exact availability still has renderer-only evidence because successful
   CLI occurrences always supply content. Design and plan remain unchanged; existing
   production behavior meets changed-set choice removal.
+
+
+## Slice 7 — between-read evidence agreement (2026-11-17)
+
+- Added real Chromium/CLI entry-barrier checks for a commit before target read 3.
+  A target revision change disagrees; a text-only same-revision commit agrees.
+  Each comparison value keeps its own HEAD provenance. Current and basis text stay
+  separate, and explicit same-key retry produces agreeing observations.
+- Verification: evidence-agreement passed 2 tests (6.603 s); evidence-ordering and
+  evidence-app passed 8 tests (31.080 s); Node passed 69 tests; diff check passed.
+  Repository/index preservation is checked before and after the deliberate commit;
+  exact CLI command order is checked without mocks.
+- Next: remaining acceptance-6–7 Refresh, adverse prose, and semantic override
+  checks remain open. Existing production behavior meets these agreement cases.
+  Design and plan remain unchanged; no dependencies, components, CLI behavior,
+  or Clojure changes were needed.
