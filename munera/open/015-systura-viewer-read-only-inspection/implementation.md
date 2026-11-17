@@ -1153,3 +1153,16 @@
     2 and 4–10, acceptance items 1–12, the handoff rule in project-decisions.md, and
     the integration-boundary section names. All local links in the 32 task files
     resolve (checked by script).
+
+## Guidance for the first plan-review design step
+
+- Scope: delete only the "## Planning review — 2026-11-17" section at the end
+  of plan.md (added in commit 69bac9d). Keep the final "Risks and limits"
+  paragraph ("No unresolved design ambiguity blocks execution. …"): it states
+  a risk and is not a review log. Do not edit steps.md, the design files, or the
+  decision files. Do not reopen the 42 resolved design steps.
+- The link claim is already checked: the first plan inconsistency review entry
+  above records that all local links resolve. Do not add a second line for it.
+- Rule source for the split: the Munera `task_dir`/`temporal_split` rules in the
+  project prompt (AGENTS.md context). Plan.md changes only when the approach
+  changes.
