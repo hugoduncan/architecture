@@ -206,3 +206,46 @@ dated evidence in implementation.md, and a commit. All nine implementation slice
 - [x] Update viewer/README.md with operations, startup options, limits, prototype status, and actual verification evidence.
 - [x] Update ramora/systura-viewer.md, viewer-model INDEX status, integration-boundary read/remaining-work sections, and the concise mementum/state.md snapshot.
 - [x] Validate Systura records, indexes, and documentation links; record deferred work and final evidence in task artifacts, then commit slice 9 without claiming full conformance.
+
+## Implementation review follow-ups — 2026-11-17
+
+- [ ] Preserve keyboard focus and open disclosures when unrelated regions update.
+  `viewer/app.mjs` calls `show()` for every queue notification and category change;
+  it rebuilds all observation blocks, both findings streams, and most evidence
+  content even when their inputs have not changed. In real Chromium, focusing and
+  activating a freshness category button moves focus to `document.body`. Opening
+  graph provenance and selecting a proposition closes that unrelated disclosure.
+  This also repeats full findings rendering for every read transition. Update only
+  changed regions, preserve disclosure state, and retain or restore focus when an
+  active control must be replaced. Use the existing graph/detail/history identity
+  checks as the local pattern. Add a focused regression for category activation and
+  unrelated selection/read completion, including evidence commit disclosures.
+
+- [ ] Show the required pending-state and absent-committed-reference information.
+  `renderList` in `viewer/render.mjs` shows only the Boolean `pending`, not the
+  `index`/`working` values supplied by `pending_states`. `renderDetail` prints
+  `committed_reference: null` rather than “No committed reference”. The design's
+  state-selection section requires those visible distinctions. Render the actual
+  pending states in list items and an explicit absent-reference label in detail.
+  Keep raw CLI values unchanged. Extend the existing pending/facet checks: the
+  current facet test explicitly accepts the raw string `null` and does not catch
+  this omission.
+
+- [ ] Connect the priority rules to actual detail freshness, agreement, and read
+  displays, not only to the pure priority function. `renderDetailFreshness` applies
+  relationship semantics to the node edge and appends status fields without a
+  Finding representation. A real between-read pin disagreement therefore has
+  `data-role="relationship"` and `data-priority="low"`. The design requires status
+  entries to be Findings and disagreement to have high priority. Observation and
+  agreement renderers also omit priority hooks, so failed reads, retained stale
+  data, and evidence disagreement do not receive their specified emphasis. Apply
+  the existing priority function at these rendering boundaries and add focused DOM
+  assertions for high/medium priority, while preserving status, reason, identity,
+  provenance, and controls.
+
+- [ ] Correct the stale completion statements in `ramora/systura-viewer.md` and
+  `systura/systura-viewer/INDEX/integration-boundary.md`. Both still say native-select
+  activation, final accessibility reconciliation, and the Systura decision handoff
+  remain open. The task evidence and VIEW-D13–VIEW-D20 mapping record those steps
+  as complete. Reconcile these descriptions with the recorded evidence and retain
+  its limits; do not imply approval or completion of the new review follow-ups.

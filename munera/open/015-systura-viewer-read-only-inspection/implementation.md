@@ -3448,3 +3448,7 @@
 - Next reviewer: use the final evidence map and VIEW-D13–VIEW-D20 mapping. The
   task remains open for review; no further implementation slice is identified.
   File-link validation does not check fragment anchors or external URLs.
+
+## Implementation review — 2026-11-17
+
+- Added 4 steps to be addressed.
