@@ -31,6 +31,7 @@ dated evidence in implementation.md, and a commit. Slices 1–2 are complete; sl
 - [x] Add send-time basis request resolution; test exact pins and rejection of missing, ambiguous, unpinned, or retained stale status.
 - [x] Add the browser queue driver and verify change-table reads, conditional basis resolution, and failure continuation through real Chromium/service/CLI reads.
 - [x] Verify driver Refresh/selection overlap with a real CLI entry barrier: sequential sends, superseded unsent detail drops, and remaining findings before new detail.
+- [x] Verify an obsolete sent detail response is discarded at the driver boundary with a real CLI entry barrier; the replacement detail and status complete.
 - [ ] Connect the driver to app controls and regional rendering; verify control-driven overlap and obsolete sent responses with real entry barriers.
 - [ ] Add Working/HEAD selection and page-open scheduling; verify graph, validate, status-all open order and fixed-state exclusion on state changes.
 - [ ] Implement representation selection, nested overrides, fallback diagnostics, and independent priority mapping; test every supported pair and unchanged meaning under priority changes.

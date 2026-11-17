@@ -17,6 +17,12 @@ from tests.systura_viewer_barriers import cli_barrier
 
 class DriverOrderingTests(RepoFixture):
     def test_selection_drops_unsent_detail_behind_refresh(self):
+        self.check_selection_overlap('refresh')
+
+    def test_selection_discards_obsolete_sent_detail(self):
+        self.check_selection_overlap('select')
+
+    def check_selection_overlap(self, action):
         browser = (os.environ.get('CHROMIUM') or shutil.which('chromium')
                    or '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome')
         if not Path(browser).is_file():
@@ -34,23 +40,39 @@ const assert = (value, message) => { if (!value) throw Error(message); };
 let outcome;
 try {
   const driver = new ReadDriver();
-  const drained = driver.change('refresh', {selected: 'R1'});
+  const drained = driver.change('ACTION', {selected: 'R1'});
+  const obsolete = driver.state.regions['detail-node'].generation;
+  const observed = [];
+  driver.addEventListener('change', () => {
+    const good = driver.state.regions['detail-node'].good;
+    if (good) observed.push(good.result.node.id);
+  });
   const blocked = await fetch('/blocked', {method: 'POST'});
   assert(blocked.ok, 'CLI entry barrier');
   driver.change('select', {selected: 'R2', previousSelected: 'R1'});
   assert(driver.state.regions['detail-node'].phase === 'waiting', 'selection waits');
-  assert(driver.state.active.region === 'graph', 'only graph active');
+  assert(driver.state.active.region === 'ACTIVE', 'only first read active');
+  assert(driver.state.regions['detail-node'].generation > obsolete, 'new generation');
   await fetch('/release', {method: 'POST'});
   await drained;
   assert(driver.state.regions['detail-node'].good.result.node.id === 'R2', 'new detail');
   assert(driver.state.regions['detail-status'].good.result.id === 'R2', 'new status');
-  assert(driver.state.regions.structural.good !== null, 'structural completes');
-  assert(driver.state.regions.freshness.good !== null, 'freshness completes');
+  assert(!observed.includes('R1'), 'obsolete detail never published');
+  FINDINGS
   assert(driver.state.active === null && driver.state.pending.length === 0, 'drained');
   outcome = 'PASS';
 } catch (error) { outcome = 'FAIL: ' + error.message; }
 await fetch('/result', {method: 'POST', body: outcome});
 </script>'''
+        page = (page.replace(b'ACTION', action.encode())
+                .replace(b'ACTIVE', b'graph' if action == 'refresh' else b'detail-node')
+                .replace(b'FINDINGS', b"assert(driver.state.regions.structural.good !== null, 'structural completes'); assert(driver.state.regions.freshness.good !== null, 'freshness completes');" if action == 'refresh' else b''))
+        expected_reads = ([
+            '/api/graph?state=working', '/api/validate?state=working',
+            '/api/status?all=true&state=working',
+        ] if action == 'refresh' else ['/api/node?id=R1&state=working']) + [
+            '/api/node?id=R2&state=working', '/api/status?id=R2&state=working',
+        ]
 
         class Handler(ViewerHandler):
             def do_GET(self):
@@ -66,7 +88,7 @@ await fetch('/result', {method: 'POST', body: outcome});
                     self.send_bytes(200 if blocked.wait(10) else 500, b'', 'text/plain')
                 elif self.path == '/release':
                     # No later request may reach HTTP while the first CLI is held.
-                    if reads != ['/api/graph?state=working']:
+                    if reads != expected_reads[:1]:
                         errors.append('concurrent browser sends: ' + repr(reads))
                     release.set()
                     self.send_bytes(200, b'', 'text/plain')
@@ -86,7 +108,7 @@ await fetch('/result', {method: 'POST', body: outcome});
 
             def entries():
                 try:
-                    for index in range(5):
+                    for index in range(len(expected_reads)):
                         with listener.accept()[0] as connection:
                             stream = connection.makefile('rb')
                             stream.readline()  # PID precedes the argument record.
@@ -126,12 +148,9 @@ await fetch('/result', {method: 'POST', body: outcome});
                     worker.join(timeout=20)
             self.assertFalse(worker.is_alive())
         self.assertEqual([], errors)
-        self.assertEqual([
-            '/api/graph?state=working', '/api/validate?state=working',
-            '/api/status?all=true&state=working', '/api/node?id=R2&state=working',
-            '/api/status?id=R2&state=working',
-        ], reads)
-        self.assertEqual(['graph', 'validate', 'status', 'node', 'status'],
-                         [args[2] for args in arguments])
+        self.assertEqual(expected_reads, reads)
+        expected_operations = (['graph', 'validate', 'status', 'node', 'status']
+                               if action == 'refresh' else ['node', 'node', 'status'])
+        self.assertEqual(expected_operations, [args[2] for args in arguments])
         self.assertEqual(before, tree_state(self.repo.root))
         self.assertEqual(head, self.repo.git('rev-parse', 'HEAD'))

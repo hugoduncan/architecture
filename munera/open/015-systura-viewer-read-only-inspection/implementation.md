@@ -1458,3 +1458,15 @@
   regional rendering; test obsolete sent responses and control-driven overlap.
   This test establishes driver overlap, not UI acceptance. Design and plan remain
   unchanged; steps now distinguish this evidence from the pending integration.
+
+## Slice 3 — obsolete sent detail (2026-11-17)
+
+- Extended the real Chromium/CLI entry-barrier test to hold an R1 node read,
+  select R2, then release R1. No R1 result is published; R2 node and status
+  complete. The unsent R1 status is dropped. Repository bytes and HEAD stay
+  unchanged. The shared harness also retains the Refresh overlap case.
+- Verification: driver-ordering module passed 2 tests (3.284 s); Node suite
+  passed 34 tests; `git diff --check` passed. No mocks or dependencies added.
+- Next: connect app controls to the driver and regional rendering. This is
+  driver-level evidence only, not control-driven UI acceptance. Design and plan
+  remain unchanged; steps distinguish this completed test from UI integration.
