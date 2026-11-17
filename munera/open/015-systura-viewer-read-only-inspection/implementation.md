@@ -105,6 +105,11 @@
     ownership split. The exploration-and-findings split left no links to old anchors.
 - 2026-11-17 seventh ambiguity review added 1 new design step (where a
   representation shows its read state).
+- 2026-11-17 seventh inconsistency review: no inconsistency review feedback.
+  - `node --state head` also carries `pending`/`pending_states` (checked
+    2026-11-17). So the source and current panes (`detail`, head read) can show
+    pending state beside the endpoint pending flags from the status entry. This is
+    not a conflict: each value shows its read (invariant 2).
 
 ## Guidance for addressing the design steps
 
