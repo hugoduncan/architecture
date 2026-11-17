@@ -3114,3 +3114,16 @@
 - Next: investigate native popup handling or a different real browser input path.
   The native-select item remains open. Design is unchanged; plan and steps retain
   the failed-input evidence to avoid repeating it. No dependencies or Clojure changes.
+
+
+## Slice 8 — focus emulation and headed input investigation (2026-11-17)
+
+- Focus emulation with Home/End left the native state selector unchanged. Headed
+  Chromium with focus emulation and Arrow/Enter also left it unchanged; a headed
+  Space/Arrow/Enter run timed out. Removed the experimental changes. These results
+  do not establish a product defect or complete native-select acceptance.
+- Verification after removal: keyboard and observations passed 2 tests (14.272 s);
+  Node passed 69 tests; git diff --check passed. No production or test changes remain.
+- Next: native popup handling still needs investigation. Do not repeat these input
+  paths as if untested. Design remains unchanged; plan and steps retain this evidence
+  limit. No mocks, dependencies, components, CLI, or Clojure changes were needed.
