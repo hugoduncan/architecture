@@ -98,7 +98,8 @@ dated evidence in implementation.md, and a commit. Slices 1–2 and 4 are comple
 - [x] Add pure four-row evidence agreement inputs and result precedence; test null pins, missing edge, unavailable endpoints, pending-pin disagreement, and unchanged-HEAD-independent agreement.
 - [ ] Connect agreement inputs to evidence observations and rendering; verify real between-read changes and per-value provenance in Chromium.
 - [ ] Render attributed edge facts, endpoint values, review questions, and literal source/basis/current panes; verify distinct pending and lifecycle values across states.
-- [ ] Add explicit occurrence choice and retention by commit list; test changed occurrence sets, unavailable exact content, and no default among multiple occurrences.
+- [x] Add pure basis selection and retention by complete commit list; test changed occurrence sets, unavailable exact content, and no default among multiple occurrences.
+- [ ] Connect explicit occurrence controls and retention to evidence rendering; verify changed occurrence sets, unavailable exact content, and no default among multiple occurrences in Chromium.
 - [ ] Implement same-key/different-key Inspect and Close; verify immediate removal, dropped reads, discarded late responses, and focus lookup/fallback after re-render.
 - [ ] Run acceptance 6–7 with read-3 commit barriers, kept-basis no-read states, adverse prose, and semantic overrides; record results and commit slice 7.
 

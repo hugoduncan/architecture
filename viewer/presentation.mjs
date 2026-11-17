@@ -224,3 +224,22 @@ export function evidenceAgreement(edge, statusResult, sourceResult, targetResult
         : 'Evidence reads agree on revisions and pin.',
     note: 'This does not prove identical text or approval.'};
 }
+
+// A choice identifies an exact occurrence by its complete commit list, not its
+// position. Call only for a successful basis read; failures retain the old view.
+export function basisSelection(result, previousResult = null, chosenCommits = null) {
+  const key = occurrence => JSON.stringify(occurrence.commits);
+  const items = result.occurrences;
+  const sameReference = previousResult?.id === result.id &&
+    previousResult?.revision === result.revision;
+  const previousKeys = previousResult?.occurrences.map(key).sort();
+  const unchanged = sameReference &&
+    JSON.stringify(previousKeys) === JSON.stringify(items.map(key).sort());
+  const selected = items.length === 1 ? items[0] : unchanged && chosenCommits
+    ? items.find(item => key(item) === JSON.stringify(chosenCommits)) ?? null : null;
+  return {selected, chosenCommits: selected ? [...selected.commits] : null,
+    message: !items.length ? 'No retained occurrences.' : !selected
+      ? 'Choose a retained occurrence.' : !selected.exact_available
+        ? 'Exact content unavailable for this occurrence.' : '',
+    content: selected?.exact_available ? selected.content : null};
+}

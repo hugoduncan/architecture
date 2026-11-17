@@ -2010,3 +2010,16 @@
   successful current reads. Render provenance from each owning region. These
   tests do not establish browser evidence acceptance. Design and plan remain
   unchanged; steps separate the pure foundation from pending integration.
+
+## Slice 7 — retained basis selection inputs (2026-11-17)
+
+- Added pure basisSelection inputs. Multiple occurrences require a choice; one
+  occurrence is shown directly. Choice survives reordered occurrences only when
+  the reference and complete occurrence set stay unchanged, using full commit lists.
+  Unavailable exact content is suppressed without discarding occurrence metadata.
+- Verification: Node suite passed 65 tests; git diff --check passed. Tests exercise
+  real pure logic without mocks. No dependencies, CLI, or Clojure changes.
+- Next: connect explicit controls to these inputs and evidence observations. Pass
+  successful basis results only; failed or skipped reads must retain their earlier
+  view under regional stale labels. Browser integration remains open. Design and
+  plan remain unchanged; the checklist separates this foundation from UI evidence.
