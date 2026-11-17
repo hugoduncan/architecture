@@ -93,6 +93,8 @@
     (requested and reported state both shown). It does not conflict with project
     decision 7 ("cannot be shown side by side"): a stale result beside a failure is
     not a second view. It is task-014 failure policy, not a new handoff decision.
+- 2026-11-17 sixth ambiguity review added 1 new design step (findings category
+  filter across refresh).
 
 ## Guidance for addressing the design steps
 

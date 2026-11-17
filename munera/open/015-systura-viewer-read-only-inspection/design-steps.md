@@ -206,3 +206,17 @@
   the earlier proposition's detail to stay stale after a failed read for a newly
   selected proposition, which the rule forbids. `read-boundary.md` is at 1000
   counted words: trim an equal amount.
+- [ ] Define how a findings category filter behaves across Refresh and state change.
+  The facet filters have a rule: "If a selected value is absent after refresh, keep
+  the filter and state that the value is not in the loaded graph." The findings
+  category filters ("Summaries and filters" in `exploration-and-findings.md`) have
+  no such rule. The structural stream has "one count for each `severity` value in
+  the stream", so a new `validate` read can have no count for the active severity.
+  Example: the filter is `incomplete`, and the user fixes the last incomplete pin,
+  then refreshes. Either the filter stays with no matching count, or it clears.
+  State whether an active category filter persists across Refresh and a state
+  change, and what the stream list shows when its category is absent (VIEW-R12
+  separates "no filter matches" from a valid empty result). Freshness statuses are
+  a fixed set, so a zero count can stay. Add the case to acceptance item 4.
+  `exploration-and-findings.md` is near the ramora 1000-word limit: trim an equal
+  amount.
