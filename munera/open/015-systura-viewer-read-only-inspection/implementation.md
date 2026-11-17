@@ -121,6 +121,11 @@
     ambiguity, not an architectural misfit; left for the ambiguity turn.
   - No links point to the old `semantic-presentation.md` anchors after its split.
 
+- 2026-11-17 eighth ambiguity review added 1 new design step (`data-state`
+  values and carrier).
+  - Task-014 `viewer/` sets no `data-*` hooks, so no current behavior decides
+    the value set.
+
 ## Guidance for addressing the design steps
 
 - Principles: resolve each step without changing scope, adding CLI reads, or

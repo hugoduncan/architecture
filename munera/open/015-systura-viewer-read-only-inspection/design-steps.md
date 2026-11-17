@@ -254,3 +254,14 @@
   state from its region. Examples: the edge facts (`working`) and the basis pane
   (`retained`) inside the evidence region, and the retained-history list inside the
   detail region (selected state). Write acceptance item 7 to match.
+- [ ] Define the values and the carrier element of the `data-state` hook.
+  `priority-hooks-and-skill.md` lists `data-state` as a styling hook but gives
+  no values. Two value sets in the design can use the name "state": the load
+  frame (`loading`, `ready`, `stale`, `failed`, in "Vocabulary") and the read
+  state (`working`, `head`, `retained`, in "Read-state label"). The vocabulary
+  also has the review-step frame `inspect`, and no hook is named for it. The
+  readings give different DOM and CSS. State which value set `data-state`
+  carries, which element sets it (observation block, region, or part), and
+  whether another hook (for example `data-frame`) carries the other set and the
+  `inspect` step, or whether that set gets no hook. Do not use one hook for two
+  value sets. Keep the visible text labels; the hooks are only styling inputs.
