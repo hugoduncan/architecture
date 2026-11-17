@@ -1,0 +1,122 @@
+"""Real Chromium fetches through the production HTTP and CLI boundaries."""
+
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import tempfile
+import threading
+
+from scripts.systura_viewer_http import ViewerHandler, ViewerServer
+from scripts.systura_viewer_process import ReadAdapter
+from tests.systura_fixtures import RepoFixture, tree_state
+
+
+class BrowserEvidencePendingAppTests(RepoFixture):
+    def test_working_retirement_keeps_head_fields_separate(self):
+        browser = (os.environ.get('CHROMIUM') or shutil.which('chromium')
+                   or '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome')
+        if not Path(browser).is_file():
+            self.skipTest('Set CHROMIUM to a current Chromium executable')
+        records = {'A': {}, 'B': {'links': [('Depends on', 'A@1', 'A')]}}
+        self.repo.commit('committed active endpoints', records)
+        records['A'].update(archived=True, revision=2, body='Working retired target.')
+        records['B']['body'] = 'Working source notes.'
+        self.repo.write(records)
+        before = tree_state(self.repo.root)
+        head = self.repo.git('rev-parse', 'HEAD')
+        completed = threading.Event()
+        outcomes = []
+        page = Path('viewer/index.html').read_text().replace('</body>', r"""
+<script type="module">
+const assert = (value, message) => { if (!value) throw Error(message); };
+const byId = id => document.getElementById(id);
+const wait = predicate => new Promise(resolve => {
+  if (predicate()) return resolve();
+  const observer = new MutationObserver(() => {
+    if (predicate()) { observer.disconnect(); resolve(); }
+  });
+  observer.observe(document.body, {subtree: true, childList: true, attributes: true});
+});
+const ready = id => document.querySelector(`#${id}-observation [data-state="ready"]`);
+const fields = container => Object.fromEntries([...container.querySelectorAll('dt')]
+  .map(term => [term.textContent, term.nextElementSibling.textContent]));
+let outcome;
+try {
+  await wait(() => ready('freshness'));
+  for (const state of ['working', 'head']) {
+    if (state === 'head') {
+      byId('close-evidence').click();
+      byId('state').value = state;
+      byId('state').dispatchEvent(new Event('change'));
+      await wait(() => ready('freshness'));
+    }
+    [...document.querySelectorAll('#list button')]
+      .find(button => button.textContent.startsWith('B:')).click();
+    await wait(() => ready('detail-status'));
+    document.querySelector('#detail [data-inspect-location]').click();
+    await wait(() => byId('evidence-comparison').querySelector('[data-role="basis-pane"] [data-state="ready"]'));
+    const facts = byId('evidence-status-content');
+    const source = byId('evidence-source-content');
+    const target = byId('evidence-comparison').querySelector('[data-role="current-target"]');
+    assert(fields(facts).target_lifecycle === 'retired', state + ': working retirement');
+    assert(fields(facts)['target_revision (working; status read)'] === '2', 'working revision');
+    assert(fields(facts)['target_committed_revision (committed; status read)'] === '1', 'committed revision');
+    for (const [role, id, pane] of [['source', 'B', source], ['target', 'A', target]]) {
+      assert(facts.textContent.includes(role + ' ' + id + ' pending (working status read): true'), 'status pending');
+      assert(fields(pane)['Lifecycle (HEAD node read)'] === 'active', 'HEAD active lifecycle');
+      assert(!pane.textContent.includes('Working '), 'no working text in committed pane');
+      assert(!pane.textContent.includes('pending'), 'no borrowed pending flags');
+      assert(pane.querySelector('pre').textContent.includes('Text.'), 'literal committed content');
+    }
+    assert(facts.textContent.includes('Uncommitted changes; committed content shown'), 'pending explanation');
+    assert(byId('evidence-status-observation').textContent.includes('Read state: working'), 'status provenance');
+    assert(byId('evidence-source-observation').textContent.includes('Read state: head'), 'source provenance');
+    assert(byId('evidence-comparison').querySelector('[data-role="current-pane"]').textContent.includes('Read state: head'), 'target provenance');
+    assert(byId('evidence-agreement').textContent.includes('Evidence reads agree on revisions and pin.'),
+      'working lifecycle and revision differences do not change committed agreement');
+  }
+  outcome = 'PASS: app evidence attribution';
+} catch (error) { outcome = 'FAIL: ' + error.message; }
+await fetch('/test-result', {method: 'POST', body: outcome});
+</script></body>""").encode()
+
+        class TestPageHandler(ViewerHandler):
+            def do_POST(self):
+                if self.path == '/test-result':
+                    outcomes.append(self.rfile.read(int(self.headers['Content-Length'])).decode())
+                    self.send_bytes(200, b'ok', 'text/plain')
+                    completed.set()
+                else:
+                    super().do_POST()
+
+            def do_GET(self):
+                if self.path == '/test-page':
+                    self.send_bytes(200, page, 'text/html; charset=utf-8')
+                else:
+                    super().do_GET()
+
+        adapter = ReadAdapter(self.repo.root)
+        self.addCleanup(adapter.close)
+        with ViewerServer(adapter) as server:
+            server.RequestHandlerClass = TestPageHandler
+            thread = threading.Thread(target=server.serve_forever)
+            thread.start()
+            try:
+                with tempfile.TemporaryDirectory() as profile:
+                    process = subprocess.Popen([
+                        browser, '--headless', '--no-first-run',
+                        '--disable-background-networking', f'--user-data-dir={profile}',
+                        f'http://127.0.0.1:{server.server_port}/test-page',
+                    ], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                    try:
+                        self.assertTrue(completed.wait(20), 'Browser did not report a result')
+                        self.assertEqual(['PASS: app evidence attribution'], outcomes)
+                    finally:
+                        process.terminate()
+                        process.wait(timeout=10)
+            finally:
+                server.shutdown()
+                thread.join()
+        self.assertEqual(before, tree_state(self.repo.root))
+        self.assertEqual(head, self.repo.git('rev-parse', 'HEAD'))

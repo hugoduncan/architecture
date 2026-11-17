@@ -112,7 +112,7 @@ dated evidence in implementation.md, and a commit. Slices 1–2 and 4 are comple
 - [x] Add attributed evidence fact and HEAD endpoint renderers with informational review questions and literal source/current text; verify real reads and unavailable inputs in Chromium.
 - [x] Verify evidence renderers with real working retirement and pending endpoints: distinct working/HEAD revisions, lifecycles, literal content, and status-owned pending flags.
 - [x] Add comparison pane layout with separate observation/content containers; verify real retained/HEAD text placement and wide/narrow geometry in Chromium.
-- [ ] Connect attributed facts and source/basis/current panes to app observations and comparison layout; verify distinct pending and lifecycle values across states.
+- [x] Connect attributed facts and source/basis/current panes to app observations and comparison layout; verify distinct pending and lifecycle values across states.
 - [x] Add pure basis selection and retention by complete commit list; test changed occurrence sets, unavailable exact content, and no default among multiple occurrences.
 - [x] Add retained-basis occurrence renderer and explicit commit-list controls; verify real same-revision choices, full commits, exact content, and single-occurrence display in Chromium.
 - [x] Verify retained-basis renderer choice retention after reordering, choice reset for changed occurrence sets, and unavailable exact content in Chromium. Explicit display inputs cover unavailable content; no CLI response is replaced.

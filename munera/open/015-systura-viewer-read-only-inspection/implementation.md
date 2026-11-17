@@ -2276,3 +2276,18 @@
 - Next: overlapping Inspect and between-read agreement changes remain open.
   Existing production behavior meets this fallback case. Design and plan remain
   unchanged; no dependencies, components, CLI behavior, or Clojure changes.
+
+
+## Slice 7 — pending evidence through app controls (2026-11-17)
+
+- Added real app/Chromium coverage for an uncommitted target retirement and source
+  text change in both selector states. Working facts retain revision 2, retired
+  lifecycle, and pending flags; committed panes retain active lifecycle and literal
+  committed text. Separate regional state labels remain visible. These differences
+  do not change agreement over committed revisions and pin.
+- Verification: browser-evidence-pending-app passed 1 test (4.336 s); evidence-app
+  and evidence-attribution passed 2 tests (11.116 s); Node passed 69 tests;
+  git diff --check passed. Repository bytes, index, and HEAD remain unchanged.
+- Next: overlapping Inspect and between-read agreement changes remain open. Existing
+  production behavior meets this attribution check. Design and plan remain unchanged;
+  no mocks, dependencies, components, CLI behavior, or Clojure changes were needed.
