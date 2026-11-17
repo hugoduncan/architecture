@@ -1,7 +1,7 @@
 import {ReadDriver} from './driver.mjs';
-import {listItems, modelSummary, detail, structuralFindings} from './presentation.mjs';
+import {listItems, modelSummary, detail, structuralFindings, freshnessFindings} from './presentation.mjs';
 import {emptyRegion, regionDisplay} from './regions.mjs';
-import {renderStructuralFindings, renderMembership, renderSummary, renderFilters, renderList, renderRegionObservation, renderDetail} from './render.mjs';
+import {renderFreshnessFindings, renderStructuralFindings, renderMembership, renderSummary, renderFilters, renderList, renderRegionObservation, renderDetail} from './render.mjs';
 
 const byId = id => document.getElementById(id);
 const driver = new ReadDriver();
@@ -36,6 +36,10 @@ function show() {
   renderStructuralFindings(byId('structural-content'),
     structural.good ? structuralFindings(structural.good.result) : null, select,
     {failed: Boolean(structural.failure)});
+  const freshness = region('freshness');
+  renderFreshnessFindings(byId('freshness-content'),
+    freshness.good ? freshnessFindings(freshness.good.result) : null, select,
+    {failed: Boolean(freshness.failure)});
   const graph = region('graph').good;
   if (graph !== shownGraph) {
     shownGraph = graph;

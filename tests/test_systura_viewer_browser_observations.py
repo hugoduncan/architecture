@@ -28,8 +28,8 @@ class BrowserObservationTests(RepoFixture):
         page = b'''<!doctype html><div id="part"></div><pre id="result">NOT RUN</pre>
 <script type="module">
 import {readGraph} from '/reads.mjs';
-import {renderStructuralFindings, renderRegionObservation, renderList, renderDetail, renderMembership} from '/render.mjs';
-import {structuralFindings, listItems, detail} from '/presentation.mjs';
+import {renderFreshnessFindings, renderStructuralFindings, renderRegionObservation, renderList, renderDetail, renderMembership} from '/render.mjs';
+import {freshnessFindings, structuralFindings, listItems, detail} from '/presentation.mjs';
 import {emptyRegion, prepareRegion, startRegion, finishRegion, failRegion,
   regionDisplay, skipRegion} from '/regions.mjs';
 const assert = (value, message) => { if (!value) throw Error(message); };
@@ -195,6 +195,39 @@ try {
   renderStructuralFindings(part, null, id => opened.push(id), {failed: true});
   assert(text() === 'Structural findings unavailable' && !part.querySelector('article'),
     'initial failure invents no findings or counts');
+  const {readStatus, readAllStatus} = await import('/reads.mjs');
+  const status = await readAllStatus('working');
+  const freshness = freshnessFindings(status);
+  renderFreshnessFindings(part, freshness, id => opened.push(id));
+  const freshnessRows = [...part.querySelectorAll('[data-role="finding"]')];
+  assert(freshnessRows.length === freshness.total && freshnessRows.length === 2, 'real status entries');
+  for (const [index, {item}] of freshness.items.entries()) {
+    const row = freshnessRows[index];
+    assert(row.dataset.intent === 'list-item' && !row.hasAttribute('data-state'),
+      'freshness semantic hooks');
+    for (const value of Object.values(item)) assert(row.textContent.includes(
+      typeof value === 'string' ? value : JSON.stringify(value)), 'literal status fields');
+    row.querySelector('button').click();
+    assert(opened.at(-1) === item.source, 'freshness source navigation');
+    row.querySelectorAll('button')[1].click();
+    assert(opened.at(-1) === item.target, 'freshness target navigation');
+  }
+  assert(text().includes('It is not approval. Statuses are direct; nothing is propagated.'),
+    'bounded meaning of fresh');
+  const diagnostics = part.querySelector('[aria-label="Freshness stream diagnostics"]');
+  for (const item of status.diagnostics) for (const value of Object.values(item))
+    assert(diagnostics.textContent.includes(String(value)), 'stream diagnostics preserved');
+  renderFreshnessFindings(part, freshnessFindings(status, 'stale'), () => {});
+  assert(text().includes('No items match this filter') && text().includes('hidden: 2'),
+    'zero matching category is not an empty stream');
+  renderFreshnessFindings(part, freshness, () => {}, {failed: true});
+  assert(text().includes('Freshness unavailable') && part.querySelector('article'),
+    'failed status keeps good content');
+  renderFreshnessFindings(part, null, () => {}, {failed: true});
+  assert(text() === 'Freshness unavailable', 'initial failure invents no counts');
+  renderFreshnessFindings(part, freshnessFindings(await readStatus('R1', 'working')), () => {});
+  assert(text().includes('status reported no relationship freshness entries.')
+    && !text().includes('No items match'), 'real empty status');
   document.querySelector('#result').textContent = 'PASS: browser observations';
 } catch (error) { document.querySelector('#result').textContent = 'FAIL: ' + error.message; }
 await fetch('/test-result', {method: 'POST', body: document.querySelector('#result').textContent});
@@ -229,7 +262,7 @@ await fetch('/test-result', {method: 'POST', body: document.querySelector('#resu
                         f'http://127.0.0.1:{server.server_port}/test-page',
                     ], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
                     try:
-                        self.assertTrue(completed.wait(20), 'Browser did not report a result')
+                        self.assertTrue(completed.wait(20), 'BfreshnessRowser did not report a result')
                         self.assertEqual(['PASS: browser observations'], outcomes)
                     finally:
                         process.terminate()

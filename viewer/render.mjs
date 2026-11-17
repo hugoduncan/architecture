@@ -261,3 +261,33 @@ export function renderStructuralFindings(container, input, select, {failed = fal
     container.append(row);
   }
 }
+
+// Status content remains independent of validate and of proposition filters.
+export function renderFreshnessFindings(container, input, select, {failed = false} = {}) {
+  const document = container.ownerDocument;
+  container.replaceChildren();
+  if (failed) container.append(element(document, 'p', 'Freshness unavailable'));
+  if (!input) return;
+  container.append(element(document, 'p',
+    'Fresh means the pin matches the committed target revision. It is not approval. Statuses are direct; nothing is propagated.'),
+    fields(document, Object.fromEntries(input.counts.map(({value, count}) => [value, count]))),
+    element(document, 'p', `Showing ${input.visible} of ${input.total}; hidden: ${input.hidden}.`));
+  if (input.status === 'empty') container.append(element(document, 'p',
+    'status reported no relationship freshness entries.'));
+  if (input.status === 'no-match') container.append(element(document, 'p',
+    'No items match this filter'));
+  for (const {item} of input.items) {
+    const row = element(document, 'article');
+    semanticEntity(row, 'finding', regionIntents.findings, item);
+    row.append(fields(document, item));
+    for (const endpoint of ['source', 'target']) {
+      row.append(button(document, `Open ${endpoint} ${item[endpoint]}`, item[endpoint], select));
+    }
+    container.append(row);
+  }
+  const diagnostics = element(document, 'section');
+  diagnostics.setAttribute('aria-label', 'Freshness stream diagnostics');
+  diagnostics.append(element(document, 'h3', 'Stream diagnostics'));
+  for (const item of input.diagnostics) diagnostics.append(fields(document, item));
+  container.append(diagnostics);
+}

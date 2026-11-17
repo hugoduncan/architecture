@@ -1750,3 +1750,17 @@
 - Next: persistent category controls and freshness rendering remain open, as do
   full stream failure and empty-result acceptance checks. Design and plan remain
   unchanged. No mocks, dependencies, components, CLI, or Clojure changes.
+
+
+## Slice 5 — freshness findings rendering (2026-11-17)
+
+- Connected status-all results to separate freshness content: four category counts,
+  literal fields, endpoint controls, stream diagnostics, and the direct-only,
+  not-approval note. Failures retain good content without inventing counts.
+- Verification: browser-observations and browser-app passed 2 tests (6.741 s);
+  Node passed 49 tests; git diff --check passed. Real CLI reads cover populated,
+  empty, and no-match displays. A duplicate test variable caused the first browser
+  run to time out; corrected before the passing run. No mocks or dependencies.
+- Next: persistent category controls, outgoing detail freshness, and full stream
+  failure checks. Inspect evidence controls remain with slice 7, not implemented
+  here. Design and plan remain unchanged. No CLI or Clojure changes.
