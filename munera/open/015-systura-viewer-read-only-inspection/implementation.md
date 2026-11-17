@@ -35,6 +35,21 @@
 
 - 2026-11-17 second inconsistency review added 2 new design steps.
 
+- 2026-11-17 third architecture review (after all 17 steps were resolved): no
+  architectural review feedback.
+  - Checked the second-round changes against VIEW-D2/VIEW-R4/VIEW-R6, the
+    semantic-UI skill, and `systura-protocol/relationships.md` and
+    `definition-fields.md`. The agreement rows cover the VIEW-D2 review values.
+    Lifecycle is not in that set, so not comparing it fits. All candidate links use
+    valid relation and type pairs.
+  - The acceptance item 6 seam fits testing-without-mocks: `cli_barrier` always
+    continues into the real CLI. The helper sends only the PID, so read 3 must be
+    found from its arguments (planning detail, not a design misfit).
+  - `wc -w` gives more than 1000 for `exploration-and-findings.md` (1032) and
+    `project-decisions.md` (1056), because table pipes and dashes count as words.
+    The ramora measure recorded above (tokens with a letter or digit) gives under
+    1000. Do not file this again unless real prose grows.
+
 ## Guidance for addressing the design steps
 
 - Principles: resolve each step without changing scope, adding CLI reads, or
