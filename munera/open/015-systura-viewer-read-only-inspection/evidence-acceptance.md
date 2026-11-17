@@ -241,3 +241,25 @@ tests.test_systura_viewer_browser_layout tests.test_systura_viewer_browser_obser
 passed 5 tests (26.739 s). `node --test viewer/tests/*.test.mjs` passed 69 tests
 without skips. These checks use real Chromium, HTTP, CLI, and temporary Git
 repositories, with repository/index/HEAD preservation checks.
+
+
+## Acceptance 10 reconciliation — 2026-11-17
+
+The following map closes basic accessibility for this prototype. It does not
+claim WCAG conformance or spoken screen-reader verification.
+
+| Clause | Executed evidence |
+|---|---|
+| Keyboard, labels, visible focus | `browser_keyboard`: real key events activate both state options, all facets, reset, model-summary facets, history/revision/disclosure controls, findings category/severity/reset/endpoints, Inspect, evidence endpoints, occurrence choices, and Close. The keyboard helpers check visible focus; Chromium's accessibility tree supplies control names. |
+| States as text | `browser_observations`: waiting, loading, stale, failed, unavailable, empty, and completed regional displays retain explicit text. `browser_empty` checks empty model and no-match results. `browser_keyboard` checks loading and disconnection text in the accessibility tree, including polite status semantics. Earlier regional failure tests supply real dependency-failure evidence; direct renderer inputs are not substituted CLI responses. |
+| Close focus | `browser_keyboard`: original detail opener, same-edge replacement in target detail, findings opener, and findings-stream fallback after category filtering. Occurrence choice also returns to its detail opener. |
+| Narrow information and controls | `browser_layout`: 320 CSS pixels, long IDs and exact large revisions, completed freshness findings, expanded model provenance, history/full commits, historical text, and all evidence panes. Keyboard occurrence and structural scenarios add multiple exact choices, expanded commits, structural diagnostics, and endpoint details at the same width. Page overflow and visible control bounds are checked. |
+
+Verification: `python3 -m unittest tests.test_systura_viewer_browser_keyboard
+ tests.test_systura_viewer_browser_layout tests.test_systura_viewer_browser_observations
+ tests.test_systura_viewer_browser_empty` passed 6 tests (27.868 s), no skips.
+`node --test viewer/tests/*.test.mjs` passed 69 tests, no skips. These tests use
+real Chromium, HTTP, CLI, and temporary repositories, with preservation checks.
+No missing acceptance-10 case was found in this reconciliation; no production
+change or additional test was needed. Slice 8 is complete. Acceptance 12 still
+needs Systura decision reconciliation and final record/link validation.

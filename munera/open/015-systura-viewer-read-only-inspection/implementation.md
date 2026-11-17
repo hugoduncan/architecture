@@ -3401,3 +3401,18 @@
 - Next: final acceptance-10 reconciliation and Systura decision handoff remain open.
   Design is unchanged; plan and steps record this added evidence. No dependencies,
   components, CLI behavior, or Clojure changes were needed.
+
+
+## Slice 8 — final accessibility reconciliation (2026-11-17)
+
+- Mapped each acceptance-10 clause to existing keyboard, accessibility-tree,
+  regional text, and 320-pixel layout evidence. No remaining clause required a
+  production change or new test. Slice 8 is complete, without a WCAG or spoken
+  screen-reader claim. Design and verification approach remain unchanged.
+- Verification: keyboard, layout, observations, and empty-model modules passed
+  6 tests (27.868 s); Node passed 69 tests, all without skips. Real Chromium/HTTP/
+  CLI and repository preservation checks remain in use; no mocks were added.
+- Next: reconcile the eight project choices with Systura, then validate records
+  and documentation links. Earlier accessibility-open notes describe earlier
+  runs; evidence-acceptance.md now contains the completed clause map. No code,
+  dependencies, components, CLI behavior, or Clojure changes were needed.

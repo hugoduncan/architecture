@@ -188,7 +188,7 @@ dated evidence in implementation.md, and a commit. Slices 1–4 are complete. La
 - [x] Verify freshness finding source/target buttons by keyboard: accessible names, visible focus, new detail observations, and unchanged findings provenance.
 - [x] Verify structural finding severity/reset and source/target controls by real keyboard: names, visible focus, new detail observations, and unchanged structural provenance.
 - [x] Verify structural severity/reset and endpoint controls at 320 CSS pixels, including keyboard expansion of structural provenance, visible focus, and unclipped controls.
-- [ ] Reconcile remaining labels/focus, text states, and narrow layouts for all new controls and panes (acceptance 10).
+- [x] Reconcile remaining labels/focus, text states, and narrow layouts for all new controls and panes (acceptance 10). See the clause-to-evidence map in evidence-acceptance.md.
 - [x] Verify repository bytes, Git index, and HEAD preservation in ordinary and linked worktrees, allowing only the documented lock.
   Real HTTP/CLI coverage exercises all read shapes in both model states, retained
   history/resolve, and distinct staged, unstaged, and untracked local bytes.
@@ -196,7 +196,7 @@ dated evidence in implementation.md, and a commit. Slices 1–4 are complete. La
 - [x] Run bounded OS-isolated offline exploration through every new read; record packaged-asset/local-read evidence without browser-wide silence claims.
 - [x] Apply and revert targeted test mutations for ignored Refresh, omitted reads, and obsolete-response handling; record detection.
   All three faults were detected and restored; see implementation.md. Slice 8
-  remains open for final accessibility reconciliation.
+  is complete; Systura handoff remains in slice 9.
 
 ## Slice 9 — Handoff
 
