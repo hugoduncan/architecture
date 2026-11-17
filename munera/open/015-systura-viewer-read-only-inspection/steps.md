@@ -175,6 +175,7 @@ dated evidence in implementation.md, and a commit. Slices 1–4 are complete. La
   limits are mapped in evidence-acceptance.md.
 - [x] Reconcile existing keyboard exploration with regional status text, retained detail, explicit-state URLs, and real accessibility-tree failure/loading checks. New-control keyboard and narrow-layout coverage remains below.
 - [x] Verify real keyboard history Load, revision selection, full commit disclosure, evidence Inspect, endpoint selection, and Close focus to the original and replacement detail controls.
+- [x] Verify actual accessibility-tree names for state/facet selectors, clear filters, history Load/revision, Inspect, and evidence endpoint/Close buttons; verify visible keyboard focus for selectors and endpoint controls.
 - [ ] Verify keyboard labels/focus, Close fallback, text states, and narrow layouts for all new controls and panes (acceptance 10).
 - [ ] Verify repository bytes, Git index, and HEAD preservation in ordinary and linked worktrees, allowing only the documented lock.
 - [ ] Run bounded OS-isolated offline exploration through every new read; record packaged-asset/local-read evidence without browser-wide silence claims.

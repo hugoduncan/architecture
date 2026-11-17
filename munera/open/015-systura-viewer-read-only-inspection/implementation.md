@@ -3059,3 +3059,17 @@
   narrow layouts need reconciliation before acceptance 10 is complete. Design
   remains unchanged; plan and steps record this bounded evidence. No production
   changes, dependencies, components, CLI behavior, or Clojure changes were needed.
+
+
+## Slice 8 — new-control accessible names and focus (2026-11-17)
+
+- Extended real Chromium checks for selector, history, Inspect, and evidence-control
+  names in the accessibility tree, plus visible keyboard focus for state/facet
+  selectors, clear filters, and both endpoint controls. Repository/index/HEAD
+  preservation remains checked without mocks.
+- Verification: keyboard and observations passed 2 tests (13.479 s); Node passed
+  69 tests; diff check passed. The initial revision-name assertion ran after
+  navigation had cleared history; moved it to the loaded history state.
+- Next: remaining keyboard activation, findings Close fallback, and narrow-layout
+  checks remain open. Design is unchanged; plan and steps state the coverage limit.
+  No production changes, dependencies, components, CLI, or Clojure changes.

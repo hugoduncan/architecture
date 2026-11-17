@@ -71,6 +71,9 @@ try {
   await focus('#load-history');
   await enter();
   await until(`document.querySelector('#history-observation [data-state="ready"]')`);
+  const historyTree = await send('Accessibility.getFullAXTree');
+  assert.equal(historyTree.nodes.some(node => !node.ignored &&
+    node.role?.value === 'button' && node.name?.value === 'Read historical R1@1'), true);
   await focus('#history-content button');
   assert.equal(await evaluate(`document.activeElement.textContent`), 'Read historical R1@1');
   await enter();
@@ -83,6 +86,16 @@ try {
   await enter();
   await until(`document.querySelector('[data-role="retained-basis"] pre')`);
   assert.equal(await evaluate(`document.querySelector('#evidence-agreement').textContent.includes('Evidence reads agree on revisions and pin.')`), true);
+  const evidenceTree = await send('Accessibility.getFullAXTree');
+  const evidenceNodes = evidenceTree.nodes.filter(node => !node.ignored);
+  for (const name of ['Close evidence', 'Select source', 'Select target']) {
+    assert.equal(evidenceNodes.some(node =>
+      node.role?.value === 'button' && node.name?.value === name), true,
+    `Missing named evidence button: ${name}`);
+  }
+  for (const selector of ['#evidence-select-source', '#evidence-select-target']) {
+    await focus(selector);
+  }
   await focus('#close-evidence');
   await enter();
   assert.equal(await evaluate(`document.querySelector('#evidence').hidden && document.activeElement.matches('#detail [data-inspect-location]')`), true);
@@ -111,6 +124,17 @@ try {
     assert.equal(named('button', name), true, `Missing named button: ${name}`);
   }
   assert.equal(named('searchbox', 'Search ID or title'), true);
+  for (const name of ['Model state', 'Entity', 'Type', 'Lifecycle']) {
+    assert.equal(named('combobox', name), true, `Missing named selector: ${name}`);
+  }
+  for (const name of ['Clear all filters', 'Load', 'Inspect evidence']) {
+    assert.equal(named('button', name), true, `Missing named read control: ${name}`);
+  }
+  for (const selector of ['#state', '#filter-entity', '#filter-type',
+    '#filter-lifecycle', '#clear-filters']) {
+    await focus(selector);
+  }
+  console.log('PASS: accessible selector and retained-read names and keyboard focus');
   const statuses = exposed.filter(node => node.role?.value === 'status');
   assert.ok(statuses.length >= 2, 'Selection and list status must be exposed');
   const byNodeId = new Map(nodes.map(node => [node.nodeId, node]));
