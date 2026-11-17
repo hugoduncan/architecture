@@ -3303,3 +3303,18 @@
   CLI behavior, or Clojure changes were needed.
 - Next: reconcile occurrence-choice keyboard coverage and remaining acceptance-10
   evidence before closing accessibility; Systura handoff remains open.
+
+
+## Slice 8 — keyboard retained occurrence choice (2026-11-17)
+
+- Added real Chromium/HTTP/CLI coverage for two retained meanings of R2@1.
+  Neither is selected by default. Keyboard activation selects each exact text,
+  exposes one pressed choice, opens full commits, and preserves basis provenance.
+  Accessible names, visible focus, and Close focus are checked without DOM clicks
+  or mocks. Repository/index/HEAD preservation remains checked.
+- Verification: keyboard passed 2 tests (15.910 s, final run); history renderer and history-app
+  passed 2 tests (8.028 s); Node passed 69 tests with no skips; diff check passed.
+- Next: final acceptance-10 reconciliation and Systura handoff remain open. Design
+  is unchanged; no production changes, dependencies, components, CLI behavior, or
+  Clojure changes were needed. The new scenario covers successful exact occurrences;
+  unavailable-content evidence retains its existing renderer-only limit.

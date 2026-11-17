@@ -181,7 +181,8 @@ dated evidence in implementation.md, and a commit. Slices 1–4 are complete. La
 - [x] Complete native-select keyboard activation coverage through real Chromium key events: visible-label type-ahead selects Committed (HEAD), Working tree, and all three facets. Facet changes preserve observations; Clear all filters resets them. Earlier unsuccessful popup experiments are not acceptance evidence.
 - [x] Verify 320 CSS pixel layout with long identities, exact large revisions, expanded history commit lists, historical text, and loaded source/current/basis evidence; fix observed text overflow.
 - [x] Verify keyboard Select source activation from target detail: new source detail observation, retained open evidence, Close focus, and Back traversal, while keeping the target-detail Close check.
-- [ ] Reconcile remaining occurrence-choice keyboard coverage, labels/focus, text states, and narrow layouts for all new controls and panes (acceptance 10).
+- [x] Verify keyboard choice between same-revision retained occurrences: accessible names, visible focus, exclusive pressed state, distinct literal content, full commit disclosure, unchanged basis observation, and Close focus.
+- [ ] Reconcile remaining labels/focus, text states, and narrow layouts for all new controls and panes (acceptance 10).
 - [x] Verify repository bytes, Git index, and HEAD preservation in ordinary and linked worktrees, allowing only the documented lock.
   Real HTTP/CLI coverage exercises all read shapes in both model states, retained
   history/resolve, and distinct staged, unstaged, and untracked local bytes.
@@ -189,7 +190,7 @@ dated evidence in implementation.md, and a commit. Slices 1–4 are complete. La
 - [x] Run bounded OS-isolated offline exploration through every new read; record packaged-asset/local-read evidence without browser-wide silence claims.
 - [x] Apply and revert targeted test mutations for ignored Refresh, omitted reads, and obsolete-response handling; record detection.
   All three faults were detected and restored; see implementation.md. Slice 8
-  remains open for native-select activation and accessibility reconciliation.
+  remains open for final accessibility reconciliation.
 
 ## Slice 9 — Handoff
 

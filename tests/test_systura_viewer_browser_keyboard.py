@@ -14,12 +14,22 @@ from tests.systura_fixtures import RepoFixture, tree_state
 
 class BrowserKeyboardTests(RepoFixture):
     def test_keyboard_exploration(self):
+        self.run_keyboard()
+
+    def test_keyboard_occurrence_choice(self):
+        self.run_keyboard(occurrences=True)
+
+    def run_keyboard(self, occurrences=False):
         browser = (os.environ.get('CHROMIUM') or shutil.which('chromium')
                    or '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome')
         if not Path(browser).is_file() or not shutil.which('node'):
             self.skipTest('Current Chromium and Node are required')
         self.repo.commit('keyboard model', {
-            'R1': {'links': [('Depends on', 'R2@1', 'R2')]}, 'R2': {}})
+            'R1': {'links': [('Depends on', 'R2@1', 'R2')]}, 'R2': {'body': 'First keyboard basis.'}})
+        if occurrences:
+            self.repo.commit('second keyboard basis', {
+                'R1': {'links': [('Depends on', 'R2@1', 'R2')]},
+                'R2': {'body': 'Second keyboard basis.'}})
         before = tree_state(self.repo.root)
         head = self.repo.git('rev-parse', 'HEAD')
         adapter = ReadAdapter(self.repo.root)
@@ -30,17 +40,20 @@ class BrowserKeyboardTests(RepoFixture):
             try:
                 with tempfile.TemporaryDirectory() as profile:
                     result = subprocess.run([
-                        'node', str(Path(__file__).resolve().parents[1] / 'viewer/tests/keyboard.mjs'),
+                        'node', str(Path(__file__).resolve().parents[1] / ('viewer/tests/keyboard-occurrences.mjs' if occurrences else 'viewer/tests/keyboard.mjs')),
                         browser, profile, f'http://127.0.0.1:{server.server_port}/',
                     ], capture_output=True, text=True, timeout=60)
                     self.assertEqual(0, result.returncode, result.stdout + result.stderr)
-                    self.assertIn('PASS: native selector keyboard activation', result.stdout)
-                    self.assertIn('PASS: keyboard history and evidence', result.stdout)
-                    self.assertIn('PASS: keyboard evidence source navigation', result.stdout)
-                    self.assertIn('PASS: keyboard', result.stdout)
-                    self.assertIn('PASS: accessibility tree', result.stdout)
-                    self.assertIn('PASS: accessible disconnection status', result.stdout)
-                    self.assertIn('PASS: accessible loading status', result.stdout)
+                    if occurrences:
+                        self.assertIn('PASS: keyboard occurrence choice', result.stdout)
+                    else:
+                        self.assertIn('PASS: native selector keyboard activation', result.stdout)
+                        self.assertIn('PASS: keyboard history and evidence', result.stdout)
+                        self.assertIn('PASS: keyboard evidence source navigation', result.stdout)
+                        self.assertIn('PASS: keyboard', result.stdout)
+                        self.assertIn('PASS: accessibility tree', result.stdout)
+                        self.assertIn('PASS: accessible disconnection status', result.stdout)
+                        self.assertIn('PASS: accessible loading status', result.stdout)
             finally:
                 server.shutdown()
                 thread.join()
