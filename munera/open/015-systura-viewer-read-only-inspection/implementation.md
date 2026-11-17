@@ -3201,3 +3201,18 @@
 - Next: native-select keyboard activation and accessibility reconciliation remain
   open before slice-8 completion; slice-9 regression and handoff also remain.
   No dependencies, components, CLI behavior, or Clojure changes were needed.
+
+
+## Slice 9 — empty and external-change regression (2026-11-17)
+
+- Updated task-014 browser assertions for regional provenance, explicit-state graph
+  barriers, asynchronous loading, and selection text. Refresh checks wait for new
+  detail provenance or a changed empty-model observation, not retained content.
+- Verification: empty, changes, and app-ordering passed 4 tests (12.286 s); Node
+  passed 69 tests; git diff --check passed. Initial runs exposed obsolete assertions;
+  one additional module name was incorrect and was corrected before the passing run.
+  Real Chromium/HTTP/CLI and repository preservation checks remain in use, without mocks.
+- Completed this independent regression item while native-select activation remains
+  open. Next: accessibility reconciliation, full regression, and model/documentation
+  handoff. Design is unchanged; no production changes, dependencies, components,
+  CLI behavior, or Clojure changes were needed.

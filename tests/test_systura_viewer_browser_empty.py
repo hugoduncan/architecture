@@ -44,15 +44,15 @@ let outcome;
 try {
   const barrier = await fetch('/test-control/blocked', {method: 'POST'});
   assert(barrier.ok, 'initial graph response is held');
-  assert(doc.querySelector('#graph-status').textContent === 'Loading graph\u2026', 'initial loading');
+  assert(doc.querySelector('#graph-observation [data-state="loading"]'), 'initial loading');
   assert(!doc.querySelector('#list').textContent, 'loading is not empty-model or no-match');
-  assert(!doc.querySelector('#graph-observation').textContent, 'no invented provenance');
+  assert(!doc.querySelector('#graph-observation details'), 'no invented provenance');
   assert(!doc.querySelector('#detail').textContent, 'no invented detail while loading');
   assert(doc.querySelector('#back').disabled, 'no history while loading');
   assert(!doc.querySelector('#refresh').disabled, 'refresh remains available');
   const released = await fetch('/test-control/release', {method: 'POST'});
   assert(released.ok, 'release initial response');
-  await until(() => doc.querySelector('#graph-status').textContent.startsWith('Graph loaded.'));
+  await until(() => doc.querySelector('#freshness-observation [data-state="ready"]'));
   const checkEmpty = () => {
     assert(doc.querySelector('#list').textContent.includes('Showing 0 of 0. Empty model.'), 'valid empty model');
     assert(!doc.querySelector('#list button'), 'no proposition controls');
@@ -60,7 +60,7 @@ try {
     assert(doc.querySelector('#back').disabled, 'no history');
     assert(doc.querySelector('#detail-status').textContent === 'Select a proposition.', 'no missing-ID error');
     assert(doc.querySelector('#graph-observation').textContent.includes('complete graph read'), 'empty result has provenance');
-    assert(!doc.querySelector('#graph-status').textContent.includes('Retry'), 'empty is not failure');
+    assert(!doc.querySelector('#graph-observation [data-state="failed"]'), 'empty is not failure');
   };
   checkEmpty();
   const search = doc.querySelector('#search');
@@ -71,10 +71,12 @@ try {
   doc.querySelector('#clear-search').click();
   assert(search.value === '', 'clear search');
   assert(doc.activeElement === search, 'clear returns focus');
+  const previousObservation = doc.querySelector('#graph-observation').textContent;
   doc.querySelector('#refresh').click();
-  assert(doc.querySelector('#graph-status').textContent.includes('Loading graph'), 'refresh loading');
-  await until(() => doc.querySelector('#graph-status').textContent.startsWith('Graph loaded.'));
+  await until(() => doc.querySelector('#graph-observation [data-state="loading"]'));
+  await until(() => doc.querySelector('#freshness-observation [data-state="ready"]'));
   checkEmpty();
+  assert(doc.querySelector('#graph-observation').textContent !== previousObservation, 'refresh supplies a new observation');
   outcome = 'PASS: browser reads';
 } catch (error) { outcome = 'FAIL: ' + error.message; }
 await fetch('/test-result', {method: 'POST', body: outcome});
@@ -83,7 +85,7 @@ await fetch('/test-result', {method: 'POST', body: outcome});
         class TestPageHandler(ViewerHandler):
             def send_bytes(self, status, body, content_type):
                 # Hold the real CLI response, not the browser clock or adapter.
-                if self.path == '/api/graph' and not blocked.is_set():
+                if self.path == '/api/graph?state=working' and not blocked.is_set():
                     blocked.set()
                     if not release.wait(15):
                         raise RuntimeError('Initial response barrier timed out')

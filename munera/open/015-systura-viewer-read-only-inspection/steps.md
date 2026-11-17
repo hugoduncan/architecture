@@ -195,7 +195,7 @@ dated evidence in implementation.md, and a commit. Slices 1–4 are complete. La
 
 ## Slice 9 — Handoff
 
-- [ ] Update task-014 browser observation assertions for the regional UI (empty: initial graph hold; changes: node provenance; keyboard status assertions are reconciled in slice 8).
+- [x] Update task-014 browser observation assertions for the regional UI (empty: initial graph hold; changes: node provenance; keyboard status assertions are reconciled in slice 8).
 - [ ] Run both complete regression suites; record versions, results, acceptance-1–12 coverage, and remaining evidence gaps.
 - [ ] Reconcile all eight project decisions with implementation and Systura indexes; record new/existing IDs and paths, including a new decision dependent on VIEW-D8, without inventing reviewed pins.
 - [ ] Update viewer/README.md with operations, startup options, limits, prototype status, and actual verification evidence.

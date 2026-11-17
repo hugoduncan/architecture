@@ -60,7 +60,7 @@ try {
   const newHead = await change('add');
   doc.querySelector('#list button').click();
   await loaded('R1');
-  assert(doc.querySelector('#detail').textContent.includes(newHead), 'new node provenance');
+  assert(doc.querySelector('#detail-node-observation').textContent.includes(newHead), 'new node provenance');
   assert(doc.querySelector('#graph-observation').textContent === graphObservation, 'old graph provenance');
   assert(doc.querySelector('#detail').textContent.includes('9007199254740993'), 'new exact pin');
   open('R3');
@@ -76,10 +76,10 @@ try {
   doc.querySelector('#refresh').click();
   await change('blocked');
   const restoredHead = await change('restore');
-  await loaded('R3');
+  await until(() => doc.querySelector('#detail-node-observation').textContent.includes(restoredHead) && doc.querySelector('#freshness-observation [data-state="ready"]'));
   assert(doc.querySelector('#detail-status').textContent.includes('Not in loaded list'), 'refresh absent label');
-  assert(doc.querySelector('#detail-status').textContent.includes('Loaded R3.'), 'selection preserved');
-  assert(doc.querySelector('#detail').textContent.includes(restoredHead), 'refreshed node owns provenance');
+  assert(doc.querySelector('#detail h2')?.textContent === 'R3', 'selection preserved');
+  assert(doc.querySelector('#detail-node-observation').textContent.includes(restoredHead), 'refreshed node owns provenance');
   assert(doc.querySelector('#detail').textContent.includes('Restored detail'), 'current definition');
   assert(doc.querySelector('#list').textContent.includes('Showing 1 of 1'), 'detail does not change graph counts');
   assert(!doc.querySelector('#graph-observation').textContent.includes(restoredHead), 'graph retains earlier provenance');
@@ -87,7 +87,7 @@ try {
   await loaded('R1');
   await change('remove');
   open('R3');
-  await until(() => doc.querySelector('#detail-status').textContent.includes('unknown-id'));
+  await until(() => doc.querySelector('#detail-node-observation').textContent.includes('unknown-id'));
   assert(!doc.querySelector('#detail h2'), 'removed endpoint has no old detail');
   assert(!doc.querySelector('#back').disabled, 'Back remains available');
   const removedRefreshHead = await change('arm-removed-refresh');
@@ -95,10 +95,10 @@ try {
   await change('blocked');
   await change('release-removed-refresh');
   await until(() => doc.querySelector('#graph-observation').textContent.includes(removedRefreshHead)
-    && doc.querySelector('#detail').textContent.includes(removedRefreshHead)
-    && doc.querySelector('#detail-status').textContent.startsWith('R3 ')
-    && doc.querySelector('#detail-status').textContent.includes('unknown-id'));
-  assert(doc.querySelector('#graph-status').textContent.startsWith('Graph loaded.'), 'new graph completed');
+    && doc.querySelector('#detail-node-observation').textContent.includes(removedRefreshHead)
+    && doc.querySelector('#freshness-observation [data-state="ready"]')
+    && doc.querySelector('#detail-node-observation').textContent.includes('unknown-id'));
+  assert(doc.querySelector('#graph-observation [data-state="ready"]'), 'new graph completed');
   assert(doc.querySelector('#list').textContent.includes('Showing 1 of 1'), 'replacement graph');
   assert(!doc.querySelector('#detail h2'), 'refresh absent selection has no old detail');
   doc.querySelector('#back').click();
@@ -110,7 +110,7 @@ await fetch('/test-result', {method: 'POST', body: outcome});
 
         class TestPageHandler(ViewerHandler):
             def send_bytes(self, status, body, content_type):
-                if self.path == '/api/graph' and armed.is_set():
+                if self.path == '/api/graph?state=working' and armed.is_set():
                     armed.clear()
                     blocked.set()
                     if not release.wait(10):
