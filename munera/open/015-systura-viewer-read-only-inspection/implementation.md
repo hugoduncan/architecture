@@ -3127,3 +3127,18 @@
 - Next: native popup handling still needs investigation. Do not repeat these input
   paths as if untested. Design remains unchanged; plan and steps retain this evidence
   limit. No mocks, dependencies, components, CLI, or Clojure changes were needed.
+
+
+## Slice 8 — narrow retained and evidence layout (2026-11-17)
+
+- Extended real Chromium/HTTP/CLI layout coverage at 320 CSS pixels to selects,
+  expanded history commits, historical text, and source/current/basis evidence.
+  Long IDs, large exact revisions, and complete literal text remain available.
+- The test exposed page overflow from full commit lists. CSS now wraps list items,
+  disclosure labels, and evidence headings; selects share the control width limit.
+- Verification: layout and keyboard passed 2 tests (13.275 s); Node passed 69
+  tests; git diff --check passed. Repository/index/HEAD preservation is checked
+  without mocks. No dependencies, components, CLI, or Clojure changes were needed.
+- Next: native-select keyboard activation and final accessibility reconciliation
+  remain open, followed by preservation, offline, mutations, and handoff. Design
+  is unchanged; this fixes its existing narrow-layout requirement.

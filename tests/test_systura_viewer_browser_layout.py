@@ -22,8 +22,8 @@ class BrowserLayoutTests(RepoFixture):
         self.repo.commit('long model values', {
             long_id: {'title': 'Title' * 80, 'body': 'Definition' * 100,
                       'revision': 10**99 + 7,
-                      'links': [('Refines', 'R2', 'R2')]},
-            'R2': {'archived': True}})
+                      'links': [('Depends on', 'R2@1', 'R2')]},
+            'R2': {'archived': True, 'body': 'Basis' * 100}})
         before = tree_state(self.repo.root)
         head = self.repo.git('rev-parse', 'HEAD')
         completed = threading.Event()
@@ -49,7 +49,7 @@ try {
   const fits = label => {
     assert(doc.documentElement.clientWidth === 320, '320 CSS pixel viewport');
     assert(doc.documentElement.scrollWidth <= 320, label + ': page overflow');
-    for (const control of doc.querySelectorAll('button, input, summary')) {
+    for (const control of doc.querySelectorAll('button, input, select, summary')) {
       const bounds = control.getBoundingClientRect();
       if (!bounds.width) continue;
       assert(bounds.left >= 0 && bounds.right <= 320,
@@ -69,6 +69,27 @@ try {
          'long definition preserved');
   assert(doc.querySelector('#detail').textContent.includes('1' + '0'.repeat(98) + '7'),
          'exact revision preserved');
+  doc.querySelector('#retained-history').open = true;
+  doc.querySelector('#load-history').click();
+  await until(() => doc.querySelector('#history-observation [data-state="ready"]'));
+  doc.querySelector('#history-content button').click();
+  await until(() => doc.querySelector('#historical-text-observation [data-state="ready"]'));
+  for (const disclosure of doc.querySelectorAll('#history-content details, #historical-text-content details')) disclosure.open = true;
+  fits('history and complete commits');
+  assert(doc.querySelector('#historical-text-content').textContent.includes('Definition'.repeat(100)),
+         'complete historical definition');
+  doc.querySelector('#detail [data-inspect-location]').click();
+  await until(() => doc.querySelector('[data-role="retained-basis"] pre'));
+  for (const disclosure of doc.querySelectorAll('#evidence details')) disclosure.open = true;
+  fits('evidence and expanded provenance');
+  for (const role of ['source-definition', 'current-target', 'retained-basis']) {
+    const pane = doc.querySelector('[data-role="' + role + '"]');
+    assert(pane, 'comparison pane ' + role);
+    assert(pane.getBoundingClientRect().right <= 320, 'pane fits ' + role);
+  }
+  assert(doc.querySelector('#evidence').textContent.includes('Basis'.repeat(100)),
+         'complete basis text');
+  doc.querySelector('#close-evidence').click();
   doc.querySelector('#detail button').click();
   await until(() => doc.querySelector('#detail h2')?.textContent === 'R2');
   fits('endpoint');

@@ -182,6 +182,7 @@ dated evidence in implementation.md, and a commit. Slices 1–4 are complete. La
   Focus emulation with Home/End also leaves the state unchanged. Headed Chromium
   with focus emulation and Arrow/Enter also fails; Space/Arrow/Enter timed out.
   These attempts are not acceptance evidence; keep the test headless for now.
+- [x] Verify 320 CSS pixel layout with long identities, exact large revisions, expanded history commit lists, historical text, and loaded source/current/basis evidence; fix observed text overflow.
 - [ ] Verify keyboard labels/focus, Close fallback, text states, and narrow layouts for all new controls and panes (acceptance 10).
 - [ ] Verify repository bytes, Git index, and HEAD preservation in ordinary and linked worktrees, allowing only the documented lock.
 - [ ] Run bounded OS-isolated offline exploration through every new read; record packaged-asset/local-read evidence without browser-wide silence claims.
