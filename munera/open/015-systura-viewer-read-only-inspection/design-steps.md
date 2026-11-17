@@ -277,3 +277,20 @@
   the review-step frame and write "one frame" in the skill table (the write task can
   add review steps when it needs them), or name the region that sets `inspect` and
   the rule that reads it. Do not add a hook for it. Do not change scope.
+- [ ] Define the observation block of a part whose read does not run.
+  The read-state label rule gives one observation block for each read, and the
+  `data-state` rule gives each block "the frame of the latest read of that block".
+  But link evidence has a case with no read: read 4 does not run when read 1 failed
+  or gave no single entry, or the entry has no pin. Acceptance item 6 tests this
+  case ("A failed evidence status read ... starts no basis read"). Item 7 requires a
+  `retained` label at the start of the retained-basis part. On a first evidence
+  open with no earlier basis content, no read has run for that part. So none of
+  `loading`, `failed`, `stale`, or `ready` applies, and no reported state exists.
+  The part still shows text such as "No pin. There is no retained basis to
+  compare." State whether that part then has an observation block. If it has one,
+  state its state label and its `data-state` value (or that it sets none). If it
+  has none, state that item 7's `retained` label applies only when read 4 ran or
+  earlier basis content is kept stale. Apply the same rule to a history part before
+  its first Load. Also make item 7 refer to the `data-state` rule. "Load-state frame
+  of its visible load status" can mean `stale` for a failed read with a kept stale
+  result, but the rule gives `failed`.

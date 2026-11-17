@@ -494,3 +494,7 @@
     no hook (grep of the design gives only the vocabulary line and the "no hook"
     sentence). Classified as architectural because it is unused vocabulary
     against the semantic-UI and the design's own grow-from-use rule, not wording.
+- 2026-11-17 ninth ambiguity review added 1 new design step (observation block
+  when read 4 does not run).
+  - A kept earlier basis after a read 4 that does not run already fits `stale`.
+    Only the case with no earlier content has no defined block or frame.
