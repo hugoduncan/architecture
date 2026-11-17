@@ -3533,3 +3533,7 @@
 - No new actionable issues found. Verification passed 72 Node tests and 22 Python
   tests covering browser failures, driver ordering, and worktree preservation,
   without skips. Full Python regression and offline checks were not rerun.
+
+## Documentation review — 2026-11-17
+
+- Added 2 steps to be addressed.

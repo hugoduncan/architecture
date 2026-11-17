@@ -325,3 +325,28 @@ dated evidence in implementation.md, and a commit. All nine implementation slice
   unmet state produces the specific diagnostic instead of only the watchdog
   message, then restore the scenario and run representative initial, retained,
   and conditional-basis cases. Do not replace state-based waits with sleeps.
+
+## Documentation review follow-ups — 2026-11-17
+
+- [ ] Explain filter counts and retained filter state in `viewer/README.md`.
+  The Explore section says filters combine, but does not explain that each
+  “Hidden by” count uses the whole graph independently, so counts can overlap
+  and their sum can exceed the total hidden count. It also omits that selected
+  facet values remain active when absent after Refresh, and that findings
+  category filters persist across Refresh and state changes independently of
+  proposition search/facets. Document these rules and the separate reset
+  controls so users can interpret an empty filtered result after a new read.
+  Keep the Ramora usage link aligned. Evidence: `listItems` and `findingList`
+  in `viewer/presentation.mjs`, filter/category state in `viewer/app.mjs`,
+  `renderFilters` in `viewer/render.mjs`, and the absent-value scenario in
+  `tests/test_systura_viewer_browser_facets.py`.
+
+- [ ] Add VIEW-D22 to the architecture decision map in
+  `systura/systura-viewer/INDEX.md`. The map lists VIEW-D13–VIEW-D20 for task 015
+  and VIEW-D21 for later tasks, but omits the implemented task-015 follow-up
+  decision for ReadTransport and nullable ReadDriver infrastructure. Link the
+  existing `decisions/VIEW-D22-inject-nullable-read-infrastructure.md` record
+  and distinguish it from the original eight-choice handoff. The record,
+  `systura/decisions-index.tsv`, task project-decisions.md, and
+  `ramora/systura-viewer.md` already identify this choice; do not allocate a new
+  decision or imply approval.
