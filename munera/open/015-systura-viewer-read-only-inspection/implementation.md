@@ -406,3 +406,22 @@
   one hook for both.
 - Word budget (ramora measure): semantic-presentation 799,
   state-filters-and-overview 387, evidence-and-presentation 415. Each has room.
+
+## Seventh-round design step resolution
+
+- 2026-11-17 the seventh-round step resolved; it was not a `SCOPE_QUESTION:`.
+  - Choice made (no scope change): one observation block for each read, at the
+    start of the part that the read supplies; representations and list items show
+    no state label of their own. Exceptions: review values from several reads, and
+    detail freshness entries when their status block state differs from the
+    detail node block (stale from an earlier state). Rule in
+    `design/semantic-presentation/representation-selection.md` ("Read-state label").
+  - `design/semantic-presentation.md` split by the ramora rule into an index and
+    `design/semantic-presentation/` (`vocabulary-and-regions.md`,
+    `representation-selection.md`, `priority-hooks-and-skill.md`); headings
+    unchanged. Ramora measure: representation-selection 679.
+  - Implementation consequence: task-014 `viewer/index.html` puts the whole graph
+    observation (state included) in a collapsed `<details>`. The state must move
+    out of the disclosure; the other provenance fields can stay in it.
+  - `data-state` values are still undefined (read state or load frame). The
+    resolution does not use the hook; the state label is visible text.

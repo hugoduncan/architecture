@@ -238,7 +238,7 @@
   that supplies it (selected, `head`, `working`, or retained), and shows that state.
   Keep the review exception for values from more than one read. Keep acceptance
   item 7 ("in each selected state") limited to the selected-state regions.
-- [ ] State where a representation shows the state of its read.
+- [x] State where a representation shows the state of its read.
   `semantic-presentation.md` ("Representation selection") says: "The
   representation shows that state." Acceptance item 7 says that "each fixed-state
   representation shows the state of its read", and it names list representations:

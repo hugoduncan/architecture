@@ -6,10 +6,12 @@ exploration rules apply.
 ## State selection
 
 One control selects “Working tree” (default) or “Committed (HEAD)”. It applies to
-graph, validate, status --all, node, and status ID reads. Every observation panel
-shows its state. Pending propositions show their pending states (`index`, `working`)
-as text. A proposition with no committed revision shows “No committed reference”.
-History and evidence reads keep fixed states and say so.
+graph, validate, status --all, node, and status ID reads. Every observation shows
+its state in one block at the start of the part that it supplies (see
+[read-state label](../semantic-presentation/representation-selection.md#read-state-label)).
+Pending propositions show their pending states (`index`, `working`) as text. A
+proposition with no committed revision shows “No committed reference”. History
+and evidence reads keep fixed states and say so.
 
 ## Facet filters and counts
 

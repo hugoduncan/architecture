@@ -24,10 +24,14 @@ to each item.
    proposition shows the same ID, revision, lifecycle, and pending state in its
    overview, list-item, and detail representations in the selected-state regions
    (proposition list and detail), in each selected state. With working state
-   selected, each fixed-state representation shows the state of its read: the
-   evidence source and current panes show `head`, the edge facts show `working`,
-   and the retained-history list, basis occurrence list, and basis pane show
-   `retained`. A
+   selected, each fixed-state part shows one state label at its start (see
+   [read-state label](../semantic-presentation/representation-selection.md#read-state-label)):
+   the edge facts `working`, the evidence source and current panes `head`, and the
+   retained-basis part (basis occurrence list and basis pane), the retained-history
+   list, and the historical text `retained`. The evidence region has no
+   region-level state label. Items in the proposition, findings, history, and basis
+   occurrence lists show no state label of their own. Each state label is visible
+   when its part is visible, without opening a provenance disclosure. A
    committed, non-pending proposition shows the same values in its review
    representation, where each revision, lifecycle, and pending value shows its read
    and state. After an uncommitted retirement of an

@@ -1,0 +1,84 @@
+# Semantic presentation: Representation selection
+
+Part of [semantic presentation](../semantic-presentation.md).
+
+## Representation selection (act low)
+
+One function selects the representation from the entity kind and the resolved intent.
+Resolved intent = explicit override, else the region default. Supported pairs:
+
+| Entity | Intents |
+|---|---|
+| Proposition | overview, list-item, detail, review |
+| Relationship | overview, list-item, detail, review |
+| Finding | list-item, detail |
+| Occurrence | list-item, detail |
+
+For an unsupported pair, render the entity's `list-item` representation. Add visible
+text: “Unsupported representation: INTENT for KIND; list item shown.” Set
+`data-fallback`. Never show an empty region without a reason.
+
+All representations of an entity show the same identity fields. For a proposition,
+these are ID, revision, lifecycle, and pending state. For a relationship, these are
+the edge key and pin. Representations differ in the fields they add. A
+representation shows each shared value as its source observation supplies it and
+never changes it.
+
+ID and edge key are the same in all representations (invariant 6). Each displayed
+revision, lifecycle, pending state, and pin has one named source observation
+(invariant 2). This applies to every entity kind, also occurrences and findings.
+Each overview, list-item, and detail representation takes these values from one
+observation: the read that supplies its region or nested part. That read has the
+state given in [refresh regions](../read-boundary.md#refresh-regions): selected,
+`head`, `working`, or retained. The [read-state label](#read-state-label) shows
+that state. A failed read gives no representation. The review
+representation can take these values from more than one observation. Each value
+then shows its read and state.
+In link evidence, endpoint revision and lifecycle come from the head node read, and
+pending flags come from the working status read (see
+[link evidence](../link-evidence.md#displayed-evidence)).
+
+Values from the same state are the same when no repository change occurs between
+their reads. Values from different states can differ. For example, for a pending
+proposition with working state selected, the detail region shows the working
+revision. The evidence region shows the committed revision from the `head` read.
+Each value shows the state and provenance of its observation, so such a difference
+stays traceable. Source and target labels in the neighborhood diagram are ID
+labels, not proposition representations (see
+[overview](../exploration-and-findings/state-filters-and-overview.md#overview)).
+
+### Read-state label
+
+Each read shows its state in one observation block. The block contains the
+task-014 provenance of the read. The state is visible text in the block. The other
+provenance fields can be in a collapsed disclosure inside the block; the state is
+not. A
+failure display is in the same place and shows the reported state beside the
+requested state (see [contract validation](../read-boundary.md#contract-validation)).
+A stale result keeps its own state label ([failure retention](../read-boundary.md#refresh-rules)).
+
+The block is at the start of the part that its read supplies. Each representation
+in that part has the state of the block and shows no state label of its own. This
+includes each list item. The only exceptions are the review representation (see
+above) and detail freshness entries (see below). A nested part that a different read supplies has its own
+block at its start, whatever the state of its region. The parts are the rows of
+[refresh regions](../read-boundary.md#refresh-regions):
+
+- Graph: one block for the proposition list and the model summary.
+- Findings: one block for each stream.
+- Detail: the detail node block is for the literal detail, the relationship lists,
+  and the neighborhood diagram. Inside the “Retained history” disclosure, the
+  history list and the historical text each have their own `retained` block.
+- Evidence: the region has no block of its own. The edge facts have the `working`
+  block of read 1. The source pane and the current pane each have a `head` block
+  (reads 2 and 3). The retained-basis part (basis occurrence list and basis pane)
+  has the `retained` block of read 4.
+
+Detail freshness entries are inside the relationship entries of the detail node
+part. Their status block is separate (see
+[detail freshness](../exploration-and-findings/relationships-and-detail.md#detail-freshness)).
+If the two blocks show different states, for example when one result is stale from
+an earlier state, each freshness entry also shows the state of its read.
+
+In the edge facts, “working” and “committed” beside each revision are field labels
+of the one status read. They are not read-state labels.
