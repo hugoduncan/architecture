@@ -11,10 +11,13 @@ observation, not an unchanged old display.
    proposition has no committed reference. Graph, findings, and detail show separate
    provenance.
 2. **Filters and overview.** Filter by entity, type, and lifecycle with search.
-   Visible, total, and hidden counts are correct. Omit retired records, see the
+   Visible, total, and hidden counts are correct. A proposition that two active
+   filters exclude adds to both hidden counts. Omit retired records, see the
    omitted count, then restore them. Find an isolated proposition by ID and by title.
    Each model-summary entity, type, and lifecycle count applies its filter.
-   Pending-state counts are not controls. A search-hidden endpoint shows “Hidden by
+   A proposition pending in both `index` and `working` adds to both counts, and
+   “Not pending” counts the propositions with no pending state. Pending-state
+   counts are not controls. A search-hidden endpoint shows “Hidden by
    current filters”. The neighborhood diagram shows two kinds between the same
    endpoints as two edges and has a text alternative.
 3. **Relationships.** Distinguish hidden-by-filter, not-in-loaded-graph, missing
@@ -39,7 +42,14 @@ observation, not an unchanged old display.
    needs an explicit occurrence choice and shows commit provenance. Basis and current
    panes stay distinguishable at all widths. A pending endpoint shows as pending. A
    startup known-conflict file produces a displayed `known-conflict` error. A
-   commit between evidence reads shows “Evidence disagrees”, with each value. A
+   new target revision committed after read 1 and before read 3 shows “Evidence
+   disagrees”, with each value. A commit between the same reads that changes no
+   compared value, for example to an unrelated proposition, shows “Evidence reads
+   agree on revisions and pin.” To place the commit, the test uses the task-014
+   entry barrier (`tests/systura_viewer_barriers.py`): `ReadAdapter.cli` is a
+   test-owned script that pauses each read before the real CLI. The test
+   identifies read 3 by its CLI arguments, commits while read 3 waits, then
+   releases it. No service route or option is added for the test. A
    pending source with a changed pin shows the pin row as disagreeing. A failed
    evidence status read shows “Evidence incomplete” and starts no basis read. An
    adverse note in source text stays visible beside a fresh edge. No confirmation
@@ -48,7 +58,11 @@ observation, not an unchanged old display.
    proposition shows the same ID, revision, lifecycle, and pending state in its
    overview, list-item, and detail representations in each selected state. A
    committed, non-pending proposition shows the same values in its review
-   representation. With working state selected, a proposition with a pending
+   representation. In the review representation, each revision, lifecycle, and
+   pending value shows its read and state. After an uncommitted retirement of an
+   endpoint, the evidence endpoint shows the committed lifecycle from the head
+   read, and the edge facts show the working lifecycle from the status read.
+   With working state selected, a proposition with a pending
    revision change shows its working revision in the detail region and its committed
    revision in the evidence region, each with its state. Normal evidence and history
    display shows no fallback. A nested override does not change sibling regions. A

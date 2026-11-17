@@ -1,7 +1,7 @@
 # Project decisions for Systura handoff
 
-These choices govern the viewer beyond this task. The task design selects them.
-They are not implemented or accepted yet. Local numbers are not Systura IDs.
+These choices govern the viewer beyond this task. They are not implemented or
+accepted yet. Local numbers are not Systura IDs.
 Expected benefits are not measured results. Candidate links need review; record no
 reviewed pins.
 
@@ -17,8 +17,9 @@ reviewed pins.
   select one value.
 - **Rationale:** Uses existing public reads (VIEW-R16) and the revision-and-pin
   agreement level selected in VIEW-D2, without a session mechanism (VIEW-R4).
-- **Consequences:** Four reads per evidence view. Agreement does not prove identical
-  text or approval. The later write task still needs publication binding (VIEW-D2).
+- **Consequences:** Up to four reads per evidence view. The basis read runs only
+  for exactly one status entry with a pin. Agreement does not prove identical text
+  or approval. The later write task still needs publication binding (VIEW-D2).
 - **Candidate links:** Addresses VIEW-R4/R6/R16; Depends on VIEW-D2 and VIEW-D7.
 
 ## 2. Require explicit choice among same-revision occurrences
@@ -44,7 +45,7 @@ reviewed pins.
 - **Rationale:** Keeps historical and current content distinct (VIEW-R6), keeps the
   literal rendering boundary (VIEW-D9), and leaves exact diffs to Git (VIEW-R1).
 - **Consequences:** Long definitions need manual comparison. A computed diff needs a
-  later decision change.
+  new decision.
 - **Candidate links:** Addresses VIEW-R6/R11; Related to VIEW-D9.
 
 ## 4. Resolve representation by override, region default, then fallback
@@ -123,7 +124,9 @@ reviewed pins.
 
 Review these choices against the completed implementation. For each, add a Systura
 decision under `systura-viewer`, or identify an existing decision that records it.
-Allocate IDs only at handoff, after index discovery. Decision 4 must refine, not
-silently rewrite, VIEW-D8. Follow Systura revision, recording, and relationship rules.
+Allocate IDs only at handoff, after index discovery. Record decision 4 as a new
+decision that Depends on VIEW-D8 and supplies the defaults, overrides, precedence,
+and fallback that VIEW-D8 leaves open. Do not rewrite VIEW-D8 silently. Follow
+Systura revision, recording, and relationship rules.
 Read-only scope, the read subset, and deferred features are task limits, not
 project decisions. Record the resulting IDs and paths here.

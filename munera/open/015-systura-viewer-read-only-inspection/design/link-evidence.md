@@ -27,8 +27,8 @@ Evidence uses fixed states, independent of the state selector:
 
 Read 4 starts after read 1 returns, because PIN comes from the status entry.
 
-The region states: “Committed definitions are shown. Pending flags come from the
-working-tree status read.”
+The region states: “Committed definitions, revisions, and lifecycles are shown.
+Pending flags come from the working-tree status read.”
 
 Read 1 must give exactly one entry with the edge key. Otherwise, reads 2 and 3 still
 run, read 4 does not run, the basis is unavailable, and the agreement result is
@@ -41,7 +41,8 @@ run, read 4 does not run, the basis is unavailable, and the agreement result is
 ## Agreement check
 
 Compare the values that several reads supply. Compare values only; this is not a
-model rule.
+model rule. A commit between reads that changes no compared value, or a changed
+HEAD alone, does not cause disagreement (VIEW-D2).
 
 | Value | Compared reads |
 |---|---|
@@ -78,8 +79,14 @@ and provenance, and offer Refresh. Never select one of the values.
   - Depends on: “Is the source valid and applicable under this target revision?”
   - Addresses: “Is this decision appropriate for this requirement revision?”
   Add: “This viewer records no judgment.”
-- **Pending and lifecycle:** each pending endpoint shows “Uncommitted changes;
-  committed content shown”. Retired endpoints show their lifecycle.
+- **Endpoints:** each endpoint shows its revision and lifecycle from its head node
+  read (read 2 or 3), and its pending flags from the status entry. Each value
+  shows its read and state. A pending endpoint shows “Uncommitted changes;
+  committed content shown”. When the head read is unavailable, the endpoint shows
+  no committed revision or lifecycle. When no single status entry exists, it shows
+  no pending flags. The edge facts show the working-state lifecycles of the status
+  entry. Lifecycles are not compared. After an uncommitted retirement of an
+  endpoint, the two lifecycles differ, and both show with their reads.
 - **Source definition:** literal text. Note: “Authored review notes are part of the
   definition text. The viewer does not classify them.”
 - **Retained basis:**

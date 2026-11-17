@@ -102,3 +102,23 @@
   service route or option for it.
 - `project-decisions.md` has 968 counted words. Keep edits word-neutral, or split
   it by the ramora rule if it goes above 1000 words.
+
+## Second-round design step resolution
+
+- 2026-11-17 all 5 second-round steps resolved; none was a `SCOPE_QUESTION:`.
+  - Choices made (no scope change): each hidden count is what that filter or search
+    alone excludes (counts overlap); summary counts cover the whole graph; pending
+    counts are `index`, `working`, "Not pending" (empty `pending_states`). Evidence
+    endpoint revision and lifecycle come from the head node read; working lifecycles
+    show only in edge facts; lifecycles are not compared.
+  - CLI facts used: status entries carry `source_lifecycle`/`target_lifecycle`
+    (working record) and boolean `source_pending`/`target_pending`, not
+    `pending_states`. Use the `pending_states` field only for graph nodes.
+  - Commit-between-reads test: the task-014 helper `cli_barrier`
+    (`tests/systura_viewer_barriers.py`) reports only the PID. To find read 3, the
+    test must get its arguments, for example from `ps -o args= -p PID`, or by
+    extending the helper to send argv. Reads 2–4 have no fixed order in the
+    serialized runner.
+  - Word counts (tokens with a letter or digit, the ramora measure):
+    `exploration-and-findings.md` 999, `project-decisions.md` 997. Any addition
+    needs an equal trim, or a split by the ramora rule.

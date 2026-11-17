@@ -55,14 +55,21 @@ the edge key and pin. Representations differ in the fields they add. A
 representation shows each shared value as its source observation supplies it and
 never changes it.
 
-ID and edge key are the same in all representations (invariant 6). Revision,
-lifecycle, pending state, and pin are values of one observation in one state.
-Representations of the same state show the same values when no repository change
-occurs between their reads. Representations of different states can show different
-values. For example, for a pending proposition with working state selected, the
-detail region shows the working revision. The evidence region shows the committed
-revision from the `head` read. Each region shows the state and provenance of its
-observations, so such a difference stays traceable. Source and target labels in the neighborhood diagram are ID
+ID and edge key are the same in all representations (invariant 6). Each displayed
+revision, lifecycle, pending state, and pin has one named source observation
+(invariant 2). The overview, list-item, and detail representations take these
+values from one observation in the selected state. The review representation can
+take them from more than one observation. Each value then shows its read and state.
+In link evidence, endpoint revision and lifecycle come from the head node read, and
+pending flags come from the working status read (see
+[link evidence](link-evidence.md#displayed-evidence)).
+
+Values from the same state are the same when no repository change occurs between
+their reads. Values from different states can differ. For example, for a pending
+proposition with working state selected, the detail region shows the working
+revision. The evidence region shows the committed revision from the `head` read.
+Each value shows the state and provenance of its observation, so such a difference
+stays traceable. Source and target labels in the neighborhood diagram are ID
 labels, not proposition representations (see
 [overview](exploration-and-findings.md#overview)).
 

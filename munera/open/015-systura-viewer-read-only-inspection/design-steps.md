@@ -81,7 +81,7 @@
   proposition in working state, detail and review show different revisions. State
   that shared values must match only within one observation (or one state), and
   write acceptance item 7 to match.
-- [ ] Replace "refine" in the decision 4 handoff rule with a Systura-valid relation.
+- [x] Replace "refine" in the decision 4 handoff rule with a Systura-valid relation.
   The completion handoff in `project-decisions.md` says "Decision 4 must refine, not
   silently rewrite, VIEW-D8". In the Systura protocol, Refines is a requirement-to-
   requirement relation only (`systura-protocol/relationships.md`). A decision cannot
@@ -90,7 +90,7 @@
   `systura-viewer` decision that depends on VIEW-D8 and supplies the defaults,
   overrides, precedence, and fallback that VIEW-D8 leaves open. Do not edit VIEW-D8
   silently. Do not change scope.
-- [ ] Define the count rule for overlapping categories in the list and summary.
+- [x] Define the count rule for overlapping categories in the list and summary.
   "The number hidden by each active filter and by search" has no rule for a
   proposition that more than one active filter hides. State whether each count is
   the number that the filter alone excludes (counts can overlap and their sum can
@@ -99,7 +99,7 @@
   proposition can have both `index` and `working`. State whether each count is the
   number of propositions whose list contains that value, and whether a
   "not pending" count shows. Acceptance item 2 needs exact expected numbers.
-- [ ] Define the commit that acceptance item 6 uses for "Evidence disagrees".
+- [x] Define the commit that acceptance item 6 uses for "Evidence disagrees".
   "A commit between evidence reads shows 'Evidence disagrees'" is true only when
   the commit changes a compared value. VIEW-D2 says that a changed HEAD alone does
   not invalidate agreement, and the agreement check compares values only. State
@@ -107,7 +107,7 @@
   committed after read 1 and before read 3), and that a commit that changes no
   compared value gives "Evidence reads agree on revisions and pin." State how the
   test places the commit between two reads of one evidence load.
-- [ ] Reconcile "one observation in one state" with the evidence endpoint fields.
+- [x] Reconcile "one observation in one state" with the evidence endpoint fields.
   Semantic presentation says that revision, lifecycle, pending state, and pin "are
   values of one observation in one state". In the evidence region, an endpoint
   shows its revision from the `node --state head` read and its pending flags from
@@ -118,7 +118,7 @@
   keeps one named source observation, and allow the review representation to show
   fields from more than one observation with their states. Name the lifecycle
   source in link evidence. Keep acceptance item 7 aligned.
-- [ ] Correct "Four reads per evidence view" in project decision 1.
+- [x] Correct "Four reads per evidence view" in project decision 1.
   Link evidence runs read 4 only when exactly one status entry exists and it has a
   pin. Decision 1 says that each evidence view uses four reads. Write "up to four
   reads" and state the condition for the basis read, so that the Systura handoff

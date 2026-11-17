@@ -9,22 +9,26 @@ One control selects “Working tree” (default) or “Committed (HEAD)”. It a
 graph, validate, status --all, node, and status ID reads. Every observation panel
 shows its state. Pending propositions show their pending states (`index`, `working`)
 as text. A proposition with no committed revision shows “No committed reference”.
-History and evidence reads keep their fixed states and say so.
+History and evidence reads keep fixed states and say so.
 
 ## Facet filters and counts
 
 Filters: entity, type, and lifecycle. Each is a select with “All” and the values
 in the loaded graph. Filters combine with search by AND. The list shows “Showing V
 of T”, the number hidden by each active filter and by search, and “Clear all filters”.
-If a selected value is absent after refresh, keep the filter and state that the
-value is not in the loaded graph. Filters never change source data or counts of T.
+Each hidden count is the number of propositions that this filter or search alone
+excludes. Counts can overlap, so their sum can exceed T − V. If a selected value is
+absent after refresh, keep the filter and state that the value is not in the loaded
+graph. Filters never change source data, T, or model-summary counts.
 
 ## Overview
 
-**Model summary.** Counts by entity, type, lifecycle, and pending state, from the
-graph observation. Each entity, type, and lifecycle count is a control that applies
-that facet filter. Pending-state counts are text, not controls. There is no pending
-filter.
+**Model summary.** Counts by entity, type, lifecycle, and pending state, over the
+whole graph observation. Each entity, type, and lifecycle count is a control that
+applies that facet filter. The pending-state counts are `index`,
+`working`, and “Not pending”: the propositions whose `pending_states` list contains
+that value, or is empty. One proposition can count in both `index` and `working`.
+Pending-state counts are text, not controls. There is no pending filter.
 
 **Neighborhood diagram.** A non-interactive SVG inside the detail region, built
 only from the node observation. The selected proposition is in the center column.
@@ -34,11 +38,11 @@ node is the `overview` representation of the selected proposition, with ID,
 revision, lifecycle, and pending state from the node observation. Each source and
 target is an ID label, not a proposition representation, because node edges supply
 only source, kind, target, pin, and reviewable. Do not borrow fields from the graph
-observation. The other fields of an endpoint show in detail when it is selected.
-Two kinds between the same endpoints are two arrows. The layout is deterministic.
-There is no layout engine and no cap on edge count. A text alternative states the incoming
-and outgoing counts and refers to the relationship lists for navigation. At narrow
-widths, the diagram can be replaced by a text note; the lists stay.
+observation. Two kinds between the same endpoints are two arrows. The layout is
+deterministic, with no layout engine and no cap on edge count. A text alternative
+states the incoming and outgoing counts and refers to the relationship lists for
+navigation. At narrow widths, the diagram can be replaced by a text note; the lists
+stay.
 
 ## Relationship labels
 
@@ -90,7 +94,7 @@ partial counts.
 
 | Stream | Count | Control |
 |---|---|---|
-| Structural | node, edge, reviewable, incomplete (CLI fields) | Not a control. These are CLI totals, shown as text. |
+| Structural | node, edge, reviewable, incomplete (CLI fields) | Not a control. CLI totals, shown as text. |
 | Structural | diagnostics by severity: one count for each `severity` value in the stream | Shows only the diagnostics with that severity. |
 | Freshness | entries by status: `pending`, `unassessed`, `stale`, `fresh` | Shows only the entries with that status. |
 
