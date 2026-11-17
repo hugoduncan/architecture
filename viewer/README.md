@@ -32,33 +32,52 @@ To choose a port, add `--port 8765`. An invalid root or occupied port causes sta
 to fail. Do not replace `127.0.0.1` with `localhost`: the service rejects aliases.
 Do not open `index.html` directly from disk.
 
+To supply known-conflict input, add `--known-conflict /path/to/conflicts.json`.
+Repeat the option for multiple files. Relative paths use the startup directory,
+not `--root`; every read receives them in the supplied order. Restart to change
+these paths. Startup does not check file contents or existence: missing or invalid
+files cause CLI reads to report `invalid-conflict`. See the
+[CLI documentation](../systura/systura/revision-tooling.md) for the input format.
+
 Keep the terminal open. Press Ctrl-C there to stop the service and its active CLI
 child. To change repositories, stop and restart with another `--root`. The browser
 cannot change the root. Browser state is disposable and is not saved across reloads.
 
 ## Explore
 
-- Search the list by proposition ID or title. Clear search to restore the full list.
-  Counts describe only the loaded graph, including isolated and retired entries.
-- Select a proposition to read its definition and incoming/outgoing relationships.
-  Definition text is literal, not rendered Markdown or active HTML.
-- Select a relationship endpoint to read that ID directly. Back reads the previous
-  selected ID. An endpoint can load even when it is absent from the loaded list;
-  this does not change list counts.
-- Use Refresh after external edits. There is no automatic file watching or retry.
-  Refresh reads the graph and then the selected ID, including IDs absent from the
-  new graph. Old detail is cleared while it is replaced.
+- Choose Working (default) or HEAD for model reads. Filter by entity, type,
+  lifecycle, and ID/title search. Filters combine; Clear all filters resets them.
+  The model summary describes the whole loaded graph, not only the filtered list.
+- Select a proposition for literal definition text, relationships, a neighborhood
+  diagram, and outgoing freshness. Select endpoints to navigate; Back reads the
+  previous ID. Hidden or absent list membership does not prevent a detail read.
+- Inspect structural and freshness findings in separate streams. Category filters
+  do not change model reads. CLI statuses are information, not approval judgments.
+- Open retained history and select Load, then a revision to read its literal text.
+  Commit disclosures show complete occurrence provenance.
+- Select Inspect evidence on a reviewable link. The viewer reads working status,
+  committed source and target definitions, and the retained pinned basis when
+  available. It compares shared revision and pin values from those separate reads.
+  Agreement is not approval. Multiple retained occurrences require an explicit
+  choice; no occurrence is selected by default. Close removes the evidence and
+  returns focus to its opener, or to the containing region if that opener is gone.
+- Use Refresh after external edits. It rereads model regions and open evidence,
+  and marks loaded history stale without reloading it. Load history or select its
+  revision again explicitly. A state change rereads model regions but leaves
+  history and evidence unchanged. There is no automatic watching or retry.
 
-Graph and detail are separate observations, not one atomic snapshot. Each shows its
-own repository, HEAD, state, scope, and load status. Detail and relationships come
-only from the node read. Node diagnostics have restricted scope; they are not a
-complete neighborhood validation report. A stored pin, valid structure, or an
-active record is not evidence of approval or satisfaction.
+Each region is a separate observation, not one atomic snapshot. Its disclosure
+shows repository, HEAD, state, scope, load time, and diagnostics. Earlier results
+remain visibly stale during replacement or failure, with their own provenance.
+A different proposition or edge does not inherit the earlier identity's content.
+Requested and reported states can differ on CLI failure. Definition text is
+literal, never rendered Markdown or active HTML. A stored pin, valid structure,
+or active record is not evidence of approval or satisfaction.
 
 ## Errors and retry
 
-A failed refresh can retain the list with an explicit stale label. Do not treat that
-list as current. Requested identity remains available for retry; `unknown-id` means
+A failed read can retain its region's earlier result with an explicit stale label.
+Do not treat that result as current. Requested identity remains available for retry; `unknown-id` means
 that the requested node was not found in that read, not that graph absence proved
 removal. Use Back to select another node or Refresh to request new observations.
 
@@ -73,17 +92,27 @@ removal. Use Back to select another node or Refresh to request new observations.
 | Other CLI/process errors | Read the supplied diagnostics; correct the cause outside the viewer, then Refresh. |
 
 Empty model, no search matches, and failed reads are distinct states. Restoration
-of a dependency alone does not refresh retained results.
+of a dependency alone does not refresh retained results. Retry history with Load,
+historical text with revision selection, and evidence with Inspect or Refresh.
+One unavailable or conflicting edge can fail the whole freshness stream. A malformed
+working catalog can fail HEAD and retained reads too; their reported state is working.
 
 ## Read boundary and limits
 
 The service invokes only these public CLI operations, using the CLI from the
 viewer checkout and an explicit target root:
 
-```sh
-python3 scripts/systura_review.py --root /absolute/path/to/git-worktree graph --state working
-python3 scripts/systura_review.py --root /absolute/path/to/git-worktree node --state working --content -- R1
-```
+| Read | State |
+|---|---|
+| `graph`, `validate`, `status --all` | Selected working or HEAD |
+| `node --content -- ID`, `status -- ID` | Selected working or HEAD |
+| `history -- ID`, `resolve --content -- ID@N` | Retained |
+| Evidence `status -- ID` | Working |
+| Evidence `node --content -- ID` | HEAD |
+| Evidence `resolve --content -- ID@N` | Retained |
+
+The browser sends reads one at a time. New actions discard obsolete unsent reads;
+late results cannot replace newer selections. History can delay later reads.
 
 Compatibility is limited to their tested `systura/1` result subset, with required
 field validation. The format marker alone does not establish compatibility. In
@@ -98,18 +127,17 @@ headers are rejected. This is a browser request boundary, not authentication of
 local programs. Do not expose the service through a proxy or remote tunnel.
 
 Reads must not change model files, the Git index, or HEAD. The CLI can create its
-documented Git-metadata operation lock. There are no writes, review judgments,
-pin reconciliation, editing, Git operations, spatial graph layout, history,
-persistent preferences, or performance guarantees. Write tokens and publication
+documented Git-metadata operation lock. There are no writes, confirmation controls, review judgments, pin reconciliation,
+editing, Git operations, whole-model spatial layout, computed text diffs, persistent
+preferences, or performance guarantees. Write tokens and publication
 checks are deferred. Use separate Git tools for diffs, staging, and commits.
 
 ## Verification evidence
 
-On 2026-11-16, the recorded baseline passed 315 Python tests and 3 Node presentation
-tests with Python 3.14.6, Node v26.12.0, Google Chrome 157.0.8103.51, and macOS
-27.0.1 (26A434). Tests use real temporary repositories, child processes, HTTP
-connections, and Chromium, without mocks. Node and Chromium are test tools, not
-service runtime dependencies.
+The recorded full regression on 2026-11-17 passed 412 Python tests and 69 Node
+tests with Python 3.14.6, Node v26.12.0, Git 2.56.0, and Google Chrome
+157.0.8103.79 on macOS. Tests use real repositories, child processes, HTTP, and
+Chromium, without mocks. Node is a test tool, not a service runtime dependency.
 
 From the checkout root:
 
@@ -118,19 +146,27 @@ python3 -m unittest discover -s tests -p 'test_systura*.py'
 node --test viewer/tests/*.test.mjs
 ```
 
-Browser tests accept a `CHROMIUM` executable override. Evidence covers public reads,
-exact numbers, navigation, refresh, response ordering, errors, hostile text, direct
-HTTP admission, process cleanup, and fixture preservation. It does not establish
-all acceptance criteria. Browser HTTP-policy, keyboard, narrow-layout, and accessibility-tree checks pass.
-Spoken screen-reader testing is outside task 014 acceptance scope. Offline acceptance
-requires operation without external networking, using packaged assets and local CLI
-reads, not browser-wide network silence. OS-isolated exploration and
-preservation checks pass against this bounded criterion. Browser
-background requests and resolver probes are outside task scope; hostile-content
-safety checks remain required.
-Repository preservation checks pass in the main checkout and a linked worktree. Port-80 rules have parsed-header coverage only, not a live
-port-80 check. No full viewer conformance or acceptance of CLI tasks 012/013 is claimed.
+Browser tests accept a `CHROMIUM` executable override. Run Python regression in
+the foreground; a background shell can cause child processes to ignore SIGINT.
+Evidence covers the fixed reads, exact numbers, filters, findings, history,
+evidence agreement, navigation, regional failures, ordering, hostile text, HTTP
+admission, and process cleanup. Targeted mutations detected ignored Refresh,
+omitted freshness reads, and obsolete-response handling faults.
 
-See [task 014](../munera/closed/014-systura-viewer-skeleton/steps.md) for the current
-checklist and [implementation notes](../munera/closed/014-systura-viewer-skeleton/implementation.md)
-for commands and evidence. Product choices are recorded as VIEW-D4–D10 and VIEW-D12; their Addresses links remain unassessed.
+Keyboard, accessibility-tree, and 320-pixel layout checks cover the added regions.
+Native-select keyboard activation and final accessibility reconciliation remain
+open. Unavailable occurrence content has renderer-only evidence because successful
+CLI occurrences supply exact text. Browser incompatible-output checks cover
+non-JSON output; malformed-envelope variants have pure contract evidence.
+
+Preservation checks cover worktree bytes, index bytes/entries, and HEAD in ordinary
+and linked worktrees, not all Git metadata. Bounded macOS-isolated offline checks
+cover new reads with packaged assets and local CLI access. They do not claim silence
+from browser background networking. Spoken screen-reader checks are out of scope.
+Port-80 rules have parsed-header coverage only, not a live port-80 check.
+
+See the [task-015 checklist](../munera/open/015-systura-viewer-read-only-inspection/steps.md)
+and [acceptance evidence](../munera/open/015-systura-viewer-read-only-inspection/evidence-acceptance.md)
+for coverage and limits. Systura decision reconciliation and the remaining project
+documentation handoff are open. No full viewer conformance, production readiness,
+or acceptance of CLI tasks 012/013 is claimed.

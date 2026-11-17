@@ -139,5 +139,6 @@ and acceptance coverage, including manual or OS-isolated evidence.
 
 No unresolved design ambiguity blocks execution. Full viewer conformance, write
 binding, whole-model spatial layout, and browser-wide network silence remain outside
-this task. Existing integration text describes task 014 and is updated only after
-implementation evidence exists.
+this task. The viewer README now describes task-015 operations and the recorded evidence,
+including the open accessibility check. Other integration text still describes
+task 014 and remains part of the documentation handoff.

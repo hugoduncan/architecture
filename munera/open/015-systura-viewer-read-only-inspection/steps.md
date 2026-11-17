@@ -198,6 +198,6 @@ dated evidence in implementation.md, and a commit. Slices 1–4 are complete. La
 - [x] Update task-014 browser observation assertions for the regional UI (empty: initial graph hold; changes: node provenance; keyboard status assertions are reconciled in slice 8).
 - [x] Run both complete regression suites; record versions, results, acceptance-1–12 coverage, and remaining evidence gaps. See evidence-acceptance.md: 412 Python tests and 69 Node tests pass; accessibility and handoff remain open.
 - [ ] Reconcile all eight project decisions with implementation and Systura indexes; record new/existing IDs and paths, including a new decision dependent on VIEW-D8, without inventing reviewed pins.
-- [ ] Update viewer/README.md with operations, startup options, limits, prototype status, and actual verification evidence.
+- [x] Update viewer/README.md with operations, startup options, limits, prototype status, and actual verification evidence.
 - [ ] Update ramora/systura-viewer.md, viewer-model INDEX status, integration-boundary read/remaining-work sections, and the concise mementum/state.md snapshot.
 - [ ] Validate Systura records, indexes, and documentation links; record deferred work and final evidence in task artifacts, then commit slice 9 without claiming full conformance.

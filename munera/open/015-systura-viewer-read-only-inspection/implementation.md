@@ -3231,3 +3231,16 @@
 - Next: native-select activation and accessibility reconciliation, then Systura
   decisions and documentation handoff. Design is unchanged; plan and steps now
   record completed full regression without claiming remaining acceptance.
+
+
+## Slice 9 — viewer usage documentation (2026-11-17)
+
+- Updated the README for selected states, facets, findings, history, evidence,
+  regional retention, explicit retry, and startup conflict paths. Removed obsolete
+  task-014 claims that history is absent and detail clears during Refresh.
+- Verification: launcher passed 5 tests (0.888 s); launcher help matches documented
+  options; README relative links resolve; git diff --check passed. Full regression
+  counts are attributed to the earlier recorded run, not rerun for this prose slice.
+- Next: native-select activation/accessibility and Systura/project documentation
+  handoff remain open. Design is unchanged; no production, tests, dependencies,
+  components, CLI behavior, or Clojure changes were needed.
