@@ -71,7 +71,7 @@ dated evidence in implementation.md, and a commit. Slices 1–2 and 4 are comple
 - [x] Extend browser category coverage to absent structural severity and independent simultaneous stream filters (pure inputs already tested).
 - [x] Add pure detail freshness inputs matched by the complete edge key; test exact pin disagreement, absent observations/entries, and incoming-source guidance.
 - [x] Render detail freshness under its separate status observation; verify real status fields, retained/absent status content, and incoming-source navigation in Chromium.
-- [ ] Extend detail freshness browser coverage to real between-read pin disagreement and failed status with visible node relationships through app controls.
+- [x] Extend detail freshness browser coverage to real between-read pin disagreement and failed status with visible node relationships through app controls.
 - [ ] Exercise the acceptance-4 fixture transitions, including A–B–C direct-only freshness and catalog failures; record results and commit slice 5.
 
 ## Slice 6 — Retained history

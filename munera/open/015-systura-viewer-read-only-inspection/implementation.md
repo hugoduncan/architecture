@@ -1820,3 +1820,18 @@
 - Next: test real between-read pin changes and status failure through app controls.
   Current renderer checks do not establish these full app scenarios. Design and
   plan remain unchanged; the checklist separates this pending evidence.
+
+
+## Slice 5 — between-read detail freshness (2026-11-17)
+
+- Added real Chromium app coverage that changes the repository after node completes
+  and before status executes. Exact node/status pins remain separately attributed;
+  a later unavailable pin fails status while node relationships remain visible
+  and the previous status observation is marked stale. No read results are replaced.
+- Verification: detail-freshness, browser-app, and browser-observations passed
+  3 tests (9.158 s); Node passed 53 tests; git diff --check passed. Repository
+  bytes/index are checked between deliberate mutations; HEAD stays unchanged.
+- Next: acceptance-4 full-stream transitions and history/evidence integration remain
+  open. Design and plan are unchanged. No mocks, dependencies, production changes,
+  or Clojure changes. Initial test assembly and a display-label assertion were
+  corrected before the passing run.
