@@ -2366,3 +2366,18 @@
   changes remain open. This fixture has one basis occurrence, so it does not prove
   choice retention or removal. Design and plan remain unchanged; existing production
   behavior meets this case. No dependencies, components, CLI, or Clojure changes.
+
+
+## Slice 7 — different-key overlap with occurrence choice (2026-11-17)
+
+- Extended real CLI entry-barrier coverage with two exact retained states at the
+  same revision. An explicit choice survives the same-key read while held; switching
+  keys clears it immediately. The late response cannot restore it, and completed
+  replacement evidence requires a new choice even for the same target and pin.
+- Verification: evidence-ordering passed 5 tests (16.614 s); evidence-app and
+  pending-app passed 2 tests (13.950 s); Node passed 69 tests; diff check passed.
+  Exact read order and repository/index/HEAD preservation remain checked without
+  mocks. No production changes, dependencies, components, or Clojure changes.
+- Next: completed same-key choice retention, changed occurrence sets, and between-read
+  agreement changes remain open. Design and plan remain unchanged; this is planned
+  overlap evidence, not a behavior or architecture change.

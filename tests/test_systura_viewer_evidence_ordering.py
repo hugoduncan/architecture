@@ -28,7 +28,10 @@ class EvidenceOrderingTests(RepoFixture):
     def test_different_key_inspect_clears_loaded_evidence_during_status(self):
         self.check_status_overlap('different-key', loaded=True)
 
-    def check_status_overlap(self, action, loaded=False):
+    def test_different_key_inspect_clears_chosen_occurrence_during_status(self):
+        self.check_status_overlap('different-key', loaded=True, choice=True)
+
+    def check_status_overlap(self, action, loaded=False, choice=False):
         browser = (os.environ.get('CHROMIUM') or shutil.which('chromium')
                    or '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome')
         if not Path(browser).is_file():
@@ -37,6 +40,12 @@ class EvidenceOrderingTests(RepoFixture):
         if action == 'different-key':
             self.repo.commit('second edge', {
                 'R1': {}, 'R2': {'links': [('Depends on', 'R1@1', 'R1')]},
+                'R3': {'links': [('Depends on', 'R1@1', 'R1')]},
+            })
+        if choice:
+            self.repo.commit('another exact basis at revision one', {
+                'R1': {'body': 'Alternative retained basis.'},
+                'R2': {'links': [('Depends on', 'R1@1', 'R1')]},
                 'R3': {'links': [('Depends on', 'R1@1', 'R1')]},
             })
         before = tree_state(self.repo.root)
@@ -166,6 +175,37 @@ await fetch('/result', {method: 'POST', body: outcome});
     .includes('R1@1'), 'late response cannot restore removed basis');
   await fetch('/replacement-release', {method: 'POST'});
 """)
+        if choice:
+            page = page.replace("  await fetch('/arm', {method: 'POST'});", r"""
+  const basis = document.querySelector('#evidence-comparison [data-role="basis-pane"]');
+  const choices = basis.querySelectorAll('article button');
+  assert(choices.length === 2, 'two real retained occurrences');
+  assert(!basis.querySelector('[data-role="retained-basis"]'), 'no default choice');
+  choices[1].click();
+  const chosenText = basis.querySelector('[data-role="retained-basis"] pre').textContent;
+  assert(basis.querySelectorAll('button[aria-pressed="true"]').length === 1,
+    'one explicit choice');
+  await fetch('/arm', {method: 'POST'});
+""")
+            page = page.replace('  const replacement =', r"""
+  assert(basis.querySelector('[data-role="retained-basis"] pre').textContent === chosenText,
+    'same-key repeat retains explicit choice while status is held');
+  const replacement =""")
+            page = page.replace("  await fetch('/release', {method: 'POST'});", r"""
+  assert(!basis.querySelector('[data-role="retained-basis"]'), 'different key clears choice');
+  await fetch('/release', {method: 'POST'});
+""")
+            page = page.replace("  await fetch('/replacement-release', {method: 'POST'});", r"""
+  assert(!basis.querySelector('[data-role="retained-basis"]'), 'late response cannot restore choice');
+  await fetch('/replacement-release', {method: 'POST'});
+""")
+            page = page.replace("  assert(!document.querySelector('#evidence-status-content').textContent.includes('R2'),", r"""
+  assert(basis.querySelectorAll('article button').length === 2,
+    'replacement basis lists both occurrences');
+  assert(!basis.querySelector('[data-role="retained-basis"]')
+    && !basis.querySelector('button[aria-pressed="true"]'),
+    'new edge does not inherit earlier edge choice');
+  assert(!document.querySelector('#evidence-status-content').textContent.includes('R2'),""")
         page = page.encode()
         initial_reads = [
             '/api/graph?state=working', '/api/validate?state=working',
