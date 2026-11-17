@@ -145,3 +145,35 @@
   - Word counts (tokens with a letter or digit, the ramora measure):
     `exploration-and-findings.md` 999, `project-decisions.md` 997. Any addition
     needs an equal trim, or a split by the ramora rule.
+
+## Guidance for the third-round design steps
+
+- Principles: the earlier guidance still applies (no scope, CLI, or read changes;
+  one source observation for each value; no verdict). Do not reopen the 17 resolved
+  steps. Edit the file that owns the topic and keep `acceptance.md` aligned.
+- Structural-error step:
+  - Task-014 failure rule (`munera/closed/014-systura-viewer-skeleton/design/exploration-and-observations.md`,
+    "Observations and failures"): show supplied diagnostics separately. Never turn
+    a failure into an empty model. Keep data only with a stale label. Read-boundary
+    "Contract validation" also keeps error envelopes as errors.
+  - CLI sources: `CatalogError` and its `error` diagnostic are in
+    `scripts/systura_catalog.py`. The envelope is `error_result` in
+    `scripts/systura_cli.py`. The catalogs of both states load at
+    `capture.read_capture` in `run`, `scripts/systura_review.py`. The viewer
+    contract (`scripts/systura_viewer_contract.py`) already accepts severity
+    `incomplete` or `error`.
+  - Consequences to resolve: evidence and history regions fail too, although
+    their states are fixed. A severity count from a successful read can only be
+    `incomplete`. The `error` priority entry in `semantic-presentation.md` then
+    applies only to a listed envelope diagnostic or a failed read. Acceptance item 4
+    needs a separate fixture state for the structural error, as for unavailable
+    history. To reproduce it, put an uncommitted malformed pin (`ID@x`) in a
+    working-tree definition.
+- Evidence-statement step: a status entry has working fields (`source_revision`,
+  `target_revision`, lifecycles, pending flags) and committed fields
+  (`source_committed_revision`, `target_committed_revision`), all from one
+  working-state read. Word the statement for this mix. Do not call the edge facts
+  "working only".
+- Word budget (ramora measure): `exploration-and-findings.md` 999 and
+  `link-evidence.md` near 1000. Trim an equal amount for each addition, or split
+  the file by the ramora rule.
