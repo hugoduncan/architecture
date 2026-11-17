@@ -180,7 +180,8 @@ dated evidence in implementation.md, and a commit. Slices 1–4 are complete. La
 - [x] Verify keyboard Clear all filters removes active search, restores the full list, and preserves model observations.
 - [x] Complete native-select keyboard activation coverage through real Chromium key events: visible-label type-ahead selects Committed (HEAD), Working tree, and all three facets. Facet changes preserve observations; Clear all filters resets them. Earlier unsuccessful popup experiments are not acceptance evidence.
 - [x] Verify 320 CSS pixel layout with long identities, exact large revisions, expanded history commit lists, historical text, and loaded source/current/basis evidence; fix observed text overflow.
-- [ ] Verify keyboard labels/focus, Close fallback, text states, and narrow layouts for all new controls and panes (acceptance 10).
+- [x] Verify keyboard Select source activation from target detail: new source detail observation, retained open evidence, Close focus, and Back traversal, while keeping the target-detail Close check.
+- [ ] Reconcile remaining occurrence-choice keyboard coverage, labels/focus, text states, and narrow layouts for all new controls and panes (acceptance 10).
 - [x] Verify repository bytes, Git index, and HEAD preservation in ordinary and linked worktrees, allowing only the documented lock.
   Real HTTP/CLI coverage exercises all read shapes in both model states, retained
   history/resolve, and distinct staged, unstaged, and untracked local bytes.

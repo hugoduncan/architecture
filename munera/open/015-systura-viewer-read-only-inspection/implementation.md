@@ -3289,3 +3289,17 @@
 - Next: reconcile the remaining acceptance-10 controls/panes, then complete the
   eight-choice Systura handoff and final record/link validation. This closes the
   native-select item only, not all accessibility or task acceptance.
+
+
+## Slice 8 — keyboard evidence source navigation (2026-11-17)
+
+- Reconciliation found that Select source had name/focus checks but no keyboard
+  activation check. Added real Chromium navigation from target to source, a new
+  detail observation, retained evidence, Close focus, and Back traversal. Kept the
+  existing target-detail Close check. No mocks or production changes were needed.
+- Verification: keyboard and observations passed 2 tests (16.451 s); Node passed
+  69 tests with no skips; git diff --check passed. Repository/index/HEAD
+  preservation remains checked. Design is unchanged; no dependencies, components,
+  CLI behavior, or Clojure changes were needed.
+- Next: reconcile occurrence-choice keyboard coverage and remaining acceptance-10
+  evidence before closing accessibility; Systura handoff remains open.

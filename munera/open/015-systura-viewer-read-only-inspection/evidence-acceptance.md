@@ -183,3 +183,13 @@ keyboard Clear all filters resets them. Type-ahead uses displayed labels, not
 internal option values. No DOM change events or read substitutions are used.
 This closes native-select activation. Final acceptance-10 reconciliation and the
 Systura handoff remain open.
+
+
+## Evidence source keyboard navigation — 2026-11-17
+
+The keyboard scenario now activates Select source from target detail, verifies a
+new source detail observation while evidence stays open, and checks Close focus
+and Back traversal. The target-detail Close check remains in place. Keyboard and
+observations passed 2 tests (16.451 s); Node passed 69 tests without skips. This
+closes the source-button activation gap, not all of acceptance 10. Occurrence-choice
+keyboard coverage still needs reconciliation.

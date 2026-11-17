@@ -108,6 +108,22 @@ try {
   await focus('#close-evidence');
   await enter();
   assert.equal(await evaluate(`document.querySelector('#evidence').hidden && document.activeElement.matches('#detail [data-inspect-location]')`), true);
+  await enter();
+  await until(`document.querySelector('[data-role="retained-basis"] pre')`);
+  // Source navigation must also work by keyboard, not just expose a named button.
+  const targetDetailTime = await evaluate(`document.querySelector('#detail-node-observation').textContent`);
+  await focus('#evidence-select-source');
+  await enter();
+  await until(`document.querySelector('#detail h2')?.textContent === 'R1' && document.querySelector('#detail-status-observation [data-state="ready"]')`);
+  assert.notEqual(await evaluate(`document.querySelector('#detail-node-observation').textContent`), targetDetailTime);
+  assert.equal(await evaluate(`!document.querySelector('#evidence').hidden && Boolean(document.querySelector('[data-role="retained-basis"] pre'))`), true);
+  await focus('#close-evidence');
+  await enter();
+  assert.equal(await evaluate(`document.querySelector('#evidence').hidden && document.activeElement.matches('#detail [data-inspect-location]')`), true);
+  console.log('PASS: keyboard evidence source navigation');
+  await focus('#back');
+  await enter();
+  await until(`document.querySelector('#detail h2')?.textContent === 'R2' && document.querySelector('#detail-status-observation [data-state="ready"]')`);
   await focus('#back');
   await enter();
   await until(`document.querySelector('#detail h2')?.textContent === 'R1' && document.querySelector('#detail-status-observation [data-state="ready"]')`);
