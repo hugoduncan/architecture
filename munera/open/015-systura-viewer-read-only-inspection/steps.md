@@ -243,7 +243,7 @@ dated evidence in implementation.md, and a commit. All nine implementation slice
   assertions for high/medium priority, while preserving status, reason, identity,
   provenance, and controls.
 
-- [ ] Correct the stale completion statements in `ramora/systura-viewer.md` and
+- [x] Correct the stale completion statements in `ramora/systura-viewer.md` and
   `systura/systura-viewer/INDEX/integration-boundary.md`. Both still say native-select
   activation, final accessibility reconciliation, and the Systura decision handoff
   remain open. The task evidence and VIEW-D13–VIEW-D20 mapping record those steps

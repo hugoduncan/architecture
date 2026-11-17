@@ -65,12 +65,14 @@ or write token is implemented. The viewer does not parse repository model files.
 
 The [task-015 acceptance evidence](../../../munera/open/015-systura-viewer-read-only-inspection/evidence-acceptance.md)
 records real CLI/HTTP/Chromium checks and limitations. Keyboard, accessibility-tree,
-and narrow-layout checks cover the added regions, but native-select activation and
-final accessibility reconciliation remain open. VIEW-D12 does not require spoken
+and narrow-layout checks cover the added regions. Native-select activation and
+basic accessibility reconciliation are complete. VIEW-D12 does not require spoken
 screen-reader checks. Bounded OS-isolated offline exploration covers the new reads;
 ordinary and linked-worktree checks preserve worktree bytes, index, and HEAD.
 Neither browser background silence nor unchanged Git metadata beyond that oracle
-is claimed. Systura reconciliation of the eight task-015 project choices remains open.
+is claimed. The eight task-015 project choices are recorded as VIEW-D13–VIEW-D20;
+their reviewable links remain unassessed. This handoff does not establish approval
+or completion of later review follow-ups; see the task checklist.
 
 ## Remaining decisions and integration work
 

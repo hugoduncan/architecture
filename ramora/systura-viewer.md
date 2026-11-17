@@ -26,8 +26,10 @@ can remain visibly stale after failure. Refresh marks loaded history stale; hist
 reload and failed-read retries require explicit action.
 
 The [task-015 evidence map](../munera/open/015-systura-viewer-read-only-inspection/evidence-acceptance.md)
-records executed checks and their limits. Native-select keyboard activation, final
-accessibility reconciliation, and Systura decision handoff remain open.
+records executed checks and their limits. Native-select keyboard activation and
+basic accessibility reconciliation are complete. The eight project choices are
+recorded as VIEW-D13–VIEW-D20. This evidence does not establish approval, full
+conformance, or completion of later review follow-ups; see the task checklist.
 
 ## Product scope
 

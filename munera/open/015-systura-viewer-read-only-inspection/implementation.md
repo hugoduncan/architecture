@@ -3467,3 +3467,9 @@
 
 - Addressed 1 review step: detail status entries use Finding semantics; read observations and agreement displays use the existing priority function. Meaning and read provenance stay separate.
 - Verification: renderer and keyboard passed 4 tests; Node passed 69 tests; diff check passed. DOM checks cover disagreement/failed high priority and unassessed/stale medium priority.
+
+## Review follow-up 4 — 2026-11-17
+
+- Addressed 1 review step: corrected both stale handoff descriptions. Retained evidence limits and unassessed-link status; no approval or later-review completion claim.
+- Verification: relative file links in both documents resolve; diff check passed. All 4 preceding review follow-ups are now addressed.
+- Final focused regression: evidence app, regional observations, and evidence ordering passed 10 tests (44.563 s). Full Python discovery was not rerun.
