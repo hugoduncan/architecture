@@ -532,3 +532,18 @@
   996 and `link-evidence.md` near 1000; avoid edits there. Room in
   representation-selection (`wc -w` 703), priority-hooks-and-skill (405),
   vocabulary-and-regions (216), evidence-and-presentation (487).
+
+## Ninth-round design step resolution
+
+- 2026-11-17 both ninth-round steps resolved; none was a `SCOPE_QUESTION:`.
+  - Choices made (no scope change): the review-step frame is removed; the load
+    state is the only frame. A part has an observation block only when its read
+    has started or it keeps an earlier result; otherwise no block, no state label,
+    no `data-state` (rule in "Read-state label"). A kept basis when read 4 does not
+    run gives `stale`.
+  - Implementation consequence: render the basis part and the history parts
+    without a block element until their first read starts, so a test can assert
+    that no `data-state` exists there. While read 1 runs on a first open, the basis
+    part also has no block. Removing history on a new selection returns the
+    history parts to no block.
+  - Ramora measure (wc -w): representation-selection 870, evidence-and-presentation 565.

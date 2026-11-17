@@ -72,7 +72,22 @@ block at its start, whatever the state of its region. The parts are the rows of
 - Evidence: the region has no block of its own. The edge facts have the `working`
   block of read 1. The source pane and the current pane each have a `head` block
   (reads 2 and 3). The retained-basis part (basis occurrence list and basis pane)
-  has the `retained` block of read 4.
+  has the `retained` block of read 4. A part whose read has not started and that
+  keeps no earlier result has no block (see below).
+
+A part has an observation block only when its read has started or the part keeps
+an earlier result of its read. Otherwise the part has no read whose state it can
+show (VIEW-R4), so it has no block, no state label, and no `data-state`. It shows
+only its text that states why no content shows, if any. For example:
+
+- Retained-basis part, when read 4 does not run and no earlier basis for the same
+  edge key is kept, for example on a first evidence open: “No pin. There is no
+  retained basis to compare.” or “Basis unavailable: no single status entry for
+  this edge.” (see [link evidence](../link-evidence.md#displayed-evidence)). A kept
+  earlier basis keeps its `retained` block, with the frame from
+  [styling hooks](priority-hooks-and-skill.md#styling-hooks).
+- History list, before a Load for the selected proposition: the Load control only.
+- Historical text, before a revision is selected in the history list.
 
 Detail freshness entries are inside the relationship entries of the detail node
 part. Their status block is separate (see

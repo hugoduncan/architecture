@@ -265,7 +265,7 @@
   whether another hook (for example `data-frame`) carries the other set and the
   `inspect` step, or whether that set gets no hook. Do not use one hook for two
   value sets. Keep the visible text labels; the hooks are only styling inputs.
-- [ ] Remove the unused review-step frame `inspect`, or name what reads it.
+- [x] Remove the unused review-step frame `inspect`, or name what reads it.
   `vocabulary-and-regions.md` lists the frame "review step `inspect`", and the
   skill table in `priority-hooks-and-skill.md` counts "two frames". After the
   `data-state` resolution, no hook carries `inspect`, it has only one value, and
@@ -277,7 +277,7 @@
   the review-step frame and write "one frame" in the skill table (the write task can
   add review steps when it needs them), or name the region that sets `inspect` and
   the rule that reads it. Do not add a hook for it. Do not change scope.
-- [ ] Define the observation block of a part whose read does not run.
+- [x] Define the observation block of a part whose read does not run.
   The read-state label rule gives one observation block for each read, and the
   `data-state` rule gives each block "the frame of the latest read of that block".
   But link evidence has a case with no read: read 4 does not run when read 1 failed

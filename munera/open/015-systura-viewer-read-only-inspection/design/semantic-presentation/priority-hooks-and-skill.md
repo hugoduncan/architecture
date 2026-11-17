@@ -33,12 +33,15 @@ The value is the frame of the latest read of that block:
 - `loading`: the read is in progress.
 - `failed`: the read failed. A kept earlier result shows only with its stale label.
 - `stale`: the read succeeded, but its result is marked stale and is not read
-  again, for example a loaded history list after Refresh.
+  again, for example a loaded history list after Refresh, or a kept basis when
+  read 4 does not run.
 - `ready`: the read succeeded, and its result is not marked stale.
 
+A part with no observation block sets no `data-state` (see
+[read-state label](representation-selection.md#read-state-label)).
+
 No hook carries the read state (`working`, `head`, `retained`). It is visible text
-in the block only. No hook carries the review-step frame: in this task it has only
-the value `inspect`. The hooks add no meaning; the visible text keeps all of it.
+in the block only. The hooks add no meaning; the visible text keeps all of it.
 
 ## Skill application
 
@@ -47,7 +50,7 @@ the value `inspect`. The hooks add no meaning; the visible text keeps all of it.
 | Stable domain API | Proposition ID and edge key in all regions |
 | Set high, act low | Region default intents; local representation selection |
 | Separate representation and emphasis | Separate representation and priority functions |
-| Small explicit vocabulary | Four intents, three priorities, two frames |
+| Small explicit vocabulary | Four intents, three priorities, one frame (load state) |
 | Prefer simple props when simpler | Direct inputs; no context store |
 | Expose debug on no match | Fallback text and `data-fallback` |
-| Grow from real use cases | No capability or space context until needed |
+| Grow from real use cases | No capability or space context or review-step frame until needed |

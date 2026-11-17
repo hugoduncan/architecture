@@ -28,12 +28,20 @@ to each item.
    [read-state label](../semantic-presentation/representation-selection.md#read-state-label)):
    the edge facts `working`, the evidence source and current panes `head`, and the
    retained-basis part (basis occurrence list and basis pane), the retained-history
-   list, and the historical text `retained`. The evidence region has no
+   list, and the historical text `retained`. A `retained` label shows only when the
+   read of its part has started or the part keeps an earlier result. On a first
+   evidence open with a failed status read, the retained-basis part shows only
+   “Basis unavailable: no single status entry for this edge.” Before Load, the
+   history disclosure shows only the Load control. Neither has a state label or
+   `data-state`. The evidence region has no
    region-level state label. Items in the proposition, findings, history, and basis
    occurrence lists show no state label of their own. Each state label is visible
    when its part is visible, without opening a provenance disclosure. Each
-observation block sets `data-state` to the load-state frame of its visible load
-status, and no element sets `data-state` to a read state. A
+   observation block sets `data-state` as the
+   [styling hooks](../semantic-presentation/priority-hooks-and-skill.md#styling-hooks)
+   rule gives: for example, `failed` for a failed read that keeps an earlier result
+   stale, and `stale` for a history list after Refresh. No element sets
+   `data-state` to a read state. A
    committed, non-pending proposition shows the same values in its review
    representation, where each revision, lifecycle, and pending value shows its read
    and state. After an uncommitted retirement of an

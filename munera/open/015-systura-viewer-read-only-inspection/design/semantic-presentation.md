@@ -6,7 +6,8 @@ give the defaults, overrides, precedence, and fallback that VIEW-D8 left open. T
 are part of this design:
 
 - [Vocabulary and regions](semantic-presentation/vocabulary-and-regions.md):
-  intents, priorities, frames, region default intents, and nested overrides.
+  intents, priorities, the load-state frame, region default intents, and nested
+  overrides.
 - [Representation selection](semantic-presentation/representation-selection.md):
   supported pairs, fallback, identity fields, source observations, and the
   read-state label.

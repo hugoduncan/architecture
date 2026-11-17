@@ -8,11 +8,13 @@ Keep the vocabulary small and explicit.
 
 - **Intent:** `overview`, `list-item`, `detail`, `review`.
 - **Priority:** `high`, `medium`, `low`.
-- **Frame:** load state `loading`, `ready`, `stale`, `failed`; review step `inspect`.
+- **Frame:** load state `loading`, `ready`, `stale`, `failed`. This is the only frame.
 
 Available space is handled only by CSS layout rules. Interaction mode is handled by
 native controls. A capability context is not modeled: with no write actions, it has
-no use. Add a context only when an actual workflow needs it.
+no use. A review-step frame is not modeled: no region sets it and no rule reads it.
+Add a context or a frame only when an actual workflow needs it, for example review
+steps in the write task.
 
 ## Regions (set high)
 
