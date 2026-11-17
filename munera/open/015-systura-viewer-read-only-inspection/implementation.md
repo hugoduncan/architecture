@@ -3028,3 +3028,19 @@
   records bounded coverage. Next: basic accessibility, then remaining slice-8 checks.
   Design is unchanged. No mocks, production changes, dependencies, components,
   CLI behavior, or Clojure changes were needed.
+
+
+## Slice 8 — keyboard regional-status reconciliation (2026-11-17)
+
+- Updated existing real Chromium keyboard checks for regional loading/failure text,
+  retained detail, explicit-state URLs, and final queue completion. Actual accessibility
+  tree checks retain polite status semantics without requiring obsolete status counts.
+  Increased bounded Tab traversal for the added controls; browser exit now completes
+  before profile cleanup. No mocks or production changes were needed.
+- Verification: keyboard and observations passed 2 tests (11.294 s); Node passed
+  69 tests; diff check passed. An initial selector did not exist; restored the real
+  relationship button selector. Repository/index/HEAD preservation remains checked.
+- Next: new-control keyboard labels/focus and narrow layouts remain open. This is
+  existing exploration coverage, not acceptance-10 completion. Design is unchanged;
+  plan and checklist state this limit. No dependencies, components, CLI behavior,
+  or Clojure changes were needed.

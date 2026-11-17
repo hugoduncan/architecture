@@ -173,6 +173,7 @@ dated evidence in implementation.md, and a commit. Slices 1–4 are complete. La
 - [x] Verify hostile historical content, injection rejection, exact large numbers, complete provenance, HTTP policy, and absence of write routes or confirmation controls.
   Complete disclosure checks use eight real read shapes; safety evidence and its
   limits are mapped in evidence-acceptance.md.
+- [x] Reconcile existing keyboard exploration with regional status text, retained detail, explicit-state URLs, and real accessibility-tree failure/loading checks. New-control keyboard and narrow-layout coverage remains below.
 - [ ] Verify keyboard labels/focus, Close fallback, text states, and narrow layouts for all new controls and panes (acceptance 10).
 - [ ] Verify repository bytes, Git index, and HEAD preservation in ordinary and linked worktrees, allowing only the documented lock.
 - [ ] Run bounded OS-isolated offline exploration through every new read; record packaged-asset/local-read evidence without browser-wide silence claims.
@@ -180,7 +181,7 @@ dated evidence in implementation.md, and a commit. Slices 1–4 are complete. La
 
 ## Slice 9 — Handoff
 
-- [ ] Update task-014 browser observation assertions for the regional UI (empty: initial graph hold; changes: node provenance; also audit keyboard status assertions).
+- [ ] Update task-014 browser observation assertions for the regional UI (empty: initial graph hold; changes: node provenance; keyboard status assertions are reconciled in slice 8).
 - [ ] Run both complete regression suites; record versions, results, acceptance-1–12 coverage, and remaining evidence gaps.
 - [ ] Reconcile all eight project decisions with implementation and Systura indexes; record new/existing IDs and paths, including a new decision dependent on VIEW-D8, without inventing reviewed pins.
 - [ ] Update viewer/README.md with operations, startup options, limits, prototype status, and actual verification evidence.

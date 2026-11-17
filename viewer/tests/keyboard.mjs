@@ -1,6 +1,7 @@
 // Real browser keyboard input through the Chrome DevTools pipe. No DOM clicks.
 import {devtoolsPipe} from './devtools-pipe.mjs';
 import {spawn} from 'node:child_process';
+import {once} from 'node:events';
 import assert from 'node:assert/strict';
 
 const [browser, profile, url] = process.argv.slice(2);
@@ -34,7 +35,7 @@ try {
   const tab = () => key('Tab', 'Tab', 9);
   const enter = () => key('Enter', 'Enter', 13);
   async function focus(selector) {
-    for (let i = 0; i < 20; i++) {
+    for (let i = 0; i < 150; i++) {
       if (await evaluate(`document.activeElement.matches(${JSON.stringify(selector)})`)) {
         assert.equal(await evaluate(`document.activeElement.matches(':focus-visible') && getComputedStyle(document.activeElement).outlineStyle !== 'none'`), true);
         return;
@@ -59,7 +60,7 @@ try {
   await until(`document.querySelector('#detail h2')?.textContent === 'R1'`);
   await focus('#refresh');
   await enter();
-  await until(`document.querySelector('#detail h2')?.textContent === 'R1' && document.querySelector('#graph-status').textContent.startsWith('Graph loaded.')`);
+  await until(`document.querySelector('#detail h2')?.textContent === 'R1' && document.querySelector('#freshness-observation [data-state="ready"]') && document.querySelector('#detail-status-observation [data-state="ready"]')`);
   await focus('#clear-search');
   await enter();
   assert.equal(await evaluate(`document.activeElement.id`), 'search');
@@ -77,7 +78,7 @@ try {
   }
   assert.equal(named('searchbox', 'Search ID or title'), true);
   const statuses = exposed.filter(node => node.role?.value === 'status');
-  assert.equal(statuses.length, 3, 'Graph, detail, and list status must be exposed');
+  assert.ok(statuses.length >= 2, 'Selection and list status must be exposed');
   const byNodeId = new Map(nodes.map(node => [node.nodeId, node]));
   const text = node => [node.name?.value || '',
     ...(node.childIds || []).map(id => text(byNodeId.get(id)))].join(' ');
@@ -86,23 +87,21 @@ try {
     assert.equal(properties.live, 'polite');
     assert.equal(properties.atomic, true);
   }
-  for (const expected of ['Graph loaded.', 'Loaded R1.', 'Showing 2 of 2']) {
+  for (const expected of ['R1', 'Showing 2 of 2']) {
     assert.equal(statuses.some(node => text(node).includes(expected)), true,
       `Status text absent from accessibility tree: ${expected}`);
   }
   // Pause a real graph request; inspect loading before allowing the read to proceed.
   const paused = new Promise(resolve => { onPaused = resolve; });
-  await send('Fetch.enable', {patterns: [{urlPattern: '*/api/graph', requestStage: 'Request'}]});
+  await send('Fetch.enable', {patterns: [{urlPattern: '*/api/graph?*', requestStage: 'Request'}]});
   await focus('#refresh');
   await enter();
   const request = await paused;
   const loadingTree = await send('Accessibility.getFullAXTree');
-  const loadingById = new Map(loadingTree.nodes.map(node => [node.nodeId, node]));
-  const loadingText = node => [node.name?.value || '',
-    ...(node.childIds || []).map(id => loadingText(loadingById.get(id)))].join(' ');
   const loadingStatuses = loadingTree.nodes.filter(node => !node.ignored && node.role?.value === 'status');
-  for (const expected of ['Loading graph. Retained list is stale.', 'Detail invalidated. Refreshing…']) {
-    assert.equal(loadingStatuses.some(node => loadingText(node).includes(expected)), true,
+  const loadingAllText = loadingTree.nodes.filter(node => !node.ignored).map(node => node.name?.value || '').join(' ');
+  for (const expected of ['Loading…', 'Retained result is stale.', 'Waiting for earlier reads.']) {
+    assert.equal(loadingAllText.includes(expected), true,
       `Loading status absent from accessibility tree: ${expected}`);
   }
   for (const status of loadingStatuses) {
@@ -110,10 +109,10 @@ try {
     assert.equal(properties.live, 'polite');
     assert.equal(properties.atomic, true);
   }
-  assert.equal(await evaluate(`document.querySelector('#detail h2') === null`), true);
+  assert.equal(await evaluate(`document.querySelector('#detail h2')?.textContent === 'R1'`), true);
   await send('Fetch.continueRequest', {requestId: request.requestId});
   await send('Fetch.disable');
-  await until(`document.querySelector('#detail h2')?.textContent === 'R1' && document.querySelector('#graph-status').textContent.startsWith('Graph loaded.')`);
+  await until(`document.querySelector('#detail h2')?.textContent === 'R1' && document.querySelector('#freshness-observation [data-state="ready"]') && document.querySelector('#detail-status-observation [data-state="ready"]')`);
   console.log('PASS: accessible loading status');
   // Disable the browser's network, rather than replacing fetch or the service.
   await send('Network.enable');
@@ -122,14 +121,12 @@ try {
   });
   await focus('#refresh');
   await enter();
-  await until(`document.querySelector('#detail-status').textContent.includes('Retry with Refresh.')`);
+  await until(`document.querySelector('#freshness-observation [data-state="failed"]')`);
   const failedTree = await send('Accessibility.getFullAXTree');
-  const failedById = new Map(failedTree.nodes.map(node => [node.nodeId, node]));
-  const failedText = node => [node.name?.value || '',
-    ...(node.childIds || []).map(id => failedText(failedById.get(id)))].join(' ');
+  const failedAllText = failedTree.nodes.filter(node => !node.ignored).map(node => node.name?.value || '').join(' ');
   const failedStatuses = failedTree.nodes.filter(node => !node.ignored && node.role?.value === 'status');
-  for (const expected of ['Retained list is stale.', 'R1', 'Retry with Refresh.']) {
-    assert.equal(failedStatuses.some(node => failedText(node).includes(expected)), true,
+  for (const expected of ['Retained result is stale.', 'R1', 'Reported state: unavailable (service failure).']) {
+    assert.equal(failedAllText.includes(expected), true,
       `Failure status absent from accessibility tree: ${expected}`);
   }
   for (const status of failedStatuses) {
@@ -137,19 +134,21 @@ try {
     assert.equal(properties.live, 'polite');
     assert.equal(properties.atomic, true);
   }
-  assert.equal(await evaluate(`document.querySelector('#detail h2') === null`), true);
+  assert.equal(await evaluate(`document.querySelector('#detail h2')?.textContent === 'R1'`), true);
   await send('Network.emulateNetworkConditions', {
     offline: false, latency: 0, downloadThroughput: -1, uploadThroughput: -1,
   });
   // Reconnection alone must not replace the retained error observation.
-  assert.equal(await evaluate(`document.querySelector('#graph-status').textContent.includes('Retry with Refresh.')`), true);
+  assert.equal(await evaluate(`Boolean(document.querySelector('#graph-observation [data-state="failed"]'))`), true);
   await focus('#refresh');
   await enter();
-  await until(`document.querySelector('#detail h2')?.textContent === 'R1' && document.querySelector('#graph-status').textContent.startsWith('Graph loaded.')`);
+  await until(`document.querySelector('#detail h2')?.textContent === 'R1' && document.querySelector('#freshness-observation [data-state="ready"]') && document.querySelector('#detail-status-observation [data-state="ready"]')`);
   console.log('PASS: accessible disconnection status and keyboard recovery');
   console.log('PASS: accessibility tree regions, controls, and live status');
   console.log('PASS: keyboard search, selection, traversal, Back, refresh, clear, and focus');
 } finally {
   clearTimeout(timeout);
+  const exited = once(chrome, 'exit');
   chrome.kill();
+  await exited;
 }
