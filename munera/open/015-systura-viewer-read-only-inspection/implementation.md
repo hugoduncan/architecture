@@ -569,3 +569,37 @@
     regions, failure retention), state-filters-and-overview, acceptance items 6–8,
     and task/project decisions. The open steps (decision 4 contexts, kept-basis
     reason text) cover the remaining gaps.
+
+## Guidance for the tenth-round design steps
+
+- Principles: the earlier guidance still applies (no scope, CLI, or read changes;
+  one source observation for each value; no verdict; no new frame, hook, or state
+  value). Do not reopen the 29 resolved steps. Do not change the design rule that
+  removed the review-step frame; only record it.
+- Decision 4 step: edit only "Chosen alternative" (and, if needed, "Rationale") in
+  `project-decisions/4-resolve-representation-by-override-region-default-then-fallback.md`
+  (140 words, room to add). Authority:
+  `systura/systura-viewer/requirements/VIEW-R9-adapt-representation-to-semantic-context.md`
+  (context list and "Use only context needed by actual workflows"). The design
+  sources are "Vocabulary" in
+  `design/semantic-presentation/vocabulary-and-regions.md` (space by CSS,
+  interaction mode by native controls, no capability or review-step context) and
+  the skill table in `priority-hooks-and-skill.md`. The handoff text in
+  `project-decisions.md` ("Completion handoff") needs no change.
+- Kept-basis text step: put the rule in "Read-state label"
+  (`design/semantic-presentation/representation-selection.md`, 870 `wc -w`) and
+  refer to it. `design/link-evidence.md` is at 991 (ramora measure; 1038 `wc -w`):
+  do not add text there. Change a reason text there only word-neutrally.
+  - Related rules to stay consistent with: failure retention in
+    `design/read-boundary.md` ("Refresh rules", stale label "beside the failure");
+    the `stale` and `failed` frames in `priority-hooks-and-skill.md` ("Styling
+    hooks"); link-evidence "Refresh" and "Retained basis" list.
+  - Authority: VIEW-R12
+    (`systura/systura-viewer/requirements/VIEW-R12-make-loading-and-failure-states-explicit.md`)
+    requires explicit stale labeling and no failure shown as success. VIEW-R4
+    shows only reported state. A reason text beside a kept basis must not claim
+    that no basis is shown.
+  - The status entry pin is visible in the edge facts, so the reason "No pin" can
+    also be traced there.
+  - Add the Refresh case to item 6 or 7 in
+    `design/acceptance/evidence-and-presentation.md` (565 `wc -w`).
