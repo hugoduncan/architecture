@@ -17,7 +17,12 @@ to each item.
    identifies read 3 by its CLI arguments, commits while read 3 waits, then
    releases it. The test adds no service route or option. A
    pending source with a changed pin shows the pin row as disagreeing. A failed
-   evidence status read shows “Evidence incomplete” and starts no basis read. An
+   evidence status read shows “Evidence incomplete” and starts no basis read. With
+   no repository change, two same-revision occurrences, and occurrence 2 chosen,
+   “Inspect evidence” for the same edge runs reads 1–4 again and keeps occurrence 2.
+   “Inspect evidence” for another edge removes the earlier evidence and occurrence
+   choice before its reads return: while the entry barrier holds its read 1, no
+   content of the earlier edge shows. An
    adverse note in source text stays visible beside a fresh edge. No confirmation
    control or write route exists.
 7. **Semantic presentation.** With no repository change between reads, one

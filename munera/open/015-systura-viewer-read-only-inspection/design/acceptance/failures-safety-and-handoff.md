@@ -26,7 +26,13 @@ to each item.
    starts. Hostile historical text stays inert. New routes follow the task-014 HTTP
    policy. Large revisions, pins, and history numbers display exactly.
 10. **Basic accessibility.** New controls work by keyboard with visible focus and
-    labels. States show as text. A narrow layout reaches all information and
+    labels. States show as text. Close of the evidence region moves focus as
+    [Close and focus](../link-evidence/opening-and-refresh.md#close-and-focus)
+    states: to the opening “Inspect evidence” control while it shows; for evidence
+    opened from the source detail, after an endpoint control selects the target,
+    to the “Inspect evidence” control of the same edge in the target detail; when
+    a category filter hides the freshness entry that opened the region, to the
+    freshness findings stream. A narrow layout reaches all information and
     controls, including evidence.
 11. **Preservation and offline operation.** Model files, Git index, and HEAD stay
     unchanged, except for the documented lock file. The bounded offline criterion of

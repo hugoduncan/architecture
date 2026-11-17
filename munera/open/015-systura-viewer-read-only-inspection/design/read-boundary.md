@@ -117,10 +117,10 @@ discarded. A failed read affects only its region. The regions and their reads ar
 | Select a proposition (any control, for example list, relationship, evidence endpoint, or Back) | detail node, then detail status | A [different ID](exploration-and-findings/relationships-and-detail.md#same-id-selection) removes the history list and historical text. |
 | Load history | history list | — |
 | Select a historical revision | historical text | — |
-| Inspect evidence | evidence reads 1–4 | — |
-| Close evidence | — | The evidence regions and their results are removed. |
+| Inspect evidence | evidence reads 1–4 | [While open](link-evidence/opening-and-refresh.md#inspect-while-open) |
+| Close evidence | — | Removes the evidence regions and results ([focus](link-evidence/opening-and-refresh.md#close-and-focus)). |
 
-Read 4 runs only as stated in [link evidence](link-evidence.md).
+Read 4 runs only as stated in [link evidence](link-evidence/reads-and-agreement.md#reads).
 
 ## Refresh rules
 

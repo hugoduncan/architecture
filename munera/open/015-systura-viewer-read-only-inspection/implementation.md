@@ -1056,3 +1056,26 @@
   (998: link word-neutrally); item 10 in
   `design/acceptance/failures-safety-and-handoff.md` (433) and item 6 in
   `design/acceptance/evidence-and-presentation.md` (698) for test cases.
+
+## Sixteenth-round design step resolution
+
+- 2026-11-17 both sixteenth-round steps resolved; none was a `SCOPE_QUESTION:`.
+  - Choices made (no scope change; task decision 10): Inspect of the open edge key
+    reads the evidence again as a Refresh does (occurrence choice kept by commit
+    list). Inspect of another edge key removes the earlier results and choice at
+    once, as for Close. Close focus: the “Inspect evidence” control of the latest
+    Inspect, found again by edge key and location (detail or freshness findings),
+    first in document order; else the location itself.
+  - `design/link-evidence.md` split by the ramora rule into an index (Purpose) and
+    `design/link-evidence/` (`opening-and-refresh.md`, `reads-and-agreement.md`,
+    `displayed-evidence.md`); section headings unchanged, links updated. "Read-state
+    label" kept-basis rule no longer says "on a Refresh" (same-key Inspect also
+    keeps a basis).
+  - Implementation consequences: the focus fallback needs the detail region and
+    the freshness findings stream to accept programmatic focus (`tabindex="-1"`);
+    task-014 `index.html` sections have none. Store the opening control as (edge
+    key, location), not an element: `render.mjs` re-renders with `replaceChildren`.
+    An incoming reviewable edge in detail has its own “Inspect evidence” control,
+    so focus after an endpoint selection usually finds a control.
+  - Ramora measure: read-boundary 999, representation-selection 991, link-evidence
+    files under 470. Any read-boundary addition needs a trim or a split.

@@ -96,8 +96,8 @@ These documents are part of this design:
   validation, ordering, and refresh.
 - [Exploration and findings](design/exploration-and-findings.md): state selection,
   filters, overview, relationships, findings, detail freshness, and history.
-- [Link evidence](design/link-evidence.md): evidence reads, agreement check,
-  occurrence choice, and comparison layout.
+- [Link evidence](design/link-evidence.md): opening, Close and focus, evidence
+  reads, agreement check, occurrence choice, and comparison layout.
 - [Semantic presentation](design/semantic-presentation.md): vocabulary, regions,
   precedence, fallback, priority, and styling hooks.
 - [Acceptance](design/acceptance.md): the criteria that define done.

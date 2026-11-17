@@ -477,7 +477,7 @@
   decisions. Read-boundary is at 998 ramora words: trim an equal amount, or put the
   rule in `design/exploration-and-findings/relationships-and-detail.md` and refer to
   it. Add the case to item 8 if a test must show it.
-- [ ] Define "Inspect evidence" while an evidence region is already open.
+- [x] Define "Inspect evidence" while an evidence region is already open.
   Link-evidence "Opening and identity" says "One evidence region is open at a
   time", and the read-boundary row "Inspect evidence" lists reads 1–4 with no
   other effects. Not stated:
@@ -495,7 +495,7 @@
   choice and its reason (compare task decision 9 for same-ID selection). Record it
   in task decisions. Word budget (ramora measure): link-evidence 994, read-boundary
   998; trim an equal amount, or refer from the change-table row.
-- [ ] Define where Close puts focus when the opening control no longer exists.
+- [x] Define where Close puts focus when the opening control no longer exists.
   Link-evidence "Opening and identity" says Close "returns focus to the control
   that opened it", and that endpoint controls in the region select a proposition in
   detail while the region stays open. After the user selects the target endpoint,

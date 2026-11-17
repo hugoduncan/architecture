@@ -102,6 +102,24 @@ product choices.
 - **Boundary:** Only the history removal rule is new; it applies only to a
   different ID.
 
+## 10. Read open evidence again for the same edge key
+
+- **Alternatives:** For an Inspect of the open edge key: ignore it; open it again
+  with no kept content; read it again as a Refresh does. For another edge key:
+  keep the earlier content until the new reads return; remove it at once.
+- **Choice:** Same edge key: read the evidence again as a Refresh does, and keep
+  the occurrence choice by commit list. Another edge key: remove the earlier
+  results and occurrence choice at once, as for Close. Close moves focus to the
+  “Inspect evidence” control of the latest Inspect, found again by edge key and
+  location, else to that location. The rules are in
+  `design/link-evidence/opening-and-refresh.md`.
+- **Reason:** Results for the same edge key stay valid, and the occurrence choice
+  is explicit user input. Project decision 2 forbids a default occurrence, not a
+  kept choice. Task decision 9 keeps valid same-ID results in the same way. Failure
+  retention keeps no result for another edge key, so content of two edges never
+  shows in one region.
+- **Boundary:** Task 014 has no evidence region, so no task-014 behavior changes.
+
 ## Task completion
 
 Keep these choices consistent with design.md. Record changed choices and evidence

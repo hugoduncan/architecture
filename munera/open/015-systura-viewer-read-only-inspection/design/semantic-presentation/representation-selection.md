@@ -33,7 +33,7 @@ state given in [refresh regions](../read-boundary.md#refresh-regions): selected,
 `head`, `working`, or retained. The [read-state label](#read-state-label) shows
 that state. A failed read gives no representation. The review
 representation can take these values from more than one observation. Each value
-then shows its read and state (see [link evidence](../link-evidence.md#displayed-evidence)).
+then shows its read and state (see [link evidence](../link-evidence/displayed-evidence.md#displayed-evidence)).
 
 Values from the same state are the same when no repository change occurs between
 their reads. Values from different states can differ, for example the working and
@@ -79,7 +79,7 @@ only its text that states why no content shows, if any. For example:
 - Retained-basis part, when read 4 does not run and no earlier basis for the same
   edge key is kept, for example on a first evidence open: “No pin. There is no
   retained basis to compare.” or “Basis unavailable: no single status entry for
-  this edge.” (see [link evidence](../link-evidence.md#displayed-evidence)).
+  this edge.” (see [link evidence](../link-evidence/displayed-evidence.md#displayed-evidence)).
 - History list, before a Load for the selected proposition: the Load control only.
 - Historical text, before a revision is selected in the history list.
 - A waiting part, that is, a part whose read for the latest change that loads the
@@ -91,7 +91,7 @@ A waiting part that keeps an earlier result keeps its block. The result shows wi
 its stale label and “Waiting for earlier reads.” A change that loads a part removes
 its earlier failure display, which is not a kept result.
 
-When read 4 does not run on a Refresh and an earlier basis is kept, the part keeps
+When read 4 does not run and an earlier basis is kept, the part keeps
 its `retained` block with the frame `stale` (see
 [styling hooks](priority-hooks-and-skill.md#styling-hooks)). The no-pin and
 no-single-entry texts above do not show. Beside the stale
