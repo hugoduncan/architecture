@@ -17,3 +17,27 @@
   - Checked against the CLI: `status --all --state head` works; `node` edges carry
     no endpoint revision, lifecycle, or pending fields; `validate` reports
     `node_count`, `edge_count`, `reviewable_count`, `incomplete_count`.
+
+## Guidance for addressing the design steps
+
+- Principles: resolve each step without changing scope, adding CLI reads, or
+  changing the CLI. Keep one source observation per displayed value. Show
+  cross-read differences as comparisons and never pick a value. Make no verdict.
+  Keep VIEW-D8 direct inputs (no context store).
+- Edit the design file that owns the topic (`design/*.md`); edit `design.md` only
+  for invariants and concepts. When a step changes a product choice, update the
+  matching entry in `project-decisions.md`. Keep `acceptance.md` aligned.
+- Related steps: resolve the evidence-read step (absent or failed status entry)
+  together with the agreement-check pin step. Resolve the identity-fields step
+  together with the neighborhood-diagram step (both concern which proposition
+  fields each representation can show).
+- The `validate` diagnostics have `severity` (for example `incomplete`) and `code`
+  (for example `incomplete-pin`). Use these as candidate filter categories for the
+  findings-count step. The count fields are model totals, not categories.
+- Check claims against the real CLI: `python3 scripts/systura_review.py <cmd> ... --state head`
+  run from the repository root (read-only; it can create the Git-metadata lock file).
+- Handoff targets for the derived-description step: `ramora/systura-viewer.md`,
+  `systura/systura-viewer/INDEX.md`,
+  `systura/systura-viewer/INDEX/integration-boundary.md`, `mementum/state.md`,
+  `viewer/README.md`.
+- Task-014 rules that still apply: `munera/closed/014-systura-viewer-skeleton/design/`.
