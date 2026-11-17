@@ -69,3 +69,15 @@ queue replacement actions before release, then wait for regional completion.
 They retain real response bodies and repository/HEAD preservation checks. App and
 driver entry-barrier tests separately check obsolete display rejection and send order.
 This completes the focused slice-3 run, not full integrated acceptance.
+
+## Findings integration — 2026-11-17
+
+Findings freshness, findings evidence, and catalog-sequence modules passed together:
+3 tests (10.802 seconds). After a whole-stream unavailable-history failure, Inspect
+from a retained finding performs a new status read, displays its failure, continues
+both HEAD endpoint reads, and skips basis without invented provenance. The stream
+keeps its own failed observation and stale entries; Close restores its control.
+The catalog sequence covers malformed pins with loaded history and evidence,
+including requested HEAD/reported working failures. Exact request order and
+repository/index/HEAD preservation are checked. Node passed 69 tests without skips;
+`git diff --check` passed. This completes slice 5, not integrated acceptance 8–12.

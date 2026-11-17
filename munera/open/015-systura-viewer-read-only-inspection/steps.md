@@ -68,7 +68,7 @@ dated evidence in implementation.md, and a commit. Slices 1–4 are complete. La
 
 - [x] Render structural diagnostics with CLI totals, semantic hooks, endpoint navigation, empty text, and separate unavailable text; verify real validate data in Chromium.
 - [x] Render freshness entries and stream diagnostics with status counts, literal CLI fields, semantic hooks, endpoint controls, and unavailable/empty states; verify real status data in Chromium.
-- [ ] Complete freshness Inspect evidence controls with slice 7; verify full stream failure diagnostics and retained observations in acceptance 4.
+- [x] Complete freshness Inspect evidence controls with slice 7; verify full stream failure diagnostics and retained observations in acceptance 4.
 - [x] Add persistent per-stream category controls with existing priority, counts, and endpoint rendering; verify zero status, search independence, and retention through state changes, Refresh, and failed reads in Chromium.
 - [x] Extend browser category coverage to absent structural severity and independent simultaneous stream filters (pure inputs already tested).
 - [x] Add pure detail freshness inputs matched by the complete edge key; test exact pin disagreement, absent observations/entries, and incoming-source guidance.

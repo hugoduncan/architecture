@@ -70,6 +70,27 @@ try {
   for (const [key, value] of [['source', 'B'], ['kind', 'depends-on'], ['target', 'A']]) {
     assert(terms.some(([k, v]) => k === key && v === value), 'error attribution ' + key);
   }
+  // Retained findings remain usable without treating their old status as current.
+  const inspect = () => [...content().querySelectorAll('[data-inspect-location]')]
+    .find(control => JSON.parse(control.dataset.edgeKey).source === 'B');
+  assert(inspect(), 'failed stream retains Inspect for B');
+  inspect().click();
+  const current = () => document.querySelector('[data-role="current-pane"]');
+  await wait(() => ready('evidence-source') && current().querySelector('[data-state="ready"]'));
+  const evidenceStatus = document.querySelector('#evidence-status-observation');
+  assert(evidenceStatus.querySelector('[data-state="failed"]'), 'Inspect reads status again');
+  assert(evidenceStatus.textContent.includes('revision-unavailable'), 'new status reports unavailable pin');
+  assert(document.querySelector('#evidence-agreement').textContent.includes('Evidence incomplete'),
+    'retained finding cannot establish agreement');
+  assert(!document.querySelector('[data-role="basis-pane"] [data-state], [data-role="basis-pane"] pre'),
+    'failed status supplies no basis observation or text');
+  assert(document.querySelector('#evidence-source-content pre') && current().querySelector('pre'),
+    'HEAD endpoint reads complete despite working status failure');
+  assert(JSON.stringify(entries()) === JSON.stringify(rows), 'Inspect preserves retained stream');
+  assert(document.querySelector('#freshness-observation').textContent === observation,
+    'Inspect does not replace stream failure or provenance');
+  document.querySelector('#close-evidence').click();
+  assert(document.activeElement === inspect(), 'Close restores retained findings control');
   outcome = 'PASS: findings freshness';
 } catch (error) { outcome = 'FAIL: ' + error.message; }
 await fetch('/test-result', {method: 'POST', body: outcome});
@@ -124,7 +145,8 @@ await fetch('/test-result', {method: 'POST', body: outcome});
         self.assertEqual([
             '/api/graph?state=working', '/api/validate?state=working',
             '/api/status?all=true&state=working',
-        ] * 2, reads)
+        ] * 2 + ['/api/status?id=B&state=working', '/api/node?id=B&state=head',
+                 '/api/node?id=A&state=head'], reads)
         self.assertEqual(before, mutation_states[0])
         self.assertEqual(mutation_states[1], tree_state(self.repo.root))
         self.assertEqual(head, self.repo.git('rev-parse', 'HEAD'))

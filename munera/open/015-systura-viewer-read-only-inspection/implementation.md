@@ -2707,3 +2707,17 @@
   and slice-8 integrated checks. Task-014 empty/change/keyboard assertion updates
   remain in slice 9. Design is unchanged; plan and evidence map record the adjusted
   test procedure. No dependencies, production, components, or Clojure changes.
+
+
+## Slice 5 — retained findings Inspect reconciliation (2026-11-17)
+
+- Extended real Chromium/CLI coverage to Inspect a retained finding after a whole
+  freshness-stream failure. A new failed status cannot reuse old stream evidence;
+  HEAD endpoints complete, basis is skipped, stream provenance stays unchanged,
+  and Close restores the retained control. Exact reads and repository/index/HEAD
+  preservation hold without mocks.
+- Verification: findings-freshness, findings-evidence, and catalog-sequence passed
+  3 tests (10.802 s); Node passed 69 tests; diff check passed. Slice 5 is complete.
+- Next: slice-8 safety and integrated acceptance remain open before slice-7 closure.
+  Design and approach remain unchanged; plan links this reconciliation evidence.
+  No production, dependency, component, CLI, or Clojure changes were needed.
