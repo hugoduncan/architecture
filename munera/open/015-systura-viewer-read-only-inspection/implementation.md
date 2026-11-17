@@ -1200,3 +1200,11 @@
     response can match again (item 8 Close case).
   - Not filed: implementation.md and design-steps.md are above the ramora 1000-word
     limit. They are append-only logs; plan.md 925, steps.md 951 (ramora measure).
+
+## Second plan-review outcome
+
+- 2026-11-17 both second plan reviews gave no feedback; no design step is open
+  (43 resolved). The plan is ready for `implement-task`, slice 1.
+- If a later review adds a design step: the plan follows the design and must not
+  restate it. Keep plan.md for approach, decisions, and risks only; it changes
+  only when the approach changes. Do not edit steps.md for a design-only fix.
