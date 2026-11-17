@@ -947,3 +947,10 @@
     behavior. Back as "Select a proposition" fits VIEW-R2 (return to prior selection).
   - The trims lose no authority: the allowlist and task decision 2 exclude
     `find`/`current`/`--commit`; ownership gives model interpretation to the CLI.
+- 2026-11-17 fifteenth ambiguity review added 1 new design step (selection of the
+  already-selected proposition).
+  - Made prominent by the fourteenth-round "any control" wording: the evidence
+    source endpoint is usually the selected proposition.
+  - Not filed: reload while reads are sent (the page and its queue go away; the
+    service finishes a sent read, and no browser reads its response). Initial loading
+    stays distinct: the graph part has a `loading` block with no kept result.

@@ -459,3 +459,21 @@
   the prior selection"; the table does not name it). Read-boundary is at 998
   ramora words: trim an equal amount. Align acceptance item 4 or 8 if a test must
   show the first-load order.
+- [ ] Define selection of the proposition that is already selected.
+  The read-boundary row "Select a proposition (any control, …)" now includes
+  evidence endpoint and findings source/target controls. The evidence source
+  endpoint is often the selected proposition: “Inspect evidence” from the detail of
+  SRC does not change the selection (link-evidence "Opening and identity"), and its
+  source endpoint control then selects SRC again. A list click on the selected item
+  is the same case. The row says that "the earlier proposition's history list and
+  historical text are removed", but here the earlier proposition is the same one.
+  Not stated: (a) whether the change runs at all (detail node and status read
+  again, new detail generations, unsent detail reads dropped); (b) whether a loaded
+  history list and historical text for that same ID are removed, kept, or marked
+  stale; (c) Back history (task-014 `select` in `viewer/app.mjs` pushes only when
+  the ID differs, and still reads the node again). Recommended: the change runs
+  (task-014 reads again), Back history is unchanged (task-014), and the history
+  regions are removed only when the ID differs. Record the choice in task
+  decisions. Read-boundary is at 998 ramora words: trim an equal amount, or put the
+  rule in `design/exploration-and-findings/relationships-and-detail.md` and refer to
+  it. Add the case to item 8 if a test must show it.
