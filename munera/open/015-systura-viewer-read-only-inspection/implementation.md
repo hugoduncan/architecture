@@ -1103,3 +1103,11 @@
   - Not filed: Close while the target detail read is pending. Rule 1 uses
     whatever the location shows at Close time ("rendered"), so the result is
     determined.
+- 2026-11-17 seventeenth inconsistency review: no inconsistency review feedback.
+  - All relative links and anchors in the task files resolve after the
+    link-evidence split (checked by script).
+  - Checked task decision 10 and "Inspect while open"/"Close and focus" against
+    failure retention (no result for another edge key), the generation rule, the
+    `stale` frame and kept-basis rule (a different-key Inspect keeps no basis),
+    findings.md (only freshness entries have “Inspect evidence”), and items 6 and
+    10: consistent.
