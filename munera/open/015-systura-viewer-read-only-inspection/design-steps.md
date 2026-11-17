@@ -265,3 +265,15 @@
   whether another hook (for example `data-frame`) carries the other set and the
   `inspect` step, or whether that set gets no hook. Do not use one hook for two
   value sets. Keep the visible text labels; the hooks are only styling inputs.
+- [ ] Remove the unused review-step frame `inspect`, or name what reads it.
+  `vocabulary-and-regions.md` lists the frame "review step `inspect`", and the
+  skill table in `priority-hooks-and-skill.md` counts "two frames". After the
+  `data-state` resolution, no hook carries `inspect`, it has only one value, and
+  no region sets it and no representation or priority rule reads it. So it is
+  vocabulary with no use. This conflicts with the semantic-UI rules
+  "small explicit vocabulary" and "grow incrementally from real use cases", and
+  with the design's own rule for capability context ("with no write actions, it
+  has no use. Add a context only when an actual workflow needs it"). Either remove
+  the review-step frame and write "one frame" in the skill table (the write task can
+  add review steps when it needs them), or name the region that sets `inspect` and
+  the rule that reads it. Do not add a hook for it. Do not change scope.

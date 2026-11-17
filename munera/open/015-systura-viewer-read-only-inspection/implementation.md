@@ -485,3 +485,12 @@
     their status block does.
   - Ramora measure (wc -w): priority-hooks-and-skill 405,
     evidence-and-presentation 487.
+
+- 2026-11-17 ninth architecture review (after the eighth-round step was
+  resolved) added 1 new design step (unused `inspect` frame).
+  - The `data-state` rule fits the semantic-UI skill: one hook, one value set,
+    `loading` is a skill frame, and CSS reads no meaning.
+  - Finding: `inspect` is now a frame with one value, no setter, no reader, and
+    no hook (grep of the design gives only the vocabulary line and the "no hook"
+    sentence). Classified as architectural because it is unused vocabulary
+    against the semantic-UI and the design's own grow-from-use rule, not wording.
