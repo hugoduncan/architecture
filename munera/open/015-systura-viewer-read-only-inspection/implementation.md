@@ -3259,3 +3259,17 @@
   reviewed pin, production code, dependency, or component changed. Design remains
   unchanged; plan and checklist now reflect completed documentation work. Clojure
   standards required no code changes; verification used real processes without mocks.
+
+
+## Slice 8 — native selector target activation investigation (2026-11-17)
+
+- Tested Alt+ArrowDown/Tab and explicit Target.activateTarget plus Page.bringToFront
+  before Space/ArrowDown/Enter/Tab. Both real Chromium runs left working selected.
+  Removed experimental assertions and restored the test byte-for-byte. No product
+  defect or human blocker is established; native-select acceptance remains open.
+- Verification after restoration: keyboard and observations passed 2 tests
+  (13.285 s); Node passed 69 tests; git diff --check passed. No mocks, production
+  changes, dependencies, components, CLI, or Clojure changes were needed.
+- Next: investigate native popup event handling rather than repeating these target
+  activation paths. Accessibility reconciliation and Systura handoff remain open.
+  Design is unchanged; plan and steps record the additional evidence limit.

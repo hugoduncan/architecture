@@ -182,6 +182,9 @@ dated evidence in implementation.md, and a commit. Slices 1–4 are complete. La
   Focus emulation with Home/End also leaves the state unchanged. Headed Chromium
   with focus emulation and Arrow/Enter also fails; Space/Arrow/Enter timed out.
   These attempts are not acceptance evidence; keep the test headless for now.
+  Alt+ArrowDown followed by Tab also leaves working selected. Explicit target
+  activation and Page.bringToFront before Space/ArrowDown/Enter/Tab have the
+  same result. Neither experiment establishes a product defect.
 - [x] Verify 320 CSS pixel layout with long identities, exact large revisions, expanded history commit lists, historical text, and loaded source/current/basis evidence; fix observed text overflow.
 - [ ] Verify keyboard labels/focus, Close fallback, text states, and narrow layouts for all new controls and panes (acceptance 10).
 - [x] Verify repository bytes, Git index, and HEAD preservation in ordinary and linked worktrees, allowing only the documented lock.
