@@ -273,3 +273,27 @@
     `exploration-and-findings.md` there, not the design file of that name).
   - Ramora measure after edits: read-boundary 1000 (at the limit; any addition
     needs a trim or a split), exploration-and-findings 997, link-evidence 991.
+
+## Guidance for the fifth-round design step
+
+- Principles: the earlier guidance still applies (no scope, CLI, or read changes;
+  one source observation for each value; no verdict). Do not reopen the 22 resolved
+  steps. State the retention rule once, in read-boundary "Refresh rules"; other
+  files refer to it.
+- Files to edit: `design/read-boundary.md` ("Refresh rules"),
+  `design/acceptance/exploration-and-findings.md` (item 4, "Switch to HEAD"
+  sentence), `design/acceptance/failures-safety-and-handoff.md` (item 8).
+- Authority for the state-change case:
+  - VIEW-R12 (`systura/systura-viewer/requirements/VIEW-R12-make-loading-and-failure-states-explicit.md`)
+    favors keeping the last usable view with explicit stale labeling.
+  - VIEW-R4 is met either way if the stale result keeps its own state label
+    (`working`) beside the failure. Under a catalog error, the `head` failure also
+    reports state `working` (read-boundary "Catalog errors"), so name the selected
+    state in the failure display to avoid two `working` labels with no `head` cue.
+  - The fourth-round resolution meant proposition and historical revision only;
+    keeping state out of "earlier selection" matches that intent.
+- Item 8 fix: qualify "last good result" as the result for the same selection
+  (and edge key), so it matches the rule.
+- Word budget (ramora measure): `read-boundary.md` 1000. Trim an equal amount.
+  Candidate trims: "A relative `--root` and the CLI's path resolution use this base
+  too." (startup), or "The user's focus loads first." (reads for each change).
