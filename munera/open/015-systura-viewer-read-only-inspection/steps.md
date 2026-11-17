@@ -53,7 +53,7 @@ dated evidence in implementation.md, and a commit. Slices 1–2 are complete; sl
 
 - [x] Add AND-combined facets/search and clear controls; verify overlapping hidden counts and retained absent-value filters after refresh.
 - [x] Add whole-graph summary controls and non-interactive pending counts; verify filter independence, facet application, and not-pending totals in Chromium.
-- [ ] Verify dual-pending summary totals through real browser reads (acceptance 2); pure summary tests already cover dual membership.
+- [x] Verify dual-pending summary totals through real browser reads (acceptance 2), including filter independence and HEAD pending indicators.
 - [ ] Add relationship membership labels and the node-only neighborhood diagram; verify typed parallel arrows, Refines direction, text alternative, cycles, and one-step navigation.
 - [ ] Run exploration browser tests in both states, including pending/no-committed-reference cases; record results and commit slice 4.
 

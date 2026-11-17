@@ -10,7 +10,7 @@ import threading
 from scripts.systura_viewer_http import ViewerHandler, ViewerServer
 from scripts.systura_viewer_process import ReadAdapter
 from tests.systura_fixtures import RepoFixture, tree_state
-from tests.systura_viewer_fixtures import exploration_model
+from tests.systura_viewer_fixtures import exploration_model, stage_exploration_changes
 
 
 class BrowserFacetTests(RepoFixture):
@@ -87,6 +87,23 @@ try {
   assert(count().includes('Showing 3 of 7') && !text().includes('not in the loaded graph'), 'HEAD restores facet');
   document.querySelector('#clear-filters').click();
   assert(count().includes('Showing 7 of 7'), 'clear after refresh');
+  await fetch('/test-stage-pending', {method: 'POST'});
+  state.value = 'working'; state.dispatchEvent(new Event('change'));
+  await wait(() => ready('freshness'));
+  assert(count().includes('Showing 8 of 8'), 'working includes new proposition');
+  assert(summary.textContent.includes('Pending index: 2; working: 2; not pending: 5.'),
+    'dual pending contributes to both counts');
+  assert(![...summary.querySelectorAll('button')].some(b => /pending/i.test(b.textContent)),
+    'pending totals remain non-interactive');
+  set('type', 'decisions');
+  assert(count().includes('Showing 2 of 8'), 'filter pending graph');
+  assert(summary.textContent.includes('Pending index: 2; working: 2; not pending: 5.'),
+    'pending totals ignore filters');
+  state.value = 'head'; state.dispatchEvent(new Event('change'));
+  await wait(() => ready('freshness'));
+  assert(count().includes('Showing 2 of 7'), 'HEAD excludes new proposition');
+  assert(summary.textContent.includes('Pending index: 2; working: 1; not pending: 5.'),
+    'HEAD retains index and working indicators for committed propositions');
   outcome = 'PASS: app controls';
 } catch (error) { outcome = 'FAIL: ' + error.message; }
 await fetch('/test-result', {method: 'POST', body: outcome});
@@ -102,6 +119,11 @@ await fetch('/test-result', {method: 'POST', body: outcome});
                     for record in records.values():
                         record['entity'] = 'example'
                     repo.write(records)
+                    mutation_states.append(tree_state(repo.root))
+                    self.send_bytes(200, b'ok', 'text/plain')
+                elif self.path == '/test-stage-pending':
+                    mutation_states.append(tree_state(repo.root))
+                    stage_exploration_changes(repo, exploration_model())
                     mutation_states.append(tree_state(repo.root))
                     self.send_bytes(200, b'ok', 'text/plain')
                 elif self.path == '/test-result':
@@ -147,8 +169,15 @@ await fetch('/test-result', {method: 'POST', body: outcome});
         ] * 2 + [
             '/api/graph?state=head', '/api/validate?state=head',
             '/api/status?all=true&state=head',
+        ] + [
+            '/api/graph?state=working', '/api/validate?state=working',
+            '/api/status?all=true&state=working',
+            '/api/graph?state=head', '/api/validate?state=head',
+            '/api/status?all=true&state=head',
         ], reads)
         self.assertEqual(before, mutation_states[0])
         self.assertNotEqual(before, mutation_states[1])
-        self.assertEqual(mutation_states[1], tree_state(self.repo.root))
+        self.assertEqual(mutation_states[1], mutation_states[2])
+        self.assertNotEqual(mutation_states[2], mutation_states[3])
+        self.assertEqual(mutation_states[3], tree_state(self.repo.root))
         self.assertEqual(head, self.repo.git('rev-parse', 'HEAD'))

@@ -1639,3 +1639,18 @@
 - Next: verify dual-pending totals in the browser (pure tests cover them), then
   add relationship membership and neighborhood rendering. Design and plan remain
   unchanged. No dependencies, CLI behavior, or Clojure code changed.
+
+
+## Slice 4 — dual-pending browser totals (2026-11-17)
+
+- Extended real Chromium facet coverage with staged-only, dual-pending, and new
+  uncommitted propositions. Working totals are index 2, working 2, not pending 5;
+  HEAD totals are index 2, working 1, not pending 5. Filters leave totals unchanged,
+  and pending totals remain text only. Repository/index/HEAD preservation is checked.
+- The pending transition must start from the committed exploration model, not the
+  earlier entity-change records; otherwise those edits also count as pending. The
+  initial assertion exposed this fixture error; the corrected transition passes.
+- Verification: browser-facets and fixtures passed 8 tests (9.914 s); Node passed
+  43 tests; git diff --check passed. No mocks, dependencies, production changes,
+  or Clojure changes. Design and plan remain unchanged.
+- Next: relationship membership labels and the node-only neighborhood diagram.
