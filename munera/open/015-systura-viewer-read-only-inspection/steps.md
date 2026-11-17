@@ -72,7 +72,8 @@ dated evidence in implementation.md, and a commit. Slices 1–2 and 4 are comple
 - [x] Add pure detail freshness inputs matched by the complete edge key; test exact pin disagreement, absent observations/entries, and incoming-source guidance.
 - [x] Render detail freshness under its separate status observation; verify real status fields, retained/absent status content, and incoming-source navigation in Chromium.
 - [x] Extend detail freshness browser coverage to real between-read pin disagreement and failed status with visible node relationships through app controls.
-- [ ] Exercise the acceptance-4 fixture transitions, including A–B–C direct-only freshness and catalog failures; record results and commit slice 5.
+- [x] Verify all four freshness states, A–B–C direct-only freshness, Refines exclusion, and unavailable-history whole-stream failure with attributed errors and retained observations in Chromium.
+- [ ] Complete acceptance-4 catalog-failure transitions after history/evidence integration; record results and commit slice 5.
 
 ## Slice 6 — Retained history
 

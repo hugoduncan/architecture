@@ -38,6 +38,7 @@ test('state changes retain only the same identity and retain original provenance
   assert.equal(regionFrame(failed), 'failed');
   assert.equal(failed.stale, true);
   assert.equal(failed.failure.observation, null);
+  assert.equal(failed.failure.detail, null);
   assert.equal(failed.good, ready.good);
   for (const identity of ['R2', 'R1@2', '["R1","depends-on","R2"]']) {
     const other = prepareRegion(failed, identity, 'head');
@@ -49,12 +50,13 @@ test('state changes retain only the same identity and retain original provenance
 
 test('CLI failure keeps reported state separate from requested state and good data', () => {
   const waiting = prepareRegion(loaded(), 'R1', 'head');
-  const errorResult = {...working, scope: null, error: {code: 'invalid-catalog'}};
+  const errorResult = {...working, scope: null, error: {code: 'invalid-catalog', detail: {input_state: 'working'}}};
   const failed = failRegion(startRegion(waiting, waiting.generation), waiting.generation,
     new ReadError('invalid-catalog', 'Bad pin', errorResult), loadedAt);
   assert.equal(failed.requestedState, 'head');
   assert.equal(failed.failure.observation.state, 'working');
   assert.equal(failed.failure.observation.scope, null);
+  assert.equal(failed.failure.detail, errorResult.error.detail);
   assert.equal(failed.good.result, working);
   const retry = prepareRegion(failed, 'R1', 'head');
   assert.equal(retry.failure, null);

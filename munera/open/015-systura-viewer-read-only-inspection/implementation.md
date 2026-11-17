@@ -1835,3 +1835,20 @@
   open. Design and plan are unchanged. No mocks, dependencies, production changes,
   or Clojure changes. Initial test assembly and a display-label assertion were
   corrected before the passing run.
+
+
+## Slice 5 — whole-stream freshness failure (2026-11-17)
+
+- Real app/Chromium coverage verifies all four statuses in one read, direct-only
+  A–B–C freshness, Refines exclusion, and unavailable pinned history. Validation
+  still succeeds while freshness retains its earlier entries with stale provenance.
+- The test exposed lost CLI error attribution: regional failures kept only code,
+  message, and provenance. They now retain validated error detail separately and
+  render it as literal fields, not findings. Service failures have no such detail.
+- Verification: findings-freshness, detail-freshness, browser-app, and
+  browser-observations passed 4 tests (11.640 s); Node passed 53 tests; diff check
+  passed. Repository/index/HEAD preservation is checked around the fixture change.
+- Next: the complete acceptance-4 catalog sequence requires history and evidence
+  controls. Design and plan remain unchanged. No mocks, dependencies, CLI behavior,
+  or Clojure changes. The initial browser test failed on missing error attribution
+  and passed after the fix.

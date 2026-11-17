@@ -171,6 +171,10 @@ export function renderRegionObservation(container, display) {
   if (display.failure) {
     block.append(element(document, 'p',
       `${display.failure.code}: ${display.failure.message}`));
+    if (display.failure.detail) {
+      block.append(element(document, 'h3', 'Read error detail'),
+        fields(document, display.failure.detail));
+    }
     if (display.failure.observation) {
       provenance('Reported state', display.failure.observation);
     } else {

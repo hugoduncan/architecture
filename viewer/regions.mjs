@@ -35,6 +35,7 @@ export function failRegion(region, generation, error, loadedAt) {
   if (generation !== region.generation || region.phase !== 'loading') return region;
   return {...region, phase: 'idle', stale: region.good !== null,
     failure: {code: error.code || 'read-error', message: error.message,
+      detail: error.cliResult?.error?.detail ?? null,
       observation: error.cliResult ? observation(error.cliResult, loadedAt) : null},
     staleOnArrival: false};
 }
