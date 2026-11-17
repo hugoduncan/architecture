@@ -882,3 +882,10 @@
   initial open; Back as a selection change).
   - Task-014 opens with a graph read only (`refresh()` in `viewer/app.mjs`), so
     current behavior does not decide whether findings load on open.
+
+- 2026-11-17 fourteenth inconsistency review: no inconsistency review feedback.
+  - Checked the thirteenth-round edits (ownership paragraph, "Close evidence" row,
+    waiting-part wording) against "Execution and ordering", failure retention,
+    link-evidence "Opening and identity" and "Refresh", items 7–8, and task
+    decisions 5 and 8: consistent. The item 8 Refresh order and Close case follow
+    from the drop rule.
