@@ -720,3 +720,34 @@
     "Reads" (read 4 after read 1), failure retention, item 6 barrier, item 7, and
     decisions 1 and 4, and task decision 5: consistent. Overlapping changes are
     already covered by the ambiguity step.
+
+## Guidance for the twelfth-round design steps
+
+- Principles: the earlier guidance still applies (no scope, CLI, or read changes;
+  one source observation for each value; no verdict; no new frame, hook, or state
+  value). Do not reopen the 33 resolved steps. State each rule once and refer to
+  it. Keep the generation rule (late responses discarded per region) and the read
+  4 dependency on read 1.
+- Overlapping-changes step, facts from task-014 code:
+  - `viewer/app.mjs`: `refresh()` awaits the graph read, then
+    `loadSelection(selected)`. A list click or Back calls `loadSelection` at once,
+    with no wait for a running refresh. Each of the two functions has its own
+    generation counter (`graphGeneration`, `selectionGeneration`).
+  - The service queues requests that are sent together:
+    `scripts/systura_viewer_process.py` (`self._serial` lock) under
+    `ThreadingHTTPServer` (`scripts/systura_viewer_http.py`). Reads sent side by
+    side therefore do not contend for the CLI. The cost is only runner time
+    spent on reads whose responses are discarded.
+  - A sent read cannot be withdrawn from the service queue (there is no cancel
+    route, and none may be added). So "cancel" can only mean that the browser
+    does not send the unsent reads of a superseded change.
+  - Put the rule in read-boundary "Execution and ordering" (998 ramora words:
+    trim an equal amount) or "Read-state label"
+    (`design/semantic-presentation/representation-selection.md`, 984). Align the
+    "Waiting for earlier reads." meaning there. Item 8 is in
+    `design/acceptance/failures-safety-and-handoff.md` (291 `wc -w`, room to add).
+- Historical `resolve` step: edit only "Retained history" in
+  `design/exploration-and-findings/relationships-and-detail.md` (311 `wc -w`).
+  The authority is the read table in `design/read-boundary.md`; do not edit it.
+- Ramora measure: count tokens that contain a letter or digit
+  (`tr -s '[:space:]' '\n' < f | grep -c '[[:alnum:]]'`).
