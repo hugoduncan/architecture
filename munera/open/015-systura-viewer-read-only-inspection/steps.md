@@ -178,7 +178,7 @@ dated evidence in implementation.md, and a commit. Slices 1–4 are complete. La
 - [x] Verify actual accessibility-tree names for state/facet selectors, clear filters, history Load/revision, Inspect, and evidence endpoint/Close buttons; verify visible keyboard focus for selectors and endpoint controls.
 - [x] Verify keyboard findings Inspect, category activation, Close to the current opener and filtered findings fallback, and category reset with real Chromium/CLI reads.
 - [x] Verify keyboard Clear all filters removes active search, restores the full list, and preserves model observations.
-- [ ] Complete native-select keyboard activation coverage; the current DevTools key sequence did not change the selected value on macOS Chromium.
+- [ ] Complete native-select keyboard activation coverage; DevTools character input, Space/type-ahead/Enter, and raw arrow input with macOS native key codes all left the value unchanged in headless Chromium. Investigate native popup handling or use a real supported browser input path; do not substitute DOM change events.
 - [ ] Verify keyboard labels/focus, Close fallback, text states, and narrow layouts for all new controls and panes (acceptance 10).
 - [ ] Verify repository bytes, Git index, and HEAD preservation in ordinary and linked worktrees, allowing only the documented lock.
 - [ ] Run bounded OS-isolated offline exploration through every new read; record packaged-asset/local-read evidence without browser-wide silence claims.

@@ -3101,3 +3101,16 @@
 - Next: native-select activation and narrow-layout reconciliation remain open.
   Design is unchanged; plan and steps record the evidence limit. No dependencies,
   components, CLI behavior, or Clojure changes were needed.
+
+
+## Slice 8 — native-select input investigation (2026-11-17)
+
+- Tried DevTools character input, Space/type-ahead/Enter, and raw arrow input
+  with macOS native key codes against the focused state selector. All three
+  left working selected. Removed the unsuccessful assertions; no product defect
+  or human blocker is established. No DOM change events or mocks were introduced.
+- Verification after removal: keyboard and observations passed 2 tests (13.949 s);
+  Node passed 69 tests; git diff --check passed. Production and tests are unchanged.
+- Next: investigate native popup handling or a different real browser input path.
+  The native-select item remains open. Design is unchanged; plan and steps retain
+  the failed-input evidence to avoid repeating it. No dependencies or Clojure changes.
