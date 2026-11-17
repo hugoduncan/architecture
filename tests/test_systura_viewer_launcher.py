@@ -84,6 +84,46 @@ class LauncherTests(RepoFixture):
                 child.kill()
             child.communicate(timeout=5)
 
+    def test_conflict_files_do_not_block_startup_and_are_relative_to_cwd(self):
+        self.repo.commit('model', {'R1': {}})
+        before = tree_state(self.repo.root)
+        with tempfile.TemporaryDirectory() as directory:
+            cwd = Path(directory)
+            (cwd / 'invalid.json').write_text('not JSON', encoding='utf-8')
+            for filename in ('missing.json', 'invalid.json'):
+                with self.subTest(filename=filename):
+                    child = subprocess.Popen(
+                        [sys.executable, str(LAUNCHER), '--root', str(self.repo.root),
+                         '--known-conflict', filename, '--known-conflict', 'other.json'],
+                        cwd=cwd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+                    try:
+                        with selectors.DefaultSelector() as ready:
+                            ready.register(child.stdout, selectors.EVENT_READ)
+                            self.assertTrue(ready.select(timeout=10))
+                        url = child.stdout.readline().strip()
+                        self.assertRegex(url, r'^http://127\.0\.0\.1:[1-9][0-9]*$')
+                        connection = http.client.HTTPConnection(
+                            '127.0.0.1', int(url.rsplit(':', 1)[1]), timeout=10)
+                        try:
+                            connection.request('GET', '/api/graph',
+                                               headers={'Sec-Fetch-Site': 'same-origin'})
+                            response = connection.getresponse()
+                            body = response.read().decode()
+                            self.assertIn('invalid-conflict', body)
+                            self.assertIn(str(cwd / filename), body)
+                        finally:
+                            connection.close()
+                        child.send_signal(signal.SIGINT)
+                        stdout, stderr = child.communicate(timeout=10)
+                        self.assertEqual(0, child.returncode, stderr)
+                        self.assertEqual('', stdout)
+                        self.assertEqual('', stderr)
+                    finally:
+                        if child.poll() is None:
+                            child.kill()
+                        child.communicate(timeout=5)
+        self.assertEqual(before, tree_state(self.repo.root))
+
     def test_ctrl_c_during_http_read_reaps_bundled_child(self):
         # A disposable checkout supplies a real child held at a socket barrier.
         # Exercise the unchanged launcher, HTTP handler, and process adapter.

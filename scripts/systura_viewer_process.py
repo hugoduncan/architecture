@@ -94,8 +94,10 @@ class ProcessRunner:
 class ReadAdapter:
     """Execute only the fixed public CLI read table."""
 
-    def __init__(self, root):
+    def __init__(self, root, *, known_conflicts=()):
         self.root = canonical_root(root)
+        # Make paths absolute without inspecting conflict files or resolving links.
+        self.known_conflicts = tuple(os.path.abspath(path) for path in known_conflicts)
         self.runner = ProcessRunner()
         self.cli = Path(__file__).resolve().with_name('systura_review.py')
 
@@ -132,7 +134,10 @@ class ReadAdapter:
             raise ReadFailure('invalid-request', 'Only resolve accepts a revision.')
         if not self.cli.is_file():
             raise ReadFailure('unavailable-cli', 'Bundled CLI is missing.')
-        arguments = [sys.executable, str(self.cli), '--root', str(self.root), operation]
+        arguments = [sys.executable, str(self.cli), '--root', str(self.root)]
+        for path in self.known_conflicts:
+            arguments += ['--known-conflict', path]
+        arguments += [operation]
         if model_read:
             if all_entries:
                 arguments += ['--all']

@@ -1325,3 +1325,22 @@
 - Next: startup conflict-file options, then fixed HTTP routes and browser request
   encoding. The HTTP surface still exposes only the earlier graph/node reads.
   Design and plan remain unchanged; this completes one slice-2 checklist item.
+
+
+## Slice 2 — startup conflict inputs (2026-11-17)
+
+- Added repeatable launcher `--known-conflict FILE` and adapter `known_conflicts`.
+  Paths become absolute against startup cwd without opening files or resolving
+  symlinks. Each read receives ordered global options before its command.
+- Real entry-barrier tests cover all seven read forms, exact option order,
+  child cleanup, and repository/index/HEAD preservation. Launcher tests use a
+  cwd outside the root: missing and invalid files permit startup, then produce
+  CLI `invalid-conflict` errors. Valid conflict input produces `known-conflict`
+  for retained reads and an affected source's status. Status of an ID with no
+  outgoing edges has no affected entry; use R2, not R1, in that test fixture.
+- Verification: `python3 -m unittest tests.test_systura_viewer_launcher
+  tests.test_systura_viewer_process tests.test_systura_viewer_contract
+  tests.test_systura_viewer_http` passed 45 tests (25.081 s); `git diff --check`
+  passed. No mocks, dependencies, or CLI changes. Design and plan are unchanged.
+- Next: fixed GET routes and browser request encoding. Conflict files remain
+  startup-only; no request parameter can set them.

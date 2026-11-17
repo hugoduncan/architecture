@@ -27,11 +27,13 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--root', required=True, help='Git worktree top level')
     parser.add_argument('--port', type=port_number, default=0, help='Loopback port (default: automatic)')
+    parser.add_argument('--known-conflict', action='append', default=[], metavar='FILE',
+                        help='Conflict input file (repeatable; relative to startup directory)')
     args = parser.parse_args(argv)
     adapter = None
     server = None
     try:
-        adapter = ReadAdapter(args.root)
+        adapter = ReadAdapter(args.root, known_conflicts=args.known_conflict)
         server = ViewerServer(adapter, args.port)
         print(f'http://127.0.0.1:{server.server_port}', flush=True)
         server.serve_forever()

@@ -18,6 +18,7 @@ from scripts.systura_viewer_contract import IncompatibleOutput, decode
 from scripts.systura_viewer_process import ReadAdapter, ReadFailure, ProcessRunner, canonical_root
 from tests.systura_fixtures import RepoFixture, tree_state
 from tests.systura_viewer_barriers import cli_barrier
+from tests.systura_viewer_fixtures import write_known_conflict
 
 
 class AdapterTests(RepoFixture):
@@ -42,6 +43,66 @@ class AdapterTests(RepoFixture):
                 self.assertEqual('unknown-id', self.adapter.read('node', ident)['error']['code'])
         self.assertEqual(before, tree_state(self.repo.root))
         self.assertEqual(head, self.repo.git('rev-parse', 'HEAD'))
+
+    def test_valid_conflict_input_is_interpreted_by_the_cli(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = write_known_conflict(Path(directory) / 'conflicts.json',
+                                        ident='R1', revision=10**99 + 7)
+            original = path.read_bytes()
+            adapter = ReadAdapter(self.repo.root, known_conflicts=[path])
+            self.addCleanup(adapter.close)
+            self.assertEqual('complete', adapter.read('graph')['scope'])
+            for operation, options in [('history', {}),
+                                       ('resolve', {'number': str(10**99 + 7)}),
+                                       ('status', {})]:
+                with self.subTest(operation=operation):
+                    self.assertEqual('known-conflict',
+                                     adapter.read(operation, 'R2' if operation == 'status' else 'R1',
+                                                  **options)['error']['code'])
+            self.assertEqual(original, path.read_bytes())
+
+    def test_conflict_paths_are_ordered_global_options_for_every_read(self):
+        before = tree_state(self.repo.root)
+        head = self.repo.git('rev-parse', 'HEAD')
+        index = self.repo.git('ls-files', '--stage')
+        with tempfile.TemporaryDirectory() as directory, socket.socket() as listener:
+            first = Path(directory) / 'first missing.json'
+            second = Path(directory) / 'second invalid.json'
+            second.write_text('not JSON', encoding='utf-8')
+            relative = os.path.relpath(first)
+            adapter = ReadAdapter(self.repo.root, known_conflicts=[relative, second])
+            self.addCleanup(adapter.close)
+            listener.bind(('127.0.0.1', 0))
+            listener.listen()
+            listener.settimeout(10)
+            adapter.cli = Path(directory) / 'entry.py'
+            cli_barrier(adapter.cli, listener, report_arguments=True)
+            reads = [('graph', None, {}), ('node', 'R1', {}),
+                     ('validate', None, {}), ('status', 'R1', {}),
+                     ('status', None, {'all_entries': True}),
+                     ('history', 'R1', {}), ('resolve', 'R1', {'number': '1'})]
+            with ThreadPoolExecutor(max_workers=1) as pool:
+                for operation, ident, options in reads:
+                    with self.subTest(operation=operation, options=options):
+                        future = pool.submit(adapter.read, operation, ident, **options)
+                        active, _ = listener.accept()
+                        with active, active.makefile('rb') as stream:
+                            active.settimeout(10)
+                            pid = int(stream.readline())
+                            arguments = json.loads(stream.readline())
+                            self.assertEqual(
+                                ['--root', str(adapter.root), '--known-conflict', str(first),
+                                 '--known-conflict', str(second), operation], arguments[:7])
+                            active.sendall(b'x')
+                        result = future.result(timeout=10)
+                        self.assertEqual('invalid-conflict', result['error']['code'])
+                        with self.assertRaises(ProcessLookupError):
+                            os.kill(pid, 0)
+            self.assertEqual('not JSON', second.read_text(encoding='utf-8'))
+            self.assertFalse(first.exists())
+        self.assertEqual(before, tree_state(self.repo.root))
+        self.assertEqual(head, self.repo.git('rev-parse', 'HEAD'))
+        self.assertEqual(index, self.repo.git('ls-files', '--stage'))
 
     def test_invalid_requests_and_nested_root(self):
         for operation, ident in [('write', None), ('graph', 'R1'), ('node', ''),

@@ -18,7 +18,7 @@ dated evidence in implementation.md, and a commit. Slice 1 is complete; slice 2 
 - [x] Extend contract validation for validate and both status forms; test real success scopes and required fields.
 - [x] Add negative contract tests for mismatched results and malformed payloads; verify error scope, requested/reported state differences, and exact integer conversion.
 - [x] Extend ReadAdapter with the fixed read table and parameter checks; test invalid IDs, revisions, states, flags, and write operations start no process.
-- [ ] Add repeatable startup conflict-file options; test cwd-relative absolute paths, preserved order on every command, and startup success with invalid or missing files.
+- [x] Add repeatable startup conflict-file options; test cwd-relative absolute paths, preserved order on every command, and startup success with invalid or missing files.
 - [ ] Add fixed GET read routes and browser request encoding; test permitted parameters, duplicate/unknown parameters, HTTP admission, and rejected methods before CLI execution.
 - [ ] Run launcher, adapter, contract, HTTP, and process-cleanup tests; record results and commit slice 2 with slice-1 evidence if not already committed.
 
