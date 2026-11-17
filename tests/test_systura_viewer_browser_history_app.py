@@ -25,6 +25,7 @@ class BrowserHistoryAppTests(RepoFixture):
         completed = threading.Event()
         outcomes = []
         reads = []
+        mutation_states = []
         page = Path('viewer/index.html').read_text().replace('</body>', r"""
 <script type="module">
 const assert = (value, message) => { if (!value) throw Error(message); };
@@ -100,6 +101,30 @@ try {
     'history reload does not reload historical text');
   document.querySelector('#history-content button').click();
   await wait(() => ready('historical-text'));
+  await fetch('/test-corrupt-catalog', {method: 'POST'});
+  const failed = id => document.querySelector(`#${id}-observation [data-state="failed"]`);
+  document.querySelector('#load-history').click();
+  await wait(() => failed('history'));
+  assert(ready('historical-text'), 'history failure leaves text observation unchanged');
+  document.querySelector('#history-content button').click();
+  await wait(() => failed('historical-text'));
+  for (const id of ['history', 'historical-text']) {
+    const block = failed(id);
+    assert(block.textContent.includes('invalid-catalog'), id + ' catalog error');
+    assert(block.textContent.includes('Requested state: retained'), id + ' requested retained');
+    assert(block.textContent.includes('Reported state: working'), id + ' reported working');
+    assert(block.textContent.includes('Retained result state: retained'), id + ' retained provenance');
+    assert(block.textContent.includes('Retained result is stale.'), id + ' stale label');
+    assert(block.querySelectorAll('details').length === 2, id + ' separate provenance');
+  }
+  preserved();
+  await fetch('/test-restore-catalog', {method: 'POST'});
+  document.querySelector('#load-history').click();
+  await wait(() => ready('history'));
+  assert(failed('historical-text'), 'history recovery does not clear text failure');
+  document.querySelector('#history-content button').click();
+  await wait(() => ready('historical-text'));
+  preserved();
   select('B');
   assert(!document.querySelector('#history-content article'), 'different ID removes history immediately');
   assert(!document.querySelector('#historical-text-content article'), 'different ID removes text immediately');
@@ -114,9 +139,20 @@ try {
 await fetch('/test-result', {method: 'POST', body: outcome});
 </script></body>""").encode()
 
+        repo = self.repo
+        from tests.systura_viewer_fixtures import retained_model
+
         class TestPageHandler(ViewerHandler):
             def do_POST(self):
-                if self.path == '/test-result':
+                if self.path in ('/test-corrupt-catalog', '/test-restore-catalog'):
+                    mutation_states.append(tree_state(repo.root))
+                    records = retained_model(body='Second literal basis.')
+                    if self.path == '/test-corrupt-catalog':
+                        records['B']['links'] = [('Depends on', 'A@x', 'A')]
+                    repo.write(records)
+                    mutation_states.append(tree_state(repo.root))
+                    self.send_bytes(200, b'ok', 'text/plain')
+                elif self.path == '/test-result':
                     outcomes.append(self.rfile.read(int(self.headers['Content-Length'])).decode())
                     self.send_bytes(200, b'ok', 'text/plain')
                     completed.set()
@@ -155,6 +191,10 @@ await fetch('/test-result', {method: 'POST', body: outcome});
                 thread.join()
         self.assertEqual(before, tree_state(self.repo.root))
         self.assertEqual(head, self.repo.git('rev-parse', 'HEAD'))
+        self.assertEqual(before, mutation_states[0])
+        self.assertNotEqual(before, mutation_states[1])
+        self.assertEqual(mutation_states[1], mutation_states[2])
+        self.assertEqual(before, mutation_states[3])
 
         model = lambda state: [f'/api/graph?state={state}',
                                f'/api/validate?state={state}',
@@ -165,4 +205,4 @@ await fetch('/test-result', {method: 'POST', body: outcome});
         head_reads = [model('head')[0], *detail('A', 'head'), *model('head')[1:]]
         self.assertEqual([*model('working'), *detail('A', 'working'), *retained,
                           *detail('A', 'working'), *head_reads, *head_reads,
-                          *retained, *detail('B', 'head'), *detail('A', 'head')], reads)
+                          *retained, *retained, *retained, *detail('B', 'head'), *detail('A', 'head')], reads)

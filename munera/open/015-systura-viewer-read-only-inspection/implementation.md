@@ -1952,3 +1952,17 @@
 - Next: history failure and catalog-state mismatch checks remain open. Existing
   production transitions meet these overlap checks; design and plan remain
   unchanged. No dependencies, components, CLI behavior, or Clojure code changed.
+
+
+## Slice 6 — retained history catalog failures (2026-11-17)
+
+- Extended real app/Chromium coverage for history and resolve catalog failures:
+  requested retained, reported working, separate stale retained provenance, unchanged
+  literal occurrences, and independent explicit recovery. Repository bytes/index
+  are checked before, between, and after deliberate catalog changes; HEAD stays fixed.
+- Verification: browser-history-app passed 1 test; browser-history and
+  history-ordering passed 5 tests; Node passed 56 tests; git diff --check passed.
+  No mocks, production changes, dependencies, CLI, or Clojure changes.
+- Next: initial history failure and unavailable-content browser coverage remain
+  open, followed by evidence integration. Existing production behavior satisfies
+  these retained-result checks. Design and plan remain unchanged.
