@@ -2261,3 +2261,18 @@
   No mocks, dependencies, production changes, or Clojure changes were needed.
 - Next: overlapping Inspect and between-read agreement changes remain open. Do not
   use duplicate relationships to construct a successful ambiguous-status fixture.
+
+
+## Slice 7 — Close focus fallback (2026-11-17)
+
+- Extended real app/Chromium coverage: select an unrelated proposition while
+  evidence stays open, then Close. Focus falls back to detail; evidence hides and
+  its content clears. Exact read order proves Close adds no reads. Repository,
+  index, and HEAD preservation remain checked without mocks.
+- Verification: evidence-app, evidence-attribution, and observations passed 3
+  tests (14.259 s); final evidence-app passed (9.457 s); Node passed 69 tests;
+  git diff --check passed. An initial assertion included observation metadata
+  instead of content; corrected to check the actual content roles.
+- Next: overlapping Inspect and between-read agreement changes remain open.
+  Existing production behavior meets this fallback case. Design and plan remain
+  unchanged; no dependencies, components, CLI behavior, or Clojure changes.

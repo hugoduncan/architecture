@@ -130,8 +130,21 @@ try {
     'committed source still loads');
   assert(byId('evidence-comparison').querySelector('[data-role="current-pane"] pre'),
     'committed target still loads');
-  // Keep the HEAD relationship control, but remove its working status entry.
+  // Replace detail with another edge: Close must focus the location, not a stale control.
+  [...document.querySelectorAll('#list button')].find(b => b.textContent.startsWith('B:')).click();
+  await wait(() => ready('detail-status'));
+  assert(!byId('evidence').hidden, 'unrelated selection keeps open evidence');
   byId('close-evidence').click();
+  assert(document.activeElement === byId('detail'), 'Close falls back to detail when edge is absent');
+  assert(byId('evidence').hidden, 'fallback Close hides evidence');
+  for (const id of ['evidence-status-content', 'evidence-source-content', 'evidence-agreement']) {
+    assert(byId(id).textContent === '', 'Close removes ' + id);
+  }
+  assert(!byId('evidence-comparison').querySelector('[data-role="retained-basis"], [data-role="current-target"]'),
+    'Close removes comparison content');
+  [...document.querySelectorAll('#list button')].find(b => b.textContent.startsWith('C:')).click();
+  await wait(() => ready('detail-status'));
+  // Keep the HEAD relationship control, but remove its working status entry.
   await fetch('/test-remove-edge', {method: 'POST'});
   inspect().click();
   await wait(() => ready('evidence-source') &&
@@ -285,6 +298,8 @@ await fetch('/test-result', {method: 'POST', body: outcome});
             '/api/node?id=C&state=head', '/api/status?id=C&state=head',
             '/api/status?id=C&state=working', '/api/node?id=C&state=head',
             '/api/node?id=A&state=head',
+            '/api/node?id=B&state=head', '/api/status?id=B&state=head',
+            '/api/node?id=C&state=head', '/api/status?id=C&state=head',
             '/api/status?id=C&state=working', '/api/node?id=C&state=head',
             '/api/node?id=A&state=head',
             '/api/status?id=C&state=working', '/api/node?id=C&state=head',
