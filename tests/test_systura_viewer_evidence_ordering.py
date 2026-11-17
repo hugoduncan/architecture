@@ -34,7 +34,10 @@ class EvidenceOrderingTests(RepoFixture):
     def test_same_key_inspect_retains_choice_after_replacement_completes(self):
         self.check_status_overlap('same-key', loaded=True, choice=True)
 
-    def check_status_overlap(self, action, loaded=False, choice=False):
+    def test_same_key_inspect_clears_choice_when_occurrence_set_changes(self):
+        self.check_status_overlap('same-key', loaded=True, choice=True, changed_set=True)
+
+    def check_status_overlap(self, action, loaded=False, choice=False, changed_set=False):
         browser = (os.environ.get('CHROMIUM') or shutil.which('chromium')
                    or '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome')
         if not Path(browser).is_file():
@@ -228,6 +231,25 @@ await fetch('/result', {method: 'POST', body: outcome});
     'completed retry retains the exact chosen content');
   document.querySelector('#close-evidence').click();
 """)
+        if changed_set:
+            page = page.replace("  await fetch('/release', {method: 'POST'});", """
+  assert((await fetch('/change-occurrences', {method: 'POST'})).ok,
+    'external commit adds a retained occurrence while status is held');
+  await fetch('/release', {method: 'POST'});
+""")
+            start = page.index("  assert(basis.querySelectorAll('article button').length === 2,\n    'completed retry")
+            end = page.index("  document.querySelector('#close-evidence').click();", start)
+            page = page[:start] + r"""
+  assert(basis.querySelectorAll('article button').length === 3,
+    'retry sees the changed retained occurrence set');
+  assert(!basis.querySelector('button[aria-pressed="true"]')
+    && !basis.querySelector('[data-role="retained-basis"]'),
+    'changed occurrence set clears choice and exact content without a default');
+  basis.querySelectorAll('article button')[0].click();
+  assert(basis.querySelectorAll('button[aria-pressed="true"]').length === 1
+    && basis.querySelector('[data-role="retained-basis"] pre'),
+    'a new explicit choice shows exact content');
+""" + page[end:]
         page = page.encode()
         initial_reads = [
             '/api/graph?state=working', '/api/validate?state=working',
@@ -261,6 +283,9 @@ await fetch('/result', {method: 'POST', body: outcome});
                 '/api/resolve?id=R1&revision=1',
             ]
 
+        repository = self.repo
+        checkpoints = []
+
         class Handler(ViewerHandler):
             def do_GET(self):
                 if self.path == '/test':
@@ -273,6 +298,15 @@ await fetch('/result', {method: 'POST', body: outcome});
             def do_POST(self):
                 if self.path == '/arm':
                     armed.set()
+                    self.send_bytes(200, b'', 'text/plain')
+                elif self.path == '/change-occurrences':
+                    checkpoints.append((tree_state(repository.root), repository.git('rev-parse', 'HEAD')))
+                    repository.commit('third retained state at revision one', {
+                        'R1': {'body': 'Third retained basis.'},
+                        'R2': {'links': [('Depends on', 'R1@1', 'R1')]},
+                        'R3': {'links': [('Depends on', 'R1@1', 'R1')]},
+                    })
+                    checkpoints.append((tree_state(repository.root), repository.git('rev-parse', 'HEAD')))
                     self.send_bytes(200, b'', 'text/plain')
                 elif self.path == '/blocked':
                     self.send_bytes(200 if blocked.wait(10) else 500, b'', 'text/plain')
@@ -358,5 +392,9 @@ await fetch('/result', {method: 'POST', body: outcome});
             initial_commands += ['status', 'node', 'node', 'resolve']
         self.assertEqual(initial_commands + commands,
                          [args[2] for args in arguments])
+        if changed_set:
+            self.assertEqual((before, head), checkpoints[0])
+            self.assertNotEqual(head, checkpoints[1][1])
+            before, head = checkpoints[1]
         self.assertEqual(before, tree_state(self.repo.root))
         self.assertEqual(head, self.repo.git('rev-parse', 'HEAD'))

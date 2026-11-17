@@ -2394,3 +2394,19 @@
 - Next: changed occurrence sets and between-read agreement changes remain open.
   Existing production behavior meets unchanged-set retention; design and plan remain
   unchanged. No dependencies, components, CLI behavior, or Clojure changes were needed.
+
+
+## Slice 7 — changed occurrence set through app controls (2026-11-17)
+
+- Added real CLI entry-barrier coverage for a same-key retry after an explicit
+  choice. An external commit adds a third exact state at the same revision while
+  status is held. Completion clears the old choice and text; no default is chosen,
+  and a new explicit choice works. Repository/index/HEAD preservation is checked
+  before and after the deliberate commit. Exact read order stays unchanged.
+- Verification: evidence-ordering passed 7 tests (22.653 s); evidence-app and
+  pending-app passed 2 tests (13.956 s); Node passed 69 tests; diff check passed.
+  No mocks, production changes, dependencies, or Clojure changes were needed.
+- Next: between-read agreement changes and remaining acceptance-6–7 checks remain
+  open. False exact availability still has renderer-only evidence because successful
+  CLI occurrences always supply content. Design and plan remain unchanged; existing
+  production behavior meets changed-set choice removal.

@@ -117,7 +117,8 @@ dated evidence in implementation.md, and a commit. Slices 1–2 and 4 are comple
 - [x] Add retained-basis occurrence renderer and explicit commit-list controls; verify real same-revision choices, full commits, exact content, and single-occurrence display in Chromium.
 - [x] Verify retained-basis renderer choice retention after reordering, choice reset for changed occurrence sets, and unavailable exact content in Chromium. Explicit display inputs cover unavailable content; no CLI response is replaced.
 - [x] Verify completed same-key Inspect retains the explicit occurrence choice and exact text when the occurrence set is unchanged, using real CLI reads and an entry barrier.
-- [ ] Connect explicit occurrence controls and retention to app evidence rendering; verify changed occurrence sets, unavailable exact content, and no default among multiple occurrences in Chromium.
+- [x] Verify same-key app retry clears the explicit choice when a real commit adds a retained occurrence: keep text while held, show no default after completion, and allow a new choice.
+- [ ] Complete occurrence-control acceptance evidence for unavailable exact content; current successful CLI occurrences always have exact content, so retain the separate renderer evidence limit.
 - [x] Verify Close focus fallback after detail changes to an unrelated edge, hidden evidence, cleared content, and no Close reads through real app controls.
 - [x] Verify findings Inspect without detail selection, replacement-control Close focus, category-hidden control fallback, retained evidence during filtering, and no filter/Close reads.
 - [x] Verify Close during evidence status read 1 with a real entry barrier: immediate removal, restored focus, dropped unsent endpoint/basis reads, and discarded late status after subsequent detail reads complete.
