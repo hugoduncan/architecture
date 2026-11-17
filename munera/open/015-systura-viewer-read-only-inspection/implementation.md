@@ -2566,3 +2566,19 @@
 - Next: integrated catalog failures and remaining acceptance checks stay open.
   Design and plan remain unchanged; existing production behavior meets state-selection
   exclusion. No dependencies, components, CLI behavior, or Clojure changes were needed.
+
+
+## Slice 5 — integrated malformed-pin catalog sequence (2026-11-17)
+
+- Added real Chromium/CLI coverage with selected detail, loaded history, and pinned
+  evidence. A malformed working pin followed by Refresh fails every attempted read;
+  earlier results retain separate stale provenance. Basis is skipped, history stays
+  unread until Load, and stale Inspect controls remain available. Switching to HEAD
+  shows requested HEAD/reported working without rereading history or evidence.
+- Verification: catalog-sequence passed 1 test (4.590 s); pending-app and history-app
+  passed 3 tests (20.860 s); Node passed 69 tests; git diff --check passed. Exact read
+  order and repository/index/HEAD preservation are checked around the deliberate
+  mutation, without mocks. No production changes or dependencies were needed.
+- Next: remaining integrated failure, accessibility, safety, and handoff checks stay
+  open. Design and plan remain unchanged; existing production behavior meets this
+  catalog sequence. No components, CLI behavior, or Clojure code changed.

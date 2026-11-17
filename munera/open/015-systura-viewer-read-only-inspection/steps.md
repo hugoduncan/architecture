@@ -44,7 +44,7 @@ dated evidence in implementation.md, and a commit. Slices 1–2 and 4 are comple
 - [x] Add regional observation DOM rendering; verify waiting/no-read blocks, load hooks, failure precedence, retained provenance, and requested/reported state labels in real Chromium.
 - [x] Connect regional observations to graph, detail node/status, and findings parts; verify state labels through controls.
 - [x] Verify catalog-state mismatch through app Refresh: requested HEAD, reported working, and separate stale HEAD results in all connected regions.
-- [ ] Connect history/evidence observation parts when added; verify their catalog-state mismatch.
+- [x] Connect history/evidence observation parts when added; verify their catalog-state mismatch.
 - [ ] Run focused queue, presentation, and browser-state tests; record results and commit slice 3.
 
 ## Slice 4 — Exploration
@@ -73,7 +73,7 @@ dated evidence in implementation.md, and a commit. Slices 1–2 and 4 are comple
 - [x] Render detail freshness under its separate status observation; verify real status fields, retained/absent status content, and incoming-source navigation in Chromium.
 - [x] Extend detail freshness browser coverage to real between-read pin disagreement and failed status with visible node relationships through app controls.
 - [x] Verify all four freshness states, A–B–C direct-only freshness, Refines exclusion, and unavailable-history whole-stream failure with attributed errors and retained observations in Chromium.
-- [ ] Complete acceptance-4 catalog-failure transitions after history/evidence integration; record results and commit slice 5.
+- [x] Complete acceptance-4 catalog-failure transitions after history/evidence integration; record results and commit slice 5.
 
 ## Slice 6 — Retained history
 
