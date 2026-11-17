@@ -498,3 +498,8 @@
   when read 4 does not run).
   - A kept earlier basis after a read 4 that does not run already fits `stale`.
     Only the case with no earlier content has no defined block or frame.
+- 2026-11-17 ninth inconsistency review: no inconsistency review feedback.
+  - Checked the `data-state` frames against the read-boundary change table
+    (Refresh marks history stale; a state change does not), failure retention,
+    link-evidence refresh (a kept basis gives `stale`), and project decision 4.
+    The two open steps (`inspect` frame, item 7 wording) already cover the gaps.
