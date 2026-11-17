@@ -1003,3 +1003,14 @@
     the current ID.
   - Ramora measure: read-boundary 998, relationships-and-detail 426,
     failures-safety-and-handoff 433.
+
+- 2026-11-17 sixteenth architecture review (after the fifteenth-round step was
+  resolved): no architectural review feedback.
+  - Same-ID selection (task decision 9) fits the ownership split: it changes only
+    browser-owned scheduling and disposable state, with no new read, route, or
+    service behavior. Keeping history fits the `retained` read state: history and
+    historical text do not depend on the selected state or on a detail re-read, so
+    each displayed value keeps its own source observation (invariant 2).
+  - Checked "Back never gives a same-ID selection": task-014 pushes only a
+    different ID, so adjacent Back entries differ and the top differs from the
+    current ID (induction over push and pop).
