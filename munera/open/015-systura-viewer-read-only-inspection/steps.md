@@ -24,7 +24,8 @@ dated evidence in implementation.md, and a commit. Slices 1–2 are complete; sl
 
 ## Slice 3 — Scheduling and semantic foundation
 
-- [ ] Implement regional result state with separate good result, failure, identity, generation, and provenance; test identity-scoped stale retention and service failures without invented observations.
+- [x] Implement regional result state with separate good result, failure, identity, generation, and provenance; test identity-scoped stale retention and service failures without invented observations.
+  Pure transitions are tested; connect them to the queue and UI in the following items.
 - [ ] Implement one browser queue from the change table; test sequential sends, superseded unsent drops, obsolete response rejection, and continuation after failure.
 - [ ] Add Working/HEAD selection and page-open scheduling; verify graph, validate, status-all open order and fixed-state exclusion on state changes.
 - [ ] Implement representation selection, nested overrides, fallback diagnostics, and independent priority mapping; test every supported pair and unchanged meaning under priority changes.

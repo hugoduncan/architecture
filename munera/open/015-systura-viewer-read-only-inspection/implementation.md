@@ -1362,3 +1362,22 @@
 - Slice 2 is complete. Next: slice 3 regional observations and the browser queue.
   The new browser functions are available but not yet connected to new UI regions.
   Design and plan remain unchanged; no CLI changes or dependencies were needed.
+
+## Slice 3 — regional read state (2026-11-17)
+
+- Added pure regional transitions in `viewer/regions.mjs`, registered as a packaged
+  asset. Good results retain their own provenance; failures have separate CLI
+  provenance or none for service failures. Requested state remains separate.
+- Identity is a caller-supplied stable string, excluding read state. Queue wiring
+  must use proposition ID, ID plus historical revision, or serialized edge key
+  as appropriate. Removal advances the generation; it never resets it.
+- Refresh can mark waiting or sent history reads stale on arrival. An explicit
+  reload clears that marker. Conditional basis skips keep only a good same-edge
+  result, not an earlier failure display. Frame selection follows loading,
+  failed, stale, ready precedence; waiting without retained data has no frame.
+- Verification: `node --test viewer/tests/*.test.mjs` passed 18 tests;
+  `python3 -m unittest tests.test_systura_viewer_http` passed 8 tests (8.563 s);
+  `git diff --check` passed. Tests use direct state transitions without mocks.
+- Next: implement the single browser queue and connect these transitions. The
+  existing app is unchanged; no new UI behavior is claimed. Design and plan
+  remain unchanged because this is the planned regional-state foundation.
