@@ -42,6 +42,21 @@ let outcome;
 try {
   await wait(() => ready('freshness'));
   assert(ready('graph') && ready('structural'), 'open observations');
+  const findings = () => document.querySelector('#freshness-content');
+  const category = label => [...findings().querySelectorAll('fieldset button')]
+    .find(button => button.textContent === label);
+  category('pending: 0').click();
+  assert(findings().textContent.includes('No items match this filter'), 'zero category');
+  assert(findings().textContent.includes('Showing 0 of 1; hidden: 1.'), 'filtered counts');
+  assert(category('pending: 0').getAttribute('aria-pressed') === 'true', 'active category');
+  category('Show all findings').click();
+  assert(findings().querySelectorAll('article').length === 1, 'restore full stream');
+  category('fresh: 1').click();
+  const search = document.querySelector('#search');
+  search.value = 'missing proposition';
+  search.dispatchEvent(new Event('input'));
+  assert(findings().querySelectorAll('article').length === 1, 'independent search');
+  document.querySelector('#clear-search').click();
   click('R1');
   await wait(() => ready('detail-status'));
   assert(document.querySelector('#detail h2').textContent === 'R1', 'selected R1');
@@ -58,9 +73,11 @@ try {
   for (const id of ['graph', 'detail-node', 'detail-status', 'structural', 'freshness']) {
     assert(ready(id) && document.querySelector(`#${id}-observation`).textContent.includes('Read state: head'), id + ' HEAD');
   }
+  assert(category('fresh: 1').getAttribute('aria-pressed') === 'true', 'category survives state change');
   assert(!document.querySelector('#detail [aria-label="Detail observation"]'), 'one detail observation');
   document.querySelector('#refresh').click();
   await wait(() => ready('freshness'));
+  assert(category('fresh: 1').getAttribute('aria-pressed') === 'true', 'category survives refresh');
   await fetch('/test-corrupt-catalog', {method: 'POST'});
   document.querySelector('#refresh').click();
   const failed = id => document.querySelector(`#${id}-observation [data-state="failed"]`);
@@ -78,6 +95,8 @@ try {
   }
   assert(document.querySelector('#detail h2').textContent === 'R1', 'retained same-ID detail');
   assert(document.querySelectorAll('#list button').length === 2, 'retained graph list');
+  assert(category('fresh: 1').getAttribute('aria-pressed') === 'true', 'category survives failure');
+  assert(findings().querySelectorAll('article').length === 1, 'filtered retained findings');
   outcome = 'PASS: app controls';
 } catch (error) { outcome = 'FAIL: ' + error.message; }
 await fetch('/test-result', {method: 'POST', body: outcome});

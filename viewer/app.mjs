@@ -8,6 +8,7 @@ const driver = new ReadDriver();
 let selected = null;
 const history = [];
 const filters = {entity: '', type: '', lifecycle: ''};
+const categories = {structural: '', freshness: ''};
 let shownGraph = null;
 let shownDetail = null;
 const region = name => driver.state.regions[name] || emptyRegion();
@@ -34,12 +35,14 @@ function show() {
   }
   const structural = region('structural');
   renderStructuralFindings(byId('structural-content'),
-    structural.good ? structuralFindings(structural.good.result) : null, select,
-    {failed: Boolean(structural.failure)});
+    structural.good ? structuralFindings(structural.good.result, categories.structural) : null, select,
+    {failed: Boolean(structural.failure),
+      changeCategory: value => { categories.structural = value; show(); }});
   const freshness = region('freshness');
   renderFreshnessFindings(byId('freshness-content'),
-    freshness.good ? freshnessFindings(freshness.good.result) : null, select,
-    {failed: Boolean(freshness.failure)});
+    freshness.good ? freshnessFindings(freshness.good.result, categories.freshness) : null, select,
+    {failed: Boolean(freshness.failure),
+      changeCategory: value => { categories.freshness = value; show(); }});
   const graph = region('graph').good;
   if (graph !== shownGraph) {
     shownGraph = graph;

@@ -1764,3 +1764,17 @@
 - Next: persistent category controls, outgoing detail freshness, and full stream
   failure checks. Inspect evidence controls remain with slice 7, not implemented
   here. Design and plan remain unchanged. No CLI or Clojure changes.
+
+
+## Slice 5 — findings category controls (2026-11-17)
+
+- Added independent app-owned categories and count buttons for each stream, with
+  active-category text, pressed state, and Show all findings. Filters use retained
+  observations after failures and do not change through Refresh or state selection.
+- Verification: browser-app and browser-observations passed 2 tests (6.883 s);
+  Node passed 49 tests; git diff --check passed. Real Chromium checks zero status,
+  restored entries, search independence, and category retention after HEAD, Refresh,
+  and catalog failure. No mocks, dependencies, CLI, or Clojure changes.
+- Next: browser coverage for absent structural severity and simultaneous independent
+  categories remains open; pure input tests already cover absent severity. Detail
+  freshness and evidence controls also remain open. Design and plan are unchanged.

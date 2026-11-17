@@ -235,13 +235,30 @@ function renderNeighborhood(container, input) {
   container.append(section);
 }
 
+// Category controls use only counts from this stream's retained observation.
+function findingControls(container, input, category, change) {
+  if (!change) return;
+  const document = container.ownerDocument;
+  const controls = element(document, 'fieldset');
+  controls.append(element(document, 'legend', `Filter by ${category}`));
+  controls.append(element(document, 'p', `Active ${category}: ${input.selected || 'All'}`));
+  for (const {value, count} of input.counts) {
+    const control = button(document, `${value}: ${count}`, value, change);
+    control.setAttribute('aria-pressed', String(input.selected === value));
+    controls.append(control);
+  }
+  controls.append(button(document, 'Show all findings', '', change));
+  container.append(controls);
+}
+
 // Structural content is supplied only by validate; failures keep their separate
 // observation and do not turn error diagnostics into structural findings.
-export function renderStructuralFindings(container, input, select, {failed = false} = {}) {
+export function renderStructuralFindings(container, input, select, {failed = false, changeCategory} = {}) {
   const document = container.ownerDocument;
   container.replaceChildren();
   if (failed) container.append(element(document, 'p', 'Structural findings unavailable'));
   if (!input) return;
+  findingControls(container, input, 'severity', changeCategory);
   container.append(fields(document, input.totals), element(document, 'p',
     `Showing ${input.visible} of ${input.total}; hidden: ${input.hidden}.`));
   if (input.absent) container.append(element(document, 'p',
@@ -263,11 +280,12 @@ export function renderStructuralFindings(container, input, select, {failed = fal
 }
 
 // Status content remains independent of validate and of proposition filters.
-export function renderFreshnessFindings(container, input, select, {failed = false} = {}) {
+export function renderFreshnessFindings(container, input, select, {failed = false, changeCategory} = {}) {
   const document = container.ownerDocument;
   container.replaceChildren();
   if (failed) container.append(element(document, 'p', 'Freshness unavailable'));
   if (!input) return;
+  findingControls(container, input, 'status', changeCategory);
   container.append(element(document, 'p',
     'Fresh means the pin matches the committed target revision. It is not approval. Statuses are direct; nothing is propagated.'),
     fields(document, Object.fromEntries(input.counts.map(({value, count}) => [value, count]))),
