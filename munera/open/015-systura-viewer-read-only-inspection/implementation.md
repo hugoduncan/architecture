@@ -1996,3 +1996,17 @@
 - Slice 6 is complete. Next: slice 7 Inspect controls and evidence integration.
   Design and plan remain unchanged. No mocks, production changes, dependencies,
   CLI behavior, or Clojure changes were needed.
+
+## Slice 7 — evidence agreement inputs (2026-11-17)
+
+- Added pure evidenceAgreement inputs with four attributed value pairs, exact
+  revision strings, and disagreement-before-incomplete precedence. Missing or
+  ambiguous status never selects an entry; a missing source edge disagrees while
+  its pin row stays unavailable. HEAD identity is not compared.
+- Verification: Node suite passed 61 tests; git diff --check passed. Tests call
+  real pure logic without mocks. No dependencies, CLI, or Clojure changes.
+- Next: connect Inspect controls and evidence observations. Callers must pass
+  successful read results or null; retained stale results must not stand in for
+  successful current reads. Render provenance from each owning region. These
+  tests do not establish browser evidence acceptance. Design and plan remain
+  unchanged; steps separate the pure foundation from pending integration.

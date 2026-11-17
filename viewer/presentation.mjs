@@ -192,3 +192,35 @@ export function historicalText(result) {
     label: `${occurrence.id}@${occurrence.revision}, occurrence ${index + 1} of ${result.occurrences.length}`,
     historical: true}));
 }
+
+// Inputs are successful results from three separate reads, or null when unavailable.
+// Keep both values in each row so a renderer can attribute them to their reads.
+export function evidenceAgreement(edge, statusResult, sourceResult, targetResult) {
+  const matches = statusResult
+    ? [...statusResult.dependencies, ...statusResult.addresses].filter(item =>
+      item.source === edge.source && item.kind === edge.kind && item.target === edge.target)
+    : [];
+  const entry = matches.length === 1 ? matches[0] : null;
+  const outgoing = sourceResult?.outgoing.find(item => item.source === edge.source &&
+    item.kind === edge.kind && item.target === edge.target);
+  const row = (value, read, available, statusValue, nodeValue) => ({value, read,
+    statusValue, nodeValue, outcome: !available ? 'unavailable'
+      : statusValue === nodeValue ? 'agree' : 'disagree'});
+  const rows = [
+    row('Source committed revision', 'source', entry && sourceResult,
+      entry?.source_committed_revision, sourceResult?.node.revision),
+    row('Target committed revision', 'target', entry && targetResult,
+      entry?.target_committed_revision, targetResult?.node.revision),
+    row('Pin', 'source', entry && outgoing, entry?.pin, outgoing?.pin),
+    row('Edge key', 'source', entry && sourceResult,
+      entry ? true : undefined, sourceResult ? Boolean(outgoing) : undefined),
+  ];
+  return {entry, rows,
+    reason: !statusResult ? 'Status read unavailable' : matches.length === 0
+      ? 'Edge not found in this status read' : matches.length > 1
+        ? 'Ambiguous edge in this read' : '',
+    result: rows.some(item => item.outcome === 'disagree') ? 'Evidence disagrees'
+      : rows.some(item => item.outcome === 'unavailable') ? 'Evidence incomplete'
+        : 'Evidence reads agree on revisions and pin.',
+    note: 'This does not prove identical text or approval.'};
+}
