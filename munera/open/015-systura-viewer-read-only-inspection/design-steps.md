@@ -165,3 +165,18 @@
   to the case without catalog errors. Do not change the CLI or scope.
   `project-decisions.md` is at 997 counted words: trim an equal amount, or split it
   by the ramora rule.
+- [ ] Define how acceptance item 4 makes history and evidence show a catalog error.
+  Item 4 says that with an uncommitted malformed pin, "in both selected states",
+  other regions, "history and evidence included, show their failed reads". The
+  refresh rules do not say how these regions get a read in that case. With every
+  read failing, graph, detail, and findings cannot supply a proposition or an
+  "Inspect evidence" control, so history and evidence cannot open from a fresh
+  start. A Refresh reads open evidence again, but it only marks loaded history
+  stale and does not read it. A state change reads neither region. State the test
+  sequence. Example: load a good state, select a proposition, open its evidence and
+  load its history, add the malformed pin, then Refresh. Evidence then shows failed
+  reads, with earlier content only as stale. History becomes stale and shows a
+  failed read only after an explicit reload. Also state whether the history Load
+  control and the "Inspect evidence" controls stay available while the detail node
+  read has failed and shows only stale content. Say what "in both selected states"
+  checks for the history and evidence regions, which a state change does not read.

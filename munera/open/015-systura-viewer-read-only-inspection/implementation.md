@@ -65,6 +65,8 @@
     working-tree catalog error stops all exploration, `head` included. Decision 8
     claims the opposite for its case. Classified as architectural because it
     concerns the traceability of the Systura handoff to VIEW-R4, not wording.
+- 2026-11-17 fourth ambiguity review added 1 new design step (catalog-error test
+  sequence for history and evidence).
 
 ## Guidance for addressing the design steps
 
