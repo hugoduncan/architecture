@@ -22,3 +22,38 @@
   "Remaining decisions" sections of `systura/systura-viewer/INDEX/integration-boundary.md`
   (comparison layout and occurrence selection become decided), and `mementum/state.md`.
   Add them to the handoff so the derived descriptions match the authoritative model.
+- [ ] Define the filter behind each findings count, and the reach of list filters.
+  The structural stream counts nodes, edges, reviewable edges, and incomplete items.
+  Node, edge, and reviewable counts are not diagnostic categories, so "each count
+  applies a category filter" has no defined result for them. For each count in both
+  streams, state the filter it applies or state that it is not a control. Also
+  state whether the entity, type, lifecycle, and search filters of the proposition
+  list apply to findings. State whether search counts as a "current filter" for the
+  "Hidden by current filters" relationship label.
+- [ ] Define the filter that a model-summary pending-state count applies.
+  The summary counts pending state, but the facet filters are only entity, type,
+  lifecycle, and search. Either add the pending filter to the facet filter set and
+  its counts, or state that pending counts are not controls.
+- [ ] List the refresh regions and the reads that each state change issues.
+  "Each region has its own generation counter" and "a failed read affects only its
+  region" need a fixed list of regions. Example: list, detail node, detail status,
+  structural findings, freshness findings, history, evidence. Also make the state
+  change rule explicit. A full refresh includes open evidence reads, but "a state
+  change does not affect history or evidence reads". State whether a state change
+  reads evidence again.
+- [ ] Define the evidence reads when the status entry is absent, ambiguous, or failed.
+  The basis read `resolve TGT@PIN` needs a pin, and the design takes the pin from
+  the status entry. State which of the four evidence reads run when the status read
+  fails, has no entry for the edge key, or has more than one. State whether the
+  basis is then unavailable, and which agreement result shows.
+- [ ] Clarify the fixture states in acceptance item 4.
+  "One fixture" must show unassessed, stale, and fresh freshness entries and also
+  unavailable history. Unavailable history makes the whole `status --all` stream
+  fail, so one repository state cannot show both in the freshness stream. State
+  whether these are separate commits or states of one fixture, or which cases are
+  checked through the detail `status ID` read.
+- [ ] Define how `--known-conflict FILE` paths resolve at startup.
+  State the base for relative paths (current directory or `--root`). State whether
+  a missing or unreadable file stops startup or passes to the CLI for its
+  `invalid-conflict` error. The design says only that the service does not read or
+  validate file contents.

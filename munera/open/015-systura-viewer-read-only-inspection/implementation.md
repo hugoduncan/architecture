@@ -11,3 +11,4 @@
     the CLI was checked on 2026-11-17. Contract tests must confirm this.
   - The pin finding is classed as architectural because it concerns conformance to
     the VIEW-R4/VIEW-D2 agreement value set, not wording.
+- 2026-11-17 ambiguity review added 6 new design steps.
