@@ -26,9 +26,9 @@ class BrowserHistoryTests(RepoFixture):
         outcomes = []
         page = b'''<!doctype html><div id="part"></div><pre id="result">NOT RUN</pre>
 <script type="module">
-import {readHistory} from '/reads.mjs';
-import {retainedHistory} from '/presentation.mjs';
-import {renderHistory, renderRegionObservation} from '/render.mjs';
+import {readHistory, readResolve} from '/reads.mjs';
+import {retainedHistory, historicalText} from '/presentation.mjs';
+import {renderHistory, renderHistoricalText, renderRegionObservation} from '/render.mjs';
 import {emptyRegion, prepareRegion, startRegion, finishRegion, regionDisplay} from '/regions.mjs';
 const assert = (value, message) => { if (!value) throw Error(message); };
 try {
@@ -63,6 +63,25 @@ try {
     row.querySelector('button').click();
     assert(revision === '9007199254740993', 'exact revision control');
   }
+  const resolved = await readResolve('A', revision);
+  const texts = historicalText(resolved);
+  renderHistoricalText(part, texts);
+  const panes = [...part.querySelectorAll('article')];
+  assert(panes.length === 2, 'all resolved occurrences');
+  for (const [index, pane] of panes.entries()) {
+    assert(pane.dataset.role === 'occurrence' && pane.dataset.intent === 'detail'
+      && !pane.hasAttribute('data-state'), 'historical semantics');
+    assert(pane.querySelector('h3').textContent === 'Historical text: ' + texts[index].label,
+      'historical exact identity and occurrence label');
+    assert(pane.querySelector('pre').textContent === resolved.occurrences[index].content,
+      'unchanged literal historical content');
+    assert(JSON.stringify([...pane.querySelectorAll('li')].map(item => item.textContent))
+      === JSON.stringify(resolved.occurrences[index].commits), 'resolved full commits');
+  }
+  renderHistoricalText(part, []);
+  assert(part.textContent.includes('No retained occurrences.'), 'empty resolve');
+  renderHistoricalText(part, null);
+  assert(part.textContent === '', 'no invented initial historical text');
   renderHistory(part, {...input, items: []}, () => {});
   assert(part.textContent.includes('No retained occurrences.'), 'empty history');
   renderHistory(part, null, () => {});

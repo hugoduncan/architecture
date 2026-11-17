@@ -1879,3 +1879,18 @@
 - Next: connect Load and revision selection to the driver and add historical-text
   rendering. Design and plan remain unchanged; steps separate renderer evidence
   from pending app integration. No new component or product decision was needed.
+
+
+## Slice 6 — historical text rendering (2026-11-17)
+
+- Added renderHistoricalText for separate labeled occurrences, literal content,
+  metadata, and complete commit disclosures. It uses occurrence/detail semantics;
+  the caller must supply the enclosing retained observation, not current detail.
+- Verification: browser-history passed 1 real Chromium/CLI test; Node passed
+  56 tests; git diff --check passed. Exact large revisions, both same-revision
+  occurrences, empty inputs, and repository/index/HEAD preservation are checked.
+- Next: connect Load and revision controls to app-owned observations. The renderer
+  handles unavailable exact content, but real-browser evidence for that branch
+  remains pending. No app integration is claimed. Design and plan remain unchanged;
+  steps distinguish renderer completion from integration. No mocks, dependencies,
+  CLI behavior, or Clojure code changed.

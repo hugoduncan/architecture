@@ -362,3 +362,26 @@ export function renderHistory(container, input, selectRevision) {
     container.append(row);
   }
 }
+
+// Historical content has its own retained observation, never the current node's.
+export function renderHistoricalText(container, input) {
+  const document = container.ownerDocument;
+  container.replaceChildren();
+  if (!input) return;
+  if (!input.length) container.append(element(document, 'p', 'No retained occurrences.'));
+  for (const item of input) {
+    const row = element(document, 'article');
+    semanticEntity(row, 'occurrence', regionIntents.detail, item);
+    const {content, commits, ...metadata} = item.occurrence;
+    row.append(element(document, 'h3', `Historical text: ${item.label}`), fields(document, metadata));
+    const disclosure = element(document, 'details');
+    disclosure.append(element(document, 'summary', 'Full commit list'));
+    const list = element(document, 'ul');
+    for (const commit of commits) list.append(element(document, 'li', commit));
+    disclosure.append(list);
+    row.append(disclosure);
+    if (item.occurrence.exact_available) row.append(element(document, 'pre', content));
+    else row.append(element(document, 'p', 'Exact historical content is unavailable.'));
+    container.append(row);
+  }
+}
