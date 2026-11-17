@@ -105,6 +105,9 @@ and acceptance coverage, including manual or OS-isolated evidence.
 
 - One unavailable/conflicting edge fails a whole status read; malformed working
   catalogs fail all read states. These are explicit CLI limits, not plan blockers.
+- Duplicate edge keys fail catalog validation before status can return ambiguous
+  entries. Verify that real failure in the app and retain pure ambiguous-entry
+  tests; do not claim successful ambiguous-status browser evidence.
 - Sequential history reads delay later actions. Keep the existing process deadline;
   claim no latency target and add no parallel bypass.
 - Generation, stale-content, and no-read transitions can misattribute evidence.

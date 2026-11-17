@@ -2245,3 +2245,19 @@
 - Next: ambiguous status and overlapping Inspect coverage remain open. Existing
   production behavior meets this case. Design and plan remain unchanged; no mocks,
   dependencies, components, CLI behavior, or Clojure changes were needed.
+
+
+## Slice 7 — duplicate edge catalog failure (2026-11-17)
+
+- Real CLI exploration confirmed that duplicate edge keys fail catalog validation,
+  so successful ambiguous status is not reachable through the current CLI. App
+  coverage now checks all three attempted reads fail with invalid-catalog and
+  reported working state, agreement stays incomplete, and resolve is skipped.
+- Verification: browser-evidence-app passed 1 test (8.966 s); evidence-attribution
+  and observations passed 2 tests (5.182 s); Node passed 69 tests; diff check passed.
+  Repository/index/HEAD preservation is checked around deliberate fixture changes.
+- Plan and checklist now state the evidence limit; design remains unchanged because
+  defensive ambiguous-entry behavior is still required and covered by pure tests.
+  No mocks, dependencies, production changes, or Clojure changes were needed.
+- Next: overlapping Inspect and between-read agreement changes remain open. Do not
+  use duplicate relationships to construct a successful ambiguous-status fixture.

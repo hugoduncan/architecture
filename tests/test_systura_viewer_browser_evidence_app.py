@@ -164,6 +164,22 @@ try {
   assert(byId('evidence-source-content').querySelector('pre') &&
     byId('evidence-comparison').querySelector('[data-role="current-pane"] pre'),
     'both committed endpoints load after status failure');
+  // Duplicate keys fail catalog validation before status can return ambiguity.
+  byId('close-evidence').click();
+  await fetch('/test-duplicate-edge', {method: 'POST'});
+  inspect().click();
+  await wait(() => byId('evidence-status-observation').querySelector('[data-state="failed"]') &&
+    byId('evidence-source-observation').querySelector('[data-state="failed"]') &&
+    byId('evidence-comparison').querySelector('[data-role="current-pane"] [data-state="failed"]'));
+  for (const part of [byId('evidence-status-observation'), byId('evidence-source-observation'),
+      byId('evidence-comparison').querySelector('[data-role="current-pane"]')]) {
+    assert(part.textContent.includes('invalid-catalog'), 'duplicate key fails each actual read');
+    assert(part.textContent.includes('Reported state: working'), 'catalog failure reports working');
+  }
+  assert(byId('evidence-agreement').textContent.includes('Evidence incomplete'),
+    'duplicate catalog cannot establish agreement');
+  assert(!byId('evidence-comparison').querySelector('[data-role="basis-pane"] [data-state], [data-role="basis-pane"] pre'),
+    'duplicate catalog skips basis without invented observation');
   outcome = 'PASS: browser evidence';
 } catch (error) { outcome = 'FAIL: ' + error.message; }
 await fetch('/test-result', {method: 'POST', body: outcome});
@@ -207,6 +223,13 @@ await fetch('/test-result', {method: 'POST', body: outcome});
                                 'C': {'links': [('Depends on', 'A@999', 'A')]}})
                     preserved.append(tree_state(repo.root))
                     self.send_bytes(200, b'ok', 'text/plain')
+                elif self.path == '/test-duplicate-edge':
+                    preserved.append(tree_state(repo.root) == preserved[3])
+                    repo.write({'A': {}, 'B': {'links': [('Depends on', 'A@1', 'A')]},
+                                'C': {'links': [('Depends on', 'A@1', 'A'),
+                                                ('Depends on', 'A@1', 'A')]}})
+                    preserved.append(tree_state(repo.root))
+                    self.send_bytes(200, b'ok', 'text/plain')
                 elif self.path == '/test-result':
                     outcomes.append(self.rfile.read(int(self.headers['Content-Length'])).decode())
                     self.send_bytes(200, b'ok', 'text/plain')
@@ -247,7 +270,8 @@ await fetch('/test-result', {method: 'POST', body: outcome});
         self.assertEqual([True, True, True], [unpinned_preserved[i] for i in (0, 2, 3)])
         self.assertTrue(preserved[0], "Reads changed the repository before the fixture mutation")
         self.assertTrue(preserved[2], "Reads changed the repository between fixture mutations")
-        self.assertEqual(preserved[3], tree_state(self.repo.root))
+        self.assertTrue(preserved[4], 'Reads changed the repository before duplicate keys')
+        self.assertEqual(preserved[5], tree_state(self.repo.root))
         self.assertEqual(head, self.repo.git('rev-parse', 'HEAD'))
         evidence = ['/api/status?id=B&state=working', '/api/node?id=B&state=head',
                     '/api/node?id=A&state=head', '/api/resolve?id=A&revision=1']
@@ -259,6 +283,8 @@ await fetch('/test-result', {method: 'POST', body: outcome});
             '/api/validate?state=head', '/api/status?all=true&state=head',
             '/api/node?id=A&state=head', '/api/status?id=A&state=head', *evidence,
             '/api/node?id=C&state=head', '/api/status?id=C&state=head',
+            '/api/status?id=C&state=working', '/api/node?id=C&state=head',
+            '/api/node?id=A&state=head',
             '/api/status?id=C&state=working', '/api/node?id=C&state=head',
             '/api/node?id=A&state=head',
             '/api/status?id=C&state=working', '/api/node?id=C&state=head',
