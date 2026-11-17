@@ -27,3 +27,26 @@ def stage_exploration_changes(repo, records):
     records["D1"]["body"] = "Working decision text."
     records["NEW"] = {"title": "New uncommitted need", "entity": "other"}
     repo.write(records)
+
+
+def freshness_model(target_revision=1, stale_pin="A@1"):
+    """Independent edges plus A ← B ← C for direct-only freshness checks."""
+    return {
+        "A": {"revision": target_revision},
+        "B": {"links": [("Depends on", stale_pin, "A")]},
+        "C": {"links": [("Depends on", "B@1", "B")]},
+        "U": {"kind": "decisions", "links": [("Addresses", "A", "A")]},
+        "P": {},
+        "S": {"links": [("Depends on", "P@1", "P")]},
+        "CHILD": {"links": [("Refines", "A", "A")]},
+    }
+
+
+def stage_freshness_changes(repo):
+    """Create fresh, stale, unassessed, and pending edges in one observation."""
+    repo.commit("initial freshness model", freshness_model())
+    repo.commit("advance only A", freshness_model(target_revision=2))
+    records = freshness_model(target_revision=2)
+    records["P"]["body"] = "Pending endpoint text."
+    repo.write(records)
+    return records

@@ -1240,3 +1240,18 @@
   tests.test_systura_viewer_contract` passed 9 tests (2.886 s).
 - Design and plan remain unchanged. Next: the remaining slice-1 freshness/history
   fixture transitions, before extending the service boundary.
+
+## Slice 1 — freshness fixtures (2026-11-17)
+
+- Added `freshness_model` and `stage_freshness_changes` for one successful
+  status observation with fresh, stale, unassessed, and pending entries. The
+  A ← B ← C chain verifies direct-only staleness; Refines has no freshness entry.
+- Real CLI tests cover unavailable pinned history as a whole-stream failure and
+  malformed working pins blocking HEAD and retained reads with reported state
+  `working`. Reads preserve repository bytes and index; successful reads also
+  preserve HEAD.
+- Verification: `python3 -m unittest tests.test_systura_viewer_fixtures
+  tests.test_systura_status tests.test_systura_viewer_contract` passed 29 tests
+  (14.885 s). No mocks or production changes. Design and plan remain unchanged.
+- Next: finish known-conflict, same-revision occurrence, and large-number fixtures
+  before slice 2. Split the original checklist item to show completed coverage.

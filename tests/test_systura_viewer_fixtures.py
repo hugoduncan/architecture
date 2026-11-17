@@ -1,7 +1,9 @@
 """Fixture contracts through real CLI reads, without mocks."""
 
 from tests.systura_fixtures import RepoFixture, tree_state
-from tests.systura_viewer_fixtures import exploration_model, stage_exploration_changes
+from tests.systura_viewer_fixtures import (
+    exploration_model, stage_exploration_changes, stage_freshness_changes,
+)
 
 
 class ExplorationFixtureTests(RepoFixture):
@@ -62,3 +64,56 @@ class ExplorationFixtureTests(RepoFixture):
             self.assertEqual(self.head, detail["head"])
         self.assertEqual(before, tree_state(self.repo.root))
         self.assertEqual(self.head, self.repo.git("rev-parse", "HEAD"))
+
+
+class FreshnessFixtureTests(RepoFixture):
+    def setUp(self):
+        super().setUp()
+        self.records = stage_freshness_changes(self.repo)
+
+    def test_one_observation_has_all_statuses_and_only_direct_staleness(self):
+        before = tree_state(self.repo.root)
+        head = self.repo.git("rev-parse", "HEAD")
+        for state in ("working", "head"):
+            with self.subTest(state=state):
+                result = self.repo.cli("status", "--all", "--state", state)
+                entries = result["dependencies"] + result["addresses"]
+                self.assertEqual({("B", "A"): "stale", ("C", "B"): "fresh",
+                                  ("U", "A"): "unassessed", ("S", "P"): "pending"},
+                                 {(e["source"], e["target"]): e["status"] for e in entries})
+                self.assertEqual(state, result["state"])
+                self.assertEqual(head, result["head"])
+                self.assertEqual(["P"], result["pending"])
+                self.assertEqual(["incomplete-pin"],
+                                 [d["code"] for d in result["diagnostics"]])
+        self.assertEqual(before, tree_state(self.repo.root))
+        self.assertEqual(head, self.repo.git("rev-parse", "HEAD"))
+
+    def test_unavailable_pin_fails_the_whole_stream_with_edge_identity(self):
+        self.records["B"]["links"] = [("Depends on", "A@99", "A")]
+        self.repo.write(self.records)
+        before = tree_state(self.repo.root)
+        result = self.repo.cli("status", "--all", code=2)
+        self.assertEqual("revision-unavailable", result["error"]["code"])
+        self.assertEqual(("B", "depends-on", "A"),
+                         tuple(result["error"]["detail"][k]
+                               for k in ("source", "kind", "target")))
+        self.assertNotIn("dependencies", result)
+        self.assertNotIn("addresses", result)
+        self.assertEqual(before, tree_state(self.repo.root))
+
+    def test_malformed_working_pin_blocks_head_and_retained_reads(self):
+        self.records["B"]["links"] = [("Depends on", "A@x", "A")]
+        self.repo.write(self.records)
+        before = tree_state(self.repo.root)
+        reads = [(op, "--state", state) for op in ("graph", "validate")
+                 for state in ("working", "head")]
+        reads += [("status", "--all", "--state", "head"),
+                  ("node", "B", "--state", "head"), ("history", "A"),
+                  ("resolve", "A@1", "--content")]
+        for args in reads:
+            with self.subTest(args=args):
+                result = self.repo.cli(*args, code=2)
+                self.assertEqual("invalid-catalog", result["error"]["code"])
+                self.assertEqual("working", result["state"])
+        self.assertEqual(before, tree_state(self.repo.root))
