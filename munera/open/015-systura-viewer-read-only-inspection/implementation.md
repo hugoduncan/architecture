@@ -77,3 +77,28 @@
   - Status entries also carry a `comparison` field (for example `missing`); the
     design does not use it.
   - `project-decisions.md` is near the ramora 1000-word limit (~970 words).
+
+## Guidance for the second-round design steps
+
+- The earlier guidance principles still apply. Resolve each step in the file that
+  owns the topic. Do not reopen the 12 resolved steps.
+- Related steps: resolve the "one observation in one state" step with the
+  "up to four reads" step. Both change `link-evidence.md`, `semantic-presentation.md`,
+  project decision 1, and acceptance items 6–7. Keep invariant 2 (one source
+  observation for each displayed field). Show a value from each read as a
+  comparison or a labeled field, and never merge two reads into one value.
+- Refines step: the protocol rule is in `systura-protocol/relationships.md`
+  ("Refines requires requirement source and target"). VIEW-D8's Consequences
+  paragraph (`systura/systura-viewer/decisions/VIEW-D8-use-direct-semantic-inputs-before-a-context-framework.md`)
+  names the defaults, overrides, precedence, and fallback that decision 4 supplies.
+- Count step: count from the one graph observation only. Node fields are `pending`
+  (bool) and `pending_states` (list of `index`, `working`).
+- Commit-between-reads step: the rule is in VIEW-D2 Consequences ("Unrelated commits
+  or a changed HEAD alone do not invalidate revision-level agreement"). Tests use no
+  mocks (`.psi/skills/testing-without-mocks/SKILL.md`). The task-014 seam is
+  `ProcessRunner.run` (one serialized lock) under `ReadAdapter` in
+  `scripts/systura_viewer_process.py`. `ReadAdapter.cli` is a fixed path to
+  `scripts/systura_review.py`. Name the test method in acceptance; do not add a
+  service route or option for it.
+- `project-decisions.md` has 968 counted words. Keep edits word-neutral, or split
+  it by the ramora rule if it goes above 1000 words.
