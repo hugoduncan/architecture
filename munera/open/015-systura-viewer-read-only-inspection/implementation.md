@@ -811,3 +811,35 @@
   (waiting-part definition vs the cross-change queue).
   - Checked the twelfth-round edits against task decisions 5 and 8, item 8, the
     `stale` frame ("history after Refresh"), and failure retention: consistent.
+
+## Guidance for the thirteenth-round design steps
+
+- Principles: the earlier guidance still applies (no scope, CLI, or read changes;
+  one source observation for each value; no verdict; no new frame, hook, or state
+  value). Do not reopen the 35 resolved steps. Task decision 8 is user-confirmed:
+  do not change its choice (one browser queue, drop unsent reads of older
+  generations, no withdrawal). State each rule once and refer to it.
+- Service stays as in task 014: serialized runner in
+  `scripts/systura_viewer_process.py`, routes in `scripts/systura_viewer_http.py`.
+  No route, option, or cancel behavior may be added, so the queue, the drop rule,
+  and the generations are browser-only (`viewer/app.mjs` today has
+  `graphGeneration` and `selectionGeneration`).
+- Order: resolve the Close step first. It adds a change that removes regions, and
+  the waiting-part wording must then cover it.
+- Ownership step: edit only the ownership paragraph in `design.md` ("Ownership and
+  invariants"). Link to read-boundary "Execution and ordering" and "Refresh
+  regions"; do not restate the queue rule.
+- Close step: Close is in `design/link-evidence.md` ("Opening and identity").
+  Task 014 has no evidence region, so no current behavior decides it. Opening
+  evidence for another edge key already is "Inspect evidence" (loads the evidence
+  regions, so it starts new generations). If Close becomes a table row, put it in
+  read-boundary "Reads for each change" with reads "—". Item 6 (barrier on read 1)
+  is in `design/acceptance/evidence-and-presentation.md`; item 8 is in
+  `design/acceptance/failures-safety-and-handoff.md` (room to add).
+- Waiting-part step: the block rule wording is in the same "Read-state label"
+  section. With Close resolved, a part removed by a change is neither waiting nor
+  blocked; it shows nothing because the region is gone (not an empty region).
+- Word budgets (ramora measure, `tr -s '[:space:]' '\n' < f | grep -c '[[:alnum:]]'`):
+  read-boundary 1000, representation-selection 996, link-evidence 992, design.md
+  896. Trim an equal amount for each addition in the first three, or split by the
+  ramora rule.
