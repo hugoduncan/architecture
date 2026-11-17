@@ -220,3 +220,21 @@
   a fixed set, so a zero count can stay. Add the case to acceptance item 4.
   `exploration-and-findings.md` is near the ramora 1000-word limit: trim an equal
   amount.
+- [ ] Limit the "selected state" rule for representations to the selected-state reads.
+  `semantic-presentation.md` says: "The overview, list-item, and detail
+  representations take these values [revision, lifecycle, pending state, pin] from
+  one observation in the selected state." Other rules in the design use these
+  intents with fixed-state reads:
+  - Evidence region overrides: the source and current panes are `detail` from the
+    `node --state head` reads. The basis pane (`detail`) and the basis list
+    (`list-item`) come from the retained `resolve` read. The edge facts (`detail`)
+    come from the `status --state working` read.
+  - Detail region: the retained-history list (`list-item`) shows revision and
+    lifecycle from the retained `history` read. The historical text comes from
+    `resolve`.
+  With working state selected, these representations do not use the selected
+  state, so the rule is false for them. Change the rule so that each of these
+  representations takes its values from one observation in the state of the read
+  that supplies it (selected, `head`, `working`, or retained), and shows that state.
+  Keep the review exception for values from more than one read. Keep acceptance
+  item 7 ("in each selected state") limited to the selected-state regions.

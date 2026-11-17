@@ -95,6 +95,8 @@
     not a second view. It is task-014 failure policy, not a new handoff decision.
 - 2026-11-17 sixth ambiguity review added 1 new design step (findings category
   filter across refresh).
+- 2026-11-17 sixth inconsistency review added 1 new design step (selected-state
+  rule vs fixed-state `detail`/`list-item` representations).
 
 ## Guidance for addressing the design steps
 
