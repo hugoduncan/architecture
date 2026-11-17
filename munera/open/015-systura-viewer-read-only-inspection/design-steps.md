@@ -40,7 +40,8 @@
   structural findings, freshness findings, history, evidence. Also make the state
   change rule explicit. A full refresh includes open evidence reads, but "a state
   change does not affect history or evidence reads". State whether a state change
-  reads evidence again.
+  reads evidence again, and whether it marks loaded history stale (task decision 5
+  and the refresh rules mark history stale on every refresh).
 - [ ] Define the evidence reads when the status entry is absent, ambiguous, or failed.
   The basis read `resolve TGT@PIN` needs a pin, and the design takes the pin from
   the status entry. State which of the four evidence reads run when the status read
@@ -57,3 +58,26 @@
   a missing or unreadable file stops startup or passes to the CLI for its
   `invalid-conflict` error. The design says only that the service does not read or
   validate file contents.
+- [ ] Align the region intents with the supported entity/intent pairs.
+  The evidence region defaults to `review`. It contains occurrences (basis list)
+  and a freshness entry (edge facts), but Occurrence and Finding support only
+  `list-item` and `detail`. Normal evidence display would therefore show the
+  "Unsupported representation" fallback. Likewise, the retained-history list in
+  the detail region resolves occurrences to `detail`, not `list-item`. Add the
+  needed nested overrides to the region table, or extend the supported pairs, so
+  that the fallback appears only for a real unsupported case.
+- [ ] Reconcile the neighborhood diagram source with the proposition identity fields.
+  The diagram is built only from the `node` read. Its `incoming` and `outgoing`
+  edges carry only source, kind, target, pin, and reviewable (checked against the
+  CLI on 2026-11-17). Semantic presentation requires every proposition
+  representation, including `overview`, to show ID, revision, lifecycle, and
+  pending state. Either state that neighbor endpoints in the diagram are ID labels,
+  not proposition representations, or name the source of their other fields.
+- [ ] Reconcile "same shared values in all representations" with fixed-state reads.
+  Semantic presentation and acceptance item 7 require the same revision, lifecycle,
+  and pending state in overview, list item, detail, and review. Invariant 6 fixes
+  only ID and edge key. The review representation uses `node --state head`
+  and the working status read. Detail uses the selected state. For a pending
+  proposition in working state, detail and review show different revisions. State
+  that shared values must match only within one observation (or one state), and
+  write acceptance item 7 to match.
