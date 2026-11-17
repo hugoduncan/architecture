@@ -2822,3 +2822,18 @@
 - Next: failures during conditional basis reads and incompatible-output remain
   open. Design is unchanged; plan and checklist record this coverage limit. No
   production, dependency, component, CLI behavior, or Clojure changes were needed.
+
+
+## Slice 8 — conditional basis disconnection (2026-11-17)
+
+- Added real Chromium/service/CLI checks that disconnect only resolve requests.
+  Initial and retained basis failures leave successful status and endpoints ready
+  and agreement unchanged. Earlier basis text keeps stale provenance; restoration
+  alone does not retry. Explicit Inspect recovers. Model observations, repository
+  bytes, index, and HEAD remain unchanged. No responses are substituted.
+- Verification: basis-disconnection and model-disconnection tests passed (2 tests,
+  11.134 s); Node passed 69 tests; git diff --check passed. An initial assertion
+  expected status fields in a pre element; corrected to check displayed content.
+- Next: other conditional basis failure codes and incompatible-output reconciliation
+  remain open. Design is unchanged; plan and steps record this limited coverage.
+  No production changes, dependencies, components, CLI, or Clojure changes.

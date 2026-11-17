@@ -68,8 +68,14 @@ class BrowserFailureTests(RepoFixture):
                 with self.subTest(error_code=error_code, retained=retained):
                     self.check_failed_refresh(error_code, evidence=True, retained=retained)
 
+    def test_basis_disconnection_and_explicit_recovery(self):
+        for retained in (False, True):
+            with self.subTest(retained=retained):
+                self.check_failed_refresh('disconnected', evidence=True,
+                                          retained=retained, basis_only=True)
+
     def check_failed_refresh(self, error_code, initial=False, initial_detail=False,
-                             history=False, retained=False, historical_text=False, evidence=False):
+                             history=False, retained=False, historical_text=False, evidence=False, basis_only=False):
         browser = (os.environ.get('CHROMIUM') or shutil.which('chromium')
                    or '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome')
         if not Path(browser).is_file():
@@ -348,6 +354,35 @@ await new Promise(resolve => {
 """.replace(b'EXPECTED_ERROR', error_code.encode('ascii')).replace(
                 b'RETAINED', b'true' if retained else b'false') + page[end:]
 
+        if basis_only:
+            start = page.index(b"  await until(() => frameState(2, 'failed'));")
+            end = page.index(b"  regions.forEach((id, index) => assert(observation(id).textContent === modelObservations[index],", start)
+            page = page[:start] + b"""
+  await until(() => frameState(3, 'failed'));
+  parts.slice(0, 3).forEach((part, index) => {
+    assert(frameState(index, 'ready'), 'successful evidence input ' + index);
+    assert(part[1].textContent.includes(index === 0 ? 'fresh' : 'R'), 'real evidence fields ' + index);
+  });
+  assert(doc.querySelector('#evidence-agreement').textContent.includes('Evidence reads agree'),
+    'basis failure does not change agreement rows');
+  const panel = frameState(3, 'failed');
+  assert(panel.textContent.includes('disconnected'), 'basis connection failure');
+  assert(panel.textContent.includes('Requested state: retained'), 'basis requested state');
+  assert(panel.textContent.includes('Reported state: unavailable (service failure).'),
+    'basis failure has no invented CLI state');
+  assert(panel.querySelectorAll('details').length === Number(retained), 'only retained provenance');
+  if (retained) {
+    assert(parts[3][1].textContent === content[3], 'failed basis retains literal text');
+    assert(panel.textContent.includes('Retained result is stale.'), 'basis stale label');
+    assert(panel.querySelector('details').textContent === provenance[3], 'basis retained provenance');
+  } else {
+    assert(!parts[3][1].querySelector('pre'), 'no invented basis text');
+    assert(!panel.textContent.includes('Retained result'), 'no invented retained basis');
+  }
+""" + page[end:]
+            page = page.replace(b"assert(frameState(2, 'failed'), 'restoration alone does not retry');",
+                                b"assert(frameState(3, 'failed'), 'restoration alone does not retry');")
+
         class TestPageHandler(ViewerHandler):
             def do_POST(self):
                 if self.path == '/test-cli/remove':
@@ -391,7 +426,8 @@ await new Promise(resolve => {
             def do_GET(self):
                 # Close real API connections without an HTTP response. Keep the
                 # test control channel available for deterministic reconnection.
-                if disconnected.is_set() and self.path.startswith('/api/'):
+                if (disconnected.is_set() and self.path.startswith('/api/')
+                        and (not basis_only or self.path.startswith('/api/resolve?'))):
                     self.close_connection = True
                     return
                 if self.path == '/test-page':
