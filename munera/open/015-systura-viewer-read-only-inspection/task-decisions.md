@@ -1,0 +1,78 @@
+# Task decisions
+
+These decisions bound task 015. They do not set permanent viewer policy and are
+not for transfer into Systura. [Project decisions](project-decisions.md) record
+product choices.
+
+## 1. Complete the read-only obligations; exclude writes
+
+- **Alternatives:** Read-only completion; read-only plus confirmation; a smaller
+  findings-only slice.
+- **Choice:** Implement all read-only obligations in scope: state, filters,
+  overview, findings, detail freshness, history, link evidence, and semantic presentation.
+- **Reason:** The user asked for the read-only part. Writes need unresolved
+  integration work (VIEW-D2 binding, VIEW-D3 token lifecycle).
+- **Boundary:** No confirmation control, write route, or eligibility verdict.
+
+## 2. Extend the read subset to six fixed commands
+
+- **Alternatives:** Add only status; add status, validate, history, and resolve;
+  allow all read commands.
+- **Choice:** graph, node, validate, status (ID and `--all`), history, and
+  `resolve --content`, with fixed state rules. No `find`, `current`, or `--commit`.
+- **Reason:** These reads supply all in-scope evidence. The excluded reads add no
+  information that the viewer needs.
+- **Boundary:** Each command needs contract validation and real-CLI tests.
+
+## 3. Show outgoing freshness in detail; route incoming to the source
+
+- **Alternatives:** `status ID` for outgoing edges; filter `status --all` for
+  incoming edges too; one status read per incoming source.
+- **Choice:** Detail uses `status ID` for outgoing edges. Incoming reviewable edges
+  link to their source. The findings region covers all edges.
+- **Reason:** `status ID` reports only edges whose source is ID. Merging the
+  findings observation into detail would mix observations.
+- **Boundary:** Freshness of an incoming edge needs one step to its source.
+
+## 4. Do not change the CLI
+
+- **Alternatives:** Use current CLI behavior; add per-edge status errors or an
+  evidence command.
+- **Choice:** Use current public behavior. Report whole-stream status failures as
+  they are.
+- **Reason:** CLI tasks 012/013 wait for human acceptance. CLI changes are separate work.
+- **Boundary:** Record CLI limitations found during work in implementation.md as
+  candidate CLI tasks.
+
+## 5. Load history on demand
+
+- **Alternatives:** Load history with each detail read; load on explicit request.
+- **Choice:** Explicit Load in a disclosure. Refresh marks loaded history stale.
+- **Reason:** History reads take about 2 seconds on this repository and are not
+  needed for most selections. The serialized runner would delay other reads.
+- **Boundary:** No performance target is claimed.
+
+## 6. Build on task 014 after its implementation review
+
+- **Alternatives:** Start now; start after task-014 review; rewrite the skeleton.
+- **Choice:** Start after task-014 implementation review is complete. Extend its
+  modules, tests, and harness.
+- **Reason:** Review changes to task 014 could otherwise conflict with this work.
+- **Boundary:** Keep task-014 behavior unless this design changes it explicitly.
+
+## 7. Verify with the task-014 method
+
+- **Alternatives:** Mock-based tests; real process, HTTP, and browser tests;
+  full product qualification.
+- **Choice:** Real temporary Git repositories, CLI processes, HTTP, and Chromium.
+  Use basic accessibility checks (VIEW-D12) and the bounded offline criterion of task 014.
+- **Reason:** Same evidence level as the skeleton, without new investigation scope.
+- **Boundary:** Asynchronous tests must prove a new observation. Use targeted
+  mutations to show that tests detect missing behavior. No spoken screen-reader
+  checks or browser-wide network silence.
+
+## Task completion
+
+Keep these choices consistent with design.md. Record changed choices and evidence
+in implementation.md. At completion, list remaining deferred work. Apply the project
+decision handoff only to project-level choices.

@@ -1,0 +1,86 @@
+# Link evidence
+
+## Purpose
+
+Show the VIEW-R6 evidence for one reviewable edge without recording a judgment.
+The view prepares the later write task but adds no confirmation, eligibility
+verdict, or write.
+
+## Opening and identity
+
+“Inspect evidence” opens an evidence region for one edge key (source, kind, target).
+It is available for every Depends on and Addresses edge from detail or findings.
+Opening it does not change the selected proposition or Back history. One evidence
+region is open at a time. Close returns focus to the control that opened it.
+Endpoint controls in the region select that proposition in detail. The evidence
+region stays open.
+
+## Reads
+
+Evidence uses fixed states, independent of the state selector:
+
+1. `status --state working -- SRC`: the entry for the edge key gives status, reason,
+   pin, revisions, committed revisions, lifecycles, and pending flags.
+2. `node --state head --content -- SRC`: committed source definition.
+3. `node --state head --content -- TGT`: current committed target definition.
+4. `resolve --content -- TGT@PIN`: retained basis occurrences, only when a pin exists.
+
+The region states: “Committed definitions are shown. Pending flags come from the
+working-tree status read.” If no entry has the edge key, show “Edge not found in
+this status read” and do not claim removal. If a read returns more than one entry
+with the edge key, show “Ambiguous edge in this read”. Do not choose one.
+
+## Agreement check
+
+Compare the values that several reads supply. Compare values only; this is not a
+model rule.
+
+| Value | Compared reads |
+|---|---|
+| Source committed revision | status entry vs source head node |
+| Target committed revision | status entry vs target head node |
+| Pin | status entry vs requested basis revision |
+| Edge key | status entry vs the source head node outgoing edges |
+
+If all values agree, show “Evidence reads agree on revisions and pin.” Add: “This
+does not prove identical text or approval.” If a value disagrees or is unavailable,
+show “Evidence disagrees” or “Evidence incomplete”. List each value with its read
+and provenance, and offer Refresh. Never select one of the values.
+
+## Displayed evidence
+
+- **Edge facts:** the status entry fields, as text.
+- **Review question,** shown as information, not as a prompt:
+  - Depends on: “Is the source valid and applicable under this target revision?”
+  - Addresses: “Is this decision appropriate for this requirement revision?”
+  Add: “This viewer records no judgment.”
+- **Pending and lifecycle:** each pending endpoint shows “Uncommitted changes;
+  committed content shown”. Retired endpoints show their lifecycle.
+- **Source definition:** literal text. Note: “Authored review notes are part of the
+  definition text. The viewer does not classify them.”
+- **Retained basis:**
+  - No pin: “No pin. There is no retained basis to compare.”
+  - Read error, for example `revision-unavailable` or `known-conflict`: “Basis
+    unavailable”, with the CLI error.
+  - One occurrence: show it.
+  - Several occurrences: list each with its commit count and commits in a
+    disclosure. Require an explicit choice. Show no basis text before the choice.
+    Never select one by default.
+  - `exact_available` false: “Exact content unavailable for this occurrence.”
+- **Current committed target:** literal text from the target head read. If no
+  committed revision exists, state it.
+
+## Comparison layout
+
+Show the basis and current panes side by side at wide widths, and stacked at
+narrow widths. Each pane heading states its role and identity: “Retained basis —
+TGT@PIN, occurrence k of n” and “Current committed — TGT@N”. Each pane has its own
+`data-role` hook and visible label. No computed diff is shown. The developer can use
+Git tools for exact diffs. Basis text never appears in the current pane, and current
+text never appears in the basis pane.
+
+## Refresh
+
+A full refresh reads the evidence again for the same edge key. It clears the
+occurrence choice when the basis read changes the occurrence set. Otherwise it keeps
+the choice by commit list. Failed reads keep earlier content only with stale labels.

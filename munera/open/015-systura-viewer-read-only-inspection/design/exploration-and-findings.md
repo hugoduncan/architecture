@@ -1,0 +1,95 @@
+# Exploration and findings
+
+The task-014 [exploration rules](../../014-systura-viewer-skeleton/design/exploration-and-observations.md)
+remain in force. This document adds to them.
+
+## State selection
+
+One control selects “Working tree” (default) or “Committed (HEAD)”. It applies to
+graph, validate, status --all, node, and status ID reads. Every observation panel
+shows its state. Pending propositions show their pending states (`index`, `working`)
+as text. A proposition with no committed revision shows “No committed reference”.
+History and evidence reads keep their fixed states and say so.
+
+## Facet filters and counts
+
+Filters: entity, type, and lifecycle. Each is a select with “All” and the values
+in the loaded graph. Filters combine with search by AND. The list shows “Showing V
+of T”, the number hidden by each active filter and by search, and “Clear all filters”.
+If a selected value is absent after refresh, keep the filter and state that the
+value is not in the loaded graph. Filters never change source data or counts of T.
+
+## Overview
+
+**Model summary.** Counts by entity, type, lifecycle, and pending state, from the
+graph observation. Each count is a control that applies that filter.
+
+**Neighborhood diagram.** A non-interactive SVG inside the detail region, built
+only from the node observation. The selected proposition is in the center column.
+Incoming sources are on the left; outgoing targets are on the right. Sort by kind,
+then ID. Each edge is a separate arrow labeled with its kind and pin. Two kinds
+between the same endpoints are two arrows. The layout is deterministic. There is
+no layout engine and no cap on edge count. A text alternative states the incoming
+and outgoing counts and refers to the relationship lists for navigation. At narrow
+widths, the diagram can be replaced by a text note; the lists stay.
+
+## Relationship labels
+
+For each endpoint in the detail relationship lists, show one list-membership label:
+
+- none, when the endpoint is in the loaded graph and passes the filters;
+- “Hidden by current filters”, when it is in the graph but filtered out;
+- “Not in loaded graph”, when the graph observation does not contain it.
+
+These labels describe the list only. They never say “missing” or “broken”. Only a
+CLI diagnostic can report a structural problem. Keep the task-014 pin labels and
+the Refines child-to-parent explanation. Traversal stays one explicit action per step.
+
+## Detail freshness
+
+Outgoing Depends on and Addresses edges show the status entry with the same edge
+key from the `status ID` observation: status, reason, pin, and committed target
+revision. Show the status observation's provenance separately.
+
+- No matching entry: “No freshness entry in status read.”
+- The status pin differs from the node pin: show both values and
+  “Reads disagree; refresh.” Do not choose one.
+- Status read failed: show the error. The relationships from the node read stay.
+- Incoming reviewable edges show: “Freshness belongs to source SRC”, with a
+  control that selects SRC. Other kinds show “No freshness stream for this kind.”
+
+Each reviewable edge has an “Inspect evidence” control (see [link evidence](link-evidence.md)).
+
+## Findings
+
+A findings region has two separate streams with separate observations.
+
+**Structural (validate).** Show node, edge, reviewable, and incomplete counts from the
+CLI. List each diagnostic with severity text, code, message, location and line, and
+source, kind, and target where supplied. With no diagnostics, show: “validate reported
+no structural diagnostics. This is not approval or satisfaction.”
+
+**Freshness (status --all).** Show counts for `pending`, `unassessed`, `stale`, and
+`fresh`, and list the stream diagnostics. Each entry shows source, kind, target, pin,
+source and target revisions and committed revisions, lifecycles, pending flags,
+status, and reason. Show this note: “Fresh means the pin matches the committed
+target revision. It is not approval. Statuses are direct; nothing is propagated.”
+If the read fails, for example with `revision-unavailable` or `known-conflict`,
+show “Freshness unavailable” with the CLI error and its attributed edge. Show no
+partial counts.
+
+**Summaries and filters.** Each count is a control that applies a category filter.
+The list shows visible, total, and hidden counts, and a control that restores the
+full list. Each finding has controls that select its source or target. Each freshness
+entry also has “Inspect evidence”. The viewer does not combine the streams into one
+status or verdict.
+
+## Retained history
+
+The detail region has a “Retained history” disclosure with a Load control. A load
+reads `history ID`. List each occurrence: revision, title, location, lifecycle,
+exact availability, and number of commits. Put the full commit list in a nested
+disclosure. Show the number of pre-numbering commits. Selecting a revision reads
+`resolve ID@N --content` and shows each occurrence as labeled literal text:
+“ID@N, occurrence k of n”. Historical text is always labeled as historical and is
+never placed where current detail text appears.
