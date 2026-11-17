@@ -1,0 +1,111 @@
+"""Real Chromium fetches through the production HTTP and CLI boundaries."""
+
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import tempfile
+import threading
+
+from scripts.systura_viewer_http import ViewerHandler, ViewerServer
+from scripts.systura_viewer_process import ReadAdapter
+from tests.systura_fixtures import RepoFixture, tree_state
+
+
+class BrowserEvidenceAttributionTests(RepoFixture):
+    def test_working_retirement_keeps_head_fields_separate(self):
+        browser = (os.environ.get('CHROMIUM') or shutil.which('chromium')
+                   or '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome')
+        if not Path(browser).is_file():
+            self.skipTest('Set CHROMIUM to a current Chromium executable')
+        records = {'A': {}, 'B': {'links': [('Depends on', 'A@1', 'A')]}}
+        self.repo.commit('committed active endpoints', records)
+        records['A'].update(archived=True, revision=2, body='Working retired target.')
+        records['B']['body'] = 'Working source notes.'
+        self.repo.write(records)
+        before = tree_state(self.repo.root)
+        head = self.repo.git('rev-parse', 'HEAD')
+        completed = threading.Event()
+        outcomes = []
+        page = b'''<!doctype html><div id="facts"></div><div id="source"></div><div id="target"></div><pre id="result">NOT RUN</pre>
+<script type="module">
+import {readStatus, readNode} from '/reads.mjs';
+import {evidenceDetails, evidenceAgreement} from '/presentation.mjs';
+import {renderEvidenceFacts, renderEvidenceEndpoint} from '/render.mjs';
+const assert = (value, message) => { if (!value) throw Error(message); };
+const byId = id => document.getElementById(id);
+const fields = container => Object.fromEntries([...container.querySelectorAll('dt')]
+  .map(term => [term.textContent, term.nextElementSibling.textContent]));
+try {
+  const edge = {source: 'B', kind: 'depends-on', target: 'A'};
+  const status = await readStatus('B', 'working');
+  const source = await readNode('B', 'head');
+  const target = await readNode('A', 'head');
+  const agreement = evidenceAgreement(edge, status, source, target);
+  const input = evidenceDetails(edge, agreement.entry, source, target);
+  assert(agreement.entry.target_lifecycle === 'retired' && target.node.lifecycle === 'active',
+    'real reads expose different lifecycle values');
+  renderEvidenceFacts(byId('facts'), input);
+  renderEvidenceEndpoint(byId('source'), input.source, 'source', input.sourceNote);
+  renderEvidenceEndpoint(byId('target'), input.target, 'target');
+  const facts = fields(byId('facts'));
+  assert(facts.target_lifecycle === 'retired', 'working retirement stays in status facts');
+  assert(facts['target_revision (working; status read)'] === '2', 'working revision labeled');
+  assert(facts['target_committed_revision (committed; status read)'] === '1',
+    'status committed revision separately labeled');
+  for (const role of ['source', 'target']) {
+    assert(byId('facts').textContent.includes(role + ' ' + edge[role]
+      + ' pending (working status read): true'), 'pending flags belong to status');
+    assert(fields(byId(role))['Lifecycle (HEAD node read)'] === 'active',
+      'committed lifecycle is not borrowed from working');
+    assert(!byId(role).textContent.includes('Working '), 'working text never enters committed panes');
+    assert(!byId(role).textContent.includes('pending'), 'pending flags stay outside HEAD pane');
+  }
+  assert(byId('facts').textContent.includes('Uncommitted changes; committed content shown'),
+    'pending explanation is visible');
+  assert(byId('source').querySelector('pre').textContent === source.content
+    && byId('target').querySelector('pre').textContent === target.content, 'literal HEAD content');
+  document.querySelector('#result').textContent = 'PASS: evidence attribution';
+} catch (error) { document.querySelector('#result').textContent = 'FAIL: ' + error.message; }
+await fetch('/test-result', {method: 'POST', body: document.querySelector('#result').textContent});
+</script>'''
+
+        class TestPageHandler(ViewerHandler):
+            def do_POST(self):
+                if self.path == '/test-result':
+                    outcomes.append(self.rfile.read(int(self.headers['Content-Length'])).decode())
+                    self.send_bytes(200, b'ok', 'text/plain')
+                    completed.set()
+                else:
+                    super().do_POST()
+
+            def do_GET(self):
+                if self.path == '/test-page':
+                    self.send_bytes(200, page, 'text/html; charset=utf-8')
+                else:
+                    super().do_GET()
+
+        adapter = ReadAdapter(self.repo.root)
+        self.addCleanup(adapter.close)
+        with ViewerServer(adapter) as server:
+            server.RequestHandlerClass = TestPageHandler
+            thread = threading.Thread(target=server.serve_forever)
+            thread.start()
+            try:
+                with tempfile.TemporaryDirectory() as profile:
+                    process = subprocess.Popen([
+                        browser, '--headless', '--no-first-run',
+                        '--disable-background-networking', f'--user-data-dir={profile}',
+                        f'http://127.0.0.1:{server.server_port}/test-page',
+                    ], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                    try:
+                        self.assertTrue(completed.wait(20), 'Browser did not report a result')
+                        self.assertEqual(['PASS: evidence attribution'], outcomes)
+                    finally:
+                        process.terminate()
+                        process.wait(timeout=10)
+            finally:
+                server.shutdown()
+                thread.join()
+        self.assertEqual(before, tree_state(self.repo.root))
+        self.assertEqual(head, self.repo.git('rev-parse', 'HEAD'))

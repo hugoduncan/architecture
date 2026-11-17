@@ -102,6 +102,7 @@ dated evidence in implementation.md, and a commit. Slices 1–2 and 4 are comple
 - [x] Add pure evidence detail inputs with separate working facts/pending flags and HEAD endpoint fields, literal source text, and informational review questions; test unavailable and ambiguous inputs without borrowed values.
 - [x] Align evidence review questions with canonical CLI edge kinds; verify real depends-on input and unit coverage for addresses and unsupported kinds.
 - [x] Add attributed evidence fact and HEAD endpoint renderers with informational review questions and literal source/current text; verify real reads and unavailable inputs in Chromium.
+- [x] Verify evidence renderers with real working retirement and pending endpoints: distinct working/HEAD revisions, lifecycles, literal content, and status-owned pending flags.
 - [ ] Connect attributed facts and source/basis/current panes to app observations and comparison layout; verify distinct pending and lifecycle values across states.
 - [x] Add pure basis selection and retention by complete commit list; test changed occurrence sets, unavailable exact content, and no default among multiple occurrences.
 - [x] Add retained-basis occurrence renderer and explicit commit-list controls; verify real same-revision choices, full commits, exact content, and single-occurrence display in Chromium.

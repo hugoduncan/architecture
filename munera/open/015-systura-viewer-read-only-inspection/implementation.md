@@ -2123,3 +2123,17 @@
   distinct pending/lifecycle transitions still need browser coverage. No app
   integration is claimed. Design and plan remain unchanged; steps separate the
   completed renderers from integration. No new components, CLI, or Clojure changes.
+
+
+## Slice 7 — working and committed evidence attribution (2026-11-17)
+
+- Added a focused real Chromium/CLI test for an uncommitted target retirement and
+  changed source text. Working facts show revision 2 and retired lifecycle; HEAD
+  panes keep revision 1, active lifecycle, and committed literal text. Pending
+  flags and their explanation stay with the working status facts.
+- Verification: browser-evidence-attribution and browser-observations each passed
+  1 test; Node passed 69 tests; git diff --check passed. Repository/index/HEAD
+  preservation is checked. No mocks, production changes, dependencies, or Clojure
+  changes. Design and plan remain unchanged.
+- Next: app observations, comparison layout, Inspect, and Close integration remain
+  open. This test establishes renderer attribution, not app evidence acceptance.
