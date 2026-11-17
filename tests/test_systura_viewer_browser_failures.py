@@ -80,6 +80,12 @@ class BrowserFailureTests(RepoFixture):
                 self.check_failed_refresh('writer-busy', evidence=True,
                                           retained=retained, basis_only=True)
 
+    def test_basis_unfinished_journal_and_explicit_recovery(self):
+        for retained in (False, True):
+            with self.subTest(retained=retained):
+                self.check_failed_refresh('recovery-required', evidence=True,
+                                          retained=retained, basis_only=True)
+
     def check_failed_refresh(self, error_code, initial=False, initial_detail=False,
                              history=False, retained=False, historical_text=False, evidence=False, basis_only=False):
         browser = (os.environ.get('CHROMIUM') or shutil.which('chromium')
@@ -374,7 +380,7 @@ await new Promise(resolve => {
     'basis failure does not change agreement rows');
   const panel = frameState(3, 'failed');
   assert(panel.textContent.includes('EXPECTED_ERROR'), 'basis failure code');
-  const cliFailure = 'EXPECTED_ERROR' === 'writer-busy';
+  const cliFailure = ['writer-busy', 'recovery-required'].includes('EXPECTED_ERROR');
   assert(panel.textContent.includes('Requested state: retained'), 'basis requested state');
   assert(panel.textContent.includes(cliFailure ? 'Reported state: null' :
     'Reported state: unavailable (service failure).'), 'actual basis failure state: ' + panel.textContent);
@@ -395,7 +401,7 @@ await new Promise(resolve => {
         class TestPageHandler(ViewerHandler):
             def do_POST(self):
                 if self.path == '/test-cli/remove':
-                    if basis_only and error_code == 'writer-busy':
+                    if basis_only and error_code in ('writer-busy', 'recovery-required'):
                         basis_failure.set()
                     elif error_code == 'writer-busy':
                         held_lock.enter_context(publish.operation_lock(adapter.root))
@@ -438,7 +444,10 @@ await new Promise(resolve => {
             def do_GET(self):
                 if basis_failure.is_set() and self.path.startswith('/api/resolve?'):
                     basis_failure.clear()
-                    held_lock.enter_context(publish.operation_lock(adapter.root))
+                    if error_code == 'writer-busy':
+                        held_lock.enter_context(publish.operation_lock(adapter.root))
+                    else:
+                        journal.write_text('{}')
                 # Close real API connections without an HTTP response. Keep the
                 # test control channel available for deterministic reconnection.
                 if (disconnected.is_set() and self.path.startswith('/api/')

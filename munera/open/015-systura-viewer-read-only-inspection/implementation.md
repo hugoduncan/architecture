@@ -2852,3 +2852,17 @@
 - Next: other conditional basis failure codes and incompatible-output reconciliation
   remain open. Design is unchanged; plan and checklist record the added coverage.
   No dependencies, components, CLI behavior, or Clojure changes were needed.
+
+
+## Slice 8 — conditional basis recovery-required (2026-11-17)
+
+- Added real Chromium/service/CLI checks that create an unfinished journal at
+  resolve admission. Initial and retained basis failures leave status, endpoints,
+  and agreement intact. Failure provenance reports null state; earlier basis text
+  stays stale. The journal stays unchanged, and only explicit Inspect recovers.
+- Verification: basis recovery-required, basis busy, and model recovery-required
+  passed 3 tests (17.464 s); Node passed 69 tests; git diff --check passed.
+  Repository/index/HEAD preservation remains checked without mocks.
+- Next: other conditional basis failure codes and incompatible-output reconciliation
+  remain open. Design is unchanged; plan and steps record this coverage. No
+  production changes, dependencies, components, CLI, or Clojure changes were needed.
