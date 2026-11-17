@@ -2909,3 +2909,19 @@
   open. These checks prove rejection at the pure boundary, not regional browser
   recovery. Design remains unchanged; plan and steps state this evidence limit.
   No production, dependency, component, CLI, or Clojure changes were needed.
+
+
+## Slice 8 — browser incompatible output (2026-11-17)
+
+- Added browser coverage through a test-owned entry point that runs the real CLI
+  with --help. Its successful non-JSON output reaches the production decoder;
+  no stdout or HTTP response is replaced. Initial and retained model, history,
+  historical-text, evidence, and conditional-basis regions retain only actual
+  provenance, mark earlier content stale, and recover on explicit action.
+- Verification: incompatible-output passed 1 test with 11 regional subcases
+  (31.010 s); basis invalid-conflict and contract modules passed 18 tests
+  (16.587 s); Node passed 69 tests; git diff --check passed.
+- Next: final failure-coverage reconciliation remains open. Browser evidence covers
+  non-JSON rejection; malformed envelope variants retain pure contract evidence.
+  Design remains unchanged. No production changes, dependencies, components, CLI
+  behavior, or Clojure changes were needed.

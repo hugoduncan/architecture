@@ -99,6 +99,20 @@ class BrowserFailureTests(RepoFixture):
                     self.check_failed_refresh(error_code, evidence=True,
                                               retained=retained, basis_only=True)
 
+    def test_incompatible_output_and_explicit_recovery(self):
+        cases = [({}, 'retained model'), ({'initial': True}, 'initial model'),
+                 ({'initial_detail': True}, 'initial detail')]
+        for region in ('history', 'historical_text', 'evidence'):
+            for retained in (False, True):
+                cases.append(({region: True, 'retained': retained},
+                              f'{region} retained={retained}'))
+        for retained in (False, True):
+            cases.append(({'evidence': True, 'basis_only': True, 'retained': retained},
+                          f'basis retained={retained}'))
+        for options, label in cases:
+            with self.subTest(region=label):
+                self.check_failed_refresh('incompatible-output', **options)
+
     def check_failed_refresh(self, error_code, initial=False, initial_detail=False,
                              history=False, retained=False, historical_text=False, evidence=False, basis_only=False):
         browser = (os.environ.get('CHROMIUM') or shutil.which('chromium')
@@ -415,7 +429,7 @@ await new Promise(resolve => {
             def do_POST(self):
                 if self.path == '/test-cli/remove':
                     if basis_only and error_code in ('writer-busy', 'recovery-required',
-                                                     'unavailable-cli', 'timeout', 'invalid-conflict'):
+                                                     'unavailable-cli', 'timeout', 'invalid-conflict', 'incompatible-output'):
                         basis_failure.set()
                     elif error_code == 'writer-busy':
                         held_lock.enter_context(publish.operation_lock(adapter.root))
@@ -489,6 +503,14 @@ await new Promise(resolve => {
         failure_directory = tempfile.TemporaryDirectory()
         self.addCleanup(failure_directory.cleanup)
         failed_cli = Path(failure_directory.name) / 'cli.py'
+        if error_code == 'incompatible-output':
+            # Exercise the real CLI's successful non-JSON help output. This entry
+            # changes argv, not stdout or HTTP responses; decode must reject it.
+            failed_cli.write_text(
+                'import runpy, sys\n'
+                f'sys.path.insert(0, {str(cli.parent)!r})\n'
+                f'sys.argv = [{str(cli)!r}, "--help"]\n'
+                f'runpy.run_path({str(cli)!r}, run_name="__main__")\n')
         if error_code == 'timeout':
             barrier = socket.socket()
             self.addCleanup(barrier.close)
