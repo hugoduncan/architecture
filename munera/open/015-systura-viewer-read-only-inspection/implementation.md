@@ -3473,3 +3473,7 @@
 - Addressed 1 review step: corrected both stale handoff descriptions. Retained evidence limits and unassessed-link status; no approval or later-review completion claim.
 - Verification: relative file links in both documents resolve; diff check passed. All 4 preceding review follow-ups are now addressed.
 - Final focused regression: evidence app, regional observations, and evidence ordering passed 10 tests (44.563 s). Full Python discovery was not rerun.
+
+## Implementation re-review — 2026-11-17
+
+- Added 1 step to be addressed.

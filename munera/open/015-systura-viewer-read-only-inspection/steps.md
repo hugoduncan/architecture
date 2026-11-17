@@ -249,3 +249,20 @@ dated evidence in implementation.md, and a commit. All nine implementation slice
   remain open. The task evidence and VIEW-D13–VIEW-D20 mapping record those steps
   as complete. Reconcile these descriptions with the recorded evidence and retain
   its limits; do not imply approval or completion of the new review follow-ups.
+
+## Implementation re-review follow-up — 2026-11-17
+
+- [ ] Label detail freshness entries with their read state when node and status
+  observations show different states. `viewer/app.mjs` passes the retained status
+  result to `renderDetailFreshness`, but `viewer/render.mjs` never compares its
+  state with the node observation or renders the required per-entry state label.
+  After a working-state detail load, switching to HEAD can show a new HEAD node
+  beside retained working-state freshness entries while the status read waits or
+  loads. Those entries currently show no working-state label. This violates
+  `design/semantic-presentation/representation-selection.md` (Read-state label).
+  Compare the states of the actual supplying observations, not the selector, and
+  label each freshness entry when they differ. Preserve separate provenance and
+  stale labels. Add a focused regression for this mixed-state transition, including
+  retained status after failure. A real Chromium probe using the existing
+  `test_systura_viewer_detail_freshness.py` fixture confirmed the missing label;
+  the existing 69 Node and 28 focused Python checks passed without detecting it.
