@@ -78,7 +78,8 @@ review evidence.
 VIEW-D4–D10 and VIEW-D12 record the current choices for task 014. Their Addresses links remain unassessed
 and unpinned; implementation and passing tests do not establish approval.
 
-Task 015 adds these decisions. Reviewable links remain unassessed and unpinned.
+The original task-015 handoff adds these eight decisions. Reviewable links remain
+unassessed and unpinned.
 
 - [VIEW-D13 — Compose link evidence from separate public reads with an agreement check](decisions/VIEW-D13-compose-link-evidence-from-separate-public-reads-with-an-agreement-check.md)
 - [VIEW-D14 — Require explicit choice among same-revision occurrences](decisions/VIEW-D14-require-explicit-choice-among-same-revision-occurrences.md)
@@ -88,6 +89,15 @@ Task 015 adds these decisions. Reviewable links remain unassessed and unpinned.
 - [VIEW-D18 — Provide a model summary and a neighborhood diagram as the overview](decisions/VIEW-D18-provide-a-model-summary-and-a-neighborhood-diagram-as-the-overview.md)
 - [VIEW-D19 — Use one global state selector for model reads](decisions/VIEW-D19-use-one-global-state-selector-for-model-reads.md)
 - [VIEW-D20 — Accept known-conflict files only at startup](decisions/VIEW-D20-accept-known-conflict-files-only-at-startup.md)
+
+A later task-015 test-review follow-up adds this implemented choice, separate
+from the original eight-choice handoff:
+
+- [VIEW-D22 — Inject nullable read infrastructure](decisions/VIEW-D22-inject-nullable-read-infrastructure.md)
+  — ReadTransport owns Fetch access and response decoding; ReadDriver accepts
+  transport and clock dependencies with explicit disabled states. Narrow checks
+  supplement real transport and CLI entry-barrier tests. Implementation does not
+  establish approval.
 
 This decision applies to viewer tasks after task 015:
 

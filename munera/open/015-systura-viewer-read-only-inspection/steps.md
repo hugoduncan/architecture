@@ -341,7 +341,7 @@ dated evidence in implementation.md, and a commit. All nine implementation slice
   `renderFilters` in `viewer/render.mjs`, and the absent-value scenario in
   `tests/test_systura_viewer_browser_facets.py`.
 
-- [ ] Add VIEW-D22 to the architecture decision map in
+- [x] Add VIEW-D22 to the architecture decision map in
   `systura/systura-viewer/INDEX.md`. The map lists VIEW-D13–VIEW-D20 for task 015
   and VIEW-D21 for later tasks, but omits the implemented task-015 follow-up
   decision for ReadTransport and nullable ReadDriver infrastructure. Link the

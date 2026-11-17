@@ -3542,3 +3542,8 @@
 
 - Addressed 1 review step: documented overlapping filter counts, retained facet/category selections, and separate reset controls; aligned the Ramora usage link. Design and plan are unchanged.
 - Verification: checked guidance against presentation, rendering, and app state; 9 presentation tests passed. Relative file links and Explore anchor resolve; diff check passed. No code or model definition changed.
+
+## Documentation follow-up 2 — 2026-11-17
+
+- Addressed 1 review step: linked existing VIEW-D22 in the architecture decision map, separate from the original eight-choice handoff and later-task VIEW-D21. No new decision or approval claim; design and plan are unchanged.
+- Verification: summary matches VIEW-D22; all decision-map document file links resolve and its record path matches the decisions index. Diff check passed. Documentation only; full regression was not rerun.
