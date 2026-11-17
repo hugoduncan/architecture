@@ -187,6 +187,7 @@ dated evidence in implementation.md, and a commit. Slices 1–4 are complete. La
 - [x] Verify narrow layout after detail freshness and both findings streams complete, with all model provenance disclosures expanded and the complete long finding identity and Inspect control present.
 - [x] Verify freshness finding source/target buttons by keyboard: accessible names, visible focus, new detail observations, and unchanged findings provenance.
 - [x] Verify structural finding severity/reset and source/target controls by real keyboard: names, visible focus, new detail observations, and unchanged structural provenance.
+- [x] Verify structural severity/reset and endpoint controls at 320 CSS pixels, including keyboard expansion of structural provenance, visible focus, and unclipped controls.
 - [ ] Reconcile remaining labels/focus, text states, and narrow layouts for all new controls and panes (acceptance 10).
 - [x] Verify repository bytes, Git index, and HEAD preservation in ordinary and linked worktrees, allowing only the documented lock.
   Real HTTP/CLI coverage exercises all read shapes in both model states, retained

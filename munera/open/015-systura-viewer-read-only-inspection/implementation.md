@@ -3389,3 +3389,15 @@
   is unchanged; no dependencies, components, CLI, or Clojure changes were needed.
 - Final focused structural keyboard test passed (1 test, 2.024 s), including
   endpoint accessibility-tree names; git diff --check passed.
+
+
+## Slice 8 — narrow structural diagnostics (2026-11-17)
+
+- Reconciliation found that the narrow-layout fixture had no structural diagnostic.
+  The structural keyboard scenario now runs at 320 CSS pixels and checks completed
+  findings plus endpoint detail and keyboard-expanded structural provenance.
+- Verification: keyboard, layout, and observations passed 5 tests (26.739 s);
+  Node passed 69 tests without skips. No mocks or production changes were needed.
+- Next: final acceptance-10 reconciliation and Systura decision handoff remain open.
+  Design is unchanged; plan and steps record this added evidence. No dependencies,
+  components, CLI behavior, or Clojure changes were needed.

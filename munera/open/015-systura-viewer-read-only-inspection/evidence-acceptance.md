@@ -225,3 +225,19 @@ control are present. This removes a timing gap in the earlier layout evidence;
 it does not complete the remaining acceptance-10 reconciliation. Layout and keyboard
 passed 3 tests (19.320 s); Node passed 69 tests without skips. Repository/index/HEAD
 preservation remains checked through real Chromium/HTTP/CLI reads without mocks.
+
+
+## Narrow structural findings — 2026-11-17
+
+The structural keyboard scenario now runs at 320 CSS pixels. It waits for both
+findings streams, checks page width and control bounds, activates severity/reset
+and both endpoint controls, and opens structural provenance by keyboard with
+visible focus. A second layout check includes the selected endpoint detail and
+expanded provenance. This fills the structural-diagnostic narrow-layout gap; it
+does not close the final acceptance-10 reconciliation.
+
+Verification: `python3 -m unittest tests.test_systura_viewer_browser_keyboard
+tests.test_systura_viewer_browser_layout tests.test_systura_viewer_browser_observations`
+passed 5 tests (26.739 s). `node --test viewer/tests/*.test.mjs` passed 69 tests
+without skips. These checks use real Chromium, HTTP, CLI, and temporary Git
+repositories, with repository/index/HEAD preservation checks.

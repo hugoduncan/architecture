@@ -44,8 +44,21 @@ try {
     }
     assert.fail(`Keyboard cannot reach ${selector}`);
   }
+  await send('Emulation.setDeviceMetricsOverride', {
+    width: 320, height: 800, deviceScaleFactor: 1, mobile: false,
+  });
+  async function fits(label) {
+    assert.equal(await evaluate(`document.documentElement.clientWidth`), 320);
+    assert.equal(await evaluate(`document.documentElement.scrollWidth <= 320`), true, label);
+    assert.deepEqual(await evaluate(`Array.from(document.querySelectorAll('button, input, select, summary')).filter(control => {
+      const bounds = control.getBoundingClientRect();
+      return bounds.width && (bounds.left < 0 || bounds.right > 320);
+    }).map(control => control.textContent)`), [], label + ': clipped controls');
+  }
   await send('Page.navigate', {url});
   await until(`document.querySelector('#structural-content article button')`);
+  await until(`document.querySelector('#freshness-observation [data-state="ready"]')`);
+  await fits('completed structural findings');
   // Structural findings have independent filters and endpoint navigation.
   const structuralObservation = await evaluate(`document.querySelector('#structural-observation').textContent`);
   const structuralTree = await send('Accessibility.getFullAXTree');
@@ -70,6 +83,11 @@ try {
   await enter();
   assert.equal(await evaluate(`document.querySelector('#structural-content').textContent.includes('Active severity: All')`), true);
   assert.equal(await evaluate(`document.querySelector('#structural-observation').textContent`), structuralObservation);
+  await focus('#structural-observation summary');
+  await enter();
+  assert.equal(await evaluate(`document.activeElement.parentElement.open`), true);
+  await fits('structural provenance and endpoint detail');
+  console.log('PASS: narrow structural findings and provenance');
   console.log('PASS: keyboard structural findings');
 } finally {
   clearTimeout(timeout);
