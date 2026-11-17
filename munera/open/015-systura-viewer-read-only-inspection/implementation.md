@@ -2536,3 +2536,19 @@
   open. Design and plan remain unchanged; these separate inputs implement their
   existing presentation contract. No dependencies, components, CLI behavior, or
   Clojure changes were needed.
+
+
+## Slice 7 — evidence-fact semantic overrides (2026-11-17)
+
+- renderEvidenceFacts now accepts an optional third semantic-input argument.
+  Overrides affect representation and priority, not literal CLI fields, pending
+  flags, or review questions. Existing callers keep the nested detail default.
+- Real CLI/Chromium checks cover supported intents, independent priority, local
+  fallback, unchanged HEAD siblings, and restored defaults. Repository/index/HEAD
+  preservation is checked without mocks.
+- Verification: evidence-attribution passed 1 test (1.968 s); evidence-app and
+  pending-app passed 3 tests (21.997 s); Node passed 69 tests; diff check passed.
+- Next: remaining integrated acceptance checks and evidence-limit reconciliation
+  stay open. Design and plan remain unchanged; separate presentation inputs meet
+  their existing contract. No dependencies, components, CLI behavior, or Clojure
+  changes were needed.

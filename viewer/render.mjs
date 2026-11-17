@@ -464,7 +464,7 @@ export function renderEvidenceAgreement(container, input, observations) {
 
 // Each container belongs to one read observation. Pending flags stay with the
 // working status facts, never inside a HEAD-owned endpoint container.
-export function renderEvidenceFacts(container, input) {
+export function renderEvidenceFacts(container, input, semantics = {}) {
   const document = container.ownerDocument;
   container.replaceChildren();
   if (!input) return;
@@ -475,7 +475,7 @@ export function renderEvidenceFacts(container, input) {
     return;
   }
   const row = element(document, 'article');
-  semanticEntity(row, 'finding', nestedIntents.edgeFacts, input.facts.entry);
+  semanticEntity(row, 'finding', nestedIntents.edgeFacts, {...input.facts.entry, ...semantics});
   row.append(element(document, 'h3', 'Edge facts — working status read'),
     fields(document, Object.fromEntries(Object.entries(input.facts.entry).map(([key, value]) =>
       [key.endsWith('_revision')

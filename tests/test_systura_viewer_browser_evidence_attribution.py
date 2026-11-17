@@ -105,6 +105,33 @@ try {
   assert(!document.querySelector('[data-fallback]')
     && byId('source').querySelector('article').dataset.priority === 'low',
     'normal rerender clears fallback and priority override');
+  const factsText = byId('facts').textContent;
+  const factsFields = JSON.stringify(fields(byId('facts')));
+  const sourceMarkup = byId('source').innerHTML;
+  for (const intent of ['list-item', 'detail']) {
+    renderEvidenceFacts(byId('facts'), input, {intent});
+    assert(byId('facts').querySelector('article').dataset.intent === intent,
+      'explicit edge-fact intent overrides nested default');
+    assert(byId('facts').textContent === factsText
+      && JSON.stringify(fields(byId('facts'))) === factsFields,
+      'edge identity, labeled revisions, pending flags and review question stay literal');
+  }
+  renderEvidenceFacts(byId('facts'), input, {status: 'fresh'});
+  assert(byId('facts').querySelector('article').dataset.priority === 'low'
+    && byId('facts').textContent === factsText,
+    'priority override does not replace literal pending status');
+  renderEvidenceFacts(byId('facts'), input, {intent: 'review'});
+  assert(byId('facts').querySelector('[data-fallback="true"]').dataset.intent === 'list-item'
+    && byId('facts').textContent.includes(
+      'Unsupported representation: review for finding; list item shown.'),
+    'unsupported edge-fact intent shows local fallback');
+  assert(JSON.stringify(fields(byId('facts'))) === factsFields,
+    'presentation overrides never enter status fields');
+  assert(byId('source').innerHTML === sourceMarkup && byId('target').innerHTML === targetMarkup,
+    'edge-fact overrides leave HEAD panes unchanged');
+  renderEvidenceFacts(byId('facts'), input);
+  assert(byId('facts').innerHTML === factsMarkup,
+    'normal edge-fact render restores default priority and clears fallback');
   const frame = document.createElement('iframe');
   frame.title = 'Evidence comparison layout';
   frame.style.width = '1000px';
