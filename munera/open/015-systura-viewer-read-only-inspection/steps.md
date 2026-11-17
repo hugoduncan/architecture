@@ -80,9 +80,9 @@ dated evidence in implementation.md, and a commit. Slices 1–2 and 4 are comple
 - [x] Add pure history and historical-text inputs; test separate same-revision occurrences, exact references, complete metadata/commits, literal content, and empty results.
 
 - [x] Render history occurrence metadata, full commit disclosures, pre-numbering counts, and exact revision controls; verify real retained data and provenance in Chromium.
-- [ ] Connect explicit history Load and occurrence rendering to the app-owned retained observation.
+- [x] Connect explicit history Load and occurrence rendering to the app-owned retained observation.
 - [x] Render literal resolve occurrences with historical labels, exact identities, semantic hooks, and full commit disclosures; verify real retained data in Chromium.
-- [ ] Connect revision selection and literal resolve occurrences in a distinct app-owned historical part; test exact identities and numbers.
+- [x] Connect revision selection and literal resolve occurrences in a distinct app-owned historical part; test exact identities and numbers.
 - [ ] Implement history lifecycle rules; verify Refresh stales queued/results, state changes preserve them, different IDs remove them, and same-ID selection preserves history without a Back entry.
 - [ ] Run history failure and lifecycle browser tests; record results and commit slice 6.
 

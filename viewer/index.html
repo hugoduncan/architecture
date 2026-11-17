@@ -38,6 +38,16 @@
         <div id="detail-node-observation" aria-live="polite"></div>
         <div id="detail"></div>
         <section aria-label="Detail freshness"><div id="detail-status-observation"></div><div id="detail-freshness-content"></div></section>
+        <details id="retained-history" hidden>
+          <summary>Retained history</summary>
+          <button id="load-history" type="button">Load</button>
+          <div id="history-observation" aria-live="polite"></div>
+          <div id="history-content"></div>
+          <section aria-label="Historical text">
+            <div id="historical-text-observation" aria-live="polite"></div>
+            <div id="historical-text-content"></div>
+          </section>
+        </details>
       </section>
     </div>
     <section aria-label="Structural findings"><h2>Structural findings</h2><div id="structural-observation"></div><div id="structural-content"></div></section>

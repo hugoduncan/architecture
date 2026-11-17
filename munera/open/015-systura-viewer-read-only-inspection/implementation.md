@@ -1894,3 +1894,18 @@
   remains pending. No app integration is claimed. Design and plan remain unchanged;
   steps distinguish renderer completion from integration. No mocks, dependencies,
   CLI behavior, or Clojure code changed.
+
+
+## Slice 6 — history app controls (2026-11-17)
+
+- Connected the explicit Load control and revision controls to the existing driver.
+  History and historical text have separate retained observations inside the history
+  disclosure. Result-based rendering preserves nested commit disclosures while other
+  reads complete. Historical content stays outside current detail.
+- Verification: browser-history-app, browser-history, and browser-app passed 3 tests
+  (9.503 s); Node passed 56 tests; git diff --check passed. Real Chromium/CLI checks
+  cover explicit loading, both same-revision occurrences, exact large revisions,
+  separate provenance, and repository/index/HEAD preservation without mocks.
+- Next: history lifecycle and failure checks through app controls remain open,
+  including queued Refresh staleness and catalog-state mismatch. Design and plan
+  remain unchanged. No new components, dependencies, CLI, or Clojure changes.

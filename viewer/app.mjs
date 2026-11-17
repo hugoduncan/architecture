@@ -1,7 +1,7 @@
 import {ReadDriver} from './driver.mjs';
-import {listItems, modelSummary, detail, structuralFindings, freshnessFindings} from './presentation.mjs';
+import {listItems, modelSummary, detail, retainedHistory, historicalText, structuralFindings, freshnessFindings} from './presentation.mjs';
 import {emptyRegion, regionDisplay} from './regions.mjs';
-import {renderDetailFreshness, renderFreshnessFindings, renderStructuralFindings, renderMembership, renderSummary, renderFilters, renderList, renderRegionObservation, renderDetail} from './render.mjs';
+import {renderHistory, renderHistoricalText, renderDetailFreshness, renderFreshnessFindings, renderStructuralFindings, renderMembership, renderSummary, renderFilters, renderList, renderRegionObservation, renderDetail} from './render.mjs';
 
 const byId = id => document.getElementById(id);
 const driver = new ReadDriver();
@@ -11,6 +11,8 @@ const filters = {entity: '', type: '', lifecycle: ''};
 const categories = {structural: '', freshness: ''};
 let shownGraph = null;
 let shownDetail = null;
+let shownHistory = null;
+let shownHistoricalText = null;
 const region = name => driver.state.regions[name] || emptyRegion();
 const context = () => ({selected, state: byId('state').value});
 
@@ -30,7 +32,7 @@ function showMembership() {
 }
 
 function show() {
-  for (const name of ['graph', 'detail-node', 'detail-status', 'structural', 'freshness']) {
+  for (const name of ['graph', 'detail-node', 'detail-status', 'structural', 'freshness', 'history', 'historical-text']) {
     renderRegionObservation(byId(`${name}-observation`), regionDisplay(region(name)));
   }
   const structural = region('structural');
@@ -65,6 +67,19 @@ function show() {
   renderDetailFreshness(byId('detail-freshness-content'),
     node ? detail(node.result, node.observation.loadedAt) : null,
     detailStatus.good?.result, select, {failed: Boolean(detailStatus.failure)});
+  byId('retained-history').hidden = selected === null;
+  const retained = region('history').good;
+  if (retained !== shownHistory) {
+    shownHistory = retained;
+    renderHistory(byId('history-content'), retained ? retainedHistory(retained.result) : null,
+      revision => driver.change('revision', {...context(), revision}));
+  }
+  const historical = region('historical-text').good;
+  if (historical !== shownHistoricalText) {
+    shownHistoricalText = historical;
+    renderHistoricalText(byId('historical-text-content'),
+      historical ? historicalText(historical.result) : null);
+  }
   const absent = graph && selected !== null && !graph.result.nodes.some(node => node.id === selected);
   byId('detail-status').textContent = selected === null ? 'Select a proposition.'
     : absent ? `${selected}: Not in loaded list.` : selected;
@@ -100,6 +115,9 @@ byId('back').addEventListener('click', () => {
   const previousSelected = selected;
   selected = history.pop();
   driver.change('select', {...context(), previousSelected});
+});
+byId('load-history').addEventListener('click', () => {
+  if (selected !== null) driver.change('history', context());
 });
 byId('refresh').addEventListener('click', () => driver.change('refresh', context()));
 byId('state').addEventListener('change', () => driver.change('state', context()));
