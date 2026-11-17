@@ -2,7 +2,7 @@
 
 Execute in order under [plan.md](plan.md). Acceptance numbers refer to
 [design/acceptance.md](design/acceptance.md). Each slice ends with focused tests,
-dated evidence in implementation.md, and a commit. Slice 1 is complete; slice 2 is next.
+dated evidence in implementation.md, and a commit. Slice 1 is complete; slice 2 is in progress.
 
 ## Slice 1 — Fixtures and contract evidence
 
@@ -14,7 +14,8 @@ dated evidence in implementation.md, and a commit. Slice 1 is complete; slice 2 
 
 ## Slice 2 — Service read boundary
 
-- [ ] Extend contract validation for validate, both status forms, history, and resolve; test real success scopes, retained state, identity, revision, required fields, and complete commit lists.
+- [x] Extend history/resolve contract validation; test real retained scopes, identity, revision, required fields, complete commit lists, exact transport, and catalog-error state.
+- [ ] Extend contract validation for validate and both status forms; test real success scopes and required fields.
 - [ ] Add negative contract tests for mismatched results and malformed payloads; verify error scope, requested/reported state differences, and exact integer conversion.
 - [ ] Extend ReadAdapter with the fixed read table and parameter checks; test invalid IDs, revisions, states, flags, and write operations start no process.
 - [ ] Add repeatable startup conflict-file options; test cwd-relative absolute paths, preserved order on every command, and startup success with invalid or missing files.

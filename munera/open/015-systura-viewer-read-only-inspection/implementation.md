@@ -1270,3 +1270,23 @@
   (15.949 s). No mocks, production changes, or new dependencies.
 - Slice 1 is complete. Next: slice 2 service contracts. Node committed fields are
   inside `node`, not at envelope level. Design and plan need no change.
+
+## Slice 2 — retained read contracts (2026-11-17)
+
+- Contract validation now accepts history and content-bearing resolve results.
+  It checks occurrence identity, revision, metadata, outgoing ownership, exact
+  availability type, and nonempty full commit lists before integer conversion.
+- `validate`/`decode` accept `state` (default working) and `number` (resolve
+  revision). Successful retained reads require `retained`; HEAD model reads
+  require the requested state. Errors require null scope and preserve a supplied
+  `error.detail.input_state`, including working catalog errors for retained/HEAD.
+- Real CLI tests cover repeated same-revision occurrences, literal content,
+  large integers, required fields, malformed occurrences, and repository
+  preservation. Test roots must be canonical (`Path.resolve()` on macOS).
+- Verification: `python3 -m unittest tests.test_systura_viewer_contract
+  tests.test_systura_viewer_process tests.test_systura_viewer_fixtures` passed
+  32 tests (16.253 s); `git diff --check` passed.
+- Next: validate/status contracts, then adapter parameters, startup conflict
+  options, and HTTP routes. The adapter still exposes only working graph/node;
+  no new operation is reachable through HTTP yet. No CLI or dependency changes.
+  Design and plan remain unchanged; the checklist splits this completed part.

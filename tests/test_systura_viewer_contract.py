@@ -116,3 +116,85 @@ class JsonTransportTests(unittest.TestCase):
         for output in ("{", "NaN", '{"format": 1, "format": 2}', "null", "[]"):
             with self.subTest(output=output), self.assertRaises(IncompatibleOutput):
                 decode(output, operation="graph", repository="/tmp")
+
+
+class RetainedContractTests(RepoFixture):
+    def setUp(self):
+        super().setUp()
+        from tests.systura_viewer_fixtures import LARGE_REVISION, commit_retained_occurrences
+        self.number = LARGE_REVISION
+        self.commits = commit_retained_occurrences(self.repo)
+
+    def checked(self, result, operation, **options):
+        return decode(json.dumps(result), operation=operation, repository=self.repo.root.resolve(),
+                      ident="A", number=self.number if operation == "resolve" else None,
+                      **options)
+
+    def test_real_retained_reads_keep_occurrences_content_and_all_commits(self):
+        before = tree_state(self.repo.root)
+        for operation, args in (("history", ["A"]),
+                                ("resolve", ["--content", f"A@{self.number}"])):
+            with self.subTest(operation=operation):
+                result = self.repo.cli(operation, *args)
+                self.assertIs(result, validate(result, operation, self.repo.root.resolve(), ident="A",
+                              number=self.number if operation == "resolve" else None))
+                transported = browser_value(self.checked(result, operation))
+                self.assertEqual("retained", transported["state"])
+                self.assertEqual(operation, transported["scope"])
+                self.assertEqual(2, len(transported["occurrences"]))
+                self.assertEqual(set(self.commits[1:]),
+                                 {c for o in transported["occurrences"] for c in o["commits"]})
+                self.assertTrue(all(o["revision"] == str(self.number)
+                                    for o in transported["occurrences"]))
+                if operation == "resolve":
+                    self.assertTrue(all("literal basis." in o["content"]
+                                        for o in transported["occurrences"]))
+        self.assertEqual(before, tree_state(self.repo.root))
+
+    def test_retained_required_fields_and_mismatches_fail(self):
+        for operation, args in (("history", ["A"]),
+                                ("resolve", ["--content", f"A@{self.number}"])):
+            result = self.repo.cli(operation, *args)
+            for key in result:
+                changed = copy.deepcopy(result)
+                del changed[key]
+                with self.subTest(operation=operation, missing=key), self.assertRaises(IncompatibleOutput):
+                    self.checked(changed, operation)
+            for key in result["occurrences"][0]:
+                changed = copy.deepcopy(result)
+                del changed["occurrences"][0][key]
+                with self.subTest(operation=operation, occurrence_missing=key), self.assertRaises(IncompatibleOutput):
+                    self.checked(changed, operation)
+            for key, value in (("id", "B"), ("revision", True), ("commits", []),
+                               ("commits", ["bad"]), ("exact_available", "true")):
+                changed = copy.deepcopy(result)
+                changed["occurrences"][0][key] = value
+                with self.subTest(operation=operation, field=key), self.assertRaises(IncompatibleOutput):
+                    self.checked(changed, operation)
+        result["occurrences"][0]["revision"] = self.number + 1
+        with self.assertRaises(IncompatibleOutput):
+            self.checked(result, "resolve")
+
+    def test_head_success_requires_requested_state(self):
+        for operation, args in (("graph", []), ("node", ["--content", "A"])):
+            result = self.repo.cli(operation, "--state", "head", *args)
+            self.assertEqual("head", self.checked(result, operation, state="head")["state"])
+            with self.assertRaises(IncompatibleOutput):
+                self.checked(result, operation)
+
+    def test_catalog_errors_preserve_reported_working_state_for_retained_and_head(self):
+        from tests.systura_viewer_fixtures import retained_model
+        records = retained_model()
+        records["B"]["links"] = [("Depends on", "A@x", "A")]
+        self.repo.write(records)
+        for operation, args in (("history", ["A"]),
+                                ("resolve", ["--content", f"A@{self.number}"]),
+                                ("node", ["--state", "head", "--content", "A"])):
+            result = self.repo.cli(operation, *args, code=2)
+            checked = self.checked(result, operation, returncode=2, state="head")
+            self.assertEqual("working", checked["state"])
+            self.assertIsNone(checked["scope"])
+            self.assertEqual("invalid-catalog", checked["error"]["code"])
+            changed = {**result, "scope": operation}
+            with self.assertRaises(IncompatibleOutput):
+                self.checked(changed, operation, returncode=2, state="head")

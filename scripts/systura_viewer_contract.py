@@ -1,4 +1,4 @@
-"""Viewer-owned validation of the two public CLI read results.
+"""Viewer-owned validation of public CLI read results.
 
 No CLI implementation imports. Validate before converting integers to decimal
 strings for browser transport; bool and null retain their JSON types.
@@ -82,9 +82,32 @@ def diagnostic(value):
             (type(value["line"]) is int and value["line"] > 0), "line")
 
 
-def validate(payload, operation, repository, ident=None, returncode=0):
+def occurrence(value, ident, number, content):
+    fields(value, "id revision commits metadata outgoing exact_available", "occurrence")
+    require(value["id"] == ident, "occurrence identity")
+    revision(value["revision"], "occurrence revision")
+    require(number is None or value["revision"] == number, "selected revision")
+    strings(value["commits"], "commits")
+    require(bool(value["commits"]) and all(
+        re.fullmatch(r"[0-9a-f]{40}|[0-9a-f]{64}", commit)
+        for commit in value["commits"]), "commits")
+    metadata = value["metadata"]
+    fields(metadata, "entity type title lifecycle location", "metadata")
+    for key in ("entity", "title", "location"):
+        text(metadata[key], key)
+    require(metadata["type"] in ("requirements", "decisions", "qualities"), "type")
+    require(metadata["lifecycle"] in ("active", "retired"), "lifecycle")
+    require(type(value["exact_available"]) is bool, "exact_available")
+    array(value["outgoing"], edge, "outgoing")
+    require(all(e["source"] == ident for e in value["outgoing"]), "outgoing")
+    if content:
+        text(value.get("content"), "content")
+
+
+def validate(payload, operation, repository, ident=None, returncode=0,
+             state="working", number=None):
     """Return the unchanged envelope, or raise; CLI errors remain envelopes."""
-    require(operation in ("graph", "node"), "operation")
+    require(operation in ("graph", "node", "history", "resolve"), "operation")
     fields(payload, "format repository head state scope effect pending diagnostics", "envelope")
     require(payload["format"] == "systura/1", "format")
     failed = "error" in payload
@@ -94,9 +117,15 @@ def validate(payload, operation, repository, ident=None, returncode=0):
     require((failed and payload["head"] is None) or
             (isinstance(payload["head"], str) and
              re.fullmatch(r"[0-9a-f]{40}|[0-9a-f]{64}", payload["head"]) is not None), "head")
-    require(payload["state"] == "working" or (failed and payload["state"] is None), "state")
-    require(payload["scope"] == ("complete" if operation == "graph" else "node") or
-            (failed and payload["scope"] is None), "scope")
+    expected_state = "retained" if operation in ("history", "resolve") else state
+    if failed:
+        fields(payload["error"], "code message detail", "error")
+        require(isinstance(payload["error"]["detail"], dict), "error.detail")
+        expected_state = payload["error"]["detail"].get("input_state", expected_state)
+    require(payload["state"] == expected_state or
+            (failed and payload["state"] is None), "state")
+    require(payload["scope"] == (None if failed else
+            "complete" if operation == "graph" else operation), "scope")
     require(payload["effect"] == "read", "effect")
     strings(payload["pending"], "pending")
     array(payload["diagnostics"], diagnostic, "diagnostics")
@@ -105,13 +134,28 @@ def validate(payload, operation, repository, ident=None, returncode=0):
         text(payload["error"]["code"], "error.code")
         text(payload["error"]["message"], "error.message")
         require(isinstance(payload["error"]["detail"], dict), "error.detail")
-        require(not {"nodes", "edges", "node", "content", "incoming", "outgoing"} & payload.keys(),
+        require(not {"nodes", "edges", "node", "content", "incoming", "outgoing",
+                     "occurrences", "pre_numbering_commits", "revision"} & payload.keys(),
                 "error payload")
     elif operation == "graph":
         fields(payload, "nodes edges reviewable_kinds", "graph")
         array(payload["nodes"], node, "nodes")
         array(payload["edges"], edge, "edges")
         require(payload["reviewable_kinds"] == ["addresses", "depends-on"], "reviewable_kinds")
+    elif operation in ("history", "resolve"):
+        fields(payload, "id occurrences", "retained result")
+        require(payload["id"] == ident, "selected identity")
+        if operation == "resolve":
+            fields(payload, "revision selector_commit", "resolve")
+            revision(payload["revision"], "revision")
+            require(payload["revision"] == number, "selected revision")
+            require(payload["selector_commit"] is None, "selector_commit")
+        else:
+            fields(payload, "pre_numbering_commits", "history")
+            strings(payload["pre_numbering_commits"], "pre_numbering_commits")
+        array(payload["occurrences"],
+              lambda item: occurrence(item, ident, number, operation == "resolve"),
+              "occurrences")
     else:
         fields(payload, "node incoming outgoing content", "node result")
         node(payload["node"])
