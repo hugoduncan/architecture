@@ -3182,3 +3182,22 @@
 - Next: native-select activation, accessibility reconciliation, targeted mutations,
   and handoff remain open. Design is unchanged; no dependencies, components, CLI,
   or Clojure changes were needed.
+
+
+## Slice 8 — targeted mutation detection (2026-11-17)
+
+- Temporarily replaced the app Refresh handler with a no-op. The real app ordering
+  Refresh test failed with `CLI entry barrier` (16.197 s), proving a new read is
+  required rather than an unchanged display. Restored app.mjs byte-for-byte.
+- Temporarily omitted freshness from Refresh/state planning. The same browser test
+  failed on its barrier timeout (16.827 s); the pure changes suite also failed three
+  exact read-list assertions that identify missing freshness. Restored changes.mjs.
+- Temporarily removed finishRegion's generation/loading guard. The real app ordering
+  selection test failed with `obsolete detail never displayed` (1.940 s).
+  Restored regions.mjs. No mutations, mocks, or production changes remain.
+- Verification after restoration: app-ordering and driver-ordering passed 4 tests
+  (7.980 s); Node passed 69 tests; git diff --check passed. Existing tests detect
+  all three faults, so no additional tests were needed. Design is unchanged.
+- Next: native-select keyboard activation and accessibility reconciliation remain
+  open before slice-8 completion; slice-9 regression and handoff also remain.
+  No dependencies, components, CLI behavior, or Clojure changes were needed.

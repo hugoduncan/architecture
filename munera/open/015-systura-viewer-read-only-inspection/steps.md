@@ -189,7 +189,9 @@ dated evidence in implementation.md, and a commit. Slices 1–4 are complete. La
   history/resolve, and distinct staged, unstaged, and untracked local bytes.
   The oracle checks worktree bytes, index bytes/entries, and HEAD, not all Git metadata.
 - [x] Run bounded OS-isolated offline exploration through every new read; record packaged-asset/local-read evidence without browser-wide silence claims.
-- [ ] Apply and revert targeted test mutations for ignored Refresh, omitted reads, and obsolete-response handling; record detection and commit slice 8.
+- [x] Apply and revert targeted test mutations for ignored Refresh, omitted reads, and obsolete-response handling; record detection.
+  All three faults were detected and restored; see implementation.md. Slice 8
+  remains open for native-select activation and accessibility reconciliation.
 
 ## Slice 9 — Handoff
 
