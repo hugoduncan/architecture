@@ -87,7 +87,8 @@ dated evidence in implementation.md, and a commit. Slices 1–2 and 4 are comple
 - [x] Verify Refresh stales queued and in-flight history results through app controls with real entry barriers.
 - [x] Verify Refresh stales queued and in-flight historical text through app controls with real entry barriers.
 - [x] Verify retained history and historical-text catalog failures, separate requested/reported states, retained content, and independent recovery through app controls.
-- [ ] Complete initial history failure and unavailable-content browser coverage; record results and commit slice 6.
+- [x] Verify initial history failure without invented retained content, preserved detail, explicit retry, and recovery through app controls.
+- [ ] Complete unavailable-content browser coverage; record results and commit slice 6.
 
 ## Slice 7 — Link evidence
 

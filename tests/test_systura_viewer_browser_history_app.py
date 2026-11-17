@@ -47,6 +47,20 @@ try {
   assert(!disclosure.hidden && !disclosure.open, 'history disclosure available and closed');
   disclosure.querySelector('summary').click();
   assert(!document.querySelector('#history-content article'), 'opening does not load');
+  await fetch('/test-corrupt-catalog', {method: 'POST'});
+  document.querySelector('#load-history').click();
+  await wait(() => document.querySelector('#history-observation [data-state="failed"]'));
+  const initialFailure = document.querySelector('#history-observation');
+  assert(initialFailure.textContent.includes('invalid-catalog'), 'initial history catalog error');
+  assert(initialFailure.textContent.includes('Requested state: retained'), 'initial requested retained');
+  assert(initialFailure.textContent.includes('Reported state: working'), 'initial reported working');
+  assert(!initialFailure.textContent.includes('Retained result'), 'no invented retained observation');
+  assert(initialFailure.querySelectorAll('details').length === 1, 'only failure provenance');
+  assert(!document.querySelector('#history-content article'), 'no invented history occurrences');
+  assert(!document.querySelector('#historical-text-content article'), 'no invented historical text');
+  assert(ready('detail-node') && ready('detail-status'), 'history failure leaves detail ready');
+  assert(!document.querySelector('#load-history').disabled, 'explicit retry remains available');
+  await fetch('/test-restore-catalog', {method: 'POST'});
   document.querySelector('#load-history').click();
   await wait(() => ready('history'));
   const rows = document.querySelectorAll('#history-content article');
@@ -191,10 +205,12 @@ await fetch('/test-result', {method: 'POST', body: outcome});
                 thread.join()
         self.assertEqual(before, tree_state(self.repo.root))
         self.assertEqual(head, self.repo.git('rev-parse', 'HEAD'))
-        self.assertEqual(before, mutation_states[0])
-        self.assertNotEqual(before, mutation_states[1])
-        self.assertEqual(mutation_states[1], mutation_states[2])
-        self.assertEqual(before, mutation_states[3])
+        self.assertEqual(8, len(mutation_states))
+        for offset in (0, 4):
+            self.assertEqual(before, mutation_states[offset])
+            self.assertNotEqual(before, mutation_states[offset + 1])
+            self.assertEqual(mutation_states[offset + 1], mutation_states[offset + 2])
+            self.assertEqual(before, mutation_states[offset + 3])
 
         model = lambda state: [f'/api/graph?state={state}',
                                f'/api/validate?state={state}',
@@ -203,6 +219,6 @@ await fetch('/test-result', {method: 'POST', body: outcome});
                                       f'/api/status?id={ident}&state={state}']
         retained = ['/api/history?id=A', '/api/resolve?id=A&revision=9007199254740993']
         head_reads = [model('head')[0], *detail('A', 'head'), *model('head')[1:]]
-        self.assertEqual([*model('working'), *detail('A', 'working'), *retained,
+        self.assertEqual([*model('working'), *detail('A', 'working'), '/api/history?id=A', *retained,
                           *detail('A', 'working'), *head_reads, *head_reads,
                           *retained, *retained, *retained, *detail('B', 'head'), *detail('A', 'head')], reads)

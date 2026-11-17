@@ -1966,3 +1966,18 @@
 - Next: initial history failure and unavailable-content browser coverage remain
   open, followed by evidence integration. Existing production behavior satisfies
   these retained-result checks. Design and plan remain unchanged.
+
+
+## Slice 6 — initial history failure (2026-11-17)
+
+- Extended real app/Chromium coverage to fail the first history read with a
+  malformed working catalog. The error reports requested retained and reported
+  working, with no invented retained observation or occurrences. Detail stays
+  ready; explicit Load recovers after catalog repair.
+- Verification: browser-history-app passed 1 test (6.650 s); browser-history and
+  history-ordering passed 5 tests (14.463 s); Node passed 56 tests; diff check
+  passed. Repository/index/HEAD preservation is checked around both deliberate
+  mutation cycles. No mocks, production changes, dependencies, or Clojure changes.
+- Next: unavailable-content browser coverage remains open before evidence
+  integration. Existing production behavior meets this failure check; design and
+  plan remain unchanged.
