@@ -96,7 +96,10 @@ sleeps, to place commits and overlapping actions. Prove new observations by requ
 progress and provenance; release obsolete responses and verify their consumption.
 Use targeted mutations to prove ordering and refresh tests detect missing behavior.
 
-Run focused Python modules and Node presentation tests per slice. The combined
+Run focused Python modules and Node presentation tests per slice. Run complete Python
+regression in the foreground so launcher subprocesses do not inherit ignored SIGINT
+from a background shell job. The complete 412-test Python and 69-test Node run now
+passes; evidence-acceptance.md records versions and remaining acceptance gaps. The combined
 slice-7 results and remaining acceptance-6–7 obligations are mapped in
 [evidence-acceptance.md](evidence-acceptance.md). The map also records cross-representation checks in both selected states and the
 focused slice-3 regression run and completed slice-5 findings integration.

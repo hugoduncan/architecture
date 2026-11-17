@@ -151,3 +151,24 @@ Together with slice-3 semantic and cross-representation checks, these results cl
 the outstanding acceptance-6–7 reconciliation item and the slice-8 safety item.
 They do not complete accessibility, targeted mutations, full regression, or handoff.
 The unavailable-occurrence and ambiguous-status evidence limits above still apply.
+
+## Full regression — 2026-11-17
+
+- `python3 -m unittest discover -s tests -p 'test_systura*.py'`: 412 tests
+  passed in 759.327 seconds, no skips. Run in the foreground: a shell background
+  launch inherits ignored SIGINT and invalidates launcher shutdown checks.
+- `node --test viewer/tests/*.test.mjs`: 69 tests passed, no skips.
+- Versions: Python 3.14.6, Node v26.12.0, Git 2.56.0, Google Chrome
+  157.0.8103.79 on macOS.
+- The first run exposed a stale renderer fixture without `pending_states`.
+  The fixture now supplies the node contract's pending fields. Production is unchanged.
+
+Acceptance 1–9 has feature and integrated evidence in this map and the completed
+slice checklists: state/provenance, exploration, relationships, findings, history,
+evidence, semantic presentation, failure/ordering, and safety. Acceptance 10 remains
+open for native-select keyboard activation and final accessibility reconciliation.
+Acceptance 11 has separate ordinary/linked-worktree and bounded OS-isolated offline
+evidence in implementation.md. This full run supplies the regression part of
+acceptance 12, not its Systura and documentation handoff. Renderer-only unavailable
+occurrence evidence and browser non-JSON versus pure malformed-envelope evidence
+retain the limits stated above. No full viewer conformance is claimed.

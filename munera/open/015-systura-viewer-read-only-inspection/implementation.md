@@ -3216,3 +3216,18 @@
   open. Next: accessibility reconciliation, full regression, and model/documentation
   handoff. Design is unchanged; no production changes, dependencies, components,
   CLI behavior, or Clojure changes were needed.
+
+## Slice 9 — full regression reconciliation (2026-11-17)
+
+- Full regression exposed a task-014 renderer fixture missing pending fields now
+  used by the neighborhood view. Added contract-valid pending inputs; production
+  is unchanged. No mocks, dependencies, components, CLI, or Clojure changes.
+- Verification: foreground Python discovery passed 412 tests (759.327 s); Node
+  passed 69 tests; launcher/renderer focused run passed 6 tests. Versions and
+  acceptance-1–12 evidence limits are in evidence-acceptance.md.
+- The initial background-shell run caused four SIGINT shutdown timeouts: the
+  subprocesses inherited ignored SIGINT. Foreground focused and full runs pass.
+  Run future full regressions in the foreground, not with shell `&`.
+- Next: native-select activation and accessibility reconciliation, then Systura
+  decisions and documentation handoff. Design is unchanged; plan and steps now
+  record completed full regression without claiming remaining acceptance.

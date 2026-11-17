@@ -7,7 +7,8 @@ const assert = (value, message) => { if (!value) throw Error(message); };
 try {
   const hostile = '<img src="https://example.invalid/attack" onerror="alert(1)">';
   const huge = '9'.repeat(100);
-  const node = {id: 'R1', title: hostile, revision: huge, lifecycle: 'retired'};
+  const node = {id: 'R1', title: hostile, revision: huge, lifecycle: 'retired',
+    pending: false, pending_states: []};
   const list = document.querySelector('#list');
   const target = document.querySelector('#detail');
   let selected;
