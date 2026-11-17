@@ -73,6 +73,20 @@ product choices.
   mutations to show that tests detect missing behavior. No spoken screen-reader
   checks or browser-wide network silence.
 
+## 8. Send the reads of all changes from one browser queue
+
+- **Alternatives:** Keep the task-014 behavior (a selection read starts at once,
+  beside a running Refresh); one browser queue for the reads of all changes.
+- **Choice:** One browser queue. Reads go one at a time. A new change drops the
+  unsent reads of older generations. Sent reads are not withdrawn. The rule is in
+  read-boundary "Execution and ordering".
+- **Reason:** One send order gives exact read counts, a defined "Waiting for
+  earlier reads." display, and a CLI read order that acceptance item 8 can assert.
+- **Boundary:** This changes task-014 `viewer/app.mjs` behavior explicitly
+  (decision 6). A new detail selection waits for the remaining reads of a running
+  Refresh, so the viewer responds more slowly during a Refresh. The user
+  confirmed this change on 2026-11-17.
+
 ## Task completion
 
 Keep these choices consistent with design.md. Record changed choices and evidence

@@ -773,3 +773,11 @@
     its own result" (stale-content controls). The catalog-loading cause stays.
   - Ramora measure: read-boundary 1000, representation-selection 996,
     link-evidence 992. Any addition needs a trim or a split.
+
+## User confirmation of the queueing change
+
+- 2026-11-17 the user confirmed the twelfth-round queueing choice: one browser
+  queue for the reads of all changes. This replaces the task-014 `app.mjs`
+  behavior, where `loadSelection` runs at once beside a running `refresh()`.
+  Recorded as [task decision 8](task-decisions.md). The design files did not change.
+  The `a18e73f` edits still need a design review.
