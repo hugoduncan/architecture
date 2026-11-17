@@ -1,12 +1,13 @@
 import {ReadDriver} from './driver.mjs';
 import {listItems, detail} from './presentation.mjs';
 import {emptyRegion, regionDisplay} from './regions.mjs';
-import {renderList, renderRegionObservation, renderDetail} from './render.mjs';
+import {renderFilters, renderList, renderRegionObservation, renderDetail} from './render.mjs';
 
 const byId = id => document.getElementById(id);
 const driver = new ReadDriver();
 let selected = null;
 const history = [];
+const filters = {entity: '', type: '', lifecycle: ''};
 let shownGraph = null;
 let shownDetail = null;
 const region = name => driver.state.regions[name] || emptyRegion();
@@ -14,7 +15,10 @@ const context = () => ({selected, state: byId('state').value});
 
 function showList() {
   const graph = region('graph').good?.result;
-  if (graph) renderList(byId('list'), listItems(graph, byId('search').value), select);
+  if (!graph) return;
+  const input = listItems(graph, byId('search').value, filters);
+  renderFilters(byId('filters'), byId('filter-counts'), input, byId('search').value);
+  renderList(byId('list'), input, select);
 }
 
 function show() {
@@ -47,6 +51,17 @@ function select(id) {
   return driver.change('select', {...context(), previousSelected});
 }
 
+for (const name of Object.keys(filters)) {
+  byId(`filter-${name}`).addEventListener('change', event => {
+    filters[name] = event.target.value;
+    showList();
+  });
+}
+byId('clear-filters').addEventListener('click', () => {
+  for (const name of Object.keys(filters)) filters[name] = '';
+  byId('search').value = '';
+  showList();
+});
 byId('search').addEventListener('input', showList);
 byId('clear-search').addEventListener('click', () => {
   byId('search').value = '';

@@ -51,7 +51,7 @@ dated evidence in implementation.md, and a commit. Slices 1–2 are complete; sl
 
 - [x] Add pure facet/search inputs and whole-graph summary counts; test overlapping exclusions, absent selections, and dual-pending totals.
 
-- [ ] Add AND-combined facets/search and clear controls; verify overlapping hidden counts and retained absent-value filters after refresh.
+- [x] Add AND-combined facets/search and clear controls; verify overlapping hidden counts and retained absent-value filters after refresh.
 - [ ] Add whole-graph summary controls and non-interactive pending counts; verify dual-pending and not-pending totals (acceptance 2).
 - [ ] Add relationship membership labels and the node-only neighborhood diagram; verify typed parallel arrows, Refines direction, text alternative, cycles, and one-step navigation.
 - [ ] Run exploration browser tests in both states, including pending/no-committed-reference cases; record results and commit slice 4.
@@ -91,6 +91,7 @@ dated evidence in implementation.md, and a commit. Slices 1–2 are complete; sl
 
 ## Slice 9 — Handoff
 
+- [ ] Update task-014 browser observation assertions for the regional UI (empty: initial graph hold; changes: node provenance; also audit keyboard status assertions).
 - [ ] Run both complete regression suites; record versions, results, acceptance-1–12 coverage, and remaining evidence gaps.
 - [ ] Reconcile all eight project decisions with implementation and Systura indexes; record new/existing IDs and paths, including a new decision dependent on VIEW-D8, without inventing reviewed pins.
 - [ ] Update viewer/README.md with operations, startup options, limits, prototype status, and actual verification evidence.

@@ -14,7 +14,7 @@ try {
   const select = id => { selected = id; };
   renderList(list, listItems({nodes: [node]}), select);
   assert(list.textContent.includes(hostile), 'literal title');
-  assert(list.textContent.includes('1 / 1'), 'counts');
+  assert(list.textContent.includes('Showing 1 of 1'), 'counts');
   list.querySelector('button').click();
   assert(selected === 'R1', 'list identity');
   const edge = {source: 'R1', target: '--hostile', kind: 'refines', pin: null, reviewable: false};
@@ -31,7 +31,7 @@ try {
   assert(selected === '--hostile', 'literal endpoint identity');
   assert(!document.querySelector('img, a, iframe'), 'no active authored elements');
   const counts = list.querySelector('[role="status"]');
-  assert(counts?.textContent.includes('1 / 1'), 'live result counts');
+  assert(counts?.textContent.includes('Showing 1 of 1'), 'live result counts');
   const changes = new MutationObserver(() => {});
   changes.observe(list, {childList: true});
   renderList(list, listItems({nodes: [node]}, 'absent'), select);
@@ -39,7 +39,7 @@ try {
   assert(!changes.takeRecords().some(change => [...change.removedNodes].includes(counts)),
          'live region stays mounted during search');
   changes.disconnect();
-  assert(counts.textContent.includes('0 / 1 propositions. No matches.'), 'live no-match counts');
+  assert(counts.textContent.includes('Showing 0 of 1. No matches.'), 'live no-match counts');
   assert(list.textContent.includes('No matches.'), 'no match');
   assert(!list.querySelector('button'), 'old controls removed');
   renderList(list, listItems({nodes: []}), select);

@@ -43,6 +43,28 @@ function semanticEntity(node, kind, defaultIntent, input) {
   }
 }
 
+// Keep the select elements mounted so changing a facet preserves keyboard focus.
+export function renderFilters(container, counts, input, search) {
+  const document = container.ownerDocument;
+  const messages = [];
+  for (const [name, facet] of Object.entries(input.facets)) {
+    const control = container.querySelector(`#filter-${name}`);
+    const values = facet.absent ? [...facet.values, facet.selected] : facet.values;
+    const options = [['', 'All'], ...values.map(value => [value, value])];
+    control.replaceChildren(...options.map(([value, label]) => {
+      const option = element(document, 'option', label);
+      option.value = value;
+      return option;
+    }));
+    control.value = facet.selected;
+    if (facet.selected) messages.push(`Hidden by ${name}: ${input.hidden[name]}.`);
+    if (facet.absent) messages.push(`${name}: ${facet.selected} is not in the loaded graph.`);
+  }
+  if (search.trim()) messages.push(`Hidden by search: ${input.hidden.search}.`);
+  if (messages.length) messages.push('Hidden counts can overlap.');
+  counts.textContent = messages.join(' ');
+}
+
 export function renderList(container, input, select) {
   const document = container.ownerDocument;
   const list = element(document, 'ul');
@@ -65,7 +87,7 @@ export function renderList(container, input, select) {
   } else {
     counts.nextElementSibling.replaceWith(list);
   }
-  counts.textContent = `${input.visible} / ${input.total} propositions. ${status}`;
+  counts.textContent = `Showing ${input.visible} of ${input.total}. ${status}`;
 }
 
 export function renderDetail(container, input, select, {includeObservation = true} = {}) {

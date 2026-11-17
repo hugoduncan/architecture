@@ -54,7 +54,7 @@ try {
   assert(released.ok, 'release initial response');
   await until(() => doc.querySelector('#graph-status').textContent.startsWith('Graph loaded.'));
   const checkEmpty = () => {
-    assert(doc.querySelector('#list').textContent.includes('0 / 0 propositions. Empty model.'), 'valid empty model');
+    assert(doc.querySelector('#list').textContent.includes('Showing 0 of 0. Empty model.'), 'valid empty model');
     assert(!doc.querySelector('#list button'), 'no proposition controls');
     assert(!doc.querySelector('#detail').textContent, 'no invented detail');
     assert(doc.querySelector('#back').disabled, 'no history');

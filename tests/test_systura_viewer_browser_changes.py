@@ -51,7 +51,7 @@ try {
     assert(response.ok, 'fixture phase failed: ' + phase);
     return response.text();
   };
-  const counts = () => doc.querySelector('#list').textContent.includes('2 / 2');
+  const counts = () => doc.querySelector('#list').textContent.includes('Showing 2 of 2');
   const open = id => [...doc.querySelectorAll('#detail button')]
     .find(button => button.textContent === 'Open ' + id).click();
   const loaded = id => until(() => doc.querySelector('#detail h2')?.textContent === id);
@@ -81,7 +81,7 @@ try {
   assert(doc.querySelector('#detail-status').textContent.includes('Loaded R3.'), 'selection preserved');
   assert(doc.querySelector('#detail').textContent.includes(restoredHead), 'refreshed node owns provenance');
   assert(doc.querySelector('#detail').textContent.includes('Restored detail'), 'current definition');
-  assert(doc.querySelector('#list').textContent.includes('1 / 1'), 'detail does not change graph counts');
+  assert(doc.querySelector('#list').textContent.includes('Showing 1 of 1'), 'detail does not change graph counts');
   assert(!doc.querySelector('#graph-observation').textContent.includes(restoredHead), 'graph retains earlier provenance');
   open('R1');
   await loaded('R1');
@@ -99,7 +99,7 @@ try {
     && doc.querySelector('#detail-status').textContent.startsWith('R3 ')
     && doc.querySelector('#detail-status').textContent.includes('unknown-id'));
   assert(doc.querySelector('#graph-status').textContent.startsWith('Graph loaded.'), 'new graph completed');
-  assert(doc.querySelector('#list').textContent.includes('1 / 1'), 'replacement graph');
+  assert(doc.querySelector('#list').textContent.includes('Showing 1 of 1'), 'replacement graph');
   assert(!doc.querySelector('#detail h2'), 'refresh absent selection has no old detail');
   doc.querySelector('#back').click();
   await loaded('R1');

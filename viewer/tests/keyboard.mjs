@@ -47,7 +47,7 @@ try {
   await until(`document.querySelector('#list button')`);
   await focus('#search');
   await send('Input.insertText', {text:'R1'});
-  await until(`document.querySelector('#list [role="status"]').textContent.includes('1 / 2')`);
+  await until(`document.querySelector('#list [role="status"]').textContent.includes('Showing 1 of 2')`);
   await focus('#list button');
   await enter();
   await until(`document.querySelector('#detail h2')?.textContent === 'R1'`);
@@ -63,7 +63,7 @@ try {
   await focus('#clear-search');
   await enter();
   assert.equal(await evaluate(`document.activeElement.id`), 'search');
-  await until(`document.querySelector('#list [role="status"]').textContent.includes('2 / 2')`);
+  await until(`document.querySelector('#list [role="status"]').textContent.includes('Showing 2 of 2')`);
   // Inspect Chromium's actual accessibility tree, not inferred DOM semantics.
   const {nodes} = await send('Accessibility.getFullAXTree');
   const exposed = nodes.filter(node => !node.ignored);
@@ -86,7 +86,7 @@ try {
     assert.equal(properties.live, 'polite');
     assert.equal(properties.atomic, true);
   }
-  for (const expected of ['Graph loaded.', 'Loaded R1.', '2 / 2']) {
+  for (const expected of ['Graph loaded.', 'Loaded R1.', 'Showing 2 of 2']) {
     assert.equal(statuses.some(node => text(node).includes(expected)), true,
       `Status text absent from accessibility tree: ${expected}`);
   }

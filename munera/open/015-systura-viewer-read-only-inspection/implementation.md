@@ -1610,3 +1610,19 @@
   behavior is claimed. Remaining slice-3 checks require history/evidence features;
   this pass starts the exploration foundation while those checks remain open.
   Design and plan remain unchanged. No dependencies, CLI, or Clojure changes.
+
+## Slice 4 — facet controls (2026-11-17)
+
+- Connected AND-combined facets and search, independent hidden counts, absent-value
+  retention, and Clear all filters. Select elements stay mounted. Counts now use
+  “Showing V of T”; related test expectations use that wording.
+- Real Chromium checks cover overlapping exclusions, isolated-title search, clear
+  controls, an external entity change followed by Refresh, and HEAD restoring the
+  absent value. They verify exact reads and repository/index/HEAD preservation.
+- Verification: facets/app passed 2 tests; observations/HTTP passed 9 tests; Node
+  passed 43 tests; diff check passed. No mocks or new dependencies.
+- Two legacy browser tests still fail on regional-UI assertions: empty expects the
+  old initial graph hold display; changes expects old node provenance. These are
+  separate from count wording. Added a regression follow-up; no full-suite pass is
+  claimed. Next: summary controls and neighborhood, then remaining integration.
+  Design and plan remain unchanged. No CLI or Clojure code changed.

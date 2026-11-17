@@ -20,7 +20,15 @@
         <label for="search">Search ID or title</label>
         <input id="search" type="search">
         <button id="clear-search" type="button">Clear search</button>
+        <fieldset id="filters">
+          <legend>Facet filters</legend>
+          <label for="filter-entity">Entity</label><select id="filter-entity"><option value="">All</option></select>
+          <label for="filter-type">Type</label><select id="filter-type"><option value="">All</option></select>
+          <label for="filter-lifecycle">Lifecycle</label><select id="filter-lifecycle"><option value="">All</option></select>
+          <button id="clear-filters" type="button">Clear all filters</button>
+        </fieldset>
         <div id="graph-observation" aria-live="polite"></div>
+        <p id="filter-counts" role="status"></p>
         <div id="list"></div>
 
       </section>
