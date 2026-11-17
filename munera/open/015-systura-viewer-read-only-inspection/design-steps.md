@@ -389,3 +389,14 @@
   ("Late responses do not replace newer state") if a test must show the order.
   `read-boundary.md` is at 998 ramora words: trim an equal amount, or put the rule
   in "Read-state label" (984) with the same constraint.
+- [ ] Align the historical-text read in "Retained history" with the read table.
+  `design/exploration-and-findings/relationships-and-detail.md` ("Retained
+  history") says that selecting a revision reads `resolve ID@N --content`. The
+  read-boundary table ("Allowed CLI reads") gives `resolve --content -- ID@N`,
+  and link-evidence read 4 uses the same form. The service "runs only these
+  public reads". The eleventh-round trim removed "Each listed command accepts
+  `--` before its positional argument", because "the table shows it", so the
+  table is now the only statement of argument form, and the detail text gives a
+  different one (flag after the positional, no `--`). Write the detail text as
+  `resolve --content -- ID@N`, or as the short form `resolve ID@N` that the
+  refresh-regions table uses, with a link to the read table. Word-neutral.

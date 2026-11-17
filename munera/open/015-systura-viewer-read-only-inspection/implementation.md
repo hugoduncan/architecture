@@ -713,3 +713,10 @@
   - The eleventh-round "one at a time" rule covers one change only. Task-014
     `app.mjs` is no guide for overlap: it runs a selection read at once beside a
     refresh, with one generation counter per region.
+- 2026-11-17 twelfth inconsistency review added 1 new design step (historical
+  `resolve` argument form in "Retained history" vs the read table).
+  - Checked the eleventh-round rules (sequential sends, waiting display,
+    content-based `data-state`, failure display removal) against link-evidence
+    "Reads" (read 4 after read 1), failure retention, item 6 barrier, item 7, and
+    decisions 1 and 4, and task decision 5: consistent. Overlapping changes are
+    already covered by the ambiguity step.
