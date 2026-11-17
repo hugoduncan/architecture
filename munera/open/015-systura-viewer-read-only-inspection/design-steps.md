@@ -459,7 +459,7 @@
   the prior selection"; the table does not name it). Read-boundary is at 998
   ramora words: trim an equal amount. Align acceptance item 4 or 8 if a test must
   show the first-load order.
-- [ ] Define selection of the proposition that is already selected.
+- [x] Define selection of the proposition that is already selected.
   The read-boundary row "Select a proposition (any control, …)" now includes
   evidence endpoint and findings source/target controls. The evidence source
   endpoint is often the selected proposition: “Inspect evidence” from the detail of

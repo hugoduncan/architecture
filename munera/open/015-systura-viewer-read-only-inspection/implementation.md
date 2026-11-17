@@ -986,3 +986,19 @@
   choice in `task-decisions.md` (decision 6 boundary: task-014 behavior changes are
   explicit). Item 8 is in `design/acceptance/failures-safety-and-handoff.md` (391).
 - Ramora measure: `tr -s '[:space:]' '\n' < f | grep -c '[[:alnum:]]'`.
+
+## Fifteenth-round design step resolution
+
+- 2026-11-17 the fifteenth-round step resolved; it was not a `SCOPE_QUESTION:`.
+  - Choice made (no scope change; task decision 9): a same-ID selection runs the
+    "Select a proposition" change (detail node and status again, new detail
+    generations), adds no Back entry, and keeps the history list and historical
+    text as they are (no generation, no stale label; a stale history stays stale).
+    Rule in "Same-ID selection" (`relationships-and-detail.md`); the read-boundary
+    row links to it word-neutrally. Item 8 asserts the list-click case.
+  - Implementation consequence: the history removal in `loadSelection` must test
+    `id !== selected` before it clears history; task-014 `select` already does this
+    test for Back. Back never gives a same-ID selection: the top of the task-014
+    Back stack always differs from the current ID.
+  - Ramora measure: read-boundary 998, relationships-and-detail 426,
+    failures-safety-and-handoff 433.

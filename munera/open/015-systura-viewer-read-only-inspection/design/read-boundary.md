@@ -114,7 +114,7 @@ discarded. A failed read affects only its region. The regions and their reads ar
 | Open or reload the viewer page | graph; validate; status --all, in the default [state](exploration-and-findings/state-filters-and-overview.md#state-selection) | No proposition is selected and no evidence is open. |
 | Refresh control | graph; detail node, then detail status, when a proposition is selected; evidence reads 1–4, when evidence is open; validate; status --all | History list and historical text become stale, also when their reads have not returned. They are not read again. |
 | State change | graph; detail node, then detail status, when a proposition is selected; validate; status --all | Evidence and history regions are not read again or marked stale. |
-| Select a proposition (any control, for example list, relationship, evidence endpoint, or Back) | detail node, then detail status | The earlier proposition's history list and historical text are removed. |
+| Select a proposition (any control, for example list, relationship, evidence endpoint, or Back) | detail node, then detail status | A [different ID](exploration-and-findings/relationships-and-detail.md#same-id-selection) removes the history list and historical text. |
 | Load history | history list | — |
 | Select a historical revision | historical text | — |
 | Inspect evidence | evidence reads 1–4 | — |

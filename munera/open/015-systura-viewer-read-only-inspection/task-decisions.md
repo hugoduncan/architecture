@@ -87,6 +87,21 @@ product choices.
   Refresh, so the viewer responds more slowly during a Refresh. The user
   confirmed this change on 2026-11-17.
 
+## 9. Read the selected proposition again and keep its history
+
+- **Alternatives:** Ignore a selection of the selected proposition; read its detail
+  again and remove its history; read its detail again and keep its history.
+- **Choice:** The change runs: detail node and detail status are read again. Back
+  history does not change. History list and historical text stay, with no stale
+  label. The rule is in "Same-ID selection" in
+  `design/exploration-and-findings/relationships-and-detail.md`.
+- **Reason:** Task-014 `select` in `viewer/app.mjs` reads the node again and adds
+  a Back entry only for a different ID. Retained history does not depend on the
+  selection, so removing it would discard a valid result. A state change also
+  reads detail again and keeps history.
+- **Boundary:** Only the history removal rule is new; it applies only to a
+  different ID.
+
 ## Task completion
 
 Keep these choices consistent with design.md. Record changed choices and evidence

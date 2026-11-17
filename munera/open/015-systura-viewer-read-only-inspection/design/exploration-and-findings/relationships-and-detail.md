@@ -40,3 +40,20 @@ disclosure. Show the number of pre-numbering commits. Selecting a revision reads
 `resolve --content -- ID@N` and shows each occurrence as labeled literal text:
 “ID@N, occurrence k of n”. Historical text is always labeled as historical and is
 never placed where current detail text appears.
+
+## Same-ID selection
+
+A selecting control can name the proposition that is already selected. Examples
+are a list click on the selected item, and the source endpoint of evidence opened
+from the detail of that source. This is still the change “Select a proposition”
+([reads for each change](../read-boundary.md#reads-for-each-change)), with these
+results ([task decision 9](../../task-decisions.md#9-read-the-selected-proposition-again-and-keep-its-history)):
+
+- The detail node and detail status reads run again, with new generations for the
+  two detail regions.
+- Back history does not change.
+- The history list and historical text stay as they are. The change starts no
+  generation for them and does not mark them stale, so a queued history or
+  historical text read for that ID is not dropped.
+
+Only a selection of a different ID removes the history list and historical text.
