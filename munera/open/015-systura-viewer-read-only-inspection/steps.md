@@ -62,6 +62,8 @@ dated evidence in implementation.md, and a commit. Slices 1–2 and 4 are comple
 
 ## Slice 5 — Findings and detail freshness
 
+- [x] Add pure findings inputs for category counts, filters, CLI totals, and stable priority; test absent severity, zero status, empty results, and unchanged meaning.
+
 - [ ] Render separate structural and freshness streams with supplied diagnostics, totals, status/reason text, and explicit unavailable/empty states; verify no approval verdict.
 - [ ] Add persistent per-stream category filters, priority ordering, counts, and endpoint controls; test absent severity, zero status, and independence from proposition filters.
 - [ ] Add outgoing detail freshness matched by edge key; test pin disagreement, failed status with visible node relationships, and incoming-source navigation.

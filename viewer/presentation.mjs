@@ -135,3 +135,28 @@ export function neighborhood(input) {
     outgoing: rows('outgoing'),
     alternative: `${input.incoming.length} incoming and ${input.outgoing.length} outgoing relationships. Use the relationship lists for navigation.`};
 }
+
+// Category state belongs to the caller: missing categories never clear a filter.
+function findingList(items, field, selected, categories, priorityMap) {
+  const counts = categories.map(value => ({value,
+    count: items.filter(item => item[field] === value).length}));
+  const matching = selected === '' ? items : items.filter(item => item[field] === selected);
+  return {items: prioritize(matching, priorityMap), counts, selected,
+    absent: selected !== '' && !categories.includes(selected),
+    visible: matching.length, total: items.length, hidden: items.length - matching.length,
+    status: items.length === 0 ? 'empty' : matching.length === 0 ? 'no-match' : 'ready'};
+}
+
+export function structuralFindings(result, selected = '', priorityMap = priority) {
+  const categories = [...new Set(result.diagnostics.map(item => item.severity))];
+  return {...findingList(result.diagnostics, 'severity', selected, categories, priorityMap),
+    totals: {nodes: result.node_count, edges: result.edge_count,
+      reviewable: result.reviewable_count, incomplete: result.incomplete_count}};
+}
+
+export function freshnessFindings(result, selected = '', priorityMap = priority) {
+  const entries = [...result.dependencies, ...result.addresses];
+  return {...findingList(entries, 'status', selected,
+    ['pending', 'unassessed', 'stale', 'fresh'], priorityMap),
+    diagnostics: result.diagnostics};
+}

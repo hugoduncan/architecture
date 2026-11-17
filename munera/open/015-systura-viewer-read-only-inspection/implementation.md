@@ -1724,3 +1724,16 @@
 - Slice 4 is complete. Next: slice 5 findings and detail freshness; slice-3
   history/evidence integration checks remain open. Design and plan remain unchanged.
   No mocks, production changes, dependencies, CLI, or Clojure changes were needed.
+
+
+## Slice 5 — findings inputs (2026-11-17)
+
+- Added pure structuralFindings and freshnessFindings inputs in presentation.mjs.
+  Category filters remain caller-owned; absent severities stay selected, and all
+  four freshness statuses keep counts. Empty results differ from no-match results.
+  Structural totals stay CLI values; freshness diagnostics bypass entry filters.
+- Verification: Node suite passed 49 tests; git diff --check passed. Tests use
+  real pure functions without mocks and check stable priority and unchanged fields.
+- Next: connect these inputs to separate stream renderers and persistent controls.
+  No visible findings behavior is claimed. Design and plan remain unchanged. No
+  new components, dependencies, CLI behavior, or Clojure code were introduced.
