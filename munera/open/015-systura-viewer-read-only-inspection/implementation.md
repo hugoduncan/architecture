@@ -865,3 +865,15 @@
     merged two sentences.
   - Ramora measure: read-boundary 998, representation-selection 994,
     link-evidence 994, design.md 954.
+
+- 2026-11-17 fourteenth architecture review (after the thirteenth-round steps were
+  resolved): no architectural review feedback.
+  - Browser read scheduling in the ownership paragraph fits VIEW-D7 (bounded
+    subprocesses, no automatic retry; the queue only drops unsent reads) and
+    VIEW-D6 (the service keeps serialization; no route, option, or cancel added).
+    "Do not contend for the CLI lock" covers viewer reads only. External CLI
+    operations can still give `writer-busy`, which item 8 covers.
+  - The "Close evidence" row (reads —) adds no read or service behavior; it only
+    applies the existing generation and drop rules.
+  - Ramora measure: design.md 954, read-boundary 998, representation-selection 994,
+    link-evidence 994.
