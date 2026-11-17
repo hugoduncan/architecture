@@ -53,6 +53,57 @@ class AdapterTests(RepoFixture):
         self.assertEqual(self.repo.root.resolve(), canonical_root(self.repo.root / '.'))
 
 
+    def test_fixed_read_table_matches_real_cli(self):
+        before = tree_state(self.repo.root)
+        head = self.repo.git('rev-parse', 'HEAD')
+        for state in ('working', 'head'):
+            for operation, ident, options, args in [
+                    ('graph', None, {}, []), ('validate', None, {}, []),
+                    ('node', 'R1', {}, ['--content', '--', 'R1']),
+                    ('status', 'R1', {}, ['--', 'R1']),
+                    ('status', None, {'all_entries': True}, ['--all'])]:
+                with self.subTest(operation=operation, state=state, options=options):
+                    # The fixture has an unavailable R2 pin: status-all is an
+                    # error observation, not an empty successful result.
+                    expected = self.repo.cli(operation, '--state', state, *args,
+                                             code=2 if options else 0)
+                    self.assertEqual(expected, self.adapter.read(
+                        operation, ident, state=state, **options))
+        for operation, number, args in [
+                ('history', None, ['--', 'R1']),
+                ('resolve', str(10**99 + 7), ['--content', '--', f'R1@{10**99 + 7}'])]:
+            self.assertEqual(self.repo.cli(operation, *args),
+                             self.adapter.read(operation, 'R1', number=number))
+        self.assertEqual(before, tree_state(self.repo.root))
+        self.assertEqual(head, self.repo.git('rev-parse', 'HEAD'))
+
+    def test_invalid_parameters_are_rejected_before_process_admission(self):
+        # A closed real runner reports stopped if validation admits any read.
+        self.adapter.close()
+        cases = [
+            ('status', None, {}), ('status', 'R1', {'all_entries': True}),
+            ('graph', None, {'all_entries': True}),
+            ('status', None, {'all_entries': 'true'}),
+            ('history', 'R1', {'state': 'working'}),
+            ('resolve', 'R1', {'state': 'head', 'number': '1'}),
+            ('node', 'R1', {'number': '1'}),
+            ('graph', None, {'content': True}),
+            ('history', 'R1', {'commit': 'HEAD'}),
+        ]
+        cases += [('graph', None, {'state': value})
+                  for value in ('HEAD', '', 'retained', '--help', True)]
+        cases += [('resolve', 'R1', {'number': value})
+                  for value in (None, 1, True, '', '0', '01', '-1', '1.0',
+                                '1;echo', '１', '1' * 101)]
+        cases += [(operation, None, {}) for operation in
+                  ('preview-pin', 'apply-pin', 'init-marker', 'find', 'current')]
+        cases += [('history', ident, {}) for ident in ('', 'a b', '[R1]', '\0')]
+        for operation, ident, options in cases:
+            with self.subTest(operation=operation, ident=ident, options=options):
+                with self.assertRaises(ReadFailure) as raised:
+                    self.adapter.read(operation, ident, **options)
+                self.assertEqual('invalid-request', raised.exception.code)
+
     def test_busy_reads_preserve_diagnostics_and_repository(self):
         before = tree_state(self.repo.root)
         head = self.repo.git('rev-parse', 'HEAD')

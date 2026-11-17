@@ -92,7 +92,7 @@ class ProcessRunner:
 
 
 class ReadAdapter:
-    """Execute only the bundled graph and node working-state reads."""
+    """Execute only the fixed public CLI read table."""
 
     def __init__(self, root):
         self.root = canonical_root(root)
@@ -102,23 +102,49 @@ class ReadAdapter:
     def close(self):
         self.runner.close()
 
-    def read(self, operation, ident=None):
-        if operation not in ('graph', 'node'):
-            raise ReadFailure('invalid-request', 'Unsupported read operation.')
-        if operation == 'node':
+    def read(self, operation, ident=None, *, state=None, number=None, all_entries=False,
+             **unsupported):
+        model_read = operation in ('graph', 'node', 'validate', 'status')
+        retained_read = operation in ('history', 'resolve')
+        if unsupported or not (model_read or retained_read):
+            raise ReadFailure('invalid-request', 'Unsupported read operation or parameter.')
+        if type(all_entries) is not bool or (all_entries and operation != 'status'):
+            raise ReadFailure('invalid-request', 'Only status accepts all entries.')
+        needs_id = operation in ('node', 'history', 'resolve') or (
+            operation == 'status' and not all_entries)
+        if needs_id:
             if not isinstance(ident, str) or not re.fullmatch(r'[^\s\[\]\x00]+', ident):
                 raise ReadFailure('invalid-request', 'Invalid proposition ID.')
         elif ident is not None:
-            raise ReadFailure('invalid-request', 'Graph does not accept an ID.')
+            raise ReadFailure('invalid-request', 'This read does not accept an ID.')
+        if retained_read:
+            if state is not None:
+                raise ReadFailure('invalid-request', 'Retained reads do not accept state.')
+            requested_state = 'retained'
+        else:
+            requested_state = 'working' if state is None else state
+            if requested_state not in ('working', 'head'):
+                raise ReadFailure('invalid-request', 'Invalid read state.')
+        if operation == 'resolve':
+            if not isinstance(number, str) or not re.fullmatch(r'[1-9][0-9]{0,99}', number):
+                raise ReadFailure('invalid-request', 'Invalid revision number.')
+        elif number is not None:
+            raise ReadFailure('invalid-request', 'Only resolve accepts a revision.')
         if not self.cli.is_file():
             raise ReadFailure('unavailable-cli', 'Bundled CLI is missing.')
-        arguments = [sys.executable, str(self.cli), '--root', str(self.root),
-                     operation, '--state', 'working']
-        if operation == 'node':
-            arguments += ['--content', '--', ident]
+        arguments = [sys.executable, str(self.cli), '--root', str(self.root), operation]
+        if model_read:
+            if all_entries:
+                arguments += ['--all']
+            arguments += ['--state', requested_state]
+        if operation in ('node', 'resolve'):
+            arguments += ['--content']
+        if needs_id:
+            arguments += ['--', f'{ident}@{number}' if operation == 'resolve' else ident]
         code, stdout, stderr = self.runner.run(arguments)
         if code not in (0, 2):
             raise ReadFailure('process-exit', f'CLI exited with status {code}: '
                               + stderr.decode('utf-8', errors='replace'))
         return decode(stdout, operation=operation, repository=self.root,
-                      ident=ident, returncode=code)
+                      ident=ident, returncode=code, state=requested_state,
+                      number=int(number) if number is not None else None)

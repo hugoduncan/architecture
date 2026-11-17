@@ -1308,3 +1308,20 @@
 - Next: extend adapter parameters and startup conflict options, then HTTP routes.
   New reads are not yet reachable through the service. No CLI or dependency
   changes. Design and plan remain unchanged.
+
+## Slice 2 — adapter read allowlist (2026-11-17)
+
+- ReadAdapter now supports the fixed six-operation read table. Model reads default
+  to working; retained reads reject state. Status requires either an ID or
+  `all_entries=True`. Resolve takes a separate decimal-string `number` (1–100
+  digits, positive, no leading zero), then checks the returned integer revision.
+- Unsupported options, writes, invalid IDs, states, and revisions fail before
+  process admission. Tests use a closed real runner to verify this boundary;
+  valid reads still use the bundled CLI, argument arrays, and literal IDs.
+- Verification: process and contract modules passed 32 tests (21.931 s); HTTP and
+  launcher modules passed 10 tests (5.421 s); `git diff --check` passed. Real-read
+  checks cover both states, retained content, status-all failure, and repository
+  preservation. No mocks, dependencies, or CLI changes.
+- Next: startup conflict-file options, then fixed HTTP routes and browser request
+  encoding. The HTTP surface still exposes only the earlier graph/node reads.
+  Design and plan remain unchanged; this completes one slice-2 checklist item.
