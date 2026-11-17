@@ -82,6 +82,25 @@ try {
   assert(JSON.stringify([...part.querySelectorAll('article')[1].querySelectorAll('li')]
     .map(item => item.textContent)) === JSON.stringify(resolved.occurrences[1].commits),
     'basis full commits');
+  const reordered = {...resolved, occurrences: [...resolved.occurrences].reverse()};
+  const kept = basisSelection(reordered, resolved, choice.chosenCommits);
+  renderBasis(part, reordered, kept, choose);
+  assert(part.querySelector('pre').textContent === resolved.occurrences[1].content
+    && part.querySelectorAll('button')[0].getAttribute('aria-pressed') === 'true'
+    && part.querySelectorAll('button')[1].getAttribute('aria-pressed') === 'false',
+    'choice follows complete commit list after reordering');
+  assert(part.querySelector('[data-role="retained-basis"] h3').textContent
+    .endsWith('occurrence 1 of 2'), 'kept choice uses new occurrence position');
+  // Explicit display inputs exercise changed sets without replacing CLI responses.
+  const changed = {...reordered, occurrences: reordered.occurrences.map((item, index) =>
+    index === 1 ? {...item, commits: [...item.commits, 'b'.repeat(40)]} : item)};
+  renderBasis(part, changed, basisSelection(changed, reordered, kept.chosenCommits), choose);
+  assert(!part.querySelector('pre') && !part.querySelector('[data-role="retained-basis"]')
+    && [...part.querySelectorAll('button')].every(control =>
+      control.getAttribute('aria-pressed') === 'false'),
+    'any changed occurrence set clears choice even when chosen commits remain');
+  assert(part.textContent.includes('Choose a retained occurrence.'),
+    'changed set requires a new explicit choice');
   const single = {...resolved, occurrences: [resolved.occurrences[0]]};
   renderBasis(part, single, basisSelection(single), choose);
   assert(!part.querySelector('button') && part.querySelector('pre').textContent
@@ -109,6 +128,22 @@ try {
     outgoing: [], commits: ['a'.repeat(40)],
     content: '<script>must not appear<' + '/script>',
   };
+  const unavailableBasis = {id: unavailable.id, revision: unavailable.revision,
+    occurrences: [unavailable]};
+  renderBasis(part, unavailableBasis, basisSelection(unavailableBasis), choose);
+  assert(part.textContent.includes('Exact content unavailable for this occurrence.')
+    && !part.querySelector('pre') && !part.querySelector('script')
+    && !part.textContent.includes('must not appear'), 'unavailable basis suppresses text');
+  assert(part.querySelector('[data-role="retained-basis"] h3').textContent
+    === 'Retained basis \\u2014 LOST@9007199254740993, occurrence 1 of 1'
+    && part.querySelector('li').textContent === unavailable.commits[0],
+    'unavailable basis keeps identity and complete commits');
+  assert(!part.querySelector('[data-state]') && !part.querySelector('button'),
+    'single unavailable basis needs no choice and invents no read failure');
+  renderBasis(part, resolved, basisSelection(resolved), choose);
+  assert(!part.querySelector('pre')
+    && !part.textContent.includes('Exact content unavailable for this occurrence.'),
+    'replacement multiple basis requires a choice without old availability text');
   renderHistoricalText(part, historicalText({occurrences: [unavailable]}));
   const missing = part.querySelector('article');
   assert(missing.textContent.includes('Historical text: LOST@9007199254740993, occurrence 1 of 1'),

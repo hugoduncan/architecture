@@ -100,6 +100,7 @@ dated evidence in implementation.md, and a commit. Slices 1–2 and 4 are comple
 - [ ] Render attributed edge facts, endpoint values, review questions, and literal source/basis/current panes; verify distinct pending and lifecycle values across states.
 - [x] Add pure basis selection and retention by complete commit list; test changed occurrence sets, unavailable exact content, and no default among multiple occurrences.
 - [x] Add retained-basis occurrence renderer and explicit commit-list controls; verify real same-revision choices, full commits, exact content, and single-occurrence display in Chromium.
+- [x] Verify retained-basis renderer choice retention after reordering, choice reset for changed occurrence sets, and unavailable exact content in Chromium. Explicit display inputs cover unavailable content; no CLI response is replaced.
 - [ ] Connect explicit occurrence controls and retention to app evidence rendering; verify changed occurrence sets, unavailable exact content, and no default among multiple occurrences in Chromium.
 - [ ] Implement same-key/different-key Inspect and Close; verify immediate removal, dropped reads, discarded late responses, and focus lookup/fallback after re-render.
 - [ ] Run acceptance 6–7 with read-3 commit barriers, kept-basis no-read states, adverse prose, and semantic overrides; record results and commit slice 7.

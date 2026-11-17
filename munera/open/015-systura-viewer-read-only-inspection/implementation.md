@@ -2036,3 +2036,17 @@
   unavailable-content and changed-set browser checks remain open. No app integration
   is claimed. Design and plan remain unchanged; no new component, CLI behavior,
   or Clojure change was needed.
+
+
+## Slice 7 — basis choice display transitions (2026-11-17)
+
+- Extended Chromium renderer checks for choice retention by complete commit list
+  after reordering, reset when another occurrence changes, and unavailable exact
+  content with preserved identity and commits. Replacement clears old display text.
+- Verification: browser-history passed 1 test; Node passed 65 tests; diff check
+  passed. Changed sets and false availability use explicit display inputs, not
+  substituted CLI responses. Real retained reads and repository/index/HEAD
+  preservation remain checked. No mocks, dependencies, or Clojure changes.
+- Next: app evidence integration remains open; these renderer checks do not prove
+  selection retention across app reads. Design and plan remain unchanged because
+  this is planned slice-7 coverage, not a change to behavior or approach.
