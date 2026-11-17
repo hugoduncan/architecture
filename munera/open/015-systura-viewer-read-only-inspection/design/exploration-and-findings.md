@@ -22,14 +22,21 @@ value is not in the loaded graph. Filters never change source data or counts of 
 ## Overview
 
 **Model summary.** Counts by entity, type, lifecycle, and pending state, from the
-graph observation. Each count is a control that applies that filter.
+graph observation. Each entity, type, and lifecycle count is a control that applies
+that facet filter. Pending-state counts are text, not controls. There is no pending
+filter.
 
 **Neighborhood diagram.** A non-interactive SVG inside the detail region, built
 only from the node observation. The selected proposition is in the center column.
 Incoming sources are on the left; outgoing targets are on the right. Sort by kind,
-then ID. Each edge is a separate arrow labeled with its kind and pin. Two kinds
-between the same endpoints are two arrows. The layout is deterministic. There is
-no layout engine and no cap on edge count. A text alternative states the incoming
+then ID. Each edge is a separate arrow labeled with its kind and pin. The center
+node is the `overview` representation of the selected proposition, with ID,
+revision, lifecycle, and pending state from the node observation. Each source and
+target is an ID label, not a proposition representation, because node edges supply
+only source, kind, target, pin, and reviewable. Do not borrow fields from the graph
+observation. The other fields of an endpoint show in detail when it is selected.
+Two kinds between the same endpoints are two arrows. The layout is deterministic.
+There is no layout engine and no cap on edge count. A text alternative states the incoming
 and outgoing counts and refers to the relationship lists for navigation. At narrow
 widths, the diagram can be replaced by a text note; the lists stay.
 
@@ -38,7 +45,8 @@ widths, the diagram can be replaced by a text note; the lists stay.
 For each endpoint in the detail relationship lists, show one list-membership label:
 
 - none, when the endpoint is in the loaded graph and passes the filters;
-- “Hidden by current filters”, when it is in the graph but filtered out;
+- “Hidden by current filters”, when it is in the graph but the entity, type,
+  lifecycle, or search filter hides it;
 - “Not in loaded graph”, when the graph observation does not contain it.
 
 These labels describe the list only. They never say “missing” or “broken”. Only a
@@ -78,9 +86,20 @@ If the read fails, for example with `revision-unavailable` or `known-conflict`,
 show “Freshness unavailable” with the CLI error and its attributed edge. Show no
 partial counts.
 
-**Summaries and filters.** Each count is a control that applies a category filter.
-The list shows visible, total, and hidden counts, and a control that restores the
-full list. Each finding has controls that select its source or target. Each freshness
+**Summaries and filters.** The counts and the filters that they apply:
+
+| Stream | Count | Control |
+|---|---|---|
+| Structural | node, edge, reviewable, incomplete (CLI fields) | Not a control. These are CLI totals, shown as text. |
+| Structural | diagnostics by severity: one count for each `severity` value in the stream | Shows only the diagnostics with that severity. |
+| Freshness | entries by status: `pending`, `unassessed`, `stale`, `fresh` | Shows only the entries with that status. |
+
+The viewer counts the listed diagnostics and entries for these category counts. At
+most one category filter is active in each stream. The status filter does not apply
+to the freshness stream diagnostics; they stay listed. The facet filters and search
+of the proposition list do not apply to findings. Each stream list shows visible,
+total, and hidden counts, and a control that restores the full list. Each finding
+has controls that select its source or target. Each freshness
 entry also has “Inspect evidence”. The viewer does not combine the streams into one
 status or verdict.
 

@@ -1,6 +1,6 @@
 # Design follow-ups
 
-- [ ] Compare the source head node's pin in the link-evidence agreement check.
+- [x] Compare the source head node's pin in the link-evidence agreement check.
   VIEW-R4 and VIEW-D2 require evidence to agree on the existing pin. The current
   "Pin: status entry vs requested basis revision" row is circular, because the
   basis read is requested with the status pin. The working-state status entry and
@@ -8,21 +8,21 @@
   pending. Add a row that compares the status entry pin with the pin of the same
   edge key in the `node --state head` source read. Keep the resolve-result check
   as contract validation. Do not add reads or change scope.
-- [ ] Correct the traceability of project decision 8 (known-conflict files).
+- [x] Correct the traceability of project decision 8 (known-conflict files).
   VIEW-R6 requires known identity conflicts to block confirmation, not evidence.
   In this read-only viewer, the conflict is shown as an evidence error. State this
   in the rationale. Add the consequence that a matching conflict makes a whole
   `status` stream unavailable, as for `revision-unavailable` in decision 5, and
   relate it to VIEW-R4 ("blocks confirmation, not all exploration"). The design
   keeps the startup option; this only corrects the Systura handoff record.
-- [ ] Name the derived descriptions that the handoff must update.
+- [x] Name the derived descriptions that the handoff must update.
   Acceptance item 12 names the README and Systura decisions only. These texts state
   the task-014 read subset and become stale: `ramora/systura-viewer.md`, the status
   text in `systura/systura-viewer/INDEX.md`, the "Implemented read boundary" and
   "Remaining decisions" sections of `systura/systura-viewer/INDEX/integration-boundary.md`
   (comparison layout and occurrence selection become decided), and `mementum/state.md`.
   Add them to the handoff so the derived descriptions match the authoritative model.
-- [ ] Define the filter behind each findings count, and the reach of list filters.
+- [x] Define the filter behind each findings count, and the reach of list filters.
   The structural stream counts nodes, edges, reviewable edges, and incomplete items.
   Node, edge, and reviewable counts are not diagnostic categories, so "each count
   applies a category filter" has no defined result for them. For each count in both
@@ -30,11 +30,11 @@
   state whether the entity, type, lifecycle, and search filters of the proposition
   list apply to findings. State whether search counts as a "current filter" for the
   "Hidden by current filters" relationship label.
-- [ ] Define the filter that a model-summary pending-state count applies.
+- [x] Define the filter that a model-summary pending-state count applies.
   The summary counts pending state, but the facet filters are only entity, type,
   lifecycle, and search. Either add the pending filter to the facet filter set and
   its counts, or state that pending counts are not controls.
-- [ ] List the refresh regions and the reads that each state change issues.
+- [x] List the refresh regions and the reads that each state change issues.
   "Each region has its own generation counter" and "a failed read affects only its
   region" need a fixed list of regions. Example: list, detail node, detail status,
   structural findings, freshness findings, history, evidence. Also make the state
@@ -42,23 +42,23 @@
   change does not affect history or evidence reads". State whether a state change
   reads evidence again, and whether it marks loaded history stale (task decision 5
   and the refresh rules mark history stale on every refresh).
-- [ ] Define the evidence reads when the status entry is absent, ambiguous, or failed.
+- [x] Define the evidence reads when the status entry is absent, ambiguous, or failed.
   The basis read `resolve TGT@PIN` needs a pin, and the design takes the pin from
   the status entry. State which of the four evidence reads run when the status read
   fails, has no entry for the edge key, or has more than one. State whether the
   basis is then unavailable, and which agreement result shows.
-- [ ] Clarify the fixture states in acceptance item 4.
+- [x] Clarify the fixture states in acceptance item 4.
   "One fixture" must show unassessed, stale, and fresh freshness entries and also
   unavailable history. Unavailable history makes the whole `status --all` stream
   fail, so one repository state cannot show both in the freshness stream. State
   whether these are separate commits or states of one fixture, or which cases are
   checked through the detail `status ID` read.
-- [ ] Define how `--known-conflict FILE` paths resolve at startup.
+- [x] Define how `--known-conflict FILE` paths resolve at startup.
   State the base for relative paths (current directory or `--root`). State whether
   a missing or unreadable file stops startup or passes to the CLI for its
   `invalid-conflict` error. The design says only that the service does not read or
   validate file contents.
-- [ ] Align the region intents with the supported entity/intent pairs.
+- [x] Align the region intents with the supported entity/intent pairs.
   The evidence region defaults to `review`. It contains occurrences (basis list)
   and a freshness entry (edge facts), but Occurrence and Finding support only
   `list-item` and `detail`. Normal evidence display would therefore show the
@@ -66,14 +66,14 @@
   the detail region resolves occurrences to `detail`, not `list-item`. Add the
   needed nested overrides to the region table, or extend the supported pairs, so
   that the fallback appears only for a real unsupported case.
-- [ ] Reconcile the neighborhood diagram source with the proposition identity fields.
+- [x] Reconcile the neighborhood diagram source with the proposition identity fields.
   The diagram is built only from the `node` read. Its `incoming` and `outgoing`
   edges carry only source, kind, target, pin, and reviewable (checked against the
   CLI on 2026-11-17). Semantic presentation requires every proposition
   representation, including `overview`, to show ID, revision, lifecycle, and
   pending state. Either state that neighbor endpoints in the diagram are ID labels,
   not proposition representations, or name the source of their other fields.
-- [ ] Reconcile "same shared values in all representations" with fixed-state reads.
+- [x] Reconcile "same shared values in all representations" with fixed-state reads.
   Semantic presentation and acceptance item 7 require the same revision, lifecycle,
   and pending state in overview, list item, detail, and review. Invariant 6 fixes
   only ID and edge key. The review representation uses `node --state head`

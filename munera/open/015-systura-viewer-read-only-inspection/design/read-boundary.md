@@ -37,10 +37,16 @@ An invalid value returns `invalid-request` and starts no CLI process.
 ## Startup configuration
 
 Keep `--root` and `--port` from task 014. Add the repeatable startup option
-`--known-conflict FILE`. The service resolves each path at startup and passes the
-list to every CLI read as global options. The browser cannot supply or change
-these files. The service does not read or validate their contents. The CLI reports
-`invalid-conflict` and `known-conflict`, and the viewer shows these errors.
+`--known-conflict FILE`. At startup, the service makes each relative path absolute
+against the service's current directory, not against `--root`. This is the same
+base that the service uses for a relative `--root` and that the CLI uses for these
+paths. The service passes the absolute paths, in the given order, to every CLI read
+as global options. The browser cannot supply or change these files.
+
+The service does not open, read, or validate the files, and it does not check that
+they exist. A missing, unreadable, or invalid file does not stop startup. Each CLI
+read then reports `invalid-conflict`, and the viewer shows this error. The CLI also
+reports `known-conflict`, and the viewer shows it.
 
 ## Contract validation
 
@@ -60,16 +66,43 @@ must assert them against real CLI output.
 The service keeps one serialized runner. Viewer reads therefore never contend with
 each other for the CLI lock. External CLI use can still cause `writer-busy`.
 
-A full refresh issues reads in this order: graph, selected detail (node, then
-status ID), open evidence reads, validate, and status --all. The user's current
-focus therefore loads first. Each region has its own generation counter. A late
-response for an older generation is discarded. A failed read affects only its region.
+## Refresh regions
+
+Each region has its own generation counter. A late response for an older generation
+is discarded. A failed read affects only its region. The regions and their reads are:
+
+| Region | Read | State |
+|---|---|---|
+| Graph (proposition list and model summary) | `graph` | selected |
+| Detail node (literal detail, relationships, neighborhood diagram) | `node ID` | selected |
+| Detail status (detail freshness) | `status ID` | selected |
+| Structural findings | `validate` | selected |
+| Freshness findings | `status --all` | selected |
+| History list | `history ID` | retained |
+| Historical text (selected revision in the history list) | `resolve ID@N` | retained |
+| Evidence status | evidence read 1 | working |
+| Evidence source | evidence read 2 | head |
+| Evidence target | evidence read 3 | head |
+| Evidence basis | evidence read 4 | retained |
+
+## Reads for each change
+
+| Change | Reads, in this order | Other effects |
+|---|---|---|
+| Refresh control | graph; detail node, then detail status, when a proposition is selected; evidence reads 1–4, when evidence is open; validate; status --all | Loaded history list and historical text become stale. They are not read again. |
+| State change | graph; detail node, then detail status, when a proposition is selected; validate; status --all | Evidence and history regions keep their results and labels. They are not read again and do not become stale. |
+| Select a proposition | detail node, then detail status | The history list and historical text of the earlier selection are removed. |
+| Load history | history list | — |
+| Select a historical revision | historical text | — |
+| Inspect evidence | evidence reads 1–4 | — |
+
+The user's current focus therefore loads first. Evidence read 4 runs only as stated
+in [link evidence](link-evidence.md).
 
 ## Refresh rules
 
-- Refresh and a state change start a full refresh. A state change does not affect
-  history or evidence reads, which have fixed states.
-- A loaded history list becomes stale on refresh. The user reloads it explicitly.
+- A full refresh is the Refresh control. A state change is not a full refresh.
+- The user reloads a stale history list explicitly.
 - A region keeps its last good result after a failure only with a stale label and
   the failure. It never shows a failed read as an empty result.
 - No automatic watching or retry.

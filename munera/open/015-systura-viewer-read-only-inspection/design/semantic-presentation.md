@@ -25,9 +25,13 @@ its renderers. A nested region can pass an explicit override.
 |---|---|---|
 | Model summary | `overview` | — |
 | Proposition list | `list-item` | — |
-| Detail | `detail` | neighborhood diagram: `overview` |
+| Detail | `detail` | neighborhood diagram: `overview`; retained-history occurrence list: `list-item` |
 | Findings | `list-item` | — |
-| Evidence | `review` | source, basis, and current panes: `detail` with a role |
+| Evidence | `review` | edge facts: `detail`; basis occurrence list: `list-item`; source, basis, and current panes: `detail` with a role |
+
+A status entry is a Finding in every region: in findings, in detail freshness, and
+in evidence edge facts. With these overrides, every entity in normal display has a
+supported pair. The fallback is only for a real unsupported pair.
 
 ## Representation selection (act low)
 
@@ -47,8 +51,20 @@ text: “Unsupported representation: INTENT for KIND; list item shown.” Set
 
 All representations of an entity show the same identity fields. For a proposition,
 these are ID, revision, lifecycle, and pending state. For a relationship, these are
-the edge key and pin. Representations differ in the fields they add, not in the
-values of shared fields.
+the edge key and pin. Representations differ in the fields they add. A
+representation shows each shared value as its source observation supplies it and
+never changes it.
+
+ID and edge key are the same in all representations (invariant 6). Revision,
+lifecycle, pending state, and pin are values of one observation in one state.
+Representations of the same state show the same values when no repository change
+occurs between their reads. Representations of different states can show different
+values. For example, for a pending proposition with working state selected, the
+detail region shows the working revision. The evidence region shows the committed
+revision from the `head` read. Each region shows the state and provenance of its
+observations, so such a difference stays traceable. Source and target labels in the neighborhood diagram are ID
+labels, not proposition representations (see
+[overview](exploration-and-findings.md#overview)).
 
 ## Priority (separate from representation)
 

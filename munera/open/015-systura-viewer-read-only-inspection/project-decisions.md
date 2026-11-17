@@ -12,8 +12,9 @@ reviewed pins.
   CLI evidence command; one read and trust in its values; a shared snapshot session.
 - **Chosen alternative:** Read status (working), both endpoints (head), and the
   pinned basis (resolve) separately. Compare source and target committed revisions,
-  pin, and edge key across the reads. On any disagreement or missing value, show
-  each value with its read and block no exploration. Never select one value.
+  pin, and edge key between the status entry and head reads. On any disagreement
+  or missing value, show each value with its read and block no exploration. Never
+  select one value.
 - **Rationale:** Uses existing public reads (VIEW-R16) and the revision-and-pin
   agreement level selected in VIEW-D2, without a session mechanism (VIEW-R4).
 - **Consequences:** Four reads per evidence view. Agreement does not prove identical
@@ -42,8 +43,8 @@ reviewed pins.
   when wide, stacked when narrow. No computed diff.
 - **Rationale:** Keeps historical and current content distinct (VIEW-R6), keeps the
   literal rendering boundary (VIEW-D9), and leaves exact diffs to Git (VIEW-R1).
-- **Consequences:** Long definitions need manual comparison. A computed diff can be
-  added later by an explicit decision change.
+- **Consequences:** Long definitions need manual comparison. A computed diff needs a
+  later decision change.
 - **Candidate links:** Addresses VIEW-R6/R11; Related to VIEW-D9.
 
 ## 4. Resolve representation by override, region default, then fallback
@@ -54,7 +55,7 @@ reviewed pins.
 - **Chosen alternative:** Regions declare a default intent and pass it explicitly.
   Nested regions can override. Resolved intent = override, else default. An
   unsupported entity/intent pair renders the list-item form with visible diagnostic
-  text. Priority is a separate function that sets only emphasis and in-group order.
+  text. A separate priority function sets only emphasis and in-group order.
   Space is CSS only; no capability context until writes exist.
 - **Rationale:** Meets VIEW-R9 precedence, fallback, and diagnostic obligations
   while keeping VIEW-D8's direct-input approach.
@@ -67,14 +68,14 @@ reviewed pins.
 - **Subject:** Presentation of consistency findings.
 - **Alternatives:** Two streams from `validate` and `status --all`; one combined
   health status; freshness only.
-- **Chosen alternative:** Show two streams with their own observations, counts that
-  apply filters, visible and hidden counts, and no combined verdict. A failed stream
-  shows its attributed error and no partial counts.
+- **Chosen alternative:** Show two streams with their own observations, category
+  counts (severity, status) that apply filters, visible and hidden counts, and no
+  combined verdict. A failed stream shows its attributed error and no partial counts.
 - **Rationale:** VIEW-R5 requires the distinction and forbids an approval verdict.
   VIEW-R10 requires traceable summaries.
-- **Consequences:** One edge with unavailable history makes the whole freshness
-  stream unavailable, because of current CLI behavior. Per-node status in detail
-  still works for other sources.
+- **Consequences:** Under current CLI behavior, one edge with unavailable history
+  makes the whole freshness stream unavailable. Detail status still works for other
+  sources.
 - **Candidate links:** Addresses VIEW-R5/R10/R12.
 
 ## 6. Provide a model summary and a neighborhood diagram as the overview
@@ -82,13 +83,13 @@ reviewed pins.
 - **Subject:** Graph overview representation.
 - **Alternatives:** Model summary plus a deterministic neighborhood diagram;
   whole-model spatial layout; no overview.
-- **Chosen alternative:** A model summary of counts that apply filters, plus a
-  non-interactive SVG of the selected proposition's direct relationships in a fixed
-  three-column layout. Navigation stays in the lists.
+- **Chosen alternative:** A model summary of entity, type, and lifecycle counts that
+  apply filters, plus a non-interactive SVG of the selected proposition's direct
+  relationships in a fixed three-column layout. Navigation stays in the lists.
 - **Rationale:** Supplies overview intent without a layout engine (VIEW-D4) and
   keeps a non-spatial route (VIEW-R11).
-- **Consequences:** No whole-model picture. VIEW-R2 overview coverage stays partial.
-  A whole-model layout needs a separate decision.
+- **Consequences:** VIEW-R2 overview coverage stays partial. A whole-model layout
+  needs a separate decision.
 - **Candidate links:** Addresses VIEW-R2/R9/R11.
 
 ## 7. Use one global state selector for model reads
@@ -109,9 +110,13 @@ reviewed pins.
   files; no support.
 - **Chosen alternative:** A repeatable `--known-conflict FILE` startup option. The
   service passes the files to every CLI read. The browser cannot change them.
-- **Rationale:** VIEW-R6 needs known conflicts to block evidence. Startup-only
+- **Rationale:** VIEW-R6 requires known identity conflicts to block confirmation.
+  Without confirmation, the viewer shows them as evidence errors. Startup-only
   configuration keeps browser input away from file paths (VIEW-R13, VIEW-D6).
-- **Consequences:** Restart to change the files. The CLI validates the files.
+- **Consequences:** Restart to change the files. The CLI validates them. A matching
+  conflict makes a whole `status` stream unavailable, as in decision 5. VIEW-R4
+  allows this: unavailable evidence blocks confirmation, not all exploration.
+  `graph`, `node`, and `validate` stay available.
 - **Candidate links:** Addresses VIEW-R6/R13; Related to VIEW-D6.
 
 ## Completion handoff

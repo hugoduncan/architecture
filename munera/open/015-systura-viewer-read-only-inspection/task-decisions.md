@@ -47,7 +47,8 @@ product choices.
 ## 5. Load history on demand
 
 - **Alternatives:** Load history with each detail read; load on explicit request.
-- **Choice:** Explicit Load in a disclosure. Refresh marks loaded history stale.
+- **Choice:** Explicit Load in a disclosure. The Refresh control marks loaded
+  history stale. A state change does not.
 - **Reason:** History reads take about 2 seconds on this repository and are not
   needed for most selections. The serialized runner would delay other reads.
 - **Boundary:** No performance target is claimed.

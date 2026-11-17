@@ -13,17 +13,24 @@ observation, not an unchanged old display.
 2. **Filters and overview.** Filter by entity, type, and lifecycle with search.
    Visible, total, and hidden counts are correct. Omit retired records, see the
    omitted count, then restore them. Find an isolated proposition by ID and by title.
-   Each model-summary count applies its filter. The neighborhood diagram shows two
-   kinds between the same endpoints as two edges and has a text alternative.
+   Each model-summary entity, type, and lifecycle count applies its filter.
+   Pending-state counts are not controls. A search-hidden endpoint shows “Hidden by
+   current filters”. The neighborhood diagram shows two kinds between the same
+   endpoints as two edges and has a text alternative.
 3. **Relationships.** Distinguish hidden-by-filter, not-in-loaded-graph, missing
    reviewable pin, and non-reviewable kind. Refines reads as child-to-parent. A
    dependency cycle can be explored, and no automatic traversal occurs.
-4. **Findings.** One fixture shows these as distinct cases: a structural error,
-   unassessed, stale, fresh, a pending endpoint, and unavailable history.
-   Unavailable history shows the freshness stream as unavailable, with the
-   attributed edge, not partial freshness. Each summary count goes to its items and
-   shows hidden counts. For A ← B ← C, a change to A flags only B. Refines has no
-   freshness. Successful validation shows no approval text.
+4. **Findings.** One fixture repository shows these as distinct cases: a
+   structural error, unassessed, stale, fresh, a pending endpoint, and unavailable
+   history. The cases can use different states (commits or working-tree changes) of
+   the fixture. One successful `status --all` read shows unassessed, stale, fresh,
+   and pending-endpoint entries. Unavailable history makes the whole `status --all`
+   read fail, so it uses its own state. That state shows the freshness stream as
+   unavailable, with the attributed edge, not partial freshness. Each category count
+   goes to its items and shows hidden counts. CLI totals are not controls. Facet
+   filters and search do not change the findings lists. For A ← B ← C, a change to
+   A flags only B. Refines has no freshness. Successful validation shows no
+   approval text.
 5. **Detail freshness and history.** Outgoing reviewable edges show the status from
    `status ID`. A failed status read leaves the node-read relationships visible.
    Retained history lists occurrences and shows a selected revision as literal text.
@@ -32,17 +39,27 @@ observation, not an unchanged old display.
    needs an explicit occurrence choice and shows commit provenance. Basis and current
    panes stay distinguishable at all widths. A pending endpoint shows as pending. A
    startup known-conflict file produces a displayed `known-conflict` error. A
-   commit between evidence reads shows “Evidence disagrees”, with each value. An
+   commit between evidence reads shows “Evidence disagrees”, with each value. A
+   pending source with a changed pin shows the pin row as disagreeing. A failed
+   evidence status read shows “Evidence incomplete” and starts no basis read. An
    adverse note in source text stays visible beside a fresh edge. No confirmation
    control or write route exists.
-7. **Semantic presentation.** One proposition shows the same ID, revision, lifecycle,
-   and pending state in overview, list item, detail, and review representations.
-   A nested override does not change sibling regions. A priority change does not
-   change any meaning field. An unsupported intent shows the fallback and a diagnostic.
+7. **Semantic presentation.** With no repository change between reads, one
+   proposition shows the same ID, revision, lifecycle, and pending state in its
+   overview, list-item, and detail representations in each selected state. A
+   committed, non-pending proposition shows the same values in its review
+   representation. With working state selected, a proposition with a pending
+   revision change shows its working revision in the detail region and its committed
+   revision in the evidence region, each with its state. Normal evidence and history
+   display shows no fallback. A nested override does not change sibling regions. A
+   priority change does not change any meaning field. An unsupported intent shows
+   the fallback and a diagnostic.
 8. **Failures and ordering.** Each region keeps its last good result only with a
    stale label after a failed read. Late responses do not replace newer state. New
    reads show CLI errors, including `writer-busy`, `recovery-required`, `timeout`,
-   `invalid-conflict`, and `incompatible-output`.
+   `invalid-conflict`, and `incompatible-output`. A missing known-conflict file
+   does not stop startup; reads show `invalid-conflict`. A relative known-conflict
+   path resolves against the service's current directory.
 9. **Safety.** New parameters reject injection and invalid values before a CLI
    starts. Hostile historical text stays inert. New routes follow the task-014 HTTP
    policy. Large revisions, pins, and history numbers display exactly.
@@ -54,6 +71,16 @@ observation, not an unchanged old display.
     task 014 passes for the new reads.
 12. **Handoff.** Existing CLI and viewer tests pass. The README documents new reads,
     limits, prototype maturity, and evidence with tested versions. Project decisions
-    are reconciled and recorded in Systura under their handoff rules.
+    are reconciled and recorded in Systura under their handoff rules. These derived
+    descriptions state the task-014 read subset. Update them to match the implemented
+    read boundary and the recorded decisions:
+    - `ramora/systura-viewer.md`;
+    - the status text in `systura/systura-viewer/INDEX.md`;
+    - the “Implemented read boundary” section of
+      `systura/systura-viewer/INDEX/integration-boundary.md`;
+    - the “Remaining decisions and integration work” section of the same file.
+      Remove comparison layout and occurrence selection after their decisions are
+      recorded;
+    - `mementum/state.md`.
 
 This task does not establish full viewer conformance, approval, or production readiness.

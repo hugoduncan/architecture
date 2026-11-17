@@ -41,3 +41,22 @@
   `systura/systura-viewer/INDEX/integration-boundary.md`, `mementum/state.md`,
   `viewer/README.md`.
 - Task-014 rules that still apply: `munera/closed/014-systura-viewer-skeleton/design/`.
+
+## Design step resolution
+
+- 2026-11-17 all 12 design steps resolved; none was a `SCOPE_QUESTION:`.
+  - Choices made (no scope change): pending-state summary counts are text, not a
+    filter; structural severity counts are viewer-counted from listed diagnostics;
+    a state change re-reads only selected-state regions (evidence and history keep
+    results, not stale); selecting a proposition removes the earlier history results.
+  - CLI facts used: `--known-conflict` paths resolve against the CLI's cwd
+    (`systura_conflicts.absolute`); a missing file yields `invalid-conflict` per
+    read; duplicate resolved paths yield a `usage` error. The task-014 service
+    resolves `--root` against its cwd (`canonical_root`) and passes no conflict
+    options yet (`ReadAdapter.read` in `scripts/systura_viewer_process.py`).
+  - `validate.incomplete_count` is `len(diagnostics)` of the selected catalog, not a
+    severity filter. `node`/`graph`/`validate` do not resolve identities, so a
+    known conflict cannot fail them.
+  - Status entries also carry a `comparison` field (for example `missing`); the
+    design does not use it.
+  - `project-decisions.md` is near the ramora 1000-word limit (~970 words).

@@ -25,10 +25,18 @@ Evidence uses fixed states, independent of the state selector:
 3. `node --state head --content -- TGT`: current committed target definition.
 4. `resolve --content -- TGT@PIN`: retained basis occurrences, only when a pin exists.
 
+Read 4 starts after read 1 returns, because PIN comes from the status entry.
+
 The region states: “Committed definitions are shown. Pending flags come from the
-working-tree status read.” If no entry has the edge key, show “Edge not found in
-this status read” and do not claim removal. If a read returns more than one entry
-with the edge key, show “Ambiguous edge in this read”. Do not choose one.
+working-tree status read.”
+
+Read 1 must give exactly one entry with the edge key. Otherwise, reads 2 and 3 still
+run, read 4 does not run, the basis is unavailable, and the agreement result is
+“Evidence incomplete”. The region shows the reason and does not choose an entry:
+
+- Read 1 failed: the CLI error.
+- No entry with the edge key: “Edge not found in this status read”. Do not claim removal.
+- More than one entry with the edge key: “Ambiguous edge in this read”.
 
 ## Agreement check
 
@@ -39,12 +47,28 @@ model rule.
 |---|---|
 | Source committed revision | status entry vs source head node |
 | Target committed revision | status entry vs target head node |
-| Pin | status entry vs requested basis revision |
+| Pin | status entry vs the outgoing edge with the same edge key in the source head node |
 | Edge key | status entry vs the source head node outgoing edges |
 
-If all values agree, show “Evidence reads agree on revisions and pin.” Add: “This
-does not prove identical text or approval.” If a value disagrees or is unavailable,
-show “Evidence disagrees” or “Evidence incomplete”. List each value with its read
+The status entry gives the pin of the working-state source. The source head node
+gives the pin of the committed source. These pins can differ when the source is
+pending. Two absent pins (`null`) agree.
+
+A row is unavailable when the status entry or the compared head node read is
+unavailable. The edge key row disagrees when the status entry exists and the source head node
+has no outgoing edge with that edge key. The pin row is then unavailable.
+
+The basis read is not part of the agreement check. Contract validation requires
+its result to have the requested ID and revision (see [read boundary](read-boundary.md)).
+
+The agreement result is one of these:
+
+1. “Evidence disagrees”, when at least one row disagrees.
+2. “Evidence incomplete”, when no row disagrees and at least one row is unavailable.
+3. “Evidence reads agree on revisions and pin.”, when all rows agree. Add: “This
+   does not prove identical text or approval.”
+
+For “Evidence disagrees” and “Evidence incomplete”, list each value with its read
 and provenance, and offer Refresh. Never select one of the values.
 
 ## Displayed evidence
@@ -59,6 +83,7 @@ and provenance, and offer Refresh. Never select one of the values.
 - **Source definition:** literal text. Note: “Authored review notes are part of the
   definition text. The viewer does not classify them.”
 - **Retained basis:**
+  - No single status entry: “Basis unavailable: no single status entry for this edge.”
   - No pin: “No pin. There is no retained basis to compare.”
   - Read error, for example `revision-unavailable` or `known-conflict`: “Basis
     unavailable”, with the CLI error.
@@ -84,3 +109,4 @@ text never appears in the basis pane.
 A full refresh reads the evidence again for the same edge key. It clears the
 occurrence choice when the basis read changes the occurrence set. Otherwise it keeps
 the choice by commit list. Failed reads keep earlier content only with stale labels.
+A state change does not read the evidence again (see [read boundary](read-boundary.md)).
