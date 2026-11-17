@@ -1923,3 +1923,18 @@
 - Next: queued/in-flight history Refresh barriers and history failure checks remain
   open. This pass verifies completed-result lifecycle only. Existing production
   transitions meet these checks; design and plan remain unchanged.
+
+
+## Slice 6 — queued and in-flight history Refresh (2026-11-17)
+
+- Added real app/Chromium entry-barrier checks for Refresh during a sent history
+  read and while history waits behind a same-ID node read. Late history remains
+  visible but stale; explicit Load restores ready state. Exact HTTP/CLI order and
+  repository/index/HEAD preservation are checked without mocks.
+- Verification: history-ordering, browser-history-app, and browser-history passed
+  4 tests (14.796 s); Node passed 56 tests; git diff --check passed. Initial checks
+  used the ready-state provenance label; corrected to the specified retained-result
+  label for stale content before the passing run.
+- Next: historical-text overlap and history failure coverage remain for integrated
+  acceptance. Design and plan remain unchanged; existing production transitions
+  satisfy these history-list checks. No dependencies, CLI, or Clojure changes.
