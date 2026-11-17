@@ -639,3 +639,9 @@
   "started" and the display of a part whose read waits).
   - Task-014 requires announced loading status (VIEW-R12), so the no-block rule
     must not leave a waiting part blank.
+- 2026-11-17 eleventh inconsistency review added 1 new design step (`stale`
+  frame vs "latest read" after a removed read 4 failure display).
+  - The link-evidence "Retained basis" texts without a kept-basis condition are
+    not a conflict: link-evidence "Refresh" links to the kept-basis texts.
+    Acceptance item 7 lacks "for the latest change"; the open "started" step
+    already covers aligning item 7.

@@ -349,3 +349,18 @@
   with no earlier result and with a kept result. Keep the read 4 dependency: read 4
   cannot start before read 1 returns. Align acceptance item 7.
   `representation-selection.md` is at 987 ramora words: trim an equal amount.
+- [ ] Align the `stale` frame with a kept basis after a failed read 4.
+  "Styling hooks" (`priority-hooks-and-skill.md`) says: "The value is the frame of
+  the latest read of that block", and `stale` means "the read succeeded, but its
+  result is marked stale". "Read-state label" (`representation-selection.md`)
+  says that an earlier read 4 failure display is removed when read 4 does not run,
+  and "A basis kept beside it stays as above", that is, with the frame `stale`.
+  Example: a good evidence load (basis B), a Refresh where read 4 fails (frame
+  `failed`, B stale beside the failure), then a Refresh after the source pin is
+  removed (read 4 does not run). The latest read of the block is the failed read
+  4, so "Styling hooks" gives `failed`. "Read-state label" gives `stale`, and no
+  read succeeded since B. Change one rule so that both give the same frame, for
+  example by stating the frame from the content that the block shows (a kept good
+  result with no failure display gives `stale`). Add the case to acceptance item 7
+  only if a test must assert it. `representation-selection.md` is at 987 ramora
+  words: put any added text in `priority-hooks-and-skill.md` (405 `wc -w`).
