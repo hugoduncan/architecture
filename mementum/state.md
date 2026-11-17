@@ -37,7 +37,7 @@ assets, Working/HEAD selection, facets, summary/neighborhood views, findings,
 literal detail, retained history, link evidence, and manual refresh through six
 fixed public CLI reads. Separate observations retain their own provenance; evidence
 agreement is not approval. Task 015 has completed basic accessibility checks and records its eight choices
-in VIEW-D13–VIEW-D20; final handoff validation remains. VIEW-D4–D10 and VIEW-D12 record stack, transport,
+in VIEW-D13–VIEW-D20; task handoff validation is complete. VIEW-D4–D10 and VIEW-D12 record stack, transport,
 lifecycle, CLI, presentation, rendering, HTTP safety, and Chromium choices; Addresses
 links remain unassessed. VIEW-R11 requires basic accessibility only; spoken
 screen-reader checks are not required. Offline operation is verified as: no external

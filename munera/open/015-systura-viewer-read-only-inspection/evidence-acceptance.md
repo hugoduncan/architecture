@@ -263,3 +263,38 @@ real Chromium, HTTP, CLI, and temporary repositories, with preservation checks.
 No missing acceptance-10 case was found in this reconciliation; no production
 change or additional test was needed. Slice 8 is complete. Acceptance 12 still
 needs Systura decision reconciliation and final record/link validation.
+
+## Final handoff validation — 2026-11-17
+
+Acceptance 1–12 is complete at the prototype evidence level specified by the
+design. The dated sections above describe earlier coverage limits at each run;
+the later accessibility reconciliation and this handoff close their open items.
+The full regression remains the recorded 412 Python / 69 Node run, not a claim
+that full Python discovery was repeated for this documentation-only slice.
+
+Final checks:
+
+- `python3 scripts/systura_review.py validate --state working`: exit 0;
+  140 nodes, 362 edges, 94 incomplete links. These links are unassessed, not approved.
+- `python3 scripts/systura_relationships.py check`: exit 0; derived index matches.
+- Relative file-link check across the task, viewer model, README, architecture,
+  working state, and Munera plan: 80 documents, 298 links, no missing file targets.
+  This checks file existence, not Markdown fragment anchors or external URLs.
+- `python3 -m unittest tests.test_systura_catalog tests.test_systura_viewer_launcher`:
+  32 tests pass (6.824 s), no skips; real repositories and processes, no mocks.
+- `node --test viewer/tests/*.test.mjs`: 69 tests pass, no skips.
+- `git diff --check`: passes.
+
+VIEW-D13–VIEW-D20 record all eight project choices; VIEW-D16 depends on unchanged
+VIEW-D8. No reviewed pins or approval claims were added. Usage and derived status
+text now match the completed implementation. The task stays open for review.
+
+Deferred work remains exactly the design's exclusions: review judgments and writes,
+write-token lifetime/delivery and public-interface publication binding, general
+spatial layout, computed paths/diffs, Markdown rendering, imports, watching,
+preferences, performance targets, and CLI changes. Other browsers, spoken
+screen-reader checks, and browser-wide network silence remain outside scope.
+Unavailable occurrence content retains renderer-only evidence; browser non-JSON
+failure checks do not replace pure malformed-envelope tests. Preservation compares
+worktree bytes, index bytes/entries, and HEAD, not all Git metadata. No full viewer
+conformance, production readiness, or acceptance of CLI tasks 012/013 is claimed.

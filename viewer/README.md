@@ -154,8 +154,7 @@ admission, and process cleanup. Targeted mutations detected ignored Refresh,
 omitted freshness reads, and obsolete-response handling faults.
 
 Keyboard, accessibility-tree, and 320-pixel layout checks cover the added regions.
-Native-select keyboard activation and final accessibility reconciliation remain
-open. Unavailable occurrence content has renderer-only evidence because successful
+Native-select keyboard activation and basic accessibility reconciliation pass. Unavailable occurrence content has renderer-only evidence because successful
 CLI occurrences supply exact text. Browser incompatible-output checks cover
 non-JSON output; malformed-envelope variants have pure contract evidence.
 
@@ -167,6 +166,6 @@ Port-80 rules have parsed-header coverage only, not a live port-80 check.
 
 See the [task-015 checklist](../munera/open/015-systura-viewer-read-only-inspection/steps.md)
 and [acceptance evidence](../munera/open/015-systura-viewer-read-only-inspection/evidence-acceptance.md)
-for coverage and limits. Systura decision reconciliation and the remaining project
-documentation handoff are open. No full viewer conformance, production readiness,
+for coverage and limits. VIEW-D13–VIEW-D20 record the eight implemented choices;
+record, index, and documentation-link validation is complete. No full viewer conformance, production readiness,
 or acceptance of CLI tasks 012/013 is claimed.

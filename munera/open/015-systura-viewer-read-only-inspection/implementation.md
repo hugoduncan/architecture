@@ -3433,3 +3433,18 @@
   accessibility is already complete; model status and working-state text now say so.
   Design is unchanged. This model-only slice used real tooling without mocks and
   does not rerun or enlarge the earlier full regression evidence.
+
+## Slice 9 — final handoff validation (2026-11-17)
+
+- Validated the real working catalog and derived relationship index: 140 nodes,
+  362 edges, 94 incomplete links; index matches. Unassessed links are not approval.
+  Checked 298 relative file links in 80 scoped documents; no missing targets.
+- Removed stale accessibility/handoff status from README, model status, working
+  state, and task plan. Munera orchestration now says ready for implementation
+  review. Design and deferred scope are unchanged; all checklist items are done.
+- Verification: catalog/launcher passed 32 tests (6.824 s); Node passed 69 tests,
+  no skips; diff check passed. Full Python regression remains the previously
+  recorded 412-test run. No mocks, code, dependencies, or Clojure changes.
+- Next reviewer: use the final evidence map and VIEW-D13–VIEW-D20 mapping. The
+  task remains open for review; no further implementation slice is identified.
+  File-link validation does not check fragment anchors or external URLs.

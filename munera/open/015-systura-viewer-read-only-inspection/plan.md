@@ -139,15 +139,15 @@ and acceptance coverage, including manual or OS-isolated evidence.
 
 No unresolved design ambiguity blocks execution. Full viewer conformance, write
 binding, whole-model spatial layout, and browser-wide network silence remain outside
-this task. The viewer README now describes task-015 operations and the recorded evidence,
-including the open accessibility check. Architecture, viewer-model status, integration-boundary text, and the working-state
-snapshot now describe the implemented read-only features and remaining evidence
-gaps. Systura decision reconciliation and final handoff validation remain open.
+this task. The viewer README, architecture, viewer-model status, integration boundary, and
+working-state snapshot describe the implemented read-only features. Basic
+accessibility and the eight-choice Systura handoff are complete. Remaining product
+work is deferred as listed in design.md, not an implementation blocker.
 
 ## Decision handoff result
 
 The eight implemented project choices are now VIEW-D13–VIEW-D20, revision 1.
 VIEW-D16 depends on VIEW-D8 without changing it. All reviewable links remain
 unassessed and unpinned. The project-decisions mapping gives canonical paths.
-Relationship build/apply, check, and CLI validation pass. Final documentation-link
-and task-evidence reconciliation remains the next handoff item. Design is unchanged.
+Relationship build/apply, check, and CLI validation pass. Final record, index, documentation-link, and task-evidence reconciliation is complete.
+Design is unchanged. See evidence-acceptance.md for final checks and evidence limits.

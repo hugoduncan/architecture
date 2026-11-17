@@ -2,7 +2,7 @@
 
 Execute in order under [plan.md](plan.md). Acceptance numbers refer to
 [design/acceptance.md](design/acceptance.md). Each slice ends with focused tests,
-dated evidence in implementation.md, and a commit. Slices 1–4 are complete. Later slices retain the open checks below.
+dated evidence in implementation.md, and a commit. All nine implementation slices are complete. Evidence limits remain explicit below.
 
 ## Slice 1 — Fixtures and contract evidence
 
@@ -201,8 +201,8 @@ dated evidence in implementation.md, and a commit. Slices 1–4 are complete. La
 ## Slice 9 — Handoff
 
 - [x] Update task-014 browser observation assertions for the regional UI (empty: initial graph hold; changes: node provenance; keyboard status assertions are reconciled in slice 8).
-- [x] Run both complete regression suites; record versions, results, acceptance-1–12 coverage, and remaining evidence gaps. See evidence-acceptance.md: 412 Python tests and 69 Node tests pass; accessibility and handoff remain open.
+- [x] Run both complete regression suites; record versions, results, acceptance-1–12 coverage, and remaining evidence gaps. See evidence-acceptance.md: 412 Python tests and 69 Node tests pass; later focused runs complete accessibility and handoff.
 - [x] Reconcile all eight project decisions with implementation and Systura indexes; record new/existing IDs and paths, including a new decision dependent on VIEW-D8, without inventing reviewed pins.
 - [x] Update viewer/README.md with operations, startup options, limits, prototype status, and actual verification evidence.
 - [x] Update ramora/systura-viewer.md, viewer-model INDEX status, integration-boundary read/remaining-work sections, and the concise mementum/state.md snapshot.
-- [ ] Validate Systura records, indexes, and documentation links; record deferred work and final evidence in task artifacts, then commit slice 9 without claiming full conformance.
+- [x] Validate Systura records, indexes, and documentation links; record deferred work and final evidence in task artifacts, then commit slice 9 without claiming full conformance.
