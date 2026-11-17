@@ -1022,3 +1022,10 @@
     mirrors task decision 9 (same-ID selection).
   - Not filed: a different-ID selection removes history and drops its queued
     reads (the "loads or removes" generation rule covers it); Back is never same-ID.
+
+- 2026-11-17 sixteenth inconsistency review: no inconsistency review feedback.
+  - Checked the fifteenth-round edits (same-ID section, change-table row, task
+    decision 9, item 8 list-click case) against the generation and failure
+    retention rules, task decision 6, link-evidence "Opening and identity", and the
+    exploration index: consistent. The open evidence-lifecycle gaps are the two
+    sixteenth ambiguity steps.
