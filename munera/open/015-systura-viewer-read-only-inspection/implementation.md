@@ -960,3 +960,29 @@
     decisions 2, 5, 6, and 8, link-evidence "Opening and identity", findings
     source/target controls, and the design.md ownership anchor: consistent. The
     same-ID selection gap is the open ambiguity step.
+
+## Guidance for the fifteenth-round design step
+
+- Principles: the earlier guidance still applies (no scope, CLI, or read changes;
+  one source observation for each value; no verdict; no new frame, hook, or state
+  value). Do not reopen the 39 resolved steps. Task decision 8 is user-confirmed;
+  the same-ID case only applies its queue, drop, and generation rules. State the
+  rule once and refer to it.
+- Task-014 facts (`viewer/app.mjs`): `select(id)` pushes the earlier ID onto Back
+  history only when it differs, then always calls `loadSelection(id)` (node read
+  again). Back calls `loadSelection` directly and never pushes. Task-014 Back rule:
+  `munera/closed/014-systura-viewer-skeleton/design/exploration-and-observations.md`.
+- Consequences to check for each option:
+  - Generations: "a change starts a new generation for each region that it loads
+    or removes" (read-boundary "Refresh regions"). If a same-ID select keeps the
+    history regions, it starts no history generation, so a queued history read for
+    that ID stays queued. If it removes them, that read is dropped.
+  - Analogy: Refresh reads detail again and marks history stale (change table).
+    If same-ID select keeps history, state whether it is marked stale too.
+  - Failure retention already keeps the detail result stale for the same ID.
+- Where: the change-table row in `design/read-boundary.md` (998 ramora words: trim
+  an equal amount) or "Retained history" in
+  `design/exploration-and-findings/relationships-and-detail.md` (300). Record the
+  choice in `task-decisions.md` (decision 6 boundary: task-014 behavior changes are
+  explicit). Item 8 is in `design/acceptance/failures-safety-and-handoff.md` (391).
+- Ramora measure: `tr -s '[:space:]' '\n' < f | grep -c '[[:alnum:]]'`.
