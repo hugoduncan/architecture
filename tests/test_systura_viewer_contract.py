@@ -188,9 +188,16 @@ class RetainedContractTests(RepoFixture):
                                  {c for o in transported["occurrences"] for c in o["commits"]})
                 self.assertTrue(all(o["revision"] == str(self.number)
                                     for o in transported["occurrences"]))
-                if operation == "resolve":
-                    self.assertTrue(all("literal basis." in o["content"]
-                                        for o in transported["occurrences"]))
+                self.assertEqual(sorted([[self.commits[1]], sorted(self.commits[2:])]),
+                                 sorted(o["commits"] for o in transported["occurrences"]))
+                if operation == "history":
+                    self.assertEqual([self.commits[0]], transported["pre_numbering_commits"])
+                else:
+                    for occurrence in transported["occurrences"]:
+                        text = ("First literal basis." if self.commits[1] in occurrence["commits"]
+                                else "Second literal basis.")
+                        self.assertEqual(f"# A A\n\nRevision: {self.number}\n\n{text}\n",
+                                         occurrence["content"])
         self.assertEqual(before, tree_state(self.repo.root))
 
     def test_retained_required_fields_and_mismatches_fail(self):
@@ -269,8 +276,10 @@ class FindingsContractTests(RepoFixture):
                         self.assertEqual((7, 5, 4, 1), tuple(result[k] for k in
                                          ("node_count", "edge_count", "reviewable_count", "incomplete_count")))
                     elif ident is None:
-                        self.assertEqual({"fresh", "stale", "pending", "unassessed"},
-                                         {e["status"] for e in result["dependencies"] + result["addresses"]})
+                        self.assertEqual({("B", "A"): "stale", ("C", "B"): "fresh",
+                                          ("U", "A"): "unassessed", ("S", "P"): "pending"},
+                                         {(e["source"], e["target"]): e["status"]
+                                          for e in result["dependencies"] + result["addresses"]})
                     else:
                         self.assertEqual(["B"], [e["source"] for e in result["dependencies"]])
         self.assertEqual(before, tree_state(self.repo.root))

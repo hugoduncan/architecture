@@ -269,7 +269,7 @@ dated evidence in implementation.md, and a commit. All nine implementation slice
 
 ## Test review follow-ups — 2026-11-17
 
-- [ ] Remove standalone tests of task-015 fixture helpers from viewer acceptance
+- [x] Remove standalone tests of task-015 fixture helpers from viewer acceptance
   coverage. `tests/test_systura_viewer_fixtures.py` tests
   `exploration_model`, `stage_freshness_changes`, and
   `commit_retained_occurrences` by calling the unchanged CLI directly. None of
