@@ -166,6 +166,45 @@ try {
       && part.querySelector('article').textContent === meaning,
       kind + ' normal rerender restores defaults');
   }
+  const selectedBasis = basisSelection(resolved, resolved, resolved.occurrences[1].commits);
+  const renderBasisOverride = override => renderBasis(part, resolved, selectedBasis,
+    commits => { revision = commits; }, [override]);
+  renderBasisOverride({});
+  const basisMeaning = part.querySelector('article').textContent;
+  const basisSibling = part.querySelectorAll('article')[1].outerHTML;
+  const basisPane = part.querySelector('[data-role="retained-basis"]').outerHTML;
+  for (const intent of ['list-item', 'detail']) {
+    renderBasisOverride({intent});
+    assert(part.querySelector('article').dataset.intent === intent
+      && part.querySelector('article').textContent === basisMeaning,
+      'basis supported intent preserves meaning');
+  }
+  renderBasisOverride({stale: true});
+  assert(part.querySelector('article').dataset.priority === 'medium'
+    && part.querySelector('article').textContent === basisMeaning,
+    'basis priority preserves meaning');
+  renderBasisOverride({intent: 'review'});
+  const basisFallback = part.querySelector('article');
+  assert(basisFallback.dataset.fallback === 'true'
+    && basisFallback.dataset.intent === 'list-item'
+    && basisFallback.textContent ===
+      'Unsupported representation: review for occurrence; list item shown.' + basisMeaning,
+    'basis fallback preserves complete occurrence');
+  basisFallback.querySelector('button').click();
+  assert(JSON.stringify(revision) === JSON.stringify(resolved.occurrences[0].commits),
+    'basis fallback choice keeps complete commit identity');
+  assert(part.querySelectorAll('article')[1].outerHTML === basisSibling
+    && part.querySelector('[data-role="retained-basis"]').outerHTML === basisPane
+    && observation.innerHTML === observationMarkup,
+    'basis override leaves sibling, chosen text, and provenance unchanged');
+  assert(!part.querySelector('[data-state]') && !part.textContent.includes('Read state:'),
+    'basis occurrences do not invent observation labels');
+  renderBasisOverride({});
+  assert(!part.querySelector('[data-fallback]')
+    && part.querySelector('article').dataset.intent === 'list-item'
+    && part.querySelector('article').dataset.priority === 'low'
+    && part.querySelector('article').textContent === basisMeaning,
+    'basis normal rerender restores defaults');
   // Direct renderer input, not a substituted CLI response: the current CLI
   // returns exact_available=true for every successful retained occurrence.
   const unavailable = {

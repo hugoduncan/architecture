@@ -2501,3 +2501,20 @@
   acceptance checks stay open. Design and plan remain unchanged; existing production
   behavior meets these checks. No dependencies, components, CLI behavior, or Clojure
   changes were needed.
+
+
+## Slice 7 — basis occurrence semantic overrides (2026-11-17)
+
+- Added real retained CLI/Chromium checks for basis occurrence intents, priority,
+  fallback, complete commit-list choice, sibling/chosen-text isolation, and normal
+  rerender. The first test exposed semantic fields leaking into literal metadata.
+- renderBasis now accepts an optional fifth argument: per-occurrence semantic
+  inputs, separate from CLI occurrences. Existing callers keep default presentation;
+  semantic overrides cannot add fields to the displayed CLI metadata.
+- Verification: browser-history, browser-history-app, and browser-evidence-app
+  passed 3 tests (20.234 s); Node passed 69 tests; git diff --check passed.
+  Repository/index/HEAD preservation is checked without mocks. No dependencies,
+  components, CLI behavior, or Clojure changes were needed.
+- Next: finding semantic overrides and remaining integrated acceptance remain open.
+  Design and plan remain unchanged: separate presentation inputs implement their
+  existing requirement, not a new product decision.
