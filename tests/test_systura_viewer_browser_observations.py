@@ -333,6 +333,53 @@ try {
       source: item.source, kind: item.kind, target: item.target}, location: 'freshness'}),
       'freshness control excludes status and pin from identity');
   }
+  // Presentation overrides remain separate from the literal CLI finding fields.
+  for (const [render, input] of [[renderStructuralFindings, findings],
+      [renderFreshnessFindings, freshness]]) {
+    render(part, input, id => opened.push(id), {inspect});
+    const baselineRows = [...part.querySelectorAll('[data-role="finding"]')];
+    const literalFields = baselineRows.map(row => row.querySelector('dl').textContent);
+    const siblings = baselineRows.slice(1).map(row => row.outerHTML);
+    const original = JSON.stringify(input);
+    for (const intent of ['list-item', 'detail', 'unsupported']) {
+      for (const priority of ['high', 'medium', 'low']) {
+        render(part, input, id => opened.push(id), {inspect,
+          semantics: [{intent, severity: null, status: null,
+            failed: priority === 'high', stale: priority === 'medium'}]});
+        const rows = [...part.querySelectorAll('[data-role="finding"]')];
+        const first = rows[0];
+        assert(first.dataset.intent === (intent === 'unsupported' ? 'list-item' : intent)
+          && first.dataset.priority === priority && !first.hasAttribute('data-state'),
+          'finding intent and independent priority');
+        assert(first.hasAttribute('data-fallback') === (intent === 'unsupported'),
+          'finding local fallback hook');
+        if (intent === 'unsupported') assert(first.textContent.includes(
+          'Unsupported representation: unsupported for finding; list item shown.'),
+          'finding visible fallback');
+        assert(JSON.stringify(rows.map(row => row.querySelector('dl').textContent))
+          === JSON.stringify(literalFields), 'overrides cannot alter literal CLI fields');
+        assert(JSON.stringify(rows.slice(1).map(row => row.outerHTML))
+          === JSON.stringify(siblings), 'finding override stays local');
+        first.querySelector('button').click();
+        assert(opened.at(-1) === input.items[0].item.source, 'override preserves source navigation');
+        first.querySelectorAll('button')[1].click();
+        assert(opened.at(-1) === input.items[0].item.target, 'override preserves target navigation');
+        const control = first.querySelector('[data-inspect-location]');
+        if (control) {
+          control.click();
+          const item = input.items[0].item;
+          assert(JSON.stringify(inspected.at(-1)) === JSON.stringify({key: {
+            source: item.source, kind: item.kind, target: item.target}, location: 'freshness'}),
+            'override preserves evidence identity');
+        }
+      }
+    }
+    render(part, input, () => {}, {inspect});
+    assert(!part.querySelector('[data-fallback]')
+      && part.querySelector('[data-role="finding"]').dataset.intent === 'list-item',
+      'normal finding render restores defaults');
+    assert(JSON.stringify(input) === original, 'finding inputs unchanged');
+  }
   renderFreshnessFindings(part, freshnessFindings(status, 'stale'), () => {}, {inspect});
   assert(!part.querySelector('[data-edge-key]'), 'filtered-out entries have no focus target');
   // Explicit display inputs cover kind eligibility without replacing read responses.

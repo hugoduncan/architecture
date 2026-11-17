@@ -269,7 +269,7 @@ function findingControls(container, input, category, change) {
 
 // Structural content is supplied only by validate; failures keep their separate
 // observation and do not turn error diagnostics into structural findings.
-export function renderStructuralFindings(container, input, select, {failed = false, changeCategory} = {}) {
+export function renderStructuralFindings(container, input, select, {failed = false, changeCategory, semantics = []} = {}) {
   const document = container.ownerDocument;
   container.replaceChildren();
   if (failed) container.append(element(document, 'p', 'Structural findings unavailable'));
@@ -283,9 +283,9 @@ export function renderStructuralFindings(container, input, select, {failed = fal
     'validate reported no structural diagnostics. This is not approval or satisfaction.'));
   if (input.status === 'no-match') container.append(element(document, 'p',
     'No items match this filter'));
-  for (const {item} of input.items) {
+  for (const [index, {item}] of input.items.entries()) {
     const row = element(document, 'article');
-    semanticEntity(row, 'finding', regionIntents.findings, item);
+    semanticEntity(row, 'finding', regionIntents.findings, {...item, ...semantics[index]});
     row.append(fields(document, item));
     for (const endpoint of ['source', 'target']) {
       if (item[endpoint]) row.append(button(document,
@@ -296,7 +296,7 @@ export function renderStructuralFindings(container, input, select, {failed = fal
 }
 
 // Status content remains independent of validate and of proposition filters.
-export function renderFreshnessFindings(container, input, select, {failed = false, changeCategory, inspect} = {}) {
+export function renderFreshnessFindings(container, input, select, {failed = false, changeCategory, inspect, semantics = []} = {}) {
   const document = container.ownerDocument;
   container.replaceChildren();
   if (failed) container.append(element(document, 'p', 'Freshness unavailable'));
@@ -310,9 +310,9 @@ export function renderFreshnessFindings(container, input, select, {failed = fals
     'status reported no relationship freshness entries.'));
   if (input.status === 'no-match') container.append(element(document, 'p',
     'No items match this filter'));
-  for (const {item} of input.items) {
+  for (const [index, {item}] of input.items.entries()) {
     const row = element(document, 'article');
-    semanticEntity(row, 'finding', regionIntents.findings, item);
+    semanticEntity(row, 'finding', regionIntents.findings, {...item, ...semantics[index]});
     row.append(fields(document, item));
     for (const endpoint of ['source', 'target']) {
       row.append(button(document, `Open ${endpoint} ${item[endpoint]}`, item[endpoint], select));

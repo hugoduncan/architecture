@@ -2518,3 +2518,21 @@
 - Next: finding semantic overrides and remaining integrated acceptance remain open.
   Design and plan remain unchanged: separate presentation inputs implement their
   existing requirement, not a new product decision.
+
+
+## Slice 7 — finding semantic overrides (2026-11-17)
+
+- Structural and freshness renderers now accept optional per-item `semantics` in
+  their options. Overrides affect presentation only; literal CLI fields and control
+  identities stay separate. Existing callers keep their defaults.
+- Real CLI/Chromium checks cover supported intents, independent priority, local
+  fallback, sibling isolation, unchanged fields/navigation/Inspect, and normal
+  rerender. Repository/index/HEAD preservation remains checked without mocks.
+- Verification: observations, evidence-attribution, browser-app, and
+  findings-freshness each passed 1 test; Node passed 69 tests; diff check passed.
+  Corrected an initial test that passed priority tokens instead of priority signals.
+  One mistyped discovery pattern ran zero tests; the correct module passed.
+- Next: remaining integrated acceptance and evidence-fact semantic overrides remain
+  open. Design and plan remain unchanged; these separate inputs implement their
+  existing presentation contract. No dependencies, components, CLI behavior, or
+  Clojure changes were needed.
