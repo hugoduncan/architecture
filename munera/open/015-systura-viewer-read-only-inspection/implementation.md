@@ -2214,3 +2214,19 @@
 - Next: ambiguous status and overlapping Inspect coverage remain open. Existing
   production behavior meets this failure case. Design and plan remain unchanged;
   no component, CLI behavior, or Clojure code changed.
+
+## Slice 7 — same-key failed status with retained basis (2026-11-17)
+
+- Added real app/Chromium coverage for repeated same-key Inspect after a working
+  pin becomes unavailable. Earlier status cannot establish agreement; basis text
+  stays stale, HEAD reads continue, resolve is skipped, and explicit retry recovers.
+- Fixed app basis messaging: a skipped read with retained content now says why it
+  was not read again, rather than claiming the basis is unavailable. Existing
+  regional provenance remains separate. No dependencies or Clojure changes.
+- Verification: evidence-app, evidence-attribution, and observations passed 3 tests
+  (11.983 s); Node passed 69 tests; diff check passed. Exact reads and repository,
+  index, and HEAD preservation are checked without mocks. Initial assertions were
+  corrected for the retained provenance label and its separate metadata pre block.
+- Next: overlapping Inspect, no-pin retained basis, and ambiguous-status evidence
+  remain open. Design and plan remain unchanged; this fixes the specified retained
+  basis text, not the product contract or architecture.

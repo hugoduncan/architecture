@@ -78,7 +78,11 @@ function showEvidence() {
   renderEvidenceEndpoint(parts.source.content, input.source, 'source', input.sourceNote);
   renderEvidenceEndpoint(parts.target.content, input.target, 'target');
   const basis = region('evidence-basis');
-  byId('evidence-basis-message').textContent = basis.failure ? 'Basis unavailable'
+  byId('evidence-basis-message').textContent = basis.good && basis.phase === 'idle' && !basis.failure && basis.stale
+    ? agreement.entry?.pin === null
+      ? 'Basis not read again: the status entry has no pin.'
+      : 'Basis not read again: no single status entry for this edge.'
+    : basis.failure ? 'Basis unavailable'
     : status && !agreement.entry ? 'Basis unavailable: no single status entry for this edge.'
       : agreement.entry?.pin === null ? 'No pin. There is no retained basis to compare.'
         : !status && basis.phase === 'idle' ? 'Basis unavailable: no single status entry for this edge.' : '';
