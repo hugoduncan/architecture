@@ -123,7 +123,7 @@
   pin. Decision 1 says that each evidence view uses four reads. Write "up to four
   reads" and state the condition for the basis read, so that the Systura handoff
   record matches the design.
-- [ ] Define how the viewer shows a structural error.
+- [x] Define how the viewer shows a structural error.
   The structural stream lists diagnostics with a count for each `severity`, and
   priority maps structural `error` to `high`. Acceptance item 4 needs "a structural
   error" as one finding case. But a successful `validate` read contains only
@@ -137,7 +137,7 @@
   (task-014 rule: error envelopes stay errors). State the expected display of the
   other regions in that case. Write acceptance item 4 to match. Do not add reads or
   change the CLI.
-- [ ] Align the evidence region statement with the edge facts.
+- [x] Align the evidence region statement with the edge facts.
   In `link-evidence.md`, the region states: "Committed definitions, revisions, and
   lifecycles are shown. Pending flags come from the working-tree status read." But
   the edge facts show "the status entry fields, as text". These include the working

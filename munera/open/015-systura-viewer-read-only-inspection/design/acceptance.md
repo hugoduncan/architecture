@@ -23,17 +23,21 @@ observation, not an unchanged old display.
 3. **Relationships.** Distinguish hidden-by-filter, not-in-loaded-graph, missing
    reviewable pin, and non-reviewable kind. Refines reads as child-to-parent. A
    dependency cycle can be explored, and no automatic traversal occurs.
-4. **Findings.** One fixture repository shows these as distinct cases: a
-   structural error, unassessed, stale, fresh, a pending endpoint, and unavailable
-   history. The cases can use different states (commits or working-tree changes) of
-   the fixture. One successful `status --all` read shows unassessed, stale, fresh,
-   and pending-endpoint entries. Unavailable history makes the whole `status --all`
-   read fail, so it uses its own state. That state shows the freshness stream as
-   unavailable, with the attributed edge, not partial freshness. Each category count
-   goes to its items and shows hidden counts. CLI totals are not controls. Facet
-   filters and search do not change the findings lists. For A ← B ← C, a change to
-   A flags only B. Refines has no freshness. Successful validation shows no
-   approval text.
+4. **Findings.** One fixture repository shows these distinct cases, possibly in
+   different states (commits or working-tree changes): a structural error,
+   unassessed, stale, fresh, a pending endpoint, and unavailable history. One
+   successful `status --all` read shows unassessed, stale, fresh, and
+   pending-endpoint entries. Unavailable history and the structural error fail whole
+   reads and use their own states. With unavailable history, “Freshness
+   unavailable” shows the attributed edge and no partial counts. With an
+   uncommitted malformed pin (`ID@x`), in both selected states, the structural
+   region shows “Structural findings unavailable” with the `invalid-catalog` error,
+   its `error` diagnostic, and no counts. Other reading regions, history and
+   evidence included, show their failed reads, not empty data. Each category
+   count goes to its items and shows hidden counts. CLI totals are not controls.
+   Facet filters and search leave the findings lists unchanged. For A ← B ← C, a
+   change to A flags only B. Refines has no freshness. Successful validation shows
+   no approval text.
 5. **Detail freshness and history.** Outgoing reviewable edges show the status from
    `status ID`. A failed status read leaves the node-read relationships visible.
    Retained history lists occurrences and shows a selected revision as literal text.
@@ -45,11 +49,11 @@ observation, not an unchanged old display.
    new target revision committed after read 1 and before read 3 shows “Evidence
    disagrees”, with each value. A commit between the same reads that changes no
    compared value, for example to an unrelated proposition, shows “Evidence reads
-   agree on revisions and pin.” To place the commit, the test uses the task-014
+   agree on revisions and pin.” The test places the commit with the task-014
    entry barrier (`tests/systura_viewer_barriers.py`): `ReadAdapter.cli` is a
    test-owned script that pauses each read before the real CLI. The test
    identifies read 3 by its CLI arguments, commits while read 3 waits, then
-   releases it. No service route or option is added for the test. A
+   releases it. The test adds no service route or option. A
    pending source with a changed pin shows the pin row as disagreeing. A failed
    evidence status read shows “Evidence incomplete” and starts no basis read. An
    adverse note in source text stays visible beside a fresh edge. No confirmation
@@ -58,13 +62,14 @@ observation, not an unchanged old display.
    proposition shows the same ID, revision, lifecycle, and pending state in its
    overview, list-item, and detail representations in each selected state. A
    committed, non-pending proposition shows the same values in its review
-   representation. In the review representation, each revision, lifecycle, and
-   pending value shows its read and state. After an uncommitted retirement of an
+   representation, where each revision, lifecycle, and pending value shows its read
+   and state. After an uncommitted retirement of an
    endpoint, the evidence endpoint shows the committed lifecycle from the head
-   read, and the edge facts show the working lifecycle from the status read.
-   With working state selected, a proposition with a pending
-   revision change shows its working revision in the detail region and its committed
-   revision in the evidence region, each with its state. Normal evidence and history
+   read. The edge facts show the working lifecycle from the status read and label
+   each revision as working or committed. With working state selected, a
+   proposition with a pending revision change shows its working revision in the
+   detail region and its committed revision in the evidence region, each with its
+   state. Normal evidence and history
    display shows no fallback. A nested override does not change sibling regions. A
    priority change does not change any meaning field. An unsupported intent shows
    the fallback and a diagnostic.
@@ -85,16 +90,14 @@ observation, not an unchanged old display.
     task 014 passes for the new reads.
 12. **Handoff.** Existing CLI and viewer tests pass. The README documents new reads,
     limits, prototype maturity, and evidence with tested versions. Project decisions
-    are reconciled and recorded in Systura under their handoff rules. These derived
-    descriptions state the task-014 read subset. Update them to match the implemented
-    read boundary and the recorded decisions:
+    are reconciled and recorded in Systura under their handoff rules. Update these
+    derived descriptions of the task-014 read subset to match the implemented read
+    boundary and the recorded decisions:
     - `ramora/systura-viewer.md`;
     - the status text in `systura/systura-viewer/INDEX.md`;
     - the “Implemented read boundary” section of
       `systura/systura-viewer/INDEX/integration-boundary.md`;
-    - the “Remaining decisions and integration work” section of the same file.
-      Remove comparison layout and occurrence selection after their decisions are
+    - the “Remaining decisions and integration work” section of the same file,
+      without comparison layout and occurrence selection once their decisions are
       recorded;
     - `mementum/state.md`.
-
-This task does not establish full viewer conformance, approval, or production readiness.

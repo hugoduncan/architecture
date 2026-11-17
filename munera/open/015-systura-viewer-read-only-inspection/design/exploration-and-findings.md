@@ -25,20 +25,18 @@ graph. Filters never change source data, T, or model-summary counts.
 
 **Model summary.** Counts by entity, type, lifecycle, and pending state, over the
 whole graph observation. Each entity, type, and lifecycle count is a control that
-applies that facet filter. The pending-state counts are `index`,
-`working`, and “Not pending”: the propositions whose `pending_states` list contains
-that value, or is empty. One proposition can count in both `index` and `working`.
-Pending-state counts are text, not controls. There is no pending filter.
+applies that facet filter. The pending-state counts are `index`, `working`, and
+“Not pending”: the propositions whose `pending_states` list contains that value, or
+is empty. Pending-state counts are text, not controls. There is no pending filter.
 
 **Neighborhood diagram.** A non-interactive SVG inside the detail region, built
 only from the node observation. The selected proposition is in the center column.
 Incoming sources are on the left; outgoing targets are on the right. Sort by kind,
-then ID. Each edge is a separate arrow labeled with its kind and pin. The center
-node is the `overview` representation of the selected proposition, with ID,
-revision, lifecycle, and pending state from the node observation. Each source and
-target is an ID label, not a proposition representation, because node edges supply
-only source, kind, target, pin, and reviewable. Do not borrow fields from the graph
-observation. Two kinds between the same endpoints are two arrows. The layout is
+then ID. Each edge key is a separate arrow labeled with its kind and pin. The center
+node is the `overview` representation of the selected proposition, from the node
+observation. Each source and target is an ID label, not a proposition
+representation, because node edges supply only source, kind, target, pin, and
+reviewable. Do not borrow fields from the graph observation. The layout is
 deterministic, with no layout engine and no cap on edge count. A text alternative
 states the incoming and outgoing counts and refers to the relationship lists for
 navigation. At narrow widths, the diagram can be replaced by a text note; the lists
@@ -53,9 +51,9 @@ For each endpoint in the detail relationship lists, show one list-membership lab
   lifecycle, or search filter hides it;
 - “Not in loaded graph”, when the graph observation does not contain it.
 
-These labels describe the list only. They never say “missing” or “broken”. Only a
-CLI diagnostic can report a structural problem. Keep the task-014 pin labels and
-the Refines child-to-parent explanation. Traversal stays one explicit action per step.
+These labels describe the list only and never say “missing” or “broken”. Only a
+CLI diagnostic can report a structural problem. The task-014 pin labels, Refines
+explanation, and single-step traversal stay.
 
 ## Detail freshness
 
@@ -86,9 +84,13 @@ no structural diagnostics. This is not approval or satisfaction.”
 source and target revisions and committed revisions, lifecycles, pending flags,
 status, and reason. Show this note: “Fresh means the pin matches the committed
 target revision. It is not approval. Statuses are direct; nothing is propagated.”
-If the read fails, for example with `revision-unavailable` or `known-conflict`,
-show “Freshness unavailable” with the CLI error and its attributed edge. Show no
-partial counts.
+
+**Failed stream read.** Show “Structural findings unavailable” or “Freshness
+unavailable” with the CLI error, including any attributed edge, and its
+diagnostics. These diagnostics are not findings. Show no counts or partial list.
+Freshness fails, for example, on `revision-unavailable` or `known-conflict`. A
+structural error fails `validate` and every other read (see
+[catalog errors](read-boundary.md#catalog-errors)).
 
 **Summaries and filters.** The counts and the filters that they apply:
 
@@ -103,9 +105,9 @@ most one category filter is active in each stream. The status filter does not ap
 to the freshness stream diagnostics; they stay listed. The facet filters and search
 of the proposition list do not apply to findings. Each stream list shows visible,
 total, and hidden counts, and a control that restores the full list. Each finding
-has controls that select its source or target. Each freshness
-entry also has “Inspect evidence”. The viewer does not combine the streams into one
-status or verdict.
+has controls that select its source or target. Each freshness entry also has
+“Inspect evidence”. The viewer does not combine the streams into one status or
+verdict.
 
 ## Retained history
 

@@ -27,8 +27,9 @@ Evidence uses fixed states, independent of the state selector:
 
 Read 4 starts after read 1 returns, because PIN comes from the status entry.
 
-The region states: “Committed definitions, revisions, and lifecycles are shown.
-Pending flags come from the working-tree status read.”
+The region states: “Endpoint revisions and lifecycles, the source definition, and
+the current target come from the committed (HEAD) reads. Edge facts and pending
+flags come from the working-tree status read.”
 
 Read 1 must give exactly one entry with the edge key. Otherwise, reads 2 and 3 still
 run, read 4 does not run, the basis is unavailable, and the agreement result is
@@ -74,7 +75,10 @@ and provenance, and offer Refresh. Never select one of the values.
 
 ## Displayed evidence
 
-- **Edge facts:** the status entry fields, as text.
+- **Edge facts:** the status entry fields, as text, from the working-tree status
+  read. They include working-state values (revisions, lifecycles, pending flags)
+  and the committed revisions that this read reports. Each revision is labeled as
+  working or committed.
 - **Review question,** shown as information, not as a prompt:
   - Depends on: “Is the source valid and applicable under this target revision?”
   - Addresses: “Is this decision appropriate for this requirement revision?”

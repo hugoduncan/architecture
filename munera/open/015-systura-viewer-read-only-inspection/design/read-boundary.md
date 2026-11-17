@@ -61,6 +61,31 @@ Expected scopes: `complete` (graph), `validate`, `relationship-freshness` (statu
 `retained`. These values were checked against the CLI on 2026-11-17. Contract tests
 must assert them against real CLI output.
 
+The ID, revision, state, and scope checks apply to successful results only. An error
+envelope has scope `null`. Its state is `error.detail.input_state` when supplied,
+else the requested state, so it can differ from the requested state (see
+[catalog errors](#catalog-errors)). The viewer shows the reported state. This
+difference is not `incompatible-output`.
+
+## Catalog errors
+
+The CLI loads the catalogs of both states for every read. A structural error in
+the working tree, for example an uncommitted malformed pin (`ID@x`), therefore
+fails every read in this boundary: `graph`, `validate`, `status`, `node`, `history`,
+and `resolve`, with every state argument. Each read returns an `invalid-catalog`
+error envelope with exactly one `error` diagnostic. The envelope reports state
+`working`, also for `--state head` and retained reads (checked against the CLI on
+2026-11-17).
+
+The viewer keeps each envelope as an error (task-014 failure rule):
+
+- Each region that issues a read shows its own failed read with the CLI error and
+  its diagnostics. This includes the history and evidence regions, although their
+  states are fixed.
+- A region keeps an earlier good result only with a stale label and the failure.
+- No region shows an empty model, empty lists, or zero counts in place of the error.
+- The viewer does not combine the failures into one status or verdict.
+
 ## Execution and ordering
 
 The service keeps one serialized runner. Viewer reads therefore never contend with

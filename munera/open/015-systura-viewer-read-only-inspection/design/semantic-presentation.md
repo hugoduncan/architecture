@@ -77,8 +77,9 @@ labels, not proposition representations (see
 
 A separate function maps domain status to priority:
 
-- `high`: structural `error`, freshness `stale` or `pending`, failed read, evidence
-  disagreement.
+- `high`: failed read, structural `error`, freshness `stale` or `pending`, evidence
+  disagreement. With the current CLI, a structural `error` diagnostic occurs only in
+  a failed read (see [catalog errors](read-boundary.md#catalog-errors)).
 - `medium`: `unassessed`, structural `incomplete`, stale-labeled data.
 - `low`: `fresh`, non-reviewable relationships, other content.
 

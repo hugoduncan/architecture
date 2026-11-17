@@ -177,3 +177,22 @@
 - Word budget (ramora measure): `exploration-and-findings.md` 999 and
   `link-evidence.md` near 1000. Trim an equal amount for each addition, or split
   the file by the ramora rule.
+
+## Third-round design step resolution
+
+- 2026-11-17 both third-round steps resolved; none was a `SCOPE_QUESTION:`.
+  - Choice made (no scope change): a failed `validate` shows “Structural findings
+    unavailable” with the envelope error and diagnostic; the envelope diagnostic is
+    not a finding and gets no `error` count. Cross-region rule is in
+    read-boundary “Catalog errors”.
+  - CLI fact (checked 2026-11-17): an error envelope has scope `null` and state
+    `error.detail.input_state` if supplied, else the requested state
+    (`error_result`, `scripts/systura_cli.py`). A working-tree catalog error
+    therefore reports `state: working` for `--state head`, `history`, and `resolve`.
+    The task-014 validator (`scripts/systura_viewer_contract.py`, `validate`)
+    accepts only `working` or `null` as failed state. The extended validator must
+    accept the reported state on error envelopes, not raise `incompatible-output`.
+  - Word budget held by trimming restated task-014 rules (pin labels, Refines,
+    traversal) and the removed acceptance closing line (still in `design.md`).
+    Ramora measure: acceptance 998, exploration-and-findings 995, read-boundary 973,
+    link-evidence 981, project-decisions 997.
