@@ -1121,3 +1121,25 @@
   (`viewer/app.mjs`, `viewer/render.mjs`, `viewer/index.html`). Read them first.
 - If a later review reopens the design: read-boundary is at 999 (ramora measure).
   Any addition there needs an equal trim or a split by the ramora rule.
+
+## Plan reviews
+
+- 2026-11-17 first plan ambiguity review: no ambiguity review feedback.
+  - Checked plan.md and steps.md against design.md, the read boundary (read
+    table, region table, change table, refresh rules), link evidence, same-ID
+    selection, task decisions 8–10, acceptance items 1–12, and the task-014 code
+    (`scripts/systura_viewer*.py`, `viewer/app.mjs`, `viewer/reads.mjs`,
+    `tests/systura_viewer_barriers.py`).
+  - Not filed: HTTP route paths and parameter names for the new reads. The design
+    fixes only the CLI arguments; the plan fixes GET, the allowlist, and "ID or
+    all, never both". Implementation picks names. Task-014 `parse_qs` allows at
+    most 2 fields (`max_num_fields=2`); every new read needs 2 or fewer (for
+    example node: id and state; resolve: id and revision).
+  - Not filed: steps.md slice 1 has no commit item, but the header requires a
+    commit for each slice, and slice 2 commits slice-1 evidence "if not already
+    committed". Either order gives the same result.
+  - For the inconsistency turn: plan.md ends with a "Planning review" log written
+    by the planner. Its "30 checked documents" count is not evidence from this
+    review.
+  - Barrier fact: task-014 `cli_barrier` reports only the PID. Slice 1 must add
+    the CLI arguments so that tests can identify read 3 (acceptance item 6).
