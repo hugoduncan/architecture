@@ -106,7 +106,7 @@ app, history, evidence-barrier, and same-ID history run to acceptance 8; it does
 complete failure-code or mutation-detection verification. The updated browser failure
 suite checks retained results and explicit recovery in the five model regions for
 busy/recovery CLI errors, timeout, missing CLI, disconnection, and a removed startup
-conflict file. Initial graph/findings failures now cover the same six dependency failures, with no invented retained results and recovery only on explicit Refresh. Initial detail failures, history/evidence error-code coverage, and incompatible-output reconciliation remain open. Task-014 ordering tests now use explicit state URLs
+conflict file. Initial graph/findings failures now cover the same six dependency failures, with no invented retained results and recovery only on explicit Refresh. Initial detail-node/status failures also cover these six cases, with unchanged graph/findings observations and explicit Refresh recovery. History/evidence error-code coverage and incompatible-output reconciliation remain open. Task-014 ordering tests now use explicit state URLs
 and release held responses before waiting for queued replacement reads.
 A passing feature run does not complete the separate safety and cross-representation checks. Finish with
 `python3 -m unittest discover -s tests -p 'test_systura*.py'` and

@@ -152,8 +152,9 @@ dated evidence in implementation.md, and a commit. Slices 1–4 are complete. La
   mutation-detection checks remain separate open obligations.
 - [x] Update model-region failure tests for regional stale retention and explicit recovery; verify writer-busy, recovery-required, timeout, unavailable CLI, disconnection, and removed startup conflict input through real browser/service reads.
 - [x] Verify initial graph and findings failures for writer-busy, recovery-required, invalid-conflict, unavailable CLI, timeout, and disconnection; check no invented retained content/provenance and explicit Refresh recovery.
+- [x] Verify initial detail-node and detail-status failures for the six dependency failures: no invented retained content/provenance, unchanged model regions, and explicit Refresh recovery.
 - [ ] Verify initial and retained-result failures per region, including catalog-state mismatch, writer-busy, recovery-required, timeout, invalid-conflict, disconnection, and incompatible-output.
-  Model-region retained failures and initial graph/findings failures are covered; initial detail failures, history/evidence error-code coverage, and incompatible-output reconciliation remain open.
+  Model-region retained and initial failures are covered; history/evidence error-code coverage and incompatible-output reconciliation remain open.
 - [ ] Verify hostile historical content, injection rejection, exact large numbers, complete provenance, HTTP policy, and absence of write routes or confirmation controls.
 - [ ] Verify keyboard labels/focus, Close fallback, text states, and narrow layouts for all new controls and panes (acceptance 10).
 - [ ] Verify repository bytes, Git index, and HEAD preservation in ordinary and linked worktrees, allowing only the documented lock.

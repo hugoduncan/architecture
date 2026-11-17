@@ -41,7 +41,13 @@ class BrowserFailureTests(RepoFixture):
             with self.subTest(error_code=error_code):
                 self.check_failed_refresh(error_code, initial=True)
 
-    def check_failed_refresh(self, error_code, initial=False):
+    def test_initial_detail_failures_and_explicit_recovery(self):
+        for error_code in ('writer-busy', 'recovery-required', 'invalid-conflict',
+                           'unavailable-cli', 'timeout', 'disconnected'):
+            with self.subTest(error_code=error_code):
+                self.check_failed_refresh(error_code, initial_detail=True)
+
+    def check_failed_refresh(self, error_code, initial=False, initial_detail=False):
         browser = (os.environ.get('CHROMIUM') or shutil.which('chromium')
                    or '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome')
         if not Path(browser).is_file():
@@ -153,6 +159,42 @@ await new Promise(resolve => {
   await until(() => state('freshness', 'ready'));
   regions.forEach(id => assert(state(id, 'ready'), id + ' explicit recovery'));
   assert(doc.querySelector('#list button'), 'recovery supplies propositions');
+""".replace(b'EXPECTED_ERROR', error_code.encode('ascii')) + page[end:]
+
+        if initial_detail:
+            start = page.index(b"  doc.querySelector('#list button').click();")
+            end = page.index(b"  outcome = 'PASS: browser reads';")
+            page = page[:start] + b"""
+  const modelRegions = ['graph', 'structural', 'freshness'];
+  const modelObservations = modelRegions.map(id => observation(id).textContent);
+  const list = doc.querySelector('#list').textContent;
+  await control('remove');
+  doc.querySelector('#list button').click();
+  await until(() => state('detail-status', 'failed'));
+  const cliFailure = ['writer-busy', 'recovery-required', 'invalid-conflict'].includes('EXPECTED_ERROR');
+  const detailRegions = ['detail-node', 'detail-status'];
+  detailRegions.forEach(id => {
+    const panel = state(id, 'failed');
+    assert(panel, id + ' initial failure');
+    assert(panel.textContent.includes('EXPECTED_ERROR'), id + ' error code');
+    assert(!panel.textContent.includes('Retained result'), id + ' no invented retained result');
+    assert(panel.querySelectorAll('details').length === (cliFailure ? 1 : 0),
+      id + ' only real failure provenance');
+    if (!cliFailure) assert(panel.textContent.includes('Reported state: unavailable (service failure).'),
+      id + ' service failure label');
+  });
+  assert(!doc.querySelector('#detail pre'), 'no invented definition');
+  assert(doc.querySelector('#list').textContent === list, 'model list unchanged');
+  modelRegions.forEach((id, index) => {
+    assert(state(id, 'ready'), id + ' remains ready');
+    assert(observation(id).textContent === modelObservations[index], id + ' observation unchanged');
+  });
+  await control('restore');
+  detailRegions.forEach(id => assert(state(id, 'failed'), id + ' restoration does not retry'));
+  doc.querySelector('#refresh').click();
+  await until(() => state('freshness', 'ready') && state('detail-status', 'ready'));
+  detailRegions.forEach(id => assert(state(id, 'ready'), id + ' explicit recovery'));
+  assert(doc.querySelector('#detail pre'), 'recovery supplies definition');
 """.replace(b'EXPECTED_ERROR', error_code.encode('ascii')) + page[end:]
 
         class TestPageHandler(ViewerHandler):

@@ -2764,3 +2764,17 @@
   incompatible-output reconciliation remain open. Design is unchanged; plan and
   steps record this evidence limit. No production, dependency, component, CLI,
   or Clojure changes were needed.
+
+
+## Slice 8 — initial detail failures (2026-11-17)
+
+- Added real Chromium/service/CLI coverage for first detail-node/status reads under
+  six dependency failures. Both regions show only actual failure provenance and no
+  retained result; graph/findings observations stay unchanged. Dependency restoration
+  alone does not retry; explicit Refresh supplies the definition and ready states.
+- Verification: browser-failures passed 8 tests, including six initial-detail
+  subcases (48.009 s); Node passed 69 tests; git diff --check passed. Repository,
+  index, and HEAD preservation remain checked without mocks.
+- Next: history/evidence error-code coverage and incompatible-output reconciliation
+  remain open. Design is unchanged; plan and checklist record this coverage. No
+  production changes, dependencies, components, CLI, or Clojure changes were needed.
