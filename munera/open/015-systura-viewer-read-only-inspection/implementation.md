@@ -1470,3 +1470,16 @@
 - Next: connect app controls to the driver and regional rendering. This is
   driver-level evidence only, not control-driven UI acceptance. Design and plan
   remain unchanged; steps distinguish this completed test from UI integration.
+
+## Slice 3 — regional display inputs (2026-11-17)
+
+- Added `regionDisplay` beside the regional transitions. It supplies the frame,
+  block presence, waiting/loading text, current request, failure, and retained
+  content separately. A queued read without good content has no block or state;
+  service failures never borrow provenance from retained content.
+- Verification: Node suite passed 36 tests; HTTP module passed 8 tests (7.499 s);
+  `git diff --check` passed. Tests use real regional transitions without mocks.
+- Next: use these inputs in regional DOM rendering and connect app controls to
+  the driver. No visible app behavior changes in this pass. Design and plan stay
+  unchanged; the checklist separates this foundation from pending rendering.
+  No Clojure, dependencies, or CLI changes were needed.

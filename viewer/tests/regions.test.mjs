@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {ReadError} from '../reads.mjs';
 import {emptyRegion, prepareRegion, removeRegion, startRegion, finishRegion,
-  failRegion, staleRegion, skipRegion, regionFrame} from '../regions.mjs';
+  failRegion, staleRegion, skipRegion, regionFrame, regionDisplay} from '../regions.mjs';
 
 const working = {repository: '/repo', head: 'abc', state: 'working',
   scope: 'node', pending: [], diagnostics: [], node: {id: 'R1'}};
@@ -97,4 +97,45 @@ test('skipped basis removes failure, retaining only a good basis for the same ed
     assert.equal(region.failure, null);
     assert.equal(regionFrame(region), initial.good ? 'stale' : null);
   }
+});
+
+test('display has no state block for idle or queued reads without content', () => {
+  for (const region of [emptyRegion(), prepareRegion(emptyRegion(), 'R1', 'head')]) {
+    const display = regionDisplay(region);
+    assert.equal(display.hasBlock, false);
+    assert.equal(display.frame, null);
+    assert.equal(display.request, null);
+    assert.equal(display.content, null);
+    assert.equal(display.message, region.phase === 'waiting' ? 'Waiting for earlier reads.' : '');
+  }
+});
+
+test('display separates requested state from stale content through loading and failure', () => {
+  const ready = loaded();
+  const waiting = prepareRegion(ready, 'R1', 'head');
+  const loading = startRegion(waiting, waiting.generation);
+  const cliError = {...working, scope: null};
+  const failed = failRegion(loading, loading.generation,
+    new ReadError('invalid-catalog', 'Bad pin', cliError), loadedAt);
+  const disconnected = failRegion(loading, loading.generation,
+    new ReadError('disconnected', 'Service unavailable'), loadedAt);
+  for (const [region, frame] of [[waiting, 'stale'], [loading, 'loading'],
+    [failed, 'failed'], [disconnected, 'failed']]) {
+    const display = regionDisplay(region);
+    assert.equal(display.hasBlock, true);
+    assert.equal(display.frame, frame);
+    assert.equal(display.content.result, working);
+    assert.equal(display.content.observation, ready.good.observation);
+    assert.equal(display.content.observation.state, 'working');
+    assert.equal(display.content.stale, true);
+    assert.equal(display.content.label, 'Retained result is stale.');
+    assert.deepEqual(display.request, region === waiting ? null : {state: 'head'});
+  }
+  assert.equal(regionDisplay(failed).failure.observation.state, 'working');
+  assert.equal(regionDisplay(disconnected).failure.observation, null);
+  const display = regionDisplay(ready);
+  assert.equal(display.frame, 'ready');
+  assert.equal(display.content.stale, false);
+  assert.equal(display.content.label, '');
+  assert.equal(display.request, null);
 });

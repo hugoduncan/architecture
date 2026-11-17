@@ -57,3 +57,24 @@ export function regionFrame(region) {
   if (region.good) return region.stale ? 'stale' : 'ready';
   return null;
 }
+
+// Display inputs keep the current request separate from retained content. A
+// service failure has no reported observation; never borrow one from good data.
+export function regionDisplay(region) {
+  const frame = regionFrame(region);
+  const waiting = region.phase === 'waiting';
+  const loading = region.phase === 'loading';
+  return {
+    frame,
+    hasBlock: frame !== null,
+    message: waiting ? 'Waiting for earlier reads.' : loading ? 'Loading…' : '',
+    request: loading || region.failure ? {state: region.requestedState} : null,
+    failure: region.failure,
+    content: region.good ? {
+      result: region.good.result,
+      observation: region.good.observation,
+      stale: region.stale,
+      label: region.stale ? 'Retained result is stale.' : '',
+    } : null,
+  };
+}
