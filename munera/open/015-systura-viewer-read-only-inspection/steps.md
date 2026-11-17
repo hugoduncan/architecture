@@ -143,7 +143,7 @@ dated evidence in implementation.md, and a commit. Slices 1–4 are complete. La
 - [x] Verify startup known-conflict evidence through real app/CLI reads: displayed error, continued HEAD endpoints, incomplete agreement, skipped basis without invented provenance, and repository/conflict-file preservation.
 - [x] Verify full Refresh after working pin removal keeps exact earlier basis with stale retained provenance and the no-pin reason, completes new endpoint reads, and skips resolve through real app/CLI reads.
 - [x] Run the combined evidence suite with read-3 commit barriers, kept-basis no-read states, adverse prose, and semantic overrides; record results in [evidence-acceptance.md](evidence-acceptance.md).
-- [ ] Complete acceptance 6–7 reconciliation: verify the no-write/no-confirmation boundary in slice 8 and overview/cross-representation semantic coverage in slice 3 before declaring slice 7 complete.
+- [x] Complete acceptance 6–7 reconciliation: verify the no-write/no-confirmation boundary in slice 8 and overview/cross-representation semantic coverage in slice 3 before declaring slice 7 complete.
 
 ## Slice 8 — Integrated acceptance
 
@@ -170,7 +170,9 @@ dated evidence in implementation.md, and a commit. Slices 1–4 are complete. La
 - [x] Verify hostile source, current target, and retained basis text through real CLI/HTTP/Chromium evidence reads: inert markup, exact large revisions and pin, agreement, and no external page requests.
 - [x] Verify new-read invalid ID, revision, state, and extra-parameter rejection before process admission; reject write-route attempts and run live HTTP/browser policy regression. Confirmation-control and complete provenance reconciliation remain below.
 - [x] Verify loaded exploration/history/evidence has no judgment, write, or confirmation controls, and every observed API request uses GET on a fixed read route without a write payload.
-- [ ] Verify hostile historical content, injection rejection, exact large numbers, complete provenance, HTTP policy, and absence of write routes or confirmation controls.
+- [x] Verify hostile historical content, injection rejection, exact large numbers, complete provenance, HTTP policy, and absence of write routes or confirmation controls.
+  Complete disclosure checks use eight real read shapes; safety evidence and its
+  limits are mapped in evidence-acceptance.md.
 - [ ] Verify keyboard labels/focus, Close fallback, text states, and narrow layouts for all new controls and panes (acceptance 10).
 - [ ] Verify repository bytes, Git index, and HEAD preservation in ordinary and linked worktrees, allowing only the documented lock.
 - [ ] Run bounded OS-isolated offline exploration through every new read; record packaged-asset/local-read evidence without browser-wide silence claims.

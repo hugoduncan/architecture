@@ -3014,3 +3014,17 @@
   closure. These checks cover the loaded scenario, not every possible UI state.
   Design remains unchanged; plan and steps record this bounded evidence. No new
   dependencies, components, CLI behavior, or Clojure changes were needed.
+
+
+## Slice 8 — complete provenance reconciliation (2026-11-17)
+
+- Added real CLI/HTTP/Chromium disclosure checks for eight read shapes: exact
+  repository, HEAD, scope, pending, load time, diagnostics, and visible state.
+  Full occurrence commit lists remain covered by the history renderer tests.
+- Verification: observations, history, hostile, HTTP-policy, and browser-policy
+  passed 11 tests (16.211 s); Node passed 69 tests; diff check passed. Initial run
+  exposed shadowing by later dynamic imports in the test; removed redundant imports.
+- Safety and acceptance-6–7 reconciliation are complete; evidence-acceptance.md
+  records bounded coverage. Next: basic accessibility, then remaining slice-8 checks.
+  Design is unchanged. No mocks, production changes, dependencies, components,
+  CLI behavior, or Clojure changes were needed.

@@ -129,3 +129,25 @@ Each failed region reports working state; retained provenance remains separate,
 and recovery needs an explicit action. Conditional basis catalog failures and the
 integrated catalog sequence also pass. These checks complete regional failure
 coverage, not the remaining safety, accessibility, or mutation obligations.
+
+## Safety and provenance reconciliation — 2026-11-17
+
+The observations, history, hostile-content, HTTP-policy, and browser-policy modules
+passed together: 11 tests (16.211 seconds), no skips. Node passed 69 tests;
+`git diff --check` passed. Observation disclosures now compare exact repository,
+HEAD, scope, pending, load time, diagnostics, and visible state against eight real
+reads: working/HEAD graph, validate, status-all, status-ID, HEAD node, history,
+and resolve. History checks retain complete ordered commit lists and exact metadata.
+
+Safety evidence is complementary: the hostile-content module checks literal history
+and evidence text, exact large numbers, loaded controls, and GET-only read requests;
+the policy modules check the live HTTP/browser boundary. The prior new-read HTTP
+checks cover rejection before process admission and absent write routes. Failure
+reconciliation separately covers failed and retained provenance without borrowed
+observations. No response is replaced. Repository/index/HEAD preservation is checked
+by the executed fixtures; linked-worktree and offline acceptance remain separate.
+
+Together with slice-3 semantic and cross-representation checks, these results close
+the outstanding acceptance-6–7 reconciliation item and the slice-8 safety item.
+They do not complete accessibility, targeted mutations, full regression, or handoff.
+The unavailable-occurrence and ambiguous-status evidence limits above still apply.

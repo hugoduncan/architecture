@@ -27,7 +27,7 @@ class BrowserObservationTests(RepoFixture):
         outcomes = []
         page = b'''<!doctype html><div id="part"></div><pre id="result">NOT RUN</pre>
 <script type="module">
-import {readGraph, readStatus, readNode} from '/reads.mjs';
+import {readGraph, readStatus, readNode, readValidate, readAllStatus, readHistory, readResolve} from '/reads.mjs';
 import {renderEvidenceFacts, renderEvidenceEndpoint, renderEvidenceAgreement, renderDetailFreshness, renderFreshnessFindings, renderStructuralFindings, renderRegionObservation, renderList, renderDetail, renderMembership} from '/render.mjs';
 import {evidenceDetails, evidenceAgreement, observation, freshnessFindings, structuralFindings, listItems, detail} from '/presentation.mjs';
 import {emptyRegion, prepareRegion, startRegion, finishRegion, failRegion,
@@ -101,6 +101,40 @@ try {
     'unavailable status is separate from endpoint values');
   renderEvidenceAgreement(part, null, {});
   assert(text() === '', 'removed agreement clears all values');
+  }
+  // Check complete disclosures against each real read, not a shared expected mapper.
+  const exactRevision = '1' + '0'.repeat(98) + '7';
+  const reads = [
+    ['graph', 'working', () => readGraph('working')],
+    ['graph', 'head', () => readGraph('head')],
+    ['validate', 'working', () => readValidate('working')],
+    ['status-all', 'head', () => readAllStatus('head')],
+    ['status', 'working', () => readStatus('R2', 'working')],
+    ['node', 'head', () => readNode('R1', 'head')],
+    ['history', 'retained', () => readHistory('R1')],
+    ['resolve', 'retained', () => readResolve('R1', exactRevision)],
+  ];
+  for (const [key, state, read] of reads) {
+    const result = await read();
+    let current = prepareRegion(emptyRegion(), key, state);
+    current = startRegion(current, current.generation);
+    current = finishRegion(current, current.generation, result, key + ' load time');
+    show(current);
+    const disclosure = part.querySelector('details');
+    assert(disclosure && !disclosure.open, key + ' has collapsed provenance');
+    disclosure.open = true;
+    const values = Object.fromEntries([...disclosure.querySelectorAll('dt')]
+      .map(term => [term.textContent, term.nextElementSibling.textContent]));
+    for (const field of ['repository', 'head', 'scope', 'pending']) {
+      const expected = typeof result[field] === 'string'
+        ? result[field] : JSON.stringify(result[field]);
+      assert(values[field] === expected, key + ' complete ' + field);
+    }
+    assert(values.loadedAt === key + ' load time', key + ' own load time');
+    assert(disclosure.querySelector('pre').textContent
+      === JSON.stringify(result.diagnostics, null, 2), key + ' complete diagnostics');
+    assert(text().includes('Read state: ' + result.state)
+      && !disclosure.textContent.includes('Read state:'), key + ' visible state');
   }
   let region = emptyRegion();
   show(region);
@@ -256,7 +290,6 @@ try {
     id => opened.push(id));
   part.querySelector('[data-role="relationship"] button').click();
   assert(opened.at(-1) === 'R2', 'incoming navigation');
-  const {readValidate} = await import('/reads.mjs');
   const validation = await readValidate('working');
   const findings = structuralFindings(validation);
   renderStructuralFindings(part, findings, id => opened.push(id));
@@ -284,7 +317,6 @@ try {
   renderStructuralFindings(part, null, id => opened.push(id), {failed: true});
   assert(text() === 'Structural findings unavailable' && !part.querySelector('article'),
     'initial failure invents no findings or counts');
-  const {readAllStatus} = await import('/reads.mjs');
   const detailStatus = await readStatus('R2', 'working');
   renderDetailFreshness(part, selected, detailStatus, id => opened.push(id));
   assert(text().includes('fresh') && text().includes(detailStatus.dependencies[0].pin),
