@@ -2081,3 +2081,17 @@
   and Close focus lookup. No app evidence behavior is claimed. Design and plan
   remain unchanged; steps separate renderer completion from app integration.
   No new components, CLI behavior, or Clojure code changed.
+
+
+## Slice 7 — attributed evidence detail inputs (2026-11-17)
+
+- Added evidenceDetails inputs with separately attributed working status facts,
+  pending flags, and HEAD endpoint fields. Missing status leaves flags unknown;
+  missing HEAD never substitutes working revisions or lifecycles. Source prose
+  stays literal, and review questions remain informational.
+- Verification: Node suite passed 69 tests; git diff --check passed. Tests call
+  real pure functions without mocks. No dependencies, CLI, or Clojure changes.
+- Next: pass the uniquely matched status entry from evidenceAgreement and wire
+  these inputs into evidence rendering with each region's own observation. App
+  Inspect integration remains open; this pass claims no visible UI change. Design
+  and plan remain unchanged; steps separate inputs from pending rendering.

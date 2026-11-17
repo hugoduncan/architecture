@@ -243,3 +243,23 @@ export function basisSelection(result, previousResult = null, chosenCommits = nu
         ? 'Exact content unavailable for this occurrence.' : '',
     content: selected?.exact_available ? selected.content : null};
 }
+
+// The caller supplies the uniquely matched status entry (or null). Keep working
+// flags separate from HEAD fields; unavailable reads must not borrow those fields.
+export function evidenceDetails(edge, entry, sourceResult, targetResult) {
+  const endpoint = (role, result) => ({id: edge[role],
+    committed: result ? {read: role, state: 'head', revision: result.node.revision,
+      lifecycle: result.node.lifecycle, content: result.content} : null,
+    pending: entry ? {read: 'status', state: 'working', value: entry[`${role}_pending`]} : null,
+    message: entry?.[`${role}_pending`]
+      ? 'Uncommitted changes; committed content shown' : '',
+    unavailable: result ? '' : 'Committed endpoint unavailable.'});
+  return {edge, facts: entry ? {read: 'status', state: 'working', entry} : null,
+    question: edge.kind === 'Depends on'
+      ? 'Is the source valid and applicable under this target revision?'
+      : edge.kind === 'Addresses'
+        ? 'Is this decision appropriate for this requirement revision?' : '',
+    judgmentNote: 'This viewer records no judgment.',
+    sourceNote: 'Authored review notes are part of the definition text. The viewer does not classify them.',
+    source: endpoint('source', sourceResult), target: endpoint('target', targetResult)};
+}
