@@ -138,6 +138,7 @@ dated evidence in implementation.md, and a commit. Slices 1–2 and 4 are comple
 - [x] Verify evidence-fact semantic overrides with real CLI inputs in Chromium: supported intents, separate priority signals, literal status fields and pending flags, local fallback, unchanged HEAD siblings, and restored defaults.
 - [x] Verify stale Depends on and Addresses edges through real app Inspect in both selector states: distinct informational review questions, pinned basis versus advanced current text, agreement, and no viewer judgment.
 - [x] Verify a pending source pin change through real app Inspect in both selector states: pending working status, committed old source pin, basis from the new working pin, and evidence disagreement.
+- [x] Verify startup known-conflict evidence through real app/CLI reads: displayed error, continued HEAD endpoints, incomplete agreement, skipped basis without invented provenance, and repository/conflict-file preservation.
 - [ ] Run acceptance 6–7 with read-3 commit barriers, kept-basis no-read states, adverse prose, and semantic overrides; record results and commit slice 7.
 
 ## Slice 8 — Integrated acceptance

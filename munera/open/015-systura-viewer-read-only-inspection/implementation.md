@@ -2623,3 +2623,18 @@
   stay open. Design and plan remain unchanged; existing production behavior meets
   this pending-pin case. No mocks, dependencies, components, CLI behavior, or
   Clojure changes were needed.
+
+
+## Slice 7 — startup known-conflict evidence (2026-11-17)
+
+- Added real Chromium/service/CLI coverage with startup conflict input. Structural
+  and HEAD endpoint reads succeed while freshness and evidence status display
+  known-conflict. Agreement stays incomplete; basis has no invented read or text.
+  Exact request order proves resolve is skipped. Repository/index/HEAD and the
+  external conflict file remain unchanged. No mocks or production changes.
+- Verification: conflict-app passed 1 test (2.127 s); evidence-agreement passed
+  3 tests (10.615 s); Node passed 69 tests; git diff --check passed. An initial
+  assertion used the successful-read label; corrected to Reported state for failure.
+- Next: combined acceptance-6–7 completion and integrated acceptance remain open.
+  Design and plan remain unchanged; this supplies their required startup-conflict
+  evidence. No dependencies, components, CLI behavior, or Clojure changes.
