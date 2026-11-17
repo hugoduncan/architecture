@@ -38,6 +38,7 @@ class BrowserEvidencePendingAppTests(RepoFixture):
         head = self.repo.git('rev-parse', 'HEAD')
         completed = threading.Event()
         outcomes = []
+        requests = []
         page = Path('viewer/index.html').read_text().replace('</body>', r"""
 <script type="module">
 const assert = (value, message) => { if (!value) throw Error(message); };
@@ -98,6 +99,29 @@ try {
     assert(byId('evidence-agreement').textContent.includes('Evidence reads agree on revisions and pin.'),
       'working lifecycle and revision differences do not change committed agreement');
   }
+  // All six fixed-state regions stay unchanged through model state selection.
+  byId('retained-history').open = true;
+  byId('load-history').click();
+  await wait(() => ready('history'));
+  byId('history-content').querySelector('button').click();
+  await wait(() => ready('historical-text'));
+  const fixedIds = ['history-observation', 'history-content',
+    'historical-text-observation', 'historical-text-content',
+    'evidence-status-observation', 'evidence-status-content',
+    'evidence-source-observation', 'evidence-source-content',
+    'evidence-comparison', 'evidence-agreement'];
+  const fixed = fixedIds.map(id => byId(id).innerHTML);
+  for (const state of ['working', 'head']) {
+    byId('state').value = state;
+    byId('state').dispatchEvent(new Event('change'));
+    await wait(() => ready('freshness'));
+    assert(byId('freshness-observation').textContent.includes('Read state: ' + state),
+      'new model observation uses selected state');
+    fixedIds.forEach((id, index) => assert(byId(id).innerHTML === fixed[index],
+      state + ': fixed-state content and provenance unchanged: ' + id));
+    assert(ready('history') && ready('historical-text'), 'retained reads stay ready');
+    assert(!byId('evidence').hidden, 'state selection keeps evidence open');
+  }
   outcome = 'PASS: app evidence attribution';
 } catch (error) { outcome = 'FAIL: ' + error.message; }
 await fetch('/test-result', {method: 'POST', body: outcome});
@@ -113,6 +137,8 @@ await fetch('/test-result', {method: 'POST', body: outcome});
                     super().do_POST()
 
             def do_GET(self):
+                if self.path.startswith('/api/'):
+                    requests.append(self.path)
                 if self.path == '/test-page':
                     self.send_bytes(200, page, 'text/html; charset=utf-8')
                 else:
@@ -142,3 +168,11 @@ await fetch('/test-result', {method: 'POST', body: outcome});
                 thread.join()
         self.assertEqual(before, tree_state(self.repo.root))
         self.assertEqual(head, self.repo.git('rev-parse', 'HEAD'))
+
+        model = lambda state: [f'/api/graph?state={state}',
+                               f'/api/node?id=B&state={state}',
+                               f'/api/status?id=B&state={state}',
+                               f'/api/validate?state={state}',
+                               f'/api/status?all=true&state={state}']
+        self.assertEqual(['/api/history?id=B', '/api/resolve?id=B&revision=1']
+                         + model('working') + model('head'), requests[-12:])

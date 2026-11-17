@@ -2552,3 +2552,17 @@
   stay open. Design and plan remain unchanged; separate presentation inputs meet
   their existing contract. No dependencies, components, CLI behavior, or Clojure
   changes were needed.
+
+
+## Slice 3 — combined fixed-state exclusion (2026-11-17)
+
+- Extended real Chromium/CLI app checks with history, historical text, and all four
+  evidence regions loaded together. Switching to working and back to HEAD keeps
+  their exact content and provenance ready and unchanged while model reads complete.
+  Exact HTTP read order excludes extra history/evidence reads in both transitions.
+- Verification: pending-app passed 2 tests (14.298 s); history-app passed 1 test
+  (6.586 s); Node passed 69 tests; git diff --check passed. Both adverse-note and
+  pending-retirement fixtures preserve repository bytes, index, and HEAD without mocks.
+- Next: integrated catalog failures and remaining acceptance checks stay open.
+  Design and plan remain unchanged; existing production behavior meets state-selection
+  exclusion. No dependencies, components, CLI behavior, or Clojure changes were needed.

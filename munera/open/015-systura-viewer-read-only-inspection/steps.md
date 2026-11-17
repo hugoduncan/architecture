@@ -35,7 +35,7 @@ dated evidence in implementation.md, and a commit. Slices 1–2 and 4 are comple
 - [x] Connect the driver to app controls and regional rendering; verify selection, Back, Refresh, and state changes with real browser reads.
 - [x] Verify control-driven overlap and obsolete sent responses with real entry barriers.
 - [x] Add Working/HEAD selection and page-open scheduling; verify graph, validate, status-all open order and selected-state reads.
-- [ ] Verify fixed-state exclusion through app controls when history and evidence are connected.
+- [x] Verify fixed-state exclusion through app controls when history and evidence are connected.
 - [x] Add pure representation selection, region defaults, nested overrides, fallback diagnostics, and independent priority mapping; test every supported pair and unchanged meaning under priority changes.
 - [x] Connect proposition list rendering to semantic selection, priority, visible fallback, and styling hooks; verify identity fields and unchanged meaning in Chromium.
 - [x] Connect existing detail proposition and relationship renderers to semantic inputs and hooks; verify literal identity, emphasis, fallback, and navigation in Chromium.
