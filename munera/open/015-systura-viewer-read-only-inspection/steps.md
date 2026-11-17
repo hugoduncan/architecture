@@ -184,7 +184,10 @@ dated evidence in implementation.md, and a commit. Slices 1–4 are complete. La
   These attempts are not acceptance evidence; keep the test headless for now.
 - [x] Verify 320 CSS pixel layout with long identities, exact large revisions, expanded history commit lists, historical text, and loaded source/current/basis evidence; fix observed text overflow.
 - [ ] Verify keyboard labels/focus, Close fallback, text states, and narrow layouts for all new controls and panes (acceptance 10).
-- [ ] Verify repository bytes, Git index, and HEAD preservation in ordinary and linked worktrees, allowing only the documented lock.
+- [x] Verify repository bytes, Git index, and HEAD preservation in ordinary and linked worktrees, allowing only the documented lock.
+  Real HTTP/CLI coverage exercises all read shapes in both model states, retained
+  history/resolve, and distinct staged, unstaged, and untracked local bytes.
+  The oracle checks worktree bytes, index bytes/entries, and HEAD, not all Git metadata.
 - [ ] Run bounded OS-isolated offline exploration through every new read; record packaged-asset/local-read evidence without browser-wide silence claims.
 - [ ] Apply and revert targeted test mutations for ignored Refresh, omitted reads, and obsolete-response handling; record detection and commit slice 8.
 

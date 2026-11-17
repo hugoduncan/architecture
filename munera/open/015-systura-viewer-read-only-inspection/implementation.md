@@ -3142,3 +3142,23 @@
 - Next: native-select keyboard activation and final accessibility reconciliation
   remain open, followed by preservation, offline, mutations, and handoff. Design
   is unchanged; this fixes its existing narrow-layout requirement.
+
+
+## Slice 8 — ordinary and linked worktree preservation (2026-11-17)
+
+- Added real HTTP/CLI preservation coverage for graph, node, validate, both status
+  forms in working and HEAD states, plus retained history and resolve. Both
+  ordinary and linked worktrees contain distinct staged, unstaged, and untracked
+  bytes. Exact worktree bytes, index bytes/entries, and HEAD remain unchanged.
+  This oracle does not compare all Git metadata or prohibit the documented lock.
+- Verification: `python3 -m unittest tests.test_systura_viewer_preservation
+  tests.test_systura_viewer_http` passed 10 tests (13.592 s);
+  `node --test viewer/tests/*.test.mjs` passed 69 tests; `git diff --check` passed.
+  Python 3.14.6, Node v26.12.0, Git 2.56.0. The initial test omitted required
+  same-origin metadata; corrected the test request, not the production policy.
+- Native-select activation remains open; no new input experiment establishes
+  acceptance. Completed the independent preservation check instead. Next: native
+  popup input, final accessibility reconciliation, bounded offline coverage, and
+  mutations. Existing offline smoke assertions still use the task-014 graph-status
+  text and need regional observation checks before reuse. Design is unchanged.
+  No mocks, dependencies, production components, CLI, or Clojure changes.
