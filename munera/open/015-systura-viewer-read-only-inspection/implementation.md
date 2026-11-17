@@ -2426,3 +2426,16 @@
   checks remain open. Existing production behavior meets these agreement cases.
   Design and plan remain unchanged; no dependencies, components, CLI behavior,
   or Clojure changes were needed.
+
+
+## Slice 7 — adverse source note beside fresh evidence (2026-11-17)
+
+- Added real Chromium/CLI app coverage in both selector states for a committed
+  adverse source note beside a fresh Depends on edge. The note stays literal,
+  including markup; the viewer keeps its no-classification and no-judgment text.
+- Verification: pending-app passed 2 tests (10.196 s); evidence-agreement and
+  evidence-app passed 3 tests (16.255 s); Node passed 69 tests; diff check passed.
+  Repository/index/HEAD preservation is checked without mocks.
+- Next: Refresh and semantic override acceptance remain open. Existing production
+  behavior meets this adverse-note case; design and plan remain unchanged. No
+  dependencies, components, CLI behavior, or Clojure changes were needed.

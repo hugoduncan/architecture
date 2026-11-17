@@ -14,15 +14,26 @@ from tests.systura_fixtures import RepoFixture, tree_state
 
 class BrowserEvidencePendingAppTests(RepoFixture):
     def test_working_retirement_keeps_head_fields_separate(self):
+        self.check_attribution(False)
+
+    def test_adverse_source_note_stays_literal_beside_fresh_edge(self):
+        self.check_attribution(True)
+
+    def check_attribution(self, adverse):
         browser = (os.environ.get('CHROMIUM') or shutil.which('chromium')
                    or '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome')
         if not Path(browser).is_file():
             self.skipTest('Set CHROMIUM to a current Chromium executable')
         records = {'A': {}, 'B': {'links': [('Depends on', 'A@1', 'A')]}}
+        if adverse:
+            records['B']['body'] = (
+                'Adverse review: source is not valid under this target. '
+                '<strong>Do not approve.</strong>')
         self.repo.commit('committed active endpoints', records)
-        records['A'].update(archived=True, revision=2, body='Working retired target.')
-        records['B']['body'] = 'Working source notes.'
-        self.repo.write(records)
+        if not adverse:
+            records['A'].update(archived=True, revision=2, body='Working retired target.')
+            records['B']['body'] = 'Working source notes.'
+            self.repo.write(records)
         before = tree_state(self.repo.root)
         head = self.repo.git('rev-parse', 'HEAD')
         completed = threading.Event()
@@ -59,17 +70,28 @@ try {
     const facts = byId('evidence-status-content');
     const source = byId('evidence-source-content');
     const target = byId('evidence-comparison').querySelector('[data-role="current-target"]');
-    assert(fields(facts).target_lifecycle === 'retired', state + ': working retirement');
-    assert(fields(facts)['target_revision (working; status read)'] === '2', 'working revision');
-    assert(fields(facts)['target_committed_revision (committed; status read)'] === '1', 'committed revision');
-    for (const [role, id, pane] of [['source', 'B', source], ['target', 'A', target]]) {
-      assert(facts.textContent.includes(role + ' ' + id + ' pending (working status read): true'), 'status pending');
-      assert(fields(pane)['Lifecycle (HEAD node read)'] === 'active', 'HEAD active lifecycle');
-      assert(!pane.textContent.includes('Working '), 'no working text in committed pane');
-      assert(!pane.textContent.includes('pending'), 'no borrowed pending flags');
-      assert(pane.querySelector('pre').textContent.includes('Text.'), 'literal committed content');
+    if (ADVERSE) {
+      assert(fields(facts).status === 'fresh', 'mechanical freshness remains fresh');
+      const text = source.querySelector('pre');
+      assert(text.textContent.includes('Adverse review: source is not valid under this target. <strong>Do not approve.</strong>'),
+        'adverse authored note remains literal beside fresh facts');
+      assert(!text.querySelector('strong'), 'authored markup is not rendered');
+      assert(source.textContent.includes('The viewer does not classify them.'), 'notes are not classified');
+      assert(facts.textContent.includes('This viewer records no judgment.'), 'freshness is not a judgment');
+      assert(fields(facts).target_lifecycle === 'active', 'committed target stays active');
+    } else {
+      assert(fields(facts).target_lifecycle === 'retired', state + ': working retirement');
+      assert(fields(facts)['target_revision (working; status read)'] === '2', 'working revision');
+      assert(fields(facts)['target_committed_revision (committed; status read)'] === '1', 'committed revision');
+      for (const [role, id, pane] of [['source', 'B', source], ['target', 'A', target]]) {
+        assert(facts.textContent.includes(role + ' ' + id + ' pending (working status read): true'), 'status pending');
+        assert(fields(pane)['Lifecycle (HEAD node read)'] === 'active', 'HEAD active lifecycle');
+        assert(!pane.textContent.includes('Working '), 'no working text in committed pane');
+        assert(!pane.textContent.includes('pending'), 'no borrowed pending flags');
+        assert(pane.querySelector('pre').textContent.includes('Text.'), 'literal committed content');
+      }
+      assert(facts.textContent.includes('Uncommitted changes; committed content shown'), 'pending explanation');
     }
-    assert(facts.textContent.includes('Uncommitted changes; committed content shown'), 'pending explanation');
     assert(byId('evidence-status-observation').textContent.includes('Read state: working'), 'status provenance');
     assert(byId('evidence-source-observation').textContent.includes('Read state: head'), 'source provenance');
     assert(byId('evidence-comparison').querySelector('[data-role="current-pane"]').textContent.includes('Read state: head'), 'target provenance');
@@ -79,7 +101,7 @@ try {
   outcome = 'PASS: app evidence attribution';
 } catch (error) { outcome = 'FAIL: ' + error.message; }
 await fetch('/test-result', {method: 'POST', body: outcome});
-</script></body>""").encode()
+</script></body>""").replace('ADVERSE', 'true' if adverse else 'false').encode()
 
         class TestPageHandler(ViewerHandler):
             def do_POST(self):
