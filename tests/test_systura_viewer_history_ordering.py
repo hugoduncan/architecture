@@ -22,7 +22,13 @@ class HistoryOrderingTests(RepoFixture):
     def test_refresh_stales_in_flight_history(self):
         self.check_history_overlap('sent')
 
-    def check_history_overlap(self, action):
+    def test_refresh_stales_queued_historical_text(self):
+        self.check_history_overlap('queued', historical_text=True)
+
+    def test_refresh_stales_in_flight_historical_text(self):
+        self.check_history_overlap('sent', historical_text=True)
+
+    def check_history_overlap(self, action, historical_text=False):
         browser = (os.environ.get('CHROMIUM') or shutil.which('chromium')
                    or '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome')
         if not Path(browser).is_file():
@@ -54,6 +60,7 @@ try {
   click('R1');
   await wait(() => ready('detail-status'));
   document.querySelector('#retained-history summary').click();
+  PREPARE_HISTORY
   await fetch('/arm', {method: 'POST'});
   ACTION
   assert((await fetch('/blocked', {method: 'POST'})).ok, 'CLI entry barrier');
@@ -74,20 +81,34 @@ try {
 } catch (error) { outcome = 'FAIL: ' + error.message; }
 await fetch('/result', {method: 'POST', body: outcome});
 </script></body>""")
+        load = ("document.querySelector('#history-content button').click();"
+                if historical_text else "document.querySelector('#load-history').click();")
+        if historical_text:
+            page = page.replace('#history-content article', '#historical-text-content article')
+            page = page.replace('#history-observation', '#historical-text-observation')
+            page = page.replace("ready('history')", "ready('historical-text')")
+            page = page.replace("document.querySelector('#load-history').click();", load)
+        page = page.replace('PREPARE_HISTORY',
+                            "document.querySelector('#load-history').click();"
+                            "await wait(() => ready('history'));" if historical_text else '')
         page = (page.replace('ACTION', "click('R1');" if action == 'queued'
-                             else "document.querySelector('#load-history').click();")
-                .replace('QUEUE_HISTORY', "document.querySelector('#load-history').click();"
+                             else load)
+                .replace('QUEUE_HISTORY', load
                          if action == 'queued' else '').encode())
         initial_reads = [
             '/api/graph?state=working', '/api/validate?state=working',
             '/api/status?all=true&state=working',
             '/api/node?id=R1&state=working', '/api/status?id=R1&state=working',
         ]
+        if historical_text:
+            initial_reads.append('/api/history?id=R1')
+        retained_read = ('/api/resolve?id=R1&revision=1' if historical_text
+                         else '/api/history?id=R1')
         expected_reads = ([ '/api/node?id=R1&state=working'] if action == 'queued' else []) + [
-            '/api/history?id=R1', '/api/graph?state=working',
+            retained_read, '/api/graph?state=working',
             '/api/node?id=R1&state=working', '/api/status?id=R1&state=working',
             '/api/validate?state=working', '/api/status?all=true&state=working',
-            '/api/history?id=R1',
+            retained_read,
         ]
 
         class Handler(ViewerHandler):
@@ -172,7 +193,10 @@ await fetch('/result', {method: 'POST', body: outcome});
         self.assertEqual(initial_reads + expected_reads, reads)
         expected_operations = (['node'] if action == 'queued' else []) + [
             'history', 'graph', 'node', 'status', 'validate', 'status', 'history']
+        if historical_text:
+            expected_operations = ['resolve' if op == 'history' else op
+                                   for op in expected_operations]
         self.assertEqual(['graph', 'validate', 'status', 'node', 'status']
-                         + expected_operations, [args[2] for args in arguments])
+                         + (['history'] if historical_text else []) + expected_operations, [args[2] for args in arguments])
         self.assertEqual(before, tree_state(self.repo.root))
         self.assertEqual(head, self.repo.git('rev-parse', 'HEAD'))

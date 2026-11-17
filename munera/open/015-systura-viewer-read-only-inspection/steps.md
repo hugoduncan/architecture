@@ -85,6 +85,7 @@ dated evidence in implementation.md, and a commit. Slices 1–2 and 4 are comple
 - [x] Connect revision selection and literal resolve occurrences in a distinct app-owned historical part; test exact identities and numbers.
 - [x] Verify loaded history lifecycle through app controls: Refresh stales results, state changes preserve them, different IDs remove them, and same-ID selection preserves history without a Back entry.
 - [x] Verify Refresh stales queued and in-flight history results through app controls with real entry barriers.
+- [x] Verify Refresh stales queued and in-flight historical text through app controls with real entry barriers.
 - [ ] Run history failure and lifecycle browser tests; record results and commit slice 6.
 
 ## Slice 7 — Link evidence

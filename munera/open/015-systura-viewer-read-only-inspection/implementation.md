@@ -1938,3 +1938,17 @@
 - Next: historical-text overlap and history failure coverage remain for integrated
   acceptance. Design and plan remain unchanged; existing production transitions
   satisfy these history-list checks. No dependencies, CLI, or Clojure changes.
+
+
+## Slice 6 — queued and in-flight historical text Refresh (2026-11-17)
+
+- Extended the real app/Chromium entry-barrier harness to historical revision
+  controls. Refresh marks queued and sent resolve results stale on arrival; an
+  explicit revision selection restores ready state. Exact HTTP/CLI order and
+  repository/index/HEAD preservation are checked without mocks.
+- Verification: history-ordering, browser-history-app, and browser-history passed
+  6 tests (22.122 s); Node passed 56 tests; git diff --check passed. The first run
+  exposed a test harness initialization error, corrected before the passing run.
+- Next: history failure and catalog-state mismatch checks remain open. Existing
+  production transitions meet these overlap checks; design and plan remain
+  unchanged. No dependencies, components, CLI behavior, or Clojure code changed.
