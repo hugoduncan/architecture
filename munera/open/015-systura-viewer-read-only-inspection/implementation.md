@@ -3527,3 +3527,9 @@
 
 - Addressed 1 review step: named state waits have an eight-second deadline, report current observations, and disconnect observers on success or failure. The outer 20-second watchdog remains. Python displays the complete browser diagnostic.
 - Verification: an intentionally unmet freshness state failed with its specific name and current observation text before the watchdog; restored the scenario. All 19 browser failure tests then passed (243.960 s), including initial, retained, and conditional-basis cases. Diff check passed. Full regression was not rerun.
+
+## Test-shaper re-review — 2026-11-17
+
+- No new actionable issues found. Verification passed 72 Node tests and 22 Python
+  tests covering browser failures, driver ordering, and worktree preservation,
+  without skips. Full Python regression and offline checks were not rerun.
