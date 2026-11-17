@@ -33,7 +33,7 @@ dated evidence in implementation.md, and a commit. Slices 1–2 are complete; sl
 - [x] Verify driver Refresh/selection overlap with a real CLI entry barrier: sequential sends, superseded unsent detail drops, and remaining findings before new detail.
 - [x] Verify an obsolete sent detail response is discarded at the driver boundary with a real CLI entry barrier; the replacement detail and status complete.
 - [x] Connect the driver to app controls and regional rendering; verify selection, Back, Refresh, and state changes with real browser reads.
-- [ ] Verify control-driven overlap and obsolete sent responses with real entry barriers.
+- [x] Verify control-driven overlap and obsolete sent responses with real entry barriers.
 - [x] Add Working/HEAD selection and page-open scheduling; verify graph, validate, status-all open order and selected-state reads.
 - [ ] Verify fixed-state exclusion through app controls when history and evidence are connected.
 - [x] Add pure representation selection, region defaults, nested overrides, fallback diagnostics, and independent priority mapping; test every supported pair and unchanged meaning under priority changes.

@@ -1564,3 +1564,18 @@
 - Design and plan are unchanged. Next: control-driven barrier/failure coverage,
   then remaining slice-3 integration. Existing task-014 browser scenarios may need
   their old status/observation selectors updated to the new regional displays.
+
+
+## Slice 3 — control-driven entry barriers (2026-11-17)
+
+- Added real app-control tests for Refresh followed by R2 selection while graph
+  is held, and R2 selection while an R1 node read is held. The entry barrier
+  releases the actual CLI; no read results or browser dependencies are replaced.
+- Tests verify sequential HTTP/CLI reads, dropped unsent R1 reads, immediate old
+  detail removal, waiting text, and no obsolete R1 detail in the DOM. Repository
+  bytes, index, and HEAD remain unchanged.
+- Verification: app-ordering, browser-app, and driver-ordering passed 5 tests
+  (13.008 s); Node suite passed 40 tests; git diff --check passed.
+- No production changes, dependencies, or Clojure changes. Design and plan remain
+  unchanged. Next: catalog-state mismatch coverage and the remaining feature
+  renderers; history/evidence control integration is still pending.
