@@ -3359,3 +3359,16 @@
 - Next: final acceptance-10 reconciliation and Systura handoff remain open. Design
   is unchanged; plan and steps record the strengthened evidence. No dependencies,
   components, CLI behavior, or Clojure changes were needed.
+
+
+## Slice 8 — keyboard finding endpoint navigation (2026-11-17)
+
+- Reconciliation found that freshness finding endpoint buttons had no explicit
+  keyboard activation check. Added source/target navigation with accessible names,
+  visible focus, new detail observations, and unchanged findings provenance.
+- Verification: keyboard and observations passed 3 tests (21.765 s); Node passed
+  69 tests without skips. Real Chromium/HTTP/CLI and repository/index/HEAD checks
+  remain in use without mocks. No production changes were needed.
+- Next: reconcile structural finding controls and remaining acceptance-10 evidence
+  before closing accessibility; Systura handoff remains open. Design is unchanged;
+  no dependencies, components, CLI behavior, or Clojure changes were needed.

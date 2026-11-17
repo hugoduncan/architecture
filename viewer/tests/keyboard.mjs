@@ -149,6 +149,20 @@ try {
   await enter();
   assert.equal(await evaluate(`Boolean(document.querySelector('#freshness-content [data-inspect-location]'))`), true);
   console.log('PASS: keyboard findings Inspect, category, Close fallback, and reset');
+  // Finding endpoint controls must navigate by keyboard, not only Inspect.
+  const findingsObservation = await evaluate(`document.querySelector('#freshness-observation').textContent`);
+  const findingTree = await send('Accessibility.getFullAXTree');
+  for (const [position, endpoint, id] of [[2, 'target', 'R2'], [1, 'source', 'R1']]) {
+    assert.equal(findingTree.nodes.some(node => !node.ignored &&
+      node.role?.value === 'button' && node.name?.value === `Open ${endpoint} ${id}`), true);
+    const earlierDetail = await evaluate(`document.querySelector('#detail-node-observation').textContent`);
+    await focus(`#freshness-content article button:nth-of-type(${position})`);
+    await enter();
+    await until(`document.querySelector('#detail h2')?.textContent === '${id}' && document.querySelector('#detail-status-observation [data-state="ready"]')`);
+    assert.notEqual(await evaluate(`document.querySelector('#detail-node-observation').textContent`), earlierDetail);
+    assert.equal(await evaluate(`document.querySelector('#freshness-observation').textContent`), findingsObservation);
+  }
+  console.log('PASS: keyboard finding endpoint navigation');
   // Inspect Chromium's actual accessibility tree, not inferred DOM semantics.
   const {nodes} = await send('Accessibility.getFullAXTree');
   const exposed = nodes.filter(node => !node.ignored);
