@@ -1597,3 +1597,16 @@
   along with new feature renderers. This covers only the five connected regions,
   not the full acceptance-4 sequence. Design and plan remain unchanged; no CLI
   behavior or Clojure code changed.
+
+
+## Slice 4 — facet and summary inputs (2026-11-17)
+
+- Extended listItems with AND-combined facet inputs, independent exclusion counts,
+  and absent-selection metadata. Added modelSummary with whole-graph counts;
+  dual-pending nodes count in both states. Inputs remain unchanged.
+- Verification: Node suite passed 43 tests; browser-app passed 1 test (5.620 s);
+  git diff --check passed. Pure tests use real functions, without mocks.
+- Next: connect facet controls and summary rendering. No new visible filtering
+  behavior is claimed. Remaining slice-3 checks require history/evidence features;
+  this pass starts the exploration foundation while those checks remain open.
+  Design and plan remain unchanged. No dependencies, CLI, or Clojure changes.

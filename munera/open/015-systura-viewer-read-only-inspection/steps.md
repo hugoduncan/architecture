@@ -49,6 +49,8 @@ dated evidence in implementation.md, and a commit. Slices 1–2 are complete; sl
 
 ## Slice 4 — Exploration
 
+- [x] Add pure facet/search inputs and whole-graph summary counts; test overlapping exclusions, absent selections, and dual-pending totals.
+
 - [ ] Add AND-combined facets/search and clear controls; verify overlapping hidden counts and retained absent-value filters after refresh.
 - [ ] Add whole-graph summary controls and non-interactive pending counts; verify dual-pending and not-pending totals (acceptance 2).
 - [ ] Add relationship membership labels and the node-only neighborhood diagram; verify typed parallel arrows, Refines direction, text alternative, cycles, and one-step navigation.

@@ -1,11 +1,41 @@
 // Pure representation inputs. Only validated viewer transport values enter here.
-export function listItems(graph, search = '') {
+const facetNames = ['entity', 'type', 'lifecycle'];
+
+export function listItems(graph, search = '', filters = {}) {
   const query = search.trim().toLowerCase();
+  const matches = {
+    search: node => node.id.toLowerCase().includes(query)
+      || node.title.toLowerCase().includes(query),
+    ...Object.fromEntries(facetNames.map(name => [name,
+      node => !filters[name] || node[name] === filters[name]])),
+  };
   const items = graph.nodes.filter(node =>
-    node.id.toLowerCase().includes(query) || node.title.toLowerCase().includes(query)
+    Object.values(matches).every(match => match(node))
   ).map(node => ({ intent: 'list-item', ...node }));
-  return { items, visible: items.length, total: graph.nodes.length,
+  // Each exclusion count uses the entire observation, not the filtered list.
+  const hidden = Object.fromEntries(Object.entries(matches).map(([name, match]) =>
+    [name, graph.nodes.filter(node => !match(node)).length]));
+  const facets = Object.fromEntries(facetNames.map(name => {
+    const values = [...new Set(graph.nodes.map(node => node[name]))].sort();
+    const selected = filters[name] || '';
+    return [name, {values, selected, absent: selected !== '' && !values.includes(selected)}];
+  }));
+  return { items, visible: items.length, total: graph.nodes.length, hidden, facets,
     status: graph.nodes.length === 0 ? 'empty-model' : items.length === 0 ? 'no-match' : 'ready' };
+}
+
+export function modelSummary(graph) {
+  const facets = Object.fromEntries(facetNames.map(name => {
+    const counts = new Map();
+    for (const node of graph.nodes) counts.set(node[name], (counts.get(node[name]) ?? 0) + 1);
+    return [name, [...counts].sort(([left], [right]) => left < right ? -1 : left > right ? 1 : 0)
+      .map(([value, count]) => ({value, count}))];
+  }));
+  return {...facets, pending: {
+    index: graph.nodes.filter(node => node.pending_states.includes('index')).length,
+    working: graph.nodes.filter(node => node.pending_states.includes('working')).length,
+    notPending: graph.nodes.filter(node => node.pending_states.length === 0).length,
+  }};
 }
 
 export function observation(result, loadedAt) {

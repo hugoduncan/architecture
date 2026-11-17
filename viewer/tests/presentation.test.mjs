@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { listItems, detail, observation } from '../presentation.mjs';
+import { listItems, detail, observation, modelSummary } from '../presentation.mjs';
 
 const huge = '9'.repeat(100);
 const isolated = { id: 'ISO', title: 'Isolated', lifecycle: 'active', revision: huge };
@@ -45,4 +45,49 @@ test('relationships preserve direction, distinct kinds, exact pins, and endpoint
     [huge, 'Missing reviewable pin', 'Not applicable (non-reviewable)']);
   assert.equal(view.outgoing[2].meaning, 'Child-to-parent');
   assert.equal(listItems(graph).total, 2);
+});
+
+const facetedGraph = {nodes: [
+  {id: 'A', title: 'Alpha', entity: 'viewer', type: 'requirements', lifecycle: 'active', pending_states: ['index', 'working']},
+  {id: 'B', title: 'Beta', entity: 'cli', type: 'decisions', lifecycle: 'retired', pending_states: []},
+  {id: 'C', title: 'Gamma', entity: 'viewer', type: 'decisions', lifecycle: 'active', pending_states: ['working']},
+]};
+
+test('facets AND with search while exclusion counts overlap over the whole graph', () => {
+  const before = structuredClone(facetedGraph);
+  const view = listItems(facetedGraph, 'alpha', {
+    entity: 'viewer', type: 'requirements', lifecycle: 'active',
+  });
+  assert.deepEqual(view.items.map(item => item.id), ['A']);
+  assert.equal(view.visible, 1);
+  assert.equal(view.total, 3);
+  assert.deepEqual(view.hidden, {search: 2, entity: 1, type: 2, lifecycle: 1});
+  assert.deepEqual(view.facets.entity, {values: ['cli', 'viewer'], selected: 'viewer', absent: false});
+  assert.deepEqual(facetedGraph, before);
+  assert.equal(listItems(facetedGraph).visible, 3);
+  assert.deepEqual(listItems(facetedGraph).hidden, {search: 0, entity: 0, type: 0, lifecycle: 0});
+});
+
+test('an absent selected facet survives a refreshed or empty observation', () => {
+  const filters = {entity: 'viewer'};
+  for (const nodes of [[facetedGraph.nodes[1]], []]) {
+    const view = listItems({nodes}, '', filters);
+    assert.equal(view.visible, 0);
+    assert.equal(view.facets.entity.selected, 'viewer');
+    assert.equal(view.facets.entity.absent, true);
+    assert.equal(view.hidden.entity, nodes.length);
+  }
+  assert.deepEqual(filters, {entity: 'viewer'});
+});
+
+test('summary counts the complete graph and counts dual pending in both states', () => {
+  assert.deepEqual(modelSummary(facetedGraph), {
+    entity: [{value: 'cli', count: 1}, {value: 'viewer', count: 2}],
+    type: [{value: 'decisions', count: 2}, {value: 'requirements', count: 1}],
+    lifecycle: [{value: 'active', count: 2}, {value: 'retired', count: 1}],
+    pending: {index: 1, working: 2, notPending: 1},
+  });
+  assert.deepEqual(modelSummary({nodes: []}), {
+    entity: [], type: [], lifecycle: [], pending: {index: 0, working: 0, notPending: 0},
+  });
 });
