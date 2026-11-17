@@ -3517,3 +3517,8 @@
 ## Test-shaper review — 2026-11-17
 
 - Added 2 steps to be addressed.
+
+## Test-shaper follow-up 1 — 2026-11-17
+
+- Addressed 1 review step: seven explicit browser scenario functions take error and retention data. Common setup and real failure mechanisms remain unchanged; no cases were added. No production component or model decision changed.
+- Verification: browser failures passed all 19 tests before and after extraction (256.522 s and 250.861 s); repository-preservation assertions remain in place.

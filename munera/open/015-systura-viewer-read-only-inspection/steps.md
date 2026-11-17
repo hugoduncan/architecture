@@ -302,7 +302,7 @@ dated evidence in implementation.md, and a commit. All nine implementation slice
 
 ## Test-shaper review follow-ups — 2026-11-17
 
-- [ ] Replace source-text rewriting in the browser failure scenarios with explicit
+- [x] Replace source-text rewriting in the browser failure scenarios with explicit
   scenario functions and data parameters. In
   `tests/test_systura_viewer_browser_failures.py`, `check_failed_refresh` combines
   seven Boolean options and repeatedly uses `page.index`, byte slices, and
