@@ -392,7 +392,7 @@ TYPE_NAME = {'requirements': 'requirement', 'decisions': 'decision', 'qualities'
 
 def banner2(name, note):
     pages = [('index.html','index'),('b2-neighborhood.html','B2 neighborhood'),('b2-findings-open.html','B2 findings open'),
-             ('b2-large-neighborhood.html','B2 large bundled'),('b2-large-expanded.html','B2 large expanded'),('b2-top-level.html','top level (deferred)'),('b2-model-map.html','model map (deferred)')]
+             ('b2-large-neighborhood.html','B2 large bundled'),('b2-large-expanded.html','B2 large expanded'),('b2-top-level.html','B2 top level'),('b2-model-map.html','B2 model map'),('b2-model-map-wide.html','B2 model map widened')]
     links = ' · '.join(f'<a href="{f}">{l}</a>' for f,l in pages)
     return f'<div class="mock-banner"><span>Task 016 mockup, round 2 — <b>{name}</b></span><span>{note}</span><span class="spacer"></span><span>{links}</span></div>'
 
@@ -590,22 +590,27 @@ B2CSS = '''.b2 { flex: 1; min-height: 0; display: grid; grid-template-columns: 3
 .b2 .center > .gpanel { flex: 0 0 auto; max-height: 52%; }
 .b2 .center > .gpanel.tall { max-height: 70%; }
 .b2 .center > .dpanel { flex: 1; }
-.b2 .gpanel header .spacer { flex: 1; }'''
+.b2 .gpanel header .spacer { flex: 1; }
+.b2.wide { grid-template-columns: 34px minmax(0,1fr) 34px; }
+.b2 [hidden] { display: none; }
+.rail { writing-mode: vertical-rl; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); padding: 10px 4px; text-align: start; color: var(--ink); }
+.rail:hover, .rail:focus { border-color: var(--accent); }'''
 
-def b2_page(fname, title, note, selected, graph_html, graph_label, links_html, center_tall=False, deferred=False,
+def b2_page(fname, title, note, selected, graph_html, graph_label, links_html, center_tall=False, wide=False,
             drawer_open=False, types=('requirements','decisions'), attn_only=False, def_text=None, rev=None):
     defn = def_text if def_text is not None else f'<pre>{E(DEF)}</pre>'
     body = f'''{topbar()}
 {filterbar()}
-<div class="b2">
-  {list2(NODES[selected]['entity'], selected, types, attn_only)}
+<div class="b2{" wide" if wide else ""}">
+  {'<button class="rail" aria-expanded="false" aria-label="Show propositions list">▸ Propositions · 42 shown</button>' if wide else list2(NODES[selected]['entity'], selected, types, attn_only)}
   <div class="center">
-    <section class="panel gpanel{" tall" if center_tall else ""}" aria-label="Graph"><header>{modes(graph_label) if deferred else '<h2>Neighborhood</h2><span class="count">follows list type toggles</span>'}<span class="spacer"></span>{legend()}</header>
+    <section class="panel gpanel{" tall" if center_tall else ""}" aria-label="Graph"><header>{modes(graph_label)}<button aria-pressed="{"true" if wide else "false"}">{"⇥⇤ Restore panes" if wide else "⇤⇥ Widen graph"}</button><span class="spacer"></span>{legend()}</header>
       <div class="body">{graph_html}</div></section>
     <section class="panel dpanel" aria-label="Definition"><header style="display:block">{dhead2(selected, rev)}</header>
       <div class="body">{defn}</div></section>
   </div>
-  <section class="panel" aria-label="Links"><header><h2>Links</h2><span class="spacer" style="flex:1"></span><span class="stale-ok">titles and status from graph + status reads</span></header>
+  {'<button class="rail" aria-expanded="false" aria-label="Show links pane">◂ Links · 4 · ⚠ 1 stale</button>' if wide else ''}
+  <section class="panel" aria-label="Links"{" hidden" if wide else ""}><header><h2>Links</h2><span class="spacer" style="flex:1"></span><span class="stale-ok">titles and status from graph + status reads</span></header>
     <div class="body">{links_html}
       <details style="margin-top:10px"><summary><b>Retained history</b></summary><button>Load</button></details></div></section>
 </div>
@@ -663,9 +668,9 @@ for ent in sorted(by_entity, key=lambda k: -len(by_entity[k])):
         f'<span class="m">{dn} refining · {nd} decisions/links in scope{" · <span style=color:var(--nopin)>" + str(np_) + " no pin</span>" if np_ else ""}</span></a>'
         for dn, n, nd, np_ in items) + '</section>'
 tl_html = f'<p class="count" style="margin:0 0 6px">Top level = active requirements that refine nothing. Sorted by number of refining requirements. Select a card to open its neighborhood.</p><div class="tl">{cards}</div>'
-b2_page('b2-top-level.html', 'B2 — Top-level propositions (DEFERRED)', 'Not in task 016: neighborhood only. Kept for a later task. Top level = active requirement that refines nothing.',
+b2_page('b2-top-level.html', 'B2 — Top-level propositions', 'Top level = active requirement that refines nothing. Selecting a card selects it and switches to its neighborhood.',
         'VIEW-R1', tl_html, 'top', links2('VIEW-R1', *nb_graph('VIEW-R1')[1:]), center_tall=True,
-        def_text=R1_DEF, deferred=True)
+        def_text=R1_DEF)
 
 # Model map: deterministic cluster layout, no layout engine.
 def model_map(selected, W=760):
@@ -675,9 +680,10 @@ def model_map(selected, W=760):
     def dep(pid, k=0):
         return k if pid not in parent or k > 10 else dep(parent[pid], k + 1)
     pos, parts, boxes = {}, [], []
-    cols, cw, pw, ph, gx, gy = 2, (W - 30) / 2, 44, 13, 3, 4
+    cols = max(2, int(W // 440))
+    cw, pw, ph, gx, gy = (W - 10 * (cols + 1)) / cols, 44, 13, 3, 4
     per_row = int((cw - 60) // (pw + gx))
-    col_y = [10, 10]
+    col_y = [10] * cols
     for i, ent in enumerate(ents):
         ci = col_y.index(min(col_y)); x0 = 10 + ci * (cw + 10); y = col_y[ci] + 16
         ns = [n for n in SNAP['nodes'] if n['entity'] == ent]
@@ -718,14 +724,18 @@ def model_map(selected, W=760):
     return (f'<div class="graph map"><svg viewBox="0 0 {W} {H}" role="group" aria-label="Model map: {len(pos)} propositions in {len(ents)} entities">'
             + ''.join(boxes) + ''.join(faint) + ''.join(nodes) + ''.join(hl_lines) + '</svg></div>')
 mm = model_map('VIEW-R2')
-mm = ('<p class="count" style="margin:0 0 4px">Clusters = entities. Rows = requirement refinement level, then decisions, then qualities. '
+MAP_INTRO = ('<p class="count" style="margin:0 0 4px">Clusters = entities. Rows = requirement refinement level, then decisions, then qualities. '
       'Faint lines = all links; coloured lines = links of the selected proposition; amber border = has links without a reviewed pin. '
-      'Positions are deterministic (no layout engine).</p>' + mm)
+      'Positions are deterministic (no layout engine).</p>')
+mm = MAP_INTRO + mm
 g, inc, out = nb_graph('VIEW-R2')
-b2_page('b2-model-map.html', 'B2 — Whole-model map (DEFERRED)', 'Not in task 016: neighborhood only. Kept for a later task; built from the existing graph read. ' + STALE_NOTE,
-        'VIEW-R2', mm, 'map', links2('VIEW-R2', inc, out), center_tall=True, rev='2*', deferred=True)
+b2_page('b2-model-map.html', 'B2 — Whole-model map', 'Built from the existing graph read. Selecting a node selects it and stays in the map. ' + STALE_NOTE,
+        'VIEW-R2', mm, 'map', links2('VIEW-R2', inc, out), center_tall=True, rev='2*')
+mmw = MAP_INTRO + model_map('VIEW-R2', W=1360)
+b2_page('b2-model-map-wide.html', 'B2 — Whole-model map, widened', 'Widen graph collapses the list and links panes to rails; definition stays below. ' + STALE_NOTE,
+        'VIEW-R2', mmw, 'map', links2('VIEW-R2', inc, out), center_tall=True, rev='2*', wide=True)
 write_index('''<h2>Round 2 — B2: graph-first with definition (selected)</h2>
-<p><b>Round-2 answers:</b> B2 selected; neighborhood only (top level and model map deferred to a later task);
+<p><b>Round-2 answers:</b> B2 selected; graph area modes: neighborhood, top level, and model map (all in task 016);
 large neighborhoods use attention-first order, kind bundles, and compact wrap; type toggles filter the list and the graph.</p>
 <p>Feedback on round 1: graph-first preferred, but it needs a definition area; findings in a drawer, with clear marking of links that need attention;
 interest in a whole-model map or a top-level view; ask for large-neighborhood options; type toggles in the list.</p>
@@ -735,8 +745,9 @@ interest in a whole-model map or a top-level view; ask for large-neighborhood op
 <tr><td><a href="b2-findings-open.html">Findings open</a></td><td>Drawer open on “Needs attention”: freshness-stream links that are stale or have no reviewed pin. Structural findings keep their own tab (VIEW-D17).</td></tr>
 <tr><td><a href="b2-large-neighborhood.html">Large neighborhood, bundled</a></td><td>VIEW-R1 with 18 incoming links: attention links individual; 17 “refines” links in one “+17 refines” node.</td></tr>
 <tr><td><a href="b2-large-expanded.html">Large neighborhood, expanded</a></td><td>Bundle expanded: compact two-column ID-only nodes, kind summary label.</td></tr>
-<tr><td><a href="b2-top-level.html">Top level (deferred)</a></td><td>Not in task 016. Refinement roots per entity, with scope size and attention counts.</td></tr>
-<tr><td><a href="b2-model-map.html">Model map (deferred)</a></td><td>Not in task 016. All 142 propositions, clustered by entity, deterministic positions.</td></tr>
+<tr><td><a href="b2-top-level.html">Top level</a></td><td>Refinement roots per entity, with scope size and attention counts. Selecting a card switches to its neighborhood.</td></tr>
+<tr><td><a href="b2-model-map.html">Model map</a></td><td>All 142 propositions, clustered by entity, deterministic positions, links of the selection highlighted.</td></tr>
+<tr><td><a href="b2-model-map-wide.html">Model map, widened</a></td><td>“Widen graph” collapses the list and links panes to rails, so the map uses the full width.</td></tr>
 </table>
 <p>Link status marking uses line style and text, not colour only: <b>⚠ stale — review</b> (thick solid), <b>no reviewed pin</b> (dashed), fresh (thin solid), not reviewable (dotted).
 The one stale link shown is illustrative; the current model has none. Data: <code>data/model-snapshot.json</code>.</p>''')

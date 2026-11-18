@@ -71,19 +71,26 @@ change details; update this file if it does.
   (today: 95 and 95). Attention marks need a stale or failed state.
 - **Candidate links:** Addresses VIEW-R5, VIEW-R10. Depends on VIEW-D17.
 
-## 5. Keep the graph area to the neighborhood view
+## 5. Provide neighborhood, top-level, and model-map graph modes
 
 - **Subject:** Overview representations in the graph area.
 - **Alternatives:** Neighborhood only; add top-level propositions; add a
   whole-model map with a deterministic cluster layout; add both.
-- **Chosen alternative:** Neighborhood only for now. Top level and the model map
-  are deferred to a later task.
-- **Rationale:** The user chose the neighborhood view for this task. Mockups of
-  the deferred views stay as input.
-- **Consequences:** VIEW-D18's statement that a whole-model layout needs a separate
-  decision stays open. Agreed definition for the later task: a top-level
-  proposition is an active requirement that refines nothing.
-- **Candidate links:** Addresses VIEW-R2. Relates to VIEW-D18.
+- **Chosen alternative:** All three modes behind one mode switch. Top level: one
+  card for each active requirement that refines nothing, grouped by entity.
+  Model map: entity clusters; rows by refinement level, then decisions, then
+  qualities; ID order; all links faint and the selection's links in status styles.
+  A Widen graph control collapses the list and links panes to rails.
+- **Rationale:** The user asked for both overview views in this task. The graph
+  read already supplies all nodes and edges. A fixed layout rule needs no layout
+  engine (VIEW-D4) and gives the same positions for the same model.
+- **Consequences:** This is the separate whole-model layout decision that VIEW-D18
+  requires. The map is small in the center column at 1440 px; Widen graph is
+  needed there. No zoom, pan, or dragging; no performance guarantee for large
+  models. The top-level view and the map apply all list filters; the neighborhood
+  applies only the type toggles.
+- **Candidate links:** Addresses VIEW-R2, VIEW-R9, VIEW-R11. Depends on VIEW-D4.
+  Relates to VIEW-D18.
 
 ## 6. Present large neighborhoods by attention, kind bundle, and compact wrap
 
@@ -105,8 +112,8 @@ change details; update this file if it does.
 - **Alternatives:** Keep the single-select type facet; list-only toggles;
   toggles that filter the list and the graph.
 - **Chosen alternative:** Requirements, decisions, and qualities toggles in the
-  list header. They replace the single-select type facet and filter the list and
-  the neighborhood graph. A later model map follows them too.
+  list header. They replace the single-select type facet and filter the list,
+  the neighborhood graph, the top-level view, and the model map.
 - **Rationale:** The user requested list toggles that also apply to the graph.
 - **Consequences:** The type facet becomes multi-select. Hidden counts stay visible
   (VIEW-R2). The selected proposition stays at the graph center when its type is

@@ -10,7 +10,8 @@ current read-only behavior stays the same.
 
 Status: **design stable.** Round 1 compared four layouts. Round 2 refined the
 graph-first layout as **B2**, and the user selected it (see
-[mockups](mockups/index.html)). The next step is `plan.md` and `steps.md`.
+[mockups](mockups/index.html)). The user then put the top-level and model-map
+views in scope. The next step is `plan.md` and `steps.md`.
 
 ## Problem
 
@@ -54,8 +55,9 @@ Enclosing purposes, qualities, and decisions from the
 7. VIEW-D4: plain HTML, CSS, and JavaScript; no build step and no layout engine.
 8. VIEW-D13/D17/D19: separate observations, separate finding streams, and one
    global state selector.
-9. VIEW-D18: model summary and a non-interactive neighborhood diagram. This task
-   can change the interaction part. See [project decisions](project-decisions.md).
+9. VIEW-D18: model summary and a non-interactive neighborhood diagram; a
+   whole-model layout needs a separate decision. This task changes the interaction
+   part and makes the whole-model decision. See [project decisions](project-decisions.md).
 10. VIEW-D21: prototype test budget.
 
 **Base:** task 015 is closed. This task changes the presentation of the task-015
@@ -72,7 +74,8 @@ In scope:
   "needs attention" toggle.
 - Clear marking of links that need attention: in the list, the graph, the links
   pane, and a findings drawer.
-- Neighborhood graph only, with the large-neighborhood rule below.
+- Three graph area modes: neighborhood (with the large-neighborhood rule),
+  top-level propositions, and a whole-model map. See [graph area modes](#graph-area-modes).
 - Use of the full viewport width, with panes that scroll independently.
 - One-line list rows and one-line relationship rows.
 - Endpoint titles in relationship rows.
@@ -84,11 +87,9 @@ In scope:
 Out of scope:
 
 - New CLI reads, new CLI fields, or changes to the CLI.
-- Top-level and whole-model map graph views. The user deferred them to a later
-  task. The [deferred mockups](mockups/b2-top-level.html) and the
-  [model map](mockups/b2-model-map.html) stay as input. Agreed definition for later:
-  a top-level proposition is an active requirement that refines nothing.
-- A general graph layout engine (VIEW-D4).
+- A general graph layout engine (VIEW-D4). The model map uses a fixed layout
+  rule computed in plain JavaScript.
+- Map zoom, pan, and dragging. Performance guarantees for large models.
 - Writes, review judgments, and pin confirmation.
 - Persistent layout preferences.
 - Visual theme work beyond what the layout needs.
@@ -121,7 +122,9 @@ Out of scope:
   the neighborhood graph. They replace the single-select type facet with a
   multi-select one. Show what the toggles hide, in the list and in the graph.
   The selected proposition stays visible in the graph center when its type is
-  hidden. A later model map must follow the same toggles.
+  hidden. The top-level view and the model map follow the toggles too.
+- The top-level view and the model map use only the graph read. It already
+  includes all nodes and edges; no new CLI read is necessary.
 
 ## Selected layout (B2)
 
@@ -135,7 +138,8 @@ to bottom:
 3. **Panes** (fill the remaining height; each scrolls independently):
    - Left: proposition list. Header with type toggles and a "needs attention"
      toggle. One-line rows: ID, title, attention marks.
-   - Center top: neighborhood graph with a status legend. Nodes are links.
+   - Center top: graph area with a mode switch (Neighborhood, Top level, Model
+     map), a Widen graph control, and a status legend. Nodes are links.
    - Center bottom: selected proposition: header (ID, title, type, lifecycle,
      pending, entity, revision, read provenance) and literal definition.
    - Right: links pane. "Needs attention" group first, then other links. Each row:
@@ -147,6 +151,35 @@ to bottom:
 
 Link evidence keeps its current behavior. The plan selects its place in B2 (for
 example, it replaces the definition area or opens over the center column).
+
+## Graph area modes
+
+One mode switch above the graph. The mode does not change the selection, the
+definition, or the links pane. Each mode is an additional route; the list and the
+links pane stay the non-spatial route (VIEW-R11).
+
+- **Neighborhood** (default): the selected proposition and its direct links.
+  Apply the type toggles and the large-neighborhood rule below.
+- **Top level:** a top-level proposition is an active requirement that refines
+  nothing. Show one card for each, grouped by entity, with the number of
+  requirements that refine it (transitively), the number of propositions with
+  addresses or depends-on links into that scope, and the count of those links that
+  need attention. Selecting a card selects the proposition and switches to the
+  neighborhood mode.
+- **Model map:** all propositions, grouped by entity in clusters. Inside a cluster:
+  rows by requirement refinement level, then decisions, then qualities; ID order
+  in each row. Positions follow only from the graph read, so they are the same for
+  the same model. Show all links faintly and the links of the selection with the
+  status styles. Mark propositions that have outgoing links that need attention,
+  with text in the accessible name, not only a border. Selecting a node selects
+  the proposition and stays in the map.
+- **Filters:** the top-level view and the map show the propositions that the list
+  shows (type toggles, entity, lifecycle, search), with hidden counts. The
+  neighborhood applies only the type toggles, because its links cross entities.
+- **Widen graph:** collapses the list and links panes to labeled rails, so the
+  graph uses the full width. The rails restore the panes. The definition stays
+  below the graph. At 1440 px the map needs this: in the center column its labels
+  are about 7 px.
 
 ## Large-neighborhood rule
 
@@ -176,8 +209,9 @@ See [mockups/index.html](mockups/index.html).
 | [Findings open](mockups/b2-findings-open.html) | Drawer open on "Needs attention" (freshness stream); structural findings in their own tab |
 | [Large neighborhood, bundled](mockups/b2-large-neighborhood.html) | VIEW-R1, 18 incoming links: 17 refines links in one "+17 refines" node |
 | [Large neighborhood, expanded](mockups/b2-large-expanded.html) | Bundle expanded: compact two-column nodes, kind summary |
-| [Top level](mockups/b2-top-level.html) (deferred) | Refinement roots for each entity, with scope size and attention counts |
-| [Model map](mockups/b2-model-map.html) (deferred) | All 142 propositions, grouped by entity, at fixed computed positions |
+| [Top level](mockups/b2-top-level.html) | Refinement roots for each entity, with scope size and attention counts |
+| [Model map](mockups/b2-model-map.html) | All 142 propositions, grouped by entity, at fixed computed positions |
+| [Model map, widened](mockups/b2-model-map-wide.html) | List and links panes collapsed to rails; the map uses the full width |
 
 Large-neighborhood strategies offered in round 2. The user accepted 1, 3, and 2;
 see the [rule](#large-neighborhood-rule):
@@ -212,10 +246,12 @@ marking of links that need attention; (3) a whole-model map is of interest, or a
 toggle with top-level propositions; (4) no preference; see the strategies above.
 The user also asked for type toggles in the list.
 
-Round-2 answers: (1) B2 is the layout; (2) neighborhood only; (3) attention
-first, bundle by kind, and compact wrap; (4) the type toggles filter the list and
-the graph (and a later map); (5) the top-level definition is acceptable, for the
-later task. No design questions remain open.
+Round-2 answers: (1) B2 is the layout; (2) first neighborhood only, then the
+user put the top-level and model-map views in this task; (3) attention first,
+bundle by kind, and compact wrap; (4) the type toggles filter the list, the graph,
+and the map; (5) the top-level definition is acceptable. The mode behavior in
+[graph area modes](#graph-area-modes) uses defaults chosen by the designer; the
+user can change them before planning.
 
 ## Acceptance
 
@@ -236,6 +272,16 @@ later task. No design questions remain open.
   are never bundled.
 - On a side with more than 8 nodes, the graph uses compact two-column nodes whose
   accessible names include the title.
+- The mode switch changes between neighborhood, top level, and model map, by
+  pointer and keyboard, and keeps the selection.
+- The top-level view shows one card for each active requirement that refines
+  nothing, among the propositions that the list shows. Selecting a card selects it
+  and shows its neighborhood.
+- The model map shows every proposition that the list shows, at the same positions
+  for the same graph read. Selecting a node selects it; its links are highlighted
+  with status text available.
+- Widen graph collapses and restores the list and links panes, by pointer and
+  keyboard, without loss of selection.
 - At 320 px width, all content and actions stay reachable.
 - All current read-only behavior and its tests continue to pass, except tests
   that check the replaced layout.

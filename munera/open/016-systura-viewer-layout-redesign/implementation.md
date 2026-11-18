@@ -70,3 +70,19 @@ expanded large-neighborhood pages; top-level and map pages marked deferred.
 Layout check: 11 pages, no page scroll at 1440×900, no node overlaps, no node
 text outside its box (empty title lines are now omitted; they gave a false
 positive).
+
+## 2026-11-17 — top-level and model-map views back in scope
+
+The user put the top-level and model-map views in task 016. Design and project
+decision 5 now specify three graph modes. Designer defaults (user can change):
+mode keeps the selection; top-level card selects and switches to neighborhood;
+map node selects and stays; map and top level apply all list filters, the
+neighborhood only the type toggles; Widen graph collapses side panes to rails.
+
+Mockups: the mode switch and a Widen graph control are on all B2 pages; new
+`b2-model-map-wide.html`. The map column count now follows its width (2 at 760,
+3 at 1360). At 1360 the map renders at about 97 % scale.
+
+Discovery: `.panel { display: flex }` overrides the `hidden` attribute. The
+mockup needed `[hidden] { display: none }`; the product CSS needs the same care
+for collapsed panes.
