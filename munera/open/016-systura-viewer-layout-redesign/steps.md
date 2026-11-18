@@ -1031,3 +1031,64 @@ Record results and limits in `implementation.md`, with evidence or commit refere
   `edgeAttention` export) have Node and renderer checks only; the full
   Systura Python regression (408 tests) was last run in slice 5a. Keep
   `ramora/systura-viewer.md` consistent. Check changed local links.
+
+## Code-shaper review 11 follow-up — 2026-11-18
+
+- [ ] Do not copy a complete read observation into each annotation disclosure.
+  `freshnessFacts` and `graphFacts` (`viewer/presentation.mjs`) return
+  `observation: attention.observation` and `observation:
+  annotation.observation`. These are the complete objects from
+  `observation()`, with `diagnostics` and `diagnosticCoverage`. `factText`
+  (links pane) and `fields` (neighborhood, top-level cards, map edges) write
+  them as JSON for each row. Thus each link row, neighborhood node, scope
+  link, and map edge repeats the full diagnostics list of the graph or
+  status-all read. The region observation block already shows that
+  provenance once, so this conflicts with compact provenance. Return one
+  short observation reference in both functions (for example `state`, `head`,
+  and `loadedAt`) and keep the full observation in the region block. Keep the
+  separate graph and freshness attribution. Run the Node tests, the renderer
+  check, and the neighborhood check.
+
+- [ ] Give the neighborhood its real inputs, not the complete graph state.
+  `showNeighborhood` (`viewer/app.mjs`) keys its render on `graphState`, and
+  `neighborhoodLayout` receives the complete state. The layout reads only
+  `selected` and `expanded` (through `graphBundleExpanded`). A mode change
+  makes a new state object, so each mode change renders the hidden
+  neighborhood again. The other boundaries key on the values that they read.
+  Pass the selection and the expanded bundles to `neighborhoodLayout`, and
+  use them as the render key. Keep the expansion reset rules. Run the Node
+  tests and the keyboard bundle and neighborhood checks.
+
+- [ ] Compute the detail input once for each node read. `show()` and
+  `showNeighborhood` in `viewer/app.mjs` call `detail(node.result,
+  node.observation.loadedAt)` three times for one node read: for
+  `renderDetail`, for `neighborhoodLayout`, and for `renderDetailFreshness`.
+  The three copies must stay equal, and two run on each keyed render. Use the
+  existing `memo` helper, keyed on `region('detail-node').good`, and use its
+  value in the three places. Run the Node tests and the neighborhood check.
+
+- [ ] Move the map link geometry into `modelMap`. Review follow-up 21 moved
+  the anchors to the layout, but `renderModelMap` (`viewer/render.mjs`) still
+  computes the curve: it counts parallel links for each source and target
+  pair, sets the bend (`30 + index * 8`), uses a fixed self-loop offset
+  (`70`), and draws the arrowhead (`6`, `5`). This is layout computation in
+  the renderer, with unnamed constants, and no Node test can check it. Let
+  `modelMap` return the path data (or the bend and the parallel index) for
+  each edge, with named constants beside the other map geometry. Let the
+  renderer only write the value. Keep distinct paths for parallel kinds and
+  self-loops. Run the Node tests and the renderer check.
+
+- [ ] Write the graph focus identity in one place. `graphLink`
+  (`viewer/render.mjs`) sets `dataset.graphControl` to
+  `JSON.stringify(identity)`, but `renderNeighborhoodLayout` sets it again
+  for bundle buttons with its own `JSON.stringify([direction, 'bundle',
+  kind])`. `preserveRenderInteraction` depends on this one encoding. Add one
+  helper that sets the identity, and use it in `graphLink` and for bundle
+  buttons. Keep focus restoration across replacement. Run the renderer
+  check.
+
+- [ ] Derive the findings tab keys from `findingTabs` (`viewer/app.mjs`). The
+  keydown handler uses `(index + 1) % 3`, `(index + 2) % 3`, and `End: 2`.
+  A change to the tab list breaks keyboard navigation with no other change.
+  Use `findingTabs.length` (and `length - 1` for End). Run the keyboard
+  structural flow.
