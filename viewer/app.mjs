@@ -47,6 +47,28 @@ function update(container, inputs, render) {
   }
 }
 
+// Tabs change visibility only; each stream keeps its category and observation.
+const findingTabs = ['attention', 'structural', 'freshness'];
+function selectFindingTab(name) {
+  for (const item of findingTabs) {
+    const active = item === name;
+    byId(`${item}-tab`).setAttribute('aria-selected', String(active));
+    byId(`${item}-tab`).tabIndex = active ? 0 : -1;
+    byId(`${item}-panel`).hidden = !active;
+  }
+}
+for (const [index, name] of findingTabs.entries()) {
+  byId(`${name}-tab`).addEventListener('click', () => selectFindingTab(name));
+  byId(`${name}-tab`).addEventListener('keydown', event => {
+    const target = {ArrowRight: (index + 1) % 3, ArrowLeft: (index + 2) % 3,
+      Home: 0, End: 2}[event.key];
+    if (target === undefined) return;
+    event.preventDefault();
+    selectFindingTab(findingTabs[target]);
+    byId(`${findingTabs[target]}-tab`).focus();
+  });
+}
+
 function showObservation(container, value) {
   update(container, [value], () => renderRegionObservation(container, regionDisplay(value)));
 }
@@ -254,6 +276,8 @@ byId('close-evidence').addEventListener('click', () => {
   const control = [...document.querySelectorAll('[data-inspect-location]')].find(item =>
     item.dataset.inspectLocation === location && item.dataset.edgeKey === key);
   const destination = control || byId(location === 'detail' ? 'relationships' : 'freshness-content');
+  const panel = destination.closest('[role="tabpanel"]');
+  if (panel) selectFindingTab(panel.id.replace('-panel', ''));
   // A native disclosure may have closed while evidence was open.
   for (let parent = destination.parentElement; parent; parent = parent.parentElement) {
     if (parent.tagName === 'DETAILS') parent.open = true;

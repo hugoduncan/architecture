@@ -62,6 +62,9 @@ try {
   // Structural findings have independent filters and endpoint navigation.
   await focus('#findings-drawer > summary');
   await enter();
+  await focus('[role=tab][aria-selected="true"]');
+  await send('Input.dispatchKeyEvent', {type: 'keyDown', key: 'ArrowRight', code: 'ArrowRight'});
+  await send('Input.dispatchKeyEvent', {type: 'keyUp', key: 'ArrowRight', code: 'ArrowRight'});
   const structuralObservation = await evaluate(`document.querySelector('#structural-observation').textContent`);
   const structuralTree = await send('Accessibility.getFullAXTree');
   assert.equal(structuralTree.nodes.some(node => !node.ignored &&

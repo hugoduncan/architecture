@@ -562,3 +562,20 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
   Clojure standards were read; no Clojure changed. Design and plan reflect this
   partial drawer slice. Task notes suffice; no completed feature or structure
   shift requires a working-state update.
+
+
+## 2026-11-17 — slice 2q: findings tabs
+
+- Added native buttons with tab semantics and roving focus. Arrow keys wrap;
+  Home/End select the first/last tab. Tab changes only panel visibility, so
+  category filters, counts, and observations remain separate and unchanged.
+  Evidence Close now reveals its owning tab before restoring focus.
+- Verification: all 100 Node tests and three real-Chromium keyboard flows passed.
+  The first browser run used Tab to reach inactive tabs; corrected tests to use
+  arrow keys, as required by roving focus. Tests cover category persistence and
+  Close after a tab change and drawer closure, without mocks.
+- Next: remaining-viewport sizing and final layout checks. Full regression was
+  not repeated; other browser flows may need explicit tab activation. No reads,
+  dependencies, components, or project choices changed. Clojure standards were
+  read; no Clojure changed. Task notes suffice for this partial layout change;
+  no completed feature or structure shift requires a working-state update.

@@ -86,9 +86,14 @@
     <details id="findings-drawer">
       <summary>Findings — <span id="findings-attention-summary" role="status"></span></summary>
       <div class="findings-body">
-    <section aria-label="Freshness attention"><h2>Freshness attention</h2><div id="findings-attention-content"></div></section>
-    <section aria-label="Structural findings"><h2>Structural findings</h2><div id="structural-observation"></div><div id="structural-content"></div></section>
-    <section aria-label="Freshness findings"><h2>Freshness findings</h2><div id="freshness-observation"></div><div id="freshness-content" tabindex="-1"></div></section>
+        <div role="tablist" aria-label="Finding streams">
+          <button type="button" id="attention-tab" role="tab" aria-controls="attention-panel" aria-selected="true">Needs attention</button>
+          <button type="button" id="structural-tab" role="tab" aria-controls="structural-panel" aria-selected="false" tabindex="-1">Structural</button>
+          <button type="button" id="freshness-tab" role="tab" aria-controls="freshness-panel" aria-selected="false" tabindex="-1">Freshness</button>
+        </div>
+    <section id="attention-panel" role="tabpanel" aria-labelledby="attention-tab"><h2>Freshness attention</h2><div id="findings-attention-content"></div></section>
+    <section id="structural-panel" role="tabpanel" aria-labelledby="structural-tab" hidden><h2>Structural findings</h2><div id="structural-observation"></div><div id="structural-content"></div></section>
+    <section id="freshness-panel" role="tabpanel" aria-labelledby="freshness-tab" hidden><h2>Freshness findings</h2><div id="freshness-observation"></div><div id="freshness-content" tabindex="-1"></div></section>
       </div>
     </details>
 

@@ -136,9 +136,16 @@ try {
   // Findings use keyboard activation too, including a hidden opener fallback.
   await focus('#findings-drawer > summary');
   await enter();
+  await focus('#attention-tab');
+  await send('Input.dispatchKeyEvent', {type: 'keyDown', key: 'End', code: 'End'});
+  await send('Input.dispatchKeyEvent', {type: 'keyUp', key: 'End', code: 'End'});
+  assert.equal(await evaluate(`document.activeElement.id === 'freshness-tab' && !document.querySelector('#freshness-panel').hidden`), true);
   await focus('#freshness-content [data-inspect-location]');
   await enter();
   await until(`document.querySelector('[data-role="retained-basis"] pre')`);
+  await focus('[role=tab][aria-selected="true"]');
+  await send('Input.dispatchKeyEvent', {type: 'keyDown', key: 'ArrowLeft', code: 'ArrowLeft'});
+  await send('Input.dispatchKeyEvent', {type: 'keyUp', key: 'ArrowLeft', code: 'ArrowLeft'});
   await focus('#findings-drawer > summary');
   await enter();
   assert.equal(await evaluate(`document.querySelector('#findings-drawer').open`), false);
@@ -154,6 +161,13 @@ try {
   await enter();
   assert.equal(await evaluate(`document.activeElement.matches('#freshness-content fieldset button[aria-pressed="true"]')`), true, 'category activation retains keyboard focus');
   assert.equal(await evaluate(`!document.querySelector('#freshness-content [data-inspect-location]') && !document.querySelector('#evidence').hidden && Boolean(document.querySelector('[data-role="retained-basis"] pre'))`), true);
+  await focus('[role=tab][aria-selected="true"]');
+  await send('Input.dispatchKeyEvent', {type: 'keyDown', key: 'Home', code: 'Home'});
+  await send('Input.dispatchKeyEvent', {type: 'keyUp', key: 'Home', code: 'Home'});
+  await focus('[role=tab][aria-selected="true"]');
+  await send('Input.dispatchKeyEvent', {type: 'keyDown', key: 'End', code: 'End'});
+  await send('Input.dispatchKeyEvent', {type: 'keyUp', key: 'End', code: 'End'});
+  assert.equal(await evaluate(`document.querySelector('#freshness-content fieldset button[aria-pressed="true"]').textContent.startsWith('stale:')`), true, 'category survives tab changes');
   await focus('#close-evidence');
   await enter();
   assert.equal(await evaluate(`document.querySelector('#evidence').hidden && document.activeElement.id === 'freshness-content' && !document.querySelector('#evidence-agreement').textContent`), true);
