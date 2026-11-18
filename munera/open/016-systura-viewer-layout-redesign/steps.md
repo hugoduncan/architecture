@@ -1,0 +1,62 @@
+# Implementation checklist
+
+Record results and limits in `implementation.md`, with evidence or commit references.
+
+## 1. Baseline and pure presentation inputs
+
+- [ ] Run Node and Python viewer tests; record baseline results and environment.
+- [ ] Identify layout-dependent renderer, facets, neighborhood, keyboard, evidence, and layout assertions; retain behavior checks.
+- [ ] Add pure status-all attention inputs with exact edge matching, outgoing source counts, and explicit pending, missing, ambiguous, stale-read, and failure states.
+- [ ] Test pin disagreement and unknown/failed attention inputs.
+- [ ] Extend list inputs to multi-select types and outgoing-attention filtering; preserve search, entity, lifecycle, whole-graph counts, absent facets, and clear-filter behavior.
+- [ ] Test combined filters, empty results, all types hidden, unknown attention, and independent hidden counts.
+- [ ] Add and test graph-title annotations with ID-only fallbacks; keep node fields unchanged.
+- [ ] Define pure graph-mode and bundle state transitions; test selection retention, top-level-to-neighborhood navigation, map selection, and expansion reset rules.
+
+## 2. B2 shell and existing content
+
+- [ ] Rebuild `index.html` into global/filter bars, list, graph/definition center, links/history pane, and closed findings drawer; retain observation and action targets.
+- [ ] Implement desktop panes and narrow stacking; verify `[hidden]`, pane scrolling, and long-value reachability.
+- [ ] Render compact per-region provenance summaries with full disclosures, retained-result labels, requested/reported state, and service-versus-CLI failure distinctions.
+- [ ] Render one-line proposition rows; wire type/attention toggles and summary controls without reads.
+- [ ] Separate definition, links, and graph rendering; retain literal content, metadata, source-status facts, and history.
+- [ ] Render compact link rows with direction, kind, exact pin information, attributed endpoint titles, attention-first groups, status text, and Inspect evidence controls.
+- [ ] Place existing evidence in the center definition slot; preserve occurrence choice and agreement, and implement focus entry and Close restoration to a visible opener or region.
+- [ ] Implement drawer opening and keyboard-operable Needs attention, Structural, and Freshness tabs with separate observations, category counts, and category-filter persistence.
+- [ ] Wire status-all annotations and the closed-drawer attention summary to regional changes, including stale/failure changes that retain the same successful result object.
+- [ ] Update renderer, facets, findings, evidence, and layout assertions; retain behavior checks and run tests.
+
+## 3. Interactive neighborhood
+
+- [ ] Add pure per-side neighborhood ordering, type exclusions, attention-safe bundling above 6, expansion, and two-column wrapping above 8 displayed nodes.
+- [ ] Test boundary counts 6/7 and 8/9, separate side/kind expansion, unknown status, parallel edges, cycles, and a hidden selected type.
+- [ ] Render selectable neighborhood endpoints with accessible names, fixed readable node sizes, focus-visible titles, and source-to-target arrows.
+- [ ] Wire graph selection and bundle activation for pointer and keyboard; preserve complete links-pane navigation and show hidden counts and status legend.
+- [ ] Replace obsolete non-interactive/hidden-diagram test assertions with an integrated neighborhood smoke scenario; retain directed-edge, parallel-edge, Back, and read-order checks.
+
+## 4. Overview modes and width
+
+- [ ] Compute active refinement roots and cycle-safe scopes from the full graph; count unique refining requirements, unique incoming-link sources, and separately attributed attention links.
+- [ ] Test root detection before filtering, transitive deduplication, multiple parents, cycles, and unavailable attention without invented counts.
+- [ ] Render entity-grouped top-level cards using list membership; wire card selection to the existing selection action and neighborhood mode.
+- [ ] Implement fixed map coordinates with stable entity ordering, numeric refinement levels, ID order, deterministic multiple-parent handling, and a bounded cycle fallback.
+- [ ] Test stable coordinates across input order, filters, selection, and width; include retired and cyclic nodes.
+- [ ] Render map nodes and visible-endpoint edges with selection highlighting, status styles/text, outgoing-attention accessible names, hidden counts, and keyboard selection that stays in map mode.
+- [ ] Wire the mode switch without selection or read changes; render explicit empty, loading, stale, and failed graph states.
+- [ ] Implement Widen graph and labeled restore rails with selection and focus retention; keep the definition below the graph and all narrow-width actions reachable.
+- [ ] Extend one overview smoke flow to cover modes, filters, card/map selection, and widening; verify presentation-only actions issue no CLI reads.
+
+## 5. Final verification and handoff
+
+- [ ] Run `node --test viewer/tests/*.test.mjs`; resolve regressions without deleting behavior coverage.
+- [ ] Run `python3 -m unittest discover -s tests -p 'test_systura*.py'` in the foreground; retain direct repository-preservation, revision-identity, hostile-content, and HTTP/write-safety evidence.
+- [ ] Check the product at 1440×900: no page scroll, full-width bars, single-line rows, independent pane scrolling, graph plus definition, open/closed drawer, large neighborhood, and widened map; record measurements.
+- [ ] Check the product at 320 px with long values, disclosures, history, evidence, each graph mode, and restore rails; verify every action and complete value stays reachable and record limits.
+- [ ] Run a keyboard pass over new controls, graph nodes, bundles, tabs, and evidence Close; check visible focus, meaningful names, non-spatial access, and selection retention on resize.
+- [ ] Record pure, smoke, manual, skipped, and failed acceptance checks in `implementation.md` under VIEW-D21.
+- [ ] Update `viewer/README.md` for B2 navigation, modes, filters, attention provenance, widening, narrow use, and evidence placement; remove the obsolete whole-model-layout exclusion and update only verified evidence claims.
+- [ ] Reconcile all seven project decisions with the implementation; update task-local choices separately and identify any new component entities for Systura.
+- [ ] Discover current Systura indexes and recording/revision rules; record the seven choices or existing equivalents, explicitly revise/replace VIEW-D18's interaction and fixed-layout clauses for decision 2 and record decision 5's whole-model choice, while retaining its model-summary choice.
+- [ ] Validate Systura definitions, indexes, and candidate relationships; leave reviewable links unassessed without invented pins, and record resulting IDs/paths and pending-state limits in `project-decisions.md`.
+- [ ] Update `mementum/state.md` only for a feature shift; otherwise record why task notes suffice.
+- [ ] Review the diff against acceptance; commit changes and report limits without conformance or approval claims.
