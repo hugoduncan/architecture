@@ -957,3 +957,18 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
 - Next: reuse the existing loading/offline/recovery smoke for overview states,
   then implement widening. Design scope is unchanged. Task notes suffice because
   this test-only slice has no feature or project structure shift.
+
+
+## 2026-11-18 — slice 4k: overview loading and empty states
+
+- Extended the existing real-Chromium empty-model flow for both overview modes.
+  The real response barrier verifies unavailable content with loading provenance;
+  successful reads, search, and refresh show a valid empty model. Mode changes
+  preserve graph observations and do not invent nodes or selection.
+- Verification: all 113 Node tests and the browser empty-model flow passed,
+  without mocks. No product code, reads, dependencies, components, or project
+  choices changed. Clojure standards were read; no Clojure changed. Full
+  regression and stale/failed overview recovery checks remain open.
+- Next: extend the existing failure/recovery smoke, then implement widening.
+  Design scope is unchanged. Task notes suffice because this test-only slice
+  changes no feature or project structure.

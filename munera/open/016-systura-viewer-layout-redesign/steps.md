@@ -71,7 +71,8 @@ Record results and limits in `implementation.md`, with evidence or commit refere
 - [x] Add pure entity-grouped card inputs using list membership, full-model scope counts, stable ordering, hidden counts, and distinct empty states; verify combined filters and input-order independence without mocks.
 - [x] Render standalone entity-grouped top-level cards with full-scope counts, hidden roots, literal labels, native links, distinct empty states, and separate freshness annotations; verify in real Chromium.
 - [x] Wire top-level cards to the existing selection action and neighborhood mode, with separate regional graph provenance and a no-result message. Working/HEAD navigation and filter smoke checks pass.
-- [ ] Extend overview smoke coverage for loading, stale, and failed graph states when completing the three-mode switch.
+- [x] Extend the existing empty-model smoke for both overview modes during initial loading, successful empty reads, search, and refresh; preserve observation and selection checks.
+- [ ] Extend overview smoke coverage for stale and failed graph states and recovery when completing the three-mode switch.
 - [x] Implement fixed map coordinates with stable entity ordering, numeric refinement levels, ID order, deterministic multiple-parent handling, and a bounded cycle fallback.
 - [x] Test stable coordinates across input order and filter membership; include retired and cyclic nodes. Selection and width are not coordinate inputs. Integrated rendering and width checks remain below.
 - [x] Add pure map display inputs for filtered nodes, visible-endpoint edges, selection highlights, full-model outgoing attention, hidden counts, and empty states; verify stable coordinates and failed freshness without mocks.

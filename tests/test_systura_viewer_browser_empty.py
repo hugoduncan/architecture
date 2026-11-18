@@ -54,6 +54,24 @@ try {
   assert(!doc.querySelector('#detail').textContent, 'no invented detail while loading');
   assert(doc.querySelector('#back').disabled, 'no history while loading');
   assert(!doc.querySelector('#refresh').disabled, 'refresh remains available');
+  const checkOverviews = (state, text) => {
+    const observation = doc.querySelector('#graph-observation').textContent;
+    for (const mode of ['top-level', 'model-map']) {
+      const control = doc.querySelector('#graph-mode');
+      control.value = mode;
+      control.dispatchEvent(new Event('change'));
+      const panel = doc.getElementById(mode);
+      assert(!panel.hidden && panel.textContent.includes(text), mode + ': ' + text);
+      assert(!doc.querySelector('#overview-observation').hidden, 'overview provenance visible');
+      assert(doc.querySelector('#overview-observation [data-state="' + state + '"]'),
+        mode + ' has its graph observation state');
+      assert(doc.querySelector('#graph-observation').textContent === observation,
+        'mode change preserves graph observation');
+      assert(!panel.querySelector('a'), 'no invented overview nodes');
+      assert(!doc.querySelector('#detail').textContent, 'mode change invents no selection');
+    }
+  };
+  checkOverviews('loading', 'unavailable: no graph result.');
   const released = await fetch('/test-control/release', {method: 'POST'});
   assert(released.ok, 'release initial response');
   await until(() => doc.querySelector('#freshness-observation [data-state="ready"]'));
@@ -67,6 +85,7 @@ try {
     assert(doc.querySelector('#detail-status').textContent === 'Select a proposition.', 'no missing-ID error');
     assert(doc.querySelector('#graph-observation').textContent.includes('complete graph read'), 'empty result has provenance');
     assert(!doc.querySelector('#graph-observation [data-state="failed"]'), 'empty is not failure');
+    checkOverviews('ready', 'Empty model.');
   };
   checkEmpty();
   const search = doc.querySelector('#search');
