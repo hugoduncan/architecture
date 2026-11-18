@@ -781,3 +781,38 @@ Record results and limits in `implementation.md`, with evidence or commit refere
   legends; keep the `data-attention` values that the CSS and tests use, and
   the full neighborhood meanings. Run the renderer check and the neighborhood
   check.
+
+## Code-shaper review 8 follow-up — 2026-11-18
+
+- [ ] Use one label table for the attention groups in `viewer/render.mjs`.
+  `renderRelationshipAttention` (about line 318) writes the headings from a
+  local list (`attention` → "Needs attention", `unknown` → "Unknown", `other`
+  → "Other"). `renderFindingsAttention` (about line 481) writes them again with
+  `group === 'attention' ? 'Needs attention' : 'Unknown'`. `graphLineStyles`
+  states the same group names a third time in its meanings. Review follow-up
+  27 gave the line styles one source, but the group labels still have three.
+  Define the group-to-label rule once (for example, add the label to
+  `graphLineStyles`, or add one `attentionGroupLabels` map) and use it in the
+  three places. Keep the visible texts that `viewer/tests/render.html` checks
+  ("Needs attention: 1", "Retained stale — Needs attention: 1"). Run the
+  renderer check and the keyboard occurrences flow.
+
+- [ ] Do not show the internal `statusCounts` object as JSON text.
+  `renderNeighborhoodLayout` writes `Status counts:
+  ${JSON.stringify(item.statusCounts)}` for each bundle (about line 394), so
+  the user sees `{"fresh":7,"pending":1}`. Review follow-up 23 removed the same
+  pattern for annotation disclosures (`freshnessFacts`, `graphFacts`). Write the
+  counts as text (for example "fresh: 7; pending: 1", in a stable order) or
+  with `fields`. Keep every status key and count. Add a renderer check for the
+  bundle count text. Run the renderer check and the neighborhood check.
+
+- [ ] Remove the dead `.explorer` column rules in `viewer/viewer.css`. This
+  task added `@media (max-width: 79.99rem) { .explorer {
+  grid-template-columns: minmax(0, 1fr); } }` and the three-column rule for
+  `min-width: 80rem`. Together they cover every width, so the base
+  `grid-template-columns: minmax(15rem, 1fr) minmax(0, 2fr)` (line 5) and the
+  `@media (max-width: 45rem)` `.explorer` rule (line 12) never apply. Thus three
+  rules state the narrow layout, and a reader cannot see which one is active.
+  Keep one narrow rule (in the base `.explorer` rule) and the desktop rule.
+  Also merge the two adjacent `.interactive-neighborhood` rules. Run the layout
+  check at 320 px and 1440 px.
