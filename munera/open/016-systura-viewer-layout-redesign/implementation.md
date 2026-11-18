@@ -1588,3 +1588,7 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
   `munera/plan.md` still state 111 Node tests and the follow-up 8 full run.
 - Design-status step blocked: it requires a `design.md` edit; this pass has
   `design.md` as read-only context.
+
+## 2026-11-18 — code-shaper review 2
+
+- Added 5 steps to be addressed. The design-status step is still open.

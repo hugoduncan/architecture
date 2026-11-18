@@ -570,3 +570,51 @@ Record results and limits in `implementation.md`, with evidence or commit refere
   example `graphLink(document, text, identity, id, label, select)`), so the
   local-fragment rule and focus identity are in one place. Keep the
   accessible names and focus restoration. Run the renderer and keyboard checks.
+
+## Code-shaper review 2 follow-up — 2026-11-18
+
+- [ ] Use one retained-classification rule and one attention order in
+  `findingsAttention` (`viewer/presentation.mjs`). `edgeAttention` already
+  returns `retained` (the matched classification, marked stale) when the
+  freshness region is unavailable. `findingsAttention` does not use it: it
+  makes a second summary from a forged region
+  (`{...region, phase: 'idle', stale: false, failure: null}`) to bypass
+  `regionAvailability`. Its group sort (rank, kind, source, target) is also a
+  second copy of the attention order in `orderByAttention` (rank, kind,
+  endpoint). Build the retained counts and groups from `item.retained` of one
+  `attentionSummary`, and share one comparator with `orderByAttention` (for
+  example, rank and kind, then a caller-supplied tie key). Keep the messages,
+  the unavailable-versus-empty distinction, and the ambiguous-entry rows. Run
+  the Node tests.
+
+- [ ] Remove the unused and test-only output fields of the graph inputs.
+  `modelMap` edges carry `from` and `to`, but `renderModelMap` reads only
+  `start`, `end`, `selected`, and `attention`, and no test reads them.
+  `attentionSummary` returns `complete` and `other`; only
+  `viewer/tests/attention.test.mjs` (lines 61 and 81) and
+  `viewer/tests/model-map.test.mjs` (line 92) read them. Test reviews 8 and 9
+  removed the same pattern. Remove these fields, and assert the same behavior
+  through `unknown` and the rendered counts. Run the Node tests and the
+  renderer check.
+
+- [ ] Rename `parents` in `topLevelScopes` (`viewer/presentation.mjs`). It is
+  the set of `refines` sources, that is, nodes that have a parent. In
+  `refinementLevels`, `parents` is a map from each node to its parents. The same
+  name has two opposite meanings in adjacent functions. Use a name such as
+  `refining` (or `hasParent`). Run the Node tests.
+
+- [ ] Remove the repeated work in `show()` (`viewer/app.mjs`). It computes
+  `findingsAttention(freshness)` twice (summary text and drawer content), and
+  it calls `showGraph()` directly after `showList()`, which already calls
+  `showGraph()`; `showMembership()` also runs twice when the graph and the node
+  change together. Compute the findings input once, and call each graph-area
+  render once for each change. Keep the read order and the render keys. Run the
+  Node tests and the keyboard and neighborhood checks.
+
+- [ ] Update the verification counts after code-shaper follow-up 21.
+  `viewer/README.md` (Verification evidence), `ramora/systura-viewer.md`
+  (Product scope), and the task entry in `munera/plan.md` still say 111 Node
+  tests and that the last full viewer run followed review follow-up 8.
+  Follow-up 21 changed product code, added tests (114 Node tests now pass), and
+  ran the full viewer suite in the foreground (145 Python tests, including the
+  4 launcher tests). State these results; keep the existing limits.
