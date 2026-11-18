@@ -505,3 +505,22 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
   No reads, routes, dependencies, components, or design choices changed. Clojure
   standards were read; no Clojure changed. Task notes suffice for this partial
   UI change; no completed feature or structure shift requires a state update.
+
+
+## 2026-11-17 — slice 2n: drawer group inputs
+
+- `findingsAttention` now supplies `groups` and `retainedGroups`, each with
+  separate attention and unknown rows. Null means unavailable; empty arrays mean
+  a valid empty group. Rows retain exact entries and the freshness observation;
+  ambiguous identities remain one unknown row without an arbitrary entry.
+- The next drawer slice must render retained groups only as stale, using the
+  returned state and observation. Groups exclude known non-attention entries;
+  the existing Freshness tab inputs and CLI category counts remain unchanged.
+  Ordering is rank, kind, source, then target. No UI wiring is claimed here.
+- Verification: all 100 Node tests passed. New state-based tests use real pure
+  collaborators without mocks and cover pending cases, ambiguity, waiting/loading,
+  stale/failure retention, recovery with the same result, and empty results.
+  Browser/Python checks were not repeated for these unwired pure inputs.
+- No component, dependency, read, route, or project choice changed. Clojure
+  standards were read; no Clojure changed. Design and plan reflect the partial
+  drawer work. Task notes suffice; no feature or structure shift requires state.md.

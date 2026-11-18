@@ -351,8 +351,18 @@ export function findingsAttention(region) {
   const retained = !available && result ? attentionSummary(edges,
     {...region, phase: 'idle', stale: false, failure: null}) : null;
   const counts = value => `${value.attention} need attention; ${value.unknown} unknown`;
+  // Keep unavailable current groups distinct from valid empty groups. Retained
+  // rows carry the same stale boundary as retained counts, not a current verdict.
+  const groups = value => value ? ['attention', 'unknown'].map(group => ({
+    group, items: value.items.filter(item => item.group === group)
+      .sort((left, right) => left.rank - right.rank ||
+        left.edge.kind.localeCompare(right.edge.kind) ||
+        left.edge.source.localeCompare(right.edge.source) ||
+        left.edge.target.localeCompare(right.edge.target))
+  })) : null;
   return {state, observation: region?.good?.observation ?? null,
     current: available ? summary : null, retained,
+    groups: available ? groups(summary) : null, retainedGroups: groups(retained),
     message: `Freshness observation (${state}): ${available ? counts(summary)
       : 'current attention counts unavailable'}.` + (retained
       ? ` Retained stale counts: ${counts(retained)}.` : '')};

@@ -95,3 +95,49 @@ test('findings unavailable counts never imply zero attention, even for an empty 
   assert.equal(findingsAttention(null).retained, null);
   assert.match(findingsAttention(regionFor([])).message, /0 need attention; 0 unknown/);
 });
+
+test('drawer groups separate attention and unknown while preserving exact freshness facts', () => {
+  const entries = [
+    {...edge, source: 'no-pin', pin: null, status: 'pending'},
+    {...edge, source: 'mismatch', status: 'pending', comparison: 'mismatch'},
+    {...edge, source: 'match', status: 'pending', comparison: 'match'},
+    {...edge, source: 'unknown', status: 'pending', comparison: 'no-committed-target'},
+    {...edge, source: 'fresh', status: 'fresh'},
+  ];
+  const region = regionFor(entries);
+  const before = structuredClone(region);
+  const input = findingsAttention(region);
+  assert.deepEqual(input.groups.map(({group, items}) => [group, items.map(item => item.edge.source)]),
+    [['attention', ['mismatch', 'no-pin']], ['unknown', ['unknown']]]);
+  for (const {items} of input.groups) for (const item of items) {
+    assert.equal(item.entry, entries.find(entry => entry.source === item.edge.source));
+    assert.equal(item.observation, region.good.observation);
+    assert.equal(item.entry.status, 'pending');
+  }
+  assert.equal(input.retainedGroups, null);
+  assert.deepEqual(region, before);
+  assert.deepEqual(freshnessFindings(region.good.result).counts.map(item => item.count), [4, 0, 0, 1]);
+});
+
+test('drawer groups distinguish unavailable, retained, ambiguous, and valid empty results', () => {
+  const entry = {...edge, status: 'stale'};
+  const region = regionFor([entry, entry]);
+  const input = findingsAttention(region);
+  assert.equal(input.groups[0].items.length, 0);
+  assert.equal(input.groups[1].items.length, 1);
+  assert.equal(input.groups[1].items[0].entry, null);
+  assert.match(input.groups[1].items[0].message, /Ambiguous/);
+  for (const change of [{stale: true}, {failure: {code: 'read-error'}},
+    {phase: 'waiting'}, {phase: 'loading'}]) {
+    const unavailable = findingsAttention({...region, ...change});
+    assert.equal(unavailable.groups, null);
+    assert.deepEqual(unavailable.retainedGroups, input.groups);
+    assert.notEqual(unavailable.state, 'current');
+    assert.equal(unavailable.observation, region.good.observation);
+  }
+  assert.deepEqual(findingsAttention(region).groups, input.groups);
+  assert.equal(findingsAttention(null).groups, null);
+  assert.equal(findingsAttention(null).retainedGroups, null);
+  assert.deepEqual(findingsAttention(regionFor([])).groups,
+    [{group: 'attention', items: []}, {group: 'unknown', items: []}]);
+});
