@@ -149,3 +149,11 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
 
 - No new actionable inconsistency feedback. The revised plan and steps remain
   consistent with the confirmed design, decisions, and existing behavior boundaries.
+
+## 2026-11-17 — review handoff: graph focus
+
+- `viewer/app.mjs::update` restores focus by searching only `button, summary`,
+  using position and text. New graph links are not covered. During graph wiring,
+  check focus after annotation-driven rerenders; a title or status change must
+  not lose the focused endpoint or bundle. This is implementation context, not
+  a new design follow-up.
