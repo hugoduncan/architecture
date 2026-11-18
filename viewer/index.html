@@ -33,7 +33,7 @@
       <p id="filter-counts" role="status"></p>
     </section>
     <div class="explorer">
-      <section aria-label="Proposition list">
+      <section class="list-pane" aria-label="Proposition list">
         <h2>Propositions</h2>
         <fieldset id="filter-type">
           <legend>Proposition types</legend>
@@ -45,10 +45,12 @@
         <div id="list"></div>
 
       </section>
-      <section aria-label="Selected proposition">
+      <section class="center-pane" aria-label="Selected proposition">
+        <div class="graph-slot">
         <p id="detail-status" role="status">Select a proposition.</p>
         <div id="detail-node-observation" aria-live="polite"></div>
         <div id="neighborhood"></div>
+        </div>
         <div id="definition-slot">
           <div id="detail" tabindex="-1"></div>
     <section id="evidence" aria-labelledby="evidence-heading" hidden>
@@ -64,6 +66,9 @@
       <div id="evidence-comparison"></div>
     </section>
         </div>
+      </section>
+      <section class="links-pane" aria-label="Links and history">
+        <h2>Links and history</h2>
         <div id="relationships" tabindex="-1"></div>
         <section aria-label="Detail freshness"><div id="detail-status-observation"></div><div id="detail-freshness-content"></div></section>
         <details id="retained-history" hidden>

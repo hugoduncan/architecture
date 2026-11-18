@@ -63,3 +63,21 @@ h2, h3, p, li, summary { overflow-wrap: anywhere; }
 @media (max-width: 79.99rem) {
   .proposition-line { flex-wrap: wrap; }
 }
+
+/* B2 content panes. Findings remain in document flow until the drawer is wired. */
+@media (min-width: 80rem) {
+  .explorer {
+    grid-template-columns: minmax(15rem, 1fr) minmax(0, 2fr) minmax(15rem, 1fr);
+    gap: 1rem;
+    height: 65vh;
+    min-height: 20rem;
+  }
+  .explorer > section { min-height: 0; overflow: auto; }
+  .explorer > .center-pane {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+    overflow: hidden;
+  }
+  .graph-slot, #definition-slot { min-width: 0; min-height: 0; overflow: auto; }
+  .explorer h2 { margin-block-start: .25rem; }
+}

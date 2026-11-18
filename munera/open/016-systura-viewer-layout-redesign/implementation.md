@@ -430,3 +430,20 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
 - Design scope and project choices are unchanged. Clojure standards were read;
   no Clojure changed. Task notes suffice for this partial layout change; working
   state has no completed feature or structure shift.
+
+
+## 2026-11-17 — slice 2j: three content panes
+
+- Placed links/history in the right pane, with graph and definition in separate
+  scrolling center slots. Narrow layouts retain document flow and all existing
+  action IDs. No reads, dependencies, components, or domain behavior changed.
+- The content height is temporarily 65vh. Findings still use document flow;
+  the drawer slice must replace this with remaining-viewport sizing. This slice
+  does not establish no desktop page scroll. Evidence focus tests still pass.
+- Verification: 96 Node tests and 4 real-Chromium layout/keyboard tests passed.
+  Layout assertions cover three columns, independent scroll containers, separate
+  graph/definition space, and 320 px long values, history, and evidence. No mocks.
+  Full regression and final desktop measurements remain scheduled. Clojure
+  standards were read; no Clojure changed. Design and plan reflect the partial
+  shell. Task notes suffice; no new component or completed feature shift requires
+  a Systura record or working-state update.

@@ -73,6 +73,22 @@ try {
            selector + ': full available width');
   }
   assert(main.width > 1400, 'no former 70rem width cap');
+  const panes = [...doc.querySelectorAll('.explorer > section')];
+  assert(panes.length === 3, 'three B2 content panes');
+  const boxes = panes.map(pane => pane.getBoundingClientRect());
+  assert(boxes[0].right <= boxes[1].left && boxes[1].right <= boxes[2].left,
+         'list, center, and links occupy separate desktop columns');
+  assert(doc.querySelector('.links-pane #relationships') &&
+         doc.querySelector('.links-pane #retained-history'), 'links and history share right pane');
+  for (const selector of ['.list-pane', '.links-pane', '.graph-slot', '#definition-slot']) {
+    assert(frame.contentWindow.getComputedStyle(doc.querySelector(selector)).overflowY === 'auto',
+           selector + ': independent scrolling');
+  }
+  const graphBox = doc.querySelector('.graph-slot').getBoundingClientRect();
+  const definitionBox = doc.querySelector('#definition-slot').getBoundingClientRect();
+  assert(graphBox.height > 0 && definitionBox.height > 0 &&
+         graphBox.bottom <= definitionBox.top, 'graph and definition have separate visible space');
+
   assert(doc.querySelector('.global-bar #graph-observation'), 'global graph provenance');
   assert(doc.querySelector('.filter-bar #model-summary'), 'global model summary');
   const filterBar = doc.querySelector('.filter-bar');
