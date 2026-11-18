@@ -490,3 +490,40 @@ export function neighborhoodLayout(input, graphRegion, freshnessRegion,
   };
   return {center: membership.center, incoming: side('incoming'), outgoing: side('outgoing')};
 }
+
+// Structure is computed before list filtering. Freshness remains a separate
+// annotation; a partial known attention count must retain its unknown count.
+export function topLevelScopes(graph, freshnessRegion) {
+  const requirements = new Map(graph.nodes.filter(node => node.type === 'requirements')
+    .map(node => [node.id, node]));
+  const parents = new Set();
+  const children = new Map();
+  for (const edge of graph.edges) {
+    if (edge.kind !== 'refines') continue;
+    parents.add(edge.source);
+    if (!requirements.has(edge.source) || !requirements.has(edge.target)) continue;
+    const ids = children.get(edge.target) ?? new Set();
+    ids.add(edge.source);
+    children.set(edge.target, ids);
+  }
+  return [...requirements.values()]
+    .filter(node => node.lifecycle === 'active' && !parents.has(node.id))
+    .map(node => {
+      const scope = new Set([node.id]);
+      const pending = [node.id];
+      while (pending.length) {
+        for (const child of children.get(pending.pop()) ?? []) {
+          if (scope.has(child)) continue;
+          scope.add(child);
+          pending.push(child);
+        }
+      }
+      const links = graph.edges.filter(edge =>
+        ['addresses', 'depends-on'].includes(edge.kind) && scope.has(edge.target));
+      return {node, scope: [...scope].sort(), descendantCount: scope.size - 1,
+        sourceCount: new Set(links.map(edge => edge.source)).size,
+        attention: attentionSummary(links, freshnessRegion)};
+    })
+    .sort((a, b) => a.node.entity.localeCompare(b.node.entity) ||
+      b.descendantCount - a.descendantCount || a.node.id.localeCompare(b.node.id));
+}

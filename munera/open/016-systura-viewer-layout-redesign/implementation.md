@@ -786,3 +786,21 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
   for top-level cards, before filtering. Design and plan retain that scope.
   Task notes suffice; this legend adds no feature or structure shift that changes
   working-state orientation. Systura decision reconciliation remains in slice 5.
+
+
+## 2026-11-18 — slice 4a: top-level scope inputs
+
+- Added `topLevelScopes` in the existing presentation module. Roots come from
+  the full graph before filtering. Iterative visited sets count unique refining
+  requirements, including retired descendants, through diamonds and cycles.
+  Incoming addresses/depends-on sources count once; attention edges retain
+  separate freshness annotations and unknown counts. No renderer consumes this yet.
+- Verification: all 106 Node tests passed without mocks. New pure checks cover
+  roots before filtering, multiple parents, cycles, retired nodes, missing parents,
+  cross-entity sources, duplicate links, and unavailable freshness. Browser/Python
+  checks were not repeated for these unwired pure inputs. No Clojure changed;
+  its standards were read. No dependency, component, read, or project choice changed.
+- Next: filter these root cards by list membership without recomputing scopes;
+  render known attention with unknown counts, never as a complete zero on failure.
+  Card selection must use existing selection and switch to neighborhood. Design
+  scope is unchanged. Task notes suffice; no feature shift requires state.md.

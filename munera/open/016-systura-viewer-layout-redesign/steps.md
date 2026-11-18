@@ -66,8 +66,8 @@ Record results and limits in `implementation.md`, with evidence or commit refere
 
 ## 4. Overview modes and width
 
-- [ ] Compute active refinement roots and cycle-safe scopes from the full graph; count unique refining requirements, unique incoming-link sources, and separately attributed attention links.
-- [ ] Test root detection before filtering, transitive deduplication, multiple parents, cycles, and unavailable attention without invented counts.
+- [x] Compute active refinement roots and cycle-safe scopes from the full graph; count unique refining requirements, unique incoming-link sources, and separately attributed attention links.
+- [x] Test root detection before filtering, transitive deduplication, multiple parents, cycles, and unavailable attention without invented counts.
 - [ ] Render entity-grouped top-level cards using list membership; wire card selection to the existing selection action and neighborhood mode.
 - [ ] Implement fixed map coordinates with stable entity ordering, numeric refinement levels, ID order, deterministic multiple-parent handling, and a bounded cycle fallback.
 - [ ] Test stable coordinates across input order, filters, selection, and width; include retired and cyclic nodes.
