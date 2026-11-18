@@ -382,11 +382,17 @@ export function outgoingAttention(graph, region) {
     [node.id, attentionSummary(bySource.get(node.id), region)]))};
 }
 
+// A short reference to the read; the region observation block shows the full
+// provenance and diagnostics once.
+function observationReference(value) {
+  return value ? {state: value.state, head: value.head, loadedAt: value.loadedAt} : null;
+}
+
 // Displayed freshness facts: one shape for every annotation disclosure. Sort and
 // bundle fields stay internal.
 export function freshnessFacts(attention) {
   const retained = attention.retained;
-  return {message: attention.message, observation: attention.observation,
+  return {message: attention.message, observation: observationReference(attention.observation),
     // Use the one count key: a non-reviewable edge has no freshness stream to miss.
     'CLI status': attention.status,
     'retained classification': retained
@@ -396,7 +402,7 @@ export function freshnessFacts(attention) {
 // Displayed graph-annotation facts, separate from freshness provenance.
 export function graphFacts(annotation) {
   return {title: annotation.title, type: annotation.type,
-    observation: annotation.observation, cause: annotation.cause || null};
+    observation: observationReference(annotation.observation), cause: annotation.cause || null};
 }
 
 // These fields belong to the graph observation, never to the node-read edge.
@@ -463,8 +469,9 @@ export function graphViewTransition(state, action) {
   }
 }
 
-function graphBundleExpanded(state, direction, kind) {
-  return state.expanded.includes(JSON.stringify([state.selected, direction, kind]));
+// view: the selection and the expanded bundle keys of the graph state.
+function graphBundleExpanded({selected, expanded}, direction, kind) {
+  return expanded.includes(JSON.stringify([selected, direction, kind]));
 }
 
 // A side bundles one kind's bundle-eligible rows when it has more than this many.
@@ -484,14 +491,14 @@ export function orderByAttention(items, freshnessRegion) {
 
 // Replace each unexpanded large group of bundle-eligible rows of one kind with a
 // bundle at the position of its first row. Other rows stay endpoints, in order.
-function bundleRows(rows, direction, state) {
+function bundleRows(rows, direction, view) {
   const eligible = new Map();
   for (const row of rows) {
     if (!row.attention.bundleEligible) continue;
     eligible.set(row.edge.kind, [...eligible.get(row.edge.kind) ?? [], row]);
   }
   const bundled = kind => eligible.get(kind)?.length > bundleThreshold
-    && !graphBundleExpanded(state, direction, kind);
+    && !graphBundleExpanded(view, direction, kind);
   const emitted = new Set();
   const nodes = [];
   for (const row of rows) {
@@ -516,13 +523,15 @@ function bundleRows(rows, direction, state) {
 
 // Compose node-owned membership with independent freshness annotations. Bundles
 // keep their counts and status counts; expansion shows their rows. A bundle never
-// stands for a majority verdict.
+// stands for a majority verdict. view holds only the graph-state values that the
+// layout reads: {selected, expanded}.
 export function neighborhoodLayout(input, graphRegion, freshnessRegion,
-  types, state) {
+  types, {selected, expanded}) {
+  const view = {selected, expanded};
   const membership = neighborhoodMembership(input, graphRegion, types);
   const side = direction => {
     const member = membership[direction];
-    const nodes = bundleRows(orderByAttention(member.items, freshnessRegion), direction, state);
+    const nodes = bundleRows(orderByAttention(member.items, freshnessRegion), direction, view);
     const compact = nodes.length > wrapThreshold;
     return {total: member.total, hidden: member.hidden, unknown: member.unknown,
       nodes: nodes.map((node, index) => ({...node,
@@ -652,6 +661,20 @@ const mapSlot = 200, mapRow = 100, mapColumns = 4, mapInset = 20, mapTop = 48;
 const mapClusterGap = 20;
 const mapClusterWidth = 2 * mapInset + (mapColumns - 1) * mapSlot + mapNode.width;
 const mapClusterStep = mapClusterWidth + mapClusterGap;
+// Link curves: each parallel link of one source and target pair bends further,
+// a self-loop rises above its node, and an open arrowhead marks the target.
+const mapCurve = {bend: 30, parallelStep: 8, loopRise: 70, arrowLength: 6, arrowHalfWidth: 5};
+
+// SVG path data from start to end. Distinct parallel indexes give distinct paths.
+function mapLinkPath(start, end, parallelIndex, selfLoop) {
+  const {x: x1, y: y1} = start;
+  const {x: x2, y: y2} = end;
+  const bend = mapCurve.bend + parallelIndex * mapCurve.parallelStep;
+  const rise = selfLoop ? mapCurve.loopRise : 0;
+  const {arrowLength: length, arrowHalfWidth: half} = mapCurve;
+  return `M ${x1} ${y1} C ${x1 + bend} ${y1 - rise}, ${x2 - bend} ${y2 - rise}, ${x2} ${y2}`
+    + ` M ${x2 - length} ${y2 - half} L ${x2} ${y2} L ${x2 - length} ${y2 + half}`;
+}
 
 // Coordinates use the full graph only, once for each graph read. modelMap filters
 // the returned nodes without packing gaps.
@@ -708,14 +731,21 @@ export function modelMap(layout, listed, selectedId) {
   const visible = clusters.reduce((count, cluster) => count + cluster.nodes.length, 0);
   const endpoints = new Map(clusters.flatMap(cluster => cluster.nodes)
     .map(item => [item.node.id, item]));
+  const parallelCounts = new Map();
   const edges = graph.edges.filter(edge => endpoints.has(edge.source) && endpoints.has(edge.target))
-    .map(edge => ({edge,
+    .map(edge => {
       // Links leave the source's right side and enter the target's left side.
-      start: {x: endpoints.get(edge.source).x + mapNode.width,
-        y: endpoints.get(edge.source).y + mapNode.anchorY},
-      end: {x: endpoints.get(edge.target).x, y: endpoints.get(edge.target).y + mapNode.anchorY},
-      selected: edge.source === selectedId || edge.target === selectedId,
-      attention: edgeAttention(edge, freshness)}));
+      const start = {x: endpoints.get(edge.source).x + mapNode.width,
+        y: endpoints.get(edge.source).y + mapNode.anchorY};
+      const end = {x: endpoints.get(edge.target).x, y: endpoints.get(edge.target).y + mapNode.anchorY};
+      const pair = JSON.stringify([edge.source, edge.target]);
+      const parallelIndex = parallelCounts.get(pair) ?? 0;
+      parallelCounts.set(pair, parallelIndex + 1);
+      return {edge, start, end,
+        path: mapLinkPath(start, end, parallelIndex, edge.source === edge.target),
+        selected: edge.source === selectedId || edge.target === selectedId,
+        attention: edgeAttention(edge, freshness)};
+    });
   return {...geometry, clusters, edges, total: graph.nodes.length, visible,
     hidden: graph.nodes.length - visible,
     status: graph.nodes.length === 0 ? 'empty-model' : visible === 0 ? 'no-match' : 'ready'};

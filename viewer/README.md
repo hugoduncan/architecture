@@ -202,7 +202,7 @@ tests. Later test-review changes removed test-only product code (the legacy SVG
 neighborhood path, the default links destination of `renderDetail`, and
 test-only presentation exports) and changed many tests. Code-shaper
 review follow-ups then simplified product code and added tests. `node --test
-viewer/tests/*.test.mjs` now runs 121 tests, and all pass. The last full viewer
+viewer/tests/*.test.mjs` now runs 123 tests, and all pass. The last full viewer
 run followed code-shaper review 10 and ran in the foreground (about 23 min):
 all 145 viewer Python tests passed, including the 4 launcher tests. That run
 did not repeat the other Systura Python tests. Tests use real repositories, child processes, HTTP, and
@@ -243,7 +243,9 @@ documentation. Test-review follow-ups then removed test-only product code and
 made tests independent of CSS mechanisms and internal representations. The
 viewer run after code-shaper review 10 covers the earlier test-review and
 code-shaper follow-ups. The test review 15–19 follow-ups (test changes and the
-removed `edgeAttention` export) have Node and renderer checks only. The full
+removed `edgeAttention` export) have Node and renderer checks only. The
+code-shaper review 11 follow-ups have Node, renderer, layout, keyboard,
+neighborhood, and empty-model checks only. The full
 Systura Python regression (408 tests) was last run in slice 5a. No manual visual inspection, spoken
 screen-reader check, large-model performance claim, or full layout conformance is
 implied. See the [task-016 checklist](../munera/open/016-systura-viewer-layout-redesign/steps.md)

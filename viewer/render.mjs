@@ -55,10 +55,16 @@ function button(document, label, id, select) {
 
 // Graph controls are native links to a constant local fragment; authored IDs never
 // become URLs. The identity restores focus across render replacement.
+// The one encoding of a graph control's focus identity, which
+// preserveRenderInteraction matches across replacement.
+function setGraphIdentity(control, identity) {
+  control.dataset.graphControl = JSON.stringify(identity);
+}
+
 function graphLink(document, text, identity, id, label, select) {
   const control = element(document, 'a', text);
   control.href = '#neighborhood';
-  control.dataset.graphControl = JSON.stringify(identity);
+  setGraphIdentity(control, identity);
   control.setAttribute('aria-label', label);
   control.addEventListener('click', event => {
     event.preventDefault();
@@ -396,7 +402,7 @@ export function renderNeighborhoodLayout(container, input, select, expand) {
       if (item.type === 'bundle') {
         const control = button(document, `+${item.count} ${item.kind}`, item,
           value => expand(value.direction, value.kind));
-        control.dataset.graphControl = JSON.stringify([direction, 'bundle', item.kind]);
+        setGraphIdentity(control, [direction, 'bundle', item.kind]);
         row.append(control, element(document, 'p',
           `Status counts: ${statusCountText(item.statusCounts)}; unknown types: ${item.unknownTypes}`));
       } else {
@@ -814,22 +820,11 @@ export function renderModelMap(container, input, select) {
   svg.setAttribute('aria-hidden', 'true');
   const facts = element(document, 'details');
   facts.append(element(document, 'summary', 'Visible map links and separate freshness annotations'));
-  const parallelCounts = new Map();
   input.edges.forEach(item => {
-    const {edge, start, end, attention} = item;
-    // Anchors come from the layout. Self-loops remain visible; offset curves
-    // keep parallel kinds from sharing the same path.
-    const {x: x1, y: y1} = start;
-    const {x: x2, y: y2} = end;
-    const pair = JSON.stringify([edge.source, edge.target]);
-    const parallelIndex = parallelCounts.get(pair) || 0;
-    parallelCounts.set(pair, parallelIndex + 1);
-    const bend = 30 + parallelIndex * 8;
-    const curve = edge.source === edge.target
-      ? `M ${x1} ${y1} C ${x1 + bend} ${y1 - 70}, ${x2 - bend} ${y2 - 70}, ${x2} ${y2}`
-      : `M ${x1} ${y1} C ${x1 + bend} ${y1}, ${x2 - bend} ${y2}, ${x2} ${y2}`;
+    const {edge, attention} = item;
+    // The layout supplies the path data, including self-loops and parallel kinds.
     const path = document.createElementNS(svg.namespaceURI, 'path');
-    path.setAttribute('d', `${curve} M ${x2 - 6} ${y2 - 5} L ${x2} ${y2} L ${x2 - 6} ${y2 + 5}`);
+    path.setAttribute('d', item.path);
     path.dataset.selected = String(item.selected);
     path.dataset.attention = attention.group;
     svg.append(path);

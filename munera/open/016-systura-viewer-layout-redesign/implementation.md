@@ -1903,3 +1903,19 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
 ## 2026-11-18 — code-shaper review 11
 
 - Added 6 steps to be addressed. The design-status step is still open.
+
+## 2026-11-18 — review follow-up 38: code-shaper review 11
+
+- Addressed 6 review steps. `freshnessFacts` and `graphFacts` return a short
+  observation reference (`state`, `head`, `loadedAt`); the region block keeps
+  the full observation. `neighborhoodLayout` takes `{selected, expanded}`, and
+  `showNeighborhood` keys on them, so a mode change does not re-render it. One
+  `detailInput` memo, keyed on the node read, feeds the detail pane, the
+  neighborhood, and detail freshness. `modelMap` returns the link `path` from
+  named `mapCurve` constants; the renderer writes it. `setGraphIdentity` is
+  the one focus-identity encoder. Findings tab keys use `findingTabs.length`.
+- Added 2 Node tests (observation reference; distinct map paths). 123 Node
+  tests pass. Renderer, neighborhood, 4 keyboard flows, layout, and empty-model
+  browser checks pass. Doc counts updated (121 → 123).
+- Design-status step still blocked: it requires a `design.md` edit; this pass
+  has `design.md` as read-only context.

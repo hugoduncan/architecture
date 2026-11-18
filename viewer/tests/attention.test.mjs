@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {attentionCounts, freshnessFacts, orderByAttention, freshnessFindings, findingsAttention, listItems, outgoingAttention, initialFilters,
+import {attentionCounts, freshnessFacts, graphFacts, orderByAttention, freshnessFindings, findingsAttention, listItems, outgoingAttention, initialFilters,
   neighborhoodLayout, graphViewState, graphViewTransition} from '../presentation.mjs';
 
 const edge = {source: 'D1', target: 'R1', kind: 'addresses', pin: 2, reviewable: true};
@@ -244,4 +244,15 @@ test('freshness disclosure states the count status, not a missing read, for a no
   assert.equal(freshnessFacts(classify(edge, regionFor([{...edge, status: 'fresh'}])))['CLI status'],
     'fresh');
   assert.equal(freshnessFacts(classify(edge, regionFor([])))['CLI status'], 'unavailable');
+});
+
+test('annotation disclosures refer to the read, not copy its diagnostics', () => {
+  const region = regionFor([{...edge, status: 'fresh'}]);
+  region.good.observation = {state: 'working', head: 'abc', loadedAt: 'read-time', scope: 'complete',
+    diagnostics: [{message: 'long diagnostic'}], diagnosticCoverage: 'Diagnostics cover the complete graph read.'};
+  const reference = {state: 'working', head: 'abc', loadedAt: 'read-time'};
+  assert.deepEqual(freshnessFacts(classify(edge, region)).observation, reference);
+  assert.equal(freshnessFacts(classify(edge, null)).observation, null);
+  assert.deepEqual(graphFacts({title: 'T', type: 'requirements', observation: region.good.observation,
+    cause: ''}), {title: 'T', type: 'requirements', observation: reference, cause: null});
 });

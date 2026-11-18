@@ -59,8 +59,9 @@ function selectFindingTab(name) {
 for (const [index, name] of findingTabs.entries()) {
   byId(`${name}-tab`).addEventListener('click', () => selectFindingTab(name));
   byId(`${name}-tab`).addEventListener('keydown', event => {
-    const target = {ArrowRight: (index + 1) % 3, ArrowLeft: (index + 2) % 3,
-      Home: 0, End: 2}[event.key];
+    const count = findingTabs.length;
+    const target = {ArrowRight: (index + 1) % count, ArrowLeft: (index + count - 1) % count,
+      Home: 0, End: count - 1}[event.key];
     if (target === undefined) return;
     event.preventDefault();
     selectFindingTab(findingTabs[target]);
@@ -79,6 +80,11 @@ const outgoingInput = memo((graph, freshness) =>
 const currentOutgoing = () => outgoingInput([region('graph').good, region('freshness')]).value;
 const layoutInput = memo(graph => graph ? modelMapLayout(graph.result) : null);
 const scopesInput = memo(outgoing => outgoing ? topLevelScopes(outgoing) : null);
+
+// One detail input for each node read: the detail pane, the neighborhood, and
+// the detail freshness use the same value.
+const detailInput = memo(node => node ? detail(node.result, node.observation.loadedAt) : null);
+const currentDetail = () => detailInput([region('detail-node').good]).value;
 
 // The list input and the values it depends on. Every list, membership, and
 // overview render reads the same input; it is recomputed only when a value changes.
@@ -152,13 +158,14 @@ function showModelMap() {
 }
 
 function showNeighborhood() {
-  const node = region('detail-node').good;
+  const node = currentDetail();
+  const {selected, expanded} = graphState;
   update(byId('neighborhood'), [node, region('graph'), region('freshness'),
-    filters.type, graphState], () => {
+    filters.type, selected, expanded], () => {
     if (!node) return byId('neighborhood').replaceChildren();
     renderNeighborhoodLayout(byId('neighborhood'), neighborhoodLayout(
-      detail(node.result, node.observation.loadedAt), region('graph'),
-      region('freshness'), filters.type, graphState), select, (direction, kind) => {
+      node, region('graph'), region('freshness'), filters.type, {selected, expanded}),
+    select, (direction, kind) => {
       graphState = graphViewTransition(graphState, {type: 'expand', direction, kind});
       showNeighborhood();
     });
@@ -281,8 +288,7 @@ function show() {
   if (nodeChanged) {
     shownDetail = node;
     if (node) {
-      renderDetail(byId('detail'), byId('relationships'),
-        detail(node.result, node.observation.loadedAt), select,
+      renderDetail(byId('detail'), byId('relationships'), currentDetail(), select,
         {includeObservation: false, inspect});
     } else {
       for (const id of ['detail', 'relationships']) byId(id).replaceChildren();
@@ -292,7 +298,7 @@ function show() {
   showGraph();
   const detailStatus = region('detail-status');
   update(byId('detail-freshness-content'), [node, detailStatus.good, detailStatus.failure], () => renderDetailFreshness(byId('detail-freshness-content'),
-    node ? detail(node.result, node.observation.loadedAt) : null,
+    currentDetail(),
     detailStatus.good?.result, select, {failed: Boolean(detailStatus.failure),
       nodeState: node?.observation.state, statusState: detailStatus.good?.observation.state}));
   byId('retained-history').hidden = graphState.selected === null;

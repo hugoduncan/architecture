@@ -152,3 +152,17 @@ test('one layout for each graph read serves every list and selection', () => {
   assert.deepEqual(coords(filtered), {B: coords(all).B});
   assert.equal(filtered.hidden, 2);
 });
+
+test('map link paths run from start to end and stay distinct for parallel kinds and self-loops', () => {
+  const link = (source, target, kind) => ({source, target, kind, reviewable: false, pin: null});
+  const graph = {nodes: ['A', 'B'].map(id => node(id)), edges: [refines('B', 'A'),
+    link('B', 'A', 'depends-on'), link('B', 'A', 'addresses'), link('A', 'A', 'depends-on'),
+    refines('A', 'A')]};
+  const {edges} = map(graph);
+  assert.equal(edges.length, 5);
+  assert.equal(new Set(edges.map(item => item.path)).size, 5);
+  for (const {path, start, end} of edges) {
+    assert.ok(path.startsWith(`M ${start.x} ${start.y} `), path);
+    assert.ok(path.includes(`${end.x} ${end.y}`), path);
+  }
+});
