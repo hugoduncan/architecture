@@ -372,3 +372,43 @@ export function neighborhoodMembership(input, graphRegion, types = null) {
   };
   return {center: input.node, incoming: side('incoming'), outgoing: side('outgoing')};
 }
+
+// Local graph interaction values only; callers retain ownership of read actions.
+export function graphViewState() {
+  return {mode: 'neighborhood', selected: null, expanded: [],
+    graphObservation: null, nodeObservation: null};
+}
+
+export function graphViewTransition(state, action) {
+  switch (action.type) {
+    case 'mode':
+      if (!['neighborhood', 'top-level', 'model-map'].includes(action.mode)) {
+        throw new RangeError(`Unknown graph mode: ${action.mode}`);
+      }
+      return {...state, mode: action.mode};
+    case 'select':
+      return {...state, selected: action.id,
+        mode: action.origin === 'top-level' ? 'neighborhood' : state.mode,
+        expanded: action.id === state.selected ? state.expanded : []};
+    case 'observations':
+      // Pass region.good, not region or good.result: a new successful read resets
+      // expansion even for the same result; stale/loading transitions do not.
+      return {...state, graphObservation: action.graph, nodeObservation: action.node,
+        expanded: action.graph === state.graphObservation
+          && action.node === state.nodeObservation ? state.expanded : []};
+    case 'expand': {
+      if (!['incoming', 'outgoing'].includes(action.direction)) {
+        throw new RangeError(`Unknown bundle direction: ${action.direction}`);
+      }
+      const key = JSON.stringify([state.selected, action.direction, action.kind]);
+      return state.expanded.includes(key) ? state
+        : {...state, expanded: [...state.expanded, key]};
+    }
+    default:
+      throw new RangeError(`Unknown graph action: ${action.type}`);
+  }
+}
+
+export function graphBundleExpanded(state, direction, kind) {
+  return state.expanded.includes(JSON.stringify([state.selected, direction, kind]));
+}

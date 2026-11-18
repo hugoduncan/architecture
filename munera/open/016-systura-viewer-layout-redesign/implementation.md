@@ -224,3 +224,20 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
   files changed. Design remains unchanged. Task notes suffice for working state.
 - Next: graph-mode state and the assertion inventory, then B2 UI wiring. Call
   membership on regional state changes, not just successful-result replacement.
+
+## 2026-11-17 — slice 1d: graph interaction inputs
+
+- Added pure graph state transitions and bundle-expansion lookup in the existing
+  presentation module. Mode changes retain selection; top-level card navigation
+  returns to neighborhood; map navigation keeps map mode. Expansion is independent
+  by selected ID, direction, and kind. No component, dependency, or read changed.
+- Wiring must pass `region.good` as the observation identity, not `good.result`
+  or the full region. A new successful observation resets expansion, even if it
+  reuses a result object. Loading/stale changes that retain `good` do not reset it.
+  Annotation recomputation still follows the full region independently.
+- Verification: all 96 Node tests passed without mocks. The first test run exposed
+  an incorrect test call to `prepareRegion`; fixed its identity argument and reran
+  the suite. Python/browser checks were not repeated for these unwired pure inputs.
+- Next: complete the assertion inventory and begin B2 wiring. Bundle rendering
+  and unknown-type counts remain in slice 3. Design is unchanged; task notes
+  suffice because no UI feature or project structure changed. No Clojure changed.
