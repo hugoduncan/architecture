@@ -290,7 +290,8 @@ await fetch('/test-result', {method: 'POST', body: outcome});
                         f'http://127.0.0.1:{server.server_port}/test-page',
                     ], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
                     try:
-                        self.assertTrue(completed.wait(20), 'Browser did not report a result')
+                        # Measured ~20 s alone (2026-11-18); 60 s keeps margin under full-suite load.
+                        self.assertTrue(completed.wait(60), 'Browser did not report a result')
                         self.assertEqual(['PASS: browser evidence'], outcomes)
                     finally:
                         process.terminate()

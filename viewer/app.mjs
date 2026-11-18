@@ -232,9 +232,9 @@ function show() {
   if (node !== shownDetail) {
     shownDetail = node;
     if (node) {
-      renderDetail(byId('detail'), detail(node.result, node.observation.loadedAt), select,
-        {includeObservation: false, inspect,
-          linksContainer: byId('relationships')});
+      renderDetail(byId('detail'), byId('relationships'),
+        detail(node.result, node.observation.loadedAt), select,
+        {includeObservation: false, inspect});
     } else {
       for (const id of ['detail', 'relationships', 'neighborhood']) byId(id).replaceChildren();
     }

@@ -34,6 +34,7 @@ import {emptyRegion, prepareRegion, startRegion, finishRegion, failRegion,
   regionDisplay, skipRegion} from '/regions.mjs';
 const assert = (value, message) => { if (!value) throw Error(message); };
 const part = document.querySelector('#part');
+const links = document.createElement('div');
 const show = region => renderRegionObservation(part, regionDisplay(region));
 const text = () => part.textContent;
 const frame = () => part.querySelector('[data-state]')?.dataset.state;
@@ -201,9 +202,9 @@ try {
     && fallback.querySelector('button'), 'visible fallback keeps navigation');
   const selected = detail(await readNode('R2'), 'detail observation');
   const opened = [];
-  renderDetail(part, selected, id => opened.push(id));
+  renderDetail(part, links, selected, id => opened.push(id));
   const proposition = part.querySelector('[data-role="proposition"]');
-  const edge = part.querySelector('[data-role="relationship"]');
+  const edge = links.querySelector('[data-role="relationship"]');
   assert(proposition.dataset.intent === 'detail' && proposition.dataset.priority === 'low',
     'detail proposition defaults');
   for (const value of [selected.node.id, selected.node.revision, selected.node.lifecycle,
@@ -219,38 +220,38 @@ try {
     'detail entities do not claim read frames');
   edge.querySelector('button').click();
   assert(JSON.stringify(opened) === '["R1"]', 'outgoing navigation');
-  renderMembership(part, result, listItems(result, 'R2'));
+  renderMembership(links, result, listItems(result, 'R2'));
   assert(edge.textContent.includes('Hidden by current filters'), 'hidden endpoint label');
-  renderMembership(part, {nodes: []}, {items: []});
+  renderMembership(links, {nodes: []}, {items: []});
   assert(edge.textContent.includes('Not in loaded graph')
     && !edge.textContent.includes('Hidden by current filters'), 'absent endpoint label');
-  renderMembership(part, result, listItems(result));
+  renderMembership(links, result, listItems(result));
   assert(!edge.querySelector('[data-list-endpoint]').textContent, 'visible endpoint has no label');
   const meaning = edge.textContent;
   const definition = proposition.textContent;
-  renderDetail(part, {...selected, stale: true,
+  renderDetail(part, links, {...selected, stale: true,
     outgoing: selected.outgoing.map(item => ({...item, status: 'pending'}))},
     id => opened.push(id));
   assert(part.querySelector('[data-role="proposition"]').dataset.priority === 'medium'
     && part.querySelector('[data-role="proposition"]').textContent === definition,
     'detail emphasis keeps definition');
-  assert(part.querySelector('[data-role="relationship"]').dataset.priority === 'high'
-    && part.querySelector('[data-role="relationship"]').textContent === meaning,
+  assert(links.querySelector('[data-role="relationship"]').dataset.priority === 'high'
+    && links.querySelector('[data-role="relationship"]').textContent === meaning,
     'relationship emphasis keeps meaning');
-  renderDetail(part, {...selected, intent: 'unsupported',
+  renderDetail(part, links, {...selected, intent: 'unsupported',
     outgoing: selected.outgoing.map(item => ({...item, intent: 'unsupported'}))},
     id => opened.push(id));
   for (const kind of ['proposition', 'relationship']) {
-    const fallback = part.querySelector(`[data-role="${kind}"]`);
+    const fallback = (kind === 'proposition' ? part : links).querySelector(`[data-role="${kind}"]`);
     assert(fallback.dataset.intent === 'list-item' && fallback.dataset.fallback === 'true'
       && fallback.textContent.includes(`Unsupported representation: unsupported for ${kind}; list item shown.`),
       'visible detail fallback');
   }
-  part.querySelector('[data-role="relationship"] button').click();
+  links.querySelector('[data-role="relationship"] button').click();
   assert(JSON.stringify(opened) === '["R1","R1"]', 'fallback preserves navigation');
-  renderDetail(part, detail(await readNode('R1'), 'incoming observation'),
+  renderDetail(part, links, detail(await readNode('R1'), 'incoming observation'),
     id => opened.push(id));
-  part.querySelector('[data-role="relationship"] button').click();
+  links.querySelector('[data-role="relationship"] button').click();
   assert(opened.at(-1) === 'R2', 'incoming navigation');
   const validation = await readValidate('working');
   const findings = structuralFindings(validation);
@@ -332,9 +333,9 @@ try {
   const inspect = (key, location) => inspected.push({key, location});
   const expectedKey = {source: 'R2', kind: 'depends-on', target: 'R1'};
   for (const id of ['R2', 'R1']) {
-    renderDetail(part, detail(await readNode(id), 'inspect observation'),
+    renderDetail(part, links, detail(await readNode(id), 'inspect observation'),
       value => opened.push(value), {inspect});
-    const control = part.querySelector('[data-inspect-location="detail"]');
+    const control = links.querySelector('[data-inspect-location="detail"]');
     assert(control.textContent === 'Inspect evidence' && control.type === 'button',
       'labeled non-submit detail control');
     assert(control.dataset.edgeKey === JSON.stringify(expectedKey),
@@ -404,17 +405,17 @@ try {
   assert(!part.querySelector('[data-edge-key]'), 'filtered-out entries have no focus target');
   // Explicit display inputs cover kind eligibility without replacing read responses.
   for (const kind of ['addresses', 'refines']) {
-    renderDetail(part, {...selected, outgoing: selected.outgoing.map(edge => ({...edge, kind}))},
+    renderDetail(part, links, {...selected, outgoing: selected.outgoing.map(edge => ({...edge, kind}))},
       () => {}, {inspect});
-    const control = part.querySelector('[data-edge-key]');
+    const control = links.querySelector('[data-edge-key]');
     assert(Boolean(control) === (kind === 'addresses'), 'only reviewable kinds have Inspect');
     if (control) {
       control.click();
       assert(inspected.at(-1).key.kind === kind, 'Addresses identity is unchanged');
     }
   }
-  renderDetail(part, selected, () => {});
-  assert(!part.querySelector('[data-edge-key]'), 'unconnected renderer has no inert Inspect');
+  renderDetail(part, links, selected, () => {});
+  assert(!links.querySelector('[data-edge-key]'), 'unconnected renderer has no inert Inspect');
   document.querySelector('#result').textContent = 'PASS: browser observations';
 } catch (error) { document.querySelector('#result').textContent = 'FAIL: ' + error.message; }
 await fetch('/test-result', {method: 'POST', body: document.querySelector('#result').textContent});

@@ -61,23 +61,24 @@ try {
   assert(target.textContent.includes('Current freshness observation'), 'same-result recovery');
 
   const edge = {source: 'R1', target: '--hostile', kind: 'refines', pin: null, reviewable: false};
-  renderDetail(target, detail({node, content: hostile + '\n[link](https://example.invalid)',
+  const links = document.createElement('div');
+  renderDetail(target, links, detail({node, content: hostile + '\n[link](https://example.invalid)',
     repository: '/root', head: 'captured-head', state: 'working', scope: 'node', pending: [],
     diagnostics: [{message: hostile, line: huge}], incoming: [], outgoing: [edge]}, 'loaded-time'), select);
   assert(target.textContent.includes(huge), 'exact revision and diagnostic');
   assert(target.textContent.includes('captured-head'), 'provenance');
   assert(target.textContent.includes('loaded-time'), 'load time');
   assert(target.textContent.includes('selected source ID'), 'coverage');
-  assert(target.textContent.includes('Child-to-parent'), 'refines meaning');
-  assert(target.textContent.includes('Not applicable (non-reviewable)'), 'pin meaning');
-  target.querySelector('button').click();
+  assert(links.textContent.includes('Child-to-parent'), 'refines meaning');
+  assert(links.textContent.includes('Not applicable (non-reviewable)'), 'pin meaning');
+  links.querySelector('button').click();
   assert(selected === '--hostile', 'literal endpoint identity');
-  assert(!document.querySelector('img, a, iframe'), 'no active authored elements');
-  const links = document.createElement('div');
+  assert(!document.querySelector('img, a, iframe') && !links.querySelector('img, a, iframe'),
+    'no active authored elements');
   const splitInput = detail({node, content: hostile, repository: '/root',
     head: 'captured-head', state: 'working', scope: 'node', pending: [],
     diagnostics: [], incoming: [], outgoing: [edge]}, 'split observation');
-  renderDetail(target, splitInput, select, {linksContainer: links});
+  renderDetail(target, links, splitInput, select);
   assert(target.textContent.includes(hostile) && target.textContent.includes(huge),
     'split definition keeps literal content and exact metadata');
   assert(!target.querySelector('button, [data-role="relationship"]'),
@@ -86,7 +87,7 @@ try {
     links.textContent.includes('Not applicable (non-reviewable)'), 'split links retain exact facts');
   links.querySelector('button').click();
   assert(selected === '--hostile', 'split links navigate');
-  renderDetail(target, splitInput, select, {linksContainer: links});
+  renderDetail(target, links, splitInput, select);
   assert(links.querySelectorAll('[data-role="relationship"]').length === 1,
     'replacement does not duplicate split content');
 
@@ -107,9 +108,9 @@ try {
   renderRelationshipTitles(links, graphRegion);
   assert(titleAnnotation.textContent === hostile, 'same-result recovery restores annotation');
 
-  renderDetail(target, {...splitInput, outgoing: detail({...splitInput,
+  renderDetail(target, links, {...splitInput, outgoing: detail({...splitInput,
     outgoing: [edge, attentionGraph.edges[0], {...attentionGraph.edges[0], target: 'R3'}],
-    incoming: []}, 'node').outgoing}, select, {linksContainer: links});
+    incoming: []}, 'node').outgoing}, select);
   document.body.append(links);
   const opener = links.querySelector('button');
   opener.focus();

@@ -158,12 +158,12 @@ export function renderList(container, input, select) {
   counts.textContent = `Showing ${input.visible} of ${input.total}. ${status}`;
 }
 
-// Explicit destinations keep node-owned content together without requiring one pane.
-export function renderDetail(container, input, select, {
-  includeObservation = true, inspect, linksContainer = container,
+// Definition and links always have separate, explicit destinations.
+export function renderDetail(container, linksContainer, input, select, {
+  includeObservation = true, inspect,
 } = {}) {
   renderDefinition(container, input, includeObservation);
-  if (linksContainer !== container) linksContainer.replaceChildren();
+  linksContainer.replaceChildren();
   renderRelationships(linksContainer, input, select, inspect);
 }
 

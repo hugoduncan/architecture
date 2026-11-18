@@ -1276,3 +1276,23 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
 ## 2026-11-18 — test review 2
 
 - Added 2 steps to be addressed. The design-status step is still open.
+
+## 2026-11-18 — review follow-up 8: test review 2
+
+- Addressed 2 of 3 review steps.
+- `renderDetail(container, linksContainer, input, select, options)` now takes
+  the links destination as a required argument. The default and the
+  `linksContainer !== container` guard are removed. `app.mjs`, `render.html`,
+  and the observation test pass a separate links container; the observation
+  test reads relationship rows, membership, fallback, and Inspect controls from
+  it. No assertion was removed.
+- `test_inspect_fixed_states_and_close`: the completion limit is now 60 s
+  (measured about 20 s alone). The test was not split, because its read-order
+  and fixture-mutation assertions are sequential across one page session.
+- Verification: 111 Node tests; render, observation, and evidence-app checks
+  pass. Full viewer run: 145 tests in 1,421 s; the evidence-app test passes.
+  The only errors are the 4 launcher tests, because the run was in the
+  background (it is longer than the 20 min foreground tool limit). The launcher
+  tests pass in the foreground (5 tests), as slice 5a records.
+- Design-status step blocked: it requires a `design.md` edit; this pass has
+  `design.md` as read-only context.

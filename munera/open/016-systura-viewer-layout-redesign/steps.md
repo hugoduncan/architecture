@@ -184,7 +184,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
 
 ## Test review follow-up 2 — 2026-11-18
 
-- [ ] Remove the test-only shared destination of `renderDetail` in
+- [x] Remove the test-only shared destination of `renderDetail` in
   `viewer/render.mjs`. This task added `linksContainer = container`. The only
   production caller, `viewer/app.mjs`, always passes a separate `#relationships`
   container. Only tests use the default: `viewer/tests/render.html` (about
@@ -196,7 +196,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
   membership, and navigation assertions. Run the Node tests, the renderer check,
   and the observation tests.
 
-- [ ] Make `test_inspect_fixed_states_and_close` in
+- [x] Make `test_inspect_fixed_states_and_close` in
   `tests/test_systura_viewer_browser_evidence_app.py` reliable in the full
   viewer run. This task extended its flow (drawer/tab reveal, attention-ordered
   Close). The flow now takes about 20.5 s alone, and `completed.wait(20)` is the
