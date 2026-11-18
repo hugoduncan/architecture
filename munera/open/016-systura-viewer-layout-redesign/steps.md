@@ -77,6 +77,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
 - [x] Add pure map display inputs for filtered nodes, visible-endpoint edges, selection highlights, full-model outgoing attention, hidden counts, and empty states; verify stable coordinates and failed freshness without mocks.
 - [x] Render standalone fixed-position map nodes with native links, selection marks, focus-visible titles, outgoing-attention accessible names, hidden counts, and empty states; verify literal values and unchanged filtered coordinates in real Chromium.
 - [x] Render standalone map edges with direction, selection emphasis, status styles/text, and separate freshness disclosures; verify hidden endpoints, parallel kinds, and self-loops in Chromium.
+- [x] Wire the model-map renderer and third mode option; verify Working/HEAD pointer selection, native focus, selection highlighting, filter-stable coordinates, definition updates, and unchanged graph observations in the existing smoke flow.
 - [ ] Render map nodes and visible-endpoint edges with selection highlighting, status styles/text, outgoing-attention accessible names, hidden counts, and keyboard selection that stays in map mode.
 - [ ] Wire the mode switch without selection or read changes; render explicit empty, loading, stale, and failed graph states.
 - [ ] Implement Widen graph and labeled restore rails with selection and focus retention; keep the definition below the graph and all narrow-width actions reachable.

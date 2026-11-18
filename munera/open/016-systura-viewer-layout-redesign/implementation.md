@@ -925,3 +925,20 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
   No reads, dependencies, components, or project choices changed. Clojure standards
   were read; no Clojure changed. Design scope is unchanged. Task notes suffice
   for this unwired renderer; no feature or structure shift requires state.md.
+
+
+## 2026-11-18 — slice 4i: application model map
+
+- Wired the third mode to the existing map renderer and graph-region provenance.
+  Map selection uses the existing selection action and retains map mode. Selected
+  ID is a render input, so highlights update without changing coordinates. No
+  reads, routes, dependencies, components, or project choices changed.
+- Verification: all 113 Node tests and two real-Chromium neighborhood/layout tests
+  passed without mocks. The existing smoke now covers Working/HEAD map navigation,
+  native focus, filtering and selection coordinate stability, definition updates,
+  and unchanged node-read order except the requested map selection. This does not
+  establish keyboard activation or overview failure/recovery behavior.
+- Next: integrated keyboard and unavailable/retained overview checks, then widening.
+  Full regression and final measurements remain open. Clojure standards were read;
+  no Clojure changed. Design scope is unchanged. Task notes suffice; working-state
+  orientation still correctly lists overview work and final verification as open.

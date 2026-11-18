@@ -117,6 +117,24 @@ try {
     card.click(); await wait(() => ready('detail-status'));
     assert(mode.value === 'neighborhood' && !doc.querySelector('#neighborhood').hidden, 'card returns to neighborhood');
     assert(diagram().querySelector('.neighborhood-center').textContent.includes('R1'), 'card selects root');
+    mode.value = 'model-map'; mode.dispatchEvent(new Event('change'));
+    const mapNode = id => [...doc.querySelectorAll('#model-map a')]
+      .find(a => JSON.parse(a.dataset.graphControl)[1] === id);
+    const position = mapNode('R1').style.cssText;
+    assert(mapNode('R1').getAttribute('aria-current') === 'true', 'map retains selection');
+    search.value = 'R1'; search.dispatchEvent(new Event('input'));
+    assert(mapNode('R1').style.cssText === position, 'map filtering keeps coordinates');
+    doc.querySelector('#clear-search').click();
+    const target = mapNode('R2');
+    target.focus();
+    assert(doc.activeElement === target && target.getAttribute('aria-label').includes('outgoing links'), 'map native focus and attention name');
+    target.click(); await wait(() => ready('detail-status'));
+    assert(mode.value === 'model-map' && !doc.querySelector('#model-map').hidden, 'map selection keeps mode');
+    assert(mapNode('R2').getAttribute('aria-current') === 'true', 'map selection highlighted');
+    assert(doc.querySelector('#detail').textContent.includes('R2'), 'map selection loads definition');
+    assert(mapNode('R1').style.cssText === position, 'selection keeps coordinates');
+    assert(doc.querySelector('#graph-observation').textContent === observation, 'map keeps graph observation');
+    mode.value = 'neighborhood'; mode.dispatchEvent(new Event('change'));
     frame.style.width = '1000px';
     await new Promise(resolve => frame.contentWindow.requestAnimationFrame(resolve));
   }
@@ -167,9 +185,9 @@ await fetch('/test-result', {method:'POST', body:outcome});
         self.assertEqual(before, tree_state(self.repo.root))
         self.assertEqual(head, self.repo.git('rev-parse', 'HEAD'))
         for state in ('working', 'head'):
-            expected = ['D1', 'D0', 'D1', 'R2', 'R1', 'R9', 'R1']
+            expected = ['D1', 'D0', 'D1', 'R2', 'R1', 'R9', 'R1', 'R2']
             if state == 'head':
-                expected.insert(0, 'R1')  # State change reloads the selection.
+                expected.insert(0, 'R2')  # State change reloads the selection.
             self.assertEqual(
                 [f'/api/node?id={ident}&state={state}' for ident in expected],
                 [path for path in reads if path.startswith('/api/node?')
