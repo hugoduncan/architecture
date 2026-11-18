@@ -1,4 +1,4 @@
-import {representation, priority, regionIntents, nestedIntents, listMembership, detailFreshness, endpointAnnotation, edgeAttention} from './presentation.mjs';
+import {representation, priority, regionIntents, nestedIntents, listMembership, detailFreshness, endpointAnnotation, orderByAttention} from './presentation.mjs';
 
 // Keep local interaction state across replacement, without relying on graph labels.
 export function preserveRenderInteraction(container, render) {
@@ -295,10 +295,8 @@ export function renderRelationshipAttention(container, freshnessRegion) {
   for (const section of container.querySelectorAll('[data-relationship-direction]')) {
     const rows = [...section.querySelectorAll('article')];
     if (!rows.length) continue;
-    const annotated = rows.map(row => ({row, edge: row.relationshipEdge,
-      attention: edgeAttention(row.relationshipEdge, freshnessRegion)}));
-    annotated.sort((a, b) => a.attention.rank - b.attention.rank ||
-      a.edge.kind.localeCompare(b.edge.kind) || a.edge.endpoint.localeCompare(b.edge.endpoint));
+    const annotated = orderByAttention(rows.map(row => ({row, edge: row.relationshipEdge})),
+      freshnessRegion);
     for (const [group, label] of [['attention', 'Needs attention'], ['unknown', 'Unknown'], ['other', 'Other']]) {
       let holder = section.querySelector(`[data-attention-group="${group}"]`);
       if (!holder) {

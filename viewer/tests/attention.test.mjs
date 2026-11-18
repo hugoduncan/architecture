@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {edgeAttention, freshnessFindings, findingsAttention, listItems, initialFilters} from '../presentation.mjs';
+import {edgeAttention, orderByAttention, freshnessFindings, findingsAttention, listItems, initialFilters} from '../presentation.mjs';
 
 const edge = {source: 'D1', target: 'R1', kind: 'addresses', pin: 2, reviewable: true};
 // Per-source summaries are observed through listItems, as the list renders them,
@@ -144,4 +144,18 @@ test('drawer groups distinguish unavailable, retained, ambiguous, and valid empt
   assert.equal(findingsAttention(null).retainedGroups, null);
   assert.deepEqual(findingsAttention(regionFor([])).groups,
     [{group: 'attention', items: []}, {group: 'unknown', items: []}]);
+});
+
+test('links-pane order: attention rank, then kind, then endpoint; other item fields are kept', () => {
+  const link = (endpoint, kind, reviewable = true) => ({source: endpoint, target: 'R1', endpoint,
+    kind, pin: 2, reviewable});
+  const stale = link('D9', 'depends-on');
+  const region = regionFor([]);
+  region.good.result.dependencies = [{...stale, status: 'stale'}];
+  const rows = [link('Z', 'refines', false), link('B', 'refines', false), link('A', 'addresses', false),
+    link('M', 'addresses'), stale].map((value, index) => ({row: index, edge: value}));
+  const ordered = orderByAttention(rows, region);
+  assert.deepEqual(ordered.map(item => item.edge.endpoint), ['D9', 'M', 'A', 'B', 'Z']);
+  assert.deepEqual(ordered.map(item => item.attention.group), ['attention', 'unknown', 'other', 'other', 'other']);
+  assert.deepEqual(ordered.map(item => item.row), [4, 3, 2, 1, 0]);
 });

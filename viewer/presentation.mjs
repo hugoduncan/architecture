@@ -427,6 +427,52 @@ function graphBundleExpanded(state, direction, kind) {
   return state.expanded.includes(JSON.stringify([state.selected, direction, kind]));
 }
 
+// A side bundles one kind's bundle-eligible rows when it has more than this many.
+const bundleThreshold = 6;
+// A side wraps into two slot columns when it shows more than this many nodes.
+const wrapThreshold = 8;
+
+// Links-pane and neighborhood order: attention rank, then kind, then endpoint.
+// Items keep their other fields, so a renderer can carry its rows through.
+export function orderByAttention(items, freshnessRegion) {
+  return items.map(item => ({...item, attention: edgeAttention(item.edge, freshnessRegion)}))
+    .sort((a, b) => a.attention.rank - b.attention.rank ||
+      a.edge.kind.localeCompare(b.edge.kind) ||
+      a.edge.endpoint.localeCompare(b.edge.endpoint));
+}
+
+// Replace each unexpanded large group of bundle-eligible rows of one kind with a
+// bundle at the position of its first row. Other rows stay endpoints, in order.
+function bundleRows(rows, direction, state) {
+  const eligible = new Map();
+  for (const row of rows) {
+    if (!row.attention.bundleEligible) continue;
+    eligible.set(row.edge.kind, [...eligible.get(row.edge.kind) ?? [], row]);
+  }
+  const bundled = kind => eligible.get(kind)?.length > bundleThreshold
+    && !graphBundleExpanded(state, direction, kind);
+  const emitted = new Set();
+  const nodes = [];
+  for (const row of rows) {
+    const kind = row.edge.kind;
+    if (!row.attention.bundleEligible || !bundled(kind)) {
+      nodes.push({type: 'endpoint', direction, ...row});
+      continue;
+    }
+    if (emitted.has(kind)) continue;
+    emitted.add(kind);
+    const group = eligible.get(kind);
+    const statusCounts = {};
+    for (const item of group) {
+      const status = item.edge.reviewable ? item.attention.entry.status : 'not-reviewable';
+      statusCounts[status] = (statusCounts[status] ?? 0) + 1;
+    }
+    nodes.push({type: 'bundle', direction, kind, count: group.length, statusCounts,
+      unknownTypes: group.filter(item => item.annotation.type === null).length});
+  }
+  return nodes;
+}
+
 // Compose node-owned membership with independent freshness annotations. Bundles
 // keep their counts and status counts; expansion shows their rows. A bundle never
 // stands for a majority verdict.
@@ -435,43 +481,12 @@ export function neighborhoodLayout(input, graphRegion, freshnessRegion,
   const membership = neighborhoodMembership(input, graphRegion, types);
   const side = direction => {
     const member = membership[direction];
-    const rows = member.items.map(row => ({...row,
-      attention: edgeAttention(row.edge, freshnessRegion)}))
-      .sort((a, b) => a.attention.rank - b.attention.rank ||
-        a.edge.kind.localeCompare(b.edge.kind) ||
-        a.edge.endpoint.localeCompare(b.edge.endpoint));
-    const eligible = new Map();
-    for (const row of rows) {
-      if (!row.attention.bundleEligible) continue;
-      const group = eligible.get(row.edge.kind) ?? [];
-      group.push(row);
-      eligible.set(row.edge.kind, group);
-    }
-    const emitted = new Set();
-    const nodes = [];
-    for (const row of rows) {
-      const kind = row.edge.kind;
-      const group = eligible.get(kind);
-      if (row.attention.bundleEligible && group.length > 6 &&
-          !graphBundleExpanded(state, direction, kind)) {
-        if (emitted.has(kind)) continue;
-        emitted.add(kind);
-        const statusCounts = {};
-        for (const item of group) {
-          const status = item.edge.reviewable ? item.attention.entry.status : 'not-reviewable';
-          statusCounts[status] = (statusCounts[status] ?? 0) + 1;
-        }
-        nodes.push({type: 'bundle', direction, kind, count: group.length, statusCounts,
-          unknownTypes: group.filter(item => item.annotation.type === null).length});
-      } else {
-        nodes.push({type: 'endpoint', direction, ...row});
-      }
-    }
-    const compact = nodes.length > 8;
+    const nodes = bundleRows(orderByAttention(member.items, freshnessRegion), direction, state);
+    const compact = nodes.length > wrapThreshold;
     return {total: member.total, hidden: member.hidden, unknown: member.unknown,
       nodes: nodes.map((node, index) => ({...node,
-      column: compact ? index % 2 : 0, row: compact ? Math.floor(index / 2) : index})),
-    compact, columns: compact ? 2 : 1};
+        column: compact ? index % 2 : 0, row: compact ? Math.floor(index / 2) : index})),
+      compact, columns: compact ? 2 : 1};
   };
   return {center: membership.center, incoming: side('incoming'), outgoing: side('outgoing')};
 }
