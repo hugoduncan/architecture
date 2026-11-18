@@ -502,7 +502,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
 
 ## Code-shaper review follow-up — 2026-11-18
 
-- [ ] Use one region-availability rule in `viewer/presentation.mjs`.
+- [x] Use one region-availability rule in `viewer/presentation.mjs`.
   `edgeAttention`, `endpointAnnotation`, and `findingsAttention` each have a
   copy of the same failure → waiting → loading → stale → not-loaded cascade.
   `showEvidence` in `viewer/app.mjs` has a fourth form (`current`). The copies
@@ -512,7 +512,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
   and use it in the three functions. Keep the current messages and states.
   Run the Node tests.
 
-- [ ] Keep model-map and neighborhood geometry in one place. The map node size
+- [x] Keep model-map and neighborhood geometry in one place. The map node size
   is in three files with no link between them: `modelMapLayout` uses a 200 px
   slot, 100 px row, 840 px cluster step, and 820 px cluster width;
   `renderModelMap` uses `from.x + 180` and `y + 20` as edge anchors; and
@@ -526,7 +526,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
   renderer). Use one source for the slot width. Keep fixed coordinates. Run
   the Node tests and the renderer and layout checks.
 
-- [ ] Stop treating the type filter as a select facet. `facetNames` includes
+- [x] Stop treating the type filter as a select facet. `facetNames` includes
   `type`, so `listItems` computes `facets.type` with an `Array.isArray` branch
   for `absent`, and `renderFilters` then skips it with
   `name === 'type' && Array.isArray(facet.selected)`. The computed values are
@@ -537,7 +537,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
   the summary type control, and Clear filters. Run the Node tests and the
   renderer check.
 
-- [ ] Simplify the per-side work of `neighborhoodLayout`. The inner `side`
+- [x] Simplify the per-side work of `neighborhoodLayout`. The inner `side`
   function orders rows, groups eligible kinds, builds bundles with status
   counts, and places slots in one 40-line block. The thresholds `6` and `8`
   are unnamed literals. `renderRelationshipAttention` in `viewer/render.mjs`
@@ -548,7 +548,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
   layout and the links pane use. Keep the bundle, wrap, and order behavior.
   Run the Node tests and the renderer check.
 
-- [ ] Split the graph-area code of `viewer/app.mjs`. `showNeighborhood` sets the
+- [x] Split the graph-area code of `viewer/app.mjs`. `showNeighborhood` sets the
   mode visibility and renders the top-level cards, the model map, and the
   neighborhood. `listItems` is computed again in `showList`, `showMembership`,
   and both overview branches, and the same dependency list
@@ -563,7 +563,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
   focus, and mode behavior. Run the Node tests and the keyboard and
   neighborhood checks.
 
-- [ ] Use one builder for graph links in `viewer/render.mjs`. The neighborhood
+- [x] Use one builder for graph links in `viewer/render.mjs`. The neighborhood
   endpoint, the top-level card, and the map node each create an `a` with
   `href = '#neighborhood'`, `dataset.graphControl`, a click handler that calls
   `preventDefault` and `select`, and an `aria-label`. Extract one helper (for

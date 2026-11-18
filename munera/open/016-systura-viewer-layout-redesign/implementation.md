@@ -1558,3 +1558,33 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
 ## 2026-11-18 — code-shaper review
 
 - Added 6 steps to be addressed. The design-status step is still open.
+
+## 2026-11-18 — review follow-up 21: code-shaper review
+
+- Addressed 6 of 7 open review steps.
+- `regionAvailability(region, name)` in `presentation.mjs` gives the state and
+  cause; `edgeAttention`, `endpointAnnotation`, `findingsAttention`, and
+  `showEvidence` use it. Messages unchanged.
+- Map geometry constants are named once in `presentation.mjs`; `modelMap`
+  returns `node` size, cluster width, and edge `start`/`end` anchors; the
+  renderer sizes nodes and headings from them; CSS no longer copies them. The
+  neighborhood slot width is one CSS custom property (`--neighborhood-slot`)
+  with `grid-auto-columns`; the renderer no longer sets `gridTemplateColumns`.
+- `listItems.facets` covers `entity` and `lifecycle` only; type has its own
+  match and hidden count; both `Array.isArray` checks are removed.
+- `neighborhoodLayout`: named `bundleThreshold` (6) and `wrapThreshold` (8),
+  extracted `bundleRows`, and exported `orderByAttention`, which the links pane
+  also uses (render no longer calls `edgeAttention`).
+- `app.mjs`: `currentList()` (memoized on its inputs), `showGraph`,
+  `showTopLevel`, `showModelMap`, `showNeighborhood`. `graphState` owns the
+  selection; only `select` and Back dispatch `select`. No-op graph transitions
+  now return the same state, so the neighborhood key uses `graphState`, not
+  `graphState.expanded`.
+- `graphLink` in `render.mjs` builds neighborhood, top-level, and map links.
+- New Node tests: map node non-overlap and anchors, attention order, no-op
+  transition identity. 114 Node tests pass. Full foreground viewer run:
+  145 Python tests pass, including the 4 launcher tests.
+- Not updated: `viewer/README.md`, `ramora/systura-viewer.md`, and
+  `munera/plan.md` still state 111 Node tests and the follow-up 8 full run.
+- Design-status step blocked: it requires a `design.md` edit; this pass has
+  `design.md` as read-only context.
