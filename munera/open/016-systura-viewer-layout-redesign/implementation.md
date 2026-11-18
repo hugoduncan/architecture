@@ -1860,3 +1860,16 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
 ## 2026-11-18 — test review 19
 
 - Added 2 steps to be addressed. The design-status step is still open.
+
+## 2026-11-18 — review follow-up 36: test review 19
+
+- Addressed 2 review steps. `attention.test.mjs` and
+  `neighborhood-layout.test.mjs` no longer read `rank` or `bundleEligible`:
+  order is checked through `orderByAttention` (endpoints sort opposite to the
+  expected order), and bundling through `neighborhoodLayout` with 7 rows of
+  each case. `model-map.test.mjs` finds map edges by kind, source, and target.
+  `node --test viewer/tests/*.test.mjs`: 121 tests pass; doc counts updated
+  (119 → 121). Mutations of the pending-match rank and of the unknown bundle
+  flag each fail one test.
+- Design-status step still blocked: it requires a `design.md` edit; this pass
+  has `design.md` as read-only context.

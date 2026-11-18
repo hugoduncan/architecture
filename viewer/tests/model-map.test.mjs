@@ -79,9 +79,12 @@ test('map membership keeps fixed slots, visible-endpoint edges, and full outgoin
   const all = modelMap(modelMapLayout(graph), list(graph, '', {}, freshness), 'A');
   assert.equal(all.edges.length, 3);
   assert.ok(all.edges.every(item => item.selected));
-  assert.equal(all.edges[0].attention.group, 'attention');
-  assert.equal(all.edges[1].attention.group, 'unknown');
-  assert.equal(all.edges[0].attention.observation, freshness.good.observation);
+  const mapEdge = (view, kind, source = 'A', target = 'B') => view.edges.find(item =>
+    item.edge.kind === kind && item.edge.source === source && item.edge.target === target);
+  assert.equal(mapEdge(all, 'depends-on').attention.group, 'attention');
+  assert.equal(mapEdge(all, 'addresses').attention.group, 'unknown');
+  assert.equal(mapEdge(all, 'depends-on').attention.observation, freshness.good.observation);
+  assert.ok(mapEdge(all, 'refines', 'A', 'A'));
   const filtered = modelMap(modelMapLayout(graph), list(graph, 'A', {}, freshness), 'B');
   assert.deepEqual([filtered.total, filtered.visible, filtered.hidden], [3, 1, 2]);
   assert.equal(filtered.edges.length, 1); // Self-loop remains; absent endpoints never draw.

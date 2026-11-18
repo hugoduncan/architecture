@@ -1,6 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {attentionCounts, freshnessFacts, orderByAttention, freshnessFindings, findingsAttention, listItems, outgoingAttention, initialFilters} from '../presentation.mjs';
+import {attentionCounts, freshnessFacts, orderByAttention, freshnessFindings, findingsAttention, listItems, outgoingAttention, initialFilters,
+  neighborhoodLayout, graphViewState, graphViewTransition} from '../presentation.mjs';
 
 const edge = {source: 'D1', target: 'R1', kind: 'addresses', pin: 2, reviewable: true};
 // Per-source summaries are observed through listItems, as the list renders them,
@@ -21,20 +22,19 @@ const classify = (value, region) => {
 const regionFor = entries => ({phase: 'idle', stale: false, failure: null,
   good: {observation: {state: 'working'}, result: {dependencies: [], addresses: entries, diagnostics: []}}});
 
-test('pending attention preserves CLI categories and supplies ordering and bundle inputs', () => {
+test('pending attention preserves CLI categories', () => {
   const cases = [
-    [null, 'no-committed-target', 'attention', 2, false],
-    [2, 'mismatch', 'attention', 1, false],
-    [2, 'match', 'other', 4, true],
-    [2, 'no-committed-target', 'unknown', 3, false],
+    [null, 'no-committed-target', 'attention'],
+    [2, 'mismatch', 'attention'],
+    [2, 'match', 'other'],
+    [2, 'no-committed-target', 'unknown'],
   ];
-  for (const [pin, comparison, group, rank, bundleEligible] of cases) {
+  for (const [pin, comparison, group] of cases) {
     const displayed = {...edge, pin};
     const entry = {...displayed, status: 'pending', comparison};
     const region = regionFor([entry]);
     const annotation = classify(displayed, region);
-    assert.deepEqual([annotation.group, annotation.rank, annotation.bundleEligible],
-      [group, rank, bundleEligible]);
+    assert.equal(annotation.group, group);
     assert.equal(annotation.entry, entry);
     assert.equal(annotation.entry.status, 'pending');
     const summary = listed([displayed, displayed], region).outgoing.attention.D1;
@@ -43,6 +43,55 @@ test('pending attention preserves CLI categories and supplies ordering and bundl
     assert.deepEqual(listed([displayed, displayed], region, true).items.map(item => item.id),
       group === 'other' ? [] : ['D1']);
     assert.equal(freshnessFindings(region.good.result).counts[0].count, 1);
+  }
+});
+
+// One freshness case for each attention category, as rows of one kind from one
+// center. Endpoints sort opposite to the expected order, so the endpoint tie
+// break cannot produce it.
+const center = {id: 'CENTER', type: 'requirements'};
+const cases = {
+  stale: {pin: 2, status: 'stale', comparison: 'mismatch'},
+  mismatch: {pin: 2, status: 'pending', comparison: 'mismatch'},
+  noPin: {pin: null, status: 'unassessed', comparison: 'no-committed-target'},
+  unknown: {pin: 2, status: 'pending', comparison: 'no-committed-target'},
+  match: {pin: 2, status: 'pending', comparison: 'match'},
+  fresh: {pin: 2, status: 'fresh', comparison: 'match'},
+  notReviewable: {pin: 2, reviewable: false},
+};
+const caseRow = (name, endpoint, kind = 'depends-on') => {
+  const {status, comparison, reviewable = true, pin} = cases[name];
+  const row = {source: center.id, target: endpoint, endpoint, direction: 'outgoing', kind, pin, reviewable};
+  return {row, entry: reviewable ? {...row, status, comparison} : null};
+};
+const caseRegion = rows => regionFor(rows.map(item => item.entry).filter(Boolean));
+
+test('links order: stale or mismatch, no pin, unknown, pending match, fresh, not reviewable', () => {
+  const order = ['stale', 'mismatch', 'noPin', 'unknown', 'match', 'fresh', 'notReviewable'];
+  // Endpoints Z..T: the stale row is first, but its endpoint sorts last.
+  const rows = order.map((name, index) => caseRow(name, String.fromCharCode(90 - index)));
+  const region = caseRegion(rows);
+  const ordered = orderByAttention([...rows].reverse().map(({row}) => ({edge: row})), region);
+  const rankOrder = ordered.map(item => item.edge.endpoint);
+  // Stale and pending mismatch share one category; the endpoint orders them.
+  assert.deepEqual(rankOrder.slice(0, 2).sort(), ['Y', 'Z']);
+  assert.deepEqual(rankOrder.slice(2), ['X', 'W', 'V', 'U', 'T']);
+});
+
+test('pending match, fresh, and not-reviewable rows bundle; no-pin, mismatch, and unknown rows stay individual', () => {
+  const selected = graphViewTransition(graphViewState(), {type: 'select', id: center.id});
+  for (const name of Object.keys(cases)) {
+    const rows = Array.from({length: 7}, (_, index) => caseRow(name, `N${index}`));
+    const view = neighborhoodLayout({node: center, incoming: [], outgoing: rows.map(item => item.row)},
+      null, caseRegion(rows), initialFilters().type, selected);
+    const bundles = view.outgoing.nodes.filter(node => node.type === 'bundle');
+    if (['match', 'fresh', 'notReviewable'].includes(name)) {
+      assert.equal(bundles.length, 1, name);
+      assert.equal(bundles[0].count, 7, name);
+    } else {
+      assert.equal(bundles.length, 0, name);
+      assert.equal(view.outgoing.nodes.length, 7, name);
+    }
   }
 });
 
@@ -56,7 +105,7 @@ test('exact matching, pins, and ambiguity never invent clear status', () => {
   assert.equal(classify(edge, regionFor([entry])).status, 'fresh');
   assert.equal(classify(edge, regionFor([entry, entry])).status, 'unavailable');
   const notReviewable = classify({...edge, reviewable: false}, null);
-  assert.equal(notReviewable.rank, 6);
+  assert.equal(notReviewable.group, 'other');
   // Every edge has the same result shape; a non-reviewable edge retains nothing.
   assert.equal(notReviewable.status, 'not-reviewable');
   assert.equal(notReviewable.retained, null);

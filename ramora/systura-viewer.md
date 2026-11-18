@@ -47,7 +47,7 @@ measurements are complete. Narrow pages still require long scrolling. The later
 review follow-ups corrected long-ID map overlap and stale documentation. Test
 review follow-ups then removed test-only product code and changed many tests.
 Code-shaper review follow-ups then simplified product code and added tests.
-Now 119 Node tests pass. The last full viewer run followed code-shaper review 10
+Now 121 Node tests pass. The last full viewer run followed code-shaper review 10
 and ran in the foreground: all 145 viewer Python tests passed, including the 4
 launcher tests. No manual visual,
 spoken screen-reader, large-model performance, or full conformance claim is made.

@@ -59,7 +59,10 @@ test('attention and unknown links stay individual; mixed eligible statuses stay 
     comparison: index === 2 ? 'no-committed-target' : 'match'}));
   rows[1].pin = null;
   const view = neighborhoodLayout(input(rows), null, freshness(entries), nodeTypes, selected);
-  assert.deepEqual(view.outgoing.nodes.slice(0, 3).map(node => node.attention.rank), [1, 2, 3]);
+  // Stale, then no pin, then unknown: individual rows before the bundle.
+  assert.deepEqual(view.outgoing.nodes.slice(0, 3).map(node => node.edge.endpoint), ['N0', 'N1', 'N2']);
+  assert.deepEqual(view.outgoing.nodes.slice(0, 3).map(node => node.attention.group),
+    ['attention', 'attention', 'unknown']);
   const bundle = view.outgoing.nodes[3];
   assert.equal(bundle.count, 8);
   assert.deepEqual(bundle.statusCounts, {pending: 1, fresh: 7});

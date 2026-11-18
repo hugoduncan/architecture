@@ -989,7 +989,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
 
 ## Test review 19 follow-up — 2026-11-18
 
-- [ ] Stop asserting the internal `rank` and `bundleEligible` values. In
+- [x] Stop asserting the internal `rank` and `bundleEligible` values. In
   `viewer/tests/attention.test.mjs`, "pending attention preserves CLI
   categories…" asserts `annotation.rank` (2, 1, 4, 3) and
   `annotation.bundleEligible`, and "exact matching…" asserts
@@ -1007,7 +1007,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
   bundle; no-pin, mismatch, and unknown rows stay individual. Keep the
   `group`, `entry`, CLI status, and count checks. Run the Node tests.
 
-- [ ] Stop identifying map edges by position in
+- [x] Stop identifying map edges by position in
   `viewer/tests/model-map.test.mjs` "map membership keeps fixed slots…"
   (`all.edges[0]` is the `depends-on` edge, `all.edges[1]` is the
   `addresses` edge). This fixes the output order of `modelMap` edges to the
