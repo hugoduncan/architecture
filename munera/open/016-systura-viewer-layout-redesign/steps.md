@@ -1015,3 +1015,19 @@ Record results and limits in `implementation.md`, with evidence or commit refere
   rendered paths in `render.html`. Find each edge by its `edge.kind` (and its
   source and target), then assert its attention group and observation. Run
   the Node tests.
+
+## Documentation review 4 follow-up — 2026-11-18
+
+- [ ] Correct the stale verification sentence in the last paragraph of the
+  `viewer/README.md` "Verification evidence" section: "Focused renderer,
+  layout, keyboard, observation, and Node checks passed after these changes;
+  the full Python regression was not repeated in the foreground." It refers
+  to the test-review follow-ups, but the first paragraph of the same section
+  states that the foreground 145-test viewer run after code-shaper review 10
+  passed, and that run covers test reviews 1–14 and the code-shaper
+  follow-ups. The sentence also omits the code-shaper follow-ups. State
+  instead: the viewer run after code-shaper review 10 covers the earlier
+  follow-ups; the test review 15–19 follow-ups (test changes and the removed
+  `edgeAttention` export) have Node and renderer checks only; the full
+  Systura Python regression (408 tests) was last run in slice 5a. Keep
+  `ramora/systura-viewer.md` consistent. Check changed local links.
