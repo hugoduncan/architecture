@@ -107,7 +107,8 @@ h2, h3, p, li, summary { overflow-wrap: anywhere; }
 .neighborhood-side article { width: 12rem; overflow-wrap: anywhere; border-top: 2px solid; }
 .neighborhood-side article[data-attention="attention"] { border-top-style: dashed; }
 .neighborhood-side article[data-attention="unknown"] { border-top-style: dotted; }
-.neighborhood-side button { width: 100%; min-height: 2.5rem; overflow-wrap: anywhere; }
+.neighborhood-side a { display: block; box-sizing: border-box; padding: .4rem; }
+.neighborhood-side button, .neighborhood-side a { width: 100%; min-height: 2.5rem; overflow-wrap: anywhere; }
 .neighborhood-center { width: 12rem; align-self: center; overflow-wrap: anywhere; }
 .neighborhood-focus-title { display: none; }
 .neighborhood-side article:focus-within .neighborhood-focus-title,

@@ -652,3 +652,20 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
   activation, and full regression remain unverified for the new renderer.
   Clojure standards were read; no Clojure changed. No new project choice or design
   deviation. Task notes suffice for this unwired change; state.md remains accurate.
+
+
+## 2026-11-18 — slice 3c: native graph links
+
+- The standalone neighborhood renderer now uses native endpoint links with a
+  constant local fragment and intercepted selection. Authored IDs never become
+  URLs. Endpoint and bundle controls expose stable graph identities for the next
+  application focus-restoration slice. No new component, dependency, or read.
+- Verification: 104 Node tests and the real-Chromium renderer test passed without
+  mocks. DOM checks cover focus, selection without fragment navigation, and stable
+  endpoint identity after replacement. Application wiring, CSS measurements, and
+  integrated keyboard navigation remain unchecked; this is not a completed graph UI.
+- Next: include anchors in application focus restoration and prefer graph-control
+  identity over position/text when annotations change. Wire full regional inputs
+  and expansion state before replacing the old diagram assertions. No Clojure
+  changed; its standards were read. Design scope and project choices are unchanged.
+  Task notes suffice; no completed feature or structure shift requires state.md.

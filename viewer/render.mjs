@@ -377,13 +377,22 @@ export function renderNeighborhoodLayout(container, input, select, expand) {
       row.style.gridColumn = String(item.column + 1);
       row.style.gridRow = String(item.row + 1);
       if (item.type === 'bundle') {
-        row.append(button(document, `+${item.count} ${item.kind}`, item,
-          value => expand(value.direction, value.kind)),
-        element(document, 'p', `Status counts: ${JSON.stringify(item.statusCounts)}; unknown types: ${item.unknownTypes}`));
+        const control = button(document, `+${item.count} ${item.kind}`, item,
+          value => expand(value.direction, value.kind));
+        control.dataset.graphControl = JSON.stringify([direction, 'bundle', item.kind]);
+        row.append(control, element(document, 'p',
+          `Status counts: ${JSON.stringify(item.statusCounts)}; unknown types: ${item.unknownTypes}`));
       } else {
         const {edge, annotation, attention} = item;
         const name = `${edge.endpoint}${annotation.title === null ? '' : ': ' + annotation.title}`;
-        const control = button(document, side.compact ? edge.endpoint : name, edge.endpoint, select);
+        const control = element(document, 'a', side.compact ? edge.endpoint : name);
+        // The fragment is local and constant; authored IDs never become URLs.
+        control.href = '#neighborhood';
+        control.dataset.graphControl = JSON.stringify([direction, edge.source, edge.kind, edge.target]);
+        control.addEventListener('click', event => {
+          event.preventDefault();
+          select(edge.endpoint);
+        });
         control.setAttribute('aria-label', `Open ${name}; ${edge.source} → ${edge.target}; ${edge.kind}; ${attention.message}`);
         control.title = name;
         const title = element(document, 'span', name);

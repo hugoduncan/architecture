@@ -205,16 +205,23 @@ try {
     kind: 'depends-on', pin: null, reviewable: true}));
   const interactiveInput = {node, incoming: [], outgoing: neighborhoodRows};
   renderNeighborhoodLayout(target, neighborhoodLayout(interactiveInput), select, () => {});
-  assert(target.querySelectorAll('button').length === 9, 'unknown reviewable rows stay individual');
-  const endpointControl = target.querySelector('button');
+  assert(target.querySelectorAll('a[href="#neighborhood"]').length === 9, 'unknown reviewable rows stay individual');
+  const endpointControl = target.querySelector('a');
   assert(endpointControl.getAttribute('aria-label').includes('R1 → N0'), 'directed accessible name');
+  endpointControl.focus();
+  assert(document.activeElement === endpointControl, 'native endpoint link accepts focus');
+  const endpointIdentity = endpointControl.dataset.graphControl;
   endpointControl.click();
+  assert(location.hash === '', 'selection does not change browser fragment');
   assert(selected === 'N0', 'neighborhood endpoint navigation');
   assert(target.textContent.includes('9 retained with unknown type') &&
     target.textContent.includes('Graph not loaded'), 'unknown types and causes visible');
   assert(target.querySelector('.neighborhood-side').style.gridTemplateColumns === 'repeat(1, 12rem)' &&
     target.querySelectorAll('.neighborhood-side')[1].style.gridTemplateColumns === 'repeat(2, 12rem)',
     'compact slots do not shrink labels');
+  renderNeighborhoodLayout(target, neighborhoodLayout(interactiveInput), select, () => {});
+  assert(target.querySelector('a').dataset.graphControl === endpointIdentity,
+    'endpoint identity survives presentation replacement');
   let expansion;
   const bundledInput = {...interactiveInput, outgoing: neighborhoodRows.map(row =>
     ({...row, kind: 'refines', reviewable: false}))};
