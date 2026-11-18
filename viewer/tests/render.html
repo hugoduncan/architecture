@@ -1,4 +1,5 @@
 <!doctype html><meta charset="utf-8"><title>Renderer checks</title>
+<link rel="stylesheet" href="../viewer.css">
 <div id="list"></div><div id="detail"></div><pre id="result">NOT RUN</pre>
 <script type="module">
 import { neighborhoodLayout, findingsAttention, listItems, detail } from '../presentation.mjs';
@@ -219,6 +220,33 @@ try {
   assert(target.querySelector('.neighborhood-side').style.gridTemplateColumns === 'repeat(1, 12rem)' &&
     target.querySelectorAll('.neighborhood-side')[1].style.gridTemplateColumns === 'repeat(2, 12rem)',
     'compact slots do not shrink labels');
+  // Measure the packaged styles with real graph annotations at a narrow width.
+  const titleGraph = {phase: 'idle', stale: false, failure: null, good: {
+    observation: {state: 'working'}, result: {nodes: neighborhoodRows.map(row => ({
+      id: row.endpoint, type: 'requirements', title: `Endpoint title ${row.endpoint} ${'long'.repeat(40)}`}))}}};
+  target.style.width = '288px';
+  renderNeighborhoodLayout(target, neighborhoodLayout(interactiveInput, titleGraph), select, () => {});
+  const graphArea = target.querySelector('.interactive-neighborhood');
+  const compactLink = target.querySelector('a');
+  const focusTitle = target.querySelector('.neighborhood-focus-title');
+  assert(compactLink.textContent === 'N0' && compactLink.getAttribute('aria-label').includes('Endpoint title N0'),
+    'compact link keeps its full annotated accessible name');
+  assert(getComputedStyle(focusTitle).display === 'none', 'compact title starts hidden');
+  compactLink.focus();
+  assert(getComputedStyle(focusTitle).display !== 'none' && focusTitle.textContent.includes('Endpoint title N0'),
+    'keyboard focus reveals the full graph title');
+  assert(getComputedStyle(compactLink).outlineStyle !== 'none', 'graph link has visible keyboard focus');
+  assert(graphArea.clientWidth <= 288 && graphArea.scrollWidth > graphArea.clientWidth,
+    'narrow graph scrolls locally instead of shrinking nodes');
+  const boxes = [...target.querySelectorAll('.neighborhood-side article')].map(item => item.getBoundingClientRect());
+  assert(boxes.every(box => box.width >= 192), 'fixed readable node widths');
+  assert(boxes[1].left >= boxes[0].right && boxes[2].top >= boxes[0].bottom,
+    'compact columns and rows do not overlap');
+  graphArea.scrollLeft = graphArea.scrollWidth;
+  assert(graphArea.scrollLeft > 0, 'narrow endpoints remain reachable by local scrolling');
+  compactLink.blur();
+  assert(getComputedStyle(focusTitle).display === 'none', 'title hides after focus leaves');
+  target.style.removeProperty('width');
   renderNeighborhoodLayout(target, neighborhoodLayout(interactiveInput), select, () => {});
   assert(target.querySelector('a').dataset.graphControl === endpointIdentity,
     'endpoint identity survives presentation replacement');

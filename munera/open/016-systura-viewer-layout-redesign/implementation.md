@@ -686,3 +686,18 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
   dependencies, components, or project choices changed. Clojure standards were read;
   no Clojure changed. Design scope is unchanged. Task notes suffice; no completed
   feature or structure shift requires a working-state update.
+
+
+## 2026-11-18 — slice 3e: neighborhood style verification
+
+- The real-DOM renderer fixture now loads packaged CSS. It verifies full graph
+  titles on keyboard focus, meaningful compact-link names, visible focus, fixed
+  12rem node widths, non-overlapping two-column rows, and local scrolling within
+  a 288 px pane. No product change was needed; no new component or dependency.
+- Verification: all 104 Node tests and the real-Chromium renderer test passed,
+  without mocks. This is standalone renderer evidence, not integrated graph
+  navigation or a final 320 px page check. Full regression was not repeated.
+- Next: wire the renderer and full regional inputs into the application, then
+  replace obsolete diagram assertions. Design and project choices are unchanged.
+  Clojure standards were read; no Clojure changed. Task notes suffice because no
+  completed feature or project structure changed.
