@@ -751,3 +751,21 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
 - Next: integrated bundle keyboard coverage, then overview modes. Full regression
   remains open. No component, dependency, read, or design choice changed; task
   notes suffice because this test-only slice has no feature or structure shift.
+
+
+## 2026-11-18 — slice 3i: integrated bundle keyboard checks
+
+- Added one real-Chromium bundle smoke flow with nine Refines children. Space
+  and Enter expand the bundle; all nine links remain in the links pane. Expansion
+  keeps selection and observations and adds no API reads. Navigation and Back
+  reset expansion. No mocks, dependencies, components, or read changes.
+- The check found that the app's neighborhood destination could not receive
+  fallback focus after its bundle button was removed. Added `tabindex="-1"`;
+  focus now returns to that region, then Tab reaches an expanded endpoint.
+- Verification: 104 Node tests and all four browser keyboard tests passed. The
+  strengthened bundle read/count assertions then passed again. Initial runs
+  exposed an incorrect test selector and the focus bug above. No Clojure changed;
+  its standards were read. Full regression and final layout checks remain open.
+- Next: finish the neighborhood status legend and remaining integration checklist,
+  then overview modes. Design scope is unchanged. No new Systura choice; task
+  notes suffice because this fix adds no feature or project structure.

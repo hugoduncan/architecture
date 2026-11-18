@@ -56,12 +56,12 @@ Record results and limits in `implementation.md`, with evidence or commit refere
 - [x] Align the standalone renderer with native endpoint links and stable endpoint/bundle identities; verify local navigation and focus in Chromium. Application focus restoration remains in the wiring slice.
 - [x] Preserve endpoint and bundle focus by stable graph-control identity across render replacement; verify changed labels, order, counts, and removed-control fallback in Chromium. Integrated graph wiring remains below.
 - [x] Verify packaged neighborhood CSS in real Chromium: fixed node widths, non-overlapping compact columns, focus-visible full titles, and local scrolling at narrow pane widths. Application integration remains below.
-- [ ] Render selectable neighborhood endpoints with accessible names, fixed readable node sizes, focus-visible titles, and source-to-target arrows.
+- [x] Render selectable neighborhood endpoints with accessible names, fixed readable node sizes, focus-visible titles, and source-to-target arrows. Standalone style checks and integrated pointer/keyboard flows pass.
 - [ ] Wire graph selection and bundle activation for pointer and keyboard; preserve complete links-pane navigation and show hidden counts and status legend.
 - [x] Recompute neighborhood type annotations, membership, counts, and bundle inputs on graph-region state changes (not only successful-result replacement), node replacement, and type toggles; show unavailable-type causes and separate graph/node provenance without new reads.
 - [x] Replace obsolete non-interactive/hidden-diagram test assertions with an integrated neighborhood smoke scenario; retain directed-edge, parallel-edge, and read-order checks. Existing keyboard flows retain Back coverage.
 - [x] Extend existing real-browser flows for keyboard endpoint activation and type-toggle counts, including hidden selected type and restored parallel edges.
-- [ ] Add integrated bundle keyboard activation coverage.
+- [x] Add integrated bundle keyboard activation coverage: Space/Enter expansion, complete links, unchanged selection/observations, no API reads, and reset after navigation. Fix the neighborhood focus fallback with `tabindex="-1"`.
 - [x] Repair the legacy SVG center assertions in `test_systura_viewer_browser_evidence_pending_app.py`; preserve identity, revision, lifecycle, and pending behavior coverage. The standalone `renderDetail` SVG checks in observations still exercise a supported default renderer, not the app.
 
 ## 4. Overview modes and width

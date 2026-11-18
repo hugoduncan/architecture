@@ -22,7 +22,10 @@ class BrowserKeyboardTests(RepoFixture):
     def test_keyboard_structural_findings(self):
         self.run_keyboard(structural=True)
 
-    def run_keyboard(self, occurrences=False, structural=False):
+    def test_keyboard_neighborhood_bundle(self):
+        self.run_keyboard(bundles=True)
+
+    def run_keyboard(self, occurrences=False, structural=False, bundles=False):
         browser = (os.environ.get('CHROMIUM') or shutil.which('chromium')
                    or '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome')
         if not Path(browser).is_file() or not shutil.which('node'):
@@ -34,6 +37,13 @@ class BrowserKeyboardTests(RepoFixture):
             self.repo.commit('second keyboard basis', {
                 'R1': {'links': [('Depends on', 'R2@1', 'R2')]},
                 'R2': {'body': 'Second keyboard basis.'}})
+        if bundles:
+            self.repo.commit('bundle model', {
+                'ROOT': {},
+                **{f'CHILD{i}': {'title': f'Child {i}',
+                                  'links': [('Refines', 'ROOT', 'ROOT')]}
+                   for i in range(9)},
+            })
         before = tree_state(self.repo.root)
         head = self.repo.git('rev-parse', 'HEAD')
         adapter = ReadAdapter(self.repo.root)
@@ -44,11 +54,13 @@ class BrowserKeyboardTests(RepoFixture):
             try:
                 with tempfile.TemporaryDirectory() as profile:
                     result = subprocess.run([
-                        'node', str(Path(__file__).resolve().parents[1] / ('viewer/tests/keyboard-structural.mjs' if structural else 'viewer/tests/keyboard-occurrences.mjs' if occurrences else 'viewer/tests/keyboard.mjs')),
+                        'node', str(Path(__file__).resolve().parents[1] / ('viewer/tests/keyboard-bundles.mjs' if bundles else 'viewer/tests/keyboard-structural.mjs' if structural else 'viewer/tests/keyboard-occurrences.mjs' if occurrences else 'viewer/tests/keyboard.mjs')),
                         browser, profile, f'http://127.0.0.1:{server.server_port}/',
                     ], capture_output=True, text=True, timeout=60)
                     self.assertEqual(0, result.returncode, result.stdout + result.stderr)
-                    if structural:
+                    if bundles:
+                        self.assertIn('PASS: keyboard neighborhood bundle', result.stdout)
+                    elif structural:
                         self.assertIn('PASS: keyboard structural findings', result.stdout)
                     elif occurrences:
                         self.assertIn('PASS: keyboard occurrence choice', result.stdout)
