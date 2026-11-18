@@ -208,7 +208,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
 
 ## Test review follow-up 3 — 2026-11-18
 
-- [ ] Remove the test-only input paths that this task added to
+- [x] Remove the test-only input paths that this task added to
   `viewer/presentation.mjs`. The only production caller, `viewer/app.mjs`,
   always passes an array for `filters.type`, a graph with `edges`, a type array
   to `neighborhoodLayout`, and its own `graphState`. Only tests use the other
@@ -223,7 +223,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
   `neighborhoodLayout(...)` calls in `viewer/tests/render.html`). Keep every
   behavior assertion. Run the Node tests and the renderer check.
 
-- [ ] Replace the CSS-mechanism assertions in
+- [x] Replace the CSS-mechanism assertions in
   `tests/test_systura_viewer_browser_layout.py` with checks of the observable
   result. Line 79 requires `whiteSpace === 'nowrap'`; assert instead that a
   list row and a relationship row each use one line (for example, row height
@@ -235,7 +235,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
   rule, not a behavior. Remove it; the Widen graph checks already cover hidden
   panes. Keep the other layout assertions.
 
-- [ ] Make the model-map assertions independent of exact style values and the
+- [x] Make the model-map assertions independent of exact style values and the
   inline-style mechanism. `viewer/tests/render.html` requires opacity `'1'` and
   `'0.25'` (lines 340–341) and `strokeDasharray === '8px, 4px'` (line 373);
   assert instead that the selected links are more prominent than the other

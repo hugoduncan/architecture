@@ -1300,3 +1300,33 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
 ## 2026-11-18 — test review 3
 
 - Added 3 steps to be addressed. The design-status step is still open.
+
+## 2026-11-18 — review follow-up 9: test review 3
+
+- Addressed 3 of 4 open review steps (53e8bed, 58bde59, d19dddb).
+- `presentation.mjs`: removed the scalar `filters.type` branch, the
+  `graph.edges ?? []` fallback, and the `types`/`state` defaults of
+  `neighborhoodLayout` and `neighborhoodMembership`. The `listItems` filter and
+  freshness defaults are also removed, because `{}` has no type array. New
+  exports `nodeTypes` and `initialFilters()` are the single source for the app's
+  cleared filters. `app.mjs` uses them. Tests pass the app shapes: complete
+  filters, graphs with `edges`, typed nodes, explicit types and graph state.
+  Also updated: `render.html` (long-ID map fixture type `requirement` →
+  `requirements`) and the `listItems` calls in the observation test.
+- Layout test: list and relationship rows with long titles are checked for one
+  line (all text fragments share one horizontal band). The fixture R2 title is
+  now long. Panes and the open drawer accept their own scroll offset while the
+  document stays unscrolled. The `hidden` filter-bar check is removed. Limit:
+  the scroll-offset check does not separate `overflow: auto` from
+  `overflow: hidden`, because a script can scroll both. CSS mutations showed
+  that the one-line checks fail when rows wrap, and that the scroll check fails
+  for `overflow: visible`.
+- Model-map checks: selected links have more prominence (opacity × stroke
+  width); attention, unknown, and other links have three different line styles;
+  node positions relative to the canvas and the canvas size are compared, not
+  inline styles.
+- Verification: 111 Node tests; render, observation, layout, and neighborhood
+  checks pass; app, facets, empty, keyboard, and hostile flows pass (8 tests).
+  The full Python regression was not repeated.
+- Design-status step blocked: it requires a `design.md` edit; this pass has
+  `design.md` as read-only context.
