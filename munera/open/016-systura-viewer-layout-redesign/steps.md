@@ -499,3 +499,74 @@ Record results and limits in `implementation.md`, with evidence or commit refere
   follow-ups have focused checks only, and that the foreground launcher
   evidence is from slice 5a. `ramora/systura-viewer.md` (Product scope) does
   not say "after these changes"; keep its wording consistent with the README.
+
+## Code-shaper review follow-up — 2026-11-18
+
+- [ ] Use one region-availability rule in `viewer/presentation.mjs`.
+  `edgeAttention`, `endpointAnnotation`, and `findingsAttention` each have a
+  copy of the same failure → waiting → loading → stale → not-loaded cascade.
+  `showEvidence` in `viewer/app.mjs` has a fourth form (`current`). The copies
+  can become different, and the cause text differs only by the read name
+  ("Freshness read …", "Graph read …"). Add one pure function that returns the
+  state and cause of a region (for example `regionAvailability(region, name)`),
+  and use it in the three functions. Keep the current messages and states.
+  Run the Node tests.
+
+- [ ] Keep model-map and neighborhood geometry in one place. The map node size
+  is in three files with no link between them: `modelMapLayout` uses a 200 px
+  slot, 100 px row, 840 px cluster step, and 820 px cluster width;
+  `renderModelMap` uses `from.x + 180` and `y + 20` as edge anchors; and
+  `viewer/viewer.css` sets `.model-map-node` to 180 × 80 px and
+  `.model-map-canvas h3` to 820 px. The neighborhood slot width `12rem` is in
+  `renderNeighborhoodLayout` (`gridTemplateColumns`) and in the CSS. A change
+  to one value moves edge anchors off the nodes or makes nodes overlap. Name
+  the map constants once in `presentation.mjs`, return node and cluster size
+  and edge anchor points in the `modelMap` output, and let the renderer set the
+  node size from it (or let the CSS own the value and remove the copy from the
+  renderer). Use one source for the slot width. Keep fixed coordinates. Run
+  the Node tests and the renderer and layout checks.
+
+- [ ] Stop treating the type filter as a select facet. `facetNames` includes
+  `type`, so `listItems` computes `facets.type` with an `Array.isArray` branch
+  for `absent`, and `renderFilters` then skips it with
+  `name === 'type' && Array.isArray(facet.selected)`. The computed values are
+  never used, and `absent` is true when the model has no node of a selected
+  type (for example, no qualities). `filters.type` is always an array. Keep
+  `facets` for `entity` and `lifecycle` only, remove both `Array.isArray`
+  checks, and report the type hidden count directly. Keep the hidden counts,
+  the summary type control, and Clear filters. Run the Node tests and the
+  renderer check.
+
+- [ ] Simplify the per-side work of `neighborhoodLayout`. The inner `side`
+  function orders rows, groups eligible kinds, builds bundles with status
+  counts, and places slots in one 40-line block. The thresholds `6` and `8`
+  are unnamed literals. `renderRelationshipAttention` in `viewer/render.mjs`
+  has a copy of the same attention order (rank, kind, endpoint) and calls
+  `edgeAttention`, so presentation logic is in the renderer. Name the two
+  thresholds, extract the bundle step into a pure function, and export one
+  attention-order comparator (or a pure ordered-groups function) that both the
+  layout and the links pane use. Keep the bundle, wrap, and order behavior.
+  Run the Node tests and the renderer check.
+
+- [ ] Split the graph-area code of `viewer/app.mjs`. `showNeighborhood` sets the
+  mode visibility and renders the top-level cards, the model map, and the
+  neighborhood. `listItems` is computed again in `showList`, `showMembership`,
+  and both overview branches, and the same dependency list
+  (`byId('search').value, ...Object.values(filters), region('freshness')`) is
+  written three times. The selection has two owners: the module `selected` and
+  `graphState.selected`, which `showNeighborhood` copies with a `select`
+  transition on each render. The top-level handler dispatches `select` and
+  then `select(id)` dispatches it again. The `update` key also reads the
+  internal `graphState.expanded`. Use one function for the current list input,
+  one render function for each mode, and one selection owner (dispatch the
+  graph `select` transition only from `select` and Back). Keep the read order,
+  focus, and mode behavior. Run the Node tests and the keyboard and
+  neighborhood checks.
+
+- [ ] Use one builder for graph links in `viewer/render.mjs`. The neighborhood
+  endpoint, the top-level card, and the map node each create an `a` with
+  `href = '#neighborhood'`, `dataset.graphControl`, a click handler that calls
+  `preventDefault` and `select`, and an `aria-label`. Extract one helper (for
+  example `graphLink(document, text, identity, id, label, select)`), so the
+  local-fragment rule and focus identity are in one place. Keep the
+  accessible names and focus restoration. Run the renderer and keyboard checks.
