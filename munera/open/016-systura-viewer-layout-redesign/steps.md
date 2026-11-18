@@ -1130,3 +1130,27 @@ Record results and limits in `implementation.md`, with evidence or commit refere
   name `node` now holds the detail input from `currentDetail()`, not the node
   read that `node` means in `show()` and `showLinks`. Rename it (for example
   `input`). Run the Node tests and the neighborhood check.
+
+## Code-shaper review 13 follow-up — 2026-11-18
+
+- [ ] Key the detail render with the one keyed-value rule. `show()` in
+  `viewer/app.mjs` keeps a separate `shownDetail` variable and a single-use
+  `nodeChanged` local for the `renderDetail` call. The other render
+  boundaries use `changed`/`update` ("One rule for every keyed value").
+  Replace them with `changed(byId('detail'), [node])` and remove
+  `shownDetail` and `nodeChanged`. Keep the clear of `detail` and
+  `relationships` when the node is unavailable, and keep `showLinks` after
+  the detail render. Run the Node tests, the neighborhood check, and the
+  empty-model and observation browser tests.
+
+- [ ] Remove the duplicate anchor check in `viewer/tests/model-map.test.mjs`.
+  "map link paths run from start to end and stay distinct…" calls
+  `map(graph)` twice (`edges` and `layout`), and its loop again checks that
+  each path end lies inside its node box. That is a weaker copy of the
+  `onBoundary` check in "map node size and edge anchors come from the
+  layout…". Since follow-up 39, the edges have no `start`/`end`, so the name
+  is also stale. Call `map(graph)` once; keep the count and distinct-path
+  assertions; move `onBoundary` beside `pathEnds` and use it for the
+  parallel and self-loop paths, or remove the second loop. Rename the test
+  (for example "map link paths stay distinct for parallel kinds and
+  self-loops"). Run the Node tests.
