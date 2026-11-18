@@ -305,7 +305,7 @@ function unknownAttention(message) {
 
 // One result shape for every edge. `status` is the count key: the CLI status of
 // the matched entry, `not-reviewable`, or `unavailable` with no unique entry.
-export function edgeAttention(edge, region) {
+function edgeAttention(edge, region) {
   if (!edge.reviewable) return {group: 'other', rank: 6, message: 'Not reviewable',
     bundleEligible: true, entry: null, observation: null, status: 'not-reviewable', retained: null};
   const observation = region?.good?.observation ?? null;

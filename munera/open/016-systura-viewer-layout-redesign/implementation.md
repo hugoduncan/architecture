@@ -1832,3 +1832,12 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
 ## 2026-11-18 — test review 17
 
 - Added 1 step to be addressed. The design-status step is still open.
+
+## 2026-11-18 — review follow-up 34: test review 17
+
+- Addressed 1 review step. `edgeAttention` is no longer exported.
+  `attention.test.mjs` reads each classification from the item of
+  `outgoingAttention(graph, region).attention[source]`; all cases are kept.
+  `node --test viewer/tests/*.test.mjs`: 119 tests pass.
+- Design-status step still blocked: it requires a `design.md` edit; this pass
+  has `design.md` as read-only context.
