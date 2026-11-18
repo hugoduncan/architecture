@@ -382,7 +382,7 @@ dated evidence in implementation.md, and a commit. All nine implementation slice
 
 ## Code-shaper re-review follow-up — 2026-11-17
 
-- [ ] Replace chained source-text edits in
+- [x] Replace chained source-text edits in
   `tests/test_systura_viewer_evidence_ordering.py` `check_status_overlap` with
   explicit browser scenarios and data parameters. The helper uses `page.index`,
   slices, and repeated `replace` calls to derive same-key, different-key, loaded,

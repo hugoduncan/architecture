@@ -67,8 +67,9 @@ class EvidenceOrderingTests(RepoFixture):
         completed = threading.Event()
         outcomes, reads, arguments, errors = [], [], [], []
         armed = threading.Event()
-        page = Path('viewer/index.html').read_text().replace('</body>', r"""
-<script type="module">
+        options = json.dumps(dict(action=action, loaded=loaded, choice=choice,
+                                  changed_set=changed_set, refresh=refresh))
+        scenario = '<script type="module">\nconst options = ' + options + ';' + r"""
 const assert = (value, message) => { if (!value) throw Error(message); };
 const wait = predicate => new Promise(resolve => {
   if (predicate()) return resolve();
@@ -80,15 +81,40 @@ const wait = predicate => new Promise(resolve => {
 const ready = id => document.querySelector(`#${id}-observation [data-state="ready"]`);
 const click = id => [...document.querySelectorAll('#list button')]
   .find(button => button.textContent.startsWith(id + ':')).click();
-let outcome;
-try {
+async function prepare({loaded, choice, refresh = false}) {
   await wait(() => ready('freshness'));
   click('R2');
   await wait(() => ready('detail-status'));
+  if (loaded) {
+    document.querySelector('#detail [data-inspect-location]').click();
+    await wait(() => document.querySelector(
+      '#evidence-comparison [data-role="basis-pane"] [data-state="ready"]'));
+    assert(document.querySelector('#evidence-source-content').textContent.includes('R2'),
+      'old source loaded before overlap');
+    assert(document.querySelector('#evidence-comparison [data-role="basis-pane"]').textContent
+      .includes('R1@1'), 'old basis loaded before overlap');
+  }
+  const basis = document.querySelector('#evidence-comparison [data-role="basis-pane"]');
+  let chosenText;
+  if (choice) {
+    const choices = basis.querySelectorAll('article button');
+    assert(choices.length === 2, 'two real retained occurrences');
+    assert(!basis.querySelector('[data-role="retained-basis"]'), 'no default choice');
+    choices[1].click();
+    chosenText = basis.querySelector('[data-role="retained-basis"] pre').textContent;
+    assert(basis.querySelectorAll('button[aria-pressed="true"]').length === 1,
+      'one explicit choice');
+  }
   await fetch('/arm', {method: 'POST'});
   const inspect = document.querySelector('#detail [data-inspect-location]');
-  inspect.click();
+  if (refresh) document.querySelector('#refresh').click();
+  else inspect.click();
   assert((await fetch('/blocked', {method: 'POST'})).ok, 'CLI entry barrier');
+  return {inspect, basis, chosenText};
+}
+
+async function closeScenario(options) {
+  const {inspect} = await prepare(options);
   document.querySelector('#close-evidence').click();
   assert(document.querySelector('#evidence').hidden, 'Close hides evidence immediately');
   assert(document.activeElement === inspect, 'Close returns focus to Inspect');
@@ -102,19 +128,26 @@ try {
   assert(!document.querySelector('#evidence-status-content').textContent, 'late status discarded');
   assert(!document.querySelector('#evidence-source-content').textContent, 'no source evidence');
   assert(!document.querySelector('#evidence-agreement').textContent, 'no agreement after Close');
-  outcome = 'PASS';
-} catch (error) { outcome = 'FAIL: ' + error.message; }
-await fetch('/result', {method: 'POST', body: outcome});
-</script></body>""")
-        if action == 'same-key':
-            start = page.index("  document.querySelector('#close-evidence').click();")
-            end = page.index("  outcome = 'PASS';", start)
-            page = page[:start] + r"""
+}
+
+async function sameKeyScenario(options) {
+  const {choice, changed_set: changedSet} = options;
+  const {inspect, basis, chosenText} = await prepare(options);
+
+  if (choice) {
+    assert(basis.querySelector('[data-role="retained-basis"] pre').textContent === chosenText,
+      'held same-key read retains chosen text');
+  }
   inspect.click();
   assert(!document.querySelector('#evidence').hidden, 'same-key Inspect stays open');
   if (!document.querySelector('#evidence-source-content dl')) {
     assert(!document.querySelector('#evidence-status-content pre'),
       'no status fields before entry release');
+  }
+
+  if (changedSet) {
+    assert((await fetch('/change-occurrences', {method: 'POST'})).ok,
+      'external commit adds a retained occurrence while status is held');
   }
   await fetch('/release', {method: 'POST'});
   await wait(() => document.querySelector(
@@ -125,26 +158,71 @@ await fetch('/result', {method: 'POST', body: outcome});
     'replacement source completes');
   assert(document.querySelector('#evidence-comparison').textContent.includes('R1@1'),
     'replacement retained basis completes');
+
+  if (changedSet) {
+    assert(basis.querySelectorAll('article button').length === 3,
+      'retry sees the changed retained occurrence set');
+    assert(!basis.querySelector('button[aria-pressed="true"]')
+      && !basis.querySelector('[data-role="retained-basis"]'),
+      'changed occurrence set clears choice and exact content without a default');
+    basis.querySelectorAll('article button')[0].click();
+    assert(basis.querySelectorAll('button[aria-pressed="true"]').length === 1
+      && basis.querySelector('[data-role="retained-basis"] pre'),
+      'a new explicit choice shows exact content');
+  } else if (choice) {
+  assert(basis.querySelectorAll('article button').length === 2,
+    'completed retry keeps both occurrences');
+  assert(basis.querySelectorAll('button[aria-pressed="true"]').length === 1,
+    'completed same-key retry retains explicit choice');
+  assert(basis.querySelector('[data-role="retained-basis"] pre').textContent === chosenText,
+    'completed retry retains the exact chosen content');
+
+  }
   document.querySelector('#close-evidence').click();
   assert(document.querySelector('#evidence').hidden, 'Close hides replacement evidence');
   assert(document.activeElement === inspect, 'Close restores latest Inspect focus');
-""" + page[end:]
-        if action == 'different-key':
-            start = page.index("  document.querySelector('#close-evidence').click();")
-            end = page.index("  outcome = 'PASS';", start)
-            page = page[:start] + r"""
+}
+
+async function differentKeyScenario(options) {
+  const {loaded, choice} = options;
+  const {basis, chosenText} = await prepare(options);
+
+  if (loaded) {
+    assert(document.querySelector('#evidence-source-content').textContent.includes('R2'),
+      'same-key repeat retains old source while waiting');
+    assert(document.querySelector('#evidence-comparison [data-role="basis-pane"]').textContent
+      .includes('R1@1'), 'same-key repeat retains old basis while waiting');
+  }
+  if (choice) {
+    assert(basis.querySelector('[data-role="retained-basis"] pre').textContent === chosenText,
+      'same-key repeat retains explicit choice while status is held');
+  }
   const replacement = [...document.querySelectorAll('#freshness-content [data-inspect-location]')]
     .find(control => JSON.parse(control.dataset.edgeKey).source === 'R3');
   replacement.click();
   assert(!document.querySelector('#evidence').hidden, 'replacement stays open');
   assert(!document.querySelector('#evidence-status-content pre'), 'old status removed immediately');
   assert(!document.querySelector('#evidence-source-content dl'), 'old source removed immediately');
+  if (loaded) {
+    assert(!document.querySelector('#evidence-comparison [data-role="basis-pane"]').textContent
+      .includes('R1@1'), 'different key clears loaded basis immediately');
+  }
+  if (choice) {
+    assert(!basis.querySelector('[data-role="retained-basis"]'), 'different key clears choice');
+  }
   await fetch('/release', {method: 'POST'});
   assert((await fetch('/replacement-blocked', {method: 'POST'})).ok, 'replacement CLI barrier');
   // Sending the replacement proves the old response was consumed. Its distinct
   // R2 status must not appear while the new R3 status is still held.
   assert(!document.querySelector('#evidence-status-content pre'), 'late old status discarded');
   assert(!document.querySelector('#evidence-source-content dl'), 'no obsolete endpoint result');
+  if (loaded) {
+    assert(!document.querySelector('#evidence-comparison [data-role="basis-pane"]').textContent
+      .includes('R1@1'), 'late response cannot restore removed basis');
+  }
+  if (choice) {
+    assert(!basis.querySelector('[data-role="retained-basis"]'), 'late response cannot restore choice');
+  }
   await fetch('/replacement-release', {method: 'POST'});
   await wait(() => document.querySelector(
     '#evidence-comparison [data-role="basis-pane"] [data-state="ready"]'));
@@ -152,6 +230,13 @@ await fetch('/result', {method: 'POST', body: outcome});
     'Evidence reads agree on revisions and pin.'), 'new edge agrees');
   assert(document.querySelector('#evidence-source-content').textContent.includes('R3'),
     'new source completes');
+  if (choice) {
+    assert(basis.querySelectorAll('article button').length === 2,
+      'replacement basis lists both occurrences');
+    assert(!basis.querySelector('[data-role="retained-basis"]')
+      && !basis.querySelector('button[aria-pressed="true"]'),
+      'new edge does not inherit earlier edge choice');
+  }
   assert(!document.querySelector('#evidence-status-content').textContent.includes('R2'),
     'status belongs only to new edge');
   document.querySelector('#close-evidence').click();
@@ -159,118 +244,57 @@ await fetch('/result', {method: 'POST', body: outcome});
   const currentControl = [...document.querySelectorAll('#freshness-content [data-inspect-location]')]
     .find(control => JSON.parse(control.dataset.edgeKey).source === 'R3');
   assert(document.activeElement === currentControl, 'Close finds latest opening location and edge');
-""" + page[end:]
-        if loaded:
-            page = page.replace("  await fetch('/arm', {method: 'POST'});", r"""
-  document.querySelector('#detail [data-inspect-location]').click();
-  await wait(() => document.querySelector(
-    '#evidence-comparison [data-role="basis-pane"] [data-state="ready"]'));
-  assert(document.querySelector('#evidence-source-content').textContent.includes('R2'),
-    'old source loaded before overlap');
-  assert(document.querySelector('#evidence-comparison [data-role="basis-pane"]').textContent
-    .includes('R1@1'), 'old basis loaded before overlap');
-  await fetch('/arm', {method: 'POST'});
-""")
-            page = page.replace("  const replacement =", r"""
-  assert(document.querySelector('#evidence-source-content').textContent.includes('R2'),
-    'same-key repeat retains old source while waiting');
-  assert(document.querySelector('#evidence-comparison [data-role="basis-pane"]').textContent
-    .includes('R1@1'), 'same-key repeat retains old basis while waiting');
-  const replacement =""")
-            if action == 'different-key':
-                page = page.replace("  await fetch('/release', {method: 'POST'});", r"""
-  assert(!document.querySelector('#evidence-comparison [data-role="basis-pane"]').textContent
-    .includes('R1@1'), 'different key clears loaded basis immediately');
-  await fetch('/release', {method: 'POST'});
-""")
-            page = page.replace("  await fetch('/replacement-release', {method: 'POST'});", r"""
-  assert(!document.querySelector('#evidence-comparison [data-role="basis-pane"]').textContent
-    .includes('R1@1'), 'late response cannot restore removed basis');
-  await fetch('/replacement-release', {method: 'POST'});
-""")
-        if choice:
-            page = page.replace("  await fetch('/arm', {method: 'POST'});", r"""
-  const basis = document.querySelector('#evidence-comparison [data-role="basis-pane"]');
-  const choices = basis.querySelectorAll('article button');
-  assert(choices.length === 2, 'two real retained occurrences');
-  assert(!basis.querySelector('[data-role="retained-basis"]'), 'no default choice');
-  choices[1].click();
-  const chosenText = basis.querySelector('[data-role="retained-basis"] pre').textContent;
-  assert(basis.querySelectorAll('button[aria-pressed="true"]').length === 1,
-    'one explicit choice');
-  await fetch('/arm', {method: 'POST'});
-""")
-            page = page.replace('  const replacement =', r"""
-  assert(basis.querySelector('[data-role="retained-basis"] pre').textContent === chosenText,
-    'same-key repeat retains explicit choice while status is held');
-  const replacement =""")
-            if action == 'different-key':
-                page = page.replace("  await fetch('/release', {method: 'POST'});", r"""
-  assert(!basis.querySelector('[data-role="retained-basis"]'), 'different key clears choice');
-  await fetch('/release', {method: 'POST'});
-""")
-            page = page.replace("  await fetch('/replacement-release', {method: 'POST'});", r"""
-  assert(!basis.querySelector('[data-role="retained-basis"]'), 'late response cannot restore choice');
-  await fetch('/replacement-release', {method: 'POST'});
-""")
-            page = page.replace("  assert(!document.querySelector('#evidence-status-content').textContent.includes('R2'),", r"""
-  assert(basis.querySelectorAll('article button').length === 2,
-    'replacement basis lists both occurrences');
-  assert(!basis.querySelector('[data-role="retained-basis"]')
-    && !basis.querySelector('button[aria-pressed="true"]'),
-    'new edge does not inherit earlier edge choice');
-  assert(!document.querySelector('#evidence-status-content').textContent.includes('R2'),""")
-        if action == 'same-key' and choice:
-            page = page.replace("  inspect.click();\n  assert", r"""
+}
+
+async function refreshScenario(options) {
+  const {basis, chosenText} = await prepare(options);
   assert(basis.querySelector('[data-role="retained-basis"] pre').textContent === chosenText,
     'held same-key read retains chosen text');
-  inspect.click();
-  assert""")
-            page = page.replace("  document.querySelector('#close-evidence').click();", r"""
-  assert(basis.querySelectorAll('article button').length === 2,
-    'completed retry keeps both occurrences');
-  assert(basis.querySelectorAll('button[aria-pressed="true"]').length === 1,
-    'completed same-key retry retains explicit choice');
-  assert(basis.querySelector('[data-role="retained-basis"] pre').textContent === chosenText,
-    'completed retry retains the exact chosen content');
-  document.querySelector('#close-evidence').click();
-""")
-        if changed_set:
-            page = page.replace("  await fetch('/release', {method: 'POST'});", """
-  assert((await fetch('/change-occurrences', {method: 'POST'})).ok,
-    'external commit adds a retained occurrence while status is held');
-  await fetch('/release', {method: 'POST'});
-""")
-            start = page.index("  assert(basis.querySelectorAll('article button').length === 2,\n    'completed retry")
-            end = page.index("  document.querySelector('#close-evidence').click();", start)
-            page = page[:start] + r"""
-  assert(basis.querySelectorAll('article button').length === 3,
-    'retry sees the changed retained occurrence set');
-  assert(!basis.querySelector('button[aria-pressed="true"]')
-    && !basis.querySelector('[data-role="retained-basis"]'),
-    'changed occurrence set clears choice and exact content without a default');
-  basis.querySelectorAll('article button')[0].click();
-  assert(basis.querySelectorAll('button[aria-pressed="true"]').length === 1
-    && basis.querySelector('[data-role="retained-basis"] pre'),
-    'a new explicit choice shows exact content');
-""" + page[end:]
-        if refresh:
-            page = page.replace("  inspect.click();", "  document.querySelector('#refresh').click();", 1)
-            page = page.replace("  inspect.click();\n  assert", "  assert")
-            page = page.replace("  await fetch('/release', {method: 'POST'});", r"""
+  assert(!document.querySelector('#evidence').hidden, 'same-key Inspect stays open');
+  if (!document.querySelector('#evidence-source-content dl')) {
+    assert(!document.querySelector('#evidence-status-content pre'),
+      'no status fields before entry release');
+  }
+
   assert(basis.querySelector('[data-state="stale"]'), 'Refresh marks retained basis stale');
   assert(basis.textContent.includes('Waiting for earlier reads.'),
     'basis waits behind held evidence status');
   assert(basis.querySelector('[data-role="retained-basis"] pre').textContent === chosenText,
     'Refresh retains chosen basis while status is held');
   await fetch('/release', {method: 'POST'});
-""")
-            page = page.replace("  document.querySelector('#close-evidence').click();", """
+  await wait(() => document.querySelector(
+    '#evidence-comparison [data-role="basis-pane"] [data-state="ready"]'));
+  assert(document.querySelector('#evidence-agreement').textContent.includes(
+    'Evidence reads agree on revisions and pin.'), 'replacement evidence agrees');
+  assert(document.querySelector('#evidence-source-content').textContent.includes('R2'),
+    'replacement source completes');
+  assert(document.querySelector('#evidence-comparison').textContent.includes('R1@1'),
+    'replacement retained basis completes');
+
+  assert(basis.querySelectorAll('article button').length === 2,
+    'completed retry keeps both occurrences');
+  assert(basis.querySelectorAll('button[aria-pressed="true"]').length === 1,
+    'completed same-key retry retains explicit choice');
+  assert(basis.querySelector('[data-role="retained-basis"] pre').textContent === chosenText,
+    'completed retry retains the exact chosen content');
+
   await wait(() => ready('freshness'));
   document.querySelector('#close-evidence').click();
-""")
-            page = page.replace("assert(document.activeElement === inspect,", "assert(document.activeElement === document.querySelector('#detail [data-inspect-location]'),")
-        page = page.encode()
+  assert(document.querySelector('#evidence').hidden, 'Close hides replacement evidence');
+  assert(document.activeElement === document.querySelector('#detail [data-inspect-location]'),
+    'Close restores latest Inspect focus');
+}
+
+const scenarios = {close: closeScenario, 'same-key': sameKeyScenario,
+  'different-key': differentKeyScenario, refresh: refreshScenario};
+let outcome;
+try {
+  await scenarios[options.refresh ? 'refresh' : options.action](options);
+  outcome = 'PASS';
+} catch (error) { outcome = 'FAIL: ' + error.message; }
+await fetch('/result', {method: 'POST', body: outcome});
+</script></body>"""
+        page = Path('viewer/index.html').read_text().replace('</body>', scenario).encode()
         initial_reads = [
             '/api/graph?state=working', '/api/validate?state=working',
             '/api/status?all=true&state=working',
