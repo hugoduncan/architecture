@@ -1212,3 +1212,8 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
 
 - Addressed 0 of 1 review steps. Blocked: the design-status step requires a
   `design.md` edit; this pass has `design.md` as read-only context.
+
+## 2026-11-18 — implementation review 4
+
+- No new steps. The design-status step stays open after two blocked passes;
+  the next follow-up pass must be allowed to edit `design.md`.
