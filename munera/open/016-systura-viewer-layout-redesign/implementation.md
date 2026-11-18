@@ -1540,3 +1540,13 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
 ## 2026-11-18 — documentation review 2
 
 - Added 1 step to be addressed. The design-status step is still open.
+
+## 2026-11-18 — review follow-up 20: documentation review 2
+
+- Addressed 1 of 2 open review steps.
+- `viewer/README.md` and `ramora/systura-viewer.md` now state that the 145-test
+  full run followed review follow-up 8, that the foreground launcher evidence is
+  from slice 5a, and that review follow-ups 9–18 have focused checks only.
+- Prose-only edits; no tests repeated.
+- Design-status step blocked: it requires a `design.md` edit; this pass has
+  `design.md` as read-only context.

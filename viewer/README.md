@@ -202,9 +202,11 @@ tests. Later test-review changes removed test-only product code (the legacy SVG
 neighborhood path, the default links destination of `renderDetail`, and
 test-only presentation exports) and changed many tests. `node --test
 viewer/tests/*.test.mjs` now runs 111 tests, and all pass. The last full viewer
-run after these changes had 145 tests; only the 4 launcher tests failed, because
-that run was in the background. The launcher tests pass in the foreground. Later
-changes have focused checks only. Tests use real repositories, child processes, HTTP, and
+run followed review follow-up 8 and had 145 tests; only the 4 launcher tests
+failed, because that run was in the background. The evidence that the launcher
+tests pass in the foreground is from slice 5a, before the test-review changes.
+Review follow-ups 9–18 came later and changed product code and tests; they have
+focused checks only. Tests use real repositories, child processes, HTTP, and
 Chromium, without mocks. Node is a test tool, not a service runtime dependency.
 
 From the checkout root:

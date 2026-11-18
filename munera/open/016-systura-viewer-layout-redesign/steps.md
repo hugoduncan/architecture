@@ -488,7 +488,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
 
 ## Documentation review 2 follow-up — 2026-11-18
 
-- [ ] Correct the timing of the last full viewer run in `viewer/README.md`
+- [x] Correct the timing of the last full viewer run in `viewer/README.md`
   (Verification evidence, first paragraph). It says "The last full viewer run
   after these changes had 145 tests" and "The launcher tests pass in the
   foreground". That run was in review follow-up 8. Follow-ups 9–18 came later
