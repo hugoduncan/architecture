@@ -234,7 +234,7 @@ function show() {
     if (node) {
       renderDetail(byId('detail'), detail(node.result, node.observation.loadedAt), select,
         {includeObservation: false, inspect,
-          linksContainer: byId('relationships'), graphContainer: null});
+          linksContainer: byId('relationships')});
     } else {
       for (const id of ['detail', 'relationships', 'neighborhood']) byId(id).replaceChildren();
     }

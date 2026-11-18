@@ -1254,3 +1254,21 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
 ## 2026-11-18 — test review
 
 - Added 2 steps to be addressed. The design-status step is still open.
+
+## 2026-11-18 — review follow-up 7: test review
+
+- Addressed 2 of 3 review steps.
+- Removed the test-only SVG neighborhood path: `neighborhood` and
+  `nestedIntents.neighborhood` (presentation), `renderNeighborhood` and the
+  `graphContainer`/`overviewSemantics` options of `renderDetail` (render), the
+  `.neighborhood svg` CSS, and their tests. The app never passed center-intent
+  semantics, so no center-intent diagnostic needed a new assertion. Links and
+  definition destinations are unchanged.
+- `render.html` now checks the 8/9 column boundary from measured slot positions
+  and node widths, not `gridTemplateColumns`.
+- Verification: 111 Node tests; render and observation checks pass. Full viewer
+  run: 145 tests, 1 failure, `test_inspect_fixed_states_and_close` timed out
+  (20 s wait). It passes alone in 19.5 s, which shows a timing-sensitive wait,
+  not a regression.
+- Design-status step blocked: it requires a `design.md` edit; this pass has
+  `design.md` as read-only context.

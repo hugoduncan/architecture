@@ -80,7 +80,7 @@ export const regionIntents = Object.freeze({
   findings: 'list-item', evidence: 'review',
 });
 export const nestedIntents = Object.freeze({
-  neighborhood: 'overview', history: 'list-item', edgeFacts: 'detail',
+  history: 'list-item', edgeFacts: 'detail',
   basisOccurrences: 'list-item', sourcePane: 'detail', basisPane: 'detail',
   currentPane: 'detail',
 });
@@ -119,31 +119,6 @@ export function prioritize(items, priorityMap = priority) {
 export function listMembership(graph, listed, id) {
   if (!graph?.nodes.some(node => node.id === id)) return 'Not in loaded graph';
   return listed.items.some(node => node.id === id) ? '' : 'Hidden by current filters';
-}
-
-// One row per edge preserves parallel kinds and cycles without graph traversal.
-// Coordinates describe source-to-target arrows, including Refines child-to-parent.
-export function neighborhood(input) {
-  const order = (left, right) => {
-    for (const field of ['kind', 'endpoint']) {
-      if (left[field] < right[field]) return -1;
-      if (left[field] > right[field]) return 1;
-    }
-    return 0;
-  };
-  const height = Math.max(1, input.incoming.length, input.outgoing.length) * 80 + 80;
-  const center = {node: input.node, intent: nestedIntents.neighborhood,
-    x: 400, y: height / 2};
-  const rows = direction => [...input[direction]].sort(order).map((edge, index) => {
-    const endpoint = {id: edge.endpoint, x: direction === 'incoming' ? 80 : 720,
-      y: 80 + index * 80};
-    return {edge, endpoint,
-      from: direction === 'incoming' ? endpoint : {x: center.x, y: center.y},
-      to: direction === 'incoming' ? {x: center.x, y: center.y} : endpoint};
-  });
-  return {width: 800, height, center, incoming: rows('incoming'),
-    outgoing: rows('outgoing'),
-    alternative: `${input.incoming.length} incoming and ${input.outgoing.length} outgoing relationships. Use the relationship lists for navigation.`};
 }
 
 // Category state belongs to the caller: missing categories never clear a filter.

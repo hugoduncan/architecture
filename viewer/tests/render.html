@@ -74,24 +74,21 @@ try {
   assert(selected === '--hostile', 'literal endpoint identity');
   assert(!document.querySelector('img, a, iframe'), 'no active authored elements');
   const links = document.createElement('div');
-  const graph = document.createElement('div');
   const splitInput = detail({node, content: hostile, repository: '/root',
     head: 'captured-head', state: 'working', scope: 'node', pending: [],
     diagnostics: [], incoming: [], outgoing: [edge]}, 'split observation');
-  renderDetail(target, splitInput, select, {linksContainer: links, graphContainer: graph});
+  renderDetail(target, splitInput, select, {linksContainer: links});
   assert(target.textContent.includes(hostile) && target.textContent.includes(huge),
     'split definition keeps literal content and exact metadata');
-  assert(!target.querySelector('button, .neighborhood, [data-role="relationship"]'),
+  assert(!target.querySelector('button, [data-role="relationship"]'),
     'definition excludes graph and relationship controls');
   assert(links.textContent.includes('Child-to-parent') &&
     links.textContent.includes('Not applicable (non-reviewable)'), 'split links retain exact facts');
   links.querySelector('button').click();
   assert(selected === '--hostile', 'split links navigate');
-  assert(graph.querySelector('.neighborhood svg') &&
-    !graph.querySelector('[data-role="relationship"]'), 'graph has its own destination');
-  renderDetail(target, splitInput, select, {linksContainer: links, graphContainer: graph});
-  assert(links.querySelectorAll('[data-role="relationship"]').length === 1 &&
-    graph.querySelectorAll('svg').length === 1, 'replacement does not duplicate split content');
+  renderDetail(target, splitInput, select, {linksContainer: links});
+  assert(links.querySelectorAll('[data-role="relationship"]').length === 1,
+    'replacement does not duplicate split content');
 
   const graphRegion = {phase: 'idle', good: {observation: {state: 'working'},
     result: {nodes: [{id: '--hostile', title: hostile}]}}};
@@ -112,7 +109,7 @@ try {
 
   renderDetail(target, {...splitInput, outgoing: detail({...splitInput,
     outgoing: [edge, attentionGraph.edges[0], {...attentionGraph.edges[0], target: 'R3'}],
-    incoming: []}, 'node').outgoing}, select, {linksContainer: links, graphContainer: graph});
+    incoming: []}, 'node').outgoing}, select, {linksContainer: links});
   document.body.append(links);
   const opener = links.querySelector('button');
   opener.focus();
@@ -228,9 +225,18 @@ try {
   assert(selected === 'N0', 'neighborhood endpoint navigation');
   assert(target.textContent.includes('9 retained with unknown type') &&
     target.textContent.includes('Graph not loaded'), 'unknown types and causes visible');
-  assert(target.querySelector('.neighborhood-side').style.gridTemplateColumns === 'repeat(1, 12rem)' &&
-    target.querySelectorAll('.neighborhood-side')[1].style.gridTemplateColumns === 'repeat(2, 12rem)',
-    'compact slots do not shrink labels');
+  // Slot positions, not the CSS mechanism, show the 8/9 column boundary.
+  const columnInput = {node, outgoing: neighborhoodRows, incoming: neighborhoodRows.slice(0, 8)
+    .map(row => ({...row, source: row.endpoint, target: 'R1'}))};
+  renderNeighborhoodLayout(target, neighborhoodLayout(columnInput), select, () => {});
+  const sideColumns = [...target.querySelectorAll('.neighborhood-side')].map(side => {
+    const boxes = [...side.querySelectorAll('article')].map(item => item.getBoundingClientRect());
+    return {nodes: boxes.length, columns: new Set(boxes.map(box => Math.round(box.left))).size,
+      readable: boxes.every(box => box.width >= 192)};
+  });
+  assert(JSON.stringify(sideColumns) === JSON.stringify([
+    {nodes: 8, columns: 1, readable: true}, {nodes: 9, columns: 2, readable: true}]),
+    'one slot column at 8 nodes, two above 8, without label shrinkage');
   // Measure the packaged styles with real graph annotations at a narrow width.
   const titleGraph = {phase: 'idle', stale: false, failure: null, good: {
     observation: {state: 'working'}, result: {nodes: neighborhoodRows.map(row => ({

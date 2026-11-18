@@ -160,7 +160,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
 
 ## Test review follow-up — 2026-11-18
 
-- [ ] Remove the legacy SVG neighborhood path that only tests use. The only
+- [x] Remove the legacy SVG neighborhood path that only tests use. The only
   production caller, `viewer/app.mjs`, calls `renderDetail` with
   `graphContainer: null`. Thus `renderNeighborhood` in `viewer/render.mjs`, the
   `graphContainer` default and `overviewSemantics` option of `renderDetail`, and
@@ -174,7 +174,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
   separate links and definition destinations that the app uses. Run the Node
   tests, the renderer check, and the observation tests.
 
-- [ ] Replace the inline-style assertion in `viewer/tests/render.html` (about
+- [x] Replace the inline-style assertion in `viewer/tests/render.html` (about
   line 231) that requires `style.gridTemplateColumns` to equal
   `repeat(1, 12rem)` and `repeat(2, 12rem)`. It fixes the CSS mechanism and the
   exact width, not the behavior. Assert the observable result instead: one slot
