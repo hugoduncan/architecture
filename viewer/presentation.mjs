@@ -35,7 +35,9 @@ export function listItems(graph, search, filters, freshnessRegion) {
     const selected = filters[name];
     return [name, {values, selected, absent: selected !== '' && !values.includes(selected)}];
   }));
-  return { items, attention, visible: items.length, total: graph.nodes.length, hidden, facets,
+  // The freshness region travels with the attention computed from it, so the map
+  // annotates nodes and edges from one source.
+  return { items, attention, freshness: freshnessRegion, visible: items.length, total: graph.nodes.length, hidden, facets,
     status: graph.nodes.length === 0 ? 'empty-model' : items.length === 0 ? 'no-match' : 'ready' };
 }
 
@@ -379,7 +381,8 @@ function outgoingAttention(graph, region) {
 export function freshnessFacts(attention) {
   const retained = attention.retained;
   return {message: attention.message, observation: attention.observation,
-    'CLI status': attention.entry?.status ?? 'unavailable',
+    // Use the one count key: a non-reviewable edge has no freshness stream to miss.
+    'CLI status': attention.status,
     'retained classification': retained
       ? {group: retained.group, message: retained.message, stale: true} : null};
 }
@@ -679,8 +682,9 @@ function modelMapLayout(graph) {
 
 // Membership and annotations never repack the full-model coordinate canvas.
 // Outgoing attention comes from the list input, which counts it before filtering,
-// so hidden targets do not clear marks. The list and the map share one value.
-export function modelMap(graph, listed, selectedId, freshnessRegion) {
+// so hidden targets do not clear marks. The list and the map share one value, and
+// edge attention uses the same freshness region as the node marks.
+export function modelMap(graph, listed, selectedId) {
   const layout = modelMapLayout(graph);
   const visibleIds = new Set(listed.items.map(item => item.id));
   const attention = listed.attention;
@@ -697,7 +701,7 @@ export function modelMap(graph, listed, selectedId, freshnessRegion) {
         y: endpoints.get(edge.source).y + mapNode.anchorY},
       end: {x: endpoints.get(edge.target).x, y: endpoints.get(edge.target).y + mapNode.anchorY},
       selected: edge.source === selectedId || edge.target === selectedId,
-      attention: edgeAttention(edge, freshnessRegion)}));
+      attention: edgeAttention(edge, listed.freshness)}));
   return {...layout, clusters, edges, total: graph.nodes.length, visible,
     hidden: graph.nodes.length - visible,
     status: graph.nodes.length === 0 ? 'empty-model' : visible === 0 ? 'no-match' : 'ready'};

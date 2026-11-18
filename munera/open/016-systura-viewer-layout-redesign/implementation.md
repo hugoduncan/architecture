@@ -1663,3 +1663,16 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
 ## 2026-11-18 — code-shaper review 5
 
 - Added 2 steps to be addressed. The design-status step is still open.
+
+## 2026-11-18 — review follow-up 25: code-shaper review 5
+
+- Addressed 2 review steps.
+- `freshnessFacts` reads `attention.status`; a non-reviewable edge shows
+  `CLI status: not-reviewable`. New Node check covers it.
+- `listItems` returns the `freshness` region it used; `modelMap(graph, listed,
+  selectedId)` takes edge attention from `listed.freshness`. Callers and tests
+  pass the region once.
+- Checks: 116 Node tests; renderer, 4 keyboard flows, and neighborhood browser
+  tests pass. Full viewer suite not repeated. Doc counts updated.
+- Design-status step still blocked: it requires a `design.md` edit; this pass
+  has `design.md` as read-only context.

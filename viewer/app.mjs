@@ -132,8 +132,7 @@ function showModelMap() {
       byId('model-map').textContent = 'Model map unavailable: no graph result.';
       return;
     }
-    renderModelMap(byId('model-map'), modelMap(graph.result, listed, graphState.selected,
-      region('freshness')), select);
+    renderModelMap(byId('model-map'), modelMap(graph.result, listed, graphState.selected), select);
   });
 }
 

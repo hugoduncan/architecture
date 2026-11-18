@@ -374,7 +374,7 @@ try {
   const lineStyle = path => getComputedStyle(path).strokeDasharray;
   const prominence = path => parseFloat(getComputedStyle(path).opacity) *
     parseFloat(getComputedStyle(path).strokeWidth);
-  const mapInput = modelMap(rootsGraph, listInput(rootsGraph, ''), 'OTHER', null);
+  const mapInput = modelMap(rootsGraph, listInput(rootsGraph, ''), 'OTHER');
   renderModelMap(target, mapInput, select);
   assert(target.querySelectorAll('.model-map-node').length === 3, 'all visible map nodes');
   const mapEdges = [...target.querySelectorAll('.model-map-edges path')];
@@ -398,7 +398,7 @@ try {
   const unfilteredCanvas = canvasSize();
   mapControl.click();
   assert(selected === 'OTHER', 'map native link selects exact identity');
-  renderModelMap(target, modelMap(rootsGraph, listInput(rootsGraph, 'OTHER'), 'OTHER', null), select);
+  renderModelMap(target, modelMap(rootsGraph, listInput(rootsGraph, 'OTHER'), 'OTHER'), select);
   const filteredControl = target.querySelector('a');
   assert(mapPlace(filteredControl) === position, 'filter does not move map nodes');
   assert(target.textContent.includes('1 of 3 propositions shown; 2 hidden'), 'map hidden counts');
@@ -410,8 +410,8 @@ try {
   const mapFreshness = {phase: 'idle', good: {observation: {state: 'working'}, result: {
     dependencies: edgeGraph.edges.slice(2).map(edge => ({...edge, status: 'unassessed'})),
     addresses: [{...edgeGraph.edges[1], status: 'unassessed'}]}}};
-  renderModelMap(target, modelMap(edgeGraph, listInput(edgeGraph, '', mapFreshness), 'OTHER',
-    mapFreshness), select);
+  renderModelMap(target, modelMap(edgeGraph, listInput(edgeGraph, '', mapFreshness), 'OTHER'),
+    select);
   const paths = [...target.querySelectorAll('.model-map-edges path')];
   assert(paths.length === 4 && new Set(paths.map(path => path.getAttribute('d'))).size === 4,
     'self-loops and parallel kinds retain distinct visible paths');
@@ -425,7 +425,7 @@ try {
   for (const [graph, search, message] of [
     [{nodes: [], edges: []}, '', 'Empty model.'],
     [rootsGraph, 'absent', 'No propositions match the list filters.']]) {
-    renderModelMap(target, modelMap(graph, listInput(graph, search), null, null), select);
+    renderModelMap(target, modelMap(graph, listInput(graph, search), null), select);
     assert(target.textContent.includes(message) && !target.querySelector('a'), 'distinct empty map state');
   }
 
@@ -433,7 +433,7 @@ try {
     ({id, title: `Full title ${id}`, entity: 'long-ids', type: 'requirements', lifecycle: 'active'})), edges: []};
   for (const width of [1440, 288]) {
     target.style.width = `${width}px`;
-    renderModelMap(target, modelMap(longMapGraph, listInput(longMapGraph), null, null), select);
+    renderModelMap(target, modelMap(longMapGraph, listInput(longMapGraph), null), select);
     const controls = [...target.querySelectorAll('.model-map-node')];
     const positions = controls.map(mapPlace);
     const first = controls[0];
@@ -467,7 +467,7 @@ try {
   window.prepareLongMap = () => {
     list.replaceChildren();
     target.style.width = '100%';
-    renderModelMap(target, modelMap(longMapGraph, listInput(longMapGraph), null, null),
+    renderModelMap(target, modelMap(longMapGraph, listInput(longMapGraph), null),
       id => { window.mapSelection = id; });
     target.tabIndex = -1;
     target.focus();

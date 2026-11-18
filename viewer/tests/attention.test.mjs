@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {attentionCounts, edgeAttention, orderByAttention, freshnessFindings, findingsAttention, listItems, initialFilters} from '../presentation.mjs';
+import {attentionCounts, edgeAttention, freshnessFacts, orderByAttention, freshnessFindings, findingsAttention, listItems, initialFilters} from '../presentation.mjs';
 
 const edge = {source: 'D1', target: 'R1', kind: 'addresses', pin: 2, reviewable: true};
 // Per-source summaries are observed through listItems, as the list renders them,
@@ -177,4 +177,13 @@ test('links-pane order: attention rank, then kind, then endpoint; other item fie
   assert.deepEqual(ordered.map(item => item.edge.endpoint), ['D9', 'M', 'A', 'B', 'Z']);
   assert.deepEqual(ordered.map(item => item.attention.group), ['attention', 'unknown', 'other', 'other', 'other']);
   assert.deepEqual(ordered.map(item => item.row), [4, 3, 2, 1, 0]);
+});
+
+test('freshness disclosure states the count status, not a missing read, for a non-reviewable edge', () => {
+  const plain = {...edge, kind: 'refines', reviewable: false};
+  assert.equal(freshnessFacts(edgeAttention(plain, regionFor([])))['CLI status'], 'not-reviewable');
+  assert.equal(freshnessFacts(edgeAttention(plain, null))['CLI status'], 'not-reviewable');
+  assert.equal(freshnessFacts(edgeAttention(edge, regionFor([{...edge, status: 'fresh'}])))['CLI status'],
+    'fresh');
+  assert.equal(freshnessFacts(edgeAttention(edge, regionFor([])))['CLI status'], 'unavailable');
 });

@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {modelMap, listItems, initialFilters} from '../presentation.mjs';
 
-// The app passes complete filters and the same freshness region to the list and the map.
+// The app passes complete filters; the map reads freshness from the list input.
 const list = (graph, search = '', filters = {}, freshness = null) =>
   listItems(graph, search, {...initialFilters(), ...filters}, freshness);
 
@@ -12,7 +12,7 @@ const refines = (source, target) => ({source, target, kind: 'refines'});
 const positions = layout => layout.clusters.flatMap(cluster => cluster.nodes);
 
 // The app reads map coordinates through modelMap; refinement order is relative y.
-const map = graph => modelMap(graph, list(graph), null, null);
+const map = graph => modelMap(graph, list(graph), null);
 const coords = layout => Object.fromEntries(positions(layout).map(item => [item.node.id, [item.x, item.y]]));
 
 test('map rows collapse cycles and follow the longest parent path, retaining every node', () => {
@@ -76,13 +76,13 @@ test('map membership keeps fixed slots, visible-endpoint edges, and full outgoin
   const freshness = {phase: 'idle', good: {observation: {label: 'separate status read'},
     result: {dependencies: [{...link, status: 'unassessed'}], addresses: []}}};
   const before = structuredClone(graph);
-  const all = modelMap(graph, list(graph, '', {}, freshness), 'A', freshness);
+  const all = modelMap(graph, list(graph, '', {}, freshness), 'A');
   assert.equal(all.edges.length, 3);
   assert.ok(all.edges.every(item => item.selected));
   assert.equal(all.edges[0].attention.group, 'attention');
   assert.equal(all.edges[1].attention.group, 'unknown');
   assert.equal(all.edges[0].attention.observation, freshness.good.observation);
-  const filtered = modelMap(graph, list(graph, 'A', {}, freshness), 'B', freshness);
+  const filtered = modelMap(graph, list(graph, 'A', {}, freshness), 'B');
   assert.deepEqual([filtered.total, filtered.visible, filtered.hidden], [3, 1, 2]);
   assert.equal(filtered.edges.length, 1); // Self-loop remains; absent endpoints never draw.
   const item = positions(filtered)[0];
@@ -99,17 +99,17 @@ test('map freshness failure retains separate evidence without clear marks or coo
   const graph = {nodes: [node('A'), node('B')], edges: [edge]};
   const region = {phase: 'idle', good: {observation: {label: 'status'},
     result: {dependencies: [{...edge, status: 'fresh'}], addresses: []}}};
-  const current = modelMap(graph, list(graph, '', {}, region), 'A', region);
+  const current = modelMap(graph, list(graph, '', {}, region), 'A');
   const failedRegion = {...region, failure: {message: 'failed'}};
-  const failed = modelMap(graph, list(graph, '', {}, failedRegion), 'B', failedRegion);
+  const failed = modelMap(graph, list(graph, '', {}, failedRegion), 'B');
   assert.equal(failed.edges[0].attention.group, 'unknown');
   assert.equal(failed.edges[0].attention.retained.group, 'other');
   assert.equal(positions(failed)[0].attention.unknown, 1);
   assert.deepEqual(positions(failed).map(({x, y}) => [x, y]),
     positions(current).map(({x, y}) => [x, y]));
-  assert.equal(modelMap(graph, list(graph, '', {type: []}), null, null).status, 'no-match');
+  assert.equal(modelMap(graph, list(graph, '', {type: []}), null).status, 'no-match');
   const empty = {nodes: [], edges: []};
-  assert.equal(modelMap(empty, list(empty), null, null).status, 'empty-model');
+  assert.equal(modelMap(empty, list(empty), null).status, 'empty-model');
 });
 
 test('map node size and edge anchors come from the layout: nodes never overlap, anchors touch nodes', () => {
