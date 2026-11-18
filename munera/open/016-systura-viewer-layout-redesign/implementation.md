@@ -1056,3 +1056,18 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
   after this CSS change. No dependencies, components, reads, or project choices
   changed. No Clojure changed; its standards were read. Task notes suffice because
   this corrective slice adds no feature or project structure.
+
+
+## 2026-11-18 — slice 5c: user guide
+
+- Updated the viewer guide for B2 panes, graph modes, multi-select types, outgoing
+  attention, bundles, drawer tabs, width rails, narrow scrolling, and evidence
+  placement. Removed the obsolete whole-model-layout exclusion. No product code,
+  reads, dependencies, components, or project choices changed.
+- Verification: all 113 Node tests passed. Checked local README links and the
+  diff. No browser or Python run was needed for this documentation-only slice.
+  Evidence text separates the prior full regression from the later CSS smoke
+  and leaves model-scale measurements and keyboard acceptance review open.
+- Next: final measurements and acceptance review, then Systura reconciliation.
+  No Clojure changed; its standards were read. No mocks added. Task notes suffice
+  because this documentation change has no feature or structure shift.

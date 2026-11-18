@@ -94,7 +94,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
 - [ ] Check the product at 320 px with long values, disclosures, history, evidence, each graph mode, and restore rails; verify every action and complete value stays reachable and record limits.
 - [ ] Run a keyboard pass over new controls, graph nodes, bundles, tabs, and evidence Close; check visible focus, meaningful names, non-spatial access, and selection retention on resize.
 - [ ] Record pure, smoke, manual, skipped, and failed acceptance checks in `implementation.md` under VIEW-D21.
-- [ ] Update `viewer/README.md` for B2 navigation, modes, filters, attention provenance, widening, narrow use, and evidence placement; remove the obsolete whole-model-layout exclusion and update only verified evidence claims.
+- [x] Update `viewer/README.md` for B2 navigation, modes, filters, attention provenance, widening, narrow use, and evidence placement; remove the obsolete whole-model-layout exclusion and update only verified evidence claims.
 - [ ] Reconcile all seven project decisions with the implementation; update task-local choices separately and identify any new component entities for Systura.
 - [ ] Discover current Systura indexes and recording/revision rules; record the seven choices or existing equivalents, explicitly revise/replace VIEW-D18's interaction and fixed-layout clauses for decision 2 and record decision 5's whole-model choice, while retaining its model-summary choice.
 - [ ] Validate Systura definitions, indexes, and candidate relationships; leave reviewable links unassessed without invented pins, and record resulting IDs/paths and pending-state limits in `project-decisions.md`.

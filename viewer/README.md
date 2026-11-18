@@ -46,18 +46,23 @@ cannot change the root. Browser state is disposable and is not saved across relo
 ## Explore
 
 - Choose Working (default) or HEAD for model reads. Filter by entity, type,
-  lifecycle, and ID/title search. A proposition must match all active filters.
+  lifecycle, and ID/title search. Type checkboxes allow multiple types or none. A proposition must match all active filters.
   Each “Hidden by” count uses the whole loaded graph independently. Counts can
   overlap, so their sum can exceed the total number hidden. The model summary
   also describes the whole loaded graph, not only the filtered list.
   Selected facets remain active after Refresh or a state change, even when their
   values are absent from the new graph. An empty filtered result does not mean
   the model is empty. Clear all filters resets search and facets; Clear search
-  resets only search.
+  resets only search. Clear all filters also restores all types and turns off
+  Needs attention. This toggle retains sources with outgoing attention or unknown
+  links; it does not filter by incoming links.
 - Select a proposition for literal definition text, relationships, a neighborhood
-  diagram, and outgoing freshness. Select endpoints to navigate; Back reads the
+  graph, and outgoing freshness. Select endpoints in the graph or links pane to
+  navigate; Back reads the
   previous ID. Hidden or absent list membership does not prevent a detail read.
-- Inspect structural and freshness findings in separate streams. Category filters
+- Open the bottom findings drawer for Needs attention, Structural, and Freshness
+  tabs. Its closed summary reports freshness attention and unknown counts.
+  Inspect structural and freshness findings in separate streams. Category filters
   persist across Refresh and state changes, even when the selected category is
   absent from the new read. They are independent of proposition search and
   facets and do not change model reads. Use Show all findings in each stream to
@@ -69,12 +74,57 @@ cannot change the root. Browser state is disposable and is not saved across relo
   committed source and target definitions, and the retained pinned basis when
   available. It compares shared revision and pin values from those separate reads.
   Agreement is not approval. Multiple retained occurrences require an explicit
-  choice; no occurrence is selected by default. Close removes the evidence and
+  choice; no occurrence is selected by default. Evidence replaces the definition
+  below the graph. Close restores the definition, reveals the opener's pane or
+  findings tab, and
   returns focus to its opener, or to the containing region if that opener is gone.
 - Use Refresh after external edits. It rereads model regions and open evidence,
   and marks loaded history stale without reloading it. Load history or select its
   revision again explicitly. A state change rereads model regions but leaves
   history and evidence unchanged. There is no automatic watching or retry.
+
+### Layout and graph modes
+
+At desktop widths (1280 px and above), global controls and filters span the page.
+The list is on the left, the graph and definition are in separate center slots,
+and links and retained history are on the right. Scroll each pane to reach its
+content. Open row disclosures for exact metadata, pins, and observation details.
+At narrower widths, panes stack and the page scrolls. Graphs keep readable node
+sizes and scroll locally; they do not shrink to fit the page.
+
+Use the graph mode control without changing the selected definition:
+
+- **Neighborhood:** direct incoming and outgoing links. Type checkboxes filter
+  endpoints, but keep the selected center and endpoints whose type is unavailable.
+  Other list filters do not hide neighbors. Attention and unknown links stay
+  individual. More than six eligible links of one kind form an expandable bundle;
+  more than eight displayed nodes on one side use compact two-column rows.
+  Full titles appear on focus or hover. The links pane always retains all links.
+- **Top level:** active requirements that refine nothing, grouped by entity.
+  Cards show full-model scope counts, even when descendants are filtered out.
+  Selecting a card opens its neighborhood.
+- **Model map:** propositions grouped by entity at fixed positions. Filters and
+  selection do not move nodes. Selecting a node stays in map mode and highlights
+  its links. Status text and line styles supplement color.
+
+Top level and Model map use all list filters and show hidden counts. Use
+**Widen graph** to hide both side panes; either labeled restore rail restores both.
+Selection and the definition stay available. There is no map zoom or dragging.
+Graph links and bundle buttons support keyboard activation. In the findings
+tabs, use arrow keys or Home/End to move between tabs.
+
+### Attention and provenance
+
+Attention comes only from the freshness observation: stale links, missing reviewed
+pins, and pending links with a committed-target mismatch. Pending links with a
+matching pin remain pending, not fresh or approved. Missing, ambiguous, or
+unavailable classifications are unknown. Failed or stale reads do not establish
+zero attention; retained counts are labeled stale. Structural findings remain
+separate and can describe the same links without forming a combined verdict.
+
+Endpoint titles and types are separate graph annotations; relationship facts
+remain from the node read. Unavailable annotations show their cause rather than
+silently borrowing values from another observation.
 
 Each region is a separate observation, not one atomic snapshot. Its disclosure
 shows repository, HEAD, state, scope, load time, and diagnostics. Earlier results
@@ -138,15 +188,16 @@ local programs. Do not expose the service through a proxy or remote tunnel.
 
 Reads must not change model files, the Git index, or HEAD. The CLI can create its
 documented Git-metadata operation lock. There are no writes, confirmation controls, review judgments, pin reconciliation,
-editing, Git operations, whole-model spatial layout, computed text diffs, persistent
+editing, Git operations, computed text diffs, persistent
 preferences, or performance guarantees. Write tokens and publication
 checks are deferred. Use separate Git tools for diffs, staging, and commits.
 
 ## Verification evidence
 
-The recorded full regression on 2026-11-17 passed 412 Python tests and 69 Node
-tests with Python 3.14.6, Node v26.12.0, Git 2.56.0, and Google Chrome
-157.0.8103.79 on macOS. Tests use real repositories, child processes, HTTP, and
+The task-016 full regression on 2026-11-18 passed 408 Python tests and 113 Node
+tests. A subsequent narrow-layout wrapping fix passed the existing real-Chromium
+layout smoke and all 113 Node tests; full Python regression was not repeated
+after that CSS change. Tests use real repositories, child processes, HTTP, and
 Chromium, without mocks. Node is a test tool, not a service runtime dependency.
 
 From the checkout root:
@@ -173,6 +224,13 @@ and linked worktrees, not all Git metadata. Bounded macOS-isolated offline check
 cover new reads with packaged assets and local CLI access. They do not claim silence
 from browser background networking. Spoken screen-reader checks are out of scope.
 Port-80 rules have parsed-header coverage only, not a live port-80 check.
+
+Task 016 adds automated checks for graph modes, bundles, type filters, drawer
+tabs, restore rails, keyboard navigation, and long-value layout at 1440×900 and
+320×800. Final model-scale measurements and the final keyboard acceptance review
+remain open; fixture checks do not establish full layout conformance. See the
+[task-016 checklist](../munera/open/016-systura-viewer-layout-redesign/steps.md)
+for current work and verification limits.
 
 See the [task-015 checklist](../munera/closed/015-systura-viewer-read-only-inspection/steps.md)
 and [acceptance evidence](../munera/closed/015-systura-viewer-read-only-inspection/evidence-acceptance.md)
