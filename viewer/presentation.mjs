@@ -547,3 +547,89 @@ export function topLevelCards(graph, listed, freshnessRegion) {
     status: graph.nodes.length === 0 ? 'empty-model'
       : scopes.length === 0 ? 'no-roots' : visible === 0 ? 'no-match' : 'ready'};
 }
+
+// Collapse mutually reachable requirements for levels only. Iterative traversal
+// bounds cycles without a call-stack limit; original nodes and edges stay intact.
+function refinementLevels(graph) {
+  const parents = new Map(graph.nodes.filter(node => node.type === 'requirements')
+    .map(node => [node.id, new Set()]));
+  for (const edge of graph.edges) {
+    if (edge.kind === 'refines' && parents.has(edge.source) && parents.has(edge.target)) {
+      parents.get(edge.source).add(edge.target);
+    }
+  }
+  const reachable = new Map();
+  for (const id of parents.keys()) {
+    const seen = new Set();
+    const pending = [id];
+    while (pending.length) {
+      const current = pending.pop();
+      if (seen.has(current)) continue;
+      seen.add(current);
+      pending.push(...parents.get(current));
+    }
+    reachable.set(id, seen);
+  }
+  const componentOf = new Map();
+  const components = [];
+  for (const id of [...parents.keys()].sort()) {
+    if (componentOf.has(id)) continue;
+    const members = [...reachable.get(id)].filter(other => reachable.get(other).has(id));
+    const component = {members, parents: new Set(), level: null};
+    components.push(component);
+    for (const member of members) componentOf.set(member, component);
+  }
+  for (const [id, ids] of parents) {
+    const component = componentOf.get(id);
+    for (const parent of ids) {
+      const target = componentOf.get(parent);
+      if (target !== component) component.parents.add(target);
+    }
+  }
+  let remaining = components.length;
+  while (remaining) {
+    for (const component of components) {
+      if (component.level !== null || [...component.parents].some(parent => parent.level === null)) continue;
+      component.level = Math.max(-1, ...[...component.parents].map(parent => parent.level)) + 1;
+      remaining -= 1;
+    }
+  }
+  return new Map([...componentOf].map(([id, component]) => [id, component.level]));
+}
+
+// Coordinates use the full graph only. Filter the returned nodes at rendering
+// time, without packing gaps. Units are fixed logical pixels, not viewport sizes.
+export function modelMapLayout(graph) {
+  const levels = refinementLevels(graph);
+  const entities = new Map();
+  for (const node of graph.nodes) {
+    const nodes = entities.get(node.entity) ?? [];
+    nodes.push(node);
+    entities.set(node.entity, nodes);
+  }
+  const clusters = [...entities].sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]))
+    .map(([entity, nodes], index) => {
+      const lastLevel = Math.max(-1, ...nodes.filter(node => levels.has(node.id)).map(node => levels.get(node.id)));
+      const rowOf = node => levels.get(node.id) ?? (lastLevel + (node.type === 'decisions' ? 1 : 2));
+      const rows = new Map();
+      for (const node of nodes) {
+        const row = rowOf(node);
+        const items = rows.get(row) ?? [];
+        items.push(node);
+        rows.set(row, items);
+      }
+      let y = 48;
+      const positioned = [];
+      for (const [row, items] of [...rows].sort((a, b) => a[0] - b[0])) {
+        items.sort((a, b) => a.id.localeCompare(b.id)).forEach((node, slot) => {
+          positioned.push({node, level: levels.get(node.id) ?? null, row,
+            x: index * 840 + 20 + (slot % 4) * 200,
+            y: y + Math.floor(slot / 4) * 100});
+        });
+        y += Math.ceil(items.length / 4) * 100;
+      }
+      return {entity, x: index * 840, y: 0, width: 820, height: y, nodes: positioned};
+    });
+  return {clusters, width: clusters.length ? clusters.length * 840 - 20 : 0,
+    height: Math.max(0, ...clusters.map(cluster => cluster.height)), edges: graph.edges};
+}

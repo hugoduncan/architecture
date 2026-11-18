@@ -72,8 +72,8 @@ Record results and limits in `implementation.md`, with evidence or commit refere
 - [x] Render standalone entity-grouped top-level cards with full-scope counts, hidden roots, literal labels, native links, distinct empty states, and separate freshness annotations; verify in real Chromium.
 - [x] Wire top-level cards to the existing selection action and neighborhood mode, with separate regional graph provenance and a no-result message. Working/HEAD navigation and filter smoke checks pass.
 - [ ] Extend overview smoke coverage for loading, stale, and failed graph states when completing the three-mode switch.
-- [ ] Implement fixed map coordinates with stable entity ordering, numeric refinement levels, ID order, deterministic multiple-parent handling, and a bounded cycle fallback.
-- [ ] Test stable coordinates across input order, filters, selection, and width; include retired and cyclic nodes.
+- [x] Implement fixed map coordinates with stable entity ordering, numeric refinement levels, ID order, deterministic multiple-parent handling, and a bounded cycle fallback.
+- [x] Test stable coordinates across input order and filter membership; include retired and cyclic nodes. Selection and width are not coordinate inputs. Integrated rendering and width checks remain below.
 - [ ] Render map nodes and visible-endpoint edges with selection highlighting, status styles/text, outgoing-attention accessible names, hidden counts, and keyboard selection that stays in map mode.
 - [ ] Wire the mode switch without selection or read changes; render explicit empty, loading, stale, and failed graph states.
 - [ ] Implement Widen graph and labeled restore rails with selection and focus retention; keep the definition below the graph and all narrow-width actions reachable.

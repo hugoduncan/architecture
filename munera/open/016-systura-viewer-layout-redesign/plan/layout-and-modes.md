@@ -35,3 +35,10 @@ original node and edge. Order entities by size, then name. CSS and local
 scrolling handle width. Widen restores side panes through labeled rails without
 resetting selection. Highlight selected links with text and line styles.
 
+
+Map slots use logical pixels: entity columns are 840 units apart, clusters are
+820 units wide, and nodes use four columns at 200-unit spacing with 100-unit
+row spacing. Rows wrap without changing refinement levels. Missing refinement
+endpoints do not add a level; only requirement-to-requirement edges set levels.
+Cross-entity refinement participates in the full-graph level calculation. These
+are presentation constants, not a large-model performance guarantee.

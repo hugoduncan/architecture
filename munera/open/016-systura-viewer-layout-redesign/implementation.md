@@ -854,3 +854,22 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
   control intentionally exposes only implemented modes. No Clojure changed; its
   standards were read. Design scope and project choices are unchanged. Task notes
   suffice; working-state orientation already lists overview work as incomplete.
+
+
+## 2026-11-18 — slice 4e: fixed map coordinates
+
+- Added `modelMapLayout` in the existing presentation module. Iterative reachability
+  collapses refinement cycles for level calculation only; longest-parent levels
+  retain every original node and edge. Coordinates use the full graph, fixed
+  wrapped slots, and entity size/name ordering. No renderer consumes them yet.
+- Verification: all 111 Node tests passed without mocks. New pure checks cover
+  cycles, missing endpoints, multiple parents, numeric levels above nine, retired
+  nodes, input order, fixed wrapping, and filter membership. Selection and width
+  are absent from the coordinate API. Browser/Python checks were not repeated
+  for these unwired inputs; integrated width/selection checks remain open.
+- Next: render filtered nodes without repacking, then visible-endpoint edges and
+  separately attributed freshness annotations. The layout returns original edges,
+  including missing endpoints; the renderer must omit edges without visible ends.
+  No reads, dependencies, components, or project choices changed. Clojure standards
+  were read; no Clojure changed. Task notes suffice because no implemented UI
+  feature or project structure changed.
