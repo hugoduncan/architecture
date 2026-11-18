@@ -112,7 +112,7 @@ test('map freshness failure retains separate evidence without clear marks or coo
   assert.equal(modelMap(modelMapLayout(empty), list(empty), null).status, 'empty-model');
 });
 
-test('map node size and edge anchors come from the layout: nodes never overlap, anchors touch nodes', () => {
+test('map node size and edge anchors come from the layout: nodes never overlap, anchors lie on node boundaries', () => {
   const graph = {nodes: ['A', 'B', 'C', 'D', 'E', 'F'].map(id => node(id))
     .concat([node('X', {entity: 'other'})]),
   edges: [refines('B', 'A'), {source: 'A', target: 'X', kind: 'depends-on', reviewable: false, pin: null}]};
@@ -130,13 +130,14 @@ test('map node size and edge anchors come from the layout: nodes never overlap, 
   }
   assert.ok(layout.clusters.every(cluster => cluster.x + cluster.width <= layout.width));
   const at = Object.fromEntries(items.map(item => [item.node.id, item]));
+  const onBoundary = (point, box) => {
+    const inside = point.x >= box.x && point.x <= box.x + width && point.y >= box.y && point.y <= box.y + height;
+    const onEdge = [box.x, box.x + width].includes(point.x) || [box.y, box.y + height].includes(point.y);
+    return inside && onEdge;
+  };
   for (const {edge, start, end} of layout.edges) {
-    const from = at[edge.source];
-    const to = at[edge.target];
-    assert.equal(start.x, from.x + width);
-    assert.equal(end.x, to.x);
-    assert.ok(start.y > from.y && start.y < from.y + height);
-    assert.ok(end.y > to.y && end.y < to.y + height);
+    assert.ok(onBoundary(start, at[edge.source]), `${edge.source} → ${edge.target} starts on the source boundary`);
+    assert.ok(onBoundary(end, at[edge.target]), `${edge.source} → ${edge.target} ends on the target boundary`);
   }
 });
 

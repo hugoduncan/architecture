@@ -910,7 +910,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
 
 ## Test review follow-up 15 — 2026-11-18
 
-- [ ] Make the map anchor check in `viewer/tests/model-map.test.mjs` ("map node
+- [x] Make the map anchor check in `viewer/tests/model-map.test.mjs` ("map node
   size and edge anchors come from the layout", added in review follow-up 21)
   independent of the anchor sides. It requires `start.x === from.x + width` and
   `end.x === to.x`. Thus it fixes the plan choice that links leave the right
