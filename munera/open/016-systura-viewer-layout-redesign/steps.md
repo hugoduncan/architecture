@@ -757,3 +757,27 @@ Record results and limits in `implementation.md`, with evidence or commit refere
   pane one render boundary for the same reason. Remove `'neighborhood'` from
   that list so that only `showNeighborhood` writes the region. Run the Node
   tests and the neighborhood and empty-model checks.
+
+## Code-shaper review 7 follow-up — 2026-11-18
+
+- [ ] Remove the unused `columns` field of `neighborhoodLayout`
+  (`viewer/presentation.mjs`, about line 524). Each side returns both
+  `compact` and `columns: compact ? 2 : 1`, but `renderNeighborhoodLayout`
+  reads only `compact` and the `column`/`row` of each node, and no test reads
+  `columns` (`viewer/tests/render.html` line 264 measures its own rendered
+  column count). Thus the same fact has two forms, and one has no reader.
+  Code-shaper reviews 2 and 3 and test reviews 8 and 9 removed the same
+  pattern. Remove `columns`. Run the Node tests and the renderer check.
+
+- [ ] Use one legend for the graph line styles in `viewer/render.mjs`.
+  `renderNeighborhoodLayout` writes the line-style meanings as legend items
+  ("Dashed: needs attention — …", "Dotted: unknown — …", "Solid: other — …"),
+  and `renderModelMap` writes them again as a sentence ("dashed means
+  attention, dotted means unknown, solid means other"). The two texts give the
+  same group-to-line-style rule, and `viewer/viewer.css` sets the styles for
+  each `data-attention` group. A change to one text or style can make the
+  modes disagree. Define the groups, line names, and meanings once (for
+  example, a constant list of `[group, line, meaning]`) and use it for both
+  legends; keep the `data-attention` values that the CSS and tests use, and
+  the full neighborhood meanings. Run the renderer check and the neighborhood
+  check.
