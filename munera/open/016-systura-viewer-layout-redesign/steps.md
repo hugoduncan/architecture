@@ -949,3 +949,17 @@ Record results and limits in `implementation.md`, with evidence or commit refere
   root-selection checks. If no-op re-render avoidance must be shown, check it in
   an existing browser flow through retained focus or open disclosures after the
   action. Run the Node tests.
+
+## Test review 17 follow-up — 2026-11-18
+
+- [ ] Stop exporting `edgeAttention` from `viewer/presentation.mjs` only for
+  tests. Since review follow-up 21, the renderer does not call it; only
+  `viewer/tests/attention.test.mjs` imports it (lines 27, 45–50, 69, 77–78,
+  185–189). Test review 9 removed other test-only exports for the same reason.
+  Assert the same classifications (group, message, status, retained, and the
+  `freshnessFacts` CLI status) through the app functions instead: the items of
+  `outgoingAttention(graph, region).attention[source]` (each item carries the
+  edge and its classification), or the `attention` of `modelMap` edges. Keep
+  all current cases (duplicate entries, missing entry, not reviewable, null and
+  unavailable regions, "not approval" message). Remove the export. Run the Node
+  tests.
