@@ -308,3 +308,29 @@ Record results and limits in `implementation.md`, with evidence or commit refere
   three different line styles already covers the behavior. Keep the
   `data-attention === 'unknown'` check of the selected edge, and remove the
   dash requirement. Run the renderer check.
+
+## Test review follow-up 7 — 2026-11-18
+
+- [ ] Make the visibility and focus checks independent of the CSS mechanism.
+  `viewer/tests/render.html` (about lines 277, 279, 291, 388, and 451) and
+  `tests/test_systura_viewer_browser_neighborhood.py` (about lines 85 and 108)
+  use `getComputedStyle(...).display` to decide if a title, a full value, or the
+  graph is visible. A change from `display: none` to `visibility`, clipping, or
+  `hidden` would fail these tests with no change in behavior. Line 281 requires
+  `outlineStyle !== 'none'` for visible focus; a focus ring made with
+  `box-shadow` or a border would fail. Assert the observable result instead:
+  visibility from `checkVisibility()` or a non-empty rendered box, and visible
+  focus as a difference in the rendered focus indicator between the focused and
+  the unfocused control. Keep the accessible-name, title-text, and reachability
+  assertions. Run the renderer check and the neighborhood check.
+
+- [ ] Remove the exact layout constants from the tests. `viewer/tests/model-map.test.mjs`
+  (about line 56) requires `items[4].y === items[0].y + 100`, and
+  `viewer/tests/render.html` (about lines 261 and 285) requires node widths
+  `>= 192` (12rem). The 100-unit row spacing, the four-slot row, and the 12rem
+  width are plan choices, not design requirements; a change to them would fail
+  the tests with no change in behavior. Assert the behavior instead: slots wrap
+  to a new row below the first row, positions are unique and stable, and
+  neighborhood node widths are the same in the wide and the 288 px container
+  (no label shrinkage). Keep the level, order, wrap-boundary, and overlap
+  assertions. Run the Node tests and the renderer check.

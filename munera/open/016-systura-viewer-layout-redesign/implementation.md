@@ -1381,3 +1381,7 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
 - Verification: 111 Node tests, the renderer check, and the neighborhood check pass.
 - Design-status step blocked: it requires a `design.md` edit; this pass has
   `design.md` as read-only context.
+
+## 2026-11-18 — test review 7
+
+- Added 2 steps to be addressed. The design-status step is still open.
