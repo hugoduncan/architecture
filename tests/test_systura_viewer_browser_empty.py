@@ -49,6 +49,8 @@ try {
   assert(!doc.querySelector('#graph-observation dl, #graph-observation pre'), 'no invented provenance');
   assert(doc.querySelector('#graph-observation summary').textContent.includes('Requested state: working'),
     'loading summary identifies the request without result metadata');
+  assert(doc.querySelector('#findings-attention-summary').textContent.includes('current attention counts unavailable'),
+    'waiting freshness does not imply zero attention');
   assert(!doc.querySelector('#detail').textContent, 'no invented detail while loading');
   assert(doc.querySelector('#back').disabled, 'no history while loading');
   assert(!doc.querySelector('#refresh').disabled, 'refresh remains available');
@@ -56,6 +58,8 @@ try {
   assert(released.ok, 'release initial response');
   await until(() => doc.querySelector('#freshness-observation [data-state="ready"]'));
   const checkEmpty = () => {
+    assert(doc.querySelector('#findings-attention-summary').textContent.includes('Freshness observation (current): 0 need attention; 0 unknown'),
+      'empty successful freshness supplies attributed zero counts');
     assert(doc.querySelector('#list').textContent.includes('Showing 0 of 0. Empty model.'), 'valid empty model');
     assert(!doc.querySelector('#list button'), 'no proposition controls');
     assert(!doc.querySelector('#detail').textContent, 'no invented detail');

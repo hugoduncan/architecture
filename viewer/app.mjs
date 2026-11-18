@@ -1,6 +1,6 @@
 import {exactStatusEntry} from './basis.mjs';
 import {ReadDriver} from './driver.mjs';
-import {basisMessage, evidenceAgreement, evidenceDetails, basisSelection, listItems, modelSummary, detail, retainedHistory, historicalText, structuralFindings, freshnessFindings} from './presentation.mjs';
+import {basisMessage, evidenceAgreement, evidenceDetails, basisSelection, listItems, modelSummary, detail, retainedHistory, historicalText, structuralFindings, freshnessFindings, findingsAttention} from './presentation.mjs';
 import {emptyRegion, regionDisplay} from './regions.mjs';
 import {renderEvidenceComparison, renderEvidenceAgreement, renderEvidenceFacts, renderEvidenceEndpoint, renderBasis, renderHistory, renderHistoricalText, renderDetailFreshness, renderFreshnessFindings, renderStructuralFindings, renderMembership, renderRelationshipTitles, renderRelationshipAttention, renderSummary, renderFilters, renderList, renderRegionObservation, renderDetail} from './render.mjs';
 
@@ -145,6 +145,7 @@ function show() {
     {failed: Boolean(structural.failure),
       changeCategory: value => { categories.structural = value; show(); }}));
   const freshness = region('freshness');
+  byId('findings-attention-summary').textContent = findingsAttention(freshness).message;
   update(byId('freshness-content'), [freshness.good, freshness.failure, categories.freshness], () => renderFreshnessFindings(byId('freshness-content'),
     freshness.good ? freshnessFindings(freshness.good.result, categories.freshness) : null, select,
     {failed: Boolean(freshness.failure), inspect,

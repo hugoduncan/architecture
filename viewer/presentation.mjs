@@ -338,6 +338,26 @@ export function attentionSummary(edges, region) {
     retainSource: items.some(item => item.group !== 'other')};
 }
 
+// Drawer totals use status-all itself, never graph membership or structural counts.
+export function findingsAttention(region) {
+  const result = region?.good?.result;
+  const edges = result ? [...result.dependencies, ...result.addresses]
+    .map(entry => ({...entry, reviewable: true})) : [];
+  const state = region?.failure ? 'failed' : region?.phase === 'waiting' ? 'waiting'
+    : region?.phase === 'loading' ? 'loading' : region?.stale ? 'stale'
+      : !result ? 'not loaded' : 'current';
+  const available = state === 'current';
+  const summary = attentionSummary(edges, region);
+  const retained = !available && result ? attentionSummary(edges,
+    {...region, phase: 'idle', stale: false, failure: null}) : null;
+  const counts = value => `${value.attention} need attention; ${value.unknown} unknown`;
+  return {state, observation: region?.good?.observation ?? null,
+    current: available ? summary : null, retained,
+    message: `Freshness observation (${state}): ${available ? counts(summary)
+      : 'current attention counts unavailable'}.` + (retained
+      ? ` Retained stale counts: ${counts(retained)}.` : '')};
+}
+
 export function outgoingAttention(graph, region) {
   return Object.fromEntries(graph.nodes.map(node => [node.id,
     attentionSummary(graph.edges.filter(edge => edge.source === node.id), region)]));

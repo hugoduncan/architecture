@@ -487,3 +487,21 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
   No mocks; no Clojure changed. Full regression and final desktop measurements
   remain scheduled. Task notes suffice; no completed feature or structure shift
   requires a working-state update.
+
+
+## 2026-11-17 — slice 2m: findings attention summary
+
+- Added `findingsAttention` in the existing presentation module. Totals use only
+  status-all entries, deduplicate edge identities, and keep ambiguous edges unknown.
+  Unavailable reads have no current counts, including empty retained results.
+  Old counts are explicitly retained/stale. The app updates the summary on every
+  show pass; recovery with the same result restores current counts.
+- Next: move `#findings-attention-summary` into the closed drawer header when
+  adding tabs and viewport sizing. The summary currently precedes the separate
+  finding streams; drawer, category controls, and evidence focus behavior are unchanged.
+- Verification: 98 Node tests and the real-Chromium empty-model/refresh flow
+  passed. Added pure state assertions and browser checks for waiting versus valid
+  zero counts without mocks. Full regression and layout checks remain scheduled.
+  No reads, routes, dependencies, components, or design choices changed. Clojure
+  standards were read; no Clojure changed. Task notes suffice for this partial
+  UI change; no completed feature or structure shift requires a state update.

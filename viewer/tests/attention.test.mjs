@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {edgeAttention, attentionSummary, outgoingAttention, freshnessFindings} from '../presentation.mjs';
+import {edgeAttention, attentionSummary, outgoingAttention, freshnessFindings, findingsAttention} from '../presentation.mjs';
 
 const edge = {source: 'D1', target: 'R1', kind: 'addresses', pin: 2, reviewable: true};
 const regionFor = entries => ({phase: 'idle', stale: false, failure: null,
@@ -65,4 +65,33 @@ test('source retention uses outgoing edges only and includes unknown sources', (
   assert.equal(result.D1.retainSource, false);
   assert.equal(result.R1.retainSource, false);
   assert.equal(result.D2.retainSource, true);
+});
+
+
+test('findings totals belong only to status-all and count ambiguous edges once', () => {
+  const pending = {...edge, status: 'pending', comparison: 'mismatch'};
+  const region = regionFor([pending, {...pending, target: 'R2', pin: null},
+    {...pending, target: 'R3', comparison: 'match'}, pending]);
+  const input = findingsAttention(region);
+  assert.equal(input.observation, region.good.observation);
+  assert.deepEqual([input.current.attention, input.current.unknown, input.current.other], [1, 1, 1]);
+  assert.match(input.message, /1 need attention; 1 unknown/);
+  assert.equal(input.retained, null);
+});
+
+test('findings unavailable counts never imply zero attention, even for an empty retained read', () => {
+  for (const region of [regionFor([]), regionFor([{...edge, status: 'stale'}])]) {
+    for (const change of [{stale: true}, {failure: {code: 'read-error'}},
+      {phase: 'waiting'}, {phase: 'loading'}]) {
+      const input = findingsAttention({...region, ...change});
+      assert.equal(input.current, null);
+      assert.match(input.message, /current attention counts unavailable/);
+      assert.match(input.message, /Retained stale counts/);
+      assert.equal(input.retained.attention, region.good.result.addresses.length);
+    }
+    assert.notEqual(findingsAttention(region).current, null);
+  }
+  assert.equal(findingsAttention(null).current, null);
+  assert.equal(findingsAttention(null).retained, null);
+  assert.match(findingsAttention(regionFor([])).message, /0 need attention; 0 unknown/);
 });

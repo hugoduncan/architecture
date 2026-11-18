@@ -37,6 +37,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
 - [x] Complete compact link rows with direction, kind, exact pin information, attributed endpoint titles, attention-first groups, status text, and Inspect evidence controls. Exact pins remain in disclosures.
 - [x] Place existing evidence in the center definition slot; preserve occurrence choice and agreement, and implement focus entry and Close restoration to a visible opener or region.
 - [ ] Implement drawer opening and keyboard-operable Needs attention, Structural, and Freshness tabs with separate observations, category counts, and category-filter persistence.
+- [x] Add freshness-only findings summary inputs and visible summary; verify unavailable and retained counts, ambiguity, and recovery without new reads. Place this summary in the closed drawer in the drawer slice.
 - [ ] Wire status-all annotations and the closed-drawer attention summary to regional changes, including stale/failure changes that retain the same successful result object.
 - [x] Repair compact-disclosure assertions in browser app, empty, history, and observation flows; retain separate failure/result metadata checks. Update hostile-content control checks to permit only the four read-only filter checkboxes. Seven focused browser flows pass.
 - [x] Repair the failure/recovery scenario assertions for compact disclosures, unchanged retained metadata, and collapsed failure visibility. All 19 failure/recovery tests pass, including timeout cases.
