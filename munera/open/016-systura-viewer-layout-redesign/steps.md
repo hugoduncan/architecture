@@ -125,3 +125,18 @@ Record results and limits in `implementation.md`, with evidence or commit refere
   `munera/plan.md`, which still recommends plan review or implementation. Preserve
   the recorded verification limits and distinguish these new review follow-ups
   from the completed implementation work.
+
+## Implementation-review follow-up 2 — 2026-11-18
+
+- [ ] Prune the accreted progress log from the `design.md` Intent status. The
+  paragraph after "Status: **design stable.**" is about 1,000 words of
+  per-slice progress ("now implemented", "now pass", test counts). It repeats
+  `implementation.md` and `steps.md`, and it makes the design hard to scan.
+  Under Munera, `design.md` states what and why and stabilises early; progress
+  belongs in `steps.md` and `implementation.md`. Replace the paragraph with a
+  short status: B2 selected, scope includes the three graph modes, and
+  implementation evidence and limits are in `implementation.md`. Keep the
+  design body (problem, context, scope, constraints, modes, rule, acceptance)
+  unchanged. Review verification otherwise passed: 113 Node tests and all 408
+  Python tests (the 4 launcher tests pass only in the foreground, as slice 5a
+  records).

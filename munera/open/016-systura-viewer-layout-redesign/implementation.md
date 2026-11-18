@@ -1193,3 +1193,7 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
   review fixes. Preserved narrow-scroll and verification limits. Checked changed
   local Markdown links and diff whitespace; no tests repeated for prose-only edits.
   No new decision, component, or feature shift; state.md remains accurate.
+
+## 2026-11-18 — implementation review 2
+
+- Added 1 step to be addressed.
