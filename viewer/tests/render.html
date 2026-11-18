@@ -207,6 +207,17 @@ try {
   const interactiveInput = {node, incoming: [], outgoing: neighborhoodRows};
   renderNeighborhoodLayout(target, neighborhoodLayout(interactiveInput), select, () => {});
   assert(target.querySelectorAll('a[href="#neighborhood"]').length === 9, 'unknown reviewable rows stay individual');
+  const statusLegend = target.querySelector('[aria-label="Graph status legend"]');
+  assert(statusLegend.textContent.includes('no reviewed pin') &&
+    statusLegend.textContent.includes('unavailable freshness') &&
+    statusLegend.textContent.includes('pending with a matching committed target'),
+    'legend explains attention, unknown, and pending without implying approval');
+  for (const [group, style] of [['attention', 'dashed'], ['unknown', 'dotted'], ['other', 'solid']]) {
+    assert(getComputedStyle(statusLegend.querySelector(`[data-attention="${group}"]`)).borderTopStyle === style,
+      `legend ${group} uses the graph line style`);
+  }
+  assert(getComputedStyle(target.querySelector('.neighborhood-side article')).borderTopStyle === 'dotted',
+    'unavailable freshness row matches unknown legend');
   const endpointControl = target.querySelector('a');
   assert(endpointControl.getAttribute('aria-label').includes('R1 → N0'), 'directed accessible name');
   endpointControl.focus();

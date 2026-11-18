@@ -769,3 +769,20 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
 - Next: finish the neighborhood status legend and remaining integration checklist,
   then overview modes. Design scope is unchanged. No new Systura choice; task
   notes suffice because this fix adds no feature or project structure.
+
+
+## 2026-11-18 — slice 3j: neighborhood status legend
+
+- Added a wrapping status legend with the same dashed, dotted, and solid styles
+  as graph rows. Text distinguishes attention, unknown, pending-match, fresh, and
+  non-reviewable links; bundle counts remain explicit. No reads, components,
+  dependencies, or project choices changed.
+- Verification: all 104 Node tests, the real-Chromium renderer check, and the
+  existing browser layout check passed without mocks. DOM checks compare computed
+  line styles and verify the unavailable-freshness row against the legend. Full
+  regression and final model-scale measurements remain open. No Clojure changed;
+  its standards were read.
+- Slice 3 is complete. Next: full-graph refinement roots and cycle-safe scopes
+  for top-level cards, before filtering. Design and plan retain that scope.
+  Task notes suffice; this legend adds no feature or structure shift that changes
+  working-state orientation. Systura decision reconciliation remains in slice 5.

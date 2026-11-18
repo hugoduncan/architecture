@@ -104,8 +104,12 @@ h2, h3, p, li, summary { overflow-wrap: anywhere; }
 .interactive-neighborhood { overflow: auto; max-width: 100%; }
 .neighborhood-slots { display: flex; gap: 1rem; width: max-content; }
 .neighborhood-side { display: grid; gap: .5rem; }
+.graph-status-legend { display: flex; flex-wrap: wrap; gap: .5rem 1rem; list-style: none; padding: 0; }
+.graph-status-legend li { flex: 1 1 12rem; border-top: 2px solid; }
 .neighborhood-side article { width: 12rem; overflow-wrap: anywhere; border-top: 2px solid; }
+.graph-status-legend [data-attention="attention"],
 .neighborhood-side article[data-attention="attention"] { border-top-style: dashed; }
+.graph-status-legend [data-attention="unknown"],
 .neighborhood-side article[data-attention="unknown"] { border-top-style: dotted; }
 .neighborhood-side a { display: block; box-sizing: border-box; padding: .4rem; }
 .neighborhood-side button, .neighborhood-side a { width: 100%; min-height: 2.5rem; overflow-wrap: anywhere; }

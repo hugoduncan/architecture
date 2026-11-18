@@ -384,6 +384,19 @@ export function renderNeighborhoodLayout(container, input, select, expand) {
   section.setAttribute('aria-label', 'Selectable neighborhood');
   section.append(element(document, 'p',
     'Arrows run from source to target. Freshness is separate from node relationships; fresh is not approval.'));
+  const legend = element(document, 'ul');
+  legend.className = 'graph-status-legend';
+  legend.setAttribute('aria-label', 'Graph status legend');
+  for (const [group, text] of [
+    ['attention', 'Dashed: needs attention — stale, committed-target mismatch, or no reviewed pin.'],
+    ['unknown', 'Dotted: unknown — missing, conflicting, or unavailable freshness.'],
+    ['other', 'Solid: other — fresh, pending with a matching committed target, or not reviewable. Bundles keep their status counts.'],
+  ]) {
+    const item = element(document, 'li', text);
+    item.dataset.attention = group;
+    legend.append(item);
+  }
+  section.append(legend);
   const diagram = element(document, 'div');
   diagram.className = 'neighborhood-slots';
   const center = element(document, 'div', `Selected: ${input.center.id}`);
