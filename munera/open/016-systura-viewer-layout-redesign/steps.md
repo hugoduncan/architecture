@@ -19,7 +19,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
 - [x] Test combined filters, empty results, all types hidden, unknown attention, and independent hidden counts.
 - [x] Add and test graph-title and endpoint-type annotations with ID-only/unavailable fallbacks; preserve the existing assertion that node-owned neighborhood endpoints do not borrow graph metadata.
 - [x] Test known enabled/disabled endpoint types, missing endpoints, no graph, waiting/loading, stale and failed retained graphs, and recovery with the same successful result. Verify unknown retention with all toggles off, per-side row counts including parallel edges, selected-center retention, complete links, and pure computation without reads.
-- [ ] Verify unknown-type counts inside bundles when slice 3 adds bundling; retain the pure membership counts.
+- [x] Verify unknown-type counts inside bundles when slice 3 adds bundling; retain the pure membership counts.
 - [x] Define pure graph-mode and bundle state transitions; test selection retention, top-level-to-neighborhood navigation, map selection, and expansion reset rules.
 
 ## 2. B2 shell and existing content
@@ -50,8 +50,8 @@ Record results and limits in `implementation.md`, with evidence or commit refere
 
 ## 3. Interactive neighborhood
 
-- [ ] Add pure per-side neighborhood ordering, type exclusions, attention-safe bundling above 6, expansion, and two-column wrapping above 8 displayed nodes.
-- [ ] Test boundary counts 6/7 and 8/9, separate side/kind expansion, unknown status, parallel edges, cycles, and a hidden selected type.
+- [x] Add pure per-side neighborhood ordering, type exclusions, attention-safe bundling above 6, expansion, and two-column wrapping above 8 displayed nodes.
+- [x] Test boundary counts 6/7 and 8/9, separate side/kind expansion, unknown status, parallel edges, cycles, and a hidden selected type.
 - [ ] Render selectable neighborhood endpoints with accessible names, fixed readable node sizes, focus-visible titles, and source-to-target arrows.
 - [ ] Wire graph selection and bundle activation for pointer and keyboard; preserve complete links-pane navigation and show hidden counts and status legend.
 - [ ] Recompute neighborhood type annotations, membership, counts, and bundle inputs on graph-region state changes (not only successful-result replacement), node replacement, and type toggles; show unavailable-type causes and separate graph/node provenance without new reads.

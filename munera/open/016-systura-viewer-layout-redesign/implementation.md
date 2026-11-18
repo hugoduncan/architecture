@@ -612,3 +612,25 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
 - Next: slice 3 pure neighborhood ordering, bundles, and wrap thresholds. No product
   changes, dependencies, components, or new project decisions in this pass. Design
   scope is unchanged. Task notes suffice; no working-state feature shift occurred.
+
+
+## 2026-11-17 — slice 3a: pure neighborhood layout
+
+- Added `neighborhoodLayout` to the existing presentation module. It composes
+  node-owned membership with separate freshness annotations, then orders, bundles,
+  and assigns row/column positions per side. Bundles retain constituent rows,
+  exact status counts (including pending), and unknown-type counts. Expansion
+  uses the existing selection/direction/kind state. No renderer consumes it yet.
+- Next: render these inputs as selectable nodes and bundle controls. Pass full
+  graph/freshness regions so unavailable annotations stay unknown; keep complete
+  links and selected center independent of filtering. Positions describe slots,
+  not pixels; fixed readable sizes remain renderer work.
+- Verification: all 104 Node tests passed without mocks. New checks cover 6/7
+  bundling, 8/9 wrapping, side/kind expansion, mixed pending/fresh bundles, failed
+  freshness, unknown types, parallel edges, cycles, and hidden center type. The
+  first run exposed a test fixture with the wrong status result shape; corrected
+  it to dependencies/addresses and reran successfully. `git diff --check` passed.
+- Browser/Python checks were not repeated for these unwired pure inputs. No reads,
+  routes, dependencies, components, or project choices changed. Clojure standards
+  were read; no Clojure changed. Design and plan reflect this slice. Task notes
+  suffice; no completed UI feature or structure shift requires state.md.

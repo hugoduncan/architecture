@@ -442,3 +442,51 @@ export function graphViewTransition(state, action) {
 export function graphBundleExpanded(state, direction, kind) {
   return state.expanded.includes(JSON.stringify([state.selected, direction, kind]));
 }
+
+// Compose node-owned membership with independent freshness annotations. Bundles
+// retain their rows and status counts; they never stand for a majority verdict.
+export function neighborhoodLayout(input, graphRegion, freshnessRegion,
+  types = null, state = graphViewState()) {
+  const membership = neighborhoodMembership(input, graphRegion, types);
+  const side = direction => {
+    const member = membership[direction];
+    const rows = member.items.map(row => ({...row,
+      attention: edgeAttention(row.edge, freshnessRegion)}))
+      .sort((a, b) => a.attention.rank - b.attention.rank ||
+        a.edge.kind.localeCompare(b.edge.kind) ||
+        a.edge.endpoint.localeCompare(b.edge.endpoint));
+    const eligible = new Map();
+    for (const row of rows) {
+      if (!row.attention.bundleEligible) continue;
+      const group = eligible.get(row.edge.kind) ?? [];
+      group.push(row);
+      eligible.set(row.edge.kind, group);
+    }
+    const emitted = new Set();
+    const nodes = [];
+    for (const row of rows) {
+      const kind = row.edge.kind;
+      const group = eligible.get(kind);
+      if (row.attention.bundleEligible && group.length > 6 &&
+          !graphBundleExpanded(state, direction, kind)) {
+        if (emitted.has(kind)) continue;
+        emitted.add(kind);
+        const statusCounts = {};
+        for (const item of group) {
+          const status = item.edge.reviewable ? item.attention.entry.status : 'not-reviewable';
+          statusCounts[status] = (statusCounts[status] ?? 0) + 1;
+        }
+        nodes.push({type: 'bundle', direction, kind, rows: group,
+          count: group.length, statusCounts,
+          unknownTypes: group.filter(item => item.annotation.type === null).length});
+      } else {
+        nodes.push({type: 'endpoint', direction, ...row});
+      }
+    }
+    const compact = nodes.length > 8;
+    return {...member, rows, nodes: nodes.map((node, index) => ({...node,
+      column: compact ? index % 2 : 0, row: compact ? Math.floor(index / 2) : index})),
+    compact, columns: compact ? 2 : 1};
+  };
+  return {center: membership.center, incoming: side('incoming'), outgoing: side('outgoing')};
+}
