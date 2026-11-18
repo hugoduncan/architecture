@@ -733,3 +733,27 @@ Record results and limits in `implementation.md`, with evidence or commit refere
   `modelMap`. Keep the counts before filtering and the separate edge freshness
   facts. Run the Node tests, the renderer check, and the keyboard exploration
   flow.
+
+## Code-shaper review 6 follow-up — 2026-11-18
+
+- [ ] Give `topLevelCards` one freshness source, as review follow-up 25 did for
+  `modelMap`. `topLevelCards(graph, listed, freshnessRegion)` in
+  `viewer/presentation.mjs` still takes a separate freshness region for scope
+  attention, although `listed.freshness` now carries the region that the list
+  used. The two graph-area inputs now have different argument shapes, and the
+  tests show the split: `viewer/tests/top-level.test.mjs` (`cardsOf`, line 17)
+  and `viewer/tests/render.html` (about lines 341 and 360) build the list with
+  a null region and pass a different region to `topLevelCards`. Use
+  `listed.freshness` in `topLevelScopes`, remove the `freshnessRegion` argument,
+  and change `showTopLevel` in `viewer/app.mjs` and the tests to pass the region
+  once through `listItems`. Keep the full-model scope counts and the
+  unavailable-attention assertions. Run the Node tests and the renderer check.
+
+- [ ] Remove the second writer of `#neighborhood` in `show()`
+  (`viewer/app.mjs`). When the detail node becomes unavailable, `show()` clears
+  `['detail', 'relationships', 'neighborhood']`, but `showNeighborhood` owns
+  that region: its `update` key includes the node, and it already calls
+  `replaceChildren()` when there is no node. Review follow-up 23 gave the links
+  pane one render boundary for the same reason. Remove `'neighborhood'` from
+  that list so that only `showNeighborhood` writes the region. Run the Node
+  tests and the neighborhood and empty-model checks.
