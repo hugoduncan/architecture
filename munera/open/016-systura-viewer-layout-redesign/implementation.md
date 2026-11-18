@@ -1170,3 +1170,7 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
   remain unassessed after commit. No manual visual, screen-reader, large-model
   performance, or full conformance claim. Next review should use the evidence
   limits in slice 5f and the ID/path mapping in project-decisions.md.
+
+## 2026-11-18 — implementation review
+
+- Added 2 steps to be addressed.

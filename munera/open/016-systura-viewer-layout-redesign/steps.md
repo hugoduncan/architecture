@@ -100,3 +100,28 @@ Record results and limits in `implementation.md`, with evidence or commit refere
 - [x] Validate Systura definitions, indexes, and candidate relationships; leave reviewable links unassessed without invented pins, and record resulting IDs/paths and pending-state limits in `project-decisions.md`.
 - [x] Update `mementum/state.md` only for a feature shift; otherwise record why task notes suffice.
 - [x] Review the diff against acceptance; commit changes and report limits without conformance or approval claims.
+
+## Implementation-review follow-up — 2026-11-18
+
+- [ ] Prevent long model-map IDs from overlapping adjacent nodes. In
+  `viewer/viewer.css`, `.model-map-node` has a minimum height but no height bound,
+  while `modelMapLayout` in `viewer/presentation.mjs` spaces rows by 100 px.
+  A real-Chromium check with five requirement roots in one entity, IDs
+  `A` repeated 121 times followed by `B`, `C`, `D`, and `E`, measured the first
+  node at 176.78 px high: it overlaps `E` in the next row before hover or focus.
+  Keep fixed coordinates and full accessible identities, but bound the normal
+  node label and make the complete value reachable without obscuring navigation.
+  Extend the existing renderer check with adjacent long-ID nodes; verify pointer
+  and keyboard access at desktop and narrow widths. The existing layout test
+  checks page bounds, not map-node overlap. Review verification otherwise passed:
+  113 Node tests and six Chromium renderer, layout, and keyboard tests; the full
+  Python regression was not repeated.
+
+- [ ] Reconcile the viewer documentation with the completed handoff.
+  `viewer/README.md` still says final model-scale measurements and the final
+  keyboard review remain open, although implementation slices 5d and 5f record
+  them. `ramora/systura-viewer.md` still says whole-model spatial graph layout is
+  not implemented. Update these statements and the task entry in
+  `munera/plan.md`, which still recommends plan review or implementation. Preserve
+  the recorded verification limits and distinguish these new review follow-ups
+  from the completed implementation work.
