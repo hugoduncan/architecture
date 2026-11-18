@@ -90,3 +90,11 @@ for collapsed panes.
 ## 2026-11-17 — mode defaults confirmed
 
 The user confirmed the five graph-mode defaults. Design is ready for planning.
+
+## 2026-11-17 — plan-review: ambiguity
+
+- Ambiguity review added 2 new design steps in `design-steps.md`.
+- Reviewed the stable design and decisions, plan, read-only implementation
+  checklist, viewer presentation/rendering/read-state code, CLI status and node
+  contracts, and relevant pure/browser tests. Mockups remain reference only.
+  This pass did not run tests or perform the later inconsistency review.
