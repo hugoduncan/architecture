@@ -8,7 +8,7 @@ const retired = { id: 'OLD', title: '<img src="https://example.invalid">', type:
 const graph = { nodes: [isolated, retired], edges: [] };
 // The app passes these list inputs: complete filters and an explicit freshness region.
 const list = (graph, search = '', filters = {}) =>
-  listItems(graph, search, {...initialFilters(), ...filters}, outgoingAttention(graph, null));
+  listItems(outgoingAttention(graph, null), search, {...initialFilters(), ...filters});
 
 test('list search uses ID or title without losing isolated or retired nodes', () => {
   assert.deepEqual(list(graph).items.map(item => item.id), ['ISO', 'OLD']);
@@ -74,7 +74,7 @@ test('facets AND with search while exclusion counts overlap over the whole graph
 test('an absent selected facet survives a refreshed or empty observation', () => {
   const filters = {...initialFilters(), entity: 'viewer'};
   for (const nodes of [[facetedGraph.nodes[1]], []]) {
-    const view = listItems({nodes, edges: []}, '', filters, outgoingAttention({nodes, edges: []}, null));
+    const view = listItems(outgoingAttention({nodes, edges: []}, null), '', filters);
     assert.equal(view.visible, 0);
     assert.equal(view.facets.entity.selected, 'viewer');
     assert.equal(view.facets.entity.absent, true);

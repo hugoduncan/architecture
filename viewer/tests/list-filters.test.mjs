@@ -15,7 +15,7 @@ const region = {phase: 'idle', good: {observation: {state: 'working'}, result: {
 }}};
 // The app computes outgoing attention once for each graph and freshness read.
 const list = (graph, search, filters, region) =>
-  listItems(graph, search, filters, outgoingAttention(graph, region));
+  listItems(outgoingAttention(graph, region), search, filters);
 const ids = view => view.items.map(item => item.id);
 // The app passes complete filters.
 const filtersWith = overrides => ({...initialFilters(), ...overrides});
@@ -27,9 +27,9 @@ test('multi-type and attention filters combine with independent whole-graph excl
   assert.deepEqual(ids(view), ['D1']);
   assert.deepEqual(view.hidden, {search: 2, entity: 1, type: 1, lifecycle: 1, attention: 2});
   assert.equal(view.total, 4);
-  assert.equal(view.attention.D1.attention, 1);
-  assert.equal(view.attention.D2.unknown, 1);
-  assert.equal(view.attention.R1.retainSource, false); // Incoming attention does not retain a target.
+  assert.equal(view.outgoing.attention.D1.attention, 1);
+  assert.equal(view.outgoing.attention.D2.unknown, 1);
+  assert.equal(view.outgoing.attention.R1.retainSource, false); // Incoming attention does not retain a target.
   // Only the single-value filters are select facets; type has its own hidden count.
   assert.deepEqual(Object.keys(view.facets).sort(), ['entity', 'lifecycle']);
   assert.equal(modelSummary(graph).type[0].count, 2);
@@ -58,20 +58,19 @@ test('attention filtering retains unknown outgoing sources across freshness avai
     {...fresh, phase: 'loading'}, {...fresh, phase: 'waiting'}]) {
     const view = list(pinnedGraph, '', filtersWith({attention: true}), unavailable);
     assert.deepEqual(ids(view), ['D1', 'D2']);
-    assert.equal(view.attention.D1.unknown, 1);
-    assert.equal(view.attention.D1.attention, 0);
+    assert.equal(view.outgoing.attention.D1.unknown, 1);
+    assert.equal(view.outgoing.attention.D1.attention, 0);
   }
   assert.deepEqual(ids(list(pinnedGraph, '', filtersWith({attention: true}), fresh)), []);
 });
 
 test('outgoing attention is computed once per read and reused across searches and filters', () => {
   const outgoing = outgoingAttention(graph, region);
-  const views = [listItems(graph, '', initialFilters(), outgoing),
-    listItems(graph, 'choice', filtersWith({type: ['decisions'], attention: true}), outgoing)];
-  for (const view of views) {
-    assert.equal(view.attention, outgoing.attention);
-    assert.equal(view.freshness, region);
-  }
+  assert.equal(outgoing.graph, graph);
+  assert.equal(outgoing.freshness, region);
+  const views = [listItems(outgoing, '', initialFilters()),
+    listItems(outgoing, 'choice', filtersWith({type: ['decisions'], attention: true}))];
+  for (const view of views) assert.equal(view.outgoing, outgoing);
   // Every node has a summary, and each summary holds only that node's outgoing edges.
   assert.deepEqual(Object.keys(outgoing.attention), nodes.map(node => node.id));
   for (const node of nodes) {

@@ -848,7 +848,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
 
 ## Code-shaper review 10 follow-up — 2026-11-18
 
-- [ ] Compute the map layout and the top-level scopes once for each graph read,
+- [x] Compute the map layout and the top-level scopes once for each graph read,
   not for each list or selection change. `modelMap` (`viewer/presentation.mjs`)
   calls `modelMapLayout(graph)` on every call, and that calls
   `refinementLevels` (one reachability walk for each requirement). `showModelMap`
@@ -864,7 +864,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
   coordinates, the scope counts before filtering, and the empty and no-match
   states. Run the Node tests and the renderer check.
 
-- [ ] Use one keyed-memo helper in `viewer/app.mjs`. `currentOutgoing` and
+- [x] Use one keyed-memo helper in `viewer/app.mjs`. `currentOutgoing` and
   `currentList` each hold a `{key, value}` record and repeat the
   `key.some((value, index) => value !== shown.key[index])` comparison that
   `changed` also implements with `every`. Thus three copies state one
@@ -875,7 +875,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
   the list key that `showListPane`, `showTopLevel`, and `showModelMap` use. Run
   the Node tests and the keyboard and neighborhood browser checks.
 
-- [ ] Make it impossible to pair a list with the attention of a different
+- [x] Make it impossible to pair a list with the attention of a different
   graph. `listItems(graph, search, filters, outgoing)` reads
   `attention[node.id].retainSource` for each node of `graph`, but `outgoing`
   comes from a separate `outgoingAttention(graph, region)` call; only a comment

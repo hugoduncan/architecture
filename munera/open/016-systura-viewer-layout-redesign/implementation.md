@@ -1757,3 +1757,25 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
 ## 2026-11-18 — code-shaper review 10
 
 - Added 3 steps to be addressed. The design-status step is still open.
+
+## 2026-11-18 — review follow-up 30: code-shaper review 10
+
+- Addressed 3 review steps.
+- `outgoingAttention(graph, region)` returns `{graph, freshness, attention}`.
+  `listItems(outgoing, search, filters)` takes it in place of the graph and
+  returns it as `listed.outgoing`; `renderList` reads attention from it.
+- `modelMapLayout(graph)` and `topLevelScopes(outgoing)` are exported for the
+  app. `modelMap(layout, listed, selectedId)` and `topLevelCards(scoped,
+  listed)` filter their output and throw if the layout graph or the scope
+  read differs from `listed.outgoing`.
+- `viewer/app.mjs`: one `memo(compute)` helper and one `sameInputs` rule (also
+  used by `changed`) for outgoing attention, the list input, the map layout
+  (graph key), and the scopes (outgoing key).
+- New Node checks: layout reuse across list/selection and graph mismatch;
+  scope reuse across lists and read mismatch.
+- Checks: 119 Node tests; renderer, observations, keyboard (4 flows),
+  neighborhood, facets, layout, empty, and app browser tests pass. The full
+  viewer suite run exceeded the 900 s tool limit in this session; not
+  recorded as a pass. Doc counts unchanged.
+- Design-status step still blocked: it requires a `design.md` edit; this pass
+  has `design.md` as read-only context.

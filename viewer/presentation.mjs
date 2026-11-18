@@ -12,10 +12,11 @@ export function initialFilters() {
   return {entity: '', type: [...nodeTypes], lifecycle: '', attention: false};
 }
 
-// `outgoing` is the filter-independent output of outgoingAttention for the same graph.
-export function listItems(graph, search, filters, outgoing) {
+// `outgoing` is the filter-independent output of outgoingAttention. It carries its
+// graph, so a list cannot pair one graph with the attention of another.
+export function listItems(outgoing, search, filters) {
   const query = search.trim().toLowerCase();
-  const {attention, freshness} = outgoing;
+  const {graph, attention} = outgoing;
   const matches = {
     search: node => node.id.toLowerCase().includes(query)
       || node.title.toLowerCase().includes(query),
@@ -36,9 +37,8 @@ export function listItems(graph, search, filters, outgoing) {
     const selected = filters[name];
     return [name, {values, selected, absent: selected !== '' && !values.includes(selected)}];
   }));
-  // The freshness region travels with the attention computed from it, so the map
-  // annotates nodes and edges from one source.
-  return { items, attention, freshness, visible: items.length, total: graph.nodes.length, hidden, facets,
+  // The list, the map, and the top-level cards read attention from this one value.
+  return { items, outgoing, visible: items.length, total: graph.nodes.length, hidden, facets,
     status: graph.nodes.length === 0 ? 'empty-model' : items.length === 0 ? 'no-match' : 'ready' };
 }
 
@@ -374,11 +374,11 @@ export function attentionCounts(summary, subject = '') {
 
 // Per-source attention for one graph and freshness read. It does not depend on
 // search or filters, so callers compute it once for each read. Edges are grouped
-// by source in one pass.
+// by source in one pass. The result carries the graph and region it came from.
 export function outgoingAttention(graph, region) {
   const bySource = new Map(graph.nodes.map(node => [node.id, []]));
   for (const edge of graph.edges) bySource.get(edge.source)?.push(edge);
-  return {freshness: region, attention: Object.fromEntries(graph.nodes.map(node =>
+  return {graph, freshness: region, attention: Object.fromEntries(graph.nodes.map(node =>
     [node.id, attentionSummary(bySource.get(node.id), region)]))};
 }
 
@@ -532,9 +532,11 @@ export function neighborhoodLayout(input, graphRegion, freshnessRegion,
   return {center: membership.center, incoming: side('incoming'), outgoing: side('outgoing')};
 }
 
-// Structure is computed before list filtering. Freshness remains a separate
-// annotation; a partial known attention count must retain its unknown count.
-function topLevelScopes(graph, freshnessRegion) {
+// Structure is computed before list filtering, once for each graph and freshness
+// read. Freshness remains a separate annotation; a partial known attention count
+// must retain its unknown count.
+export function topLevelScopes(outgoing) {
+  const {graph, freshness: freshnessRegion} = outgoing;
   const requirements = new Map(graph.nodes.filter(node => node.type === 'requirements')
     .map(node => [node.id, node]));
   // Sources of refines links have a parent, so they are not roots.
@@ -548,7 +550,7 @@ function topLevelScopes(graph, freshnessRegion) {
     ids.add(edge.source);
     children.set(edge.target, ids);
   }
-  return [...requirements.values()]
+  const items = [...requirements.values()]
     .filter(node => node.lifecycle === 'active' && !refining.has(node.id))
     .map(node => {
       const scope = new Set([node.id]);
@@ -568,13 +570,16 @@ function topLevelScopes(graph, freshnessRegion) {
     })
     .sort((a, b) => a.node.entity.localeCompare(b.node.entity) ||
       b.descendantCount - a.descendantCount || a.node.id.localeCompare(b.node.id));
+  return {outgoing, items};
 }
 
 // Filter root cards only after full-model scope calculation. A hidden parent
 // must not promote a visible descendant to a root or reduce a scope count.
-// Scope attention uses the freshness region of the list input.
-export function topLevelCards(graph, listed) {
-  const scopes = topLevelScopes(graph, listed.freshness);
+// The scopes and the list must come from the same outgoing-attention value.
+export function topLevelCards(scoped, listed) {
+  if (scoped.outgoing !== listed.outgoing) throw new Error('Top-level scopes and list use different reads.');
+  const {graph} = scoped.outgoing;
+  const scopes = scoped.items;
   const visibleIds = new Set(listed.items.map(item => item.id));
   const groups = new Map();
   let visible = 0;
@@ -648,9 +653,9 @@ const mapClusterGap = 20;
 const mapClusterWidth = 2 * mapInset + (mapColumns - 1) * mapSlot + mapNode.width;
 const mapClusterStep = mapClusterWidth + mapClusterGap;
 
-// Coordinates use the full graph only. Filter the returned nodes at rendering
-// time, without packing gaps.
-function modelMapLayout(graph) {
+// Coordinates use the full graph only, once for each graph read. modelMap filters
+// the returned nodes without packing gaps.
+export function modelMapLayout(graph) {
   const levels = refinementLevels(graph);
   const entities = new Map();
   for (const node of graph.nodes) {
@@ -683,19 +688,21 @@ function modelMapLayout(graph) {
       height = Math.max(height, y);
       return {entity, x: index * mapClusterStep, width: mapClusterWidth, nodes: positioned};
     });
-  return {clusters, node: {width: mapNode.width, height: mapNode.height},
+  return {graph, clusters, node: {width: mapNode.width, height: mapNode.height},
     width: clusters.length ? clusters.length * mapClusterStep - mapClusterGap : 0, height};
 }
 
 // Membership and annotations never repack the full-model coordinate canvas.
 // Outgoing attention comes from the list input, which counts it before filtering,
 // so hidden targets do not clear marks. The list and the map share one value, and
-// edge attention uses the same freshness region as the node marks.
-export function modelMap(graph, listed, selectedId) {
-  const layout = modelMapLayout(graph);
+// edge attention uses the same freshness region as the node marks. The layout and
+// the list must come from the same graph.
+export function modelMap(layout, listed, selectedId) {
+  const {graph, ...geometry} = layout;
+  if (graph !== listed.outgoing.graph) throw new Error('Map layout and list use different graphs.');
+  const {attention, freshness} = listed.outgoing;
   const visibleIds = new Set(listed.items.map(item => item.id));
-  const attention = listed.attention;
-  const clusters = layout.clusters.map(cluster => ({...cluster,
+  const clusters = geometry.clusters.map(cluster => ({...cluster,
     nodes: cluster.nodes.filter(item => visibleIds.has(item.node.id)).map(item => ({...item,
       selected: item.node.id === selectedId, attention: attention[item.node.id]}))}));
   const visible = clusters.reduce((count, cluster) => count + cluster.nodes.length, 0);
@@ -708,8 +715,8 @@ export function modelMap(graph, listed, selectedId) {
         y: endpoints.get(edge.source).y + mapNode.anchorY},
       end: {x: endpoints.get(edge.target).x, y: endpoints.get(edge.target).y + mapNode.anchorY},
       selected: edge.source === selectedId || edge.target === selectedId,
-      attention: edgeAttention(edge, listed.freshness)}));
-  return {...layout, clusters, edges, total: graph.nodes.length, visible,
+      attention: edgeAttention(edge, freshness)}));
+  return {...geometry, clusters, edges, total: graph.nodes.length, visible,
     hidden: graph.nodes.length - visible,
     status: graph.nodes.length === 0 ? 'empty-model' : visible === 0 ? 'no-match' : 'ready'};
 }

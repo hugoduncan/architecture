@@ -1,6 +1,6 @@
 import {exactStatusEntry} from './basis.mjs';
 import {ReadDriver} from './driver.mjs';
-import {basisMessage, evidenceAgreement, evidenceDetails, basisSelection, listItems, outgoingAttention, modelSummary, detail, retainedHistory, historicalText, structuralFindings, freshnessFindings, findingsAttention, regionAvailability, graphViewState, graphViewTransition, neighborhoodLayout, topLevelCards, modelMap, initialFilters} from './presentation.mjs';
+import {basisMessage, evidenceAgreement, evidenceDetails, basisSelection, listItems, outgoingAttention, topLevelScopes, modelMapLayout, modelSummary, detail, retainedHistory, historicalText, structuralFindings, freshnessFindings, findingsAttention, regionAvailability, graphViewState, graphViewTransition, neighborhoodLayout, topLevelCards, modelMap, initialFilters} from './presentation.mjs';
 import {emptyRegion, regionDisplay} from './regions.mjs';
 import {preserveRenderInteraction, renderModelMap, renderTopLevelCards, renderNeighborhoodLayout, renderFindingsAttention, renderEvidenceComparison, renderEvidenceAgreement, renderEvidenceFacts, renderEvidenceEndpoint, renderBasis, renderHistory, renderHistoricalText, renderDetailFreshness, renderFreshnessFindings, renderStructuralFindings, renderMembership, renderRelationshipTitles, renderRelationshipAttention, renderSummary, renderFilters, renderList, renderRegionObservation, renderDetail} from './render.mjs';
 
@@ -22,11 +22,23 @@ let shownHistoricalText = null;
 const region = name => driver.state.regions[name] || emptyRegion();
 const context = () => ({selected: graphState.selected, evidence, state: byId('state').value});
 
+// One rule for every keyed value: recompute when an input identity changes.
+const sameInputs = (inputs, previous) => previous !== undefined
+  && inputs.length === previous.length && inputs.every((value, index) => value === previous[index]);
+
+// A keyed value: compute(...inputs) runs only when an input identity changes.
+function memo(compute) {
+  let shown = {key: undefined, value: undefined};
+  return inputs => {
+    if (!sameInputs(inputs, shown.key)) shown = {key: inputs, value: compute(...inputs)};
+    return shown;
+  };
+}
+
 // Each render boundary owns its inputs and its local interaction state.
 const shownInputs = new WeakMap();
 function changed(container, inputs) {
-  const previous = shownInputs.get(container);
-  if (previous && inputs.every((value, index) => value === previous[index])) return false;
+  if (sameInputs(inputs, shownInputs.get(container))) return false;
   shownInputs.set(container, inputs);
   return true;
 }
@@ -60,29 +72,21 @@ function showObservation(container, value) {
   update(container, [value], () => renderRegionObservation(container, regionDisplay(value)));
 }
 
-// Outgoing attention depends only on the graph and freshness reads, not on
-// search or filters; it is recomputed only when one of those reads changes.
-let shownOutgoing = {key: [], value: null};
-function currentOutgoing(graph) {
-  const key = [graph, region('freshness')];
-  if (key.some((value, index) => value !== shownOutgoing.key[index])) {
-    shownOutgoing = {key, value: outgoingAttention(graph.result, region('freshness'))};
-  }
-  return shownOutgoing.value;
-}
+// Outgoing attention, the map layout, and the top-level scopes depend only on the
+// graph and freshness reads, not on search, filters, or selection.
+const outgoingInput = memo((graph, freshness) =>
+  graph ? outgoingAttention(graph.result, freshness) : null);
+const currentOutgoing = () => outgoingInput([region('graph').good, region('freshness')]).value;
+const layoutInput = memo(graph => graph ? modelMapLayout(graph.result) : null);
+const scopesInput = memo(outgoing => outgoing ? topLevelScopes(outgoing) : null);
 
 // The list input and the values it depends on. Every list, membership, and
 // overview render reads the same input; it is recomputed only when a value changes.
-let shownList = {key: [], value: null};
+const listInput = memo((outgoing, search, entity, type, lifecycle, attention) => outgoing
+  ? listItems(outgoing, search, {entity, type, lifecycle, attention}) : null);
 function currentList() {
-  const graph = region('graph').good;
-  const outgoing = graph ? currentOutgoing(graph) : null;
-  const key = [graph, byId('search').value, ...Object.values(filters), outgoing];
-  if (key.some((value, index) => value !== shownList.key[index])) {
-    shownList = {key, value: graph
-      ? listItems(graph.result, byId('search').value, filters, outgoing) : null};
-  }
-  return shownList;
+  const {entity, type, lifecycle, attention} = filters;
+  return listInput([currentOutgoing(), byId('search').value, entity, type, lifecycle, attention]);
 }
 
 // Filter controls change the list, the links annotations, and the graph area together.
@@ -123,12 +127,12 @@ function showGraph() {
 function showTopLevel() {
   const {key, value: listed} = currentList();
   update(byId('top-level'), key, () => {
-    const graph = region('graph').good;
-    if (!graph) {
+    if (!listed) {
       byId('top-level').textContent = 'Top-level requirements unavailable: no graph result.';
       return;
     }
-    renderTopLevelCards(byId('top-level'), topLevelCards(graph.result, listed), id => {
+    const scoped = scopesInput([listed.outgoing]).value;
+    renderTopLevelCards(byId('top-level'), topLevelCards(scoped, listed), id => {
       select(id, 'top-level');
       byId('neighborhood').focus();
     });
@@ -138,12 +142,12 @@ function showTopLevel() {
 function showModelMap() {
   const {key, value: listed} = currentList();
   update(byId('model-map'), [...key, graphState.selected], () => {
-    const graph = region('graph').good;
-    if (!graph) {
+    if (!listed) {
       byId('model-map').textContent = 'Model map unavailable: no graph result.';
       return;
     }
-    renderModelMap(byId('model-map'), modelMap(graph.result, listed, graphState.selected), select);
+    const layout = layoutInput([region('graph').good]).value;
+    renderModelMap(byId('model-map'), modelMap(layout, listed, graphState.selected), select);
   });
 }
 

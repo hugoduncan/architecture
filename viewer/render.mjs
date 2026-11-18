@@ -147,7 +147,7 @@ export function renderList(container, input, select) {
     const line = element(document, 'div');
     line.className = 'proposition-line';
     line.append(button(document, `${item.id}: ${item.title}`, item.id, select));
-    const attention = input.attention?.[item.id];
+    const attention = input.outgoing.attention[item.id];
     if (attention && (attention.attention || attention.unknown)) {
       line.append(element(document, 'span',
         `Outgoing links: ${attentionCounts(attention)} (freshness observation).`));

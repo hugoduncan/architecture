@@ -1,10 +1,12 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {topLevelCards, listItems, outgoingAttention, initialFilters} from '../presentation.mjs';
+import {topLevelCards, topLevelScopes, listItems, outgoingAttention, initialFilters} from '../presentation.mjs';
 
 // The app passes complete filters and an explicit freshness region.
 const list = (graph, search = '', filters = {}, freshness = null) =>
-  listItems(graph, search, {...initialFilters(), ...filters}, outgoingAttention(graph, freshness));
+  listItems(outgoingAttention(graph, freshness), search, {...initialFilters(), ...filters});
+// The app computes scopes once for each read and filters them with the list.
+const cardsFor = listed => topLevelCards(topLevelScopes(listed.outgoing), listed);
 
 const node = (id, extra = {}) => ({id, title: id, type: 'requirements',
   entity: 'viewer', lifecycle: 'active', ...extra});
@@ -14,7 +16,7 @@ const link = (source, target, kind = 'addresses') =>
 
 // The app reads root cards through topLevelCards.
 const cardsOf = (graph, region = null, search = '') =>
-  topLevelCards(graph, list(graph, search, {}, region)).groups.flatMap(group => group.cards);
+  cardsFor(list(graph, search, {}, region)).groups.flatMap(group => group.cards);
 
 test('roots precede filters; scopes deduplicate diamonds, multiple parents, and cycles', () => {
   const graph = {nodes: ['A', 'B', 'C', 'D', 'E', 'X', 'Y'].map(id => node(id)),
@@ -61,7 +63,7 @@ test('cards use list membership while full scopes and entity ordering stay uncha
     node('OTHER', {entity: 'alpha'}), node('D', {type: 'decisions'})],
   edges: [refines('CHILD', 'Z'), link('D', 'CHILD'), link('A', 'OTHER')]};
   const cards = (search = '', filters = {}) =>
-    topLevelCards(graph, list(graph, search, filters));
+    cardsFor(list(graph, search, filters));
   const all = cards();
   assert.deepEqual(all.groups.map(group => [group.entity,
     group.cards.map(card => card.node.id)]), [['alpha', ['OTHER']], ['viewer', ['Z', 'A', 'B']]]);
@@ -75,15 +77,27 @@ test('cards use list membership while full scopes and entity ordering stay uncha
   assert.deepEqual(cards('', {type: []}).groups, []);
   assert.deepEqual(cards('', {attention: true}).groups[0].cards.map(card => card.node.id), ['A']);
   const reversed = {nodes: [...graph.nodes].reverse(), edges: [...graph.edges].reverse()};
-  assert.deepEqual(topLevelCards(reversed, list(reversed)), all);
+  assert.deepEqual(cardsFor(list(reversed)), all);
 });
 
 test('card empty states distinguish no model, no roots, and filtered roots', () => {
   const empty = {nodes: [], edges: []};
   const cycle = {nodes: [node('A'), node('B')], edges: [refines('A', 'B'), refines('B', 'A')]};
   const roots = {nodes: [node('A')], edges: []};
-  assert.equal(topLevelCards(empty, list(empty)).status, 'empty-model');
-  assert.equal(topLevelCards(cycle, list(cycle)).status, 'no-roots');
-  const filtered = topLevelCards(roots, list(roots, '', {lifecycle: 'retired'}));
+  assert.equal(cardsFor(list(empty)).status, 'empty-model');
+  assert.equal(cardsFor(list(cycle)).status, 'no-roots');
+  const filtered = cardsFor(list(roots, '', {lifecycle: 'retired'}));
   assert.deepEqual(filtered, {groups: [], total: 1, visible: 0, hidden: 1, status: 'no-match'});
+});
+
+test('one scope set for each read serves every list; scopes of another read are rejected', () => {
+  const graph = {nodes: [node('A'), node('B'), node('CHILD')], edges: [refines('CHILD', 'A')]};
+  const outgoing = outgoingAttention(graph, null);
+  const scoped = topLevelScopes(outgoing);
+  const filters = initialFilters();
+  const all = topLevelCards(scoped, listItems(outgoing, '', filters));
+  const filtered = topLevelCards(scoped, listItems(outgoing, 'A', filters));
+  assert.deepEqual(filtered.groups[0].cards, [all.groups[0].cards[0]]);
+  assert.equal(filtered.groups[0].cards[0].descendantCount, 1);
+  assert.throws(() => topLevelCards(scoped, list(graph)), /different reads/);
 });

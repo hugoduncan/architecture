@@ -2,13 +2,14 @@
 <link rel="stylesheet" href="../viewer.css">
 <div id="list"></div><div id="detail"></div><pre id="result">NOT RUN</pre>
 <script type="module">
-import { modelMap, topLevelCards, neighborhoodLayout, findingsAttention, listItems, outgoingAttention, detail, initialFilters, graphViewState } from '../presentation.mjs';
+import { modelMap, modelMapLayout, topLevelCards, topLevelScopes, neighborhoodLayout, findingsAttention, listItems, outgoingAttention, detail, initialFilters, graphViewState } from '../presentation.mjs';
 import { focusIndicator } from './focus-indicator.mjs';
 import { renderModelMap, renderTopLevelCards, preserveRenderInteraction, renderNeighborhoodLayout, renderFindingsAttention, renderRelationshipAttention, renderRelationshipTitles, renderList, renderDetail, renderDetailFreshness, renderRegionObservation, renderEvidenceAgreement } from '../render.mjs';
 const assert = (value, message) => { if (!value) throw Error(message); };
 // The app passes complete filters, an explicit freshness region, types, and graph state.
 const listInput = (graph, search = '', freshness = null) =>
-  listItems(graph, search, initialFilters(), outgoingAttention(graph, freshness));
+  listItems(outgoingAttention(graph, freshness), search, initialFilters());
+const cardsFor = listed => topLevelCards(topLevelScopes(listed.outgoing), listed);
 const layoutInput = (input, graphRegion = null) =>
   neighborhoodLayout(input, graphRegion, null, initialFilters().type, graphViewState());
 try {
@@ -342,7 +343,7 @@ try {
     {...node, id: 'OTHER', entity: 'second', type: 'requirements', lifecycle: 'active'}],
     edges: [{source: 'CHILD', target: 'ROOT', kind: 'refines', reviewable: false},
       {source: 'OTHER', target: 'CHILD', kind: 'addresses', reviewable: true, pin: null}]};
-  const cards = topLevelCards(rootsGraph, listInput(rootsGraph, 'ROOT'));
+  const cards = cardsFor(listInput(rootsGraph, 'ROOT'));
   renderTopLevelCards(target, cards, select);
   assert(target.textContent.includes('1 of 2 roots shown; 1 hidden'), 'root hidden counts');
   assert(target.textContent.includes('1 refining requirements; 1 incoming-link sources'),
@@ -361,7 +362,7 @@ try {
     [{nodes: [], edges: []}, '', 'Empty model.'],
     [{nodes: [rootsGraph.nodes[1]], edges: []}, '', 'No active requirement roots.'],
     [rootsGraph, 'absent', 'No top-level requirements match']]) {
-    renderTopLevelCards(target, topLevelCards(graph, listInput(graph, search)), select);
+    renderTopLevelCards(target, cardsFor(listInput(graph, search)), select);
     assert(target.textContent.includes(message) && !target.querySelector('a'), 'distinct empty card state');
   }
 
@@ -378,7 +379,7 @@ try {
   const lineStyle = path => getComputedStyle(path).strokeDasharray;
   const prominence = path => parseFloat(getComputedStyle(path).opacity) *
     parseFloat(getComputedStyle(path).strokeWidth);
-  const mapInput = modelMap(rootsGraph, listInput(rootsGraph, ''), 'OTHER');
+  const mapInput = modelMap(modelMapLayout(rootsGraph), listInput(rootsGraph, ''), 'OTHER');
   renderModelMap(target, mapInput, select);
   assert(target.querySelectorAll('.model-map-node').length === 3, 'all visible map nodes');
   const mapEdges = [...target.querySelectorAll('.model-map-edges path')];
@@ -402,7 +403,7 @@ try {
   const unfilteredCanvas = canvasSize();
   mapControl.click();
   assert(selected === 'OTHER', 'map native link selects exact identity');
-  renderModelMap(target, modelMap(rootsGraph, listInput(rootsGraph, 'OTHER'), 'OTHER'), select);
+  renderModelMap(target, modelMap(modelMapLayout(rootsGraph), listInput(rootsGraph, 'OTHER'), 'OTHER'), select);
   const filteredControl = target.querySelector('a');
   assert(mapPlace(filteredControl) === position, 'filter does not move map nodes');
   assert(target.textContent.includes('1 of 3 propositions shown; 2 hidden'), 'map hidden counts');
@@ -414,7 +415,7 @@ try {
   const mapFreshness = {phase: 'idle', good: {observation: {state: 'working'}, result: {
     dependencies: edgeGraph.edges.slice(2).map(edge => ({...edge, status: 'unassessed'})),
     addresses: [{...edgeGraph.edges[1], status: 'unassessed'}]}}};
-  renderModelMap(target, modelMap(edgeGraph, listInput(edgeGraph, '', mapFreshness), 'OTHER'),
+  renderModelMap(target, modelMap(modelMapLayout(edgeGraph), listInput(edgeGraph, '', mapFreshness), 'OTHER'),
     select);
   const paths = [...target.querySelectorAll('.model-map-edges path')];
   assert(paths.length === 4 && new Set(paths.map(path => path.getAttribute('d'))).size === 4,
@@ -433,7 +434,7 @@ try {
   for (const [graph, search, message] of [
     [{nodes: [], edges: []}, '', 'Empty model.'],
     [rootsGraph, 'absent', 'No propositions match the list filters.']]) {
-    renderModelMap(target, modelMap(graph, listInput(graph, search), null), select);
+    renderModelMap(target, modelMap(modelMapLayout(graph), listInput(graph, search), null), select);
     assert(target.textContent.includes(message) && !target.querySelector('a'), 'distinct empty map state');
   }
 
@@ -441,7 +442,7 @@ try {
     ({id, title: `Full title ${id}`, entity: 'long-ids', type: 'requirements', lifecycle: 'active'})), edges: []};
   for (const width of [1440, 288]) {
     target.style.width = `${width}px`;
-    renderModelMap(target, modelMap(longMapGraph, listInput(longMapGraph), null), select);
+    renderModelMap(target, modelMap(modelMapLayout(longMapGraph), listInput(longMapGraph), null), select);
     const controls = [...target.querySelectorAll('.model-map-node')];
     const positions = controls.map(mapPlace);
     const first = controls[0];
@@ -475,7 +476,7 @@ try {
   window.prepareLongMap = () => {
     list.replaceChildren();
     target.style.width = '100%';
-    renderModelMap(target, modelMap(longMapGraph, listInput(longMapGraph), null),
+    renderModelMap(target, modelMap(modelMapLayout(longMapGraph), listInput(longMapGraph), null),
       id => { window.mapSelection = id; });
     target.tabIndex = -1;
     target.focus();

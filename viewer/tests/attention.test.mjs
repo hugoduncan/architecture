@@ -8,7 +8,7 @@ const edge = {source: 'D1', target: 'R1', kind: 'addresses', pin: 2, reviewable:
 const listed = (edges, region, attention = false) => {
   const graph = {nodes: [{id: 'D1'}, {id: 'R1'}, {id: 'D2'}].map(node => ({...node, title: node.id,
     entity: 'E', type: 'requirements', lifecycle: 'active'})), edges};
-  return listItems(graph, '', {...initialFilters(), attention}, outgoingAttention(graph, region));
+  return listItems(outgoingAttention(graph, region), '', {...initialFilters(), attention});
 };
 const regionFor = entries => ({phase: 'idle', stale: false, failure: null,
   good: {observation: {state: 'working'}, result: {dependencies: [], addresses: entries, diagnostics: []}}});
@@ -29,7 +29,7 @@ test('pending attention preserves CLI categories and supplies ordering and bundl
       [group, rank, bundleEligible]);
     assert.equal(annotation.entry, entry);
     assert.equal(annotation.entry.status, 'pending');
-    const summary = listed([displayed, displayed], region).attention.D1;
+    const summary = listed([displayed, displayed], region).outgoing.attention.D1;
     assert.equal(summary.attention, Number(group === 'attention'));
     assert.equal(summary.unknown, Number(group === 'unknown'));
     assert.deepEqual(listed([displayed, displayed], region, true).items.map(item => item.id),
@@ -71,7 +71,7 @@ test('unavailable reads retain attributed old facts but supply only unknown curr
     assert.equal(annotation.retained.group, 'attention');
     assert.equal(annotation.retained.stale, true);
     assert.equal(annotation.observation, region.good.observation);
-    const summary = listed([edge], unavailable).attention.D1;
+    const summary = listed([edge], unavailable).outgoing.attention.D1;
     assert.deepEqual([summary.attention, summary.unknown], [0, 1]);
   }
   assert.equal(edgeAttention(edge, null).group, 'unknown');

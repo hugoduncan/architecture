@@ -179,7 +179,7 @@ try {
   region = skipRegion(region, region.generation);
   show(region);
   assert(!frame() && text() === '', 'skipped read clears earlier display');
-  const listed = listItems(result, '', initialFilters(), outgoingAttention(result, null));
+  const listed = listItems(outgoingAttention(result, null), '', initialFilters());
   renderList(part, listed, () => {});
   const rows = [...part.querySelectorAll('[data-role="proposition"]')];
   assert(rows.length === result.nodes.length, 'one representation per proposition');
@@ -220,12 +220,12 @@ try {
     'detail entities do not claim read frames');
   edge.querySelector('button').click();
   assert(JSON.stringify(opened) === '["R1"]', 'outgoing navigation');
-  renderMembership(links, result, listItems(result, 'R2', initialFilters(), outgoingAttention(result, null)));
+  renderMembership(links, result, listItems(outgoingAttention(result, null), 'R2', initialFilters()));
   assert(edge.textContent.includes('Hidden by current filters'), 'hidden endpoint label');
   renderMembership(links, {nodes: []}, {items: []});
   assert(edge.textContent.includes('Not in loaded graph')
     && !edge.textContent.includes('Hidden by current filters'), 'absent endpoint label');
-  renderMembership(links, result, listItems(result, '', initialFilters(), outgoingAttention(result, null)));
+  renderMembership(links, result, listItems(outgoingAttention(result, null), '', initialFilters()));
   assert(!edge.querySelector('[data-list-endpoint]').textContent, 'visible endpoint has no label');
   const meaning = edge.textContent;
   const definition = proposition.textContent;
