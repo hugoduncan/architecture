@@ -139,3 +139,8 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
   no implemented feature or project structure changed.
 - Validation: `git diff --check`, plan-link targets, plan section word limits,
   and completion of both follow-up checkboxes passed. Product tests were not run.
+
+## 2026-11-17 — plan-review: ambiguity after follow-ups
+
+- No new actionable ambiguity feedback. The revised plan resolves both prior
+  ambiguity follow-ups.
