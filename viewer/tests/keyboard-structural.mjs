@@ -60,6 +60,8 @@ try {
   await until(`document.querySelector('#freshness-observation [data-state="ready"]')`);
   await fits('completed structural findings');
   // Structural findings have independent filters and endpoint navigation.
+  await focus('#findings-drawer > summary');
+  await enter();
   const structuralObservation = await evaluate(`document.querySelector('#structural-observation').textContent`);
   const structuralTree = await send('Accessibility.getFullAXTree');
   assert.equal(structuralTree.nodes.some(node => !node.ignored &&

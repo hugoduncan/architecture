@@ -26,7 +26,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
 
 - [x] Move global controls, graph provenance, search, facets, and model summary into full-width bars; remove the page width cap and verify narrow reachability.
 
-- [ ] Rebuild `index.html` into global/filter bars, list, graph/definition center, links/history pane, and closed findings drawer; retain observation and action targets.
+- [x] Rebuild `index.html` into global/filter bars, list, graph/definition center, links/history pane, and closed findings drawer; retain observation and action targets.
 - [x] Place list, graph/definition, and links/history in three desktop panes with independent scrolling and narrow stacking; verify hidden handling and long-value reachability.
 - [ ] Replace the interim content-pane height with remaining-viewport sizing when the findings drawer is wired; verify no desktop page scroll with the drawer open and closed.
 - [x] Render compact per-region provenance summaries with full disclosures, retained-result labels, requested/reported state, and service-versus-CLI failure distinctions.
@@ -38,7 +38,8 @@ Record results and limits in `implementation.md`, with evidence or commit refere
 - [x] Place existing evidence in the center definition slot; preserve occurrence choice and agreement, and implement focus entry and Close restoration to a visible opener or region.
 - [x] Add pure Needs attention drawer groups with separate unknown rows, exact freshness facts, unavailable-versus-empty state, and explicitly retained groups; test without mocks. UI consumption remains in the drawer slice.
 - [x] Render attention and unknown groups with exact freshness facts, separate provenance, navigation, and unavailable/retained states; verify with the real DOM. Drawer placement remains open.
-- [ ] Implement drawer opening and keyboard-operable Needs attention, Structural, and Freshness tabs with separate observations, category counts, and category-filter persistence.
+- [x] Place findings in a native closed drawer with a visible attention summary; verify keyboard opening and evidence Close reopening the drawer.
+- [ ] Add keyboard-operable Needs attention, Structural, and Freshness tabs with separate observations, category counts, and category-filter persistence.
 - [x] Add freshness-only findings summary inputs and visible summary; verify unavailable and retained counts, ambiguity, and recovery without new reads. Place this summary in the closed drawer in the drawer slice.
 - [ ] Wire status-all annotations and the closed-drawer attention summary to regional changes, including stale/failure changes that retain the same successful result object.
 - [x] Repair compact-disclosure assertions in browser app, empty, history, and observation flows; retain separate failure/result metadata checks. Update hostile-content control checks to permit only the four read-only filter checkboxes. Seven focused browser flows pass.

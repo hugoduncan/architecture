@@ -134,11 +134,17 @@ try {
   await until(`document.querySelector('#detail h2')?.textContent === 'R1' && document.querySelector('#detail-status-observation [data-state="ready"]')`);
   console.log('PASS: keyboard history and evidence, including replacement-control Close focus');
   // Findings use keyboard activation too, including a hidden opener fallback.
+  await focus('#findings-drawer > summary');
+  await enter();
   await focus('#freshness-content [data-inspect-location]');
   await enter();
   await until(`document.querySelector('[data-role="retained-basis"] pre')`);
+  await focus('#findings-drawer > summary');
+  await enter();
+  assert.equal(await evaluate(`document.querySelector('#findings-drawer').open`), false);
   await focus('#close-evidence');
   await enter();
+  assert.equal(await evaluate(`document.querySelector('#findings-drawer').open`), true, 'Close reveals the findings opener');
   assert.equal(await evaluate(`document.querySelector('#evidence').hidden && document.activeElement.matches('#freshness-content [data-inspect-location]')`), true);
   await enter();
   await until(`document.querySelector('[data-role="retained-basis"] pre')`);

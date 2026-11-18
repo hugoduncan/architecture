@@ -56,6 +56,13 @@ try {
              label + ': clipped control ' + control.textContent);
     }
   };
+  const drawer = doc.querySelector('#findings-drawer');
+  assert(!drawer.open, 'findings drawer starts closed');
+  assert(doc.querySelector('#findings-attention-summary').getBoundingClientRect().height > 0,
+         'attention summary remains visible while closed');
+  drawer.open = true;
+  fits('open narrow findings drawer');
+  drawer.open = false;
   fits('list');
   frame.style.width = '1440px';
   frame.style.height = '900px';
@@ -109,6 +116,7 @@ try {
   for (const region of ['graph', 'detail-node', 'detail-status', 'structural', 'freshness']) {
     for (const disclosure of doc.querySelectorAll('#' + region + '-observation details')) disclosure.open = true;
   }
+  drawer.open = true;
   fits('detail, completed findings, and expanded model provenance');
   assert(doc.querySelector('#freshness-content [data-inspect-location]'),
          'completed findings expose evidence control');

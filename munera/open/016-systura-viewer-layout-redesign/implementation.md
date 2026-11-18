@@ -543,3 +543,22 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
   browser regression and final layout checks remain scheduled. Clojure standards
   were read; no Clojure changed. Design and plan describe the partial drawer.
   Task notes suffice; no completed feature or structure shift requires state.md.
+
+
+## 2026-11-17 — slice 2p: closed findings drawer
+
+- Wrapped the existing finding regions in a native details drawer, closed by
+  default. Its summary contains the existing freshness-only attention summary.
+  Existing evidence Close logic opens ancestor disclosures, so it also reveals
+  a findings opener after the drawer closes. No new reads, dependencies,
+  components, or project choices.
+- Next: add the three tabs and their visibility restoration to evidence Close,
+  then replace 65vh sizing. The open drawer still uses document flow; no desktop
+  no-scroll claim is made. Category controls and observations are unchanged.
+- Verification: 100 Node tests and four real-Chromium layout/keyboard tests
+  passed. The three keyboard tests passed again after adding the closed-drawer
+  evidence restoration check. Tests use real browser/service/CLI collaborators,
+  not mocks. Full regression and final layout measurements remain scheduled.
+  Clojure standards were read; no Clojure changed. Design and plan reflect this
+  partial drawer slice. Task notes suffice; no completed feature or structure
+  shift requires a working-state update.
