@@ -74,6 +74,32 @@ try {
   await enter();
   assert.equal(await evaluate(`document.activeElement.id`), 'search');
   await until(`document.querySelector('#list [role="status"]').textContent.includes('Showing 2 of 2')`);
+  // Overview controls use native keyboard input; only node activation selects.
+  const overviewObservations = await evaluate(`['graph', 'detail-node', 'detail-status', 'structural', 'freshness'].map(region => document.querySelector('#' + region + '-observation').textContent)`);
+  for (const [letter, code, mode] of [['t', 84, 'top-level'], ['m', 77, 'model-map']]) {
+    await focus('#graph-mode');
+    await key(letter, 'Key' + letter.toUpperCase(), code);
+    await send('Input.dispatchKeyEvent', {type:'char', text:letter});
+    await tab();
+    assert.equal(await evaluate(`document.querySelector('#graph-mode').value`), mode);
+    assert.equal(await evaluate(`document.querySelector('#detail h2').textContent`), 'R1');
+    assert.deepEqual(await evaluate(`['graph', 'detail-node', 'detail-status', 'structural', 'freshness'].map(region => document.querySelector('#' + region + '-observation').textContent)`), overviewObservations);
+  }
+  await focus('#model-map a:not([aria-current="true"])');
+  assert.equal(await evaluate(`document.activeElement.getAttribute('aria-label').includes('R2') && document.activeElement.getAttribute('aria-label').includes('outgoing links')`), true);
+  await enter();
+  await until(`document.querySelector('#detail h2')?.textContent === 'R2' && document.querySelector('#detail-status-observation [data-state="ready"]')`);
+  assert.equal(await evaluate(`document.querySelector('#graph-mode').value`), 'model-map');
+  assert.equal(await evaluate(`document.querySelector('#model-map a[aria-current="true"]').textContent.includes('R2')`), true);
+  await focus('#back');
+  await enter();
+  await until(`document.querySelector('#detail h2')?.textContent === 'R1' && document.querySelector('#detail-status-observation [data-state="ready"]')`);
+  await focus('#graph-mode');
+  await key('n', 'KeyN', 78);
+  await send('Input.dispatchKeyEvent', {type:'char', text:'n'});
+  await tab();
+  assert.equal(await evaluate(`document.querySelector('#graph-mode').value`), 'neighborhood');
+  console.log('PASS: keyboard overview modes and map selection');
   // New retained reads and evidence use real keyboard activation as well.
   await focus('#retained-history > summary');
   await enter();

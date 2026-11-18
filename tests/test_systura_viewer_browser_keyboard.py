@@ -68,6 +68,7 @@ class BrowserKeyboardTests(RepoFixture):
                         self.assertIn('PASS: keyboard finding endpoint navigation', result.stdout)
                         self.assertIn('PASS: keyboard model summary facets and accessible names', result.stdout)
                         self.assertIn('PASS: native selector keyboard activation', result.stdout)
+                        self.assertIn('PASS: keyboard overview modes and map selection', result.stdout)
                         self.assertIn('PASS: keyboard history and evidence', result.stdout)
                         self.assertIn('PASS: keyboard evidence source navigation', result.stdout)
                         self.assertIn('PASS: keyboard', result.stdout)

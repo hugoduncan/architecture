@@ -942,3 +942,18 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
   Full regression and final measurements remain open. Clojure standards were read;
   no Clojure changed. Design scope is unchanged. Task notes suffice; working-state
   orientation still correctly lists overview work and final verification as open.
+
+
+## 2026-11-18 — slice 4j: overview keyboard smoke
+
+- Extended the existing real-Chromium keyboard flow with native mode selection,
+  unchanged observations and selection on mode changes, map Enter activation,
+  visible focus, outgoing-attention naming, selected-node marking, and Back.
+  Map selection stays in map mode. No product change was needed.
+- Verification: all 113 Node tests and the keyboard exploration flow passed
+  without mocks. No Clojure changed; its standards were read. Full regression,
+  overview failure/recovery, and widening remain open. No read, dependency,
+  component, or project choice changed.
+- Next: reuse the existing loading/offline/recovery smoke for overview states,
+  then implement widening. Design scope is unchanged. Task notes suffice because
+  this test-only slice has no feature or project structure shift.
