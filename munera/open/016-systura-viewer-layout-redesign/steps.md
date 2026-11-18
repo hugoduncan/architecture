@@ -364,3 +364,41 @@ Record results and limits in `implementation.md`, with evidence or commit refere
   fixed the same pattern in `render.html`. Keep `:focus-visible`, and compare
   the rendered focus indicator (outline, box shadow, border) of the control
   before and after focus, as `render.html` does. Run the bundle keyboard flow.
+
+## Test review follow-up 9 — 2026-11-18
+
+- [ ] Do not export presentation helpers only for tests. Test review 8 applied
+  this rule to `topLevelScopes` and `modelMapLayout`, but these exports of
+  `viewer/presentation.mjs` that this task added still have only test readers
+  (no other module imports them): `neighborhoodMembership`
+  (`viewer/tests/endpoint-annotations.test.mjs`), `attentionSummary` and
+  `outgoingAttention` (`viewer/tests/attention.test.mjs`), `graphBundleExpanded`
+  (`viewer/tests/graph-state.test.mjs`), and `nodeTypes`
+  (`neighborhood-layout.test.mjs`, `endpoint-annotations.test.mjs`,
+  `render.html`; the app uses `initialFilters()`). A refactor of these internal
+  helpers would fail tests with no change in behavior. Remove the exports and
+  test through the functions that the app uses: membership counts and endpoint
+  annotations through `neighborhoodLayout`; attention summaries and source
+  retention through `topLevelCards`, `modelMap`, `findingsAttention`, and the
+  `listItems` attention filter; bundle expansion through the bundle or endpoint
+  nodes that `neighborhoodLayout` returns after each `graphViewTransition`
+  (this replaces the test review 4 suggestion to use `graphBundleExpanded`);
+  and the type list through `initialFilters().type`. Keep every behavior
+  assertion (graph/node title separation, unavailable-graph causes, parallel
+  rows, hidden center, pending categories, exact matching, unavailable counts,
+  expansion reset on selection, mode, and observation changes). Run the Node
+  tests and the renderer check.
+
+- [ ] Remove the test-only output fields of `neighborhoodLayout` in
+  `viewer/presentation.mjs`. Each side spreads the membership fields `complete`
+  and `items` and adds `rows`, and each bundle node carries `rows`.
+  `renderNeighborhoodLayout` reads only `total`, `hidden`, `unknown`,
+  `columns`, `compact`, and `nodes` (with bundle `count`, `kind`,
+  `statusCounts`, and `unknownTypes`). Only tests read the other fields:
+  `viewer/tests/neighborhood-layout.test.mjs` (about lines 30, 78, and 84) and
+  `viewer/tests/endpoint-annotations.test.mjs` (`complete` and `items`). Remove
+  these fields, and assert the same behavior through the rendered fields:
+  `total` for complete rows, bundle `count`, `statusCounts`, and
+  `unknownTypes` for bundle content, and the endpoint nodes after expansion for
+  constituent rows (including the self-loop row). Run the Node tests and the
+  renderer check.
