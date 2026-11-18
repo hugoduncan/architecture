@@ -53,7 +53,6 @@ test('only active requirement roots qualify; retired descendants and cross-entit
     const attention = cardsOf(graph, unavailable)[0].attention;
     assert.equal(attention.attention, 0);
     assert.equal(attention.unknown, 3);
-    assert.equal(attention.complete, false);
   }
 });
 

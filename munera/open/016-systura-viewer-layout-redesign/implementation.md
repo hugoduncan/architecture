@@ -1592,3 +1592,23 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
 ## 2026-11-18 — code-shaper review 2
 
 - Added 5 steps to be addressed. The design-status step is still open.
+
+## 2026-11-18 — review follow-up 22: code-shaper review 2
+
+- Addressed 5 of 6 open review steps.
+- `findingsAttention` builds retained counts and groups from `item.retained`
+  of one `attentionSummary` (no forged region). `attentionComparator(rankOf,
+  tie)` gives one order (rank, kind, tie) for `orderByAttention` and the
+  drawer groups. Retained drawer rows carry `stale: true`; the test compares
+  edge, group, message, entry, and observation.
+- Removed `from`/`to` of `modelMap` edges and `complete`/`other` of
+  `attentionSummary`; tests use `unknown`, `items.length`, and endpoint
+  positions looked up by edge source and target.
+- `topLevelScopes`: `parents` → `refining`.
+- `show()` computes `findingsAttention` once. `showList` = `showListPane` +
+  `showMembership` + `showGraph` for filter controls; `show()` calls each once
+  per change (membership after the detail render).
+- Docs and `munera/plan.md` state 114 Node tests and the full foreground viewer
+  run: 145 Python tests pass, including the 4 launcher tests (21.7 min).
+- Design-status step still blocked: it requires a `design.md` edit; this pass
+  has `design.md` as read-only context.

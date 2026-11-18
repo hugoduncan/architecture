@@ -72,7 +72,14 @@ function currentList() {
   return shownList;
 }
 
+// Filter controls change the list, the membership, and the graph area together.
 function showList() {
+  showListPane();
+  showMembership();
+  showGraph();
+}
+
+function showListPane() {
   for (const control of byId('filter-type').querySelectorAll('input')) {
     control.checked = filters.type.includes(control.value);
   }
@@ -81,8 +88,6 @@ function showList() {
   if (!input) return;
   renderFilters(byId('filters'), byId('filter-counts'), input, byId('search').value);
   update(byId('list'), key, () => renderList(byId('list'), input, select));
-  showMembership();
-  showGraph();
 }
 
 // Mode changes visibility only; each mode has its own render boundary.
@@ -223,16 +228,20 @@ function show() {
     {failed: Boolean(structural.failure),
       changeCategory: value => { categories.structural = value; show(); }}));
   const freshness = region('freshness');
-  byId('findings-attention-summary').textContent = findingsAttention(freshness).message;
+  const attention = findingsAttention(freshness);
+  byId('findings-attention-summary').textContent = attention.message;
   update(byId('findings-attention-content'), [freshness], () =>
-    renderFindingsAttention(byId('findings-attention-content'), findingsAttention(freshness), select));
+    renderFindingsAttention(byId('findings-attention-content'), attention, select));
   update(byId('freshness-content'), [freshness.good, freshness.failure, categories.freshness], () => renderFreshnessFindings(byId('freshness-content'),
     freshness.good ? freshnessFindings(freshness.good.result, categories.freshness) : null, select,
     {failed: Boolean(freshness.failure), inspect,
       changeCategory: value => { categories.freshness = value; show(); }}));
   const graph = region('graph').good;
-  if (graph !== shownGraph || freshness !== shownListFreshness) {
-    showList();
+  // Each graph-area render runs once per change: list pane, then membership
+  // after the detail render (both write the links pane), then the graph modes.
+  const listChanged = graph !== shownGraph || freshness !== shownListFreshness;
+  if (listChanged) {
+    showListPane();
     shownListFreshness = freshness;
   }
   if (graph !== shownGraph) {
@@ -243,7 +252,8 @@ function show() {
     });
   }
   const node = region('detail-node').good;
-  if (node !== shownDetail) {
+  const nodeChanged = node !== shownDetail;
+  if (nodeChanged) {
     shownDetail = node;
     if (node) {
       renderDetail(byId('detail'), byId('relationships'),
@@ -252,8 +262,8 @@ function show() {
     } else {
       for (const id of ['detail', 'relationships', 'neighborhood']) byId(id).replaceChildren();
     }
-    showMembership();
   }
+  if (listChanged || nodeChanged) showMembership();
   showGraph();
   renderRelationshipTitles(byId('relationships'), region('graph'));
   renderRelationshipAttention(byId('relationships'), freshness);

@@ -89,7 +89,6 @@ test('map membership keeps fixed slots, visible-endpoint edges, and full outgoin
   assert.equal(item.selected, false); // A hidden selection is not forced into the map.
   assert.equal(item.attention.attention, 1);
   assert.equal(item.attention.unknown, 1);
-  assert.equal(item.attention.complete, false);
   assert.deepEqual([item.x, item.y], [positions(all)[0].x, positions(all)[0].y]);
   assert.deepEqual([filtered.width, filtered.height], [all.width, all.height]);
   assert.deepEqual(graph, before);
@@ -129,7 +128,10 @@ test('map node size and edge anchors come from the layout: nodes never overlap, 
     assert.ok(cluster.nodes.every(item => item.x >= cluster.x && item.x + width <= cluster.x + cluster.width));
   }
   assert.ok(layout.clusters.every(cluster => cluster.x + cluster.width <= layout.width));
-  for (const {from, to, start, end} of layout.edges) {
+  const at = Object.fromEntries(items.map(item => [item.node.id, item]));
+  for (const {edge, start, end} of layout.edges) {
+    const from = at[edge.source];
+    const to = at[edge.target];
     assert.equal(start.x, from.x + width);
     assert.equal(end.x, to.x);
     assert.ok(start.y > from.y && start.y < from.y + height);

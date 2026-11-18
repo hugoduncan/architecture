@@ -200,13 +200,12 @@ checks are deferred. Use separate Git tools for diffs, staging, and commits.
 The task-016 full regression on 2026-11-18 passed 408 Python tests and 113 Node
 tests. Later test-review changes removed test-only product code (the legacy SVG
 neighborhood path, the default links destination of `renderDetail`, and
-test-only presentation exports) and changed many tests. `node --test
-viewer/tests/*.test.mjs` now runs 111 tests, and all pass. The last full viewer
-run followed review follow-up 8 and had 145 tests; only the 4 launcher tests
-failed, because that run was in the background. The evidence that the launcher
-tests pass in the foreground is from slice 5a, before the test-review changes.
-Review follow-ups 9–18 came later and changed product code and tests; they have
-focused checks only. Tests use real repositories, child processes, HTTP, and
+test-only presentation exports) and changed many tests. Code-shaper
+review follow-ups then simplified product code and added tests. `node --test
+viewer/tests/*.test.mjs` now runs 114 tests, and all pass. The last full viewer
+run followed code-shaper review 2 and ran in the foreground: all 145 viewer
+Python tests passed, including the 4 launcher tests. That run did not repeat
+the other Systura Python tests. Tests use real repositories, child processes, HTTP, and
 Chromium, without mocks. Node is a test tool, not a service runtime dependency.
 
 From the checkout root:

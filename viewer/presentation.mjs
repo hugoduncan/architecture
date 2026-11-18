@@ -314,17 +314,28 @@ export function edgeAttention(edge, region) {
     retained: unavailable && region?.good ? {...matched, stale: true} : null};
 }
 
+// Attention order: rank, then kind, then a caller-supplied tie comparison. The
+// links pane, the neighborhood, and the findings drawer share it.
+function attentionComparator(rankOf, tie) {
+  return (a, b) => rankOf(a) - rankOf(b) || a.edge.kind.localeCompare(b.edge.kind) || tie(a, b);
+}
+
+function tally(items) {
+  const count = group => items.filter(item => item.group === group).length;
+  return {items, attention: count('attention'), unknown: count('unknown')};
+}
+
 function attentionSummary(edges, region) {
   // Duplicate rows in an observation do not inflate edge counts. Ambiguous status
   // entries still yield unknown, rather than an arbitrary classification.
   const unique = edges.filter((edge, index) =>
     edges.findIndex(candidate => sameEdge(candidate, edge)) === index);
-  const items = unique.map(edge => ({edge, ...edgeAttention(edge, region)}));
-  const count = group => items.filter(item => item.group === group).length;
-  return {items, attention: count('attention'), unknown: count('unknown'),
-    other: count('other'), complete: count('unknown') === 0,
-    retainSource: items.some(item => item.group !== 'other')};
+  const summary = tally(unique.map(edge => ({edge, ...edgeAttention(edge, region)})));
+  return {...summary, retainSource: summary.items.some(item => item.group !== 'other')};
 }
+
+const findingsOrder = attentionComparator(item => item.rank, (a, b) =>
+  a.edge.source.localeCompare(b.edge.source) || a.edge.target.localeCompare(b.edge.target));
 
 // Drawer totals use status-all itself, never graph membership or structural counts.
 export function findingsAttention(region) {
@@ -334,17 +345,14 @@ export function findingsAttention(region) {
   const {state} = regionAvailability(region, 'Freshness');
   const available = state === 'current';
   const summary = attentionSummary(edges, region);
-  const retained = !available && result ? attentionSummary(edges,
-    {...region, phase: 'idle', stale: false, failure: null}) : null;
+  // Retained rows use the stale classification that edgeAttention keeps for an
+  // unavailable region; they are not a current verdict.
+  const retained = !available && result ? tally(summary.items.map(item => ({
+    edge: item.edge, entry: item.entry, observation: item.observation, ...item.retained}))) : null;
   const counts = value => `${value.attention} need attention; ${value.unknown} unknown`;
-  // Keep unavailable current groups distinct from valid empty groups. Retained
-  // rows carry the same stale boundary as retained counts, not a current verdict.
+  // Keep unavailable current groups distinct from valid empty groups.
   const groups = value => value ? ['attention', 'unknown'].map(group => ({
-    group, items: value.items.filter(item => item.group === group)
-      .sort((left, right) => left.rank - right.rank ||
-        left.edge.kind.localeCompare(right.edge.kind) ||
-        left.edge.source.localeCompare(right.edge.source) ||
-        left.edge.target.localeCompare(right.edge.target))
+    group, items: value.items.filter(item => item.group === group).sort(findingsOrder)
   })) : null;
   return {state, observation: region?.good?.observation ?? null,
     current: available ? summary : null, retained,
@@ -437,11 +445,12 @@ const wrapThreshold = 8;
 
 // Links-pane and neighborhood order: attention rank, then kind, then endpoint.
 // Items keep their other fields, so a renderer can carry its rows through.
+const linksOrder = attentionComparator(item => item.attention.rank,
+  (a, b) => a.edge.endpoint.localeCompare(b.edge.endpoint));
+
 export function orderByAttention(items, freshnessRegion) {
   return items.map(item => ({...item, attention: edgeAttention(item.edge, freshnessRegion)}))
-    .sort((a, b) => a.attention.rank - b.attention.rank ||
-      a.edge.kind.localeCompare(b.edge.kind) ||
-      a.edge.endpoint.localeCompare(b.edge.endpoint));
+    .sort(linksOrder);
 }
 
 // Replace each unexpanded large group of bundle-eligible rows of one kind with a
@@ -499,18 +508,19 @@ export function neighborhoodLayout(input, graphRegion, freshnessRegion,
 function topLevelScopes(graph, freshnessRegion) {
   const requirements = new Map(graph.nodes.filter(node => node.type === 'requirements')
     .map(node => [node.id, node]));
-  const parents = new Set();
+  // Sources of refines links have a parent, so they are not roots.
+  const refining = new Set();
   const children = new Map();
   for (const edge of graph.edges) {
     if (edge.kind !== 'refines') continue;
-    parents.add(edge.source);
+    refining.add(edge.source);
     if (!requirements.has(edge.source) || !requirements.has(edge.target)) continue;
     const ids = children.get(edge.target) ?? new Set();
     ids.add(edge.source);
     children.set(edge.target, ids);
   }
   return [...requirements.values()]
-    .filter(node => node.lifecycle === 'active' && !parents.has(node.id))
+    .filter(node => node.lifecycle === 'active' && !refining.has(node.id))
     .map(node => {
       const scope = new Set([node.id]);
       const pending = [node.id];
@@ -660,7 +670,7 @@ export function modelMap(graph, listed, selectedId, freshnessRegion) {
   const endpoints = new Map(clusters.flatMap(cluster => cluster.nodes)
     .map(item => [item.node.id, item]));
   const edges = graph.edges.filter(edge => endpoints.has(edge.source) && endpoints.has(edge.target))
-    .map(edge => ({edge, from: endpoints.get(edge.source), to: endpoints.get(edge.target),
+    .map(edge => ({edge,
       // Links leave the source's right side and enter the target's left side.
       start: {x: endpoints.get(edge.source).x + mapNode.width,
         y: endpoints.get(edge.source).y + mapNode.anchorY},

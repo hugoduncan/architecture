@@ -573,7 +573,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
 
 ## Code-shaper review 2 follow-up — 2026-11-18
 
-- [ ] Use one retained-classification rule and one attention order in
+- [x] Use one retained-classification rule and one attention order in
   `findingsAttention` (`viewer/presentation.mjs`). `edgeAttention` already
   returns `retained` (the matched classification, marked stale) when the
   freshness region is unavailable. `findingsAttention` does not use it: it
@@ -587,7 +587,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
   the unavailable-versus-empty distinction, and the ambiguous-entry rows. Run
   the Node tests.
 
-- [ ] Remove the unused and test-only output fields of the graph inputs.
+- [x] Remove the unused and test-only output fields of the graph inputs.
   `modelMap` edges carry `from` and `to`, but `renderModelMap` reads only
   `start`, `end`, `selected`, and `attention`, and no test reads them.
   `attentionSummary` returns `complete` and `other`; only
@@ -597,13 +597,13 @@ Record results and limits in `implementation.md`, with evidence or commit refere
   through `unknown` and the rendered counts. Run the Node tests and the
   renderer check.
 
-- [ ] Rename `parents` in `topLevelScopes` (`viewer/presentation.mjs`). It is
+- [x] Rename `parents` in `topLevelScopes` (`viewer/presentation.mjs`). It is
   the set of `refines` sources, that is, nodes that have a parent. In
   `refinementLevels`, `parents` is a map from each node to its parents. The same
   name has two opposite meanings in adjacent functions. Use a name such as
   `refining` (or `hasParent`). Run the Node tests.
 
-- [ ] Remove the repeated work in `show()` (`viewer/app.mjs`). It computes
+- [x] Remove the repeated work in `show()` (`viewer/app.mjs`). It computes
   `findingsAttention(freshness)` twice (summary text and drawer content), and
   it calls `showGraph()` directly after `showList()`, which already calls
   `showGraph()`; `showMembership()` also runs twice when the graph and the node
@@ -611,7 +611,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
   render once for each change. Keep the read order and the render keys. Run the
   Node tests and the keyboard and neighborhood checks.
 
-- [ ] Update the verification counts after code-shaper follow-up 21.
+- [x] Update the verification counts after code-shaper follow-up 21.
   `viewer/README.md` (Verification evidence), `ramora/systura-viewer.md`
   (Product scope), and the task entry in `munera/plan.md` still say 111 Node
   tests and that the last full viewer run followed review follow-up 8.

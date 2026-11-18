@@ -58,7 +58,7 @@ test('unavailable reads retain attributed old facts but supply only unknown curr
     assert.equal(annotation.retained.stale, true);
     assert.equal(annotation.observation, region.good.observation);
     const summary = listed([edge], unavailable).attention.D1;
-    assert.deepEqual([summary.attention, summary.unknown, summary.complete], [0, 1, false]);
+    assert.deepEqual([summary.attention, summary.unknown], [0, 1]);
   }
   assert.equal(edgeAttention(edge, null).group, 'unknown');
   assert.equal(edgeAttention(edge, region).group, 'attention');
@@ -78,7 +78,7 @@ test('findings totals belong only to status-all and count ambiguous edges once',
     {...pending, target: 'R3', comparison: 'match'}, pending]);
   const input = findingsAttention(region);
   assert.equal(input.observation, region.good.observation);
-  assert.deepEqual([input.current.attention, input.current.unknown, input.current.other], [1, 1, 1]);
+  assert.deepEqual([input.current.items.length, input.current.attention, input.current.unknown], [3, 1, 1]);
   assert.match(input.message, /1 need attention; 1 unknown/);
   assert.equal(input.retained, null);
 });
@@ -135,7 +135,10 @@ test('drawer groups distinguish unavailable, retained, ambiguous, and valid empt
     {phase: 'waiting'}, {phase: 'loading'}]) {
     const unavailable = findingsAttention({...region, ...change});
     assert.equal(unavailable.groups, null);
-    assert.deepEqual(unavailable.retainedGroups, input.groups);
+    const facts = groups => groups.map(({group, items}) => [group, items.map(item =>
+      [item.edge, item.group, item.message, item.entry, item.observation])]);
+    assert.deepEqual(facts(unavailable.retainedGroups), facts(input.groups));
+    assert.ok(unavailable.retainedGroups.every(({items}) => items.every(item => item.stale)));
     assert.notEqual(unavailable.state, 'current');
     assert.equal(unavailable.observation, region.good.observation);
   }
