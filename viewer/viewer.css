@@ -144,3 +144,6 @@ h2, h3, p, li, summary { overflow-wrap: anywhere; }
   .explorer.graph-wide { grid-template-columns: 3rem minmax(0, 1fr) 3rem; }
   .pane-rail { writing-mode: vertical-rl; padding: .5rem; }
 }
+
+/* Root identities and titles are literal and can contain unbroken long tokens. */
+.top-level-cards a { overflow-wrap: anywhere; }

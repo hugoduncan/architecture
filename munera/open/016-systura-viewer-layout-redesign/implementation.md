@@ -1038,3 +1038,21 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
   were performed in this pass; automated regression is not full conformance.
   Design scope and project choices are unchanged. Task notes suffice because
   this test-only slice changes no feature or project structure.
+
+
+## 2026-11-18 — slice 5b: narrow overview reachability
+
+- Extended the existing layout smoke to include native links, all three modes,
+  restore rails, and selection retention across 320×800 and 1440×900 resizing.
+  It found page overflow from unbroken top-level card IDs/titles. Added wrapping
+  for those links; fixed map and neighborhood nodes still scroll locally.
+- Verification: the initial browser run failed on top-level page overflow. After
+  the CSS fix, the real-Chromium layout test and all 113 Node tests passed without
+  mocks. The layout flow retains long definitions, exact revisions, history,
+  evidence, expanded provenance, and repository-preservation checks.
+- Next: final model-scale measurements and keyboard acceptance review, then docs
+  and Systura handoff. This is automated two-node fixture evidence, not manual
+  inspection or model-scale measurement. Full Python regression was not repeated
+  after this CSS change. No dependencies, components, reads, or project choices
+  changed. No Clojure changed; its standards were read. Task notes suffice because
+  this corrective slice adds no feature or project structure.

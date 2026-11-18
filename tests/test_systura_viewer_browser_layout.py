@@ -49,10 +49,10 @@ try {
   const fits = label => {
     assert(doc.documentElement.clientWidth === 320, '320 CSS pixel viewport');
     assert(doc.documentElement.scrollWidth <= 320, label + ': page overflow');
-    for (const control of doc.querySelectorAll('button, input, select, summary')) {
+    for (const control of doc.querySelectorAll('button, input, select, summary, a')) {
       const bounds = control.getBoundingClientRect();
       if (!bounds.width) continue;
-      const graph = control.closest('.interactive-neighborhood');
+      const graph = control.closest('.interactive-neighborhood, .model-map');
       if (graph) {
         const pane = graph.getBoundingClientRect();
         assert(pane.left >= 0 && pane.right <= 320 && graph.scrollWidth >= graph.clientWidth,
@@ -214,6 +214,30 @@ try {
   doc.querySelector('#back').click();
   await until(() => doc.querySelector('#detail h2')?.textContent.length === 121);
   fits('back');
+  const mode = doc.querySelector('#graph-mode');
+  const selectedDefinition = doc.querySelector('#detail').textContent;
+  const graphObservation = doc.querySelector('#graph-observation').textContent;
+  for (const value of ['top-level', 'model-map', 'neighborhood']) {
+    mode.value = value;
+    mode.dispatchEvent(new Event('change', {bubbles: true}));
+    fits(value + ': narrow long-value mode');
+    assert(doc.querySelector('#detail').textContent === selectedDefinition,
+           value + ': mode preserves complete selected definition');
+    assert(doc.querySelector('#graph-observation').textContent === graphObservation,
+           value + ': mode preserves graph observation');
+    widen.click();
+    fits(value + ': narrow restore rails');
+    doc.querySelector('#restore-list').click();
+    assert(doc.activeElement === widen, value + ': restore focuses visible control');
+    frame.style.width = '1440px';
+    frame.style.height = '900px';
+    desktopFits(value + ': desktop after resize');
+    assert(doc.querySelector('#detail').textContent === selectedDefinition,
+           value + ': resize preserves selection');
+    frame.style.width = '320px';
+    frame.style.height = '800px';
+    fits(value + ': returned narrow');
+  }
   outcome = 'PASS: narrow layout';
 } catch (error) { outcome = 'FAIL: ' + error.message; }
 await fetch('/test-result', {method: 'POST', body: outcome});
