@@ -1197,3 +1197,9 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
 ## 2026-11-18 — implementation review 2
 
 - Added 1 step to be addressed.
+
+## 2026-11-18 — review follow-up 2: design status
+
+- Addressed 0 of 1 review steps. Design-status pruning remains open: it requires
+  an edit to `design.md`, and this follow-up pass has `design.md` as read-only
+  context. Needs a pass that permits `design.md` edits.
