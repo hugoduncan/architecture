@@ -342,3 +342,33 @@ export function outgoingAttention(graph, region) {
   return Object.fromEntries(graph.nodes.map(node => [node.id,
     attentionSummary(graph.edges.filter(edge => edge.source === node.id), region)]));
 }
+
+// These fields belong to the graph observation, never to the node-read edge.
+export function endpointAnnotation(id, region) {
+  const unavailable = region?.failure ? 'Graph read failed' : region?.phase === 'waiting'
+    ? 'Graph read waiting' : region?.phase === 'loading' ? 'Graph read loading'
+      : region?.stale ? 'Graph read stale' : !region?.good ? 'Graph not loaded' : '';
+  const node = !unavailable ? region.good.result.nodes.find(item => item.id === id) : null;
+  const cause = unavailable || (!node ? 'Endpoint absent from graph' : '');
+  return {id, title: node?.title ?? null, type: node?.type ?? null,
+    observation: region?.good?.observation ?? null,
+    state: {phase: region?.phase ?? 'idle', stale: region?.stale ?? false,
+      failure: region?.failure ?? null},
+    cause, message: cause ? `Title unavailable; ${cause}. Type unavailable; retained despite type filters.` : ''};
+}
+
+// Keep complete node-owned rows separate from the filtered graph inputs. Count
+// relationship rows, not endpoint IDs: parallel edges must remain visible.
+export function neighborhoodMembership(input, graphRegion, types = null) {
+  const side = direction => {
+    const complete = input[direction].map(edge => {
+      const annotation = endpointAnnotation(edge.endpoint, graphRegion);
+      return {edge, annotation, hidden: annotation.type !== null && types !== null
+        && !types.includes(annotation.type)};
+    });
+    return {complete, items: complete.filter(row => !row.hidden),
+      total: complete.length, hidden: complete.filter(row => row.hidden).length,
+      unknown: complete.filter(row => row.annotation.type === null).length};
+  };
+  return {center: input.node, incoming: side('incoming'), outgoing: side('outgoing')};
+}

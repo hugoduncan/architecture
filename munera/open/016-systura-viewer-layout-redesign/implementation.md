@@ -205,3 +205,22 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
   Python/browser checks were not repeated for this pure JavaScript slice.
 - Clojure standards do not apply to these JavaScript changes. Task notes suffice;
   no implemented UI feature or project structure shift requires a state update.
+
+
+## 2026-11-17 — slice 1c: endpoint annotations
+
+- Added pure `endpointAnnotation` and `neighborhoodMembership` inputs in the
+  existing presentation module. Annotations keep graph provenance and regional
+  state separate from node-owned rows. Unavailable graphs supply neither retained
+  titles nor types. Membership returns complete rows, visible rows, and per-side
+  total/hidden/unknown counts; the selected center is unchanged.
+- Tests use real region transitions and pure collaborators, without mocks. They
+  cover parallel edges, absent endpoints, all types off, waiting/loading/stale/
+  failed reads, and recovery with the same result object. Existing assertions
+  against graph metadata in node-owned neighborhood endpoints remain unchanged.
+- Verification: all 93 Node tests passed. Python and browser tests were not
+  repeated for these unwired pure inputs. Bundle count checks remain scheduled
+  for slice 3. No reads, routes, dependencies, or components changed; no Clojure
+  files changed. Design remains unchanged. Task notes suffice for working state.
+- Next: graph-mode state and the assertion inventory, then B2 UI wiring. Call
+  membership on regional state changes, not just successful-result replacement.

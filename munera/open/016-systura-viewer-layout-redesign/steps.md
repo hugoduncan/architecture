@@ -17,8 +17,9 @@ Record results and limits in `implementation.md`, with evidence or commit refere
 - [x] Test pin disagreement and unknown/failed attention inputs, including retained stale classifications versus unavailable current counts.
 - [x] Extend list inputs to multi-select types and outgoing-attention filtering; preserve search, entity, lifecycle, whole-graph counts, absent facets, and clear-filter behavior.
 - [x] Test combined filters, empty results, all types hidden, unknown attention, and independent hidden counts.
-- [ ] Add and test graph-title and endpoint-type annotations with ID-only/unavailable fallbacks; preserve the existing assertion that node-owned neighborhood endpoints do not borrow graph metadata.
-- [ ] Test known enabled/disabled endpoint types, missing endpoints, no graph, waiting/loading, stale and failed retained graphs, and recovery with the same successful result. Verify unknown retention with all toggles off, per-side row counts including parallel edges and bundles, selected-center retention, complete links, and no reads.
+- [x] Add and test graph-title and endpoint-type annotations with ID-only/unavailable fallbacks; preserve the existing assertion that node-owned neighborhood endpoints do not borrow graph metadata.
+- [x] Test known enabled/disabled endpoint types, missing endpoints, no graph, waiting/loading, stale and failed retained graphs, and recovery with the same successful result. Verify unknown retention with all toggles off, per-side row counts including parallel edges, selected-center retention, complete links, and pure computation without reads.
+- [ ] Verify unknown-type counts inside bundles when slice 3 adds bundling; retain the pure membership counts.
 - [ ] Define pure graph-mode and bundle state transitions; test selection retention, top-level-to-neighborhood navigation, map selection, and expansion reset rules.
 
 ## 2. B2 shell and existing content
