@@ -181,3 +181,27 @@ Record results and limits in `implementation.md`, with evidence or commit refere
   column at 8 or fewer nodes and two columns above 8, from the slot positions, without
   label shrinkage. The geometry checks at about lines 252–255 already measure
   width and overlap.
+
+## Test review follow-up 2 — 2026-11-18
+
+- [ ] Remove the test-only shared destination of `renderDetail` in
+  `viewer/render.mjs`. This task added `linksContainer = container`. The only
+  production caller, `viewer/app.mjs`, always passes a separate `#relationships`
+  container. Only tests use the default: `viewer/tests/render.html` (about
+  line 64) and `tests/test_systura_viewer_browser_observations.py` (about lines
+  204–416). Thus the same-container path and the `linksContainer !== container`
+  guard run only in tests. Make the links destination explicit, and remove the
+  default and the guard. Change those tests to pass a separate links container
+  and to read relationship rows from it. Keep their detail, emphasis, fallback,
+  membership, and navigation assertions. Run the Node tests, the renderer check,
+  and the observation tests.
+
+- [ ] Make `test_inspect_fixed_states_and_close` in
+  `tests/test_systura_viewer_browser_evidence_app.py` reliable in the full
+  viewer run. This task extended its flow (drawer/tab reveal, attention-ordered
+  Close). The flow now takes about 20.5 s alone, and `completed.wait(20)` is the
+  limit. Thus it timed out in the full run (review follow-up 7), and a passing
+  run alone does not show that it is reliable. Split the flow into smaller
+  browser tests, or set a completion limit with clear margin above the measured
+  duration. Do not remove assertions. Then run the full viewer suite and record
+  a clean result.
