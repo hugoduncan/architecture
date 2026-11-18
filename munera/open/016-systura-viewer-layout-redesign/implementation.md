@@ -144,3 +144,8 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
 
 - No new actionable ambiguity feedback. The revised plan resolves both prior
   ambiguity follow-ups.
+
+## 2026-11-17 — plan-review: inconsistency after follow-ups
+
+- No new actionable inconsistency feedback. The revised plan and steps remain
+  consistent with the confirmed design, decisions, and existing behavior boundaries.
