@@ -86,7 +86,7 @@ unassessed and unpinned.
 - [VIEW-D15 — Compare basis and current target as labeled literal panes](decisions/VIEW-D15-compare-basis-and-current-target-as-labeled-literal-panes.md)
 - [VIEW-D16 — Resolve representation by override, region default, then fallback](decisions/VIEW-D16-resolve-representation-by-override-region-default-then-fallback.md)
 - [VIEW-D17 — Keep structural and freshness findings as separate streams](decisions/VIEW-D17-keep-structural-and-freshness-findings-as-separate-streams.md)
-- [VIEW-D18 — Provide a model summary and a neighborhood diagram as the overview](decisions/VIEW-D18-provide-a-model-summary-and-a-neighborhood-diagram-as-the-overview.md)
+- [VIEW-D18 — Provide a model summary and a neighborhood diagram as the overview](decisions/archived/VIEW-D18-provide-a-model-summary-and-a-neighborhood-diagram-as-the-overview.md)
 - [VIEW-D19 — Use one global state selector for model reads](decisions/VIEW-D19-use-one-global-state-selector-for-model-reads.md)
 - [VIEW-D20 — Accept known-conflict files only at startup](decisions/VIEW-D20-accept-known-conflict-files-only-at-startup.md)
 
@@ -105,6 +105,21 @@ This decision applies to viewer tasks after task 015:
   — pure logic tests, contract and HTTP-policy tests, a small browser smoke set,
   and direct evidence for the obligations that VIEW-R14 does not waive. It does
   not remove the task-014 and task-015 tests.
+
+## Layout redesign choices
+
+Task 016 implements B2 panes, selectable neighborhoods, three graph modes, and
+width rails. VIEW-D24 replaces retired VIEW-D18 (lifecycle revision 2), retaining
+its model-summary filters. VIEW-D27 records the separate whole-model choice.
+Reviewable links remain unassessed; recording does not establish approval.
+
+- [VIEW-D23 Use a graph-first layout with a visible definition](decisions/VIEW-D23-use-a-graph-first-layout-with-a-visible-definition.md)
+- [VIEW-D24 Keep model summary filters and make neighborhood nodes selectable](decisions/VIEW-D24-keep-model-summary-filters-and-make-neighborhood-nodes-selectable.md)
+- [VIEW-D25 Annotate relationship titles from the graph observation](decisions/VIEW-D25-annotate-relationship-titles-from-the-graph-observation.md)
+- [VIEW-D26 Derive link attention from separate freshness observations](decisions/VIEW-D26-derive-link-attention-from-separate-freshness-observations.md)
+- [VIEW-D27 Provide three graph modes with fixed model-map coordinates](decisions/VIEW-D27-provide-three-graph-modes-with-fixed-model-map-coordinates.md)
+- [VIEW-D28 Bundle and wrap large neighborhoods without hiding attention](decisions/VIEW-D28-bundle-and-wrap-large-neighborhoods-without-hiding-attention.md)
+- [VIEW-D29 Use multi-select proposition type filters](decisions/VIEW-D29-use-multi-select-proposition-type-filters.md)
 
 ## Product maturity
 

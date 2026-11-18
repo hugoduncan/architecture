@@ -96,7 +96,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
 - [x] Record pure, smoke, manual, skipped, and failed acceptance checks in `implementation.md` under VIEW-D21.
 - [x] Update `viewer/README.md` for B2 navigation, modes, filters, attention provenance, widening, narrow use, and evidence placement; remove the obsolete whole-model-layout exclusion and update only verified evidence claims.
 - [x] Reconcile all seven project decisions with the implementation; update task-local choices separately and identify any new component entities for Systura. See the implementation reconciliation in `project-decisions.md`: all choices retained, task-local choices unchanged, no new component entity introduced. Systura recording remains open.
-- [ ] Discover current Systura indexes and recording/revision rules; record the seven choices or existing equivalents, explicitly revise/replace VIEW-D18's interaction and fixed-layout clauses for decision 2 and record decision 5's whole-model choice, while retaining its model-summary choice.
-- [ ] Validate Systura definitions, indexes, and candidate relationships; leave reviewable links unassessed without invented pins, and record resulting IDs/paths and pending-state limits in `project-decisions.md`.
-- [ ] Update `mementum/state.md` only for a feature shift; otherwise record why task notes suffice.
-- [ ] Review the diff against acceptance; commit changes and report limits without conformance or approval claims.
+- [x] Discover current Systura indexes and recording/revision rules; record the seven choices or existing equivalents, explicitly revise/replace VIEW-D18's interaction and fixed-layout clauses for decision 2 and record decision 5's whole-model choice, while retaining its model-summary choice.
+- [x] Validate Systura definitions, indexes, and candidate relationships; leave reviewable links unassessed without invented pins, and record resulting IDs/paths and pending-state limits in `project-decisions.md`.
+- [x] Update `mementum/state.md` only for a feature shift; otherwise record why task notes suffice.
+- [x] Review the diff against acceptance; commit changes and report limits without conformance or approval claims.

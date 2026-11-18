@@ -36,12 +36,18 @@ VIEW-D14	systura-viewer	Require explicit choice among same-revision occurrences	
 VIEW-D15	systura-viewer	Compare basis and current target as labeled literal panes	systura/systura-viewer/decisions/VIEW-D15-compare-basis-and-current-target-as-labeled-literal-panes.md
 VIEW-D16	systura-viewer	Resolve representation by override, region default, then fallback	systura/systura-viewer/decisions/VIEW-D16-resolve-representation-by-override-region-default-then-fallback.md
 VIEW-D17	systura-viewer	Keep structural and freshness findings as separate streams	systura/systura-viewer/decisions/VIEW-D17-keep-structural-and-freshness-findings-as-separate-streams.md
-VIEW-D18	systura-viewer	Provide a model summary and a neighborhood diagram as the overview	systura/systura-viewer/decisions/VIEW-D18-provide-a-model-summary-and-a-neighborhood-diagram-as-the-overview.md
 VIEW-D19	systura-viewer	Use one global state selector for model reads	systura/systura-viewer/decisions/VIEW-D19-use-one-global-state-selector-for-model-reads.md
 VIEW-D2	systura-viewer	Check Material Revisions and Pins Before Confirmation	systura/systura-viewer/decisions/VIEW-D2-check-material-revisions-and-pins-before-confirmation.md
 VIEW-D20	systura-viewer	Accept known-conflict files only at startup	systura/systura-viewer/decisions/VIEW-D20-accept-known-conflict-files-only-at-startup.md
 VIEW-D21	systura-viewer	Limit verification of prototype viewer tasks to a test budget	systura/systura-viewer/decisions/VIEW-D21-limit-verification-of-prototype-viewer-tasks-to-a-test-budget.md
 VIEW-D22	systura-viewer	Inject nullable read infrastructure	systura/systura-viewer/decisions/VIEW-D22-inject-nullable-read-infrastructure.md
+VIEW-D23	systura-viewer	Use a graph-first layout with a visible definition	systura/systura-viewer/decisions/VIEW-D23-use-a-graph-first-layout-with-a-visible-definition.md
+VIEW-D24	systura-viewer	Keep model summary filters and make neighborhood nodes selectable	systura/systura-viewer/decisions/VIEW-D24-keep-model-summary-filters-and-make-neighborhood-nodes-selectable.md
+VIEW-D25	systura-viewer	Annotate relationship titles from the graph observation	systura/systura-viewer/decisions/VIEW-D25-annotate-relationship-titles-from-the-graph-observation.md
+VIEW-D26	systura-viewer	Derive link attention from separate freshness observations	systura/systura-viewer/decisions/VIEW-D26-derive-link-attention-from-separate-freshness-observations.md
+VIEW-D27	systura-viewer	Provide three graph modes with fixed model-map coordinates	systura/systura-viewer/decisions/VIEW-D27-provide-three-graph-modes-with-fixed-model-map-coordinates.md
+VIEW-D28	systura-viewer	Bundle and wrap large neighborhoods without hiding attention	systura/systura-viewer/decisions/VIEW-D28-bundle-and-wrap-large-neighborhoods-without-hiding-attention.md
+VIEW-D29	systura-viewer	Use multi-select proposition type filters	systura/systura-viewer/decisions/VIEW-D29-use-multi-select-proposition-type-filters.md
 VIEW-D3	systura-viewer	Use a Request Token and Localhost by Default	systura/systura-viewer/decisions/VIEW-D3-use-a-request-token-and-localhost-by-default.md
 VIEW-D4	systura-viewer	Use a Dependency-light Python and Browser Stack	systura/systura-viewer/decisions/VIEW-D4-use-a-dependency-light-python-and-browser-stack.md
 VIEW-D5	systura-viewer	Use Same-origin HTTP and JSON	systura/systura-viewer/decisions/VIEW-D5-use-same-origin-http-and-json.md

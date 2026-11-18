@@ -6,7 +6,7 @@ IDs. Allocate IDs only at handoff, after index discovery. Candidate links need
 review; record no reviewed pins. Record presence does not imply approval or
 satisfaction.
 
-Status: **implemented; Systura recording pending.** The user selected these choices
+Status: **implemented; Systura choices recorded, links unassessed.** The user selected these choices
 from the [mockups](mockups/index.html) in two rounds. The reconciliation below
 records implementation evidence and limits. It does not establish approval.
 
@@ -137,7 +137,7 @@ components. No dependency, service route, or CLI read was added.
 
 | Choice | Implementation evidence | Qualification for recording |
 |---|---|---|
-| 1 — B2 layout | `viewer/index.html` regions and `viewer/viewer.css` desktop grid, independent overflow, and narrow flow | Desktop breakpoint is 80rem (1280 px at the default font size). Global/filter bars are bounded at 25vh each; drawer at 30vh. Fixture checks pass; final model-scale measurements remain open. |
+| 1 — B2 layout | `viewer/index.html` regions and `viewer/viewer.css` desktop grid, independent overflow, and narrow flow | Desktop breakpoint is 80rem (1280 px at the default font size). Global/filter bars are bounded at 25vh each; drawer at 30vh. Fixture checks and final 142-proposition model-scale measurements pass; see slice 5f limits. |
 | 2 — Selectable neighborhood | `renderNeighborhoodLayout` in `viewer/render.mjs`; `showNeighborhood` in `viewer/app.mjs` | Native links select endpoints; complete relationship lists remain. Explicitly change VIEW-D18's non-interactive SVG and list-only navigation clauses. Preserve its model-summary choice. |
 | 3 — Graph-owned titles | `renderRelationshipTitles` and `endpointAnnotation` | Titles remain separate annotations. Unavailable, stale, failed, and missing endpoints show a cause, not a retained title presented as current. Node-owned facts stay unchanged. |
 | 4 — Freshness-only attention | `edgeAttention`, `attentionSummary`, and `findingsAttention`; `renderRelationshipAttention` | Use the pending-case table in plan.md, not a stale/no-pin shortcut. Unknown counts stay separate; retained counts are stale. Structural and Freshness tabs retain their own observations. No approval claim follows from a matching pin. |
@@ -149,8 +149,32 @@ Task-local choices remain unchanged: mockups are not product assets, the read
 layer is unchanged, and verification follows VIEW-D21. Tests and implementation
 do not replace model-scale measurements or Systura relationship review.
 
-Recording is still required. VIEW-D18 remains revision 1 with its old interaction
-choice; do not treat this reconciliation as a model revision. Discover current
-indexes and recording rules before allocating IDs. Record resulting paths here,
-validate definitions and indexes, and leave candidate reviewable links unassessed
-without invented pins.
+## Systura recording
+
+The seven choices are recorded in order below. New records start at revision 1.
+VIEW-D24 replaces VIEW-D18 because the established choice changed materially;
+Systura requires a new identity, not an in-place decision-choice revision.
+VIEW-D18 is retired at lifecycle revision 2, with its old meaning preserved.
+VIEW-D24 retains the model summary; VIEW-D27 selects the whole-model layout.
+
+1. [VIEW-D23](../../../systura/systura-viewer/decisions/VIEW-D23-use-a-graph-first-layout-with-a-visible-definition.md)
+2. [VIEW-D24](../../../systura/systura-viewer/decisions/VIEW-D24-keep-model-summary-filters-and-make-neighborhood-nodes-selectable.md)
+3. [VIEW-D25](../../../systura/systura-viewer/decisions/VIEW-D25-annotate-relationship-titles-from-the-graph-observation.md)
+4. [VIEW-D26](../../../systura/systura-viewer/decisions/VIEW-D26-derive-link-attention-from-separate-freshness-observations.md)
+5. [VIEW-D27](../../../systura/systura-viewer/decisions/VIEW-D27-provide-three-graph-modes-with-fixed-model-map-coordinates.md)
+6. [VIEW-D28](../../../systura/systura-viewer/decisions/VIEW-D28-bundle-and-wrap-large-neighborhoods-without-hiding-attention.md)
+7. [VIEW-D29](../../../systura/systura-viewer/decisions/VIEW-D29-use-multi-select-proposition-type-filters.md)
+
+Working-catalog validation and relationship-index check pass. Candidate Addresses
+and Depends on edges remain unpinned and explicitly unassessed. Related to and
+Replaces are unreviewable links, not approval. No incoming reviewable links target
+VIEW-D18, so retirement creates no incoming pin mismatch. Its three outgoing
+Addresses edges remain unassessed. New definitions and retirement are pending
+until this pass is committed; committing does not reconcile those edges.
+
+The maintenance retire preview refused the existing `.psi/skills/terminology.md`
+symlink before writing. The CLI was not changed. The same bounded lifecycle move
+was applied directly: retained history contains only revision 1; allocation is 2;
+ordinary navigation and archived outgoing paths were repaired without changing
+logical targets or pins. The relationship index was generated and published with
+its reviewed preview/token. No unrelated symlink or skill file was changed.

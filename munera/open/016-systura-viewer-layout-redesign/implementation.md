@@ -1145,3 +1145,28 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
   then final diff and working-state handoff. No new decision, component, dependency,
   or read. Clojure standards were read; no Clojure changed. Task notes suffice for
   this verification-only slice; final feature orientation remains for handoff.
+
+
+## 2026-11-18 — slice 5g: Systura recording and final handoff
+
+- Recorded the seven choices as VIEW-D23–VIEW-D29. Material decision replacement
+  rules require VIEW-D24 to replace VIEW-D18, rather than revise its established
+  choice in place. Retired VIEW-D18 at lifecycle revision 2; retained history had
+  only revision 1. Summary filters survive in VIEW-D24; map choice is VIEW-D27.
+  No incoming reviewable edge targets VIEW-D18. All candidate reviewable links
+  remain unpinned and unassessed; no judgment or approval is inferred.
+- The maintenance preview refused an existing skill symlink before any write.
+  Applied the bounded lifecycle/navigation repair directly, preserving targets
+  and pins; published the generated relationship index through preview/apply.
+  No CLI, skill, component, dependency, or product code changed.
+- Verification: working catalog validation and exact relationship-index check
+  pass; status-all succeeds with explicit incomplete/pending evidence, not
+  approval. All 113 Node tests pass, with no mocks. Diff whitespace and changed
+  Markdown links pass after correcting wrapped evidence URLs. Browser/Python regression was not repeated for model/docs
+  changes; prior slice evidence and its limits remain applicable. Clojure
+  standards were read; no Clojure changed.
+- Updated feature orientation in state.md and model navigation. Task checklist
+  is complete. Definitions remain pending until this commit; reviewable links
+  remain unassessed after commit. No manual visual, screen-reader, large-model
+  performance, or full conformance claim. Next review should use the evidence
+  limits in slice 5f and the ID/path mapping in project-decisions.md.

@@ -40,7 +40,7 @@ No reviewed pins were added.
 | 3 | [VIEW-D15](../../../systura/systura-viewer/decisions/VIEW-D15-compare-basis-and-current-target-as-labeled-literal-panes.md) | New decision, revision 1; links unassessed. |
 | 4 | [VIEW-D16](../../../systura/systura-viewer/decisions/VIEW-D16-resolve-representation-by-override-region-default-then-fallback.md) | New decision, revision 1; links unassessed. |
 | 5 | [VIEW-D17](../../../systura/systura-viewer/decisions/VIEW-D17-keep-structural-and-freshness-findings-as-separate-streams.md) | New decision, revision 1; links unassessed. |
-| 6 | [VIEW-D18](../../../systura/systura-viewer/decisions/VIEW-D18-provide-a-model-summary-and-a-neighborhood-diagram-as-the-overview.md) | New decision, revision 1; links unassessed. |
+| 6 | [VIEW-D18](../../../systura/systura-viewer/decisions/archived/VIEW-D18-provide-a-model-summary-and-a-neighborhood-diagram-as-the-overview.md) | New decision, revision 1; links unassessed. |
 | 7 | [VIEW-D19](../../../systura/systura-viewer/decisions/VIEW-D19-use-one-global-state-selector-for-model-reads.md) | New decision, revision 1; links unassessed. |
 | 8 | [VIEW-D20](../../../systura/systura-viewer/decisions/VIEW-D20-accept-known-conflict-files-only-at-startup.md) | New decision, revision 1; links unassessed. |
 
