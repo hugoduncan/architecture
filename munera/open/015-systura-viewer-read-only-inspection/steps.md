@@ -366,7 +366,7 @@ dated evidence in implementation.md, and a commit. All nine implementation slice
   agreement tests. Do not introduce a general graph abstraction or change the
   CLI contract.
 
-- [ ] Separate basis-display decisions from DOM orchestration in
+- [x] Separate basis-display decisions from DOM orchestration in
   `viewer/app.mjs` `showEvidence`. Its nested conditional for
   `evidence-basis-message` computes presentation rules while the same function
   coordinates observations, agreement, endpoint rendering, and occurrence state.

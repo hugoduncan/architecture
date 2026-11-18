@@ -1,5 +1,6 @@
+import {exactStatusEntry} from './basis.mjs';
 import {ReadDriver} from './driver.mjs';
-import {evidenceAgreement, evidenceDetails, basisSelection, listItems, modelSummary, detail, retainedHistory, historicalText, structuralFindings, freshnessFindings} from './presentation.mjs';
+import {basisMessage, evidenceAgreement, evidenceDetails, basisSelection, listItems, modelSummary, detail, retainedHistory, historicalText, structuralFindings, freshnessFindings} from './presentation.mjs';
 import {emptyRegion, regionDisplay} from './regions.mjs';
 import {renderEvidenceComparison, renderEvidenceAgreement, renderEvidenceFacts, renderEvidenceEndpoint, renderBasis, renderHistory, renderHistoricalText, renderDetailFreshness, renderFreshnessFindings, renderStructuralFindings, renderMembership, renderSummary, renderFilters, renderList, renderRegionObservation, renderDetail} from './render.mjs';
 
@@ -99,7 +100,7 @@ function showEvidence() {
     renderEvidenceAgreement(byId('evidence-agreement'), agreement,
       {status: status?.observation, source: source?.observation, target: target?.observation}));
   const retainedStatus = region('evidence-status').good?.result;
-  const entry = evidenceAgreement(evidence, retainedStatus, null, null).entry;
+  const entry = exactStatusEntry(evidence, retainedStatus);
   const input = evidenceDetails(evidence, entry, region('evidence-source').good?.result,
     region('evidence-target').good?.result);
   update(parts.status.content, [evidence, retainedStatus], () => renderEvidenceFacts(parts.status.content, input));
@@ -108,14 +109,7 @@ function showEvidence() {
   update(parts.target.content, [evidence, region('evidence-target').good], () =>
     renderEvidenceEndpoint(parts.target.content, input.target, 'target'));
   const basis = region('evidence-basis');
-  byId('evidence-basis-message').textContent = basis.good && basis.phase === 'idle' && !basis.failure && basis.stale
-    ? agreement.entry?.pin === null
-      ? 'Basis not read again: the status entry has no pin.'
-      : 'Basis not read again: no single status entry for this edge.'
-    : basis.failure ? 'Basis unavailable'
-    : status && !agreement.entry ? 'Basis unavailable: no single status entry for this edge.'
-      : agreement.entry?.pin === null ? 'No pin. There is no retained basis to compare.'
-        : !status && basis.phase === 'idle' ? 'Basis unavailable: no single status entry for this edge.' : '';
+  byId('evidence-basis-message').textContent = basisMessage(basis, status, agreement.entry);
   if (basis.good !== shownBasis) {
     basisChoice = basis.good ? basisSelection(basis.good.result, shownBasis?.result,
       basisChoice?.chosenCommits) : null;

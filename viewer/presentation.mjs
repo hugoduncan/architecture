@@ -221,6 +221,25 @@ export function evidenceAgreement(edge, statusResult, sourceResult, targetResult
     note: 'This does not prove identical text or approval.'};
 }
 
+// Only current status supplies the message decision. Retained status is for facts,
+// not for deciding whether the latest basis request was skipped.
+export function basisMessage(basis, currentStatus, currentEntry) {
+  if (basis.good && basis.phase === 'idle' && !basis.failure && basis.stale) {
+    return currentEntry?.pin === null
+      ? 'Basis not read again: the status entry has no pin.'
+      : 'Basis not read again: no single status entry for this edge.';
+  }
+  if (basis.failure) return 'Basis unavailable';
+  if (currentStatus && !currentEntry) {
+    return 'Basis unavailable: no single status entry for this edge.';
+  }
+  if (currentEntry?.pin === null) return 'No pin. There is no retained basis to compare.';
+  if (!currentStatus && basis.phase === 'idle') {
+    return 'Basis unavailable: no single status entry for this edge.';
+  }
+  return '';
+}
+
 // A choice identifies an exact occurrence by its complete commit list, not its
 // position. Call only for a successful basis read; failures retain the old view.
 export function basisSelection(result, previousResult = null, chosenCommits = null) {
