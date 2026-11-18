@@ -116,8 +116,7 @@ function showTopLevel() {
       byId('top-level').textContent = 'Top-level requirements unavailable: no graph result.';
       return;
     }
-    renderTopLevelCards(byId('top-level'), topLevelCards(graph.result, listed,
-      region('freshness')), id => {
+    renderTopLevelCards(byId('top-level'), topLevelCards(graph.result, listed), id => {
       select(id, 'top-level');
       byId('neighborhood').focus();
     });
@@ -270,7 +269,7 @@ function show() {
         detail(node.result, node.observation.loadedAt), select,
         {includeObservation: false, inspect});
     } else {
-      for (const id of ['detail', 'relationships', 'neighborhood']) byId(id).replaceChildren();
+      for (const id of ['detail', 'relationships']) byId(id).replaceChildren();
     }
   }
   showLinks();

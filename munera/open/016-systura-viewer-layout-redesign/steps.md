@@ -736,7 +736,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
 
 ## Code-shaper review 6 follow-up — 2026-11-18
 
-- [ ] Give `topLevelCards` one freshness source, as review follow-up 25 did for
+- [x] Give `topLevelCards` one freshness source, as review follow-up 25 did for
   `modelMap`. `topLevelCards(graph, listed, freshnessRegion)` in
   `viewer/presentation.mjs` still takes a separate freshness region for scope
   attention, although `listed.freshness` now carries the region that the list
@@ -749,7 +749,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
   once through `listItems`. Keep the full-model scope counts and the
   unavailable-attention assertions. Run the Node tests and the renderer check.
 
-- [ ] Remove the second writer of `#neighborhood` in `show()`
+- [x] Remove the second writer of `#neighborhood` in `show()`
   (`viewer/app.mjs`). When the detail node becomes unavailable, `show()` clears
   `['detail', 'relationships', 'neighborhood']`, but `showNeighborhood` owns
   that region: its `update` key includes the node, and it already calls

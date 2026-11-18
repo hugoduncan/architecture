@@ -1680,3 +1680,15 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
 ## 2026-11-18 — code-shaper review 6
 
 - Added 2 steps to be addressed. The design-status step is still open.
+
+## 2026-11-18 — review follow-up 26: code-shaper review 6
+
+- Addressed 2 review steps.
+- `topLevelCards(graph, listed)` takes scope attention from `listed.freshness`;
+  `showTopLevel` and the tests pass the region once through `listItems`.
+- `show()` clears only `detail` and `relationships` when the node is
+  unavailable; `showNeighborhood` is the only writer of `#neighborhood`.
+- Checks: 116 Node tests; renderer, neighborhood, and empty-model browser tests
+  pass. Full viewer suite not repeated. Doc counts unchanged.
+- Design-status step still blocked: it requires a `design.md` edit; this pass
+  has `design.md` as read-only context.

@@ -566,8 +566,9 @@ function topLevelScopes(graph, freshnessRegion) {
 
 // Filter root cards only after full-model scope calculation. A hidden parent
 // must not promote a visible descendant to a root or reduce a scope count.
-export function topLevelCards(graph, listed, freshnessRegion) {
-  const scopes = topLevelScopes(graph, freshnessRegion);
+// Scope attention uses the freshness region of the list input.
+export function topLevelCards(graph, listed) {
+  const scopes = topLevelScopes(graph, listed.freshness);
   const visibleIds = new Set(listed.items.map(item => item.id));
   const groups = new Map();
   let visible = 0;

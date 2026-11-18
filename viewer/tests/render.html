@@ -338,7 +338,7 @@ try {
     {...node, id: 'OTHER', entity: 'second', type: 'requirements', lifecycle: 'active'}],
     edges: [{source: 'CHILD', target: 'ROOT', kind: 'refines', reviewable: false},
       {source: 'OTHER', target: 'CHILD', kind: 'addresses', reviewable: true, pin: null}]};
-  const cards = topLevelCards(rootsGraph, listInput(rootsGraph, 'ROOT'), null);
+  const cards = topLevelCards(rootsGraph, listInput(rootsGraph, 'ROOT'));
   renderTopLevelCards(target, cards, select);
   assert(target.textContent.includes('1 of 2 roots shown; 1 hidden'), 'root hidden counts');
   assert(target.textContent.includes('1 refining requirements; 1 incoming-link sources'),
@@ -357,7 +357,7 @@ try {
     [{nodes: [], edges: []}, '', 'Empty model.'],
     [{nodes: [rootsGraph.nodes[1]], edges: []}, '', 'No active requirement roots.'],
     [rootsGraph, 'absent', 'No top-level requirements match']]) {
-    renderTopLevelCards(target, topLevelCards(graph, listInput(graph, search), null), select);
+    renderTopLevelCards(target, topLevelCards(graph, listInput(graph, search)), select);
     assert(target.textContent.includes(message) && !target.querySelector('a'), 'distinct empty card state');
   }
 
