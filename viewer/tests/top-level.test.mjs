@@ -1,6 +1,10 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {topLevelScopes, topLevelCards, listItems} from '../presentation.mjs';
+import {topLevelScopes, topLevelCards, listItems, initialFilters} from '../presentation.mjs';
+
+// The app passes complete filters and an explicit freshness region.
+const list = (graph, search = '', filters = {}) =>
+  listItems(graph, search, {...initialFilters(), ...filters}, null);
 
 const node = (id, extra = {}) => ({id, title: id, type: 'requirements',
   entity: 'viewer', lifecycle: 'active', ...extra});
@@ -16,7 +20,7 @@ test('roots precede filters; scopes deduplicate diamonds, multiple parents, and 
   const scopes = topLevelScopes(graph, null);
   assert.deepEqual(scopes.map(item => [item.node.id, item.scope, item.descendantCount]),
     [['A', ['A', 'C', 'D', 'E'], 3], ['B', ['B', 'C', 'E'], 2]]);
-  const visible = new Set(listItems(graph, 'C').items.map(item => item.id));
+  const visible = new Set(list(graph, 'C').items.map(item => item.id));
   assert.deepEqual(scopes.filter(item => visible.has(item.node.id)), []);
   assert.deepEqual(topLevelScopes({nodes: [], edges: []}, null), []);
 });
@@ -54,7 +58,7 @@ test('cards use list membership while full scopes and entity ordering stay uncha
     node('OTHER', {entity: 'alpha'}), node('D', {type: 'decisions'})],
   edges: [refines('CHILD', 'Z'), link('D', 'CHILD'), link('A', 'OTHER')]};
   const cards = (search = '', filters = {}) =>
-    topLevelCards(graph, listItems(graph, search, filters), null);
+    topLevelCards(graph, list(graph, search, filters), null);
   const all = cards();
   assert.deepEqual(all.groups.map(group => [group.entity,
     group.cards.map(card => card.node.id)]), [['alpha', ['OTHER']], ['viewer', ['Z', 'A', 'B']]]);
@@ -68,15 +72,15 @@ test('cards use list membership while full scopes and entity ordering stay uncha
   assert.deepEqual(cards('', {type: []}).groups, []);
   assert.deepEqual(cards('', {attention: true}).groups[0].cards.map(card => card.node.id), ['A']);
   const reversed = {nodes: [...graph.nodes].reverse(), edges: [...graph.edges].reverse()};
-  assert.deepEqual(topLevelCards(reversed, listItems(reversed), null), all);
+  assert.deepEqual(topLevelCards(reversed, list(reversed), null), all);
 });
 
 test('card empty states distinguish no model, no roots, and filtered roots', () => {
   const empty = {nodes: [], edges: []};
   const cycle = {nodes: [node('A'), node('B')], edges: [refines('A', 'B'), refines('B', 'A')]};
   const roots = {nodes: [node('A')], edges: []};
-  assert.equal(topLevelCards(empty, listItems(empty), null).status, 'empty-model');
-  assert.equal(topLevelCards(cycle, listItems(cycle), null).status, 'no-roots');
-  const filtered = topLevelCards(roots, listItems(roots, '', {lifecycle: 'retired'}), null);
+  assert.equal(topLevelCards(empty, list(empty), null).status, 'empty-model');
+  assert.equal(topLevelCards(cycle, list(cycle), null).status, 'no-roots');
+  const filtered = topLevelCards(roots, list(roots, '', {lifecycle: 'retired'}), null);
   assert.deepEqual(filtered, {groups: [], total: 1, visible: 0, hidden: 1, status: 'no-match'});
 });

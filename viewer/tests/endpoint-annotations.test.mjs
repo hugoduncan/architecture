@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {detail, endpointAnnotation, neighborhoodMembership} from '../presentation.mjs';
+import {detail, endpointAnnotation, neighborhoodMembership, nodeTypes} from '../presentation.mjs';
 import {emptyRegion, prepareRegion, startRegion, finishRegion, failRegion, staleRegion} from '../regions.mjs';
 
 const result = {nodes: [
@@ -35,7 +35,7 @@ test('graph annotations keep graph titles and types separate from complete node-
   assert.deepEqual(input, before);
   assert.equal(neighborhoodMembership(input, graph, ['decisions']).outgoing.items.length, 3);
   assert.equal(neighborhoodMembership(input, graph, []).outgoing.items.length, 1);
-  assert.equal(neighborhoodMembership(input, graph).outgoing.items.length, 3);
+  assert.equal(neighborhoodMembership(input, graph, nodeTypes).outgoing.items.length, 3);
 });
 
 test('unavailable graph observations never supply retained titles or types, even with all types off', () => {

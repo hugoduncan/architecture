@@ -2,19 +2,24 @@
 <link rel="stylesheet" href="../viewer.css">
 <div id="list"></div><div id="detail"></div><pre id="result">NOT RUN</pre>
 <script type="module">
-import { modelMap, topLevelCards, neighborhoodLayout, findingsAttention, listItems, detail } from '../presentation.mjs';
+import { modelMap, topLevelCards, neighborhoodLayout, findingsAttention, listItems, detail, initialFilters, nodeTypes, graphViewState } from '../presentation.mjs';
 import { renderModelMap, renderTopLevelCards, preserveRenderInteraction, renderNeighborhoodLayout, renderFindingsAttention, renderRelationshipAttention, renderRelationshipTitles, renderList, renderDetail, renderDetailFreshness, renderRegionObservation, renderEvidenceAgreement } from '../render.mjs';
 const assert = (value, message) => { if (!value) throw Error(message); };
+// The app passes complete filters, an explicit freshness region, types, and graph state.
+const listInput = (graph, search = '', freshness = null) =>
+  listItems(graph, search, initialFilters(), freshness);
+const layoutInput = (input, graphRegion = null) =>
+  neighborhoodLayout(input, graphRegion, null, nodeTypes, graphViewState());
 try {
   const hostile = '<img src="https://example.invalid/attack" onerror="alert(1)">';
   const huge = '9'.repeat(100);
-  const node = {id: 'R1', title: hostile, revision: huge, lifecycle: 'retired',
+  const node = {id: 'R1', title: hostile, type: 'requirements', revision: huge, lifecycle: 'retired',
     pending: false, pending_states: []};
   const list = document.querySelector('#list');
   const target = document.querySelector('#detail');
   let selected;
   const select = id => { selected = id; };
-  renderList(list, listItems({nodes: [node]}), select);
+  renderList(list, listInput({nodes: [node], edges: []}), select);
   assert(list.textContent.includes(hostile), 'literal title');
   assert(list.textContent.includes('Showing 1 of 1'), 'counts');
   list.querySelector('button').click();
@@ -24,16 +29,16 @@ try {
   assert(metadata.querySelector('summary').textContent.includes('R1'), 'metadata control identifies proposition');
   const attentionGraph = {nodes: [node], edges: [
     {source: 'R1', target: 'R2', kind: 'depends-on', pin: null, reviewable: true}]};
-  renderList(list, listItems(attentionGraph), select);
+  renderList(list, listInput(attentionGraph), select);
   assert(list.querySelector('.proposition-line').textContent.includes('0 need attention; 1 unknown'),
     'missing freshness is unknown, not clear');
   const freshness = {phase: 'idle', stale: false, failure: null, good: {
     observation: {state: 'working'}, result: {dependencies: [
       {...attentionGraph.edges[0], status: 'unassessed', reason: 'No pin'}], addresses: []}}};
-  renderList(list, listItems(attentionGraph, '', {}, freshness), select);
+  renderList(list, listInput(attentionGraph, '', freshness), select);
   assert(list.querySelector('.proposition-line').textContent.includes('1 need attention; 0 unknown'),
     'known attention is attributed to freshness');
-  renderList(list, listItems(attentionGraph, '', {}, {...freshness, stale: true}), select);
+  renderList(list, listInput(attentionGraph, '', {...freshness, stale: true}), select);
   assert(list.querySelector('.proposition-line').textContent.includes('0 need attention; 1 unknown'),
     'retained stale freshness does not supply a current attention count');
 
@@ -141,7 +146,7 @@ try {
   assert(counts?.textContent.includes('Showing 1 of 1'), 'live result counts');
   const changes = new MutationObserver(() => {});
   changes.observe(list, {childList: true});
-  renderList(list, listItems({nodes: [node]}, 'absent'), select);
+  renderList(list, listInput({nodes: [node], edges: []}, 'absent'), select);
   assert(list.querySelector('[role="status"]') === counts, 'stable live region');
   assert(!changes.takeRecords().some(change => [...change.removedNodes].includes(counts)),
          'live region stays mounted during search');
@@ -149,7 +154,7 @@ try {
   assert(counts.textContent.includes('Showing 0 of 1. No matches.'), 'live no-match counts');
   assert(list.textContent.includes('No matches.'), 'no match');
   assert(!list.querySelector('button'), 'old controls removed');
-  renderList(list, listItems({nodes: []}), select);
+  renderList(list, listInput({nodes: [], edges: []}), select);
   assert(list.textContent.includes('Empty model.'), 'empty model');
   const statusEdge = {source: 'R1', target: 'R2', kind: 'depends-on',
     pin: '1', reviewable: true, direction: 'outgoing'};
@@ -203,7 +208,7 @@ try {
     source: 'R1', target: `N${index}`, endpoint: `N${index}`,
     kind: 'depends-on', pin: null, reviewable: true}));
   const interactiveInput = {node, incoming: [], outgoing: neighborhoodRows};
-  renderNeighborhoodLayout(target, neighborhoodLayout(interactiveInput), select, () => {});
+  renderNeighborhoodLayout(target, layoutInput(interactiveInput), select, () => {});
   assert(target.querySelectorAll('a[href="#neighborhood"]').length === 9, 'unknown reviewable rows stay individual');
   const statusLegend = target.querySelector('[aria-label="Graph status legend"]');
   assert(statusLegend.textContent.includes('no reviewed pin') &&
@@ -229,7 +234,7 @@ try {
   // Slot positions, not the CSS mechanism, show the 8/9 column boundary.
   const columnInput = {node, outgoing: neighborhoodRows, incoming: neighborhoodRows.slice(0, 8)
     .map(row => ({...row, source: row.endpoint, target: 'R1'}))};
-  renderNeighborhoodLayout(target, neighborhoodLayout(columnInput), select, () => {});
+  renderNeighborhoodLayout(target, layoutInput(columnInput), select, () => {});
   const sideColumns = [...target.querySelectorAll('.neighborhood-side')].map(side => {
     const boxes = [...side.querySelectorAll('article')].map(item => item.getBoundingClientRect());
     return {nodes: boxes.length, columns: new Set(boxes.map(box => Math.round(box.left))).size,
@@ -243,7 +248,7 @@ try {
     observation: {state: 'working'}, result: {nodes: neighborhoodRows.map(row => ({
       id: row.endpoint, type: 'requirements', title: `Endpoint title ${row.endpoint} ${'long'.repeat(40)}`}))}}};
   target.style.width = '288px';
-  renderNeighborhoodLayout(target, neighborhoodLayout(interactiveInput, titleGraph), select, () => {});
+  renderNeighborhoodLayout(target, layoutInput(interactiveInput, titleGraph), select, () => {});
   const graphArea = target.querySelector('.interactive-neighborhood');
   const compactLink = target.querySelector('a');
   const focusTitle = target.querySelector('.neighborhood-focus-title');
@@ -265,13 +270,13 @@ try {
   compactLink.blur();
   assert(getComputedStyle(focusTitle).display === 'none', 'title hides after focus leaves');
   target.style.removeProperty('width');
-  renderNeighborhoodLayout(target, neighborhoodLayout(interactiveInput), select, () => {});
+  renderNeighborhoodLayout(target, layoutInput(interactiveInput), select, () => {});
   assert(target.querySelector('a').dataset.graphControl === endpointIdentity,
     'endpoint identity survives presentation replacement');
   target.tabIndex = -1;
   target.querySelector('a').focus();
   preserveRenderInteraction(target, () => {
-    renderNeighborhoodLayout(target, neighborhoodLayout(interactiveInput), select, () => {});
+    renderNeighborhoodLayout(target, layoutInput(interactiveInput), select, () => {});
     const link = target.querySelector('a');
     link.textContent = 'Changed annotation';
     link.parentElement.parentElement.append(link.parentElement);
@@ -280,21 +285,21 @@ try {
     document.activeElement.textContent === 'Changed annotation',
     'graph focus follows identity across label and order changes');
   preserveRenderInteraction(target, () => {
-    renderNeighborhoodLayout(target, neighborhoodLayout({...interactiveInput,
+    renderNeighborhoodLayout(target, layoutInput({...interactiveInput,
       outgoing: neighborhoodRows.slice(1)}), select, () => {});
   });
   assert(document.activeElement === target, 'removed endpoint falls back to graph region');
   let expansion;
   const bundledInput = {...interactiveInput, outgoing: neighborhoodRows.map(row =>
     ({...row, kind: 'refines', reviewable: false}))};
-  renderNeighborhoodLayout(target, neighborhoodLayout(bundledInput), select,
+  renderNeighborhoodLayout(target, layoutInput(bundledInput), select,
     (direction, kind) => { expansion = {direction, kind}; });
   target.querySelector('button').click();
   assert(expansion.direction === 'outgoing' && expansion.kind === 'refines', 'bundle identity');
   target.querySelector('button').focus();
   const bundleIdentity = document.activeElement.dataset.graphControl;
   preserveRenderInteraction(target, () => renderNeighborhoodLayout(target,
-    neighborhoodLayout({...bundledInput, outgoing: bundledInput.outgoing.slice(1)}), select, () => {}));
+    layoutInput({...bundledInput, outgoing: bundledInput.outgoing.slice(1)}), select, () => {}));
   assert(document.activeElement.dataset.graphControl === bundleIdentity &&
     document.activeElement.textContent.includes('+8'), 'bundle focus survives count changes');
   assert(target.textContent.includes('not-reviewable') && target.textContent.includes('unknown types: 8'),
@@ -306,7 +311,7 @@ try {
     {...node, id: 'OTHER', entity: 'second', type: 'requirements', lifecycle: 'active'}],
     edges: [{source: 'CHILD', target: 'ROOT', kind: 'refines', reviewable: false},
       {source: 'OTHER', target: 'CHILD', kind: 'addresses', reviewable: true, pin: null}]};
-  const cards = topLevelCards(rootsGraph, listItems(rootsGraph, 'ROOT'), null);
+  const cards = topLevelCards(rootsGraph, listInput(rootsGraph, 'ROOT'), null);
   renderTopLevelCards(target, cards, select);
   assert(target.textContent.includes('1 of 2 roots shown; 1 hidden'), 'root hidden counts');
   assert(target.textContent.includes('1 refining requirements; 1 incoming-link sources'),
@@ -325,11 +330,11 @@ try {
     [{nodes: [], edges: []}, '', 'Empty model.'],
     [{nodes: [rootsGraph.nodes[1]], edges: []}, '', 'No active requirement roots.'],
     [rootsGraph, 'absent', 'No top-level requirements match']]) {
-    renderTopLevelCards(target, topLevelCards(graph, listItems(graph, search), null), select);
+    renderTopLevelCards(target, topLevelCards(graph, listInput(graph, search), null), select);
     assert(target.textContent.includes(message) && !target.querySelector('a'), 'distinct empty card state');
   }
 
-  const mapInput = modelMap(rootsGraph, listItems(rootsGraph, ''), 'OTHER', null);
+  const mapInput = modelMap(rootsGraph, listInput(rootsGraph, ''), 'OTHER', null);
   renderModelMap(target, mapInput, select);
   assert(target.querySelectorAll('.model-map-node').length === 3, 'all visible map nodes');
   const mapEdges = [...target.querySelectorAll('.model-map-edges path')];
@@ -352,7 +357,7 @@ try {
   const position = [mapControl.style.left, mapControl.style.top];
   mapControl.click();
   assert(selected === 'OTHER', 'map native link selects exact identity');
-  renderModelMap(target, modelMap(rootsGraph, listItems(rootsGraph, 'OTHER'), 'OTHER', null), select);
+  renderModelMap(target, modelMap(rootsGraph, listInput(rootsGraph, 'OTHER'), 'OTHER', null), select);
   const filteredControl = target.querySelector('a');
   assert(filteredControl.style.left === position[0] && filteredControl.style.top === position[1],
     'filter does not move map nodes');
@@ -365,7 +370,7 @@ try {
   const mapFreshness = {phase: 'idle', good: {observation: {state: 'working'}, result: {
     dependencies: edgeGraph.edges.slice(2).map(edge => ({...edge, status: 'unassessed'})),
     addresses: [{...edgeGraph.edges[1], status: 'unassessed'}]}}};
-  renderModelMap(target, modelMap(edgeGraph, listItems(edgeGraph), 'OTHER', mapFreshness), select);
+  renderModelMap(target, modelMap(edgeGraph, listInput(edgeGraph), 'OTHER', mapFreshness), select);
   const paths = [...target.querySelectorAll('.model-map-edges path')];
   assert(paths.length === 4 && new Set(paths.map(path => path.getAttribute('d'))).size === 4,
     'self-loops and parallel kinds retain distinct visible paths');
@@ -376,15 +381,15 @@ try {
   for (const [graph, search, message] of [
     [{nodes: [], edges: []}, '', 'Empty model.'],
     [rootsGraph, 'absent', 'No propositions match the list filters.']]) {
-    renderModelMap(target, modelMap(graph, listItems(graph, search), null, null), select);
+    renderModelMap(target, modelMap(graph, listInput(graph, search), null, null), select);
     assert(target.textContent.includes(message) && !target.querySelector('a'), 'distinct empty map state');
   }
 
   const longMapGraph = {nodes: ['A'.repeat(121), 'B', 'C', 'D', 'E'].map(id =>
-    ({id, title: `Full title ${id}`, entity: 'long-ids', type: 'requirement', lifecycle: 'active'})), edges: []};
+    ({id, title: `Full title ${id}`, entity: 'long-ids', type: 'requirements', lifecycle: 'active'})), edges: []};
   for (const width of [1440, 288]) {
     target.style.width = `${width}px`;
-    renderModelMap(target, modelMap(longMapGraph, listItems(longMapGraph), null, null), select);
+    renderModelMap(target, modelMap(longMapGraph, listInput(longMapGraph), null, null), select);
     const controls = [...target.querySelectorAll('.model-map-node')];
     const positions = controls.map(control => control.style.cssText);
     const first = controls[0];
@@ -418,7 +423,7 @@ try {
   window.prepareLongMap = () => {
     list.replaceChildren();
     target.style.width = '100%';
-    renderModelMap(target, modelMap(longMapGraph, listItems(longMapGraph), null, null),
+    renderModelMap(target, modelMap(longMapGraph, listInput(longMapGraph), null, null),
       id => { window.mapSelection = id; });
     target.tabIndex = -1;
     target.focus();

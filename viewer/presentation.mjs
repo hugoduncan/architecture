@@ -2,17 +2,22 @@ import {sameEdge, statusEntries, exactStatusEntry} from './basis.mjs';
 
 // Pure representation inputs. Only validated viewer transport values enter here.
 const facetNames = ['entity', 'type', 'lifecycle'];
+export const nodeTypes = ['requirements', 'decisions', 'qualities'];
 
-export function listItems(graph, search = '', filters = {}, freshnessRegion = null) {
+// The cleared list filters: every type selected, no facet value, no attention filter.
+export function initialFilters() {
+  return {entity: '', type: [...nodeTypes], lifecycle: '', attention: false};
+}
+
+export function listItems(graph, search, filters, freshnessRegion) {
   const query = search.trim().toLowerCase();
-  // Array type selections include the empty selection (hide all). Scalar values
-  // remain supported for callers that request one exact type.
-  const attention = outgoingAttention({...graph, edges: graph.edges ?? []}, freshnessRegion);
+  // The type selection is an array; the empty selection hides all types.
+  const attention = outgoingAttention(graph, freshnessRegion);
   const matches = {
     search: node => node.id.toLowerCase().includes(query)
       || node.title.toLowerCase().includes(query),
     ...Object.fromEntries(facetNames.map(name => [name,
-      node => name === 'type' && Array.isArray(filters.type)
+      node => name === 'type'
         ? filters.type.includes(node.type)
         : !filters[name] || node[name] === filters[name]])),
     attention: node => !filters.attention || attention[node.id].retainSource,
@@ -364,11 +369,11 @@ export function endpointAnnotation(id, region) {
 
 // Keep complete node-owned rows separate from the filtered graph inputs. Count
 // relationship rows, not endpoint IDs: parallel edges must remain visible.
-export function neighborhoodMembership(input, graphRegion, types = null) {
+export function neighborhoodMembership(input, graphRegion, types) {
   const side = direction => {
     const complete = input[direction].map(edge => {
       const annotation = endpointAnnotation(edge.endpoint, graphRegion);
-      return {edge, annotation, hidden: annotation.type !== null && types !== null
+      return {edge, annotation, hidden: annotation.type !== null
         && !types.includes(annotation.type)};
     });
     return {complete, items: complete.filter(row => !row.hidden),
@@ -421,7 +426,7 @@ export function graphBundleExpanded(state, direction, kind) {
 // Compose node-owned membership with independent freshness annotations. Bundles
 // retain their rows and status counts; they never stand for a majority verdict.
 export function neighborhoodLayout(input, graphRegion, freshnessRegion,
-  types = null, state = graphViewState()) {
+  types, state) {
   const membership = neighborhoodMembership(input, graphRegion, types);
   const side = direction => {
     const member = membership[direction];

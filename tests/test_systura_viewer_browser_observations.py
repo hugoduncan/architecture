@@ -29,7 +29,7 @@ class BrowserObservationTests(RepoFixture):
 <script type="module">
 import {readGraph, readStatus, readNode, readValidate, readAllStatus, readHistory, readResolve} from '/reads.mjs';
 import {renderEvidenceFacts, renderEvidenceEndpoint, renderEvidenceAgreement, renderDetailFreshness, renderFreshnessFindings, renderStructuralFindings, renderRegionObservation, renderList, renderDetail, renderMembership} from '/render.mjs';
-import {evidenceDetails, evidenceAgreement, observation, freshnessFindings, structuralFindings, listItems, detail} from '/presentation.mjs';
+import {evidenceDetails, evidenceAgreement, observation, freshnessFindings, structuralFindings, listItems, detail, initialFilters} from '/presentation.mjs';
 import {emptyRegion, prepareRegion, startRegion, finishRegion, failRegion,
   regionDisplay, skipRegion} from '/regions.mjs';
 const assert = (value, message) => { if (!value) throw Error(message); };
@@ -179,7 +179,7 @@ try {
   region = skipRegion(region, region.generation);
   show(region);
   assert(!frame() && text() === '', 'skipped read clears earlier display');
-  const listed = listItems(result);
+  const listed = listItems(result, '', initialFilters(), null);
   renderList(part, listed, () => {});
   const rows = [...part.querySelectorAll('[data-role="proposition"]')];
   assert(rows.length === result.nodes.length, 'one representation per proposition');
@@ -220,12 +220,12 @@ try {
     'detail entities do not claim read frames');
   edge.querySelector('button').click();
   assert(JSON.stringify(opened) === '["R1"]', 'outgoing navigation');
-  renderMembership(links, result, listItems(result, 'R2'));
+  renderMembership(links, result, listItems(result, 'R2', initialFilters(), null));
   assert(edge.textContent.includes('Hidden by current filters'), 'hidden endpoint label');
   renderMembership(links, {nodes: []}, {items: []});
   assert(edge.textContent.includes('Not in loaded graph')
     && !edge.textContent.includes('Hidden by current filters'), 'absent endpoint label');
-  renderMembership(links, result, listItems(result));
+  renderMembership(links, result, listItems(result, '', initialFilters(), null));
   assert(!edge.querySelector('[data-list-endpoint]').textContent, 'visible endpoint has no label');
   const meaning = edge.textContent;
   const definition = proposition.textContent;

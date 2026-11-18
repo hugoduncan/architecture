@@ -1,6 +1,6 @@
 import {exactStatusEntry} from './basis.mjs';
 import {ReadDriver} from './driver.mjs';
-import {basisMessage, evidenceAgreement, evidenceDetails, basisSelection, listItems, modelSummary, detail, retainedHistory, historicalText, structuralFindings, freshnessFindings, findingsAttention, graphViewState, graphViewTransition, neighborhoodLayout, topLevelCards, modelMap} from './presentation.mjs';
+import {basisMessage, evidenceAgreement, evidenceDetails, basisSelection, listItems, modelSummary, detail, retainedHistory, historicalText, structuralFindings, freshnessFindings, findingsAttention, graphViewState, graphViewTransition, neighborhoodLayout, topLevelCards, modelMap, initialFilters} from './presentation.mjs';
 import {emptyRegion, regionDisplay} from './regions.mjs';
 import {preserveRenderInteraction, renderModelMap, renderTopLevelCards, renderNeighborhoodLayout, renderFindingsAttention, renderEvidenceComparison, renderEvidenceAgreement, renderEvidenceFacts, renderEvidenceEndpoint, renderBasis, renderHistory, renderHistoricalText, renderDetailFreshness, renderFreshnessFindings, renderStructuralFindings, renderMembership, renderRelationshipTitles, renderRelationshipAttention, renderSummary, renderFilters, renderList, renderRegionObservation, renderDetail} from './render.mjs';
 
@@ -14,8 +14,7 @@ let shownBasis = null;
 let basisChoice = null;
 const comparison = renderEvidenceComparison(byId('evidence-comparison'));
 const history = [];
-const allTypes = ['requirements', 'decisions', 'qualities'];
-const filters = {entity: '', type: [...allTypes], lifecycle: '', attention: false};
+const filters = initialFilters();
 const categories = {structural: '', freshness: ''};
 let shownGraph = null;
 let shownListFreshness = null;
@@ -312,7 +311,7 @@ byId('filter-attention').addEventListener('change', event => {
   showList();
 });
 byId('clear-filters').addEventListener('click', () => {
-  Object.assign(filters, {entity: '', type: [...allTypes], lifecycle: '', attention: false});
+  Object.assign(filters, initialFilters());
   byId('search').value = '';
   showList();
 });
