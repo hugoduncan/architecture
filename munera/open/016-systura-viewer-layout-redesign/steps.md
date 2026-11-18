@@ -402,3 +402,18 @@ Record results and limits in `implementation.md`, with evidence or commit refere
   `unknownTypes` for bundle content, and the endpoint nodes after expansion for
   constituent rows (including the self-loop row). Run the Node tests and the
   renderer check.
+
+## Test review follow-up 11 — 2026-11-18
+
+- [ ] Replace the tautological graph reachability check in the `fits` helper of
+  `tests/test_systura_viewer_browser_layout.py` (about lines 66–72). For each
+  control inside `.interactive-neighborhood` or `.model-map`, it asserts
+  `graph.scrollWidth >= graph.clientWidth`, which is always true, and then
+  skips the clipping check. Thus "graph controls reachable by local scrolling"
+  passes if the graph region clips its controls (for example, `overflow:
+  hidden`), and no 320 px check shows that a map or neighborhood control
+  outside the pane can be reached. Assert the observable result instead: scroll
+  each graph control into view within its graph region (for example,
+  `scrollIntoView({block: 'nearest', inline: 'nearest'})`), then require that
+  its box is inside the graph region box and the 320 px viewport. Keep the
+  pane-bounds assertion and the other `fits` checks. Run the layout check.
