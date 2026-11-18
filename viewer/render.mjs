@@ -884,7 +884,8 @@ export function renderModelMap(container, input, select) {
       const {node, attention} = item;
       const name = `${node.id}: ${node.title}`;
       const mark = `${attention.attention} outgoing links need attention; ${attention.unknown} unknown`;
-      const control = element(document, 'a', node.id);
+      const control = element(document, 'a');
+      control.append(element(document, 'strong', node.id));
       control.className = 'model-map-node';
       control.href = '#neighborhood';
       control.dataset.graphControl = JSON.stringify(['model-map', node.id]);

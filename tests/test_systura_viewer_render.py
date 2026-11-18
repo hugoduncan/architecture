@@ -25,13 +25,11 @@ class RendererTests(unittest.TestCase):
             try:
                 with tempfile.TemporaryDirectory() as profile:
                     result = subprocess.run([
-                        browser, '--headless', '--no-first-run',
-                        '--disable-background-networking', f'--user-data-dir={profile}',
-                        '--dump-dom', '--timeout=10000',
+                        'node', str(root / 'tests' / 'render-browser.mjs'),
+                        browser, profile,
                         f'http://127.0.0.1:{server.server_port}/tests/render.html',
                     ], capture_output=True, text=True, timeout=30)
-                self.assertEqual(0, result.returncode, result.stderr)
-                self.assertIn('<pre id="result">PASS: renderer</pre>', result.stdout)
+                self.assertEqual(0, result.returncode, result.stdout + result.stderr)
             finally:
                 server.shutdown()
                 thread.join()

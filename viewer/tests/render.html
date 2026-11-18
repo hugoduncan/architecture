@@ -373,6 +373,50 @@ try {
     assert(target.textContent.includes(message) && !target.querySelector('a'), 'distinct empty map state');
   }
 
+  const longMapGraph = {nodes: ['A'.repeat(121), 'B', 'C', 'D', 'E'].map(id =>
+    ({id, title: `Full title ${id}`, entity: 'long-ids', type: 'requirement', lifecycle: 'active'})), edges: []};
+  for (const width of [1440, 288]) {
+    target.style.width = `${width}px`;
+    renderModelMap(target, modelMap(longMapGraph, listItems(longMapGraph), null, null), select);
+    const controls = [...target.querySelectorAll('.model-map-node')];
+    const positions = controls.map(control => control.style.cssText);
+    const first = controls[0];
+    const nextRow = controls[4];
+    assert(first.getBoundingClientRect().bottom <= nextRow.getBoundingClientRect().top,
+      `long ID does not overlap next row at ${width}px`);
+    assert(first.getAttribute('aria-label').includes(longMapGraph.nodes[0].id), 'full accessible ID');
+    for (const control of controls) {
+      control.focus();
+      control.scrollIntoView({block: 'center', inline: 'center'});
+      assert(document.activeElement === control, 'each adjacent map link accepts focus');
+      assert(first.getBoundingClientRect().bottom <= nextRow.getBoundingClientRect().top,
+        'focus details do not obscure adjacent navigation');
+      const bounds = control.getBoundingClientRect();
+      const hit = document.elementFromPoint(bounds.left + 10, bounds.top + 10);
+      assert(control.contains(hit), 'adjacent map link is reachable by pointer');
+      hit.click();
+      assert(selected === longMapGraph.nodes[controls.indexOf(control)].id, 'pointer selects exact ID');
+    }
+    first.focus();
+    const fullValue = first.querySelector('span');
+    assert(fullValue.textContent.includes(longMapGraph.nodes[0].id) &&
+      getComputedStyle(fullValue).display !== 'none', 'focus exposes complete value');
+    first.scrollTop = first.scrollHeight;
+    assert(first.scrollTop > 0 && fullValue.getBoundingClientRect().bottom <= first.getBoundingClientRect().bottom,
+      'complete value scrolls within the bounded link');
+    assert(controls.every((control, index) => control.style.cssText === positions[index]),
+      'inspection retains fixed coordinates');
+  }
+  target.style.width = '';
+  window.prepareLongMap = () => {
+    list.replaceChildren();
+    target.style.width = '100%';
+    renderModelMap(target, modelMap(longMapGraph, listItems(longMapGraph), null, null),
+      id => { window.mapSelection = id; });
+    target.tabIndex = -1;
+    target.focus();
+  };
+
   renderEvidenceAgreement(target, {result: 'Evidence disagrees', note: 'Not approval',
     rows: [{value: 'Pin', outcome: 'disagree', read: 'source', statusValue: '1', nodeValue: '2'}]}, {});
   assert(target.dataset.priority === 'high', 'agreement priority');

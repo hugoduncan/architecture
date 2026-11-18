@@ -1174,3 +1174,14 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
 ## 2026-11-18 — implementation review
 
 - Added 2 steps to be addressed.
+
+## 2026-11-18 — review follow-up: map labels
+
+- Addressed 1 review step. Map links now have bounded 80 px boxes, ellipsis
+  labels, and scrollable full text on focus/hover. Accessible identities and fixed
+  coordinates remain unchanged; expanded text cannot cover adjacent navigation.
+- Extended the existing renderer check with five adjacent roots and a 121-character
+  ID. Geometry, complete-value scrolling, real pointer clicks, and Tab/Enter pass
+  at desktop and narrow widths. All 113 Node tests and six Chromium renderer,
+  layout, and keyboard tests pass. Full Python regression and manual checks were
+  not repeated. No new component or architectural choice. Design is unchanged.

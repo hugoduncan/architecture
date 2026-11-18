@@ -103,7 +103,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
 
 ## Implementation-review follow-up — 2026-11-18
 
-- [ ] Prevent long model-map IDs from overlapping adjacent nodes. In
+- [x] Prevent long model-map IDs from overlapping adjacent nodes. In
   `viewer/viewer.css`, `.model-map-node` has a minimum height but no height bound,
   while `modelMapLayout` in `viewer/presentation.mjs` spaces rows by 100 px.
   A real-Chromium check with five requirement roots in one entity, IDs
