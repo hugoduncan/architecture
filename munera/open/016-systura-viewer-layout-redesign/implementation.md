@@ -447,3 +447,23 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
   standards were read; no Clojure changed. Design and plan reflect the partial
   shell. Task notes suffice; no new component or completed feature shift requires
   a Systura record or working-state update.
+
+
+## 2026-11-17 — slice 2k: compact links and graph titles
+
+- Relationship navigation is compact; exact direction, pin, and meaning stay in
+  closed disclosures. Graph titles and their full observation/state are separate
+  annotations. Every show pass updates titles, including stale/failure changes
+  and recovery with the same successful result. No new reads or dependencies.
+- This is a partial compact-links slice: freshness marks and attention-first
+  grouping remain unchecked. Existing evidence buttons remain outside disclosures.
+  No new component or project choice; design and plan retain the remaining work.
+- Verification: 96 Node tests, the real-Chromium renderer test, three keyboard
+  flows, and the narrow layout test passed. The first command named two nonexistent
+  test modules; corrected the names. Layout then exposed flex-item overflow with
+  long endpoints; added minimum-width and wrapping rules and reran it successfully.
+  Tests use real collaborators, not mocks. Full regression and final desktop
+  measurements remain scheduled. Clojure standards were read; no Clojure changed.
+- Next slice must add freshness annotation/grouping without moving source-status
+  facts into node-owned fields. Task notes suffice for this partial UI change;
+  no completed feature or structure shift requires a working-state update.

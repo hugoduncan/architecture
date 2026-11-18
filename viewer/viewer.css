@@ -81,3 +81,15 @@ h2, h3, p, li, summary { overflow-wrap: anywhere; }
   .graph-slot, #definition-slot { min-width: 0; min-height: 0; overflow: auto; }
   .explorer h2 { margin-block-start: .25rem; }
 }
+
+/* Node-read facts stay exact; graph-owned titles have separate provenance. */
+.relationship-line { display: flex; align-items: center; gap: .5rem; }
+[data-role="relationship"] > details { font-size: .8rem; }
+@media (min-width: 80rem) {
+  #relationships article { display: flex; align-items: baseline; gap: .5rem; width: max-content; min-width: 100%; }
+  .relationship-line, #relationships summary { white-space: nowrap; }
+}
+@media (max-width: 79.99rem) {
+  .relationship-line { flex-wrap: wrap; }
+}
+.relationship-line > * { min-width: 0; overflow-wrap: anywhere; }

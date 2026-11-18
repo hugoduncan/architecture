@@ -1,4 +1,4 @@
-import {representation, priority, regionIntents, nestedIntents, listMembership, neighborhood, detailFreshness} from './presentation.mjs';
+import {representation, priority, regionIntents, nestedIntents, listMembership, neighborhood, detailFreshness, endpointAnnotation} from './presentation.mjs';
 
 // DOM boundary: authored values enter textContent only, never markup or URLs.
 function element(document, tag, text) {
@@ -170,14 +170,25 @@ function renderRelationships(container, input, select, inspect) {
     for (const edge of input[direction]) {
       const row = element(document, 'article');
       semanticEntity(row, 'relationship', regionIntents.detail, edge);
-      row.append(fields(document, { source: edge.source, target: edge.target,
-        direction: edge.direction, kind: edge.kind, pin: edge.pinLabel,
-        meaning: edge.meaning }),
-      button(document, `Open ${edge.endpoint}`, edge.endpoint, select));
-      inspectControl(row, edge, 'detail', inspect);
+      const line = element(document, 'div');
+      line.className = 'relationship-line';
+      line.append(element(document, 'span', `${direction} · ${edge.kind}`),
+        button(document, `Open ${edge.endpoint}`, edge.endpoint, select));
+      const title = element(document, 'span');
+      title.dataset.graphEndpoint = edge.endpoint;
+      line.append(title);
+      inspectControl(line, edge, 'detail', inspect);
+      const disclosure = element(document, 'details');
+      disclosure.append(element(document, 'summary', `Link facts: ${edge.endpoint}`),
+        fields(document, {source: edge.source, target: edge.target,
+          direction: edge.direction, kind: edge.kind, pin: edge.pinLabel,
+          meaning: edge.meaning}));
       const membership = element(document, 'p');
       membership.dataset.listEndpoint = edge.endpoint;
-      row.append(membership);
+      const provenance = element(document, 'p');
+      provenance.dataset.graphTitleProvenance = edge.endpoint;
+      disclosure.append(membership, provenance);
+      row.append(line, disclosure);
       section.append(row);
     }
     container.append(section);
@@ -238,6 +249,18 @@ export function renderRegionObservation(container, display) {
 export function renderMembership(container, graph, listed) {
   for (const label of container.querySelectorAll('[data-list-endpoint]')) {
     label.textContent = listMembership(graph, listed, label.dataset.listEndpoint);
+  }
+}
+
+// Graph titles are annotations, not fields of the node observation.
+export function renderRelationshipTitles(container, graphRegion) {
+  for (const label of container.querySelectorAll('[data-graph-endpoint]')) {
+    const annotation = endpointAnnotation(label.dataset.graphEndpoint, graphRegion);
+    label.textContent = annotation.title === null
+      ? `Title unavailable; ${annotation.cause}` : annotation.title;
+    const provenance = label.closest('article').querySelector('[data-graph-title-provenance]');
+    provenance.textContent = `Graph observation: ${JSON.stringify(annotation.observation)}; ` +
+      `state: ${JSON.stringify(annotation.state)}`;
   }
 }
 

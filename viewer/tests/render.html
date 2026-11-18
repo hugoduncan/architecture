@@ -2,7 +2,7 @@
 <div id="list"></div><div id="detail"></div><pre id="result">NOT RUN</pre>
 <script type="module">
 import { listItems, detail } from '../presentation.mjs';
-import { renderList, renderDetail, renderDetailFreshness, renderRegionObservation, renderEvidenceAgreement } from '../render.mjs';
+import { renderRelationshipTitles, renderList, renderDetail, renderDetailFreshness, renderRegionObservation, renderEvidenceAgreement } from '../render.mjs';
 const assert = (value, message) => { if (!value) throw Error(message); };
 try {
   const hostile = '<img src="https://example.invalid/attack" onerror="alert(1)">';
@@ -68,6 +68,23 @@ try {
   renderDetail(target, splitInput, select, {linksContainer: links, graphContainer: graph});
   assert(links.querySelectorAll('[data-role="relationship"]').length === 1 &&
     graph.querySelectorAll('svg').length === 1, 'replacement does not duplicate split content');
+
+  const graphRegion = {phase: 'idle', good: {observation: {state: 'working'},
+    result: {nodes: [{id: '--hostile', title: hostile}]}}};
+  renderRelationshipTitles(links, graphRegion);
+  const titleAnnotation = links.querySelector('[data-graph-endpoint]');
+  assert(titleAnnotation.textContent === hostile && !links.querySelector('img'),
+    'graph titles are literal annotations');
+  assert(links.querySelector('[data-graph-title-provenance]').textContent.includes('working'), 'title provenance remains available');
+  assert(!links.querySelector('details').open, 'exact link facts start collapsed');
+  assert(links.querySelector('details').textContent.includes('Not applicable'), 'pin meaning retained');
+  for (const state of [{stale: true}, {phase: 'loading'}, {failure: {code: 'failed'}}]) {
+    renderRelationshipTitles(links, {...graphRegion, ...state});
+    assert(titleAnnotation.textContent.includes('Title unavailable') &&
+      !titleAnnotation.textContent.includes(hostile), 'unavailable graph cannot lend a title');
+  }
+  renderRelationshipTitles(links, graphRegion);
+  assert(titleAnnotation.textContent === hostile, 'same-result recovery restores annotation');
 
   const counts = list.querySelector('[role="status"]');
   assert(counts?.textContent.includes('Showing 1 of 1'), 'live result counts');
