@@ -42,6 +42,11 @@ const entries = () => [...content().querySelectorAll('article')].map(row =>
 let outcome;
 try {
   await wait(() => ready('freshness'));
+  const drawer = document.querySelector('#findings-drawer');
+  const summary = () => document.querySelector('#findings-attention-summary').textContent;
+  assert(!drawer.open, 'attention summary starts in closed drawer');
+  assert(summary().includes('Freshness observation (current): 2 need attention; 0 unknown'),
+    'closed summary counts freshness attention, excluding pending with matching committed pin');
   const rows = entries();
   assert(rows.length === 4, 'four reviewable entries; Refines excluded');
   for (const [source, target, status] of [
@@ -59,6 +64,11 @@ try {
   await fetch('/unavailable', {method: 'POST'});
   document.querySelector('#refresh').click();
   await wait(() => document.querySelector('#freshness-observation [data-state="failed"]'));
+  assert(!drawer.open, 'refresh does not open drawer');
+  assert(summary().includes('current attention counts unavailable'),
+    'failed read cannot report retained counts as current');
+  assert(summary().includes('Retained stale counts: 2 need attention; 0 unknown'),
+    'same retained result is explicitly stale in closed summary');
   assert(ready('structural'), 'unavailable history does not fail validation');
   assert(content().textContent.includes('Freshness unavailable'), 'stream unavailable');
   assert(JSON.stringify(entries()) === JSON.stringify(rows), 'only retained entries');
@@ -73,6 +83,9 @@ try {
   // Retained findings remain usable without treating their old status as current.
   const inspect = () => [...content().querySelectorAll('[data-inspect-location]')]
     .find(control => JSON.parse(control.dataset.edgeKey).source === 'B');
+  drawer.open = true;
+  document.querySelector('#freshness-tab').click();
+  assert(!document.querySelector('#freshness-panel').hidden, 'freshness controls are reachable');
   assert(inspect(), 'failed stream retains Inspect for B');
   inspect().click();
   const current = () => document.querySelector('[data-role="current-pane"]');

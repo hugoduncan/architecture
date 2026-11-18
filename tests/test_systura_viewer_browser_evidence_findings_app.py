@@ -45,6 +45,9 @@ try {
     .find(button => button.textContent.startsWith(value + ':'));
   const basisReady = () => byId('evidence-comparison')
     .querySelector('[data-role="basis-pane"] [data-state="ready"]');
+  byId('findings-drawer').open = true;
+  byId('freshness-tab').click();
+  assert(!byId('freshness-panel').hidden, 'findings Inspect is in the visible tab');
   assert(inspect(), 'findings provide Inspect without a detail selection');
   inspect().click();
   await wait(basisReady);

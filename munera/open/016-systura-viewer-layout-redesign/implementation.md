@@ -595,3 +595,20 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
   No design deviation or new project choice. Clojure standards were read; no
   Clojure changed. Task notes suffice; no completed feature or structure shift
   requires a working-state update.
+
+
+## 2026-11-17 — slice 2s: regional wiring verification
+
+- Verified existing full-region attention wiring. The real-service findings flow
+  now checks current counts in the closed drawer and unavailable/current versus
+  retained-stale counts after a failed refresh. Findings evidence flows explicitly
+  reveal the drawer and Freshness tab before Inspect. Read-order and repository
+  preservation assertions remain unchanged.
+- Verification: 100 Node tests and five real-Chromium renderer, facets, findings,
+  evidence, and layout tests passed, without mocks. The first new count assertion
+  incorrectly treated pending with a matching committed pin as attention; corrected
+  it to two attention links after checking the fixture and classification table.
+  Full regression remains in slice 5. No Clojure files changed.
+- Next: slice 3 pure neighborhood ordering, bundles, and wrap thresholds. No product
+  changes, dependencies, components, or new project decisions in this pass. Design
+  scope is unchanged. Task notes suffice; no working-state feature shift occurred.

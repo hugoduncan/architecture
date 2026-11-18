@@ -41,12 +41,12 @@ Record results and limits in `implementation.md`, with evidence or commit refere
 - [x] Place findings in a native closed drawer with a visible attention summary; verify keyboard opening and evidence Close reopening the drawer.
 - [x] Add keyboard-operable Needs attention, Structural, and Freshness tabs with separate observations, category counts, and category-filter persistence.
 - [x] Add freshness-only findings summary inputs and visible summary; verify unavailable and retained counts, ambiguity, and recovery without new reads. Place this summary in the closed drawer in the drawer slice.
-- [ ] Wire status-all annotations and the closed-drawer attention summary to regional changes, including stale/failure changes that retain the same successful result object.
+- [x] Wire status-all annotations and the closed-drawer attention summary to regional changes, including stale/failure changes that retain the same successful result object.
 - [x] Repair compact-disclosure assertions in browser app, empty, history, and observation flows; retain separate failure/result metadata checks. Update hostile-content control checks to permit only the four read-only filter checkboxes. Seven focused browser flows pass.
 - [x] Repair the failure/recovery scenario assertions for compact disclosures, unchanged retained metadata, and collapsed failure visibility. All 19 failure/recovery tests pass, including timeout cases.
 - [x] Recheck freshness and read ordering without weakening behavior checks: 3 freshness/evidence flows and 21 ordering tests pass.
 - [x] Repeat the full viewer run to identify any remaining regressions from the earlier 73 failures; repair keyboard relationship selectors. All 144 viewer Python tests and 96 Node tests pass. Final post-layout verification remains in slice 5.
-- [ ] Update renderer, facets, findings, evidence, and layout assertions; retain behavior checks and run tests.
+- [x] Update renderer, facets, findings, evidence, and layout assertions; retain behavior checks and run tests. Five focused real-browser checks pass after drawer/tab integration; full regression remains in slice 5.
 
 ## 3. Interactive neighborhood
 
