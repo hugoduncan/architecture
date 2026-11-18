@@ -1,14 +1,15 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {attentionCounts, edgeAttention, freshnessFacts, orderByAttention, freshnessFindings, findingsAttention, listItems, initialFilters} from '../presentation.mjs';
+import {attentionCounts, edgeAttention, freshnessFacts, orderByAttention, freshnessFindings, findingsAttention, listItems, outgoingAttention, initialFilters} from '../presentation.mjs';
 
 const edge = {source: 'D1', target: 'R1', kind: 'addresses', pin: 2, reviewable: true};
 // Per-source summaries are observed through listItems, as the list renders them,
 // and source retention through the list attention filter.
-const listed = (edges, region, attention = false) => listItems(
-  {nodes: [{id: 'D1'}, {id: 'R1'}, {id: 'D2'}].map(node => ({...node, title: node.id,
-    entity: 'E', type: 'requirements', lifecycle: 'active'})), edges},
-  '', {...initialFilters(), attention}, region);
+const listed = (edges, region, attention = false) => {
+  const graph = {nodes: [{id: 'D1'}, {id: 'R1'}, {id: 'D2'}].map(node => ({...node, title: node.id,
+    entity: 'E', type: 'requirements', lifecycle: 'active'})), edges};
+  return listItems(graph, '', {...initialFilters(), attention}, outgoingAttention(graph, region));
+};
 const regionFor = entries => ({phase: 'idle', stale: false, failure: null,
   good: {observation: {state: 'working'}, result: {dependencies: [], addresses: entries, diagnostics: []}}});
 

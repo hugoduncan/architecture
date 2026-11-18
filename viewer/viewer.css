@@ -2,7 +2,8 @@
 body { margin: 0; padding: 1rem; }
 main { min-width: 0; }
 :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
-/* Narrow layout: one column. The min-width: 80rem rule sets the desktop columns. */
+/* Base rules state the narrow layout. The one min-width: 80rem block at the end
+   of this file states the desktop layout. */
 .explorer { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; }
 .explorer > section { min-width: 0; }
 pre { white-space: pre-wrap; overflow-wrap: anywhere; }
@@ -42,55 +43,17 @@ h2, h3, p, li, summary { overflow-wrap: anywhere; }
 #model-summary fieldset { min-width: 0; margin: 0; padding: .2rem .5rem; }
 #model-summary p, #filter-counts { margin-block: .25rem; }
 
-/* Keep the navigation row compact; exact metadata remains available on demand. */
+/* Keep the navigation row compact; exact metadata remains available on demand.
+   List and relationship rows share one line rule: they wrap in the narrow layout
+   and use one line in the desktop layout. */
+.proposition-line, .relationship-line { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
 #list ul { list-style: none; padding: 0; }
 #list li { margin: 0; }
-.proposition-line { display: flex; align-items: center; gap: .5rem; }
 .proposition-line button { text-align: start; }
 #list details { font-size: .8rem; }
-@media (min-width: 80rem) {
-  #list { overflow-x: auto; }
-  #list li { display: flex; align-items: baseline; gap: .5rem; width: max-content; min-width: 100%; }
-  .proposition-line, .proposition-line button, #list summary { white-space: nowrap; }
-}
-@media (max-width: 79.99rem) {
-  .proposition-line { flex-wrap: wrap; }
-}
-
-/* Desktop regions share the viewport; narrow layouts keep document scrolling. */
-@media (min-width: 80rem) {
-  main {
-    height: calc(100dvh - 2rem);
-    display: grid;
-    grid-template-rows: auto auto minmax(0, 1fr) auto;
-  }
-  .global-bar, .filter-bar { max-height: 25vh; overflow: auto; }
-  #findings-drawer { min-height: 0; max-height: 30vh; overflow: auto; }
-  .explorer {
-    grid-template-columns: minmax(15rem, 1fr) minmax(0, 2fr) minmax(15rem, 1fr);
-    gap: 1rem;
-    min-height: 0;
-  }
-  .explorer > section { min-height: 0; overflow: auto; }
-  .explorer > .center-pane {
-    display: grid;
-    grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
-    overflow: hidden;
-  }
-  .graph-slot, #definition-slot { min-width: 0; min-height: 0; overflow: auto; }
-  .explorer h2 { margin-block-start: .25rem; }
-}
 
 /* Node-read facts stay exact; graph-owned titles have separate provenance. */
-.relationship-line { display: flex; align-items: center; gap: .5rem; }
 [data-role="relationship"] > details { font-size: .8rem; }
-@media (min-width: 80rem) {
-  #relationships article { display: flex; align-items: baseline; gap: .5rem; width: max-content; min-width: 100%; }
-  .relationship-line, #relationships summary { white-space: nowrap; }
-}
-@media (max-width: 79.99rem) {
-  .relationship-line { flex-wrap: wrap; }
-}
 .relationship-line > * { min-width: 0; overflow-wrap: anywhere; }
 
 /* Fixed slots scroll locally rather than shrinking endpoint labels. The renderer
@@ -135,10 +98,41 @@ h2, h3, p, li, summary { overflow-wrap: anywhere; }
 
 /* Rails restore both panes without rebuilding graph or definition content. */
 .pane-rail { align-self: start; }
-@media (min-width: 80rem) {
-  .explorer.graph-wide { grid-template-columns: 3rem minmax(0, 1fr) 3rem; }
-  .pane-rail { writing-mode: vertical-rl; padding: .5rem; }
-}
 
 /* Root identities and titles are literal and can contain unbroken long tokens. */
 .top-level-cards a { overflow-wrap: anywhere; }
+
+/* Desktop layout: regions share the viewport, rows use one line, and narrow
+   layouts keep document scrolling. */
+@media (min-width: 80rem) {
+  main {
+    height: calc(100dvh - 2rem);
+    display: grid;
+    grid-template-rows: auto auto minmax(0, 1fr) auto;
+  }
+  .global-bar, .filter-bar { max-height: 25vh; overflow: auto; }
+  #findings-drawer { min-height: 0; max-height: 30vh; overflow: auto; }
+  .explorer {
+    grid-template-columns: minmax(15rem, 1fr) minmax(0, 2fr) minmax(15rem, 1fr);
+    gap: 1rem;
+    min-height: 0;
+  }
+  .explorer > section { min-height: 0; overflow: auto; }
+  .explorer > .center-pane {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+    overflow: hidden;
+  }
+  .graph-slot, #definition-slot { min-width: 0; min-height: 0; overflow: auto; }
+  .explorer h2 { margin-block-start: .25rem; }
+  .explorer.graph-wide { grid-template-columns: 3rem minmax(0, 1fr) 3rem; }
+  .pane-rail { writing-mode: vertical-rl; padding: .5rem; }
+
+  #list { overflow-x: auto; }
+  #list li, #relationships article {
+    display: flex; align-items: baseline; gap: .5rem; width: max-content; min-width: 100%;
+  }
+  .proposition-line, .relationship-line { flex-wrap: nowrap; }
+  .proposition-line, .proposition-line button, #list summary,
+  .relationship-line, #relationships summary { white-space: nowrap; }
+}

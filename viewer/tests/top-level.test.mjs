@@ -1,10 +1,10 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {topLevelCards, listItems, initialFilters} from '../presentation.mjs';
+import {topLevelCards, listItems, outgoingAttention, initialFilters} from '../presentation.mjs';
 
 // The app passes complete filters and an explicit freshness region.
 const list = (graph, search = '', filters = {}, freshness = null) =>
-  listItems(graph, search, {...initialFilters(), ...filters}, freshness);
+  listItems(graph, search, {...initialFilters(), ...filters}, outgoingAttention(graph, freshness));
 
 const node = (id, extra = {}) => ({id, title: id, type: 'requirements',
   entity: 'viewer', lifecycle: 'active', ...extra});

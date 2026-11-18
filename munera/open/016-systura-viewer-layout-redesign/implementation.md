@@ -1734,3 +1734,22 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
 ## 2026-11-18 — code-shaper review 9
 
 - Added 2 steps to be addressed. The design-status step is still open.
+
+## 2026-11-18 — review follow-up 29: code-shaper review 9
+
+- Addressed 2 review steps.
+- `outgoingAttention(graph, region)` in `viewer/presentation.mjs` is exported and
+  returns `{attention, freshness}`; it groups edges by source in one pass.
+  `listItems` takes it as its fourth argument and returns the same `attention`
+  and `freshness`. `currentOutgoing` in `viewer/app.mjs` keys it on the graph and
+  freshness reads, so search and filter changes reuse it. Tests pass it
+  explicitly; new Node check: one value reused across searches and filters.
+- `viewer/viewer.css`: base rules state the narrow layout (shared
+  `.proposition-line, .relationship-line` rule with `flex-wrap: wrap`); one
+  `min-width: 80rem` block at the end holds the desktop layout, rails, and
+  single-line rows. No `max-width: 79.99rem` blocks remain.
+- Checks: 117 Node tests; renderer, observations, keyboard, facets,
+  neighborhood, and layout (320/1440 px) browser tests pass. Full viewer suite
+  not repeated. Doc counts unchanged.
+- Design-status step still blocked: it requires a `design.md` edit; this pass
+  has `design.md` as read-only context.

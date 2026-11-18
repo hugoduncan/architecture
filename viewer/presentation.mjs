@@ -12,9 +12,10 @@ export function initialFilters() {
   return {entity: '', type: [...nodeTypes], lifecycle: '', attention: false};
 }
 
-export function listItems(graph, search, filters, freshnessRegion) {
+// `outgoing` is the filter-independent output of outgoingAttention for the same graph.
+export function listItems(graph, search, filters, outgoing) {
   const query = search.trim().toLowerCase();
-  const attention = outgoingAttention(graph, freshnessRegion);
+  const {attention, freshness} = outgoing;
   const matches = {
     search: node => node.id.toLowerCase().includes(query)
       || node.title.toLowerCase().includes(query),
@@ -37,7 +38,7 @@ export function listItems(graph, search, filters, freshnessRegion) {
   }));
   // The freshness region travels with the attention computed from it, so the map
   // annotates nodes and edges from one source.
-  return { items, attention, freshness: freshnessRegion, visible: items.length, total: graph.nodes.length, hidden, facets,
+  return { items, attention, freshness, visible: items.length, total: graph.nodes.length, hidden, facets,
     status: graph.nodes.length === 0 ? 'empty-model' : items.length === 0 ? 'no-match' : 'ready' };
 }
 
@@ -371,9 +372,14 @@ export function attentionCounts(summary, subject = '') {
   return `${summary.attention} ${noun}need attention; ${summary.unknown} unknown`;
 }
 
-function outgoingAttention(graph, region) {
-  return Object.fromEntries(graph.nodes.map(node => [node.id,
-    attentionSummary(graph.edges.filter(edge => edge.source === node.id), region)]));
+// Per-source attention for one graph and freshness read. It does not depend on
+// search or filters, so callers compute it once for each read. Edges are grouped
+// by source in one pass.
+export function outgoingAttention(graph, region) {
+  const bySource = new Map(graph.nodes.map(node => [node.id, []]));
+  for (const edge of graph.edges) bySource.get(edge.source)?.push(edge);
+  return {freshness: region, attention: Object.fromEntries(graph.nodes.map(node =>
+    [node.id, attentionSummary(bySource.get(node.id), region)]))};
 }
 
 // Displayed freshness facts: one shape for every annotation disclosure. Sort and

@@ -1,6 +1,6 @@
 import {exactStatusEntry} from './basis.mjs';
 import {ReadDriver} from './driver.mjs';
-import {basisMessage, evidenceAgreement, evidenceDetails, basisSelection, listItems, modelSummary, detail, retainedHistory, historicalText, structuralFindings, freshnessFindings, findingsAttention, regionAvailability, graphViewState, graphViewTransition, neighborhoodLayout, topLevelCards, modelMap, initialFilters} from './presentation.mjs';
+import {basisMessage, evidenceAgreement, evidenceDetails, basisSelection, listItems, outgoingAttention, modelSummary, detail, retainedHistory, historicalText, structuralFindings, freshnessFindings, findingsAttention, regionAvailability, graphViewState, graphViewTransition, neighborhoodLayout, topLevelCards, modelMap, initialFilters} from './presentation.mjs';
 import {emptyRegion, regionDisplay} from './regions.mjs';
 import {preserveRenderInteraction, renderModelMap, renderTopLevelCards, renderNeighborhoodLayout, renderFindingsAttention, renderEvidenceComparison, renderEvidenceAgreement, renderEvidenceFacts, renderEvidenceEndpoint, renderBasis, renderHistory, renderHistoricalText, renderDetailFreshness, renderFreshnessFindings, renderStructuralFindings, renderMembership, renderRelationshipTitles, renderRelationshipAttention, renderSummary, renderFilters, renderList, renderRegionObservation, renderDetail} from './render.mjs';
 
@@ -60,15 +60,27 @@ function showObservation(container, value) {
   update(container, [value], () => renderRegionObservation(container, regionDisplay(value)));
 }
 
+// Outgoing attention depends only on the graph and freshness reads, not on
+// search or filters; it is recomputed only when one of those reads changes.
+let shownOutgoing = {key: [], value: null};
+function currentOutgoing(graph) {
+  const key = [graph, region('freshness')];
+  if (key.some((value, index) => value !== shownOutgoing.key[index])) {
+    shownOutgoing = {key, value: outgoingAttention(graph.result, region('freshness'))};
+  }
+  return shownOutgoing.value;
+}
+
 // The list input and the values it depends on. Every list, membership, and
 // overview render reads the same input; it is recomputed only when a value changes.
 let shownList = {key: [], value: null};
 function currentList() {
   const graph = region('graph').good;
-  const key = [graph, byId('search').value, ...Object.values(filters), region('freshness')];
+  const outgoing = graph ? currentOutgoing(graph) : null;
+  const key = [graph, byId('search').value, ...Object.values(filters), outgoing];
   if (key.some((value, index) => value !== shownList.key[index])) {
     shownList = {key, value: graph
-      ? listItems(graph.result, byId('search').value, filters, region('freshness')) : null};
+      ? listItems(graph.result, byId('search').value, filters, outgoing) : null};
   }
   return shownList;
 }

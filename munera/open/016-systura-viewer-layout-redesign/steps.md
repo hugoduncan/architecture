@@ -819,7 +819,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
 
 ## Code-shaper review 9 follow-up — 2026-11-18
 
-- [ ] Compute outgoing attention once for each graph and freshness read, not
+- [x] Compute outgoing attention once for each graph and freshness read, not
   for each list change. `listItems` (`viewer/presentation.mjs`) calls
   `outgoingAttention(graph, freshnessRegion)` on every call, and
   `currentList` in `viewer/app.mjs` calls `listItems` on each search keystroke
@@ -833,7 +833,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
   source. Keep the counts before filtering and the attention filter. Run the
   Node tests and the renderer check.
 
-- [ ] State the desktop breakpoint and the single-line row rule once in
+- [x] State the desktop breakpoint and the single-line row rule once in
   `viewer/viewer.css`. This task added four `@media (min-width: 80rem)` blocks
   (lines 51, 61, 87, and 138) and two complementary `@media (max-width:
   79.99rem)` blocks (lines 56 and 91). The list row and the relationship row

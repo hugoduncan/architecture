@@ -2,13 +2,13 @@
 <link rel="stylesheet" href="../viewer.css">
 <div id="list"></div><div id="detail"></div><pre id="result">NOT RUN</pre>
 <script type="module">
-import { modelMap, topLevelCards, neighborhoodLayout, findingsAttention, listItems, detail, initialFilters, graphViewState } from '../presentation.mjs';
+import { modelMap, topLevelCards, neighborhoodLayout, findingsAttention, listItems, outgoingAttention, detail, initialFilters, graphViewState } from '../presentation.mjs';
 import { focusIndicator } from './focus-indicator.mjs';
 import { renderModelMap, renderTopLevelCards, preserveRenderInteraction, renderNeighborhoodLayout, renderFindingsAttention, renderRelationshipAttention, renderRelationshipTitles, renderList, renderDetail, renderDetailFreshness, renderRegionObservation, renderEvidenceAgreement } from '../render.mjs';
 const assert = (value, message) => { if (!value) throw Error(message); };
 // The app passes complete filters, an explicit freshness region, types, and graph state.
 const listInput = (graph, search = '', freshness = null) =>
-  listItems(graph, search, initialFilters(), freshness);
+  listItems(graph, search, initialFilters(), outgoingAttention(graph, freshness));
 const layoutInput = (input, graphRegion = null) =>
   neighborhoodLayout(input, graphRegion, null, initialFilters().type, graphViewState());
 try {

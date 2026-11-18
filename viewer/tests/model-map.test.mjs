@@ -1,10 +1,10 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {modelMap, listItems, initialFilters} from '../presentation.mjs';
+import {modelMap, listItems, outgoingAttention, initialFilters} from '../presentation.mjs';
 
 // The app passes complete filters; the map reads freshness from the list input.
 const list = (graph, search = '', filters = {}, freshness = null) =>
-  listItems(graph, search, {...initialFilters(), ...filters}, freshness);
+  listItems(graph, search, {...initialFilters(), ...filters}, outgoingAttention(graph, freshness));
 
 const node = (id, extra = {}) => ({id, title: id, entity: 'viewer',
   type: 'requirements', lifecycle: 'active', ...extra});
