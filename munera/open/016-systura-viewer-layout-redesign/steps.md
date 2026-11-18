@@ -618,3 +618,52 @@ Record results and limits in `implementation.md`, with evidence or commit refere
   Follow-up 21 changed product code, added tests (114 Node tests now pass), and
   ran the full viewer suite in the foreground (145 Python tests, including the
   4 launcher tests). State these results; keep the existing limits.
+
+## Code-shaper review 3 follow-up — 2026-11-18
+
+- [ ] Do not change graph state in a render function. `showGraph` in
+  `viewer/app.mjs` starts with a `graphViewTransition` `observations` action,
+  so a render call can reset bundle expansion. `showList` (filter controls) and
+  the graph-mode handler also call `showGraph`, but only a driver change can
+  change the graph or node observation. Apply the `observations` transition
+  once in `show()` before the graph-area renders, and let `showGraph` only set
+  mode visibility and render. Keep the expansion reset rules and the render
+  keys. Run the Node tests and the keyboard bundle and neighborhood checks.
+
+- [ ] Use one shape for the freshness and graph annotation disclosures.
+  `renderNeighborhoodLayout` shows `fields({graph: annotation, freshness:
+  attention})`, and `renderModelMap` shows `fields({graph: edge, freshness:
+  attention})`. These dump the complete internal objects, including the sort
+  and bundle fields `rank`, `bundleEligible`, and `group`, and the nested
+  `state` copy of `endpointAnnotation`. `renderTopLevelCards` selects
+  `{observation, status, retained}`, and `renderRelationshipAttention` writes
+  observation, CLI status, and retained annotation as text. Thus the same
+  annotation has three forms, and internal fields become visible output. Add
+  one function (for example `freshnessFacts(attention)`) that returns the
+  displayed facts (message, observation, CLI status, retained classification),
+  and use it in the four renderers. Do the same for the graph annotation
+  (title, type, observation, cause). Keep the separate graph and freshness
+  provenance. Run the renderer check and the neighborhood check.
+
+- [ ] Give the links-pane annotations one render boundary. `show()` calls
+  `renderRelationshipTitles` and `renderRelationshipAttention` on every driver
+  change, with no input key, and `showMembership` is a third separate writer
+  to `#relationships`. The other regions use `update` with their inputs. Thus
+  each read change recomputes `orderByAttention` and moves the link rows,
+  although the node, graph, and freshness inputs did not change. Add one
+  function (for example `showLinks()`) that applies membership, titles, and
+  attention after the detail render, keyed on the detail node, the graph
+  region, the freshness region, and the list input. Keep the row order, open
+  disclosures, and focus. Run the Node tests, the renderer check, and the
+  keyboard occurrences flow.
+
+- [ ] Remove the unused and test-only output fields that remain.
+  `modelMapLayout` gives each cluster `y: 0`, which never changes, and
+  `height`, which no renderer or test reads; `renderModelMap` sets the heading
+  top from the constant. `findingsAttention` returns `current`, `retained`,
+  and `state`, but `renderFindingsAttention` reads only `message`,
+  `observation`, `groups`, and `retainedGroups`; only
+  `viewer/tests/attention.test.mjs` (about lines 81–99 and 142) reads the
+  other fields. Code-shaper review 2 and test reviews 8 and 9 removed the same
+  pattern. Remove these fields, and assert the same behavior through `groups`,
+  `retainedGroups`, and `message`. Run the Node tests and the renderer check.

@@ -1612,3 +1612,7 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
   run: 145 Python tests pass, including the 4 launcher tests (21.7 min).
 - Design-status step still blocked: it requires a `design.md` edit; this pass
   has `design.md` as read-only context.
+
+## 2026-11-18 — code-shaper review 3
+
+- Added 4 steps to be addressed. The design-status step is still open.
