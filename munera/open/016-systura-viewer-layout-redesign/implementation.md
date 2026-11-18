@@ -1513,3 +1513,7 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
   flows and the renderer check fail; the file was restored.
 - Design-status step blocked: it requires a `design.md` edit; this pass has
   `design.md` as read-only context.
+
+## 2026-11-18 — test review 14
+
+- No new steps. The design-status step is still open.
