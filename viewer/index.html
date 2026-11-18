@@ -26,7 +26,6 @@
       <fieldset id="filters">
         <legend>Facet filters</legend>
         <label for="filter-entity">Entity</label><select id="filter-entity"><option value="">All</option></select>
-        <label for="filter-type">Type</label><select id="filter-type"><option value="">All</option></select>
         <label for="filter-lifecycle">Lifecycle</label><select id="filter-lifecycle"><option value="">All</option></select>
         <button id="clear-filters" type="button">Clear all filters</button>
       </fieldset>
@@ -36,6 +35,13 @@
     <div class="explorer">
       <section aria-label="Proposition list">
         <h2>Propositions</h2>
+        <fieldset id="filter-type">
+          <legend>Proposition types</legend>
+          <label><input type="checkbox" value="requirements" checked>Requirements</label>
+          <label><input type="checkbox" value="decisions" checked>Decisions</label>
+          <label><input type="checkbox" value="qualities" checked>Qualities</label>
+        </fieldset>
+        <label><input id="filter-attention" type="checkbox">Needs attention or unknown (freshness observation)</label>
         <div id="list"></div>
 
       </section>

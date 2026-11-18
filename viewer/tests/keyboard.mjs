@@ -181,13 +181,16 @@ try {
     assert.equal(named('button', name), true, `Missing named button: ${name}`);
   }
   assert.equal(named('searchbox', 'Search ID or title'), true);
-  for (const name of ['Model state', 'Entity', 'Type', 'Lifecycle']) {
+  for (const name of ['Model state', 'Entity', 'Lifecycle']) {
     assert.equal(named('combobox', name), true, `Missing named selector: ${name}`);
+  }
+  for (const name of ['Requirements', 'Decisions', 'Qualities', 'Needs attention or unknown (freshness observation)']) {
+    assert.equal(named('checkbox', name), true, `Missing named checkbox: ${name}`);
   }
   for (const name of ['Clear all filters', 'Load', 'Inspect evidence']) {
     assert.equal(named('button', name), true, `Missing named read control: ${name}`);
   }
-  for (const selector of ['#state', '#filter-entity', '#filter-type',
+  for (const selector of ['#state', '#filter-entity', '#filter-type input',
     '#filter-lifecycle', '#clear-filters']) {
     await focus(selector);
   }
@@ -209,7 +212,6 @@ try {
   const beforeFacets = await evaluate(`['graph', 'detail-node', 'detail-status', 'structural', 'freshness'].map(region => document.querySelector('#' + region + '-observation').textContent)`);
   for (const [selector, letter, code, value] of [
     ['#filter-entity', 'e', 69, 'ex'],
-    ['#filter-type', 'r', 82, 'requirements'],
     ['#filter-lifecycle', 'a', 65, 'active'],
   ]) {
     await focus(selector);
@@ -217,6 +219,12 @@ try {
     await send('Input.dispatchKeyEvent', {type:'char', text:letter});
     await tab();
     assert.equal(await evaluate(`document.querySelector('${selector}').value`), value);
+  }
+  for (const selector of ['#filter-type input[value="requirements"]', '#filter-attention']) {
+    await focus(selector);
+    await key(' ', 'Space', 32);
+    assert.equal(await evaluate(`document.querySelector('${selector}').checked`), selector === '#filter-attention');
+    await key(' ', 'Space', 32);
   }
   assert.deepEqual(await evaluate(`['graph', 'detail-node', 'detail-status', 'structural', 'freshness'].map(region => document.querySelector('#' + region + '-observation').textContent)`), beforeFacets);
   console.log('PASS: native selector keyboard activation');
@@ -228,7 +236,7 @@ try {
   await focus('#clear-filters');
   await enter();
   await until(`document.querySelector('#list [role="status"]').textContent.includes('Showing 2 of 2')`);
-  for (const selector of ['#search', '#filter-entity', '#filter-type', '#filter-lifecycle']) {
+  for (const selector of ['#search', '#filter-entity', '#filter-lifecycle']) {
     assert.equal(await evaluate(`document.querySelector('${selector}').value`), '');
   }
   assert.deepEqual(await evaluate(`['graph', 'detail-node', 'detail-status', 'structural', 'freshness'].map(region => document.querySelector('#' + region + '-observation').textContent)`), observationsBeforeFilters);
@@ -245,7 +253,9 @@ try {
     `Missing named summary control: ${label}`);
     await focus(`#model-summary fieldset:nth-of-type(${index}) button`);
     await enter();
-    assert.equal(await evaluate(`document.querySelector('#filter-${facet}').value`), value);
+    assert.equal(await evaluate(facet === 'type'
+      ? `[...document.querySelectorAll('#filter-type input:checked')].map(input => input.value).join()`
+      : `document.querySelector('#filter-${facet}').value`), value);
     assert.equal(await evaluate(`document.querySelector('#list [role="status"]').textContent.includes('Showing 2 of 2')`), true);
   }
   assert.deepEqual(await evaluate(`['graph', 'detail-node', 'detail-status', 'structural', 'freshness'].map(region => document.querySelector('#' + region + '-observation').textContent)`), observationsBeforeFilters);

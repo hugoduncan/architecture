@@ -13,7 +13,8 @@ let shownBasis = null;
 let basisChoice = null;
 const comparison = renderEvidenceComparison(byId('evidence-comparison'));
 const history = [];
-const filters = {entity: '', type: '', lifecycle: ''};
+const allTypes = ['requirements', 'decisions', 'qualities'];
+const filters = {entity: '', type: [...allTypes], lifecycle: '', attention: false};
 const categories = {structural: '', freshness: ''};
 let shownGraph = null;
 let shownListFreshness = null;
@@ -52,6 +53,10 @@ function showObservation(container, value) {
 
 function showList() {
   const graph = region('graph').good?.result;
+  for (const control of byId('filter-type').querySelectorAll('input')) {
+    control.checked = filters.type.includes(control.value);
+  }
+  byId('filter-attention').checked = filters.attention;
   if (!graph) return;
   const input = listItems(graph, byId('search').value, filters, region('freshness'));
   renderFilters(byId('filters'), byId('filter-counts'), input, byId('search').value);
@@ -150,7 +155,7 @@ function show() {
   if (graph !== shownGraph) {
     shownGraph = graph;
     if (graph) renderSummary(byId('model-summary'), modelSummary(graph.result), (name, value) => {
-      filters[name] = value;
+      filters[name] = name === 'type' ? [value] : value;
       showList();
     });
   }
@@ -194,14 +199,22 @@ function select(id) {
   return driver.change('select', {...context(), previousSelected});
 }
 
-for (const name of Object.keys(filters)) {
+for (const name of ['entity', 'lifecycle']) {
   byId(`filter-${name}`).addEventListener('change', event => {
     filters[name] = event.target.value;
     showList();
   });
 }
+byId('filter-type').addEventListener('change', () => {
+  filters.type = [...byId('filter-type').querySelectorAll('input:checked')].map(control => control.value);
+  showList();
+});
+byId('filter-attention').addEventListener('change', event => {
+  filters.attention = event.target.checked;
+  showList();
+});
 byId('clear-filters').addEventListener('click', () => {
-  for (const name of Object.keys(filters)) filters[name] = '';
+  Object.assign(filters, {entity: '', type: [...allTypes], lifecycle: '', attention: false});
   byId('search').value = '';
   showList();
 });

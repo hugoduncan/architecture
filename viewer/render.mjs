@@ -76,6 +76,10 @@ export function renderFilters(container, counts, input, search) {
   const document = container.ownerDocument;
   const messages = [];
   for (const [name, facet] of Object.entries(input.facets)) {
+    if (name === 'type' && Array.isArray(facet.selected)) {
+      messages.push(`Hidden by type: ${input.hidden.type}.`);
+      continue;
+    }
     const control = container.querySelector(`#filter-${name}`);
     const values = facet.absent ? [...facet.values, facet.selected] : facet.values;
     const options = [['', 'All'], ...values.map(value => [value, value])];
@@ -88,6 +92,7 @@ export function renderFilters(container, counts, input, search) {
     if (facet.selected) messages.push(`Hidden by ${name}: ${input.hidden[name]}.`);
     if (facet.absent) messages.push(`${name}: ${facet.selected} is not in the loaded graph.`);
   }
+  if (input.hidden.attention) messages.push(`Hidden by attention: ${input.hidden.attention}.`);
   if (search.trim()) messages.push(`Hidden by search: ${input.hidden.search}.`);
   if (messages.length) messages.push('Hidden counts can overlap.');
   counts.textContent = messages.join(' ');

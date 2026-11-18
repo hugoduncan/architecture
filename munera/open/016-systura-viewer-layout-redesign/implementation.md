@@ -311,3 +311,23 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
   read; no Clojure changed. Full regression, final pane layout, and keyboard checks
   remain scheduled. No design deviation or new Systura choice. Task notes suffice
   for this partial UI change; working-state orientation remains accurate.
+
+
+## 2026-11-17 — slice 2d: list filter controls
+
+- Replaced the type select with three native checkboxes in the list header.
+  Summary type buttons select one type; Clear all restores all three and clears
+  attention. Attention includes unknown outgoing links, as specified by the pure
+  inputs. Counts remain whole-graph exclusions and can overlap.
+- Filter changes retain selection and node content. Existing regional freshness
+  updates also recompute attention membership. Graph rendering still needs the
+  type array in slice 3; this slice does not claim graph filtering.
+- Verification: 96 Node tests and 6 real-Chromium facet, keyboard, layout, and
+  renderer tests passed. Tests cover multiple/no types, attention, clear, native
+  Space activation, accessible names, unchanged observations and exact read order.
+  No mocks. One verification command named a nonexistent renderer test module;
+  reran the correct module successfully. Full regression remains scheduled.
+- No new reads, routes, dependencies, components, or design choices. Clojure
+  standards were read; no Clojure changed. Task notes suffice for this partial UI
+  change; working-state orientation remains accurate. Next: separate graph,
+  definition, and links regions before the remaining B2 shell and drawer work.

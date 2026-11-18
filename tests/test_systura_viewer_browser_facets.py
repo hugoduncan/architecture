@@ -45,7 +45,9 @@ try {
   assert(ready('graph') && ready('structural'), 'open observations');
   const set = (name, value) => {
     const control = document.querySelector('#filter-' + name);
-    control.value = value;
+    if (name === 'type') {
+      for (const input of control.querySelectorAll('input')) input.checked = input.value === value;
+    } else control.value = value;
     control.dispatchEvent(new Event('change'));
     assert(document.activeElement !== null, 'document focus');
   };
@@ -69,9 +71,20 @@ try {
   [...summary.querySelectorAll('button')].find(b => b.textContent === 'decisions: 2').click();
   assert(search.value === 'beacon' && document.querySelector('#filter-entity').value === 'other'
     && document.querySelector('#filter-lifecycle').value === 'active', 'summary preserves other filters');
-  assert(document.querySelector('#filter-type').value === 'decisions', 'summary applies type');
+  assert([...document.querySelectorAll('#filter-type input:checked')].map(input => input.value).join() === 'decisions', 'summary applies type');
   document.querySelector('#clear-filters').click();
   assert(search.value === '' && count().includes('Showing 7 of 7'), 'clear all');
+  for (const input of document.querySelectorAll('#filter-type input')) input.click();
+  assert(count().includes('Showing 0 of 7'), 'all types disabled');
+  document.querySelector('#filter-type input[value="requirements"]').click();
+  document.querySelector('#filter-type input[value="decisions"]').click();
+  assert(count().includes('Showing 6 of 7'), 'multiple types enabled');
+  const attention = document.querySelector('#filter-attention');
+  attention.click();
+  assert(text().includes('Hidden by attention:'), 'attention exclusions visible');
+  document.querySelector('#clear-filters').click();
+  assert(!attention.checked && document.querySelectorAll('#filter-type input:checked').length === 3,
+    'clear restores types and attention');
   search.value = 'beacon'; search.dispatchEvent(new Event('input'));
   assert(count().includes('Showing 1 of 7'), 'isolated title');
   document.querySelector('#clear-search').click();

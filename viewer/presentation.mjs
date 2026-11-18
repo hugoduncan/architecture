@@ -6,7 +6,7 @@ const facetNames = ['entity', 'type', 'lifecycle'];
 export function listItems(graph, search = '', filters = {}, freshnessRegion = null) {
   const query = search.trim().toLowerCase();
   // Array type selections include the empty selection (hide all). Scalar values
-  // remain supported until the existing single-select UI is replaced.
+  // remain supported for callers that request one exact type.
   const attention = outgoingAttention({...graph, edges: graph.edges ?? []}, freshnessRegion);
   const matches = {
     search: node => node.id.toLowerCase().includes(query)
