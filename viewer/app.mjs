@@ -6,7 +6,7 @@ import {preserveRenderInteraction, renderModelMap, renderTopLevelCards, renderNe
 
 const byId = id => document.getElementById(id);
 const driver = new ReadDriver();
-let selected = null;
+// graphState owns the selection; only select and Back change it.
 let graphState = graphViewState();
 let evidence = null;
 let openingLocation = null;
@@ -22,7 +22,7 @@ let shownDetail = null;
 let shownHistory = null;
 let shownHistoricalText = null;
 const region = name => driver.state.regions[name] || emptyRegion();
-const context = () => ({selected, evidence, state: byId('state').value});
+const context = () => ({selected: graphState.selected, evidence, state: byId('state').value});
 
 // Each render boundary owns its inputs and its local interaction state.
 const shownInputs = new WeakMap();
@@ -59,65 +59,81 @@ function showObservation(container, value) {
   update(container, [value], () => renderRegionObservation(container, regionDisplay(value)));
 }
 
+// The list input and the values it depends on. Every list, membership, and
+// overview render reads the same input; it is recomputed only when a value changes.
+let shownList = {key: [], value: null};
+function currentList() {
+  const graph = region('graph').good;
+  const key = [graph, byId('search').value, ...Object.values(filters), region('freshness')];
+  if (key.some((value, index) => value !== shownList.key[index])) {
+    shownList = {key, value: graph
+      ? listItems(graph.result, byId('search').value, filters, region('freshness')) : null};
+  }
+  return shownList;
+}
+
 function showList() {
-  const graph = region('graph').good?.result;
   for (const control of byId('filter-type').querySelectorAll('input')) {
     control.checked = filters.type.includes(control.value);
   }
   byId('filter-attention').checked = filters.attention;
-  if (!graph) return;
-  const input = listItems(graph, byId('search').value, filters, region('freshness'));
+  const {key, value: input} = currentList();
+  if (!input) return;
   renderFilters(byId('filters'), byId('filter-counts'), input, byId('search').value);
-  update(byId('list'), [graph, byId('search').value, ...Object.values(filters), region('freshness')],
-    () => renderList(byId('list'), input, select));
+  update(byId('list'), key, () => renderList(byId('list'), input, select));
   showMembership();
+  showGraph();
+}
+
+// Mode changes visibility only; each mode has its own render boundary.
+function showGraph() {
+  graphState = graphViewTransition(graphState, {type: 'observations',
+    graph: region('graph').good, node: region('detail-node').good});
+  const {mode} = graphState;
+  byId('graph-mode').value = mode;
+  byId('neighborhood').hidden = mode !== 'neighborhood';
+  byId('top-level').hidden = mode !== 'top-level';
+  byId('model-map').hidden = mode !== 'model-map';
+  byId('overview-observation').hidden = mode === 'neighborhood';
+  if (mode !== 'neighborhood') showObservation(byId('overview-observation'), region('graph'));
+  if (mode === 'top-level') showTopLevel();
+  if (mode === 'model-map') showModelMap();
   showNeighborhood();
+}
+
+function showTopLevel() {
+  const {key, value: listed} = currentList();
+  update(byId('top-level'), key, () => {
+    const graph = region('graph').good;
+    if (!graph) {
+      byId('top-level').textContent = 'Top-level requirements unavailable: no graph result.';
+      return;
+    }
+    renderTopLevelCards(byId('top-level'), topLevelCards(graph.result, listed,
+      region('freshness')), id => {
+      select(id, 'top-level');
+      byId('neighborhood').focus();
+    });
+  });
+}
+
+function showModelMap() {
+  const {key, value: listed} = currentList();
+  update(byId('model-map'), [...key, graphState.selected], () => {
+    const graph = region('graph').good;
+    if (!graph) {
+      byId('model-map').textContent = 'Model map unavailable: no graph result.';
+      return;
+    }
+    renderModelMap(byId('model-map'), modelMap(graph.result, listed, graphState.selected,
+      region('freshness')), select);
+  });
 }
 
 function showNeighborhood() {
   const node = region('detail-node').good;
-  graphState = graphViewTransition(graphState, {type: 'select', id: selected});
-  graphState = graphViewTransition(graphState, {type: 'observations',
-    graph: region('graph').good, node});
-  const overview = graphState.mode !== 'neighborhood';
-  byId('graph-mode').value = graphState.mode;
-  byId('neighborhood').hidden = overview;
-  byId('top-level').hidden = graphState.mode !== 'top-level';
-  byId('model-map').hidden = graphState.mode !== 'model-map';
-  byId('overview-observation').hidden = !overview;
-  if (overview) {
-    const graph = region('graph');
-    showObservation(byId('overview-observation'), graph);
-    if (graphState.mode === 'model-map') {
-      update(byId('model-map'), [graph, region('freshness'), selected,
-        byId('search').value, ...Object.values(filters)], () => {
-        if (!graph.good) {
-          byId('model-map').textContent = 'Model map unavailable: no graph result.';
-          return;
-        }
-        renderModelMap(byId('model-map'), modelMap(graph.good.result,
-          listItems(graph.good.result, byId('search').value, filters, region('freshness')),
-          selected, region('freshness')), select);
-      });
-    }
-    if (graphState.mode === 'top-level') update(byId('top-level'), [graph, region('freshness'), byId('search').value,
-      ...Object.values(filters)], () => {
-      if (!graph.good) {
-        byId('top-level').textContent = 'Top-level requirements unavailable: no graph result.';
-        return;
-      }
-      renderTopLevelCards(byId('top-level'), topLevelCards(graph.good.result,
-        listItems(graph.good.result, byId('search').value, filters, region('freshness')),
-        region('freshness')), id => {
-        graphState = graphViewTransition(graphState, {type: 'select', id, origin: 'top-level'});
-        select(id);
-        showNeighborhood();
-        byId('neighborhood').focus();
-      });
-    });
-  }
   update(byId('neighborhood'), [node, region('graph'), region('freshness'),
-    filters.type, graphState.expanded], () => {
+    filters.type, graphState], () => {
     if (!node) return byId('neighborhood').replaceChildren();
     renderNeighborhoodLayout(byId('neighborhood'), neighborhoodLayout(
       detail(node.result, node.observation.loadedAt), region('graph'),
@@ -129,9 +145,8 @@ function showNeighborhood() {
 }
 
 function showMembership() {
-  const graph = region('graph').good?.result;
-  renderMembership(byId('relationships'), graph,
-    graph ? listItems(graph, byId('search').value, filters, region('freshness')) : {items: []});
+  renderMembership(byId('relationships'), region('graph').good?.result,
+    currentList().value ?? {items: []});
 }
 
 function inspect(edge, location) {
@@ -239,7 +254,7 @@ function show() {
     }
     showMembership();
   }
-  showNeighborhood();
+  showGraph();
   renderRelationshipTitles(byId('relationships'), region('graph'));
   renderRelationshipAttention(byId('relationships'), freshness);
   const detailStatus = region('detail-status');
@@ -247,7 +262,7 @@ function show() {
     node ? detail(node.result, node.observation.loadedAt) : null,
     detailStatus.good?.result, select, {failed: Boolean(detailStatus.failure),
       nodeState: node?.observation.state, statusState: detailStatus.good?.observation.state}));
-  byId('retained-history').hidden = selected === null;
+  byId('retained-history').hidden = graphState.selected === null;
   const retained = region('history').good;
   if (retained !== shownHistory) {
     shownHistory = retained;
@@ -260,16 +275,18 @@ function show() {
     renderHistoricalText(byId('historical-text-content'),
       historical ? historicalText(historical.result) : null);
   }
+  const {selected} = graphState;
   const absent = graph && selected !== null && !graph.result.nodes.some(node => node.id === selected);
   byId('detail-status').textContent = selected === null ? 'Select a proposition.'
     : absent ? `${selected}: Not in loaded list.` : selected;
   byId('back').disabled = history.length === 0;
 }
 
-function select(id) {
-  const previousSelected = selected;
-  if (selected !== null && selected !== id) history.push(selected);
-  selected = id;
+// Renderers call select(id); the top-level cards also give their origin.
+function select(id, origin) {
+  const previousSelected = graphState.selected;
+  if (previousSelected !== null && previousSelected !== id) history.push(previousSelected);
+  graphState = graphViewTransition(graphState, {type: 'select', id, origin});
   return driver.change('select', {...context(), previousSelected});
 }
 
@@ -293,7 +310,7 @@ for (const side of ['list', 'links']) {
 
 byId('graph-mode').addEventListener('change', event => {
   graphState = graphViewTransition(graphState, {type: 'mode', mode: event.target.value});
-  showNeighborhood();
+  showGraph();
 });
 
 for (const name of ['entity', 'lifecycle']) {
@@ -323,8 +340,8 @@ byId('clear-search').addEventListener('click', () => {
 });
 byId('back').addEventListener('click', () => {
   if (!history.length) return;
-  const previousSelected = selected;
-  selected = history.pop();
+  const previousSelected = graphState.selected;
+  graphState = graphViewTransition(graphState, {type: 'select', id: history.pop()});
   driver.change('select', {...context(), previousSelected});
 });
 byId('close-evidence').addEventListener('click', () => {
@@ -354,7 +371,7 @@ for (const role of ['source', 'target']) {
   byId(`evidence-select-${role}`).addEventListener('click', () => select(evidence[role]));
 }
 byId('load-history').addEventListener('click', () => {
-  if (selected !== null) driver.change('history', context());
+  if (graphState.selected !== null) driver.change('history', context());
 });
 byId('refresh').addEventListener('click', () => driver.change('refresh', context()));
 byId('state').addEventListener('change', () => driver.change('state', context()));

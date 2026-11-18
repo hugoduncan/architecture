@@ -393,23 +393,26 @@ export function graphViewState() {
     graphObservation: null, nodeObservation: null};
 }
 
+// A transition that changes nothing returns the same state object, so callers
+// can use the state identity as a render input.
 export function graphViewTransition(state, action) {
   switch (action.type) {
     case 'mode':
       if (!['neighborhood', 'top-level', 'model-map'].includes(action.mode)) {
         throw new RangeError(`Unknown graph mode: ${action.mode}`);
       }
-      return {...state, mode: action.mode};
-    case 'select':
-      return {...state, selected: action.id,
-        mode: action.origin === 'top-level' ? 'neighborhood' : state.mode,
-        expanded: action.id === state.selected ? state.expanded : []};
+      return action.mode === state.mode ? state : {...state, mode: action.mode};
+    case 'select': {
+      const mode = action.origin === 'top-level' ? 'neighborhood' : state.mode;
+      if (action.id === state.selected) return mode === state.mode ? state : {...state, mode};
+      return {...state, selected: action.id, mode, expanded: []};
+    }
     case 'observations':
       // Pass region.good, not region or good.result: a new successful read resets
       // expansion even for the same result; stale/loading transitions do not.
-      return {...state, graphObservation: action.graph, nodeObservation: action.node,
-        expanded: action.graph === state.graphObservation
-          && action.node === state.nodeObservation ? state.expanded : []};
+      return action.graph === state.graphObservation && action.node === state.nodeObservation
+        ? state : {...state, graphObservation: action.graph, nodeObservation: action.node,
+          expanded: []};
     case 'expand': {
       if (!['incoming', 'outgoing'].includes(action.direction)) {
         throw new RangeError(`Unknown bundle direction: ${action.direction}`);

@@ -72,3 +72,20 @@ test('successful observation replacement resets expansion, not regional availabi
     assert.deepEqual(expandedBundles(transition(expanded, {type: 'observations', ...replacement})), []);
   }
 });
+
+test('transitions that change nothing keep the state identity', () => {
+  const graph = {result: {nodes: [], edges: []}};
+  const state = transition(transition(graphViewState(), {type: 'select', id: 'R1'}),
+    {type: 'observations', graph, node: null});
+  const expanded = transition(state, {type: 'expand', direction: 'incoming', kind: 'refines'});
+  for (const action of [{type: 'select', id: 'R1'}, {type: 'select', id: 'R1', origin: 'model-map'},
+    {type: 'mode', mode: 'neighborhood'}, {type: 'observations', graph, node: null},
+    {type: 'expand', direction: 'incoming', kind: 'refines'}]) {
+    assert.equal(transition(expanded, action), expanded, JSON.stringify(action));
+  }
+  const top = transition(expanded, {type: 'mode', mode: 'top-level'});
+  assert.notEqual(top, expanded);
+  const root = transition(top, {type: 'select', id: 'R1', origin: 'top-level'});
+  assert.equal(root.mode, 'neighborhood');
+  assert.deepEqual(expandedBundles(root), ['incoming/refines']);
+});
