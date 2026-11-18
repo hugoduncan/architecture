@@ -1228,3 +1228,30 @@ Record results and limits in `implementation.md`, with evidence or commit refere
   list shape. Remove `complete` from the returned side (keep the local value
   for the filters and counts) and pass `listed` directly. Run the Node tests
   and the observation browser test.
+
+## Code-shaper review 17 follow-up — 2026-11-18
+
+- [ ] Remove the unused `freshness` field of `outgoingAttention` and the dead
+  guard in `renderList`. Since follow-ups 42 and 43, `modelMap` and
+  `topLevelScopes` take attention from `outgoing.attention[source].items`, so
+  no product code or test reads `outgoing.freshness`. The comment above
+  `outgoingAttention` ("carries the graph and region it came from") is now
+  stale. In `renderList` (`viewer/render.mjs`), `attention &&` is always true:
+  `outgoingAttention` gives a summary for each graph node, and the list items
+  come from the same graph. Earlier follow-ups removed the same patterns
+  (`complete`, `columns`, the `listed ?? {items: []}` fallback). Remove the
+  field, update the comment, and remove the guard. Run the Node tests and the
+  renderer check.
+
+- [ ] Use the one observation display in `renderFindingsAttention`
+  (`viewer/render.mjs`). Its "Current/Retained stale freshness observation"
+  disclosure writes `fields(document, input.observation ?? {})`, so the
+  status-all `diagnostics` array becomes one JSON `dd` and
+  `diagnosticCoverage` is a plain field. `renderObservation` is the one form
+  for a complete observation (metadata fields, coverage text, and diagnostics
+  in `pre`), and the Freshness tab shows the same read with it. The `?? {}`
+  fallback forges an observation: `groups` is non-null only when the region
+  has a good result, so `observation` is present. Render the disclosure body
+  with `renderObservation` and remove the fallback. Keep the current/retained
+  summary text. Run the renderer check and the findings-freshness browser
+  check.
