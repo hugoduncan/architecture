@@ -3576,3 +3576,9 @@
 
 - Addressed 1 review step: replaced chained source edits with named Close, same-key, different-key, and Refresh browser scenarios and JSON data parameters. All eight cases retain real service setup, CLI barriers, order checks, late-response consumption, occurrence choices, Close focus, and repository checks. No new cases, production components, or model decisions; design and plan are unchanged.
 - Verification: all 8 evidence-ordering tests passed before and after the change (final run: 27.278 s); diff check passed. Full regression and offline checks were not rerun.
+
+## Code-shaper re-review — completed follow-ups (2026-11-17)
+
+- No new actionable issues found. Verification passed 83 Node tests and 43 focused
+  Python tests (evidence ordering, contract, and process), without skips. Full
+  regression and offline checks were not rerun.
