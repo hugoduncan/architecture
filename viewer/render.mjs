@@ -48,6 +48,20 @@ function button(document, label, id, select) {
   return control;
 }
 
+// Graph controls are native links to a constant local fragment; authored IDs never
+// become URLs. The identity restores focus across render replacement.
+function graphLink(document, text, identity, id, label, select) {
+  const control = element(document, 'a', text);
+  control.href = '#neighborhood';
+  control.dataset.graphControl = JSON.stringify(identity);
+  control.setAttribute('aria-label', label);
+  control.addEventListener('click', event => {
+    event.preventDefault();
+    select(id);
+  });
+  return control;
+}
+
 // Store only identity and location so Close can find a replacement control.
 function inspectControl(row, edge, location, inspect) {
   if (!inspect || !['depends-on', 'addresses'].includes(edge.kind)) return;
@@ -370,15 +384,9 @@ export function renderNeighborhoodLayout(container, input, select, expand) {
       } else {
         const {edge, annotation, attention} = item;
         const name = `${edge.endpoint}${annotation.title === null ? '' : ': ' + annotation.title}`;
-        const control = element(document, 'a', side.compact ? edge.endpoint : name);
-        // The fragment is local and constant; authored IDs never become URLs.
-        control.href = '#neighborhood';
-        control.dataset.graphControl = JSON.stringify([direction, edge.source, edge.kind, edge.target]);
-        control.addEventListener('click', event => {
-          event.preventDefault();
-          select(edge.endpoint);
-        });
-        control.setAttribute('aria-label', `Open ${name}; ${edge.source} → ${edge.target}; ${edge.kind}; ${attention.message}`);
+        const control = graphLink(document, side.compact ? edge.endpoint : name,
+          [direction, edge.source, edge.kind, edge.target], edge.endpoint,
+          `Open ${name}; ${edge.source} → ${edge.target}; ${edge.kind}; ${attention.message}`, select);
         control.title = name;
         const title = element(document, 'span', name);
         title.className = 'neighborhood-focus-title';
@@ -741,14 +749,8 @@ export function renderTopLevelCards(container, input, select) {
     for (const card of group.cards) {
       const row = element(document, 'article');
       const name = `${card.node.id}: ${card.node.title}`;
-      const control = element(document, 'a', name);
-      control.href = '#neighborhood';
-      control.dataset.graphControl = JSON.stringify(['top-level', card.node.id]);
-      control.setAttribute('aria-label', `Open neighborhood for ${name}`);
-      control.addEventListener('click', event => {
-        event.preventDefault();
-        select(card.node.id);
-      });
+      const control = graphLink(document, name, ['top-level', card.node.id], card.node.id,
+        `Open neighborhood for ${name}`, select);
       row.append(control, element(document, 'p',
         `${card.descendantCount} refining requirements; ${card.sourceCount} incoming-link sources. Counts use the full model.`),
       element(document, 'p',
@@ -832,13 +834,11 @@ export function renderModelMap(container, input, select) {
       const {node, attention} = item;
       const name = `${node.id}: ${node.title}`;
       const mark = `${attention.attention} outgoing links need attention; ${attention.unknown} unknown`;
-      const control = element(document, 'a');
+      const control = graphLink(document, undefined, ['model-map', node.id], node.id,
+        `${name}; ${mark}. Freshness is separate; not approval.`, select);
       control.append(element(document, 'strong', node.id));
       control.className = 'model-map-node';
-      control.href = '#neighborhood';
-      control.dataset.graphControl = JSON.stringify(['model-map', node.id]);
       control.dataset.selected = String(item.selected);
-      control.setAttribute('aria-label', `${name}; ${mark}. Freshness is separate; not approval.`);
       if (item.selected) control.setAttribute('aria-current', 'true');
       control.title = `${name}; ${mark}`;
       control.style.left = `${item.x}px`;
@@ -846,10 +846,6 @@ export function renderModelMap(container, input, select) {
       control.style.width = `${input.node.width}px`;
       control.style.height = `${input.node.height}px`;
       control.append(element(document, 'span', `${name}; ${mark}`));
-      control.addEventListener('click', event => {
-        event.preventDefault();
-        select(node.id);
-      });
       canvas.append(control);
     }
   }
