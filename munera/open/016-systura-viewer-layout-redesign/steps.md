@@ -405,7 +405,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
 
 ## Test review follow-up 11 — 2026-11-18
 
-- [ ] Replace the tautological graph reachability check in the `fits` helper of
+- [x] Replace the tautological graph reachability check in the `fits` helper of
   `tests/test_systura_viewer_browser_layout.py` (about lines 66–72). For each
   control inside `.interactive-neighborhood` or `.model-map`, it asserts
   `graph.scrollWidth >= graph.clientWidth`, which is always true, and then

@@ -1455,3 +1455,18 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
 ## 2026-11-18 — test review 11
 
 - Added 1 step to be addressed. The design-status step is still open.
+
+## 2026-11-18 — review follow-up 16: test review 11
+
+- Addressed 1 of 2 open review steps.
+- `test_systura_viewer_browser_layout.py` `fits`: each rendered graph control
+  is scrolled into view (`block`/`inline: 'nearest'`), then must lie inside its
+  graph region and the 320 px viewport. Ancestors that the scroll moved must
+  not have `overflow` `hidden` or `clip`, because script can scroll a clipped
+  container. Controls inside closed disclosures (`checkVisibility()` false) are
+  skipped. Scroll offsets are restored after each control.
+- Verification: the layout check passes. Mutation check: with
+  `.model-map` and `.interactive-neighborhood` set to `overflow: hidden` or
+  `clip`, the check fails; the CSS was restored.
+- Design-status step blocked: it requires a `design.md` edit; this pass has
+  `design.md` as read-only context.

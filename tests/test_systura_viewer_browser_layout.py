@@ -80,8 +80,30 @@ try {
       const graph = control.closest('.interactive-neighborhood, .model-map');
       if (graph) {
         const pane = graph.getBoundingClientRect();
-        assert(pane.left >= 0 && pane.right <= 320 && graph.scrollWidth >= graph.clientWidth,
-               label + ': graph controls reachable by local scrolling');
+        assert(pane.left >= 0 && pane.right <= 320, label + ': graph region inside viewport');
+        // Controls inside a closed disclosure are not rendered until it opens.
+        if (!control.checkVisibility()) continue;
+        // Scroll the control into view, then require it inside its graph region and the viewport.
+        const scrollers = [];
+        for (let node = control.parentElement; node; node = node.parentElement) {
+          scrollers.push([node, node.scrollLeft, node.scrollTop]);
+        }
+        control.scrollIntoView({block: 'nearest', inline: 'nearest'});
+        const region = graph.getBoundingClientRect();
+        const box = control.getBoundingClientRect();
+        const inside = (inner, outer) => inner.left >= outer.left - 1 && inner.right <= outer.right + 1 &&
+          inner.top >= outer.top - 1 && inner.bottom <= outer.bottom + 1;
+        const viewport = {left: 0, top: 0, right: 320, bottom: doc.documentElement.clientHeight};
+        assert(inside(box, region) && inside(box, viewport),
+               label + ': graph control reachable by local scrolling ' + control.textContent);
+        // Script can scroll a clipped container; a user can scroll only an overflow container.
+        for (const [node, left, top] of scrollers) {
+          const style = getComputedStyle(node);
+          const moved = [[node.scrollLeft !== left, style.overflowX], [node.scrollTop !== top, style.overflowY]];
+          assert(moved.every(([changed, overflow]) => !changed || !['hidden', 'clip'].includes(overflow)),
+                 label + ': graph control reachable only by script scrolling ' + control.textContent);
+        }
+        for (const [node, left, top] of scrollers) { node.scrollLeft = left; node.scrollTop = top; }
         continue;
       }
       assert(bounds.left >= 0 && bounds.right <= 320,
