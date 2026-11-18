@@ -1235,3 +1235,7 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
   link remains in `steps.md`.
 - Design-status step blocked: it requires a `design.md` edit; this pass has
   `design.md` as read-only context.
+
+## 2026-11-18 — implementation review 6
+
+- No new steps. The design-status step is still open.
