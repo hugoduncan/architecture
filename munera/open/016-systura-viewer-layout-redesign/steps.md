@@ -140,3 +140,20 @@ Record results and limits in `implementation.md`, with evidence or commit refere
   unchanged. Review verification otherwise passed: 113 Node tests and all 408
   Python tests (the 4 launcher tests pass only in the foreground, as slice 5a
   records).
+
+## Implementation-review follow-up 5 — 2026-11-18
+
+- [ ] Prune the accreted progress log from the `plan.md` Approach section. The
+  paragraph that starts "Slice 1 pure inputs and the assertion inventory are
+  complete" is about 1,200 words of per-slice progress. It repeats
+  `implementation.md`, and it contradicts itself with stale claims: "final
+  model-scale checks remain open", "Drawer/tab and rail visibility restoration
+  must stay integrated with evidence Close when those controls are added",
+  "the full viewer run now passes (144 Python tests and 96 Node tests)", and
+  "Graph UI wiring and bundle counts remain in slice 3". Under Munera,
+  `plan.md` states how and changes only when the approach changes. Replace the
+  paragraph with one sentence that points to `steps.md` and `implementation.md`
+  for progress and evidence. Keep the approach, presentation choices, attention
+  classification, and endpoint-type rules unchanged. This is a separate step
+  from the `design.md` status step; a pass that is allowed to edit task design
+  files can do both. Review verification otherwise passed: 113 Node tests.
