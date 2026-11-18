@@ -90,7 +90,7 @@ test('card empty states distinguish no model, no roots, and filtered roots', () 
   assert.deepEqual(filtered, {groups: [], total: 1, visible: 0, hidden: 1, status: 'no-match'});
 });
 
-test('one scope set for each read serves every list; scopes of another read are rejected', () => {
+test('one scope set for each read serves every list', () => {
   const graph = {nodes: [node('A'), node('B'), node('CHILD')], edges: [refines('CHILD', 'A')]};
   const outgoing = outgoingAttention(graph, null);
   const scoped = topLevelScopes(outgoing);
@@ -99,5 +99,4 @@ test('one scope set for each read serves every list; scopes of another read are 
   const filtered = topLevelCards(scoped, listItems(outgoing, 'A', filters));
   assert.deepEqual(filtered.groups[0].cards, [all.groups[0].cards[0]]);
   assert.equal(filtered.groups[0].cards[0].descendantCount, 1);
-  assert.throws(() => topLevelCards(scoped, list(graph)), /different reads/);
 });

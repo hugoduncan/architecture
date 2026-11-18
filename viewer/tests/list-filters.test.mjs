@@ -1,6 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {listItems, outgoingAttention, modelSummary, initialFilters} from '../presentation.mjs';
+import {listItems, outgoingAttention, modelSummary, initialFilters, modelMap, modelMapLayout,
+  topLevelScopes, topLevelCards} from '../presentation.mjs';
 
 const nodes = [
   {id: 'R1', title: 'Root', type: 'requirements', entity: 'viewer', lifecycle: 'active', pending_states: []},
@@ -64,13 +65,38 @@ test('attention filtering retains unknown outgoing sources across freshness avai
   assert.deepEqual(ids(list(pinnedGraph, '', filtersWith({attention: true}), fresh)), []);
 });
 
-test('outgoing attention is computed once per read and reused across searches and filters', () => {
+test('one graph and freshness read gives the same attention in the list, map, and top-level cards', () => {
   const outgoing = outgoingAttention(graph, region);
-  assert.equal(outgoing.graph, graph);
-  assert.equal(outgoing.freshness, region);
-  const views = [listItems(outgoing, '', initialFilters()),
-    listItems(outgoing, 'choice', filtersWith({type: ['decisions'], attention: true}))];
-  for (const view of views) assert.equal(view.outgoing, outgoing);
+  const layout = modelMapLayout(graph);
+  const scoped = topLevelScopes(outgoing);
+  const counts = summary => [summary.attention, summary.unknown];
+  const reference = Object.fromEntries(nodes.map(node => [node.id,
+    counts(listItems(outgoing, '', initialFilters()).outgoing.attention[node.id])]));
+  for (const [search, filters] of [['', initialFilters()],
+    ['choice', filtersWith({type: ['decisions'], attention: true})],
+    ['root', filtersWith({lifecycle: 'active'})]]) {
+    const view = listItems(outgoing, search, filters);
+    // List rows and map nodes show the same outgoing counts as the unfiltered read.
+    for (const item of view.items) {
+      assert.deepEqual(counts(view.outgoing.attention[item.id]), reference[item.id], `list ${item.id}`);
+    }
+    const mapped = modelMap(layout, view, null).clusters.flatMap(cluster => cluster.nodes);
+    assert.deepEqual(mapped.map(item => item.node.id).sort(), ids(view).sort());
+    for (const item of mapped) {
+      assert.deepEqual(counts(item.attention), reference[item.node.id], `map ${item.node.id}`);
+    }
+    // Each scope link of a card has the classification of the same link in its source's list row.
+    for (const card of topLevelCards(scoped, view).groups.flatMap(group => group.cards)) {
+      for (const link of card.attention.items) {
+        const row = listItems(outgoing, '', initialFilters()).outgoing.attention[link.edge.source];
+        const same = row.items.find(item => item.edge.source === link.edge.source &&
+          item.edge.target === link.edge.target && item.edge.kind === link.edge.kind);
+        assert.equal(same?.group, link.group, `card ${card.node.id} link ${link.edge.source}`);
+      }
+    }
+  }
+  const cards = topLevelCards(scoped, listItems(outgoing, '', initialFilters())).groups.flatMap(group => group.cards);
+  assert.deepEqual(cards.map(card => [card.node.id, ...counts(card.attention)]), [['R1', 1, 1]]);
   // Every node has a summary, and each summary holds only that node's outgoing edges.
   assert.deepEqual(Object.keys(outgoing.attention), nodes.map(node => node.id));
   for (const node of nodes) {

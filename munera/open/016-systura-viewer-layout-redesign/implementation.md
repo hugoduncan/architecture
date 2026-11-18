@@ -1817,3 +1817,14 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
 ## 2026-11-18 — test review 16
 
 - Added 2 steps to be addressed. The design-status step is still open.
+
+## 2026-11-18 — review follow-up 33: test review 16
+
+- Addressed 2 review steps. `list-filters.test.mjs` now checks that the list
+  rows, the map nodes, and the top-level card links give the same attention
+  for one read across searches and filters; the identity and `assert.throws`
+  checks are removed (the product guards stay). `graph-state.test.mjs` checks
+  selection, mode, and expanded bundles after each no-op action.
+  `node --test viewer/tests/*.test.mjs`: 119 tests pass.
+- Design-status step still blocked: it requires a `design.md` edit; this pass
+  has `design.md` as read-only context.

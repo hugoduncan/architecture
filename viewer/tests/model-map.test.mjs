@@ -141,13 +141,11 @@ test('map node size and edge anchors come from the layout: nodes never overlap, 
   }
 });
 
-test('one layout for each graph read serves every list and selection; another graph is rejected', () => {
+test('one layout for each graph read serves every list and selection', () => {
   const graph = {nodes: ['A', 'B', 'C'].map(id => node(id)), edges: [refines('B', 'A')]};
   const layout = modelMapLayout(graph);
   const all = modelMap(layout, list(graph), null);
   const filtered = modelMap(layout, list(graph, 'B'), 'B');
   assert.deepEqual(coords(filtered), {B: coords(all).B});
   assert.equal(filtered.hidden, 2);
-  const other = {nodes: graph.nodes, edges: graph.edges};
-  assert.throws(() => modelMap(layout, list(other), null), /different graphs/);
 });

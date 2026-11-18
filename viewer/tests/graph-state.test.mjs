@@ -73,18 +73,21 @@ test('successful observation replacement resets expansion, not regional availabi
   }
 });
 
-test('transitions that change nothing keep the state identity', () => {
+test('transitions that change nothing keep the selection, mode, and expanded bundles', () => {
   const graph = {result: {nodes: [], edges: []}};
   const state = transition(transition(graphViewState(), {type: 'select', id: 'R1'}),
     {type: 'observations', graph, node: null});
   const expanded = transition(state, {type: 'expand', direction: 'incoming', kind: 'refines'});
+  const values = state => ({selected: state.selected, mode: state.mode, bundles: expandedBundles(state)});
+  const before = values(expanded);
+  assert.deepEqual(before, {selected: 'R1', mode: 'neighborhood', bundles: ['incoming/refines']});
   for (const action of [{type: 'select', id: 'R1'}, {type: 'select', id: 'R1', origin: 'model-map'},
     {type: 'mode', mode: 'neighborhood'}, {type: 'observations', graph, node: null},
     {type: 'expand', direction: 'incoming', kind: 'refines'}]) {
-    assert.equal(transition(expanded, action), expanded, JSON.stringify(action));
+    assert.deepEqual(values(transition(expanded, action)), before, JSON.stringify(action));
   }
   const top = transition(expanded, {type: 'mode', mode: 'top-level'});
-  assert.notEqual(top, expanded);
+  assert.equal(top.mode, 'top-level');
   const root = transition(top, {type: 'select', id: 'R1', origin: 'top-level'});
   assert.equal(root.mode, 'neighborhood');
   assert.deepEqual(expandedBundles(root), ['incoming/refines']);

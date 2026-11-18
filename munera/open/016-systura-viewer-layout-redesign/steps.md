@@ -926,7 +926,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
 
 ## Test review 16 follow-up — 2026-11-18
 
-- [ ] Remove the object-identity and rejection assertions that fix the
+- [x] Remove the object-identity and rejection assertions that fix the
   memoization design (added in code-shaper review follow-ups 29–30):
   `viewer/tests/list-filters.test.mjs` "outgoing attention is computed once per
   read and reused" (`outgoing.graph === graph`, `outgoing.freshness === region`,
@@ -941,7 +941,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
   searches and filters. Keep the per-source summary check and the filtered
   coordinate and descendant-count checks. Run the Node tests.
 
-- [ ] Replace `viewer/tests/graph-state.test.mjs` "transitions that change
+- [x] Replace `viewer/tests/graph-state.test.mjs` "transitions that change
   nothing keep the state identity" (`transition(expanded, action) === expanded`).
   State identity is the app's render-key choice (follow-up 21), not observable
   behaviour. Assert the state values instead: after each no-op action, the
