@@ -633,3 +633,24 @@ export function modelMapLayout(graph) {
   return {clusters, width: clusters.length ? clusters.length * 840 - 20 : 0,
     height: Math.max(0, ...clusters.map(cluster => cluster.height)), edges: graph.edges};
 }
+
+// Membership and annotations never repack the full-model coordinate canvas.
+// Count outgoing attention before filtering so hidden targets do not clear marks.
+export function modelMap(graph, listed, selectedId, freshnessRegion) {
+  const layout = modelMapLayout(graph);
+  const visibleIds = new Set(listed.items.map(item => item.id));
+  const attention = outgoingAttention(graph, freshnessRegion);
+  const clusters = layout.clusters.map(cluster => ({...cluster,
+    nodes: cluster.nodes.filter(item => visibleIds.has(item.node.id)).map(item => ({...item,
+      selected: item.node.id === selectedId, attention: attention[item.node.id]}))}));
+  const visible = clusters.reduce((count, cluster) => count + cluster.nodes.length, 0);
+  const endpoints = new Map(clusters.flatMap(cluster => cluster.nodes)
+    .map(item => [item.node.id, item]));
+  const edges = graph.edges.filter(edge => endpoints.has(edge.source) && endpoints.has(edge.target))
+    .map(edge => ({edge, from: endpoints.get(edge.source), to: endpoints.get(edge.target),
+      selected: edge.source === selectedId || edge.target === selectedId,
+      attention: edgeAttention(edge, freshnessRegion)}));
+  return {...layout, clusters, edges, total: graph.nodes.length, visible,
+    hidden: graph.nodes.length - visible,
+    status: graph.nodes.length === 0 ? 'empty-model' : visible === 0 ? 'no-match' : 'ready'};
+}

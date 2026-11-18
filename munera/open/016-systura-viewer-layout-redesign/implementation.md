@@ -873,3 +873,21 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
   No reads, dependencies, components, or project choices changed. Clojure standards
   were read; no Clojure changed. Task notes suffice because no implemented UI
   feature or project structure changed.
+
+
+## 2026-11-18 — slice 4f: map display inputs
+
+- Added `modelMap` in the existing presentation module. It preserves full-model
+  canvas bounds and slots, filters edges to visible endpoints, and annotates nodes
+  and edges with selection and separate freshness facts. Outgoing attention counts
+  include hidden targets; a hidden selection is not forced into the map.
+- Verification: all 113 Node tests passed without mocks. New checks cover parallel
+  kinds, self-loops, missing endpoints, hidden targets/selection, failed retained
+  freshness, empty states, unchanged coordinates, and input preservation.
+  Browser/Python checks were not repeated for these unwired pure inputs. No
+  Clojure changed; its standards were read.
+- Next: consume these inputs in the map DOM renderer, with native node links,
+  status text/styles, and separate graph/freshness provenance. Keep empty clusters
+  and canvas bounds when filtering; do not repack. No dependency, component, read,
+  or project choice changed. Design scope is unchanged. Task notes suffice because
+  no implemented UI feature or project structure changed.
