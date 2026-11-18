@@ -963,3 +963,26 @@ Record results and limits in `implementation.md`, with evidence or commit refere
   all current cases (duplicate entries, missing entry, not reviewable, null and
   unavailable regions, "not approval" message). Remove the export. Run the Node
   tests.
+
+## Test review 18 follow-up — 2026-11-18
+
+- [ ] Stop reading `dataset.graphControl` in `viewer/tests/render.html`
+  (lines 253, 302, 312, 328, 331; added in this task). The attribute is the
+  internal key that `preserveRenderInteraction` uses to find a replacement
+  control; the checks fix that mechanism, not the behavior. Test review 6
+  removed the same reads from the neighborhood browser check. Assert the
+  identity through observable behavior instead: after each replacement, the
+  focused link selects `N0` when clicked (the `select` callback), and the
+  focused bundle button gives `outgoing`/`refines` when clicked (the expansion
+  callback). Keep the label-change, reorder, removed-endpoint fallback, and
+  bundle-count cases. Run the renderer check.
+
+- [ ] Stop identifying map edge paths by index in `viewer/tests/render.html`
+  (`paths[0]` is the `other` edge, `paths.slice(1)` are the attention edges).
+  This fixes the draw order to the graph edge order; a change to draw selected
+  or attention links last (on top) would fail the check with no change in
+  behavior. Group the paths by their attention group and assert the counts
+  (one `other`, three `attention`), one line style within each group, and three
+  different styles across `attention`, `unknown`, and `other`. Keep the
+  distinct-path (`d`) check for self-loops and parallel kinds. Run the renderer
+  check.
