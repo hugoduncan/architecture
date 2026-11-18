@@ -350,6 +350,62 @@ function renderNeighborhood(container, input, semantics) {
   container.append(section);
 }
 
+// Render computed slots without borrowing relationship facts from graph annotations.
+// The application owns selection, expansion, and observation updates.
+export function renderNeighborhoodLayout(container, input, select, expand) {
+  const document = container.ownerDocument;
+  const section = element(document, 'section');
+  section.className = 'interactive-neighborhood';
+  section.setAttribute('aria-label', 'Selectable neighborhood');
+  section.append(element(document, 'p',
+    'Arrows run from source to target. Freshness is separate from node relationships; fresh is not approval.'));
+  const diagram = element(document, 'div');
+  diagram.className = 'neighborhood-slots';
+  const center = element(document, 'div', `Selected: ${input.center.id}`);
+  center.className = 'neighborhood-center';
+  for (const direction of ['incoming', 'outgoing']) {
+    const side = input[direction];
+    const region = element(document, 'section');
+    region.setAttribute('aria-label', direction);
+    region.append(element(document, 'p',
+      `${direction}: ${side.total} relationships; ${side.hidden} hidden by type; ${side.unknown} retained with unknown type.`));
+    const slots = element(document, 'div');
+    slots.className = 'neighborhood-side';
+    slots.style.gridTemplateColumns = `repeat(${side.columns}, 12rem)`;
+    for (const item of side.nodes) {
+      const row = element(document, 'article');
+      row.style.gridColumn = String(item.column + 1);
+      row.style.gridRow = String(item.row + 1);
+      if (item.type === 'bundle') {
+        row.append(button(document, `+${item.count} ${item.kind}`, item,
+          value => expand(value.direction, value.kind)),
+        element(document, 'p', `Status counts: ${JSON.stringify(item.statusCounts)}; unknown types: ${item.unknownTypes}`));
+      } else {
+        const {edge, annotation, attention} = item;
+        const name = `${edge.endpoint}${annotation.title === null ? '' : ': ' + annotation.title}`;
+        const control = button(document, side.compact ? edge.endpoint : name, edge.endpoint, select);
+        control.setAttribute('aria-label', `Open ${name}; ${edge.source} → ${edge.target}; ${edge.kind}; ${attention.message}`);
+        control.title = name;
+        const title = element(document, 'span', name);
+        title.className = 'neighborhood-focus-title';
+        row.dataset.attention = attention.group;
+        row.append(control, title, element(document, 'p',
+          `${edge.source} → ${edge.target}; ${edge.kind}; ${attention.message}`));
+        const metadata = element(document, 'details');
+        metadata.append(element(document, 'summary', 'Separate annotations'),
+          fields(document, {graph: annotation, freshness: attention}));
+        row.append(element(document, 'p', annotation.message), metadata);
+      }
+      slots.append(row);
+    }
+    region.append(slots);
+    diagram.append(region);
+    if (direction === 'incoming') diagram.append(center);
+  }
+  section.append(diagram);
+  container.replaceChildren(section);
+}
+
 // Category controls use only counts from this stream's retained observation.
 function findingControls(container, input, category, change) {
   if (!change) return;

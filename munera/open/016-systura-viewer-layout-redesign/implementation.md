@@ -634,3 +634,21 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
   routes, dependencies, components, or project choices changed. Clojure standards
   were read; no Clojure changed. Design and plan reflect this slice. Task notes
   suffice; no completed UI feature or structure shift requires state.md.
+
+
+## 2026-11-17 — slice 3b: neighborhood DOM renderer
+
+- Added `renderNeighborhoodLayout` in the existing renderer. It consumes the pure
+  slot layout and exposes native endpoint and bundle controls, directed text
+  arrows, fixed-width slots, focus/hover title text, and separate graph/freshness
+  disclosures. Bundle counts retain exact statuses and unknown types.
+- This renderer is not yet consumed by the app. Next: wire regional updates,
+  selection and expansion state, then replace the old diagram and its obsolete
+  assertions. The application must retain node provenance and restore focus across
+  presentation updates. No reads, routes, dependencies, or components changed.
+- Verification: all 104 Node tests and the real-Chromium renderer check passed.
+  DOM checks cover navigation, direction, compact columns, unknown causes, and
+  bundle identity/counts without mocks. CSS layout, focus-visible titles, keyboard
+  activation, and full regression remain unverified for the new renderer.
+  Clojure standards were read; no Clojure changed. No new project choice or design
+  deviation. Task notes suffice for this unwired change; state.md remains accurate.

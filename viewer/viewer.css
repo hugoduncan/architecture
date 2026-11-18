@@ -99,3 +99,16 @@ h2, h3, p, li, summary { overflow-wrap: anywhere; }
   .relationship-line { flex-wrap: wrap; }
 }
 .relationship-line > * { min-width: 0; overflow-wrap: anywhere; }
+
+/* Fixed slots scroll locally rather than shrinking endpoint labels. */
+.interactive-neighborhood { overflow: auto; max-width: 100%; }
+.neighborhood-slots { display: flex; gap: 1rem; width: max-content; }
+.neighborhood-side { display: grid; gap: .5rem; }
+.neighborhood-side article { width: 12rem; overflow-wrap: anywhere; border-top: 2px solid; }
+.neighborhood-side article[data-attention="attention"] { border-top-style: dashed; }
+.neighborhood-side article[data-attention="unknown"] { border-top-style: dotted; }
+.neighborhood-side button { width: 100%; min-height: 2.5rem; overflow-wrap: anywhere; }
+.neighborhood-center { width: 12rem; align-self: center; overflow-wrap: anywhere; }
+.neighborhood-focus-title { display: none; }
+.neighborhood-side article:focus-within .neighborhood-focus-title,
+.neighborhood-side article:hover .neighborhood-focus-title { display: block; }

@@ -1,8 +1,8 @@
 <!doctype html><meta charset="utf-8"><title>Renderer checks</title>
 <div id="list"></div><div id="detail"></div><pre id="result">NOT RUN</pre>
 <script type="module">
-import { findingsAttention, listItems, detail } from '../presentation.mjs';
-import { renderFindingsAttention, renderRelationshipAttention, renderRelationshipTitles, renderList, renderDetail, renderDetailFreshness, renderRegionObservation, renderEvidenceAgreement } from '../render.mjs';
+import { neighborhoodLayout, findingsAttention, listItems, detail } from '../presentation.mjs';
+import { renderNeighborhoodLayout, renderFindingsAttention, renderRelationshipAttention, renderRelationshipTitles, renderList, renderDetail, renderDetailFreshness, renderRegionObservation, renderEvidenceAgreement } from '../render.mjs';
 const assert = (value, message) => { if (!value) throw Error(message); };
 try {
   const hostile = '<img src="https://example.invalid/attack" onerror="alert(1)">';
@@ -200,6 +200,31 @@ try {
     assert(!reported || disclosure.textContent.includes('failed-read-time'), 'CLI failure provenance reachable');
     assert(disclosure.textContent.includes(hostile) && !target.querySelector('img'), 'literal failure details');
   }
+  const neighborhoodRows = Array.from({length: 9}, (_, index) => ({
+    source: 'R1', target: `N${index}`, endpoint: `N${index}`,
+    kind: 'depends-on', pin: null, reviewable: true}));
+  const interactiveInput = {node, incoming: [], outgoing: neighborhoodRows};
+  renderNeighborhoodLayout(target, neighborhoodLayout(interactiveInput), select, () => {});
+  assert(target.querySelectorAll('button').length === 9, 'unknown reviewable rows stay individual');
+  const endpointControl = target.querySelector('button');
+  assert(endpointControl.getAttribute('aria-label').includes('R1 → N0'), 'directed accessible name');
+  endpointControl.click();
+  assert(selected === 'N0', 'neighborhood endpoint navigation');
+  assert(target.textContent.includes('9 retained with unknown type') &&
+    target.textContent.includes('Graph not loaded'), 'unknown types and causes visible');
+  assert(target.querySelector('.neighborhood-side').style.gridTemplateColumns === 'repeat(1, 12rem)' &&
+    target.querySelectorAll('.neighborhood-side')[1].style.gridTemplateColumns === 'repeat(2, 12rem)',
+    'compact slots do not shrink labels');
+  let expansion;
+  const bundledInput = {...interactiveInput, outgoing: neighborhoodRows.map(row =>
+    ({...row, kind: 'refines', reviewable: false}))};
+  renderNeighborhoodLayout(target, neighborhoodLayout(bundledInput), select,
+    (direction, kind) => { expansion = {direction, kind}; });
+  target.querySelector('button').click();
+  assert(expansion.direction === 'outgoing' && expansion.kind === 'refines', 'bundle identity');
+  assert(target.textContent.includes('not-reviewable') && target.textContent.includes('unknown types: 9'),
+    'bundle counts preserve meaning');
+
   renderEvidenceAgreement(target, {result: 'Evidence disagrees', note: 'Not approval',
     rows: [{value: 'Pin', outcome: 'disagree', read: 'source', statusValue: '1', nodeValue: '2'}]}, {});
   assert(target.dataset.priority === 'high', 'agreement priority');
