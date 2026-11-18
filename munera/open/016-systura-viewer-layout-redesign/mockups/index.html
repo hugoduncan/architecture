@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Task 016 layout mockups</title>
+<link rel="stylesheet" href="mockup.css"><style>body{overflow:auto;height:auto;display:block;padding:16px 24px;max-width:1100px} td,th{vertical-align:top;padding:4px 8px;border-top:1px solid var(--line);text-align:left} table{border-collapse:collapse}</style></head><body>
+<h1 style="font-size:18px">Task 016 — Systura viewer layout mockups</h1>
+<p>Static HTML. Same data in each (VIEW-R2 selected, entity filter <i>systura-viewer</i>). No behaviour, no product code. Open at ≥1280&nbsp;px width.</p>
+<ul><li><b>Current</b> (measured 1440×1000, VIEW-R2 selected): content capped at 1120&nbsp;px width; 142 list rows ≈ 214&nbsp;px each (30&nbsp;400&nbsp;px list);
+relationship rows ≈ 200&nbsp;px each, ID only; neighborhood SVG below the lists and not clickable; findings start at y&nbsp;≈&nbsp;31&nbsp;400&nbsp;px; page height 251&nbsp;256&nbsp;px.</li></ul>
+<table>
+<tr><th>Option</th><th>Shape</th><th>Strong for</th><th>Costs / risks</th></tr>
+<tr><td><a href="a-workbench.html">A — Workbench</a></td><td>Global bars; list | definition | links+graph; findings bottom drawer</td><td>Everything visible at once; small change from current two columns; links next to text</td><td>Three panes need ≥1280&nbsp;px; drawer competes for height</td></tr>
+<tr><td><a href="b-graph-first.html">B — Graph-first</a></td><td>Global bars; list | big graph + detail tabs | findings panel</td><td>Navigation by graph; overview intent (VIEW-R2) strongest</td><td>Definition hidden behind a tab; graph quality matters more; VIEW-D18 must change most</td></tr>
+<tr><td><a href="c-document-margins.html">C — Document + margins</a></td><td>Explore/Findings top-level views; list drawer | incoming | definition | outgoing</td><td>Reading and following links; direction is spatial (in left, out right); titles natural</td><td>Many links (VIEW-R1 has 19 incoming) make a long margin; findings not visible while exploring</td></tr>
+<tr><td><a href="d-table-split.html">D — Table + split</a></td><td>Sortable table with counts on top; detail split below</td><td>Scanning and comparing many propositions; finding counts per row</td><td>Less room for definition text; table columns need care at narrow widths</td></tr>
+</table>
+<h2 style="margin-top:16px">Common to all options</h2>
+<ul>
+<li>Navigation (Back, state, Refresh, provenance) and model summary/filters span the full width.</li>
+<li>List rows and relationship rows use one line; relationship rows show the endpoint title.</li>
+<li>Neighborhood nodes are links (keyboard focusable); the lists stay as the non-spatial route (VIEW-R11).</li>
+<li>Panels scroll independently; the page itself does not grow to 250&nbsp;000&nbsp;px.</li>
+<li>Per-region provenance becomes a compact line with a disclosure, not a block.</li>
+<li>At narrow widths (&lt;45rem), panes stack in one column (not shown).</li>
+</ul>
+</body></html>

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>C — Document with link margins — task 016 mockup</title>
+<link rel="stylesheet" href="mockup.css"><style>.doc { flex: 1; min-height: 0; display: grid; grid-template-columns: 280px 250px minmax(0,1fr) 250px; gap: 10px; padding: 8px; }
+.margin { overflow: auto; display: flex; flex-direction: column; gap: 6px; padding-top: 4px; }
+.card { display: flex; flex-direction: column; gap: 2px; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; color: var(--ink); }
+.card:hover { border-color: var(--accent); text-decoration: none; }
+.card .k { color: var(--muted); font-size: 11px; }
+.card button { align-self: flex-start; margin-top: 3px; font-size: 11px; }
+.margin.in .card { border-right: 3px solid #9aa6b5; }
+.margin.out .card { border-left: 3px solid #9aa6b5; }
+.page .body { max-width: 80ch; }</style></head>
+<body>
+<div class="mock-banner"><span>Task 016 static mockup — <b>C — Document with link margins</b></span><span>Definition in the centre; incoming links in the left margin, outgoing in the right (reads like the graph). List opens as a drawer. Findings are a top-level view.</span><span class="spacer"></span><span><a href="index.html">index</a> · <a href="a-workbench.html">A workbench</a> · <a href="b-graph-first.html">B graph-first</a> · <a href="c-document-margins.html">C document + margins</a> · <a href="d-table-split.html">D table + split</a></span></div>
+<div class="topbar" role="banner">
+  <span class="brand">Systura viewer <small>read-only prototype</small></span>
+  <nav class="tabs" style="border:0;padding:0"><a class="on" href="#">Explore</a><a href="#">Findings <span class="count">95 · 220</span></a></nav>
+  <button aria-label="Back">← Back</button>
+  <span class="seg" role="group" aria-label="Model state"><button aria-pressed="true">Working</button><button aria-pressed="false">HEAD</button></span>
+  <button>⟳ Refresh</button>
+  <span class="spacer"></span>
+  <span class="prov">HEAD <b>b8eeafb</b> · graph <b>working</b> 14:02:11 · <a href="#">provenance</a></span>
+</div>
+<div class="filterbar" role="search">
+  <input type="search" placeholder="Search ID or title" aria-label="Search ID or title">
+  <span class="facet">Entity <span class="chips">
+    <span class="chip">kaos-skill <b>18</b></span><span class="chip">systura <b>38</b></span><span class="chip">systura-cli <b>18</b></span><span class="chip on">systura-viewer <b>42</b></span><span class="chip">task-010 <b>10</b></span><span class="chip">task-012 <b>16</b></span></span></span>
+  <span class="facet">Type <span class="chips"><span class="chip">decisions <b>59</b></span><span class="chip">qualities <b>5</b></span><span class="chip">requirements <b>78</b></span></span></span>
+  <span class="facet">Lifecycle <span class="chips"><span class="chip">active <b>134</b></span><span class="chip">retired <b>8</b></span></span></span>
+  <span class="facet">Pending <span class="chips"><span class="chip">index <b>0</b></span><span class="chip">working <b>0</b></span></span></span>
+  <span class="spacer"></span>
+  <span class="count">Showing <b>42</b> of 142 · hidden by entity: 100</span> <button>Clear filters</button>
+</div>
+<div class="doc">
+  <section class="panel list" aria-label="Propositions"><header><h2>Propositions</h2><span class="count">42 of 142</span><span class="spacer"></span><button aria-label="Hide list">«</button></header><div class="body"><ul class="plist" aria-label="Propositions"><li class="group">Decisions</li><li tabindex="0"><span class="id">VIEW-D13</span><span class="t" title="Compose link evidence from separate public reads with an agreement check">Compose link evidence from separate public reads with an agreement check</span></li><li tabindex="0"><span class="id">VIEW-D14</span><span class="t" title="Require explicit choice among same-revision occurrences">Require explicit choice among same-revision occurrences</span></li><li tabindex="0"><span class="id">VIEW-D15</span><span class="t" title="Compare basis and current target as labeled literal panes">Compare basis and current target as labeled literal panes</span></li><li tabindex="0"><span class="id">VIEW-D16</span><span class="t" title="Resolve representation by override, region default, then fallback">Resolve representation by override, region default, then fallback</span></li><li tabindex="0"><span class="id">VIEW-D17</span><span class="t" title="Keep structural and freshness findings as separate streams">Keep structural and freshness findings as separate streams</span></li><li tabindex="0"><span class="id">VIEW-D18</span><span class="t" title="Provide a model summary and a neighborhood diagram as the overview">Provide a model summary and a neighborhood diagram as the overview</span></li><li tabindex="0"><span class="id">VIEW-D19</span><span class="t" title="Use one global state selector for model reads">Use one global state selector for model reads</span></li><li tabindex="0"><span class="id">VIEW-D20</span><span class="t" title="Accept known-conflict files only at startup">Accept known-conflict files only at startup</span></li><li tabindex="0"><span class="id">VIEW-D21</span><span class="t" title="Limit verification of prototype viewer tasks to a test budget">Limit verification of prototype viewer tasks to a test budget</span></li><li tabindex="0"><span class="id">VIEW-D22</span><span class="t" title="Inject nullable read infrastructure">Inject nullable read infrastructure</span></li><li tabindex="0"><span class="id">VIEW-D8</span><span class="t" title="Use Direct Semantic Inputs Before a Context Framework">Use Direct Semantic Inputs Before a Context Framework</span></li><li tabindex="0"><span class="id">VIEW-D9</span><span class="t" title="Display Definition Content as Literal Text">Display Definition Content as Literal Text</span></li><li class="group">Requirements</li><li tabindex="0"><span class="id">VIEW-R1</span><span class="t" title="Explore and Review Systura Models">Explore and Review Systura Models</span></li><li class="sel" aria-current="true" tabindex="0"><span class="id">VIEW-R2</span><span class="t" title="Explore Propositions Without Losing Context">Explore Propositions Without Losing Context</span></li><li tabindex="0"><span class="id">VIEW-R3</span><span class="t" title="Inspect Directed Typed Relationships">Inspect Directed Typed Relationships</span></li><li tabindex="0"><span class="id">VIEW-R4</span><span class="t" title="Identify Model State and Evidence Scope">Identify Model State and Evidence Scope</span></li><li tabindex="0"><span class="id">VIEW-R5</span><span class="t" title="Distinguish Consistency Findings from Review Judgments">Distinguish Consistency Findings from Review Judgments</span></li><li tabindex="0"><span class="id">VIEW-R6</span><span class="t" title="Inspect the Evidence for a Local Link Review">Inspect the Evidence for a Local Link Review</span></li><li tabindex="0"><span class="id">VIEW-R7</span><span class="t" title="Confirm No Source Change for One Outdated Link">Confirm No Source Change for One Outdated Link</span></li><li tabindex="0"><span class="id">VIEW-R8</span><span class="t" title="Apply Review Updates to the Working Repository">Apply Review Updates to the Working Repository</span></li><li tabindex="0"><span class="id">VIEW-R9</span><span class="t" title="Adapt Representation to Semantic Context">Adapt Representation to Semantic Context</span></li><li tabindex="0"><span class="id">VIEW-R10</span><span class="t" title="Prioritize Findings Without Hiding Their Meaning">Prioritize Findings Without Hiding Their Meaning</span></li><li tabindex="0"><span class="id">VIEW-R11</span><span class="t" title="Support Accessible Exploration and Review">Support Accessible Exploration and Review</span></li><li tabindex="0"><span class="id">VIEW-R12</span><span class="t" title="Make Loading and Failure States Explicit">Make Loading and Failure States Explicit</span></li><li tabindex="0"><span class="id">VIEW-R13</span><span class="t" title="Keep Local Repository Operations Safe">Keep Local Repository Operations Safe</span></li><li tabindex="0"><span class="id">VIEW-R14</span><span class="t" title="Maintain Prototype Maturity">Maintain Prototype Maturity</span></li><li tabindex="0"><span class="id">VIEW-R15</span><span class="t" title="Use the Systura CLI as the Graph Provider">Use the Systura CLI as the Graph Provider</span></li></ul></div></section>
+  <aside class="margin in" aria-label="Incoming relationships"><h3>Incoming · 3</h3>
+    <a class="card" href="#"><span class="k">addresses ← <span class="badge b-warn">missing pin</span></span><b>VIEW-D18</b><span>Provide a model summary and a neighborhood diagram as the overview</span><button>Inspect evidence</button></a><a class="card" href="#"><span class="k">addresses ← <span class="badge b-warn">missing pin</span></span><b>VIEW-D8</b><span>Use Direct Semantic Inputs Before a Context Framework</span><button>Inspect evidence</button></a><a class="card" href="#"><span class="k">addresses ← <span class="badge b-warn">missing pin</span></span><b>VIEW-D9</b><span>Display Definition Content as Literal Text</span><button>Inspect evidence</button></a>
+  </aside>
+  <article class="panel page" aria-label="Selected proposition"><header style="display:block"><div class="dhead"><span class="id">VIEW-R2</span><span class="title">Explore Propositions Without Losing Context</span>
+  <span class="badge b-type">requirement</span><span class="badge b-ok">active</span><span class="badge b-none">not pending</span></div>
+<div class="meta"><span>entity <b>systura-viewer</b></span><span>revision <b>1</b></span><span>committed <b>VIEW-R2@1</b></span>
+  <span>location <b>systura/systura-viewer/requirements/VIEW-R2-explore-…-context.md</b></span><span class="stale-ok">node read working 14:02:12 · <a href="#">provenance</a></span></div></header>
+    <div class="body"><pre># VIEW-R2 Explore Propositions Without Losing Context
+
+Revision: 1
+
+## Subject
+
+Finding and navigating propositions in a loaded model.
+
+## Required outcome or constraint
+
+Provide a graph overview, a searchable list, and a proposition detail view.
+Search by ID and title; filter by entity, proposition type, and lifecycle.
+Include isolated and retired propositions in the available model. Show active
+filters, visible and total counts, and a way to restore the full scope.
+
+Preserve selected logical identity across views and support return to the prior
+selection. Detail exposes ID, title, entity, type, revision, lifecycle, location,
+and the selected definition content. Do not treat retired as deleted or approved.
+
+## Rationale/source
+
+Exploration refines VIEW-R1. The semantic-UI skill separates overview, list-item, and detail intent while preserving the domain identity.
+
+## Satisfaction criterion
+
+- Find an isolated proposition by ID and title, inspect it, and return to the
+  prior selection after following a link.
+- Select one proposition in each view; its identity and state agree in all views.
+- Filter out retired records, observe the omitted count, then restore them.
+
+These are proposed acceptance checks, not implementation or evaluation evidence.
+
+## Relationships
+
+- Refines: [VIEW-R1 — Explore and Review Systura Models](VIEW-R1-explore-and-review-systura-models.md)
+</pre><details style="margin-top:10px"><summary><b>Retained history</b></summary><button>Load</button></details></div></article>
+  <aside class="margin out" aria-label="Outgoing relationships"><h3>Outgoing · 1</h3>
+    <a class="card" href="#"><span class="k">→ refines <span class="badge b-none">not reviewable</span></span><b>VIEW-R1</b><span>Explore and Review Systura Models</span></a>
+    <h3 style="margin-top:14px">Neighborhood</h3><div class="graph"><svg viewBox="0 0 300 200" role="group" aria-label="Neighborhood of VIEW-R2: 3 incoming, 1 outgoing"><defs><marker id="ar" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="arrow" d="M0,0L10,5L0,10z"/></marker></defs><path d="M94,36.0 C97.0,36.0 97.0,100.0 100.0,100.0" marker-end="url(#ar)"/><text class="edge" x="100" y="32.0">addresses · missing pin</text><a class="node" href="#" aria-label="Open VIEW-D18: Provide a model summary and a neighborhood diagram as the overview"><rect x="10" y="24.0" width="84" height="24"/><text class="nid" x="52.0" y="38.0" text-anchor="middle">VIEW-D18</text><title>Open VIEW-D18</title></a><path d="M94,100.0 C97.0,100.0 97.0,100.0 100.0,100.0" marker-end="url(#ar)"/><text class="edge" x="100" y="96.0">addresses · missing pin</text><a class="node" href="#" aria-label="Open VIEW-D8: Use Direct Semantic Inputs Before a Context Framework"><rect x="10" y="88.0" width="84" height="24"/><text class="nid" x="52.0" y="102.0" text-anchor="middle">VIEW-D8</text><title>Open VIEW-D8</title></a><path d="M94,164.0 C97.0,164.0 97.0,100.0 100.0,100.0" marker-end="url(#ar)"/><text class="edge" x="100" y="160.0">addresses · missing pin</text><a class="node" href="#" aria-label="Open VIEW-D9: Display Definition Content as Literal Text"><rect x="10" y="152.0" width="84" height="24"/><text class="nid" x="52.0" y="166.0" text-anchor="middle">VIEW-D9</text><title>Open VIEW-D9</title></a><path d="M200.0,100.0 L206,100.0" marker-end="url(#ar)"/><text class="edge" x="203.0" y="94.0" text-anchor="middle">refines</text><a class="node" href="#" aria-label="Open VIEW-R1: Explore and Review Systura Models"><rect x="206" y="88.0" width="84" height="24"/><text class="nid" x="248.0" y="102.0" text-anchor="middle">VIEW-R1</text><title>Open VIEW-R1</title></a><g class="node center" aria-current="true"><rect x="100.0" y="80.0" width="100" height="40"/><text class="nid" x="150.0" y="94.0" text-anchor="middle">VIEW-R2</text><title>VIEW-R2 Explore Propositions Without Losing Context (selected)</title></g></svg></div>
+  </aside>
+</div>
+</body></html>

@@ -1,0 +1,136 @@
+# Systura viewer layout redesign
+
+## Intent
+
+Make the Systura viewer layout efficient and coherent. A developer must see the
+selected proposition, its links, and the global controls at the same time, without
+long page scrolls. The layout must be a design, not a side effect of the DOM order.
+Success means that one selected layout replaces the current layout, and all
+current read-only behavior stays the same.
+
+Status: **design in progress.** The layout option is not selected. The
+[mockups](mockups/index.html) support the discussion. Write `plan.md` and
+`steps.md` after the selection.
+
+## Problem
+
+The task-014 and task-015 work added regions in DOM order. Nobody designed the
+page layout. Measured on 2026-11-17, at 1440×1000 px, with VIEW-R2 selected, on
+this repository (142 propositions):
+
+1. **Width is lost.** `main` has a maximum width of 70rem (1120 px). At 1440 px,
+   320 px of width stays empty.
+2. **Global controls are in one column.** Graph observation, model summary, and
+   facet filters are in the left column. They apply to the full page, not only
+   to the list. The model summary is 417 px high.
+3. **List rows are tall.** Each list row shows its fields as a vertical
+   definition list. A row is approximately 214 px high. The list is
+   approximately 30,400 px high.
+4. **Relationship rows are tall and show no titles.** Each incoming or outgoing
+   row shows source, target, direction, kind, pin, and meaning as vertical fields.
+   A row is approximately 200 px high. The row shows the endpoint ID but not the
+   endpoint title. The node read (`node --content`) does not supply endpoint titles.
+5. **The graph is not interactive.** The neighborhood SVG is below the
+   relationship lists. Its nodes cannot be selected. VIEW-D18 selected this
+   behavior: "a non-interactive SVG … Navigation stays in the lists."
+6. **Findings are at the bottom of a very long page.** Structural findings start
+   at y ≈ 31,400 px. The page is 251,256 px high. Freshness findings use 178,153 px.
+7. **Provenance blocks repeat.** Each region shows a "Read state" block and a
+   provenance disclosure. These blocks use vertical space in each region.
+
+## Context
+
+Enclosing purposes, qualities, and decisions from the
+[viewer model](../../../systura/systura-viewer/INDEX.md):
+
+1. VIEW-R2: graph overview, searchable list, and detail; active filters and counts.
+2. VIEW-R3: directed typed relationships.
+3. VIEW-R4: state and per-read provenance. Each displayed value comes from one
+   observation.
+4. VIEW-R9: representation follows intent and context, such as available space.
+5. VIEW-R10: findings priority without hidden meaning.
+6. VIEW-R11: keyboard operation, visible focus, a non-spatial route, and use at
+   narrow widths.
+7. VIEW-D4: plain HTML, CSS, and JavaScript; no build step and no layout engine.
+8. VIEW-D13/D17/D19: separate observations, separate finding streams, and one
+   global state selector.
+9. VIEW-D18: model summary and a non-interactive neighborhood diagram. This task
+   can change the interaction part. See [project decisions](project-decisions.md).
+10. VIEW-D21: prototype test budget.
+
+**Base:** task 015 is closed. This task changes the presentation of the task-015
+viewer. It keeps the six fixed CLI reads, read ordering, state rules, and
+failure behavior.
+
+## Scope
+
+In scope:
+
+- Page structure: global bar, filter and summary bar, panes, and findings placement.
+- Use of the full viewport width, with panes that scroll independently.
+- One-line list rows and one-line relationship rows.
+- Endpoint titles in relationship rows.
+- Selectable neighborhood nodes that open the endpoint, with keyboard access.
+- Compact per-region provenance: one line, with the full detail in a disclosure.
+- Compact findings presentation, with category counts visible.
+- Narrow-width fallback (one column) that keeps all content reachable.
+
+Out of scope:
+
+- New CLI reads, new CLI fields, or changes to the CLI.
+- Whole-model graph layout. VIEW-D18 requires a separate decision for this.
+- Writes, review judgments, and pin confirmation.
+- Persistent layout preferences.
+- Visual theme work beyond what the layout needs.
+
+## Constraints
+
+- Do not change domain meaning, read routes, read order, or observation rules.
+- Endpoint titles come from the graph read, not the node read. Show them as
+  annotations of the graph observation. Use the same pattern as the current list
+  membership annotation (`renderMembership`). When the graph read is stale,
+  failed, or does not contain the endpoint, show the ID only, with a clear state.
+  Do not put a graph-read title in the node-read fields.
+- Keep the lists as a non-spatial route (VIEW-R11). Graph nodes are an additional
+  route, not the only route.
+- Graph nodes must have accessible names and keyboard focus.
+- Definition text stays literal (VIEW-D9).
+- Structural and freshness findings stay separate streams (VIEW-D17).
+- Keep the 320 px layout check. All content must stay reachable at narrow widths.
+
+## Layout options
+
+See [mockups/index.html](mockups/index.html). Each mockup uses the same data:
+VIEW-R2 selected, with the entity filter set to `systura-viewer`.
+
+| Option | Shape |
+|---|---|
+| [A — Workbench](mockups/a-workbench.html) | Global bars; list, definition, and links with graph in three panes; findings in a bottom drawer |
+| [B — Graph-first](mockups/b-graph-first.html) | Global bars; list; large graph above detail tabs; findings in a side panel |
+| [C — Document with link margins](mockups/c-document-margins.html) | Explore and Findings views; list drawer; incoming links left of the definition, outgoing links right |
+| [D — Table with split detail](mockups/d-table-split.html) | Sortable proposition table with counts above; detail below in two columns |
+
+All options share these properties: full-width global bars, one-line rows,
+endpoint titles, selectable graph nodes, independent pane scrolling, and compact
+provenance.
+
+Open questions:
+
+1. Which option, or which combination?
+2. Findings: drawer, side panel, separate view, or table tab?
+3. Is a whole-model overview needed now? It is out of scope in this task.
+4. How large must the graph be? Large neighborhoods exist; VIEW-R1 has 19
+   incoming links.
+
+## Acceptance (draft; complete after the layout selection)
+
+- At 1440×900 px, the page does not scroll. Panes scroll independently.
+- Global controls, state, provenance summary, search, facets, and model summary
+  span the full width.
+- A list row and a relationship row each use one line at desktop widths.
+- Each relationship row shows the endpoint title from the graph observation, or
+  an explicit state when no title is available.
+- Selection of a neighborhood node opens that endpoint, by pointer and by keyboard.
+- At 320 px width, all content and actions stay reachable.
+- All current read-only behavior and its tests continue to pass, except tests
+  that check the replaced layout.
