@@ -178,6 +178,6 @@ Record results and limits in `implementation.md`, with evidence or commit refere
   line 231) that requires `style.gridTemplateColumns` to equal
   `repeat(1, 12rem)` and `repeat(2, 12rem)`. It fixes the CSS mechanism and the
   exact width, not the behavior. Assert the observable result instead: one slot
-  column at 8 nodes and two columns above 8, from the slot positions, without
+  column at 8 or fewer nodes and two columns above 8, from the slot positions, without
   label shrinkage. The geometry checks at about lines 252–255 already measure
   width and overlap.
