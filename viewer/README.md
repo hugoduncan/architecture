@@ -104,7 +104,10 @@ Use the graph mode control without changing the selected definition:
   Cards show full-model scope counts, even when descendants are filtered out.
   Selecting a card opens its neighborhood.
 - **Model map:** propositions grouped by entity at fixed positions. Filters and
-  selection do not move nodes. Selecting a node stays in map mode and highlights
+  selection do not move nodes. Node boxes have a fixed size and show a shortened
+  label; the full title appears in the box on focus or hover and scrolls in the
+  box, so it does not cover adjacent nodes. Accessible names contain the full
+  identity. Selecting a node stays in map mode and highlights
   its links. Status text and line styles supplement color.
 
 Top level and Model map use all list filters and show hidden counts. Use
@@ -195,9 +198,13 @@ checks are deferred. Use separate Git tools for diffs, staging, and commits.
 ## Verification evidence
 
 The task-016 full regression on 2026-11-18 passed 408 Python tests and 113 Node
-tests. A subsequent narrow-layout wrapping fix passed the existing real-Chromium
-layout smoke and all 113 Node tests; full Python regression was not repeated
-after that CSS change. Tests use real repositories, child processes, HTTP, and
+tests. Later test-review changes removed test-only product code (the legacy SVG
+neighborhood path, the default links destination of `renderDetail`, and
+test-only presentation exports) and changed many tests. `node --test
+viewer/tests/*.test.mjs` now runs 111 tests, and all pass. The last full viewer
+run after these changes had 145 tests; only the 4 launcher tests failed, because
+that run was in the background. The launcher tests pass in the foreground. Later
+changes have focused checks only. Tests use real repositories, child processes, HTTP, and
 Chromium, without mocks. Node is a test tool, not a service runtime dependency.
 
 From the checkout root:
@@ -230,9 +237,11 @@ tabs, restore rails, keyboard navigation, and long-value layout at 1440×900 and
 320×800. The final automated keyboard review and measurements of a 142-proposition
 model are complete. At 1440×900, measured modes had no page scrolling; at 320 px,
 all modes stayed within the page width but required long document scrolling.
-The review follow-ups corrected long-ID map overlap and stale handoff documentation.
-Focused renderer, layout, and keyboard checks passed after the map correction;
-the full Python regression was not repeated. No manual visual inspection, spoken
+The review follow-ups corrected long-ID map overlap and stale handoff
+documentation. Test-review follow-ups then removed test-only product code and
+made tests independent of CSS mechanisms and internal representations. Focused
+renderer, layout, keyboard, observation, and Node checks passed after these
+changes; the full Python regression was not repeated in the foreground. No manual visual inspection, spoken
 screen-reader check, large-model performance claim, or full layout conformance is
 implied. See the [task-016 checklist](../munera/open/016-systura-viewer-layout-redesign/steps.md)
 and [implementation evidence](../munera/open/016-systura-viewer-layout-redesign/implementation.md)
@@ -240,6 +249,10 @@ for completed work and verification limits.
 
 See the [task-015 checklist](../munera/closed/015-systura-viewer-read-only-inspection/steps.md)
 and [acceptance evidence](../munera/closed/015-systura-viewer-read-only-inspection/evidence-acceptance.md)
-for coverage and limits. VIEW-D13–VIEW-D20 record the eight implemented choices;
-record, index, and documentation-link validation is complete. No full viewer conformance, production readiness,
+for coverage and limits. VIEW-D13–VIEW-D20 record the eight task-015 choices.
+VIEW-D24 replaces retired VIEW-D18. VIEW-D23–VIEW-D29 record the task-016
+choices: graph-first layout, selectable neighborhoods, graph-sourced titles,
+freshness-derived attention, three graph modes, neighborhood bundling, and
+multi-select type filters. Record, index, and documentation-link validation is
+complete. No full viewer conformance, production readiness,
 or acceptance of CLI tasks 012/013 is claimed.

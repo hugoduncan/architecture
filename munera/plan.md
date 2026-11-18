@@ -4,9 +4,11 @@
    — implementation and Systura handoff complete. Automated keyboard review and
    142-proposition layout measurements are recorded in the
    [implementation evidence](open/016-systura-viewer-layout-redesign/implementation.md).
-   Both implementation-review follow-ups are addressed: bounded long-ID map
-   labels and corrected handoff documentation. Focused checks pass; full Python
-   regression was not repeated after the map fix. Next: review follow-up changes
-   and decide task closure. No conformance or approval claim.
+   Implementation, test, and documentation review follow-ups are addressed:
+   bounded long-ID map labels, removal of test-only product code, and
+   behavior-based tests. 111 Node tests pass; later changes have focused checks
+   only. Open: the design-status step (prune the progress log in `design.md`),
+   which needs a pass that can edit `design.md`. Next: that step, then decide
+   task closure. No conformance or approval claim.
 
 Closed tasks are in [closed/](closed/).

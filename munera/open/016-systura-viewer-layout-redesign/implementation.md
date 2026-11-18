@@ -1521,3 +1521,18 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
 ## 2026-11-18 — documentation review
 
 - Added 3 steps to be addressed. The design-status step is still open.
+
+## 2026-11-18 — review follow-up 19: documentation review
+
+- Addressed 3 of 4 open review steps.
+- `viewer/README.md`, `ramora/systura-viewer.md`, and `munera/plan.md` now state
+  111 Node tests, the last full run (145 tests; 4 launcher failures from the
+  background run only), and that the test-review changes have focused checks
+  only. `munera/plan.md` names the open design-status step.
+- README and Ramora name VIEW-D23–VIEW-D29 and state that VIEW-D24 replaces
+  retired VIEW-D18. Ramora describes the three graph modes.
+- README Model map item describes the bounded labels and full text on focus or
+  hover.
+- Verification: 111 Node tests pass. Prose-only edits; no browser tests repeated.
+- Design-status step blocked: it requires a `design.md` edit; this pass has
+  `design.md` as read-only context.

@@ -457,7 +457,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
 
 ## Documentation review follow-up — 2026-11-18
 
-- [ ] Update the verification statements after the test-review changes.
+- [x] Update the verification statements after the test-review changes.
   `viewer/README.md` (Verification evidence), `ramora/systura-viewer.md`
   (Product scope), and the task entry in `munera/plan.md` say that only the
   map correction and documentation fixes followed the full regression, and the
@@ -471,7 +471,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
   `munera/plan.md` also still says "Next: review follow-up changes", with no
   reference to the open design-status step. Keep the existing limits.
 
-- [ ] Correct the decision references. `viewer/README.md` (last paragraph) and
+- [x] Correct the decision references. `viewer/README.md` (last paragraph) and
   `ramora/systura-viewer.md` (Usage and evidence) say that VIEW-D13–VIEW-D20
   record the eight implemented choices. VIEW-D18 is retired and VIEW-D24
   replaces it; neither document names VIEW-D23–VIEW-D29, which
@@ -481,7 +481,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
   Name VIEW-D23–VIEW-D29, state that VIEW-D24 replaces retired VIEW-D18, and
   describe the current overview.
 
-- [ ] Document the bounded model-map labels in the Model map item of
+- [x] Document the bounded model-map labels in the Model map item of
   `viewer/README.md`. Review follow-up "map labels" changed map links to
   shortened labels with the full text available on focus or hover. The README
   describes full titles on focus or hover only for the neighborhood.

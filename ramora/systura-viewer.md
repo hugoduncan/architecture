@@ -2,9 +2,11 @@
 
 The Systura viewer is a read-only prototype for inspecting propositions and typed
 relationships in a local Git worktree. A local Python service uses public Systura
-CLI reads and serves packaged browser assets. It supports Working/HEAD selection, search and facets, a model summary and
-neighborhood diagram, separate structural and freshness findings, literal detail,
-retained history, link evidence, and manual refresh.
+CLI reads and serves packaged browser assets. It supports Working/HEAD selection, search and facets with multi-select type
+filters, a model summary, three graph modes (selectable neighborhood, top-level
+cards, and a fixed model map), separate structural and freshness findings in a
+findings drawer, literal detail, retained history, link evidence, and manual
+refresh.
 
 This is separate from the [EventStorming viewer](event-storming-viewer.md), which
 opens board data in a browser without a local service.
@@ -27,8 +29,9 @@ reload and failed-read retries require explicit action.
 
 The [task-015 evidence map](../munera/closed/015-systura-viewer-read-only-inspection/evidence-acceptance.md)
 records executed checks and their limits. Native-select keyboard activation and
-basic accessibility reconciliation are complete. The eight project choices are
-recorded as VIEW-D13–VIEW-D20. This evidence does not establish approval, full
+basic accessibility reconciliation are complete. The eight task-015 choices are
+recorded as VIEW-D13–VIEW-D20. VIEW-D24 replaces retired VIEW-D18, and
+VIEW-D23–VIEW-D29 record the task-016 choices. This evidence does not establish approval, full
 conformance, or completion of later review follow-ups; see the task checklist.
 
 ## Product scope
@@ -41,8 +44,11 @@ implemented. Task 016 adds selectable neighborhoods, top-level cards, and a fixe
 whole-model spatial map, with type filters, a findings drawer, and width rails.
 Its implementation handoff, automated keyboard review, and 142-proposition layout
 measurements are complete. Narrow pages still require long scrolling. The later
-review follow-ups corrected long-ID map overlap and stale documentation; focused
-checks passed without repeating the full Python regression. No manual visual,
+review follow-ups corrected long-ID map overlap and stale documentation. Test
+review follow-ups then removed test-only product code and changed many tests.
+Now 111 Node tests pass; the last full viewer run had 145 tests, and only the 4
+launcher tests failed because that run was in the background. These later
+changes have focused checks only. No manual visual,
 spoken screen-reader, large-model performance, or full conformance claim is made.
 See the [task evidence](../munera/open/016-systura-viewer-layout-redesign/implementation.md).
 Git diffs, staging, and commits remain in separate Git tools.
