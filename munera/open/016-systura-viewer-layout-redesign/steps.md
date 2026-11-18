@@ -271,7 +271,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
 
 ## Test review follow-up 5 — 2026-11-18
 
-- [ ] Make the map-position checks in `viewer/tests/keyboard.mjs` (about lines
+- [x] Make the map-position checks in `viewer/tests/keyboard.mjs` (about lines
   89, 106, and 116) independent of the inline-style mechanism. They compare
   `node.style.cssText` of each `#model-map a` before and after Widen graph,
   rail restore, and 320/1440 px resizing. A change from inline styles to CSS

@@ -86,7 +86,16 @@ try {
     assert.deepEqual(await evaluate(`['graph', 'detail-node', 'detail-status', 'structural', 'freshness'].map(region => document.querySelector('#' + region + '-observation').textContent)`), overviewObservations);
   }
   // Width controls change visibility only; both rails restore keyboard focus.
-  const mapPositions = await evaluate(`[...document.querySelectorAll('#model-map a')].map(node => [node.textContent, node.style.cssText])`);
+  // Rendered node positions relative to the map canvas, and the canvas size.
+  const mapPlaces = `(() => {
+    const canvas = document.querySelector('#model-map .model-map-canvas').getBoundingClientRect();
+    return [[Math.round(canvas.width), Math.round(canvas.height)],
+      ...[...document.querySelectorAll('#model-map a')].map(node => {
+        const bounds = node.getBoundingClientRect();
+        return [node.textContent, Math.round(bounds.left - canvas.left), Math.round(bounds.top - canvas.top)];
+      })];
+  })()`;
+  const mapPositions = await evaluate(mapPlaces);
   for (const [restore, activate] of [
     ['#restore-list', enter], ['#restore-links', () => key(' ', 'Space', 32)],
   ]) {
@@ -103,7 +112,7 @@ try {
     assert.equal(await evaluate(`document.activeElement.id === 'widen-graph' && document.activeElement.matches(':focus-visible') && document.querySelector('#widen-graph').getAttribute('aria-pressed') === 'false' && !document.querySelector('#list-pane').hidden && !document.querySelector('#links-pane').hidden && document.querySelector('#restore-list').hidden && document.querySelector('#restore-links').hidden`), true);
     assert.equal(await evaluate(`document.querySelector('#detail h2').textContent`), 'R1');
     assert.equal(await evaluate(`document.querySelector('#graph-mode').value`), 'model-map');
-    assert.deepEqual(await evaluate(`[...document.querySelectorAll('#model-map a')].map(node => [node.textContent, node.style.cssText])`), mapPositions);
+    assert.deepEqual(await evaluate(mapPlaces), mapPositions);
     assert.deepEqual(await evaluate(`['graph', 'detail-node', 'detail-status', 'structural', 'freshness'].map(region => document.querySelector('#' + region + '-observation').textContent)`), overviewObservations);
   }
   // Resizing must retain the keyboard route, selection, and fixed map slots.
@@ -113,7 +122,7 @@ try {
     });
     assert.equal(await evaluate(`document.querySelector('#detail h2').textContent`), 'R1');
     assert.equal(await evaluate(`document.querySelector('#graph-mode').value`), 'model-map');
-    assert.deepEqual(await evaluate(`[...document.querySelectorAll('#model-map a')].map(node => [node.textContent, node.style.cssText])`), mapPositions);
+    assert.deepEqual(await evaluate(mapPlaces), mapPositions);
     assert.deepEqual(await evaluate(`['graph', 'detail-node', 'detail-status', 'structural', 'freshness'].map(region => document.querySelector('#' + region + '-observation').textContent)`), overviewObservations);
     await focus('#widen-graph');
     await enter();

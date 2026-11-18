@@ -1353,3 +1353,14 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
 ## 2026-11-18 — test review 5
 
 - Added 1 step to be addressed. The design-status step is still open.
+
+## 2026-11-18 — review follow-up 11: test review 5
+
+- Addressed 1 of 2 open review steps.
+- `keyboard.mjs`: map-position checks compare the canvas size and each node's
+  text and rendered position relative to the map canvas
+  (`getBoundingClientRect`), not `style.cssText`, after Widen graph, both rail
+  restores, and 320/1440 px resizing.
+- Verification: the keyboard exploration flow passes.
+- Design-status step blocked: it requires a `design.md` edit; this pass has
+  `design.md` as read-only context.
