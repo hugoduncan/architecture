@@ -1185,3 +1185,11 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
   at desktop and narrow widths. All 113 Node tests and six Chromium renderer,
   layout, and keyboard tests pass. Full Python regression and manual checks were
   not repeated. No new component or architectural choice. Design is unchanged.
+
+## 2026-11-18 — review follow-up: handoff documentation
+
+- Addressed 1 review step. Updated the viewer guide, Ramora scope, and Munera
+  task entry to separate completed implementation and measurements from the later
+  review fixes. Preserved narrow-scroll and verification limits. Checked changed
+  local Markdown links and diff whitespace; no tests repeated for prose-only edits.
+  No new decision, component, or feature shift; state.md remains accurate.

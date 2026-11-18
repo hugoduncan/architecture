@@ -227,10 +227,16 @@ Port-80 rules have parsed-header coverage only, not a live port-80 check.
 
 Task 016 adds automated checks for graph modes, bundles, type filters, drawer
 tabs, restore rails, keyboard navigation, and long-value layout at 1440×900 and
-320×800. Final model-scale measurements and the final keyboard acceptance review
-remain open; fixture checks do not establish full layout conformance. See the
-[task-016 checklist](../munera/open/016-systura-viewer-layout-redesign/steps.md)
-for current work and verification limits.
+320×800. The final automated keyboard review and measurements of a 142-proposition
+model are complete. At 1440×900, measured modes had no page scrolling; at 320 px,
+all modes stayed within the page width but required long document scrolling.
+The review follow-ups corrected long-ID map overlap and stale handoff documentation.
+Focused renderer, layout, and keyboard checks passed after the map correction;
+the full Python regression was not repeated. No manual visual inspection, spoken
+screen-reader check, large-model performance claim, or full layout conformance is
+implied. See the [task-016 checklist](../munera/open/016-systura-viewer-layout-redesign/steps.md)
+and [implementation evidence](../munera/open/016-systura-viewer-layout-redesign/implementation.md)
+for completed work and verification limits.
 
 See the [task-015 checklist](../munera/closed/015-systura-viewer-read-only-inspection/steps.md)
 and [acceptance evidence](../munera/closed/015-systura-viewer-read-only-inspection/evidence-acceptance.md)

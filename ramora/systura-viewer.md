@@ -36,9 +36,16 @@ conformance, or completion of later review follow-ups; see the task checklist.
 The [Systura viewer product model](../systura/systura-viewer/INDEX.md) links to the
 authoritative requirements and decisions. The implemented prototype does not
 establish full product conformance. Review judgments, pin reconciliation, and
-repository writes are deferred. Editing, whole-model spatial graph layout, and persistent
-browser state are not implemented. Git diffs, staging, and commits remain in
-separate Git tools.
+repository writes are deferred. Editing and persistent browser state are not
+implemented. Task 016 adds selectable neighborhoods, top-level cards, and a fixed
+whole-model spatial map, with type filters, a findings drawer, and width rails.
+Its implementation handoff, automated keyboard review, and 142-proposition layout
+measurements are complete. Narrow pages still require long scrolling. The later
+review follow-ups corrected long-ID map overlap and stale documentation; focused
+checks passed without repeating the full Python regression. No manual visual,
+spoken screen-reader, large-model performance, or full conformance claim is made.
+See the [task evidence](../munera/open/016-systura-viewer-layout-redesign/implementation.md).
+Git diffs, staging, and commits remain in separate Git tools.
 
 ### Read infrastructure
 

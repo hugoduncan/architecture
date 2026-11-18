@@ -117,7 +117,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
   113 Node tests and six Chromium renderer, layout, and keyboard tests; the full
   Python regression was not repeated.
 
-- [ ] Reconcile the viewer documentation with the completed handoff.
+- [x] Reconcile the viewer documentation with the completed handoff.
   `viewer/README.md` still says final model-scale measurements and the final
   keyboard review remain open, although implementation slices 5d and 5f record
   them. `ramora/systura-viewer.md` still says whole-model spatial graph layout is
