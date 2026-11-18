@@ -284,7 +284,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
 
 ## Test review follow-up 6 — 2026-11-18
 
-- [ ] Make `tests/test_systura_viewer_browser_neighborhood.py` (about lines
+- [x] Make `tests/test_systura_viewer_browser_neighborhood.py` (about lines
   49–52 and 122) independent of the encoding of the focus-restoration key.
   `identity`, `endpoint`, `label`, `forward`, and `mapNode` parse
   `dataset.graphControl` as JSON and read array positions (direction, source,
@@ -300,7 +300,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
   only for equality across replacement; that use is correct. Run the
   neighborhood check.
 
-- [ ] Remove the residual exact-style assertion in `viewer/tests/render.html`
+- [x] Remove the residual exact-style assertion in `viewer/tests/render.html`
   (about line 377): "selected unknown edge is dotted" requires
   `strokeDasharray !== 'none'`. This forbids a solid line for unknown links,
   which the design does not require (VIEW-R10, VIEW-R11 require only line style

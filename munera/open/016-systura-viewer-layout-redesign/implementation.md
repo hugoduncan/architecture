@@ -1368,3 +1368,16 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
 ## 2026-11-18 — test review 6
 
 - Added 2 steps to be addressed. The design-status step is still open.
+
+## 2026-11-18 — review follow-up 12: test review 6
+
+- Addressed 2 of 3 open review steps.
+- Neighborhood check: side from the rendered side region; source, target, and
+  kind from the visible row text; direction checked against the side and the
+  selected center; accessible names checked for the same facts; map nodes found
+  by accessible name. `dataset.graphControl` is not read.
+- `render.html`: removed the dash requirement on the selected unknown map edge;
+  kept its `data-attention === 'unknown'` check.
+- Verification: 111 Node tests, the renderer check, and the neighborhood check pass.
+- Design-status step blocked: it requires a `design.md` edit; this pass has
+  `design.md` as read-only context.

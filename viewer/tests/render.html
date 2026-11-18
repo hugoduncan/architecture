@@ -373,8 +373,7 @@ try {
   const mapEdges = [...target.querySelectorAll('.model-map-edges path')];
   assert(mapEdges.length === 2, 'visible endpoint edges rendered');
   const selectedEdge = mapEdges.find(edge => edge.dataset.selected === 'true');
-  assert(selectedEdge.dataset.attention === 'unknown' &&
-    getComputedStyle(selectedEdge).strokeDasharray !== 'none', 'selected unknown edge is dotted');
+  assert(selectedEdge.dataset.attention === 'unknown', 'selected edge is unknown');
   const otherEdge = mapEdges.find(edge => edge !== selectedEdge);
   assert(otherEdge.dataset.selected !== 'true' && prominence(selectedEdge) > prominence(otherEdge),
     'selection emphasizes only incident links');

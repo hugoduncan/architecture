@@ -46,10 +46,24 @@ const select = async id => {
 };
 const diagram = () => doc.querySelector('.interactive-neighborhood');
 const rows = () => [...diagram().querySelectorAll('article')];
-const identity = row => JSON.parse(row.querySelector('a').dataset.graphControl);
-const endpoint = row => identity(row)[0] === 'incoming' ? identity(row)[1] : identity(row)[3];
-const label = row => identity(row)[2];
-const forward = row => row.textContent.includes(`${identity(row)[1]} → ${identity(row)[3]}`);
+// Read observable output only: the side region name and the visible row text
+// "source → target; kind; ...". The focus-restoration key is not inspected.
+const side = row => row.closest('.neighborhood-slots > section').getAttribute('aria-label');
+const fact = row => {
+  const text = [...row.querySelectorAll('p')].map(p => p.textContent).find(t => t.includes(' → '));
+  const [arrow, kind] = text.split('; ');
+  const [source, target] = arrow.split(' → ');
+  return {source, target, kind};
+};
+const centerId = () => diagram().querySelector('.neighborhood-center').textContent.replace('Selected: ', '');
+const endpoint = row => side(row) === 'incoming' ? fact(row).source : fact(row).target;
+const label = row => fact(row).kind;
+// Direction is checked against the side region and the selected center.
+const forward = row => side(row) === 'incoming'
+  ? fact(row).target === centerId() && fact(row).source !== undefined
+  : fact(row).source === centerId() && fact(row).target !== undefined;
+const named = row => row.querySelector('a').getAttribute('aria-label')
+  .includes(`${fact(row).source} → ${fact(row).target}; ${fact(row).kind}`);
 let outcome;
 try {
   await wait(() => ready('freshness'));
@@ -61,12 +75,13 @@ try {
     }
     await select('D1');
     assert(rows().length === 4, 'cycle and parallel edges are separate arrows');
-    const outgoing = rows().filter(row => identity(row)[0] === 'outgoing');
+    const outgoing = rows().filter(row => side(row) === 'outgoing');
     assert(outgoing.length === 3, 'three outgoing edges');
     const parallel = outgoing.filter(row => endpoint(row) === 'D0');
     assert(parallel.length === 2 && parallel.some(row => label(row).includes('depends-on'))
       && parallel.some(row => label(row).includes('related-to')), 'parallel kinds preserved');
     assert(rows().every(forward), 'arrows follow source to target');
+    assert(rows().every(named), 'accessible names state direction and kind');
     assert(frame.contentWindow.getComputedStyle(diagram()).display !== 'none', 'wide diagram visible');
     assert(diagram().querySelectorAll('a').length === 4, 'native graph links');
     const decisions = doc.querySelector('#filter-type input[value="decisions"]');
@@ -86,14 +101,14 @@ try {
     await select('R2');
     assert(rows().length === 1 && endpoint(rows()[0]) === 'R1'
       && label(rows()[0]).includes('refines') && forward(rows()[0])
-      && identity(rows()[0])[0] === 'outgoing', 'Refines child to parent');
+      && side(rows()[0]) === 'outgoing', 'Refines child to parent');
     frame.style.width = '400px';
     await new Promise(resolve => frame.contentWindow.requestAnimationFrame(resolve));
     assert(frame.contentWindow.matchMedia('(max-width:45rem)').matches, 'narrow viewport');
     assert(frame.contentWindow.getComputedStyle(diagram()).display !== 'none', 'narrow graph reachable');
     navigate('R1'); await wait(() => ready('detail-status'));
     assert(rows().some(row => endpoint(row) === 'R2' && label(row).includes('refines')
-      && identity(row)[0] === 'incoming'), 'incoming Refines and narrow navigation');
+      && side(row) === 'incoming' && forward(row)), 'incoming Refines and narrow navigation');
     await select('R9');
     assert(rows().length === 0 && diagram().querySelector('.neighborhood-center').textContent.includes('R9'), 'isolated center');
     assert(diagram().textContent.includes('incoming: 0 relationships') && diagram().textContent.includes('outgoing: 0 relationships'), 'isolated text');
@@ -119,7 +134,7 @@ try {
     assert(diagram().querySelector('.neighborhood-center').textContent.includes('R1'), 'card selects root');
     mode.value = 'model-map'; mode.dispatchEvent(new Event('change'));
     const mapNode = id => [...doc.querySelectorAll('#model-map a')]
-      .find(a => JSON.parse(a.dataset.graphControl)[1] === id);
+      .find(a => a.getAttribute('aria-label').startsWith(id + ':'));
     // Rendered position relative to the map canvas, and the canvas size.
     const place = id => {
       const canvas = doc.querySelector('#model-map .model-map-canvas').getBoundingClientRect();
