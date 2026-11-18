@@ -250,7 +250,6 @@ try {
   assert(endpointControl.getAttribute('aria-label').includes('R1 → N0'), 'directed accessible name');
   endpointControl.focus();
   assert(document.activeElement === endpointControl, 'native endpoint link accepts focus');
-  const endpointIdentity = endpointControl.dataset.graphControl;
   endpointControl.click();
   assert(location.hash === '', 'selection does not change browser fragment');
   assert(selected === 'N0', 'neighborhood endpoint navigation');
@@ -299,8 +298,9 @@ try {
   assert(!shown(focusTitle), 'title hides after focus leaves');
   target.style.removeProperty('width');
   renderNeighborhoodLayout(target, layoutInput(interactiveInput), select, () => {});
-  assert(target.querySelector('a').dataset.graphControl === endpointIdentity,
-    'endpoint identity survives presentation replacement');
+  // Identity is observable through the callback: the replacement link still selects N0.
+  const selects = control => { selected = null; control.click(); return selected; };
+  assert(selects(target.querySelector('a')) === 'N0', 'endpoint identity survives presentation replacement');
   target.tabIndex = -1;
   target.querySelector('a').focus();
   preserveRenderInteraction(target, () => {
@@ -309,8 +309,7 @@ try {
     link.textContent = 'Changed annotation';
     link.parentElement.parentElement.append(link.parentElement);
   });
-  assert(document.activeElement.dataset.graphControl === endpointIdentity &&
-    document.activeElement.textContent === 'Changed annotation',
+  assert(document.activeElement.textContent === 'Changed annotation' && selects(document.activeElement) === 'N0',
     'graph focus follows identity across label and order changes');
   preserveRenderInteraction(target, () => {
     renderNeighborhoodLayout(target, layoutInput({...interactiveInput,
@@ -325,11 +324,14 @@ try {
   target.querySelector('button').click();
   assert(expansion.direction === 'outgoing' && expansion.kind === 'refines', 'bundle identity');
   target.querySelector('button').focus();
-  const bundleIdentity = document.activeElement.dataset.graphControl;
   preserveRenderInteraction(target, () => renderNeighborhoodLayout(target,
-    layoutInput({...bundledInput, outgoing: bundledInput.outgoing.slice(1)}), select, () => {}));
-  assert(document.activeElement.dataset.graphControl === bundleIdentity &&
-    document.activeElement.textContent.includes('+8'), 'bundle focus survives count changes');
+    layoutInput({...bundledInput, outgoing: bundledInput.outgoing.slice(1)}), select,
+    (direction, kind) => { expansion = {direction, kind}; }));
+  const focusedBundle = document.activeElement;
+  expansion = null;
+  focusedBundle.click();
+  assert(focusedBundle.tagName === 'BUTTON' && focusedBundle.textContent.includes('+8') &&
+    expansion?.direction === 'outgoing' && expansion?.kind === 'refines', 'bundle focus survives count changes');
   assert(target.textContent.includes('not-reviewable') && target.textContent.includes('unknown types: 8'),
     'bundle counts preserve meaning');
   const bundleCounts = [...target.querySelectorAll('p')].map(p => p.textContent)
@@ -420,11 +422,17 @@ try {
   const paths = [...target.querySelectorAll('.model-map-edges path')];
   assert(paths.length === 4 && new Set(paths.map(path => path.getAttribute('d'))).size === 4,
     'self-loops and parallel kinds retain distinct visible paths');
-  const attentionStyle = lineStyle(paths[1]);
-  assert(paths.slice(1).every(path => path.dataset.attention === 'attention' &&
-    lineStyle(path) === attentionStyle), 'known attention links share one line style');
-  assert(paths[0].dataset.attention === 'other' && new Set([attentionStyle, unknownStyle,
-    lineStyle(paths[0])]).size === 3, 'attention, unknown, and other links have different line styles');
+  // Group by attention, not draw order.
+  const pathGroups = Object.groupBy(paths, path => path.dataset.attention);
+  assert(pathGroups.other?.length === 1 && pathGroups.attention?.length === 3 &&
+    Object.keys(pathGroups).length === 2, 'one other link and three attention links');
+  const groupStyle = group => {
+    const styles = new Set(pathGroups[group].map(lineStyle));
+    assert(styles.size === 1, `${group} links share one line style`);
+    return [...styles][0];
+  };
+  assert(new Set([groupStyle('attention'), unknownStyle, groupStyle('other')]).size === 3,
+    'attention, unknown, and other links have different line styles');
   const mapLegend = target.querySelector('.model-map [aria-label="Graph status legend"]');
   assert(mapLegend && statusLegend.textContent === mapLegend.textContent &&
     ['attention', 'unknown', 'other'].every(group => mapLegend.querySelector(`[data-attention="${group}"]`)),

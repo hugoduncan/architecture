@@ -1845,3 +1845,14 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
 ## 2026-11-18 — test review 18
 
 - Added 2 steps to be addressed. The design-status step is still open.
+
+## 2026-11-18 — review follow-up 35: test review 18
+
+- Addressed 2 review steps. `render.html` no longer reads
+  `dataset.graphControl`: the replacement endpoint link must select `N0` on
+  click, and the focused bundle button must report `outgoing`/`refines` on
+  click. Map edge paths are grouped by `data-attention` (one `other`, three
+  `attention`, one style per group, three styles across groups), not by index.
+  Renderer check passes; a mutation of the group count fails it.
+- Design-status step still blocked: it requires a `design.md` edit; this pass
+  has `design.md` as read-only context.

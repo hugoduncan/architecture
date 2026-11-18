@@ -966,7 +966,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
 
 ## Test review 18 follow-up — 2026-11-18
 
-- [ ] Stop reading `dataset.graphControl` in `viewer/tests/render.html`
+- [x] Stop reading `dataset.graphControl` in `viewer/tests/render.html`
   (lines 253, 302, 312, 328, 331; added in this task). The attribute is the
   internal key that `preserveRenderInteraction` uses to find a replacement
   control; the checks fix that mechanism, not the behavior. Test review 6
@@ -977,7 +977,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
   callback). Keep the label-change, reorder, removed-endpoint fallback, and
   bundle-count cases. Run the renderer check.
 
-- [ ] Stop identifying map edge paths by index in `viewer/tests/render.html`
+- [x] Stop identifying map edge paths by index in `viewer/tests/render.html`
   (`paths[0]` is the `other` edge, `paths.slice(1)` are the attention edges).
   This fixes the draw order to the graph edge order; a change to draw selected
   or attention links last (on top) would fail the check with no change in
