@@ -249,7 +249,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
 
 ## Test review follow-up 4 — 2026-11-18
 
-- [ ] Make the neighborhood legend checks in `viewer/tests/render.html` (about
+- [x] Make the neighborhood legend checks in `viewer/tests/render.html` (about
   lines 218–223) independent of exact CSS values. They require
   `borderTopStyle` to equal `dashed`, `dotted`, and `solid`, and the
   unavailable-freshness row to be `dotted`. The design requires only line style
@@ -259,7 +259,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
   neighborhood counterpart of the model-map step in test review 3. Keep the
   legend text assertions. Run the renderer check.
 
-- [ ] Make `viewer/tests/graph-state.test.mjs` independent of the internal
+- [x] Make `viewer/tests/graph-state.test.mjs` independent of the internal
   representation of bundle expansion. It compares `state.expanded` to `[]`,
   checks `expanded.length === 2`, and compares `expanded` arrays across
   transitions (about lines 36–41, 51, and 56). A change from an array of keys to

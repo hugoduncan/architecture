@@ -1334,3 +1334,18 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
 ## 2026-11-18 — test review 4
 
 - Added 2 steps to be addressed. The design-status step is still open.
+
+## 2026-11-18 — review follow-up 10: test review 4
+
+- Addressed 2 of 3 open review steps.
+- `render.html`: the legend check renders attention, unknown, and other graph
+  rows (unassessed, missing-entry, non-reviewable edges), and asserts that each
+  legend entry has the line style of its group's row and that the three styles
+  differ. The unavailable-freshness row is compared with the unknown legend
+  entry. No exact CSS value is asserted. A CSS mutation (unknown → solid) fails
+  the check.
+- `graph-state.test.mjs`: expansion is observed only through
+  `graphBundleExpanded` over the side/kind bundles; no `state.expanded` access.
+- Verification: 111 Node tests and the renderer check pass.
+- Design-status step blocked: it requires a `design.md` edit; this pass has
+  `design.md` as read-only context.

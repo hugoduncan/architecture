@@ -215,11 +215,31 @@ try {
     statusLegend.textContent.includes('unavailable freshness') &&
     statusLegend.textContent.includes('pending with a matching committed target'),
     'legend explains attention, unknown, and pending without implying approval');
-  for (const [group, style] of [['attention', 'dashed'], ['unknown', 'dotted'], ['other', 'solid']]) {
-    assert(getComputedStyle(statusLegend.querySelector(`[data-attention="${group}"]`)).borderTopStyle === style,
-      `legend ${group} uses the graph line style`);
-  }
-  assert(getComputedStyle(target.querySelector('.neighborhood-side article')).borderTopStyle === 'dotted',
+  // Each legend entry matches a graph row of its group; the groups differ. No exact style is required.
+  const legendRows = [
+    {source: 'R1', target: 'G0', endpoint: 'G0', kind: 'depends-on', pin: null, reviewable: true},
+    {source: 'R1', target: 'G1', endpoint: 'G1', kind: 'depends-on', pin: null, reviewable: true},
+    {source: 'R1', target: 'G2', endpoint: 'G2', kind: 'depends-on', pin: null, reviewable: false}];
+  const legendFreshness = {phase: 'idle', stale: false, failure: null, good: {
+    observation: {state: 'working'}, result: {addresses: [], dependencies: [
+      {source: 'R1', target: 'G0', kind: 'depends-on', pin: null, status: 'unassessed', reason: 'No pin'}]}}};
+  const legendLayout = neighborhoodLayout({node, incoming: [], outgoing: legendRows},
+    null, legendFreshness, nodeTypes, graphViewState());
+  const legendTarget = document.createElement('div');
+  target.after(legendTarget);
+  renderNeighborhoodLayout(legendTarget, legendLayout, select, () => {});
+  const borderStyle = item => getComputedStyle(item).borderTopStyle;
+  const groupStyles = ['attention', 'unknown', 'other'].map(group => {
+    const legendItem = legendTarget.querySelector(`[aria-label="Graph status legend"] [data-attention="${group}"]`);
+    const graphRow = legendTarget.querySelector(`.neighborhood-side article[data-attention="${group}"]`);
+    assert(legendItem && graphRow, `legend and graph row present for ${group}`);
+    assert(borderStyle(legendItem) === borderStyle(graphRow), `legend ${group} uses the graph line style`);
+    return borderStyle(graphRow);
+  });
+  assert(new Set(groupStyles).size === 3, 'attention, unknown, and other graph rows use different line styles');
+  legendTarget.remove();
+  assert(borderStyle(target.querySelector('.neighborhood-side article')) ===
+    borderStyle(statusLegend.querySelector('[data-attention="unknown"]')),
     'unavailable freshness row matches unknown legend');
   const endpointControl = target.querySelector('a');
   assert(endpointControl.getAttribute('aria-label').includes('R1 → N0'), 'directed accessible name');

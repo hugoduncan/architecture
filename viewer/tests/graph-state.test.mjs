@@ -4,6 +4,12 @@ import {graphViewState, graphViewTransition, graphBundleExpanded} from '../prese
 import {emptyRegion, prepareRegion} from '../regions.mjs';
 
 const transition = graphViewTransition;
+// Observe expansion only through graphBundleExpanded, not its internal representation.
+const bundles = [['incoming', 'refines'], ['outgoing', 'refines'],
+  ['incoming', 'addresses'], ['outgoing', 'addresses']];
+const expandedBundles = state => bundles
+  .filter(([direction, kind]) => graphBundleExpanded(state, direction, kind))
+  .map(([direction, kind]) => `${direction}/${kind}`);
 
 test('mode changes retain selection; only top-level navigation returns to neighborhood', () => {
   const initial = graphViewState();
@@ -32,13 +38,14 @@ test('expansion is independent by side and kind and resets on selection changes'
   assert.equal(graphBundleExpanded(expanded, 'incoming', 'refines'), true);
   assert.equal(graphBundleExpanded(expanded, 'outgoing', 'refines'), false);
   assert.equal(graphBundleExpanded(expanded, 'incoming', 'addresses'), false);
-  assert.deepEqual(transition(expanded, action), expanded);
-  assert.deepEqual(selected.expanded, []);
+  assert.deepEqual(expandedBundles(transition(expanded, action)), ['incoming/refines']);
+  assert.deepEqual(expandedBundles(selected), []);
   const both = transition(expanded, {...action, direction: 'outgoing'});
-  assert.equal(both.expanded.length, 2);
-  assert.deepEqual(transition(both, {type: 'select', id: 'R1'}).expanded, both.expanded);
-  assert.deepEqual(transition(both, {type: 'select', id: 'R2'}).expanded, []);
-  assert.deepEqual(transition(both, {type: 'mode', mode: 'model-map'}).expanded, both.expanded);
+  const bothExpanded = ['incoming/refines', 'outgoing/refines'];
+  assert.deepEqual(expandedBundles(both), bothExpanded);
+  assert.deepEqual(expandedBundles(transition(both, {type: 'select', id: 'R1'})), bothExpanded);
+  assert.deepEqual(expandedBundles(transition(both, {type: 'select', id: 'R2'})), []);
+  assert.deepEqual(expandedBundles(transition(both, {type: 'mode', mode: 'model-map'})), bothExpanded);
 });
 
 test('successful observation replacement resets expansion, not regional availability changes', () => {
@@ -47,12 +54,13 @@ test('successful observation replacement resets expansion, not regional availabi
   const observed = transition(graphViewState(), {type: 'observations', graph: graph.good, node: node.good});
   const expanded = transition(observed, {type: 'expand', direction: 'incoming', kind: 'refines'});
   const waiting = prepareRegion(graph, graph.identity, 'working');
-  assert.deepEqual(transition(expanded, {type: 'observations', graph: waiting.good,
-    node: node.good}).expanded, expanded.expanded);
+  assert.deepEqual(expandedBundles(expanded), ['incoming/refines']);
+  assert.deepEqual(expandedBundles(transition(expanded, {type: 'observations', graph: waiting.good,
+    node: node.good})), ['incoming/refines']);
   for (const replacement of [
     {graph: {...graph.good}, node: node.good},
     {graph: graph.good, node: {...node.good}},
   ]) {
-    assert.deepEqual(transition(expanded, {type: 'observations', ...replacement}).expanded, []);
+    assert.deepEqual(expandedBundles(transition(expanded, {type: 'observations', ...replacement})), []);
   }
 });
