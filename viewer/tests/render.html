@@ -69,6 +69,9 @@ try {
     !target.textContent.includes(hostile), 'ambiguous facts never chosen arbitrarily');
   renderFindingsAttention(target, findingsAttention(freshness), select);
   assert(target.textContent.includes('Current freshness observation'), 'same-result recovery');
+  assert(target.querySelector('details > div > pre') &&
+    !target.querySelector('details > dl dd')?.textContent.startsWith('['),
+    'findings observation uses the one observation display');
 
   const edge = {source: 'R1', target: '--hostile', kind: 'refines', pin: null, reviewable: false};
   const links = document.createElement('div');

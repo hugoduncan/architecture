@@ -1231,7 +1231,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
 
 ## Code-shaper review 17 follow-up — 2026-11-18
 
-- [ ] Remove the unused `freshness` field of `outgoingAttention` and the dead
+- [x] Remove the unused `freshness` field of `outgoingAttention` and the dead
   guard in `renderList`. Since follow-ups 42 and 43, `modelMap` and
   `topLevelScopes` take attention from `outgoing.attention[source].items`, so
   no product code or test reads `outgoing.freshness`. The comment above
@@ -1243,7 +1243,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
   field, update the comment, and remove the guard. Run the Node tests and the
   renderer check.
 
-- [ ] Use the one observation display in `renderFindingsAttention`
+- [x] Use the one observation display in `renderFindingsAttention`
   (`viewer/render.mjs`). Its "Current/Retained stale freshness observation"
   disclosure writes `fields(document, input.observation ?? {})`, so the
   status-all `diagnostics` array becomes one JSON `dd` and

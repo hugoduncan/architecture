@@ -374,11 +374,12 @@ export function attentionCounts(summary, subject = '') {
 
 // Per-source attention for one graph and freshness read. It does not depend on
 // search or filters, so callers compute it once for each read. Edges are grouped
-// by source in one pass. The result carries the graph and region it came from.
+// by source in one pass. The result carries the graph it came from, so a list
+// cannot pair one graph with the attention of another.
 export function outgoingAttention(graph, region) {
   const bySource = new Map(graph.nodes.map(node => [node.id, []]));
   for (const edge of graph.edges) bySource.get(edge.source)?.push(edge);
-  return {graph, freshness: region, attention: Object.fromEntries(graph.nodes.map(node =>
+  return {graph, attention: Object.fromEntries(graph.nodes.map(node =>
     [node.id, attentionSummary(bySource.get(node.id), region)]))};
 }
 

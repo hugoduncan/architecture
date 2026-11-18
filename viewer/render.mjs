@@ -155,7 +155,7 @@ export function renderList(container, input, select) {
     line.className = 'proposition-line';
     line.append(button(document, `${item.id}: ${item.title}`, item.id, select));
     const attention = input.outgoing.attention[item.id];
-    if (attention && (attention.attention || attention.unknown)) {
+    if (attention.attention || attention.unknown) {
       line.append(element(document, 'span',
         `Outgoing links: ${attentionCounts(attention)} (freshness observation).`));
     }
@@ -485,9 +485,10 @@ export function renderFindingsAttention(container, input, select) {
   if (!groups) return;
   const retained = input.groups === null;
   const provenance = element(document, 'details');
+  const observation = element(document, 'div');
+  renderObservation(observation, input.observation);
   provenance.append(element(document, 'summary',
-    `${retained ? 'Retained stale' : 'Current'} freshness observation`),
-    fields(document, input.observation ?? {}));
+    `${retained ? 'Retained stale' : 'Current'} freshness observation`), observation);
   container.append(provenance, element(document, 'p',
     'Attention is not approval. Structural findings are a separate stream.'));
   for (const {group, items} of groups) {

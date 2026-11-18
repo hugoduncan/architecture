@@ -2000,3 +2000,15 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
 ## 2026-11-18 — code-shaper review 17
 
 - Added 2 steps to be addressed. The design-status step is still open.
+
+## 2026-11-18 — review follow-up 44: code-shaper review 17
+
+- Addressed 2 review steps. `outgoingAttention` no longer returns `freshness`;
+  its comment is updated; `renderList` drops the `attention &&` guard.
+  `renderFindingsAttention` renders its observation disclosure with
+  `renderObservation` and has no `?? {}` fallback. The renderer check asserts
+  the diagnostics `pre` in that disclosure.
+- 123 Node tests pass. Renderer and findings-freshness checks pass. Doc counts
+  unchanged.
+- Design-status step still blocked: it requires a `design.md` edit; this pass
+  has `design.md` as read-only context.
