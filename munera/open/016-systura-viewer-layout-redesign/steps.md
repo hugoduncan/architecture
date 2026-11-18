@@ -891,7 +891,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
 
 ## Implementation review 8 follow-up — 2026-11-18
 
-- [ ] Run the full viewer suite in the foreground after code-shaper review
+- [x] Run the full viewer suite in the foreground after code-shaper review
   follow-ups 23–30. These follow-ups changed product code (`app.mjs`,
   `presentation.mjs`, `render.mjs`, `viewer.css`) and have focused browser
   checks only. The last full pass followed review follow-up 22. The run in
@@ -900,7 +900,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
   tests also run in the foreground. Record the result and the duration in
   `implementation.md`. If a test fails, add a step for it.
 
-- [ ] Update the verification evidence in `viewer/README.md`,
+- [x] Update the verification evidence in `viewer/README.md`,
   `ramora/systura-viewer.md`, and `munera/plan.md`. They state 116 Node tests;
   `node --test viewer/tests/*.test.mjs` now runs 119 tests. Follow-ups 29 and
   30 added tests but recorded "Doc counts unchanged". The documents also state

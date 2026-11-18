@@ -1783,3 +1783,16 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
 ## 2026-11-18 — implementation review 8
 
 - Added 2 steps to be addressed. The design-status step is still open.
+
+## 2026-11-18 — review follow-up 31: implementation review 8
+
+- Addressed 2 review steps.
+- Full viewer suite in the foreground
+  (`python3 -m unittest discover -s tests -p 'test_systura_viewer*.py'`):
+  145 tests, OK, 0 skipped, including the 4 launcher tests; 1359 s (about
+  23 min). `node --test viewer/tests/*.test.mjs`: 119 tests pass.
+- `viewer/README.md`, `ramora/systura-viewer.md`, `munera/plan.md`: 119 Node
+  tests; the last full viewer run followed code-shaper review 10. Removed the
+  "focused checks only" limit for code-shaper reviews 3–5. No links changed.
+- Design-status step still blocked: it requires a `design.md` edit; this pass
+  has `design.md` as read-only context.

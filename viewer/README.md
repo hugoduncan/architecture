@@ -202,11 +202,10 @@ tests. Later test-review changes removed test-only product code (the legacy SVG
 neighborhood path, the default links destination of `renderDetail`, and
 test-only presentation exports) and changed many tests. Code-shaper
 review follow-ups then simplified product code and added tests. `node --test
-viewer/tests/*.test.mjs` now runs 116 tests, and all pass. The last full viewer
-run followed code-shaper review 2 and ran in the foreground: all 145 viewer
-Python tests passed, including the 4 launcher tests. That run did not repeat
-the other Systura Python tests. Code-shaper reviews 3, 4, and 5 later changed
-product code; they have focused browser checks only. Tests use real repositories, child processes, HTTP, and
+viewer/tests/*.test.mjs` now runs 119 tests, and all pass. The last full viewer
+run followed code-shaper review 10 and ran in the foreground (about 23 min):
+all 145 viewer Python tests passed, including the 4 launcher tests. That run
+did not repeat the other Systura Python tests. Tests use real repositories, child processes, HTTP, and
 Chromium, without mocks. Node is a test tool, not a service runtime dependency.
 
 From the checkout root:
