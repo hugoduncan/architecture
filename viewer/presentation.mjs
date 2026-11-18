@@ -1,7 +1,10 @@
 import {sameEdge, statusEntries, exactStatusEntry} from './basis.mjs';
 
 // Pure representation inputs. Only validated viewer transport values enter here.
+// Summary counts cover every facet; entity and lifecycle are also single-value
+// select filters. The type filter is a multi-select array with its own match.
 const facetNames = ['entity', 'type', 'lifecycle'];
+const selectFacets = ['entity', 'lifecycle'];
 const nodeTypes = ['requirements', 'decisions', 'qualities'];
 
 // The cleared list filters: every type selected, no facet value, no attention filter.
@@ -11,15 +14,14 @@ export function initialFilters() {
 
 export function listItems(graph, search, filters, freshnessRegion) {
   const query = search.trim().toLowerCase();
-  // The type selection is an array; the empty selection hides all types.
   const attention = outgoingAttention(graph, freshnessRegion);
   const matches = {
     search: node => node.id.toLowerCase().includes(query)
       || node.title.toLowerCase().includes(query),
-    ...Object.fromEntries(facetNames.map(name => [name,
-      node => name === 'type'
-        ? filters.type.includes(node.type)
-        : !filters[name] || node[name] === filters[name]])),
+    // The empty type selection hides all types.
+    type: node => filters.type.includes(node.type),
+    ...Object.fromEntries(selectFacets.map(name => [name,
+      node => !filters[name] || node[name] === filters[name]])),
     attention: node => !filters.attention || attention[node.id].retainSource,
   };
   const items = graph.nodes.filter(node =>
@@ -28,12 +30,10 @@ export function listItems(graph, search, filters, freshnessRegion) {
   // Each exclusion count uses the entire observation, not the filtered list.
   const hidden = Object.fromEntries(Object.entries(matches).map(([name, match]) =>
     [name, graph.nodes.filter(node => !match(node)).length]));
-  const facets = Object.fromEntries(facetNames.map(name => {
+  const facets = Object.fromEntries(selectFacets.map(name => {
     const values = [...new Set(graph.nodes.map(node => node[name]))].sort();
-    const selected = filters[name] || '';
-    return [name, {values, selected, absent: Array.isArray(selected)
-      ? selected.some(value => !values.includes(value))
-      : selected !== '' && !values.includes(selected)}];
+    const selected = filters[name];
+    return [name, {values, selected, absent: selected !== '' && !values.includes(selected)}];
   }));
   return { items, attention, visible: items.length, total: graph.nodes.length, hidden, facets,
     status: graph.nodes.length === 0 ? 'empty-model' : items.length === 0 ? 'no-match' : 'ready' };

@@ -27,7 +27,8 @@ test('multi-type and attention filters combine with independent whole-graph excl
   assert.equal(view.attention.D1.attention, 1);
   assert.equal(view.attention.D2.unknown, 1);
   assert.equal(view.attention.R1.retainSource, false); // Incoming attention does not retain a target.
-  assert.deepEqual(view.facets.type, {values: ['decisions', 'qualities', 'requirements'], selected: filters.type, absent: false});
+  // Only the single-value filters are select facets; type has its own hidden count.
+  assert.deepEqual(Object.keys(view.facets).sort(), ['entity', 'lifecycle']);
   assert.equal(modelSummary(graph).type[0].count, 2);
   assert.deepEqual({graph, region}, before);
 });
@@ -35,8 +36,9 @@ test('multi-type and attention filters combine with independent whole-graph excl
 test('empty type selection hides all; absent selections persist; clearing restores all nodes', () => {
   assert.equal(listItems(graph, '', filtersWith({type: []}), null).status, 'no-match');
   assert.equal(listItems(graph, '', filtersWith({type: []}), null).hidden.type, 4);
+  // A selected type with no node in the model hides nothing beyond the other types.
   const filters = filtersWith({type: ['qualities', 'missing'], attention: true});
-  assert.equal(listItems(graph, '', filters, region).facets.type.absent, true);
+  assert.equal(listItems(graph, '', filters, region).hidden.type, 3);
   assert.equal(listItems(graph, '', filters, region).visible, 0);
   assert.equal(listItems({nodes: [], edges: []}, '', filters, null).status, 'empty-model');
   const cleared = listItems(graph, '', initialFilters(), null);
