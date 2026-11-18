@@ -99,9 +99,19 @@ export function renderList(container, input, select) {
   for (const item of input.items) {
     const row = element(document, 'li');
     semanticEntity(row, 'proposition', regionIntents.propositions, item);
-    row.append(button(document, `${item.id}: ${item.title}`, item.id, select),
+    const line = element(document, 'div');
+    line.className = 'proposition-line';
+    line.append(button(document, `${item.id}: ${item.title}`, item.id, select));
+    const attention = input.attention?.[item.id];
+    if (attention && (attention.attention || attention.unknown)) {
+      line.append(element(document, 'span',
+        `Outgoing links: ${attention.attention} need attention; ${attention.unknown} unknown (freshness observation).`));
+    }
+    const metadata = element(document, 'details');
+    metadata.append(element(document, 'summary', `Metadata for ${item.id}`),
       fields(document, {revision: item.revision, lifecycle: item.lifecycle,
         pending: item.pending, pending_states: item.pending_states}));
+    row.append(line, metadata);
     list.append(row);
   }
   const status = input.status === 'empty-model' ? 'Empty model.'

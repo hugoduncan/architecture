@@ -16,6 +16,7 @@ const history = [];
 const filters = {entity: '', type: '', lifecycle: ''};
 const categories = {structural: '', freshness: ''};
 let shownGraph = null;
+let shownListFreshness = null;
 let shownDetail = null;
 let shownHistory = null;
 let shownHistoricalText = null;
@@ -52,16 +53,17 @@ function showObservation(container, value) {
 function showList() {
   const graph = region('graph').good?.result;
   if (!graph) return;
-  const input = listItems(graph, byId('search').value, filters);
+  const input = listItems(graph, byId('search').value, filters, region('freshness'));
   renderFilters(byId('filters'), byId('filter-counts'), input, byId('search').value);
-  renderList(byId('list'), input, select);
+  update(byId('list'), [graph, byId('search').value, ...Object.values(filters), region('freshness')],
+    () => renderList(byId('list'), input, select));
   showMembership();
 }
 
 function showMembership() {
   const graph = region('graph').good?.result;
   renderMembership(byId('detail'), graph,
-    graph ? listItems(graph, byId('search').value, filters) : {items: []});
+    graph ? listItems(graph, byId('search').value, filters, region('freshness')) : {items: []});
 }
 
 function inspect(edge, location) {
@@ -141,9 +143,12 @@ function show() {
     {failed: Boolean(freshness.failure), inspect,
       changeCategory: value => { categories.freshness = value; show(); }}));
   const graph = region('graph').good;
+  if (graph !== shownGraph || freshness !== shownListFreshness) {
+    showList();
+    shownListFreshness = freshness;
+  }
   if (graph !== shownGraph) {
     shownGraph = graph;
-    showList();
     if (graph) renderSummary(byId('model-summary'), modelSummary(graph.result), (name, value) => {
       filters[name] = value;
       showList();

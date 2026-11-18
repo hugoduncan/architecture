@@ -60,6 +60,13 @@ try {
   frame.style.width = '1440px';
   frame.style.height = '900px';
   const main = doc.querySelector('main').getBoundingClientRect();
+  const row = doc.querySelector('#list li');
+  const line = row.querySelector('.proposition-line');
+  assert(frame.contentWindow.getComputedStyle(line).whiteSpace === 'nowrap',
+         'desktop navigation uses one line');
+  assert(!row.querySelector('details').open, 'list metadata is closed initially');
+  assert(row.getBoundingClientRect().height < 80, 'compact desktop list row');
+
   for (const selector of ['.global-bar', '.filter-bar']) {
     const bounds = doc.querySelector(selector).getBoundingClientRect();
     assert(bounds.left === main.left && bounds.right === main.right,

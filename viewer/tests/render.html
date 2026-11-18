@@ -18,6 +18,24 @@ try {
   assert(list.textContent.includes('Showing 1 of 1'), 'counts');
   list.querySelector('button').click();
   assert(selected === 'R1', 'list identity');
+  const metadata = list.querySelector('details');
+  assert(!metadata.open && metadata.textContent.includes(huge), 'exact metadata in closed disclosure');
+  assert(metadata.querySelector('summary').textContent.includes('R1'), 'metadata control identifies proposition');
+  const attentionGraph = {nodes: [node], edges: [
+    {source: 'R1', target: 'R2', kind: 'depends-on', pin: null, reviewable: true}]};
+  renderList(list, listItems(attentionGraph), select);
+  assert(list.querySelector('.proposition-line').textContent.includes('0 need attention; 1 unknown'),
+    'missing freshness is unknown, not clear');
+  const freshness = {phase: 'idle', stale: false, failure: null, good: {
+    observation: {state: 'working'}, result: {dependencies: [
+      {...attentionGraph.edges[0], status: 'unassessed', reason: 'No pin'}], addresses: []}}};
+  renderList(list, listItems(attentionGraph, '', {}, freshness), select);
+  assert(list.querySelector('.proposition-line').textContent.includes('1 need attention; 0 unknown'),
+    'known attention is attributed to freshness');
+  renderList(list, listItems(attentionGraph, '', {}, {...freshness, stale: true}), select);
+  assert(list.querySelector('.proposition-line').textContent.includes('0 need attention; 1 unknown'),
+    'retained stale freshness does not supply a current attention count');
+
   const edge = {source: 'R1', target: '--hostile', kind: 'refines', pin: null, reviewable: false};
   renderDetail(target, detail({node, content: hostile + '\n[link](https://example.invalid)',
     repository: '/root', head: 'captured-head', state: 'working', scope: 'node', pending: [],

@@ -11,7 +11,7 @@ current read-only behavior stays the same.
 Status: **design stable.** Round 1 compared four layouts. Round 2 refined the
 graph-first layout as **B2**, and the user selected it (see
 [mockups](mockups/index.html)). The user then put the top-level and model-map
-views in scope. Pure presentation inputs and compact regional provenance are implemented. Full-width global/filter bars are implemented. The remaining B2 panes and UI work are not yet implemented; see `steps.md`.
+views in scope. Pure presentation inputs and compact regional provenance are implemented. Full-width global/filter bars and compact proposition rows with metadata disclosures and freshness attention marks are implemented. The remaining B2 panes and UI work are not yet implemented; see `steps.md`.
 
 ## Problem
 

@@ -48,3 +48,18 @@ h2, h3, p, li, summary { overflow-wrap: anywhere; }
 @media (max-width: 79.99rem) {
   .explorer { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Keep the navigation row compact; exact metadata remains available on demand. */
+#list ul { list-style: none; padding: 0; }
+#list li { margin: 0; }
+.proposition-line { display: flex; align-items: center; gap: .5rem; }
+.proposition-line button { text-align: start; }
+#list details { font-size: .8rem; }
+@media (min-width: 80rem) {
+  #list { overflow-x: auto; }
+  #list li { display: flex; align-items: baseline; gap: .5rem; width: max-content; min-width: 100%; }
+  .proposition-line, .proposition-line button, #list summary { white-space: nowrap; }
+}
+@media (max-width: 79.99rem) {
+  .proposition-line { flex-wrap: wrap; }
+}

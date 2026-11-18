@@ -291,3 +291,23 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
   Clojure standards were read; no Clojure changed. Design scope is unchanged.
   Task notes suffice for this partial layout; working-state orientation remains
   accurate and no new Systura component needs recording.
+
+
+## 2026-11-17 — slice 2c: compact proposition rows
+
+- List navigation is one line at desktop widths, with local horizontal scrolling
+  for long values. Exact revision, lifecycle, and pending fields remain in a closed,
+  ID-labeled disclosure. Narrow rows wrap. No metadata or hostile-text protection
+  was removed; selected detail still shows the full fields.
+- Outgoing attention marks use the full freshness region, including stale/failure
+  changes with an unchanged successful result. Unknown counts are explicit and
+  marks name the freshness observation. List rerenders use the existing focus and
+  disclosure preservation boundary. Type/attention controls remain unwired.
+- Verification: 96 Node tests and 7 real-Chromium renderer, layout, and pending
+  evidence tests passed. The extended layout test passed again with compact-row
+  measurements at 1440 px. Renderer checks cover closed exact metadata, absent
+  freshness, known attention, and retained stale freshness without mocks.
+- No reads, routes, dependencies, or components changed. Clojure standards were
+  read; no Clojure changed. Full regression, final pane layout, and keyboard checks
+  remain scheduled. No design deviation or new Systura choice. Task notes suffice
+  for this partial UI change; working-state orientation remains accurate.
