@@ -67,6 +67,32 @@ can show their old classifications and counts only as stale, with provenance;
 failed streams supply no current counts. Retain unknown sources under the toggle
 and keep unknown reviewable edges individual. Apply this rule before the table.
 
+### Neighborhood endpoint types
+
+Use the graph node with the endpoint ID for a separate type annotation, never
+for node-owned relationship fields. Use its type only when the graph region has
+`good`, is idle, and is neither stale nor failed. Otherwise the type is unknown;
+this includes missing endpoints, no successful graph, waiting, and loading.
+Do not borrow a retained type, infer type from ID/kind, or require the graph to
+contain the node-read edge. Independent observations need not share a timestamp.
+
+Hide an endpoint row only when its known graph type is disabled. Retain unknown
+types even when all type toggles are off. Show “Type unavailable; retained despite
+type filters” with the cause (endpoint absent, not loaded, waiting/loading, stale,
+or failed) and graph observation state. Do not show a stale title as a fallback.
+Keep the selected center and complete links pane regardless of filtering.
+
+Per side, report total node-read relationship rows, rows hidden by known type,
+and retained rows with unknown type. Count parallel edges separately. Unknowns
+are not hidden; bundling is not type hiding. Show the unknown count even inside
+bundles. Apply attention/bundle rules independently of type availability.
+
+Recompute annotations, type membership, counts, and bundle inputs on type-toggle
+changes, node replacement, and every graph-region change, including phase,
+stale, failure, and recovery with the same `good.result`. No new reads. A current
+graph result can annotate retained node detail, with both observations labeled;
+it never adds or removes node-read relationships from the complete links pane.
+
 Keep whole-graph summary counts as filter controls. Type toggles replace the
 single type select; Clear filters restores all types and clears attention filtering.
 Top level and map use list membership, including attention filtering; neighborhood

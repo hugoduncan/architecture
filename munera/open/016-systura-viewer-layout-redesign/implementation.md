@@ -126,3 +126,16 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
   order rule; keep those calculations separate.
 - Checked the CLI classifier and viewer contract against the table. Tests were
   not run for this planning-only change.
+
+## 2026-11-17 — plan follow-up: neighborhood type availability
+
+- Resolved the second follow-up and scheduled pure checks and rendering work.
+  `viewer/app.mjs::show` currently refreshes list/membership inputs only when
+  `graph.good` changes. `viewer/regions.mjs::prepareRegion` and `failRegion`
+  retain that object while changing availability. The new type filter must
+  observe those regional changes too, not only result identity.
+- Review was limited to planning. No code, tests, design, decisions, or mockups
+  changed. Product test execution remains unchecked; task notes suffice because
+  no implemented feature or project structure changed.
+- Validation: `git diff --check`, plan-link targets, plan section word limits,
+  and completion of both follow-up checkboxes passed. Product tests were not run.

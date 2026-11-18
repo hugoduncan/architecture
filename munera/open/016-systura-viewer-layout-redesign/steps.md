@@ -6,6 +6,8 @@ Record results and limits in `implementation.md`, with evidence or commit refere
 
 - [x] Define pending attention classification, counts, filtering, grouping, and bundling in `plan.md`; add pure-check work below. Product implementation remains unchecked.
 
+- [x] Define graph-owned endpoint types, unavailable-data retention, hidden counts, and recomputation in `plan.md`; add pure-check and wiring work below.
+
 ## 1. Baseline and pure presentation inputs
 
 - [ ] Run Node and Python viewer tests; record baseline results and environment.
@@ -15,7 +17,8 @@ Record results and limits in `implementation.md`, with evidence or commit refere
 - [ ] Test pin disagreement and unknown/failed attention inputs, including retained stale classifications versus unavailable current counts.
 - [ ] Extend list inputs to multi-select types and outgoing-attention filtering; preserve search, entity, lifecycle, whole-graph counts, absent facets, and clear-filter behavior.
 - [ ] Test combined filters, empty results, all types hidden, unknown attention, and independent hidden counts.
-- [ ] Add and test graph-title annotations with ID-only fallbacks; keep node fields unchanged.
+- [ ] Add and test graph-title and endpoint-type annotations with ID-only/unavailable fallbacks; preserve the existing assertion that node-owned neighborhood endpoints do not borrow graph metadata.
+- [ ] Test known enabled/disabled endpoint types, missing endpoints, no graph, waiting/loading, stale and failed retained graphs, and recovery with the same successful result. Verify unknown retention with all toggles off, per-side row counts including parallel edges and bundles, selected-center retention, complete links, and no reads.
 - [ ] Define pure graph-mode and bundle state transitions; test selection retention, top-level-to-neighborhood navigation, map selection, and expansion reset rules.
 
 ## 2. B2 shell and existing content
@@ -37,6 +40,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
 - [ ] Test boundary counts 6/7 and 8/9, separate side/kind expansion, unknown status, parallel edges, cycles, and a hidden selected type.
 - [ ] Render selectable neighborhood endpoints with accessible names, fixed readable node sizes, focus-visible titles, and source-to-target arrows.
 - [ ] Wire graph selection and bundle activation for pointer and keyboard; preserve complete links-pane navigation and show hidden counts and status legend.
+- [ ] Recompute neighborhood type annotations, membership, counts, and bundle inputs on graph-region state changes (not only successful-result replacement), node replacement, and type toggles; show unavailable-type causes and separate graph/node provenance without new reads.
 - [ ] Replace obsolete non-interactive/hidden-diagram test assertions with an integrated neighborhood smoke scenario; retain directed-edge, parallel-edge, Back, and read-order checks.
 
 ## 4. Overview modes and width

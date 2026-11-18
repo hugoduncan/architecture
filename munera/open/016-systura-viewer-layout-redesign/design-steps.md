@@ -10,7 +10,7 @@
   filter, attention groups, and bundle eligibility. Preserve the CLI status and
   add these cases to the planned pure checks; do not infer approval from a pin.
 
-- [ ] Define the source and unavailable-data rule for neighborhood endpoint type
+- [x] Define the source and unavailable-data rule for neighborhood endpoint type
   filtering in `plan.md`. `viewer/presentation.mjs::detail` and the node-read
   contract supply endpoint IDs, not endpoint types. Types must therefore come
   from a separate graph observation. The plan defines graph-title fallbacks but
