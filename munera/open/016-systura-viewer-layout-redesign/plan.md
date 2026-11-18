@@ -15,7 +15,7 @@ record that choice in `project-decisions.md` and model its entity at handoff.
 
 Follow the [read boundaries, slice order, risks, and verification budget](plan/execution.md).
 
-Slice 1 pure inputs and the [assertion inventory](plan/assertion-inventory.md) are complete. Next: slice 2 B2 shell and existing content. UI wiring remains undone; bundle counts remain in slice 3.
+Slice 1 pure inputs and the [assertion inventory](plan/assertion-inventory.md) are complete. Slice 2 compact regional provenance is complete. Next: B2 shell and existing content. Filter and graph UI wiring remains undone; bundle counts remain in slice 3.
 
 ### Presentation choices
 

@@ -255,3 +255,18 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
   suites were not repeated for this task-document-only slice. Design is unchanged;
   no new tests are needed until UI implementation. Clojure standards were read;
   no Clojure changed. Task notes suffice; no working-state feature shift occurred.
+
+## 2026-11-17 — slice 2a: compact regional provenance
+
+- Each read region now has one closed disclosure. Its summary retains requested,
+  reported, and retained states, stale labels, and failure messages. Full failure
+  detail and each observation's metadata remain separate inside the disclosure.
+  Long summaries can wrap; final desktop sizing remains part of shell verification.
+- No reads, routes, components, or dependencies changed. Existing disclosure
+  preservation uses the same native details/summary controls. Next: B2 shell,
+  then compact list/link rendering and evidence placement.
+- Verification: 96 Node tests and the real-Chromium renderer test passed. Added
+  state-based DOM checks for service versus CLI failures, retained provenance,
+  closed disclosures, and literal hostile failure text; no mocks. Full browser
+  flows and desktop/narrow measurements remain unchecked. Clojure standards were
+  read; no Clojure changed. Task notes suffice; no working-state feature shift.

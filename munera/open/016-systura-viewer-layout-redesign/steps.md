@@ -26,7 +26,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
 
 - [ ] Rebuild `index.html` into global/filter bars, list, graph/definition center, links/history pane, and closed findings drawer; retain observation and action targets.
 - [ ] Implement desktop panes and narrow stacking; verify `[hidden]`, pane scrolling, and long-value reachability.
-- [ ] Render compact per-region provenance summaries with full disclosures, retained-result labels, requested/reported state, and service-versus-CLI failure distinctions.
+- [x] Render compact per-region provenance summaries with full disclosures, retained-result labels, requested/reported state, and service-versus-CLI failure distinctions.
 - [ ] Render one-line proposition rows; wire type/attention toggles and summary controls without reads.
 - [ ] Separate definition, links, and graph rendering; retain literal content, metadata, source-status facts, and history.
 - [ ] Render compact link rows with direction, kind, exact pin information, attributed endpoint titles, attention-first groups, status text, and Inspect evidence controls.

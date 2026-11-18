@@ -73,6 +73,26 @@ try {
     assert(target.querySelector('[data-role="observation"]').dataset.priority === (failed ? 'high' : 'medium'), 'read priority');
     assert(target.textContent.includes('Retained result is stale.'), 'retained label');
   }
+  for (const reported of [null, {state: 'head', loadedAt: 'failed-read-time'}]) {
+    renderRegionObservation(target, {hasBlock: true, frame: 'failed',
+      request: {state: 'head'},
+      failure: {code: 'read-error', message: hostile, observation: reported,
+        detail: {reason: hostile}},
+      content: {stale: true, label: 'Retained result is stale.',
+        observation: {state: 'working', loadedAt: 'retained-read-time'}}});
+    const disclosure = target.querySelector('details');
+    const summary = disclosure.querySelector('summary');
+    assert(!disclosure.open, 'provenance starts compact');
+    assert(target.querySelectorAll('details').length === 1, 'one regional disclosure');
+    assert(summary.textContent.includes('Requested state: head'), 'requested state visible');
+    assert(summary.textContent.includes('Retained result state: working'), 'retained state visible');
+    assert(summary.textContent.includes(reported ? 'Reported state: head'
+      : 'Reported state: unavailable (service failure).'), 'failure ownership visible');
+    disclosure.open = true;
+    assert(disclosure.textContent.includes('retained-read-time'), 'retained provenance reachable');
+    assert(!reported || disclosure.textContent.includes('failed-read-time'), 'CLI failure provenance reachable');
+    assert(disclosure.textContent.includes(hostile) && !target.querySelector('img'), 'literal failure details');
+  }
   renderEvidenceAgreement(target, {result: 'Evidence disagrees', note: 'Not approval',
     rows: [{value: 'Pin', outcome: 'disagree', read: 'source', statusValue: '1', nodeValue: '2'}]}, {});
   assert(target.dataset.priority === 'high', 'agreement priority');

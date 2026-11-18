@@ -168,38 +168,39 @@ export function renderRegionObservation(container, display) {
   block.dataset.state = display.frame;
   block.dataset.priority = priority({failed: Boolean(display.failure), stale: Boolean(display.content?.stale)});
   block.setAttribute('aria-label', 'Read observation');
-  if (display.message) block.append(element(document, 'p', display.message));
-  if (display.request) {
-    block.append(element(document, 'p', `Requested state: ${display.request.state}`));
-  }
+  const disclosure = element(document, 'details');
+  const summary = element(document, 'summary');
+  const labels = [];
+  if (display.message) labels.push(display.message);
+  if (display.request) labels.push(`Requested state: ${display.request.state}`);
   function provenance(label, value) {
-    block.append(element(document, 'p', `${label}: ${value.state}`));
-    const disclosure = element(document, 'details');
-    disclosure.append(element(document, 'summary', 'Observation provenance'));
-    const metadata = element(document, 'div');
-    const {state, ...rest} = value;
-    renderObservation(metadata, rest);
+    labels.push(`${label}: ${value.state}`);
+    const metadata = element(document, 'section');
+    metadata.setAttribute('aria-label', label);
+    metadata.append(element(document, 'h3', label));
+    renderObservation(metadata, value);
     disclosure.append(metadata);
-    block.append(disclosure);
   }
   if (display.failure) {
-    block.append(element(document, 'p',
-      `${display.failure.code}: ${display.failure.message}`));
+    labels.push(`${display.failure.code}: ${display.failure.message}`);
     if (display.failure.detail) {
-      block.append(element(document, 'h3', 'Read error detail'),
+      disclosure.append(element(document, 'h3', 'Read error detail'),
         fields(document, display.failure.detail));
     }
     if (display.failure.observation) {
       provenance('Reported state', display.failure.observation);
     } else {
-      block.append(element(document, 'p', 'Reported state: unavailable (service failure).'));
+      labels.push('Reported state: unavailable (service failure).');
     }
   }
   if (display.content) {
-    if (display.content.label) block.append(element(document, 'p', display.content.label));
+    if (display.content.label) labels.push(display.content.label);
     provenance(display.content.stale ? 'Retained result state' : 'Read state',
       display.content.observation);
   }
+  summary.textContent = [...labels, 'Observation provenance'].join(' · ');
+  disclosure.prepend(summary);
+  block.append(disclosure);
   container.append(block);
 }
 
