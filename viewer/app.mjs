@@ -1,6 +1,6 @@
 import {exactStatusEntry} from './basis.mjs';
 import {ReadDriver} from './driver.mjs';
-import {basisMessage, evidenceAgreement, evidenceDetails, basisSelection, listItems, modelSummary, detail, retainedHistory, historicalText, structuralFindings, freshnessFindings, findingsAttention, graphViewState, graphViewTransition, neighborhoodLayout, topLevelCards, modelMap, initialFilters} from './presentation.mjs';
+import {basisMessage, evidenceAgreement, evidenceDetails, basisSelection, listItems, modelSummary, detail, retainedHistory, historicalText, structuralFindings, freshnessFindings, findingsAttention, regionAvailability, graphViewState, graphViewTransition, neighborhoodLayout, topLevelCards, modelMap, initialFilters} from './presentation.mjs';
 import {emptyRegion, regionDisplay} from './regions.mjs';
 import {preserveRenderInteraction, renderModelMap, renderTopLevelCards, renderNeighborhoodLayout, renderFindingsAttention, renderEvidenceComparison, renderEvidenceAgreement, renderEvidenceFacts, renderEvidenceEndpoint, renderBasis, renderHistory, renderHistoricalText, renderDetailFreshness, renderFreshnessFindings, renderStructuralFindings, renderMembership, renderRelationshipTitles, renderRelationshipAttention, renderSummary, renderFilters, renderList, renderRegionObservation, renderDetail} from './render.mjs';
 
@@ -164,7 +164,7 @@ function showEvidence() {
   // its own regional stale observation and is never a current comparison input.
   const current = name => {
     const value = region(`evidence-${name}`);
-    return value.phase === 'idle' && !value.failure && !value.stale ? value.good : null;
+    return regionAvailability(value, name).state === 'current' ? value.good : null;
   };
   const status = current('status'), source = current('source'), target = current('target');
   const agreement = evidenceAgreement(evidence, status?.result, source?.result, target?.result);

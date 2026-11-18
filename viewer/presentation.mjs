@@ -267,6 +267,16 @@ export function evidenceDetails(edge, entry, sourceResult, targetResult) {
     source: endpoint('source', sourceResult), target: endpoint('target', targetResult)};
 }
 
+// One availability rule for every regional read. Only a current region supplies
+// current values; other states give a cause that names the read.
+export function regionAvailability(region, name) {
+  const state = region?.failure ? 'failed' : region?.phase === 'waiting' ? 'waiting'
+    : region?.phase === 'loading' ? 'loading' : region?.stale ? 'stale'
+      : !region?.good ? 'not loaded' : 'current';
+  return {state, cause: state === 'current' ? ''
+    : state === 'not loaded' ? `${name} not loaded` : `${name} read ${state}`};
+}
+
 // Attention is a status-all annotation, not a structural or approval verdict.
 function attentionValue(entry) {
   if (entry.pin === null) return {group: 'attention', rank: 2,
@@ -299,9 +309,7 @@ export function edgeAttention(edge, region) {
   const matched = !entry ? unknownAttention(entries.length ? 'Ambiguous freshness entry'
     : 'Missing freshness entry') : entry.pin !== edge.pin
     ? unknownAttention('Pin disagreement; refresh') : attentionValue(entry);
-  const unavailable = region?.failure ? 'Freshness read failed' : region?.phase === 'waiting'
-    ? 'Freshness read waiting' : region?.phase === 'loading' ? 'Freshness read loading'
-      : region?.stale ? 'Freshness read stale' : !region?.good ? 'Freshness not loaded' : '';
+  const unavailable = regionAvailability(region, 'Freshness').cause;
   return {...(unavailable ? unknownAttention(unavailable) : matched), entry, observation,
     retained: unavailable && region?.good ? {...matched, stale: true} : null};
 }
@@ -323,9 +331,7 @@ export function findingsAttention(region) {
   const result = region?.good?.result;
   const edges = result ? [...result.dependencies, ...result.addresses]
     .map(entry => ({...entry, reviewable: true})) : [];
-  const state = region?.failure ? 'failed' : region?.phase === 'waiting' ? 'waiting'
-    : region?.phase === 'loading' ? 'loading' : region?.stale ? 'stale'
-      : !result ? 'not loaded' : 'current';
+  const {state} = regionAvailability(region, 'Freshness');
   const available = state === 'current';
   const summary = attentionSummary(edges, region);
   const retained = !available && result ? attentionSummary(edges,
@@ -355,9 +361,7 @@ function outgoingAttention(graph, region) {
 
 // These fields belong to the graph observation, never to the node-read edge.
 export function endpointAnnotation(id, region) {
-  const unavailable = region?.failure ? 'Graph read failed' : region?.phase === 'waiting'
-    ? 'Graph read waiting' : region?.phase === 'loading' ? 'Graph read loading'
-      : region?.stale ? 'Graph read stale' : !region?.good ? 'Graph not loaded' : '';
+  const unavailable = regionAvailability(region, 'Graph').cause;
   const node = !unavailable ? region.good.result.nodes.find(item => item.id === id) : null;
   const cause = unavailable || (!node ? 'Endpoint absent from graph' : '');
   return {id, title: node?.title ?? null, type: node?.type ?? null,
