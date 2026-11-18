@@ -33,7 +33,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
 - [x] Wire list type/attention toggles and summary controls without reads. Graph membership wiring remains in slices 3 and 4.
 - [x] Separate definition, links, and graph rendering; retain literal content, metadata, source-status facts, and history.
 - [ ] Render compact link rows with direction, kind, exact pin information, attributed endpoint titles, attention-first groups, status text, and Inspect evidence controls.
-- [ ] Place existing evidence in the center definition slot; preserve occurrence choice and agreement, and implement focus entry and Close restoration to a visible opener or region.
+- [x] Place existing evidence in the center definition slot; preserve occurrence choice and agreement, and implement focus entry and Close restoration to a visible opener or region.
 - [ ] Implement drawer opening and keyboard-operable Needs attention, Structural, and Freshness tabs with separate observations, category counts, and category-filter persistence.
 - [ ] Wire status-all annotations and the closed-drawer attention summary to regional changes, including stale/failure changes that retain the same successful result object.
 - [x] Repair compact-disclosure assertions in browser app, empty, history, and observation flows; retain separate failure/result metadata checks. Update hostile-content control checks to permit only the four read-only filter checkboxes. Seven focused browser flows pass.

@@ -411,3 +411,22 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
   full CLI regression and final B2 acceptance measurements remain unchecked.
   No dependencies, components, API, or design choices changed. Task notes
   suffice; working-state orientation has no feature or structure change.
+
+
+## 2026-11-17 — slice 2i: evidence in the definition slot
+
+- Evidence now replaces only `#detail` below the graph. Inspect focuses its
+  heading; Close restores the definition and the matching opener, or its owning
+  region if the opener was removed. Native ancestor disclosures reopen before
+  focus restoration. No modal trap, new component, dependency, or read change.
+- Next: keep Close restoration aware of drawer tabs and collapsed side panes
+  when those controls are added. The current regions have neither. Complete B2
+  pane placement, compact links, and drawer work remain open.
+- Verification: 96 Node tests and 4 real-Chromium keyboard/layout tests passed.
+  The occurrence smoke checks focus entry, definition replacement, graph retention,
+  restoration, and 320 px evidence reachability. Existing keyboard checks retain
+  agreement, occurrence choice, replaced/missing openers, and repository preservation.
+  No mocks. Full regression and final desktop measurements were not repeated.
+- Design scope and project choices are unchanged. Clojure standards were read;
+  no Clojure changed. Task notes suffice for this partial layout change; working
+  state has no completed feature or structure shift.

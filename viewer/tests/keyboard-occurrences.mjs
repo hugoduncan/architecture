@@ -60,6 +60,10 @@ try {
   await focus('#relationships [data-inspect-location]');
   await enter();
   await until(`document.querySelector('[data-role="basis-pane"] > div:last-child article button')`);
+  assert.equal(await evaluate(`document.activeElement.id`), 'evidence-heading');
+  assert.equal(await evaluate(`document.querySelector('#detail').hidden`), true);
+  assert.equal(await evaluate(`document.querySelector('#definition-slot > #evidence') !== null`), true);
+  assert.equal(await evaluate(`!document.querySelector('#neighborhood').hidden`), true);
   const basis = '[data-role="basis-pane"] > div:last-child';
   assert.equal(await evaluate(`Boolean(document.querySelector('[data-role="retained-basis"] pre'))`), false);
   const tree = await send('Accessibility.getFullAXTree');
@@ -88,6 +92,7 @@ try {
   await focus('#close-evidence');
   await enter();
   assert.equal(await evaluate(`document.querySelector('#evidence').hidden && document.activeElement.matches('#relationships [data-inspect-location]')`), true);
+  assert.equal(await evaluate(`document.querySelector('#detail').hidden`), false);
   console.log('PASS: keyboard occurrence choice');
 } finally {
   clearTimeout(timeout);

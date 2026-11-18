@@ -81,10 +81,12 @@ function inspect(edge, location) {
     comparison.basis.content.replaceChildren();
   }
   driver.change('inspect', {...context(), previousEvidence});
+  byId('evidence-heading').focus();
 }
 
 function showEvidence() {
   byId('evidence').hidden = evidence === null;
+  byId('detail').hidden = evidence !== null;
   if (!evidence) return;
   byId('evidence-heading').textContent = `Link evidence: ${evidence.source} — ${evidence.kind} — ${evidence.target}`;
   const parts = {
@@ -246,7 +248,12 @@ byId('close-evidence').addEventListener('click', () => {
   driver.change('close');
   const control = [...document.querySelectorAll('[data-inspect-location]')].find(item =>
     item.dataset.inspectLocation === location && item.dataset.edgeKey === key);
-  (control || byId(location === 'detail' ? 'relationships' : 'freshness-content')).focus();
+  const destination = control || byId(location === 'detail' ? 'relationships' : 'freshness-content');
+  // A native disclosure may have closed while evidence was open.
+  for (let parent = destination.parentElement; parent; parent = parent.parentElement) {
+    if (parent.tagName === 'DETAILS') parent.open = true;
+  }
+  destination.focus();
 });
 for (const role of ['source', 'target']) {
   byId(`evidence-select-${role}`).addEventListener('click', () => select(evidence[role]));
