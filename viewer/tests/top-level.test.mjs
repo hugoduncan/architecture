@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {topLevelScopes, listItems} from '../presentation.mjs';
+import {topLevelScopes, topLevelCards, listItems} from '../presentation.mjs';
 
 const node = (id, extra = {}) => ({id, title: id, type: 'requirements',
   entity: 'viewer', lifecycle: 'active', ...extra});
@@ -46,4 +46,37 @@ test('only active requirement roots qualify; retired descendants and cross-entit
     assert.equal(attention.unknown, 3);
     assert.equal(attention.complete, false);
   }
+});
+
+
+test('cards use list membership while full scopes and entity ordering stay unchanged', () => {
+  const graph = {nodes: [node('Z'), node('B'), node('A'), node('CHILD'),
+    node('OTHER', {entity: 'alpha'}), node('D', {type: 'decisions'})],
+  edges: [refines('CHILD', 'Z'), link('D', 'CHILD'), link('A', 'OTHER')]};
+  const cards = (search = '', filters = {}) =>
+    topLevelCards(graph, listItems(graph, search, filters), null);
+  const all = cards();
+  assert.deepEqual(all.groups.map(group => [group.entity,
+    group.cards.map(card => card.node.id)]), [['alpha', ['OTHER']], ['viewer', ['Z', 'A', 'B']]]);
+  assert.deepEqual([all.total, all.visible, all.hidden, all.status], [4, 4, 0, 'ready']);
+  const filtered = cards('Z', {entity: 'viewer', type: ['requirements'], lifecycle: 'active'});
+  assert.deepEqual(filtered.groups[0].cards, [all.groups[1].cards[0]]);
+  assert.equal(filtered.groups[0].cards[0].sourceCount, 1);
+  assert.equal(filtered.groups[0].cards[0].attention.unknown, 1);
+  assert.deepEqual([filtered.total, filtered.visible, filtered.hidden], [4, 1, 3]);
+  assert.equal(cards('CHILD').status, 'no-match');
+  assert.deepEqual(cards('', {type: []}).groups, []);
+  assert.deepEqual(cards('', {attention: true}).groups[0].cards.map(card => card.node.id), ['A']);
+  const reversed = {nodes: [...graph.nodes].reverse(), edges: [...graph.edges].reverse()};
+  assert.deepEqual(topLevelCards(reversed, listItems(reversed), null), all);
+});
+
+test('card empty states distinguish no model, no roots, and filtered roots', () => {
+  const empty = {nodes: [], edges: []};
+  const cycle = {nodes: [node('A'), node('B')], edges: [refines('A', 'B'), refines('B', 'A')]};
+  const roots = {nodes: [node('A')], edges: []};
+  assert.equal(topLevelCards(empty, listItems(empty), null).status, 'empty-model');
+  assert.equal(topLevelCards(cycle, listItems(cycle), null).status, 'no-roots');
+  const filtered = topLevelCards(roots, listItems(roots, '', {lifecycle: 'retired'}), null);
+  assert.deepEqual(filtered, {groups: [], total: 1, visible: 0, hidden: 1, status: 'no-match'});
 });

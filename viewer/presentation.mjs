@@ -527,3 +527,23 @@ export function topLevelScopes(graph, freshnessRegion) {
     .sort((a, b) => a.node.entity.localeCompare(b.node.entity) ||
       b.descendantCount - a.descendantCount || a.node.id.localeCompare(b.node.id));
 }
+
+// Filter root cards only after full-model scope calculation. A hidden parent
+// must not promote a visible descendant to a root or reduce a scope count.
+export function topLevelCards(graph, listed, freshnessRegion) {
+  const scopes = topLevelScopes(graph, freshnessRegion);
+  const visibleIds = new Set(listed.items.map(item => item.id));
+  const groups = new Map();
+  let visible = 0;
+  for (const card of scopes) {
+    if (!visibleIds.has(card.node.id)) continue;
+    const cards = groups.get(card.node.entity) ?? [];
+    cards.push(card);
+    groups.set(card.node.entity, cards);
+    visible += 1;
+  }
+  return {groups: [...groups].map(([entity, cards]) => ({entity, cards})),
+    total: scopes.length, visible, hidden: scopes.length - visible,
+    status: graph.nodes.length === 0 ? 'empty-model'
+      : scopes.length === 0 ? 'no-roots' : visible === 0 ? 'no-match' : 'ready'};
+}

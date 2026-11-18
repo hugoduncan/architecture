@@ -804,3 +804,19 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
   render known attention with unknown counts, never as a complete zero on failure.
   Card selection must use existing selection and switch to neighborhood. Design
   scope is unchanged. Task notes suffice; no feature shift requires state.md.
+
+
+## 2026-11-18 — slice 4b: filtered top-level card inputs
+
+- Added `topLevelCards` in the existing presentation module. It groups full-model
+  scopes by entity after applying list membership. Total/visible/hidden counts
+  count roots, not all propositions. Empty-model, no-roots, and no-match remain
+  distinct. Hidden descendants and incoming sources still contribute to scopes.
+- Verification: all 108 Node tests passed without mocks. Added pure checks for
+  combined filters, attention membership, all types off, input-order independence,
+  unchanged scope counts, and empty states. Browser/Python tests were not repeated
+  for these unwired inputs. No Clojure changed; its standards were read.
+- Next: render these groups and counts, keep freshness unknown counts explicit,
+  then wire card selection to neighborhood mode. No reads, dependencies,
+  components, or project choices changed. Design scope is unchanged. Task notes
+  suffice because no implemented UI feature or project structure changed.
