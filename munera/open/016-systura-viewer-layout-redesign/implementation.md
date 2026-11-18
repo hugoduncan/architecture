@@ -1474,3 +1474,21 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
 ## 2026-11-18 — test review 12
 
 - Added 1 step to be addressed. The design-status step is still open.
+
+## 2026-11-18 — review follow-up 17: test review 12
+
+- Addressed 1 of 2 open review steps.
+- The `focus` helpers of `keyboard.mjs`, `keyboard-occurrences.mjs`, and
+  `keyboard-structural.mjs` now use the `keyboard-bundles.mjs` check:
+  `:focus-visible`, and a rendered indicator (outline, box shadow, border) that
+  differs from the unfocused one. All four helpers are the same.
+- The unfocused indicators are recorded before each Tab, because rendering can
+  replace targets (for example, `#list button` after a search). The records
+  persist across calls. If a control has focus on entry and has no record
+  (`#widen-graph` after Tab from `#graph-mode`), the helper moves focus back
+  with Shift+Tab, records the control, and moves focus to it again with Tab.
+- Verification: the four keyboard flows pass. Mutation check: with a
+  `box-shadow` focus ring and `outline: none`, the flows pass; with no focus
+  indicator, all four flows fail. The CSS was restored.
+- Design-status step blocked: it requires a `design.md` edit; this pass has
+  `design.md` as read-only context.

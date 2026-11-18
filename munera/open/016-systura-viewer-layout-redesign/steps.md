@@ -420,7 +420,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
 
 ## Test review follow-up 12 — 2026-11-18
 
-- [ ] Make the visible-focus check of the other three keyboard flows the same
+- [x] Make the visible-focus check of the other three keyboard flows the same
   as `viewer/tests/keyboard-bundles.mjs`. The `focus` helpers of
   `viewer/tests/keyboard.mjs`, `keyboard-occurrences.mjs`, and
   `keyboard-structural.mjs` (about line 40, 37, and 40) still require

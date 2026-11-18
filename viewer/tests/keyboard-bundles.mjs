@@ -37,10 +37,19 @@ try {
       style.boxShadow, style.borderTopStyle, style.borderTopWidth, style.borderTopColor].join('|'); })`;
   async function focus(selector) {
     const target = JSON.stringify(selector);
-    await evaluate(`window.unfocusedIndicators = new Map([...document.querySelectorAll(${target})]
-      .filter(item => item !== document.activeElement).map(item => [item, ${indicator}(item)]))`);
+    // Record unfocused indicators before each Tab, because rendering can replace targets.
+    // Records persist across calls for a control that already has focus on entry.
+    const record = () => evaluate(`window.unfocusedIndicators ??= new WeakMap();
+      document.querySelectorAll(${target}).forEach(item => {
+        if (item !== document.activeElement) window.unfocusedIndicators.set(item, ${indicator}(item)); })`);
     for (let i = 0; i < 150; i++) {
+      await record();
       if (await evaluate(`document.activeElement.matches(${target})`)) {
+        if (!await evaluate(`window.unfocusedIndicators.has(document.activeElement)`)) {
+          // Focused on entry with no unfocused record: move back once, record, and Tab again.
+          await key('Tab', 'Tab', 9, 8);
+          continue;
+        }
         assert.equal(await evaluate(`document.activeElement.matches(':focus-visible')`), true);
         assert.equal(await evaluate(`window.unfocusedIndicators.has(document.activeElement) &&
           window.unfocusedIndicators.get(document.activeElement) !== ${indicator}(document.activeElement)`), true,

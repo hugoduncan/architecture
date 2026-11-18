@@ -34,10 +34,29 @@ try {
   }
   const tab = () => key('Tab', 'Tab', 9);
   const enter = () => key('Enter', 'Enter', 13);
+  // Visible focus is a change in the rendered indicator, not a specific CSS property.
+  const indicator = `(item => { const style = getComputedStyle(item);
+    return [style.outlineStyle, style.outlineWidth, style.outlineColor, style.outlineOffset,
+      style.boxShadow, style.borderTopStyle, style.borderTopWidth, style.borderTopColor].join('|'); })`;
   async function focus(selector) {
+    const target = JSON.stringify(selector);
+    // Record unfocused indicators before each Tab, because rendering can replace targets.
+    // Records persist across calls for a control that already has focus on entry.
+    const record = () => evaluate(`window.unfocusedIndicators ??= new WeakMap();
+      document.querySelectorAll(${target}).forEach(item => {
+        if (item !== document.activeElement) window.unfocusedIndicators.set(item, ${indicator}(item)); })`);
     for (let i = 0; i < 150; i++) {
-      if (await evaluate(`document.activeElement.matches(${JSON.stringify(selector)})`)) {
-        assert.equal(await evaluate(`document.activeElement.matches(':focus-visible') && getComputedStyle(document.activeElement).outlineStyle !== 'none'`), true);
+      await record();
+      if (await evaluate(`document.activeElement.matches(${target})`)) {
+        if (!await evaluate(`window.unfocusedIndicators.has(document.activeElement)`)) {
+          // Focused on entry with no unfocused record: move back once, record, and Tab again.
+          await key('Tab', 'Tab', 9, 8);
+          continue;
+        }
+        assert.equal(await evaluate(`document.activeElement.matches(':focus-visible')`), true);
+        assert.equal(await evaluate(`window.unfocusedIndicators.has(document.activeElement) &&
+          window.unfocusedIndicators.get(document.activeElement) !== ${indicator}(document.activeElement)`), true,
+        `${selector} has a visible focus indicator`);
         return;
       }
       await tab();
