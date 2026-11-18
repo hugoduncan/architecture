@@ -79,6 +79,8 @@ try {
   await fetch('/release-status', {method: 'POST'});
   await wait(() => document.querySelector('#detail-status-observation [data-state="failed"]'));
   assertRetainedState();
+  // Wait for the full state-change sequence before reporting and stopping Chromium.
+  await wait(() => document.querySelector('#freshness-observation [data-state="failed"]'));
   outcome = 'PASS: detail freshness';
 } catch (error) { outcome = 'FAIL: ' + error.message; }
 await fetch('/test-result', {method: 'POST', body: outcome});

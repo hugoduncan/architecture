@@ -127,8 +127,11 @@ try {
   assert(!byId('evidence').hidden && !byId('back').disabled, 'endpoint selection keeps evidence');
   byId('close-evidence').click();
   assert(byId('evidence').hidden, 'Close hides evidence');
-  assert(document.activeElement === inspect(), 'Close finds replacement incoming control');
-  inspect().click();
+  // Attention grouping can put C's unpinned link before B's pinned link.
+  const replacement = [...document.querySelectorAll('#relationships [data-inspect-location]')]
+    .find(control => control.dataset.edgeKey === JSON.stringify({source: 'B', kind: 'depends-on', target: 'A'}));
+  assert(replacement && document.activeElement === replacement, 'Close finds replacement incoming control');
+  replacement.click();
   await wait(() => byId('evidence-comparison').querySelector('[data-role="retained-basis"] pre'));
   assert(byId('detail-status').textContent === 'A', 'Inspect keeps selected target');
   // A different, unpinned edge must not inherit the earlier retained basis.

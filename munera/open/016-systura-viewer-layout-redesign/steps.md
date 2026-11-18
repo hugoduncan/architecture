@@ -87,8 +87,8 @@ Record results and limits in `implementation.md`, with evidence or commit refere
 
 ## 5. Final verification and handoff
 
-- [ ] Run `node --test viewer/tests/*.test.mjs`; resolve regressions without deleting behavior coverage.
-- [ ] Run `python3 -m unittest discover -s tests -p 'test_systura*.py'` in the foreground; retain direct repository-preservation, revision-identity, hostile-content, and HTTP/write-safety evidence.
+- [x] Run `node --test viewer/tests/*.test.mjs`; resolve regressions without deleting behavior coverage. All 113 tests pass.
+- [x] Run `python3 -m unittest discover -s tests -p 'test_systura*.py'` in the foreground; retain direct repository-preservation, revision-identity, hostile-content, and HTTP/write-safety evidence. All 408 tests pass after two test repairs; see slice 5a notes.
 - [ ] Check the product at 1440×900: no page scroll, full-width bars, single-line rows, independent pane scrolling, graph plus definition, open/closed drawer, large neighborhood, and widened map; record measurements.
 - [ ] Check the product at 320 px with long values, disclosures, history, evidence, each graph mode, and restore rails; verify every action and complete value stays reachable and record limits.
 - [ ] Run a keyboard pass over new controls, graph nodes, bundles, tabs, and evidence Close; check visible focus, meaningful names, non-spatial access, and selection retention on resize.

@@ -1019,3 +1019,22 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
 - Next: slice 5 regression, layout measurements, documentation, and Systura
   handoff. Design scope is unchanged. Task notes suffice because this test-only
   slice changes no feature or project structure.
+
+
+## 2026-11-18 — slice 5a: full regression verification
+
+- The first full Python run found two test failures. Evidence Close correctly
+  restored B's incoming control, but attention sorting put C first. The test now
+  finds the exact edge identity. The detail-freshness flow now waits for final
+  status-all failure before reporting, so Chromium does not stop mid-sequence.
+  Exact read-order and focus assertions remain; no product behavior changed.
+- Verification: 113 Node tests passed. Both repaired real-Chromium tests passed
+  separately, then all 408 Systura Python tests passed in 754.043 seconds in the
+  foreground. This includes existing preservation, identity, hostile-content,
+  HTTP policy, and write-safety checks. No mocks or dependencies added.
+  `git diff --check` passed. Clojure standards were read; no Clojure changed.
+- Next: final model-scale desktop/narrow measurements and keyboard acceptance
+  review, documentation, and Systura decision reconciliation. No manual checks
+  were performed in this pass; automated regression is not full conformance.
+  Design scope and project choices are unchanged. Task notes suffice because
+  this test-only slice changes no feature or project structure.
