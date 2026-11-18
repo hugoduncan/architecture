@@ -394,6 +394,44 @@ export function renderStructuralFindings(container, input, select, {failed = fal
   }
 }
 
+// The attention view uses only status-all, including its retained-read boundary.
+export function renderFindingsAttention(container, input, select) {
+  const document = container.ownerDocument;
+  container.replaceChildren(element(document, 'p', input.message));
+  const groups = input.groups ?? input.retainedGroups;
+  if (!groups) return;
+  const retained = input.groups === null;
+  const provenance = element(document, 'details');
+  provenance.append(element(document, 'summary',
+    `${retained ? 'Retained stale' : 'Current'} freshness observation`),
+    fields(document, input.observation ?? {}));
+  container.append(provenance, element(document, 'p',
+    'Attention is not approval. Structural findings are a separate stream.'));
+  for (const {group, items} of groups) {
+    const section = element(document, 'section');
+    const title = group === 'attention' ? 'Needs attention' : 'Unknown';
+    section.append(element(document, 'h3',
+      `${retained ? 'Retained stale — ' : ''}${title}: ${items.length}`));
+    for (const item of items) {
+      const row = element(document, 'article');
+      row.append(element(document, 'p',
+        `${item.edge.source} → ${item.edge.target} · ${item.edge.kind} · ${item.message}`));
+      const facts = element(document, 'details');
+      facts.append(element(document, 'summary', 'Exact freshness facts'));
+      // An ambiguous identity must not display an arbitrarily selected entry.
+      facts.append(item.entry ? fields(document, item.entry)
+        : element(document, 'p', 'No unique freshness entry.'));
+      row.append(facts);
+      for (const endpoint of ['source', 'target']) {
+        row.append(button(document, `Open ${endpoint} ${item.edge[endpoint]}`,
+          item.edge[endpoint], select));
+      }
+      section.append(row);
+    }
+    container.append(section);
+  }
+}
+
 // Status content remains independent of validate and of proposition filters.
 export function renderFreshnessFindings(container, input, select, {failed = false, changeCategory, inspect, semantics = []} = {}) {
   const document = container.ownerDocument;

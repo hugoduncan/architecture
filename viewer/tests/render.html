@@ -1,8 +1,8 @@
 <!doctype html><meta charset="utf-8"><title>Renderer checks</title>
 <div id="list"></div><div id="detail"></div><pre id="result">NOT RUN</pre>
 <script type="module">
-import { listItems, detail } from '../presentation.mjs';
-import { renderRelationshipAttention, renderRelationshipTitles, renderList, renderDetail, renderDetailFreshness, renderRegionObservation, renderEvidenceAgreement } from '../render.mjs';
+import { findingsAttention, listItems, detail } from '../presentation.mjs';
+import { renderFindingsAttention, renderRelationshipAttention, renderRelationshipTitles, renderList, renderDetail, renderDetailFreshness, renderRegionObservation, renderEvidenceAgreement } from '../render.mjs';
 const assert = (value, message) => { if (!value) throw Error(message); };
 try {
   const hostile = '<img src="https://example.invalid/attack" onerror="alert(1)">';
@@ -35,6 +35,29 @@ try {
   renderList(list, listItems(attentionGraph, '', {}, {...freshness, stale: true}), select);
   assert(list.querySelector('.proposition-line').textContent.includes('0 need attention; 1 unknown'),
     'retained stale freshness does not supply a current attention count');
+
+  renderFindingsAttention(target, findingsAttention(freshness), select);
+  assert(target.textContent.includes('Needs attention: 1') &&
+    target.textContent.includes('Unknown: 0'), 'separate attention groups');
+  assert(target.textContent.includes('No pin') &&
+    target.textContent.includes('working'), 'exact facts and freshness provenance');
+  target.querySelector('button').click();
+  assert(selected === 'R1', 'attention source navigation');
+  renderFindingsAttention(target, findingsAttention({...freshness, stale: true}), select);
+  assert(target.textContent.includes('current attention counts unavailable') &&
+    target.textContent.includes('Retained stale — Needs attention: 1'), 'retained groups labeled stale');
+  renderFindingsAttention(target, findingsAttention({phase: 'loading'}), select);
+  assert(!target.querySelector('article') && !target.textContent.includes('Unknown: 0'),
+    'unavailable is not empty');
+  const ambiguous = {...freshness, good: {...freshness.good, result: {
+    dependencies: [freshness.good.result.dependencies[0],
+      {...freshness.good.result.dependencies[0], reason: hostile}], addresses: []}}};
+  renderFindingsAttention(target, findingsAttention(ambiguous), select);
+  assert(target.textContent.includes('Unknown: 1') &&
+    target.textContent.includes('No unique freshness entry.') &&
+    !target.textContent.includes(hostile), 'ambiguous facts never chosen arbitrarily');
+  renderFindingsAttention(target, findingsAttention(freshness), select);
+  assert(target.textContent.includes('Current freshness observation'), 'same-result recovery');
 
   const edge = {source: 'R1', target: '--hostile', kind: 'refines', pin: null, reviewable: false};
   renderDetail(target, detail({node, content: hostile + '\n[link](https://example.invalid)',

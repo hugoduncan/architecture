@@ -524,3 +524,22 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
 - No component, dependency, read, route, or project choice changed. Clojure
   standards were read; no Clojure changed. Design and plan reflect the partial
   drawer work. Task notes suffice; no feature or structure shift requires state.md.
+
+
+## 2026-11-17 — slice 2o: attention group rendering
+
+- Added attention group rendering in the existing renderer and wired it to the
+  full freshness region. Exact facts use native disclosures; ambiguous identities
+  show no arbitrary entry. Unavailable groups do not become empty groups; retained
+  groups and their provenance are explicitly stale. Source/target buttons use
+  existing selection. No reads, dependencies, components, or schema changed.
+- Next: move the attention region and summary into the closed drawer, add tabs,
+  and replace interim viewport sizing. The new region is still in document flow.
+  Evidence controls remain in the complete Freshness stream; this view adds only
+  endpoint navigation. No new evidence Close location is needed for this slice.
+- Verification: all 100 Node tests and the real-Chromium renderer check passed.
+  DOM assertions cover exact facts, navigation, ambiguity, unavailable versus
+  empty state, retained labels, and same-result recovery, without mocks. Full
+  browser regression and final layout checks remain scheduled. Clojure standards
+  were read; no Clojure changed. Design and plan describe the partial drawer.
+  Task notes suffice; no completed feature or structure shift requires state.md.

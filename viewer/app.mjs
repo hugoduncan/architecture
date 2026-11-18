@@ -2,7 +2,7 @@ import {exactStatusEntry} from './basis.mjs';
 import {ReadDriver} from './driver.mjs';
 import {basisMessage, evidenceAgreement, evidenceDetails, basisSelection, listItems, modelSummary, detail, retainedHistory, historicalText, structuralFindings, freshnessFindings, findingsAttention} from './presentation.mjs';
 import {emptyRegion, regionDisplay} from './regions.mjs';
-import {renderEvidenceComparison, renderEvidenceAgreement, renderEvidenceFacts, renderEvidenceEndpoint, renderBasis, renderHistory, renderHistoricalText, renderDetailFreshness, renderFreshnessFindings, renderStructuralFindings, renderMembership, renderRelationshipTitles, renderRelationshipAttention, renderSummary, renderFilters, renderList, renderRegionObservation, renderDetail} from './render.mjs';
+import {renderFindingsAttention, renderEvidenceComparison, renderEvidenceAgreement, renderEvidenceFacts, renderEvidenceEndpoint, renderBasis, renderHistory, renderHistoricalText, renderDetailFreshness, renderFreshnessFindings, renderStructuralFindings, renderMembership, renderRelationshipTitles, renderRelationshipAttention, renderSummary, renderFilters, renderList, renderRegionObservation, renderDetail} from './render.mjs';
 
 const byId = id => document.getElementById(id);
 const driver = new ReadDriver();
@@ -146,6 +146,8 @@ function show() {
       changeCategory: value => { categories.structural = value; show(); }}));
   const freshness = region('freshness');
   byId('findings-attention-summary').textContent = findingsAttention(freshness).message;
+  update(byId('findings-attention-content'), [freshness], () =>
+    renderFindingsAttention(byId('findings-attention-content'), findingsAttention(freshness), select));
   update(byId('freshness-content'), [freshness.good, freshness.failure, categories.freshness], () => renderFreshnessFindings(byId('freshness-content'),
     freshness.good ? freshnessFindings(freshness.good.result, categories.freshness) : null, select,
     {failed: Boolean(freshness.failure), inspect,
