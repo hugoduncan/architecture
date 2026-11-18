@@ -776,3 +776,48 @@ export function renderEvidenceComparison(container) {
   }
   return parts;
 }
+
+// Full-model scope counts arrive precomputed; selection and mode belong to the app.
+export function renderTopLevelCards(container, input, select) {
+  const document = container.ownerDocument;
+  const section = element(document, 'section');
+  section.className = 'top-level-cards';
+  section.setAttribute('aria-label', 'Top-level requirements');
+  section.append(element(document, 'p',
+    `${input.visible} of ${input.total} roots shown; ${input.hidden} hidden by list filters.`));
+  const empty = {'empty-model': 'Empty model.', 'no-roots': 'No active requirement roots.',
+    'no-match': 'No top-level requirements match the list filters.'}[input.status];
+  if (empty) section.append(element(document, 'p', empty));
+  for (const group of input.groups) {
+    const entity = element(document, 'section');
+    entity.append(element(document, 'h3', group.entity));
+    for (const card of group.cards) {
+      const row = element(document, 'article');
+      const name = `${card.node.id}: ${card.node.title}`;
+      const control = element(document, 'a', name);
+      control.href = '#neighborhood';
+      control.dataset.graphControl = JSON.stringify(['top-level', card.node.id]);
+      control.setAttribute('aria-label', `Open neighborhood for ${name}`);
+      control.addEventListener('click', event => {
+        event.preventDefault();
+        select(card.node.id);
+      });
+      row.append(control, element(document, 'p',
+        `${card.descendantCount} refining requirements; ${card.sourceCount} incoming-link sources. Counts use the full model.`),
+      element(document, 'p',
+        `Incoming scope links: ${card.attention.attention} need attention; ${card.attention.unknown} unknown. Freshness is separate; no approval is implied.`));
+      const facts = element(document, 'details');
+      facts.append(element(document, 'summary', `Freshness annotations for ${card.node.id}`));
+      for (const item of card.attention.items) {
+        facts.append(element(document, 'p',
+          `${item.edge.source} → ${item.edge.target}; ${item.edge.kind}: ${item.message}`),
+        fields(document, {observation: item.observation, status: item.entry?.status ?? 'unavailable',
+          retained: item.retained ?? null}));
+      }
+      row.append(facts);
+      entity.append(row);
+    }
+    section.append(entity);
+  }
+  container.replaceChildren(section);
+}

@@ -2,8 +2,8 @@
 <link rel="stylesheet" href="../viewer.css">
 <div id="list"></div><div id="detail"></div><pre id="result">NOT RUN</pre>
 <script type="module">
-import { neighborhoodLayout, findingsAttention, listItems, detail } from '../presentation.mjs';
-import { preserveRenderInteraction, renderNeighborhoodLayout, renderFindingsAttention, renderRelationshipAttention, renderRelationshipTitles, renderList, renderDetail, renderDetailFreshness, renderRegionObservation, renderEvidenceAgreement } from '../render.mjs';
+import { topLevelCards, neighborhoodLayout, findingsAttention, listItems, detail } from '../presentation.mjs';
+import { renderTopLevelCards, preserveRenderInteraction, renderNeighborhoodLayout, renderFindingsAttention, renderRelationshipAttention, renderRelationshipTitles, renderList, renderDetail, renderDetailFreshness, renderRegionObservation, renderEvidenceAgreement } from '../render.mjs';
 const assert = (value, message) => { if (!value) throw Error(message); };
 try {
   const hostile = '<img src="https://example.invalid/attack" onerror="alert(1)">';
@@ -292,6 +292,35 @@ try {
     document.activeElement.textContent.includes('+8'), 'bundle focus survives count changes');
   assert(target.textContent.includes('not-reviewable') && target.textContent.includes('unknown types: 8'),
     'bundle counts preserve meaning');
+
+  const rootsGraph = {nodes: [
+    {...node, id: 'ROOT', entity: hostile, type: 'requirements', lifecycle: 'active'},
+    {...node, id: 'CHILD', entity: hostile, type: 'requirements'},
+    {...node, id: 'OTHER', entity: 'second', type: 'requirements', lifecycle: 'active'}],
+    edges: [{source: 'CHILD', target: 'ROOT', kind: 'refines', reviewable: false},
+      {source: 'OTHER', target: 'CHILD', kind: 'addresses', reviewable: true, pin: null}]};
+  const cards = topLevelCards(rootsGraph, listItems(rootsGraph, 'ROOT'), null);
+  renderTopLevelCards(target, cards, select);
+  assert(target.textContent.includes('1 of 2 roots shown; 1 hidden'), 'root hidden counts');
+  assert(target.textContent.includes('1 refining requirements; 1 incoming-link sources'),
+    'filtered cards retain full scope');
+  assert(target.textContent.includes('0 need attention; 1 unknown'), 'unavailable attention is explicit');
+  assert(target.querySelector('h3').textContent === hostile && !target.querySelector('img'),
+    'entity and title stay literal');
+  const rootControl = target.querySelector('a');
+  rootControl.focus();
+  assert(document.activeElement === rootControl && rootControl.getAttribute('aria-label').includes(hostile),
+    'card has focus and full accessible name');
+  rootControl.click();
+  assert(selected === 'ROOT', 'card navigation identity');
+  assert(target.querySelector('details').textContent.includes('unavailable'), 'annotation facts remain available');
+  for (const [graph, search, message] of [
+    [{nodes: [], edges: []}, '', 'Empty model.'],
+    [{nodes: [rootsGraph.nodes[1]], edges: []}, '', 'No active requirement roots.'],
+    [rootsGraph, 'absent', 'No top-level requirements match']]) {
+    renderTopLevelCards(target, topLevelCards(graph, listItems(graph, search), null), select);
+    assert(target.textContent.includes(message) && !target.querySelector('a'), 'distinct empty card state');
+  }
 
   renderEvidenceAgreement(target, {result: 'Evidence disagrees', note: 'Not approval',
     rows: [{value: 'Pin', outcome: 'disagree', read: 'source', statusValue: '1', nodeValue: '2'}]}, {});

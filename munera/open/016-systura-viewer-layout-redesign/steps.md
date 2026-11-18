@@ -69,7 +69,8 @@ Record results and limits in `implementation.md`, with evidence or commit refere
 - [x] Compute active refinement roots and cycle-safe scopes from the full graph; count unique refining requirements, unique incoming-link sources, and separately attributed attention links.
 - [x] Test root detection before filtering, transitive deduplication, multiple parents, cycles, and unavailable attention without invented counts.
 - [x] Add pure entity-grouped card inputs using list membership, full-model scope counts, stable ordering, hidden counts, and distinct empty states; verify combined filters and input-order independence without mocks.
-- [ ] Render entity-grouped top-level cards using list membership; wire card selection to the existing selection action and neighborhood mode.
+- [x] Render standalone entity-grouped top-level cards with full-scope counts, hidden roots, literal labels, native links, distinct empty states, and separate freshness annotations; verify in real Chromium.
+- [ ] Wire top-level cards to the existing selection action and neighborhood mode; verify application navigation and regional graph states.
 - [ ] Implement fixed map coordinates with stable entity ordering, numeric refinement levels, ID order, deterministic multiple-parent handling, and a bounded cycle fallback.
 - [ ] Test stable coordinates across input order, filters, selection, and width; include retired and cyclic nodes.
 - [ ] Render map nodes and visible-endpoint edges with selection highlighting, status styles/text, outgoing-attention accessible names, hidden counts, and keyboard selection that stays in map mode.

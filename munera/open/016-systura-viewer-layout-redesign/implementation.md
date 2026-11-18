@@ -820,3 +820,21 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
   then wire card selection to neighborhood mode. No reads, dependencies,
   components, or project choices changed. Design scope is unchanged. Task notes
   suffice because no implemented UI feature or project structure changed.
+
+
+## 2026-11-18 — slice 4c: top-level card renderer
+
+- Added `renderTopLevelCards` in the existing renderer. Native links expose stable
+  graph identities and emit root IDs; the app must switch to neighborhood on card
+  selection. Full-model counts and unknown attention remain explicit. Each card
+  keeps separate freshness facts and retained annotations in a disclosure.
+- Verification: all 108 Node tests and the real-Chromium renderer check passed,
+  without mocks. DOM checks cover filtered scope counts, literal hostile values,
+  native focus and accessible names, selection, and distinct empty states. No
+  application wiring or integrated mode navigation is claimed. Full regression
+  and final layout measurements remain open.
+- Next: wire cards and mode controls with graph-region provenance and explicit
+  unavailable states. No reads, dependencies, components, or project choices
+  changed. Clojure standards were read; no Clojure changed. Design scope is
+  unchanged. Task notes suffice for this unwired renderer; no feature or structure
+  shift requires a working-state update.
