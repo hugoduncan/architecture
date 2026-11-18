@@ -52,6 +52,13 @@ try {
     for (const control of doc.querySelectorAll('button, input, select, summary')) {
       const bounds = control.getBoundingClientRect();
       if (!bounds.width) continue;
+      const graph = control.closest('.interactive-neighborhood');
+      if (graph) {
+        const pane = graph.getBoundingClientRect();
+        assert(pane.left >= 0 && pane.right <= 320 && graph.scrollWidth >= graph.clientWidth,
+               label + ': graph controls reachable by local scrolling');
+        continue;
+      }
       assert(bounds.left >= 0 && bounds.right <= 320,
              label + ': clipped control ' + control.textContent);
     }

@@ -1,12 +1,13 @@
 import {exactStatusEntry} from './basis.mjs';
 import {ReadDriver} from './driver.mjs';
-import {basisMessage, evidenceAgreement, evidenceDetails, basisSelection, listItems, modelSummary, detail, retainedHistory, historicalText, structuralFindings, freshnessFindings, findingsAttention} from './presentation.mjs';
+import {basisMessage, evidenceAgreement, evidenceDetails, basisSelection, listItems, modelSummary, detail, retainedHistory, historicalText, structuralFindings, freshnessFindings, findingsAttention, graphViewState, graphViewTransition, neighborhoodLayout} from './presentation.mjs';
 import {emptyRegion, regionDisplay} from './regions.mjs';
-import {preserveRenderInteraction, renderFindingsAttention, renderEvidenceComparison, renderEvidenceAgreement, renderEvidenceFacts, renderEvidenceEndpoint, renderBasis, renderHistory, renderHistoricalText, renderDetailFreshness, renderFreshnessFindings, renderStructuralFindings, renderMembership, renderRelationshipTitles, renderRelationshipAttention, renderSummary, renderFilters, renderList, renderRegionObservation, renderDetail} from './render.mjs';
+import {preserveRenderInteraction, renderNeighborhoodLayout, renderFindingsAttention, renderEvidenceComparison, renderEvidenceAgreement, renderEvidenceFacts, renderEvidenceEndpoint, renderBasis, renderHistory, renderHistoricalText, renderDetailFreshness, renderFreshnessFindings, renderStructuralFindings, renderMembership, renderRelationshipTitles, renderRelationshipAttention, renderSummary, renderFilters, renderList, renderRegionObservation, renderDetail} from './render.mjs';
 
 const byId = id => document.getElementById(id);
 const driver = new ReadDriver();
 let selected = null;
+let graphState = graphViewState();
 let evidence = null;
 let openingLocation = null;
 let shownBasis = null;
@@ -71,6 +72,24 @@ function showList() {
   update(byId('list'), [graph, byId('search').value, ...Object.values(filters), region('freshness')],
     () => renderList(byId('list'), input, select));
   showMembership();
+  showNeighborhood();
+}
+
+function showNeighborhood() {
+  const node = region('detail-node').good;
+  graphState = graphViewTransition(graphState, {type: 'select', id: selected});
+  graphState = graphViewTransition(graphState, {type: 'observations',
+    graph: region('graph').good, node});
+  update(byId('neighborhood'), [node, region('graph'), region('freshness'),
+    filters.type, graphState.expanded], () => {
+    if (!node) return byId('neighborhood').replaceChildren();
+    renderNeighborhoodLayout(byId('neighborhood'), neighborhoodLayout(
+      detail(node.result, node.observation.loadedAt), region('graph'),
+      region('freshness'), filters.type, graphState), select, (direction, kind) => {
+      graphState = graphViewTransition(graphState, {type: 'expand', direction, kind});
+      showNeighborhood();
+    });
+  });
 }
 
 function showMembership() {
@@ -178,12 +197,13 @@ function show() {
     if (node) {
       renderDetail(byId('detail'), detail(node.result, node.observation.loadedAt), select,
         {includeObservation: false, inspect,
-          linksContainer: byId('relationships'), graphContainer: byId('neighborhood')});
+          linksContainer: byId('relationships'), graphContainer: null});
     } else {
       for (const id of ['detail', 'relationships', 'neighborhood']) byId(id).replaceChildren();
     }
     showMembership();
   }
+  showNeighborhood();
   renderRelationshipTitles(byId('relationships'), region('graph'));
   renderRelationshipAttention(byId('relationships'), freshness);
   const detailStatus = region('detail-status');

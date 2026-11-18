@@ -44,11 +44,12 @@ const select = async id => {
   [...doc.querySelectorAll('#list button')].find(b => b.textContent.startsWith(id + ':')).click();
   await wait(() => ready('detail-status'));
 };
-const diagram = () => doc.querySelector('.neighborhood svg');
-const rows = () => [...diagram().querySelectorAll('g')].filter(g => g.querySelector('line'));
-const endpoint = row => row.querySelector('text').textContent;
-const label = row => row.querySelectorAll('text')[1].textContent;
-const forward = row => Number(row.querySelector('line').getAttribute('x1')) < Number(row.querySelector('line').getAttribute('x2'));
+const diagram = () => doc.querySelector('.interactive-neighborhood');
+const rows = () => [...diagram().querySelectorAll('article')];
+const identity = row => JSON.parse(row.querySelector('a').dataset.graphControl);
+const endpoint = row => identity(row)[0] === 'incoming' ? identity(row)[1] : identity(row)[3];
+const label = row => identity(row)[2];
+const forward = row => row.textContent.includes(`${identity(row)[1]} → ${identity(row)[3]}`);
 let outcome;
 try {
   await wait(() => ready('freshness'));
@@ -59,37 +60,34 @@ try {
       await wait(() => ready('freshness'));
     }
     await select('D1');
-    assert(rows().length === 4 && diagram().querySelectorAll('polygon').length === 4, 'cycle and parallel edges are separate arrows');
-    const outgoing = rows().filter(row => row.querySelector('line').getAttribute('x1') === '400');
+    assert(rows().length === 4, 'cycle and parallel edges are separate arrows');
+    const outgoing = rows().filter(row => identity(row)[0] === 'outgoing');
     assert(outgoing.length === 3, 'three outgoing edges');
     const parallel = outgoing.filter(row => endpoint(row) === 'D0');
     assert(parallel.length === 2 && parallel.some(row => label(row).includes('depends-on'))
       && parallel.some(row => label(row).includes('related-to')), 'parallel kinds preserved');
     assert(rows().every(forward), 'arrows follow source to target');
     assert(frame.contentWindow.getComputedStyle(diagram()).display !== 'none', 'wide diagram visible');
-    assert(!diagram().querySelector('a,button,[tabindex]'), 'non-interactive diagram');
-    const navigate = id => [...doc.querySelectorAll('#relationships [data-role="relationship"] button')]
-      .find(button => button.textContent.includes(id)).click();
+    assert(diagram().querySelectorAll('a').length === 4, 'native graph links');
+    const navigate = id => rows().find(row => endpoint(row) === id).querySelector('a').click();
     navigate('D0'); await wait(() => ready('detail-status'));
-    assert(diagram().querySelector('[data-role="proposition"]').textContent.startsWith('D0'), 'cycle first step');
+    assert(diagram().querySelector('.neighborhood-center').textContent.includes('D0'), 'cycle first step');
     navigate('D1'); await wait(() => ready('detail-status'));
-    assert(diagram().querySelector('[data-role="proposition"]').textContent.startsWith('D1'), 'cycle return step');
+    assert(diagram().querySelector('.neighborhood-center').textContent.includes('D1'), 'cycle return step');
     await select('R2');
     assert(rows().length === 1 && endpoint(rows()[0]) === 'R1'
       && label(rows()[0]).includes('refines') && forward(rows()[0])
-      && rows()[0].querySelector('line').getAttribute('x1') === '400', 'Refines child to parent');
+      && identity(rows()[0])[0] === 'outgoing', 'Refines child to parent');
     frame.style.width = '400px';
     await new Promise(resolve => frame.contentWindow.requestAnimationFrame(resolve));
     assert(frame.contentWindow.matchMedia('(max-width:45rem)').matches, 'narrow viewport');
-    assert(frame.contentWindow.getComputedStyle(diagram()).display === 'none', 'narrow diagram hidden');
-    assert(doc.querySelector('.neighborhood p').textContent ===
-      '0 incoming and 1 outgoing relationships. Use the relationship lists for navigation.', 'narrow text alternative');
+    assert(frame.contentWindow.getComputedStyle(diagram()).display !== 'none', 'narrow graph reachable');
     navigate('R1'); await wait(() => ready('detail-status'));
     assert(rows().some(row => endpoint(row) === 'R2' && label(row).includes('refines')
-      && row.querySelector('line').getAttribute('x2') === '400'), 'incoming Refines and narrow navigation');
+      && identity(row)[0] === 'incoming'), 'incoming Refines and narrow navigation');
     await select('R9');
-    assert(rows().length === 0 && diagram().querySelector('[data-role="proposition"]').textContent.startsWith('R9'), 'isolated center');
-    assert(doc.querySelector('.neighborhood p').textContent.startsWith('0 incoming and 0 outgoing'), 'isolated text');
+    assert(rows().length === 0 && diagram().querySelector('.neighborhood-center').textContent.includes('R9'), 'isolated center');
+    assert(diagram().textContent.includes('incoming: 0 relationships') && diagram().textContent.includes('outgoing: 0 relationships'), 'isolated text');
     frame.style.width = '1000px';
     await new Promise(resolve => frame.contentWindow.requestAnimationFrame(resolve));
   }

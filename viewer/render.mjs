@@ -166,8 +166,8 @@ export function renderDetail(container, input, select, {
   renderDefinition(container, input, includeObservation);
   if (linksContainer !== container) linksContainer.replaceChildren();
   renderRelationships(linksContainer, input, select, inspect);
-  if (graphContainer !== container && graphContainer !== linksContainer) graphContainer.replaceChildren();
-  renderNeighborhood(graphContainer, neighborhood(input), overviewSemantics);
+  if (graphContainer && graphContainer !== container && graphContainer !== linksContainer) graphContainer.replaceChildren();
+  if (graphContainer) renderNeighborhood(graphContainer, neighborhood(input), overviewSemantics);
 }
 
 function renderDefinition(container, input, includeObservation) {

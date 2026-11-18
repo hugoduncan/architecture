@@ -58,8 +58,9 @@ Record results and limits in `implementation.md`, with evidence or commit refere
 - [x] Verify packaged neighborhood CSS in real Chromium: fixed node widths, non-overlapping compact columns, focus-visible full titles, and local scrolling at narrow pane widths. Application integration remains below.
 - [ ] Render selectable neighborhood endpoints with accessible names, fixed readable node sizes, focus-visible titles, and source-to-target arrows.
 - [ ] Wire graph selection and bundle activation for pointer and keyboard; preserve complete links-pane navigation and show hidden counts and status legend.
-- [ ] Recompute neighborhood type annotations, membership, counts, and bundle inputs on graph-region state changes (not only successful-result replacement), node replacement, and type toggles; show unavailable-type causes and separate graph/node provenance without new reads.
-- [ ] Replace obsolete non-interactive/hidden-diagram test assertions with an integrated neighborhood smoke scenario; retain directed-edge, parallel-edge, Back, and read-order checks.
+- [x] Recompute neighborhood type annotations, membership, counts, and bundle inputs on graph-region state changes (not only successful-result replacement), node replacement, and type toggles; show unavailable-type causes and separate graph/node provenance without new reads.
+- [x] Replace obsolete non-interactive/hidden-diagram test assertions with an integrated neighborhood smoke scenario; retain directed-edge, parallel-edge, and read-order checks. Existing keyboard flows retain Back coverage.
+- [ ] Extend integrated graph smoke coverage for keyboard endpoint activation, bundle activation, and type-toggle counts; audit remaining legacy diagram selectors.
 
 ## 4. Overview modes and width
 

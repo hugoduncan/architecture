@@ -701,3 +701,21 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
   replace obsolete diagram assertions. Design and project choices are unchanged.
   Clojure standards were read; no Clojure changed. Task notes suffice because no
   completed feature or project structure changed.
+
+
+## 2026-11-18 — slice 3f: application neighborhood wiring
+
+- The app now renders the interactive neighborhood from node-owned detail and
+  full graph/freshness regions. Type changes recompute it without reads. Bundle
+  expansion resets on selection or successful observation replacement, not stale
+  transitions. `renderDetail` accepts a null graph destination to omit its legacy
+  diagram; existing callers retain the default. No component or dependency added.
+- Verification: 104 Node tests and six real-Chromium neighborhood, renderer,
+  layout, and keyboard tests passed (three keyboard flows). Initial integration
+  passed the legacy diagram shape instead of detail inputs; corrected it. The
+  narrow layout assertion now permits controls inside the bounded local graph
+  scroller, as required by the design. No mocks or Clojure changes.
+- Next: integrated graph keyboard/bundle and filter checks, remaining legacy
+  diagram selectors, then overview modes. Full regression was not repeated.
+  Existing keyboard flows pass but do not prove new graph keyboard activation.
+  No design choice changed; Systura handoff remains scheduled in slice 5.

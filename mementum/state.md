@@ -35,7 +35,9 @@ The [Systura viewer](../systura/systura-viewer/INDEX.md) has an implemented
 [read-only prototype](../viewer/README.md): local Python service, packaged browser
 assets, Working/HEAD selection, facets, summary/neighborhood views, findings,
 literal detail, retained history, link evidence, and manual refresh through six
-fixed public CLI reads. Separate observations retain their own provenance; evidence
+fixed public CLI reads. Task 016 has wired the B2 panes, findings drawer, type filters, and selectable
+neighborhood; overview modes and final verification remain open.
+Separate observations retain their own provenance; evidence
 agreement is not approval. Task 015 has completed basic accessibility checks and records its eight choices
 in VIEW-D13–VIEW-D20; task handoff validation is complete. VIEW-D4–D10 and VIEW-D12 record stack, transport,
 lifecycle, CLI, presentation, rendering, HTTP safety, and Chromium choices; Addresses
