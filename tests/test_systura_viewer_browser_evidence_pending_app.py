@@ -90,25 +90,21 @@ try {
     const listRow = [...document.querySelectorAll('#list [data-role="proposition"]')]
       .find(row => row.querySelector('button').textContent.startsWith('B:'));
     const detailRow = document.querySelector('#detail article[data-role="proposition"]');
-    const center = document.querySelector('#neighborhood .neighborhood [data-role="proposition"]');
+    const center = document.querySelector('#neighborhood .neighborhood-center');
     const listFields = fields(listRow);
     const detailFields = fields(detailRow);
-    assert(detailFields.id === 'B' && center.querySelector('text').textContent === 'B',
+    assert(detailFields.id === 'B' && center.textContent === 'Selected: B',
       state + ': all representations keep proposition identity');
-    for (const key of ['revision', 'lifecycle', 'pending']) {
+    for (const key of ['revision', 'lifecycle', 'pending', 'pending_states']) {
       assert(listFields[key] === detailFields[key], state + ': list/detail ' + key);
     }
     const pending = JSON.parse(detailFields.pending);
     const pendingStates = JSON.parse(detailFields.pending_states);
     assert(pending === (pendingStates.length > 0), 'pending flag matches named pending states');
-    const labels = [...center.querySelectorAll('text')].map(label => label.textContent);
-    assert(labels.includes('Revision: ' + detailFields.revision)
-      && labels.includes('Lifecycle: ' + detailFields.lifecycle),
-      state + ': overview revision and lifecycle match detail');
-    assert(labels.includes('Pending: ' + (pendingStates.join(', ') || 'Not pending')),
-      state + ': overview pending state matches list and detail');
-    assert(listRow.dataset.intent === 'list-item' && detailRow.dataset.intent === 'detail'
-      && center.dataset.intent === 'overview', 'distinct normal representations');
+    // The compact graph center identifies the selection. Exact node metadata
+    // remains in the list disclosure and the visible definition, not graph annotations.
+    assert(listRow.dataset.intent === 'list-item' && detailRow.dataset.intent === 'detail',
+      'list and definition keep their distinct representations');
     assert(byId('graph-observation').textContent.includes('Read state: ' + state)
       && byId('detail-node-observation').textContent.includes('Read state: ' + state),
       'each representation has its owning selected-state observation');

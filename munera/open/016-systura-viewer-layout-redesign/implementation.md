@@ -736,3 +736,18 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
   should retain their assertions. Bundle keyboard coverage remains next work.
 - Design scope is unchanged. Full regression was not run. Task notes suffice
   because this test-only slice changes no feature or project structure.
+
+
+## 2026-11-18 — slice 3h: evidence graph assertions
+
+- Replaced the application evidence test's obsolete SVG labels with the compact
+  selected-center identity. Exact revision, lifecycle, pending flag, and named
+  pending states are compared between the list disclosure and definition. The
+  standalone legacy renderer checks remain unchanged.
+- Verification: all 104 Node tests and all five real-Chromium pending-evidence
+  tests passed. Working/HEAD attribution, literal adverse notes, stale-kind
+  questions, changed pins, fixed evidence reads, and repository preservation
+  remain covered without mocks. No product code or Clojure changed.
+- Next: integrated bundle keyboard coverage, then overview modes. Full regression
+  remains open. No component, dependency, read, or design choice changed; task
+  notes suffice because this test-only slice has no feature or structure shift.
