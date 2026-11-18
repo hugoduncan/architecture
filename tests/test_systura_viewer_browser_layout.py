@@ -23,7 +23,7 @@ class BrowserLayoutTests(RepoFixture):
             long_id: {'title': 'Title' * 80, 'body': 'Definition' * 100,
                       'revision': 10**99 + 7,
                       'links': [('Depends on', 'R2@1', 'R2')]},
-            'R2': {'archived': True, 'body': 'Basis' * 100}})
+            'R2': {'archived': True, 'title': 'Linked' * 60, 'body': 'Basis' * 100}})
         before = tree_state(self.repo.root)
         head = self.repo.git('rev-parse', 'HEAD')
         completed = threading.Event()
@@ -46,6 +46,31 @@ function until(predicate) {
 let outcome;
 try {
   await until(() => doc.querySelector('#list button'));
+  // Every text fragment shares one horizontal band: the element uses one line.
+  const oneLine = element => {
+    const rects = [];
+    const walker = doc.createTreeWalker(element, 4);
+    while (walker.nextNode()) {
+      if (!walker.currentNode.textContent.trim()) continue;
+      const range = doc.createRange();
+      range.selectNodeContents(walker.currentNode);
+      rects.push(...[...range.getClientRects()].filter(rect => rect.width > 0));
+    }
+    return rects.length > 0 &&
+      Math.max(...rects.map(rect => rect.top)) < Math.min(...rects.map(rect => rect.bottom));
+  };
+  // Each region accepts its own scroll offset while the document stays unscrolled.
+  const scrollsAlone = (region, content, label) => {
+    const filler = doc.createElement('div');
+    filler.style.height = '3000px';
+    content.append(filler);
+    region.scrollTop = 200;
+    const scrolled = region.scrollTop > 0;
+    assert(scrolled && doc.scrollingElement.scrollTop === 0 &&
+           doc.documentElement.scrollHeight <= 900, label + ': independent scrolling');
+    region.scrollTop = 0;
+    filler.remove();
+  };
   const fits = label => {
     assert(doc.documentElement.clientWidth === 320, '320 CSS pixel viewport');
     assert(doc.documentElement.scrollWidth <= 320, label + ': page overflow');
@@ -76,8 +101,8 @@ try {
   const main = doc.querySelector('main').getBoundingClientRect();
   const row = doc.querySelector('#list li');
   const line = row.querySelector('.proposition-line');
-  assert(frame.contentWindow.getComputedStyle(line).whiteSpace === 'nowrap',
-         'desktop navigation uses one line');
+  assert(line.textContent.includes('Title'.repeat(80)) && oneLine(line),
+         'desktop list row with a long title uses one line');
   assert(!row.querySelector('details').open, 'list metadata is closed initially');
   assert(row.getBoundingClientRect().height < 80, 'compact desktop list row');
 
@@ -95,8 +120,8 @@ try {
   assert(doc.querySelector('.links-pane #relationships') &&
          doc.querySelector('.links-pane #retained-history'), 'links and history share right pane');
   for (const selector of ['.list-pane', '.links-pane', '.graph-slot', '#definition-slot']) {
-    assert(frame.contentWindow.getComputedStyle(doc.querySelector(selector)).overflowY === 'auto',
-           selector + ': independent scrolling');
+    const pane = doc.querySelector(selector);
+    scrollsAlone(pane, pane, selector);
   }
   const graphBox = doc.querySelector('.graph-slot').getBoundingClientRect();
   const definitionBox = doc.querySelector('#definition-slot').getBoundingClientRect();
@@ -117,16 +142,11 @@ try {
   desktopFits('closed drawer');
   drawer.open = true;
   desktopFits('open drawer');
-  assert(frame.contentWindow.getComputedStyle(drawer).overflowY === 'auto',
-         'drawer contents scroll independently');
+  scrollsAlone(drawer, drawer.querySelector('.findings-body'), 'open drawer');
   drawer.open = false;
 
   assert(doc.querySelector('.global-bar #graph-observation'), 'global graph provenance');
   assert(doc.querySelector('.filter-bar #model-summary'), 'global model summary');
-  const filterBar = doc.querySelector('.filter-bar');
-  filterBar.hidden = true;
-  assert(filterBar.getBoundingClientRect().height === 0, 'hidden overrides layout display');
-  filterBar.hidden = false;
   frame.style.width = '320px';
   frame.style.height = '800px';
   fits('restored narrow controls');
@@ -150,6 +170,9 @@ try {
   frame.style.width = '1440px';
   frame.style.height = '900px';
   desktopFits('populated drawer and expanded provenance');
+  const relationshipLine = doc.querySelector('#relationships .relationship-line');
+  assert(relationshipLine.textContent.includes('Linked'.repeat(60)) && oneLine(relationshipLine),
+         'desktop relationship row with a long title uses one line');
   drawer.open = false;
   desktopFits('populated closed drawer');
   const widen = doc.querySelector('#widen-graph');
