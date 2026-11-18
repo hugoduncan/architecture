@@ -3,13 +3,19 @@ import {sameEdge, statusEntries, exactStatusEntry} from './basis.mjs';
 // Pure representation inputs. Only validated viewer transport values enter here.
 const facetNames = ['entity', 'type', 'lifecycle'];
 
-export function listItems(graph, search = '', filters = {}) {
+export function listItems(graph, search = '', filters = {}, freshnessRegion = null) {
   const query = search.trim().toLowerCase();
+  // Array type selections include the empty selection (hide all). Scalar values
+  // remain supported until the existing single-select UI is replaced.
+  const attention = outgoingAttention({...graph, edges: graph.edges ?? []}, freshnessRegion);
   const matches = {
     search: node => node.id.toLowerCase().includes(query)
       || node.title.toLowerCase().includes(query),
     ...Object.fromEntries(facetNames.map(name => [name,
-      node => !filters[name] || node[name] === filters[name]])),
+      node => name === 'type' && Array.isArray(filters.type)
+        ? filters.type.includes(node.type)
+        : !filters[name] || node[name] === filters[name]])),
+    attention: node => !filters.attention || attention[node.id].retainSource,
   };
   const items = graph.nodes.filter(node =>
     Object.values(matches).every(match => match(node))
@@ -20,9 +26,11 @@ export function listItems(graph, search = '', filters = {}) {
   const facets = Object.fromEntries(facetNames.map(name => {
     const values = [...new Set(graph.nodes.map(node => node[name]))].sort();
     const selected = filters[name] || '';
-    return [name, {values, selected, absent: selected !== '' && !values.includes(selected)}];
+    return [name, {values, selected, absent: Array.isArray(selected)
+      ? selected.some(value => !values.includes(value))
+      : selected !== '' && !values.includes(selected)}];
   }));
-  return { items, visible: items.length, total: graph.nodes.length, hidden, facets,
+  return { items, attention, visible: items.length, total: graph.nodes.length, hidden, facets,
     status: graph.nodes.length === 0 ? 'empty-model' : items.length === 0 ? 'no-match' : 'ready' };
 }
 

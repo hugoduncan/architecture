@@ -61,11 +61,11 @@ test('facets AND with search while exclusion counts overlap over the whole graph
   assert.deepEqual(view.items.map(item => item.id), ['A']);
   assert.equal(view.visible, 1);
   assert.equal(view.total, 3);
-  assert.deepEqual(view.hidden, {search: 2, entity: 1, type: 2, lifecycle: 1});
+  assert.deepEqual(view.hidden, {search: 2, entity: 1, type: 2, lifecycle: 1, attention: 0});
   assert.deepEqual(view.facets.entity, {values: ['cli', 'viewer'], selected: 'viewer', absent: false});
   assert.deepEqual(facetedGraph, before);
   assert.equal(listItems(facetedGraph).visible, 3);
-  assert.deepEqual(listItems(facetedGraph).hidden, {search: 0, entity: 0, type: 0, lifecycle: 0});
+  assert.deepEqual(listItems(facetedGraph).hidden, {search: 0, entity: 0, type: 0, lifecycle: 0, attention: 0});
 });
 
 test('an absent selected facet survives a refreshed or empty observation', () => {

@@ -15,7 +15,7 @@ record that choice in `project-decisions.md` and model its entity at handoff.
 
 Follow the [read boundaries, slice order, risks, and verification budget](plan/execution.md).
 
-Current slice: pure status-all attention inputs are implemented and tested. Next: list filters, graph endpoint annotations, and mode-state inputs in slice 1. UI wiring remains in later slices.
+Current slice: pure status-all attention inputs and multi-type/outgoing-attention list filters are implemented and tested. Next: graph endpoint annotations and mode-state inputs in slice 1. UI wiring remains in later slices.
 
 ### Presentation choices
 

@@ -15,8 +15,8 @@ Record results and limits in `implementation.md`, with evidence or commit refere
 - [x] Add pure status-all attention inputs with exact edge matching, outgoing source counts, and explicit pending, missing, ambiguous, stale-read, and failure states.
 - [x] Test pending null-pin, mismatch, match, and no-committed-target cases against the plan table: attention/unknown counts, outgoing filtering, groups, ordering, bundle eligibility, and unchanged CLI status/category counts; assert no approval claim.
 - [x] Test pin disagreement and unknown/failed attention inputs, including retained stale classifications versus unavailable current counts.
-- [ ] Extend list inputs to multi-select types and outgoing-attention filtering; preserve search, entity, lifecycle, whole-graph counts, absent facets, and clear-filter behavior.
-- [ ] Test combined filters, empty results, all types hidden, unknown attention, and independent hidden counts.
+- [x] Extend list inputs to multi-select types and outgoing-attention filtering; preserve search, entity, lifecycle, whole-graph counts, absent facets, and clear-filter behavior.
+- [x] Test combined filters, empty results, all types hidden, unknown attention, and independent hidden counts.
 - [ ] Add and test graph-title and endpoint-type annotations with ID-only/unavailable fallbacks; preserve the existing assertion that node-owned neighborhood endpoints do not borrow graph metadata.
 - [ ] Test known enabled/disabled endpoint types, missing endpoints, no graph, waiting/loading, stale and failed retained graphs, and recovery with the same successful result. Verify unknown retention with all toggles off, per-side row counts including parallel edges and bundles, selected-center retention, complete links, and no reads.
 - [ ] Define pure graph-mode and bundle state transitions; test selection retention, top-level-to-neighborhood navigation, map selection, and expansion reset rules.

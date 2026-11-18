@@ -186,3 +186,22 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
   preservation checks. Layout tests cover 320 px long-value reachability; keyboard
   tests cover summary facets and evidence navigation. Complete renderer/facet/evidence
   inventory remains unchecked. No feature shift requires a working-state update.
+
+
+## 2026-11-17 — slice 1b: list-filter inputs
+
+- `listItems` now accepts a type array (empty means hide all), an `attention`
+  filter, and a fourth argument for the full freshness region. It returns outgoing
+  attention annotations for every source and an independent attention exclusion
+  count. Missing freshness retains unknown outgoing sources, not incoming targets.
+- Scalar type filters remain supported for the existing UI until slice 2 replaces
+  its controls. Clearing to default filters restores all types and disables attention.
+  No UI wiring, reads, dependencies, or components changed. Endpoint annotations
+  and graph-mode state remain the next pure-input work.
+- Verification: all 90 Node tests passed. New tests use real pure collaborators,
+  with no mocks; they cover combined filters, absent selections, empty types,
+  unchanged whole-graph counts, and unavailable/recovered freshness using the same
+  successful result. Existing scalar-filter assertions retain their behavior checks.
+  Python/browser checks were not repeated for this pure JavaScript slice.
+- Clojure standards do not apply to these JavaScript changes. Task notes suffice;
+  no implemented UI feature or project structure shift requires a state update.
