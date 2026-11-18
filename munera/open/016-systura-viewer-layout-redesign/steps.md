@@ -986,3 +986,32 @@ Record results and limits in `implementation.md`, with evidence or commit refere
   different styles across `attention`, `unknown`, and `other`. Keep the
   distinct-path (`d`) check for self-loops and parallel kinds. Run the renderer
   check.
+
+## Test review 19 follow-up — 2026-11-18
+
+- [ ] Stop asserting the internal `rank` and `bundleEligible` values. In
+  `viewer/tests/attention.test.mjs`, "pending attention preserves CLI
+  categories…" asserts `annotation.rank` (2, 1, 4, 3) and
+  `annotation.bundleEligible`, and "exact matching…" asserts
+  `notReviewable.rank === 6`. In `viewer/tests/neighborhood-layout.test.mjs`,
+  "attention and unknown links stay individual…" asserts
+  `attention.rank` `[1, 2, 3]`. These numbers and flags only feed
+  `attentionComparator` and `bundleRows` in `viewer/presentation.mjs`. No
+  renderer shows them (follow-up 23 removed them from the disclosures). If
+  the rank encoding or the bundle flag changes and the order and bundles stay
+  the same, the tests fail. Assert the behavior through the app functions
+  instead: for order, check the row order from `orderByAttention` (stale or
+  pending-mismatch, then no pin, then unknown, then pending-match, then
+  fresh, then not reviewable). For bundles, use `neighborhoodLayout` with 7
+  rows of one case: pending-match, fresh, and not-reviewable rows form a
+  bundle; no-pin, mismatch, and unknown rows stay individual. Keep the
+  `group`, `entry`, CLI status, and count checks. Run the Node tests.
+
+- [ ] Stop identifying map edges by position in
+  `viewer/tests/model-map.test.mjs` "map membership keeps fixed slots…"
+  (`all.edges[0]` is the `depends-on` edge, `all.edges[1]` is the
+  `addresses` edge). This fixes the output order of `modelMap` edges to the
+  graph edge order. Test review 18 removed the same index dependency from the
+  rendered paths in `render.html`. Find each edge by its `edge.kind` (and its
+  source and target), then assert its attention group and observation. Run
+  the Node tests.
