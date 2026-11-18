@@ -417,3 +417,21 @@ Record results and limits in `implementation.md`, with evidence or commit refere
   `scrollIntoView({block: 'nearest', inline: 'nearest'})`), then require that
   its box is inside the graph region box and the 320 px viewport. Keep the
   pane-bounds assertion and the other `fits` checks. Run the layout check.
+
+## Test review follow-up 12 — 2026-11-18
+
+- [ ] Make the visible-focus check of the other three keyboard flows the same
+  as `viewer/tests/keyboard-bundles.mjs`. The `focus` helpers of
+  `viewer/tests/keyboard.mjs`, `keyboard-occurrences.mjs`, and
+  `keyboard-structural.mjs` (about line 40, 37, and 40) still require
+  `outlineStyle !== 'none'`. This task uses these helpers to assert visible
+  focus on its new controls: graph mode, Widen graph, both restore rails, map
+  and neighborhood links (`keyboard.mjs`), the findings drawer summary and tabs
+  (`keyboard-structural.mjs`), and the moved relationship Inspect control
+  (`keyboard-occurrences.mjs`). A focus ring made with `box-shadow` or a border
+  fails these flows with no change in behavior, and the suite now has two
+  focus assertion styles. Test reviews 7 and 8 fixed the same pattern in
+  `render.html` and `keyboard-bundles.mjs`. Use the same rendered-indicator
+  comparison (outline, box shadow, border, before and after focus, with
+  `:focus-visible`); keep the reachability and `:focus-visible` assertions.
+  Run the four keyboard flows.

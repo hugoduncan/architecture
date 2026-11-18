@@ -1470,3 +1470,7 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
   `clip`, the check fails; the CSS was restored.
 - Design-status step blocked: it requires a `design.md` edit; this pass has
   `design.md` as read-only context.
+
+## 2026-11-18 — test review 12
+
+- Added 1 step to be addressed. The design-status step is still open.
