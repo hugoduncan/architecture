@@ -435,3 +435,22 @@ Record results and limits in `implementation.md`, with evidence or commit refere
   comparison (outline, box shadow, border, before and after focus, with
   `:focus-visible`); keep the reachability and `:focus-visible` assertions.
   Run the four keyboard flows.
+
+## Test review follow-up 13 — 2026-11-18
+
+- [ ] Put the visible-focus check in one shared test module. Test review 12
+  made the `focus` helpers the same, but there are now four copies of the
+  25-line `indicator`/`record`/`focus` code, in `viewer/tests/keyboard.mjs`,
+  `keyboard-bundles.mjs`, `keyboard-occurrences.mjs`, and
+  `keyboard-structural.mjs` (about lines 37–62). `viewer/tests/render.html`
+  (about line 28) has a fifth copy of the indicator. The fallback uses an
+  unnamed Shift modifier (`key('Tab', 'Tab', 9, 8)`). A change to the focus
+  rule must be made in five places, and the copies can become different again.
+  This task added `keyboard-bundles.mjs` as a copy of the same DevTools harness
+  (`evaluate`, `until`, `key`, `tab`, `enter`), so the first ~35 lines are also
+  the same in all four flows. Move the indicator and the `focus` helper (and,
+  if it is easy, the shared harness) to one module, for example
+  `viewer/tests/keyboard-harness.mjs`, that the four flows import. Name the
+  Shift modifier. Let `render.html` use the same indicator function. Keep
+  every assertion and the failure message. Run the four keyboard flows and the
+  renderer check.
