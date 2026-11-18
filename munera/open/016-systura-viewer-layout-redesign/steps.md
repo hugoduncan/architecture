@@ -907,3 +907,19 @@ Record results and limits in `implementation.md`, with evidence or commit refere
   that "code-shaper reviews 3, 4, and 5" have focused checks only; reviews 3–10
   changed product code. State the current Node count, and the full-run result
   from the step above. Check changed local Markdown links.
+
+## Test review follow-up 15 — 2026-11-18
+
+- [ ] Make the map anchor check in `viewer/tests/model-map.test.mjs` ("map node
+  size and edge anchors come from the layout", added in review follow-up 21)
+  independent of the anchor sides. It requires `start.x === from.x + width` and
+  `end.x === to.x`. Thus it fixes the plan choice that links leave the right
+  side of the source and enter the left side of the target (the comment in
+  `modelMap` states this choice). A change to other sides, or to centre or
+  nearest-side anchors, would fail the test with no change in behavior. The
+  design requires directed links between the nodes, not specific sides. Test
+  review 7 removed exact layout constants for the same reason. Assert the
+  behavior instead: `start` is on the boundary of the source node box and
+  `end` is on the boundary of the target node box (inside the box, on an
+  edge). Keep the node non-overlap and cluster-bounds assertions. Run the Node
+  tests.
