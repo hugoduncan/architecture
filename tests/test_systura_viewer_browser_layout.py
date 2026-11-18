@@ -96,6 +96,24 @@ try {
   assert(graphBox.height > 0 && definitionBox.height > 0 &&
          graphBox.bottom <= definitionBox.top, 'graph and definition have separate visible space');
 
+  const desktopFits = label => {
+    assert(doc.documentElement.scrollHeight <= 900, label + ': no desktop page scroll');
+    const drawerBox = drawer.getBoundingClientRect();
+    const explorerBox = doc.querySelector('.explorer').getBoundingClientRect();
+    assert(explorerBox.bottom <= drawerBox.top && drawerBox.bottom <= 900,
+           label + ': drawer and panes share viewport');
+    for (const selector of ['.graph-slot', '#definition-slot']) {
+      assert(doc.querySelector(selector).getBoundingClientRect().height > 0,
+             label + ': visible ' + selector);
+    }
+  };
+  desktopFits('closed drawer');
+  drawer.open = true;
+  desktopFits('open drawer');
+  assert(frame.contentWindow.getComputedStyle(drawer).overflowY === 'auto',
+         'drawer contents scroll independently');
+  drawer.open = false;
+
   assert(doc.querySelector('.global-bar #graph-observation'), 'global graph provenance');
   assert(doc.querySelector('.filter-bar #model-summary'), 'global model summary');
   const filterBar = doc.querySelector('.filter-bar');
@@ -122,6 +140,15 @@ try {
          'completed findings expose evidence control');
   assert(doc.querySelector('#freshness-content').textContent.includes('R' + '1'.repeat(120)),
          'findings preserve complete long source identity');
+  frame.style.width = '1440px';
+  frame.style.height = '900px';
+  desktopFits('populated drawer and expanded provenance');
+  drawer.open = false;
+  desktopFits('populated closed drawer');
+  frame.style.width = '320px';
+  frame.style.height = '800px';
+  drawer.open = true;
+  fits('restored populated narrow drawer');
   assert(doc.querySelector('#detail h2').textContent.length === 121, 'long identity');
   assert(doc.querySelector('#detail').textContent.includes('Definition'.repeat(100)),
          'long definition preserved');

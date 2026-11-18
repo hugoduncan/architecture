@@ -579,3 +579,19 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
   dependencies, components, or project choices changed. Clojure standards were
   read; no Clojure changed. Task notes suffice for this partial layout change;
   no completed feature or structure shift requires a working-state update.
+
+
+## 2026-11-17 — slice 2r: remaining-viewport sizing
+
+- Desktop main now allocates the remaining viewport to the three panes. The
+  drawer scrolls within 30vh; global/filter bars each scroll above 25vh so long
+  expanded provenance cannot remove the graph and definition. Below 1280 px,
+  document scrolling remains unchanged. No reads, dependencies, or components changed.
+- Verification: 100 Node tests, the real-Chromium layout test, and three keyboard
+  flows passed without mocks. Layout checks cover 1440×900 with open/closed
+  findings, populated long values, expanded provenance, visible center slots,
+  and return to 320 px. Full regression and model-scale measurements remain open.
+- Next: finish regional wiring verification, then interactive neighborhood work.
+  No design deviation or new project choice. Clojure standards were read; no
+  Clojure changed. Task notes suffice; no completed feature or structure shift
+  requires a working-state update.

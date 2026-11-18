@@ -28,7 +28,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
 
 - [x] Rebuild `index.html` into global/filter bars, list, graph/definition center, links/history pane, and closed findings drawer; retain observation and action targets.
 - [x] Place list, graph/definition, and links/history in three desktop panes with independent scrolling and narrow stacking; verify hidden handling and long-value reachability.
-- [ ] Replace the interim content-pane height with remaining-viewport sizing when the findings drawer is wired; verify no desktop page scroll with the drawer open and closed.
+- [x] Replace the interim content-pane height with remaining-viewport sizing when the findings drawer is wired; verify no desktop page scroll with the drawer open and closed. Long-value browser fixture passes at 1440×900; final model-scale measurements remain in slice 5.
 - [x] Render compact per-region provenance summaries with full disclosures, retained-result labels, requested/reported state, and service-versus-CLI failure distinctions.
 - [x] Render compact one-line desktop proposition rows with exact metadata disclosures and freshness-derived text attention marks.
 - [x] Wire list type/attention toggles and summary controls without reads. Graph membership wiring remains in slices 3 and 4.

@@ -64,13 +64,19 @@ h2, h3, p, li, summary { overflow-wrap: anywhere; }
   .proposition-line { flex-wrap: wrap; }
 }
 
-/* B2 content panes. Findings remain in document flow until the drawer is wired. */
+/* Desktop regions share the viewport; narrow layouts keep document scrolling. */
 @media (min-width: 80rem) {
+  main {
+    height: calc(100dvh - 2rem);
+    display: grid;
+    grid-template-rows: auto auto minmax(0, 1fr) auto;
+  }
+  .global-bar, .filter-bar { max-height: 25vh; overflow: auto; }
+  #findings-drawer { min-height: 0; max-height: 30vh; overflow: auto; }
   .explorer {
     grid-template-columns: minmax(15rem, 1fr) minmax(0, 2fr) minmax(15rem, 1fr);
     gap: 1rem;
-    height: 65vh;
-    min-height: 20rem;
+    min-height: 0;
   }
   .explorer > section { min-height: 0; overflow: auto; }
   .explorer > .center-pane {
