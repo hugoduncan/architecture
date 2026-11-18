@@ -353,7 +353,7 @@ dated evidence in implementation.md, and a commit. All nine implementation slice
 
 ## Code-shaper review follow-ups — 2026-11-17
 
-- [ ] Give exact edge matching one pure implementation. `basisRequest` in
+- [x] Give exact edge matching one pure implementation. `basisRequest` in
   `viewer/basis.mjs`, `detailFreshness` and `evidenceAgreement` in
   `viewer/presentation.mjs` each implement the source/kind/target predicate;
   evidence agreement repeats it for the source node's outgoing edges. These

@@ -3557,3 +3557,8 @@
 ## Code-shaper review — 2026-11-17
 
 - Added 2 steps to be addressed.
+
+## Code-shaper follow-up 1 — 2026-11-17
+
+- Addressed 1 review step: shared exact-edge matching and status lookup in the existing basis module. Detail keeps all matches; basis and agreement require one match. Missing committed edges retain distinct edge/pin outcomes. No new component or model decision.
+- Verification: all 72 Node tests passed, including basis, detail freshness, and agreement; diff check passed. Design and plan are unchanged.

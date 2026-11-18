@@ -1,3 +1,5 @@
+import {sameEdge, statusEntries, exactStatusEntry} from './basis.mjs';
+
 // Pure representation inputs. Only validated viewer transport values enter here.
 const facetNames = ['entity', 'type', 'lifecycle'];
 
@@ -169,9 +171,7 @@ export function detailFreshness(edge, statusResult = null) {
   if (edge.direction === 'incoming') return {entries: [], source: edge.source,
     message: `Freshness belongs to source ${edge.source}`};
   if (!statusResult) return {entries: [], source: null, message: ''};
-  const entries = [...statusResult.dependencies, ...statusResult.addresses]
-    .filter(entry => entry.source === edge.source && entry.kind === edge.kind
-      && entry.target === edge.target)
+  const entries = statusEntries(edge, statusResult)
     .map(entry => ({entry, nodePin: edge.pin, disagreement: entry.pin !== edge.pin,
       message: entry.pin !== edge.pin ? 'Reads disagree; refresh.' : ''}));
   return {entries, source: null,
@@ -196,13 +196,9 @@ export function historicalText(result) {
 // Inputs are successful results from three separate reads, or null when unavailable.
 // Keep both values in each row so a renderer can attribute them to their reads.
 export function evidenceAgreement(edge, statusResult, sourceResult, targetResult) {
-  const matches = statusResult
-    ? [...statusResult.dependencies, ...statusResult.addresses].filter(item =>
-      item.source === edge.source && item.kind === edge.kind && item.target === edge.target)
-    : [];
-  const entry = matches.length === 1 ? matches[0] : null;
-  const outgoing = sourceResult?.outgoing.find(item => item.source === edge.source &&
-    item.kind === edge.kind && item.target === edge.target);
+  const matches = statusEntries(edge, statusResult);
+  const entry = exactStatusEntry(edge, statusResult);
+  const outgoing = sourceResult?.outgoing.find(item => sameEdge(item, edge));
   const row = (value, read, available, statusValue, nodeValue) => ({value, read,
     statusValue, nodeValue, outcome: !available ? 'unavailable'
       : statusValue === nodeValue ? 'agree' : 'disagree'});
