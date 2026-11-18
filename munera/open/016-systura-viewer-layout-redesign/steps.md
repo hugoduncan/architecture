@@ -1202,3 +1202,29 @@ Record results and limits in `implementation.md`, with evidence or commit refere
   must stay equal; a container in only the first list keeps a stale key and
   is not rendered again when the same evidence opens. Use one array for both
   operations. Run `tests/test_systura_viewer_browser_evidence_app.py`.
+
+## Code-shaper review 16 follow-up — 2026-11-18
+
+- [ ] Take the top-level scope attention from the shared outgoing value.
+  `topLevelScopes` (`viewer/presentation.mjs`) calls
+  `attentionSummary(links, freshnessRegion)` for each root, so it classifies
+  each scope link again. `outgoingAttention` already classified every graph
+  link once for the same graph and freshness read, and follow-up 42 made
+  `modelMap` use those items for the same reason. Now the list and the map use
+  one classification, and the top-level cards use a second one. Build each
+  scope summary from the items in `outgoing.attention[edge.source].items` for
+  the scope links (match with `sameEdge`; per-source items are already
+  deduplicated, and scope links from different sources are distinct). Keep the
+  card counts, items, and `attentionCounts` text. Update the
+  `topLevelScopes` comment. Run the Node tests and the renderer check.
+
+- [ ] Remove two unused values in the graph-area code.
+  `neighborhoodMembership` (`viewer/presentation.mjs`) returns `complete` on
+  each side, but `neighborhoodLayout` reads only `items`, `total`, `hidden`,
+  and `unknown`. Earlier follow-ups removed unused layout fields (`columns`,
+  `rows`). `showLinks` (`viewer/app.mjs`) passes `listed ?? {items: []}` to
+  `renderMembership`; `listed` is null only when there is no graph result, and
+  then `listMembership` returns before it reads `listed`. The fallback forges a
+  list shape. Remove `complete` from the returned side (keep the local value
+  for the filters and counts) and pass `listed` directly. Run the Node tests
+  and the observation browser test.
