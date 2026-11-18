@@ -134,7 +134,7 @@ try {
     assert(disclosure.querySelector('pre').textContent
       === JSON.stringify(result.diagnostics, null, 2), key + ' complete diagnostics');
     assert(text().includes('Read state: ' + result.state)
-      && !disclosure.textContent.includes('Read state:'), key + ' visible state');
+      && disclosure.querySelector('summary').textContent.includes('Read state: ' + result.state), key + ' visible state');
   }
   let region = emptyRegion();
   show(region);
@@ -151,7 +151,7 @@ try {
   assert(frame() === 'ready' && text().includes('Read state: working'), 'ready state');
   assert(text().includes(result.repository) && text().includes(result.head), 'provenance');
   assert(!part.querySelector('details').open, 'metadata can collapse');
-  assert(!part.querySelector('details').textContent.includes('Read state:'), 'state stays visible');
+  assert(part.querySelector('details > summary').textContent.includes('Read state: working'), 'state stays visible');
   region = prepareRegion(region, 'graph', 'head');
   show(region);
   assert(frame() === 'stale' && text().includes('Waiting for earlier reads.')

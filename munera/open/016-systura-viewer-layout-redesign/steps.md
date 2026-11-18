@@ -36,6 +36,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
 - [ ] Place existing evidence in the center definition slot; preserve occurrence choice and agreement, and implement focus entry and Close restoration to a visible opener or region.
 - [ ] Implement drawer opening and keyboard-operable Needs attention, Structural, and Freshness tabs with separate observations, category counts, and category-filter persistence.
 - [ ] Wire status-all annotations and the closed-drawer attention summary to regional changes, including stale/failure changes that retain the same successful result object.
+- [x] Repair compact-disclosure assertions in browser app, empty, history, and observation flows; retain separate failure/result metadata checks. Update hostile-content control checks to permit only the four read-only filter checkboxes. Seven focused browser flows pass.
 - [ ] Repair remaining old provenance assertions exposed by the full viewer run (separate disclosure counts, retained disclosure text, and failure visibility); investigate freshness timeout/read-order failures without weakening behavior checks. Two representative failures reproduce at the starting commit.
 - [ ] Update renderer, facets, findings, evidence, and layout assertions; retain behavior checks and run tests.
 

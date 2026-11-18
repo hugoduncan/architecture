@@ -356,3 +356,23 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
 - No design deviation or new Systura choice. Clojure standards were read; no
   Clojure changed. Tests use real collaborators and Chromium, not mocks. Task
   notes suffice; no project structure or completed feature shift requires state.md.
+
+
+## 2026-11-17 — slice 2f: compact-provenance regression repair
+
+- Updated four browser flows for one disclosure with separate labeled reported
+  and retained metadata sections. Initial loading checks now forbid invented
+  metadata, not the request-summary disclosure. Collapsed-state checks inspect
+  the visible summary. No product behavior or design scope changed.
+- The hostile-content flow rejected the new type/attention checkboxes. It now
+  permits exactly four checkboxes in the read-only filter locations; judgment,
+  write, editing, hostile-content, network, and preservation checks remain.
+- Verification: 96 Node tests passed. Seven focused real-Chromium flows passed:
+  app, empty, history app, observations, detail freshness, catalog sequence, and
+  hostile content. The hostile flow first failed on its obsolete checkbox ban;
+  it passed after repair. No mocks or Clojure changes.
+- Next: remaining B2 pane placement and regression repairs. These focused runs
+  do not resolve or explain all 73 failures from the prior full run. The broad
+  repair checklist item stays open; full regression remains scheduled. No new
+  component, dependency, API, or Systura choice. Design remains synchronized
+  without changes; task notes suffice for working-state orientation.

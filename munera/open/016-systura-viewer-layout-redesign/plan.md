@@ -15,7 +15,7 @@ record that choice in `project-decisions.md` and model its entity at handoff.
 
 Follow the [read boundaries, slice order, risks, and verification budget](plan/execution.md).
 
-Slice 1 pure inputs and the [assertion inventory](plan/assertion-inventory.md) are complete. Slice 2 compact regional provenance is complete. Full-width global/filter bars and compact proposition rows with metadata disclosures and freshness attention marks are implemented. Definition, relationships, and neighborhood now have separate DOM destinations. Next: move these regions into the remaining B2 panes and repair old provenance assertions exposed by the full viewer run. List type/attention toggles and summary controls are wired without reads. Graph UI wiring and bundle counts remain in slice 3.
+Slice 1 pure inputs and the [assertion inventory](plan/assertion-inventory.md) are complete. Slice 2 compact regional provenance is complete. Full-width global/filter bars and compact proposition rows with metadata disclosures and freshness attention marks are implemented. Definition, relationships, and neighborhood now have separate DOM destinations. Next: move these regions into the remaining B2 panes and finish regression repairs exposed by the full viewer run. Compact-disclosure assertions in app, empty, history, and observation flows now pass; broader failure visibility and timeout/read-order investigation remain. List type/attention toggles and summary controls are wired without reads. Graph UI wiring and bundle counts remain in slice 3.
 
 ### Presentation choices
 

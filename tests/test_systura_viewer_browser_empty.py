@@ -46,7 +46,9 @@ try {
   assert(barrier.ok, 'initial graph response is held');
   assert(doc.querySelector('#graph-observation [data-state="loading"]'), 'initial loading');
   assert(!doc.querySelector('#list').textContent, 'loading is not empty-model or no-match');
-  assert(!doc.querySelector('#graph-observation details'), 'no invented provenance');
+  assert(!doc.querySelector('#graph-observation dl, #graph-observation pre'), 'no invented provenance');
+  assert(doc.querySelector('#graph-observation summary').textContent.includes('Requested state: working'),
+    'loading summary identifies the request without result metadata');
   assert(!doc.querySelector('#detail').textContent, 'no invented detail while loading');
   assert(doc.querySelector('#back').disabled, 'no history while loading');
   assert(!doc.querySelector('#refresh').disabled, 'refresh remains available');

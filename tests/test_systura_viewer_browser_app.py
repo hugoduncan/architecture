@@ -115,7 +115,13 @@ try {
     assert(text.includes('Reported state: working'), id + ' reported working');
     assert(text.includes('Retained result state: head'), id + ' retained HEAD');
     assert(text.includes('Retained result is stale.'), id + ' stale label');
-    assert(block.querySelectorAll('details').length === 2, id + ' separate provenance');
+    assert(block.querySelectorAll('details').length === 1, id + ' compact disclosure');
+    const reported = block.querySelector('section[aria-label="Reported state"]');
+    const retained = block.querySelector('section[aria-label="Retained result state"]');
+    assert(reported && retained && reported !== retained, id + ' separate provenance');
+    assert(reported.querySelector('dl') && retained.querySelector('dl')
+      && reported.querySelector('pre') && retained.querySelector('pre'),
+      id + ' complete failure and retained metadata');
   }
   assert(document.querySelector('#detail h2').textContent === 'R1', 'retained same-ID detail');
   assert(document.querySelectorAll('#list button').length === 2, 'retained graph list');

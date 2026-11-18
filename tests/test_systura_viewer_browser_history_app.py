@@ -129,7 +129,13 @@ try {
     assert(block.textContent.includes('Reported state: working'), id + ' reported working');
     assert(block.textContent.includes('Retained result state: retained'), id + ' retained provenance');
     assert(block.textContent.includes('Retained result is stale.'), id + ' stale label');
-    assert(block.querySelectorAll('details').length === 2, id + ' separate provenance');
+    assert(block.querySelectorAll('details').length === 1, id + ' compact disclosure');
+    const reported = block.querySelector('section[aria-label="Reported state"]');
+    const retained = block.querySelector('section[aria-label="Retained result state"]');
+    assert(reported && retained && reported !== retained, id + ' separate provenance');
+    assert(reported.querySelector('dl') && retained.querySelector('dl')
+      && reported.querySelector('pre') && retained.querySelector('pre'),
+      id + ' complete failure and retained metadata');
   }
   preserved();
   await fetch('/test-restore-catalog', {method: 'POST'});

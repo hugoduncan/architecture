@@ -98,7 +98,11 @@ try {
     assert(!/^(confirm|approve|publish|save|commit|write|update pin|no source change needed)\b/i.test(
       label.trim()), 'no judgment or write control: ' + label);
   }
-  assert(!doc.querySelector('textarea, input[type="checkbox"], [role="checkbox"], [role="switch"]'),
+  const checkboxes = [...doc.querySelectorAll('input[type="checkbox"]')];
+  assert(checkboxes.length === 4 && checkboxes.every(control =>
+    control.closest('#filter-type') || control.id === 'filter-attention'),
+    'checkboxes are limited to read-only list filters');
+  assert(!doc.querySelector('textarea, [role="checkbox"], [role="switch"]'),
     'no review confirmation inputs');
   assert(!doc.querySelector('form[action], [contenteditable="true"]'),
     'no submission or authored-content editing surface');
