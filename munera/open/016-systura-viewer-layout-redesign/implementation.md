@@ -1330,3 +1330,7 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
   The full Python regression was not repeated.
 - Design-status step blocked: it requires a `design.md` edit; this pass has
   `design.md` as read-only context.
+
+## 2026-11-18 — test review 4
+
+- Added 2 steps to be addressed. The design-status step is still open.

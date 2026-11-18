@@ -246,3 +246,25 @@ Record results and limits in `implementation.md`, with evidence or commit refere
   rendered positions relative to the map canvas, and the canvas size
   (`getBoundingClientRect`), before and after the change. Keep the stability,
   filter, and selection checks.
+
+## Test review follow-up 4 — 2026-11-18
+
+- [ ] Make the neighborhood legend checks in `viewer/tests/render.html` (about
+  lines 218–223) independent of exact CSS values. They require
+  `borderTopStyle` to equal `dashed`, `dotted`, and `solid`, and the
+  unavailable-freshness row to be `dotted`. The design requires only line style
+  and text, not specific styles (VIEW-R10, VIEW-R11). Assert the observable
+  result instead: each legend entry has the same line style as a graph row of
+  its group, and the three groups have different line styles. This is the
+  neighborhood counterpart of the model-map step in test review 3. Keep the
+  legend text assertions. Run the renderer check.
+
+- [ ] Make `viewer/tests/graph-state.test.mjs` independent of the internal
+  representation of bundle expansion. It compares `state.expanded` to `[]`,
+  checks `expanded.length === 2`, and compares `expanded` arrays across
+  transitions (about lines 36–41, 51, and 56). A change from an array of keys to
+  a different structure would fail with no change in behavior. Assert through
+  `graphBundleExpanded` instead: which side/kind bundles are expanded after each
+  transition (repeat expansion, both sides, same selection, new selection, mode
+  change, waiting observation, and replacement observations). Keep every
+  behavior assertion. Run the Node tests.
