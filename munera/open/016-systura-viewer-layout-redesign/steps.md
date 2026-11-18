@@ -11,7 +11,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
 ## 1. Baseline and pure presentation inputs
 
 - [x] Run Node and Python viewer tests; record baseline results and environment.
-- [ ] Identify layout-dependent renderer, facets, neighborhood, keyboard, evidence, and layout assertions; retain behavior checks.
+- [x] Identify layout-dependent renderer, facets, neighborhood, keyboard, evidence, and layout assertions; retain behavior checks. See [assertion inventory](plan/assertion-inventory.md).
 - [x] Add pure status-all attention inputs with exact edge matching, outgoing source counts, and explicit pending, missing, ambiguous, stale-read, and failure states.
 - [x] Test pending null-pin, mismatch, match, and no-committed-target cases against the plan table: attention/unknown counts, outgoing filtering, groups, ordering, bundle eligibility, and unchanged CLI status/category counts; assert no approval claim.
 - [x] Test pin disagreement and unknown/failed attention inputs, including retained stale classifications versus unavailable current counts.

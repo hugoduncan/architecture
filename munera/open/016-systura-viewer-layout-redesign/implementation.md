@@ -241,3 +241,17 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
 - Next: complete the assertion inventory and begin B2 wiring. Bundle rendering
   and unknown-type counts remain in slice 3. Design is unchanged; task notes
   suffice because no UI feature or project structure changed. No Clojure changed.
+
+## 2026-11-17 — slice 1e: assertion inventory
+
+- Added `plan/assertion-inventory.md` with replacement locations and behavior
+  checks to retain for shell, facets, neighborhood, keyboard, and evidence work.
+  Next is slice 2. No product code, tests, dependencies, or components changed.
+- Additional traps: the renderer fixture bans all anchors, including future
+  application graph links; pending-evidence tests depend on list metadata tables
+  and the graph being inside detail. Closed findings require explicit drawer/tab
+  activation in keyboard tests, not programmatic clicks on hidden controls.
+- Verification: 96 Node tests passed; `git diff --check` passed. Browser/Python
+  suites were not repeated for this task-document-only slice. Design is unchanged;
+  no new tests are needed until UI implementation. Clojure standards were read;
+  no Clojure changed. Task notes suffice; no working-state feature shift occurred.
