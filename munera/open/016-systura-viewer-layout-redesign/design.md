@@ -11,7 +11,7 @@ current read-only behavior stays the same.
 Status: **design stable.** Round 1 compared four layouts. Round 2 refined the
 graph-first layout as **B2**, and the user selected it (see
 [mockups](mockups/index.html)). The user then put the top-level and model-map
-views in scope. The next step is `plan.md` and `steps.md`.
+views in scope. Implementation has started with pure attention inputs. The B2 UI is not yet implemented; see `steps.md`.
 
 ## Problem
 

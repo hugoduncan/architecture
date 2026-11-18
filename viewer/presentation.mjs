@@ -278,3 +278,59 @@ export function evidenceDetails(edge, entry, sourceResult, targetResult) {
     sourceNote: 'Authored review notes are part of the definition text. The viewer does not classify them.',
     source: endpoint('source', sourceResult), target: endpoint('target', targetResult)};
 }
+
+// Attention is a status-all annotation, not a structural or approval verdict.
+function attentionValue(entry) {
+  if (entry.pin === null) return {group: 'attention', rank: 2,
+    message: 'No reviewed pin', bundleEligible: false};
+  if (entry.status === 'stale' || (entry.status === 'pending' && entry.comparison === 'mismatch')) {
+    return {group: 'attention', rank: 1, message: entry.status === 'pending'
+      ? 'Pending; committed-target mismatch' : 'Stale', bundleEligible: false};
+  }
+  if (entry.status === 'pending' && entry.comparison === 'no-committed-target') {
+    return unknownAttention('No committed target');
+  }
+  if (entry.status === 'pending' && entry.comparison === 'match') {
+    return {group: 'other', rank: 4, message: 'Pending; committed target matches', bundleEligible: true};
+  }
+  if (entry.status === 'fresh') return {group: 'other', rank: 5,
+    message: 'Fresh; not approval', bundleEligible: true};
+  return unknownAttention('Unclassified freshness entry');
+}
+
+function unknownAttention(message) {
+  return {group: 'unknown', rank: 3, message, bundleEligible: false};
+}
+
+export function edgeAttention(edge, region) {
+  if (!edge.reviewable) return {group: 'other', rank: 6,
+    message: 'Not reviewable', bundleEligible: true, entry: null, observation: null};
+  const observation = region?.good?.observation ?? null;
+  const entries = statusEntries(edge, region?.good?.result);
+  const entry = entries.length === 1 ? entries[0] : null;
+  const matched = !entry ? unknownAttention(entries.length ? 'Ambiguous freshness entry'
+    : 'Missing freshness entry') : entry.pin !== edge.pin
+    ? unknownAttention('Pin disagreement; refresh') : attentionValue(entry);
+  const unavailable = region?.failure ? 'Freshness read failed' : region?.phase === 'waiting'
+    ? 'Freshness read waiting' : region?.phase === 'loading' ? 'Freshness read loading'
+      : region?.stale ? 'Freshness read stale' : !region?.good ? 'Freshness not loaded' : '';
+  return {...(unavailable ? unknownAttention(unavailable) : matched), entry, observation,
+    retained: unavailable && region?.good ? {...matched, stale: true} : null};
+}
+
+export function attentionSummary(edges, region) {
+  // Duplicate rows in an observation do not inflate edge counts. Ambiguous status
+  // entries still yield unknown, rather than an arbitrary classification.
+  const unique = edges.filter((edge, index) =>
+    edges.findIndex(candidate => sameEdge(candidate, edge)) === index);
+  const items = unique.map(edge => ({edge, ...edgeAttention(edge, region)}));
+  const count = group => items.filter(item => item.group === group).length;
+  return {items, attention: count('attention'), unknown: count('unknown'),
+    other: count('other'), complete: count('unknown') === 0,
+    retainSource: items.some(item => item.group !== 'other')};
+}
+
+export function outgoingAttention(graph, region) {
+  return Object.fromEntries(graph.nodes.map(node => [node.id,
+    attentionSummary(graph.edges.filter(edge => edge.source === node.id), region)]));
+}

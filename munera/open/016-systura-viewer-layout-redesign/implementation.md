@@ -157,3 +157,32 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
   check focus after annotation-driven rerenders; a title or status change must
   not lose the focused endpoint or bundle. This is implementation context, not
   a new design follow-up.
+
+
+## 2026-11-17 — slice 1a: attention inputs and baseline
+
+- Added `edgeAttention`, `attentionSummary`, and `outgoingAttention` to the existing
+  presentation module. No new component, dependency, read, route, or UI change.
+  Inputs take the full freshness region so loading, waiting, stale, and failure
+  changes remain visible even when the successful result is unchanged.
+- An annotation keeps the exact CLI entry and its observation. Unavailable reads
+  yield current unknown counts; old classifications exist only under `retained`
+  with `stale: true`. Counts deduplicate source/kind/target; status ambiguity and
+  pin disagreement remain unknown. Source retention considers outgoing edges only.
+- Pure tests cover the pending table, exact matching, pin disagreement, duplicate
+  entries, retained facts, failure, and outgoing counts. They assert values without
+  mocks. Clojure standards were read; this slice changes JavaScript only.
+- Verification: Node v26.12.0 baseline 83/83 passed; after changes 87/87 passed.
+  Python 3.14.6 viewer baseline: 144 tests passed in 487.395 seconds using
+  `python3 -m unittest discover -s tests -p 'test_systura_viewer*.py'`.
+  The command exceeded the first tool wait; the same process completed successfully.
+  Full CLI regression and new layout/keyboard checks remain for later slices.
+- Next slice: use these inputs for multi-type/list filtering, then add graph-owned
+  endpoint annotations and mode state. Group/rank/bundle fields are pure inputs;
+  no renderer consumes them yet. Keep category priority separate from attention.
+- Initial assertion inventory: browser neighborhood tests explicitly require a
+  non-interactive SVG and hide it at narrow widths; those assertions must change.
+  Preserve their arrows, parallel edges, cycle navigation, read order, and repository
+  preservation checks. Layout tests cover 320 px long-value reachability; keyboard
+  tests cover summary facets and evidence navigation. Complete renderer/facet/evidence
+  inventory remains unchecked. No feature shift requires a working-state update.

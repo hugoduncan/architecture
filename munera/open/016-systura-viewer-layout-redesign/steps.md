@@ -10,11 +10,11 @@ Record results and limits in `implementation.md`, with evidence or commit refere
 
 ## 1. Baseline and pure presentation inputs
 
-- [ ] Run Node and Python viewer tests; record baseline results and environment.
+- [x] Run Node and Python viewer tests; record baseline results and environment.
 - [ ] Identify layout-dependent renderer, facets, neighborhood, keyboard, evidence, and layout assertions; retain behavior checks.
-- [ ] Add pure status-all attention inputs with exact edge matching, outgoing source counts, and explicit pending, missing, ambiguous, stale-read, and failure states.
-- [ ] Test pending null-pin, mismatch, match, and no-committed-target cases against the plan table: attention/unknown counts, outgoing filtering, groups, ordering, bundle eligibility, and unchanged CLI status/category counts; assert no approval claim.
-- [ ] Test pin disagreement and unknown/failed attention inputs, including retained stale classifications versus unavailable current counts.
+- [x] Add pure status-all attention inputs with exact edge matching, outgoing source counts, and explicit pending, missing, ambiguous, stale-read, and failure states.
+- [x] Test pending null-pin, mismatch, match, and no-committed-target cases against the plan table: attention/unknown counts, outgoing filtering, groups, ordering, bundle eligibility, and unchanged CLI status/category counts; assert no approval claim.
+- [x] Test pin disagreement and unknown/failed attention inputs, including retained stale classifications versus unavailable current counts.
 - [ ] Extend list inputs to multi-select types and outgoing-attention filtering; preserve search, entity, lifecycle, whole-graph counts, absent facets, and clear-filter behavior.
 - [ ] Test combined filters, empty results, all types hidden, unknown attention, and independent hidden counts.
 - [ ] Add and test graph-title and endpoint-type annotations with ID-only/unavailable fallbacks; preserve the existing assertion that node-owned neighborhood endpoints do not borrow graph metadata.

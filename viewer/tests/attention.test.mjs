@@ -1,0 +1,68 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {edgeAttention, attentionSummary, outgoingAttention, freshnessFindings} from '../presentation.mjs';
+
+const edge = {source: 'D1', target: 'R1', kind: 'addresses', pin: 2, reviewable: true};
+const regionFor = entries => ({phase: 'idle', stale: false, failure: null,
+  good: {observation: {state: 'working'}, result: {dependencies: [], addresses: entries, diagnostics: []}}});
+
+test('pending attention preserves CLI categories and supplies ordering and bundle inputs', () => {
+  const cases = [
+    [null, 'no-committed-target', 'attention', 2, false],
+    [2, 'mismatch', 'attention', 1, false],
+    [2, 'match', 'other', 4, true],
+    [2, 'no-committed-target', 'unknown', 3, false],
+  ];
+  for (const [pin, comparison, group, rank, bundleEligible] of cases) {
+    const displayed = {...edge, pin};
+    const entry = {...displayed, status: 'pending', comparison};
+    const region = regionFor([entry]);
+    const annotation = edgeAttention(displayed, region);
+    assert.deepEqual([annotation.group, annotation.rank, annotation.bundleEligible],
+      [group, rank, bundleEligible]);
+    assert.equal(annotation.entry, entry);
+    assert.equal(annotation.entry.status, 'pending');
+    const summary = attentionSummary([displayed, displayed], region);
+    assert.equal(summary.attention, Number(group === 'attention'));
+    assert.equal(summary.unknown, Number(group === 'unknown'));
+    assert.equal(summary.retainSource, group !== 'other');
+    assert.equal(freshnessFindings(region.good.result).counts[0].count, 1);
+  }
+});
+
+test('exact matching, pins, and ambiguity never invent clear status', () => {
+  const entry = {...edge, status: 'fresh', comparison: 'match'};
+  for (const entries of [[], [{...entry, source: 'D2'}], [{...entry, kind: 'depends-on'}],
+    [{...entry, target: 'R2'}], [entry, entry], [{...entry, pin: 1}]]) {
+    assert.equal(edgeAttention(edge, regionFor(entries)).group, 'unknown');
+  }
+  assert.match(edgeAttention(edge, regionFor([entry])).message, /not approval/);
+  assert.equal(edgeAttention({...edge, reviewable: false}, null).rank, 6);
+});
+
+test('unavailable reads retain attributed old facts but supply only unknown current counts', () => {
+  const region = regionFor([{...edge, status: 'stale', comparison: 'mismatch'}]);
+  for (const change of [{stale: true}, {failure: {code: 'read-error'}},
+    {phase: 'waiting'}, {phase: 'loading'}]) {
+    const unavailable = {...region, ...change};
+    const annotation = edgeAttention(edge, unavailable);
+    assert.equal(annotation.group, 'unknown');
+    assert.equal(annotation.retained.group, 'attention');
+    assert.equal(annotation.retained.stale, true);
+    assert.equal(annotation.observation, region.good.observation);
+    const summary = attentionSummary([edge], unavailable);
+    assert.deepEqual([summary.attention, summary.unknown, summary.complete], [0, 1, false]);
+  }
+  assert.equal(edgeAttention(edge, null).group, 'unknown');
+  assert.equal(edgeAttention(edge, region).group, 'attention');
+});
+
+test('source retention uses outgoing edges only and includes unknown sources', () => {
+  const graph = {nodes: [{id: 'D1'}, {id: 'R1'}, {id: 'D2'}],
+    edges: [edge, {...edge, source: 'D2'}]};
+  const result = outgoingAttention(graph,
+    regionFor([{...edge, status: 'fresh', comparison: 'match'}]));
+  assert.equal(result.D1.retainSource, false);
+  assert.equal(result.R1.retainSource, false);
+  assert.equal(result.D2.retainSource, true);
+});
