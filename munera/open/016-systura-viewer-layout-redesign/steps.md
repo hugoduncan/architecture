@@ -816,3 +816,32 @@ Record results and limits in `implementation.md`, with evidence or commit refere
   Keep one narrow rule (in the base `.explorer` rule) and the desktop rule.
   Also merge the two adjacent `.interactive-neighborhood` rules. Run the layout
   check at 320 px and 1440 px.
+
+## Code-shaper review 9 follow-up — 2026-11-18
+
+- [ ] Compute outgoing attention once for each graph and freshness read, not
+  for each list change. `listItems` (`viewer/presentation.mjs`) calls
+  `outgoingAttention(graph, freshnessRegion)` on every call, and
+  `currentList` in `viewer/app.mjs` calls `listItems` on each search keystroke
+  and filter change. The value does not depend on search or filters, and
+  `outgoingAttention` filters all graph edges once for each node (nodes ×
+  edges work). Thus `listItems` filters the list and also builds a
+  filter-independent annotation. Compute the attention in a separate step keyed
+  on the graph and freshness region (group edges by source once), and let
+  `listItems` receive it and return it in `listed.attention` with
+  `listed.freshness`, so the list, the map, and the top-level cards keep one
+  source. Keep the counts before filtering and the attention filter. Run the
+  Node tests and the renderer check.
+
+- [ ] State the desktop breakpoint and the single-line row rule once in
+  `viewer/viewer.css`. This task added four `@media (min-width: 80rem)` blocks
+  (lines 51, 61, 87, and 138) and two complementary `@media (max-width:
+  79.99rem)` blocks (lines 56 and 91). The list row and the relationship row
+  have parallel copies of the same rule: flex line, `nowrap` with
+  `width: max-content` on desktop, and `flex-wrap: wrap` below the breakpoint.
+  A breakpoint change must be made in six places, and the two `max-width`
+  blocks repeat the narrow default, as the dead `.explorer` rules did (review
+  follow-up 28). Put the wrap behavior in the base rules, keep one
+  `min-width: 80rem` block for the desktop layout and the single-line rows,
+  and give `.proposition-line` and `.relationship-line` one shared rule. Run
+  the layout check at 320 px and 1440 px.
