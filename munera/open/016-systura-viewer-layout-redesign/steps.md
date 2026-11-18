@@ -438,7 +438,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
 
 ## Test review follow-up 13 — 2026-11-18
 
-- [ ] Put the visible-focus check in one shared test module. Test review 12
+- [x] Put the visible-focus check in one shared test module. Test review 12
   made the `focus` helpers the same, but there are now four copies of the
   25-line `indicator`/`record`/`focus` code, in `viewer/tests/keyboard.mjs`,
   `keyboard-bundles.mjs`, `keyboard-occurrences.mjs`, and

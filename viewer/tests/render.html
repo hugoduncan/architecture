@@ -3,6 +3,7 @@
 <div id="list"></div><div id="detail"></div><pre id="result">NOT RUN</pre>
 <script type="module">
 import { modelMap, topLevelCards, neighborhoodLayout, findingsAttention, listItems, detail, initialFilters, graphViewState } from '../presentation.mjs';
+import { focusIndicator } from './focus-indicator.mjs';
 import { renderModelMap, renderTopLevelCards, preserveRenderInteraction, renderNeighborhoodLayout, renderFindingsAttention, renderRelationshipAttention, renderRelationshipTitles, renderList, renderDetail, renderDetailFreshness, renderRegionObservation, renderEvidenceAgreement } from '../render.mjs';
 const assert = (value, message) => { if (!value) throw Error(message); };
 // The app passes complete filters, an explicit freshness region, types, and graph state.
@@ -22,11 +23,6 @@ try {
   // Observable rendering, not the CSS mechanism, decides visibility and focus.
   const shown = item => item.checkVisibility({visibilityProperty: true, opacityProperty: true}) &&
     [...item.getClientRects()].some(box => box.width > 0 && box.height > 0);
-  const focusIndicator = item => {
-    const style = getComputedStyle(item);
-    return [style.outlineStyle, style.outlineWidth, style.outlineColor, style.outlineOffset,
-      style.boxShadow, style.borderTopStyle, style.borderTopWidth, style.borderTopColor].join('|');
-  };
   renderList(list, listInput({nodes: [node], edges: []}), select);
   assert(list.textContent.includes(hostile), 'literal title');
   assert(list.textContent.includes('Showing 1 of 1'), 'counts');

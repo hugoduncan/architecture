@@ -1496,3 +1496,20 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
 ## 2026-11-18 — test review 13
 
 - Added 1 step to be addressed. The design-status step is still open.
+
+## 2026-11-18 — review follow-up 18: test review 13
+
+- Addressed 1 of 2 open review steps.
+- `viewer/tests/focus-indicator.mjs` holds the one `focusIndicator` function.
+  It is self-contained, because the keyboard flows evaluate its source in the
+  page. `render.html` imports it.
+- `viewer/tests/keyboard-harness.mjs` holds the shared DevTools harness
+  (`keyboardSession`: Chromium start, timeout, `evaluate`, `until`, `key`,
+  `tab`, `shiftTab`, `enter`, `focus`, `close`) and names the modifier `SHIFT`.
+  The four keyboard flows import it. The assertions and the failure message are
+  unchanged.
+- Verification: the four keyboard flows, the renderer check, and 111 Node tests
+  pass. Mutation check: with `focusIndicator` returning a constant, all four
+  flows and the renderer check fail; the file was restored.
+- Design-status step blocked: it requires a `design.md` edit; this pass has
+  `design.md` as read-only context.
