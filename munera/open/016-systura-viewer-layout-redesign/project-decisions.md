@@ -6,8 +6,8 @@ IDs. Allocate IDs only at handoff, after index discovery. Candidate links need
 review; record no reviewed pins. Record presence does not imply approval or
 satisfaction.
 
-Status: **proposed.** Decisions 1–3 have no chosen alternative yet. The user
-selects them from the [mockups](mockups/index.html).
+Status: **proposed.** No decision is final. Decision 1 has a preferred
+direction (B2). The user selects from the [mockups](mockups/index.html).
 
 ## 1. Page layout of the viewer
 
@@ -17,7 +17,9 @@ selects them from the [mockups](mockups/index.html).
   findings side panel); C — document with link margins (incoming left, outgoing
   right of the definition; Explore and Findings views); D — table with split
   detail; keep the current DOM-order layout.
-- **Chosen alternative:** Not chosen.
+- **Chosen alternative:** Not final. Preferred direction after round 1: B2,
+  graph-first with a visible definition area. List on the left; graph above the
+  definition in the center; links on the right; findings in a bottom drawer.
 - **Rationale:** To be recorded at selection. The current layout wastes width and
   makes a page of approximately 251,000 px (see [design](design.md)).
 - **Consequences:** To be recorded at selection.
@@ -49,6 +51,57 @@ selects them from the [mockups](mockups/index.html).
   one observation (VIEW-R4, VIEW-D13).
 - **Consequences:** To be recorded at selection.
 - **Candidate links:** Addresses VIEW-R3, VIEW-R4. Depends on VIEW-D13.
+
+## 4. Mark links that need attention from the freshness stream
+
+- **Subject:** Source and presentation of "needs attention" for links.
+- **Alternatives:** No marking; merge structural and freshness findings into one
+  row for each link; derive attention from the freshness stream only and keep
+  structural findings in their own tab.
+- **Chosen alternative:** Not chosen. The design prefers the freshness-only
+  derivation: stale or no reviewed pin, shown with the freshness observation, in
+  list rows, graph edges, link rows, and the drawer.
+- **Rationale:** A merged row conflicts with VIEW-D17 (two streams, own
+  observations, no combined verdict). The freshness stream has the per-link status.
+- **Consequences:** The drawer shows two counts that can describe the same links
+  (today: 95 and 95). Attention marks need a stale or failed state.
+- **Candidate links:** Addresses VIEW-R5, VIEW-R10. Depends on VIEW-D17.
+
+## 5. Graph area modes, including a model map
+
+- **Subject:** Overview representations in the graph area.
+- **Alternatives:** Neighborhood only (VIEW-D18); add top-level propositions; add
+  a whole-model map with a deterministic cluster layout; add both.
+- **Chosen alternative:** Not chosen.
+- **Rationale:** To be recorded at selection. VIEW-D18 states that a whole-model
+  layout needs a separate decision. This is that decision.
+- **Consequences:** If a map is chosen, it uses only the graph read and a fixed
+  layout rule (entity clusters; refinement level, then decisions, then qualities).
+  No layout engine (VIEW-D4).
+- **Candidate links:** Addresses VIEW-R2, VIEW-R9. Depends on VIEW-D4. Relates to VIEW-D18.
+
+## 6. Large-neighborhood presentation
+
+- **Subject:** Graph presentation when one side has many links.
+- **Alternatives:** Attention-first order; compact two-column wrap; bundle by kind
+  with expansion; follow list type toggles; fixed node size with scroll.
+- **Chosen alternative:** Not chosen. The mockup shows attention-first order with
+  compact wrap above 8 nodes.
+- **Rationale:** To be recorded at selection. VIEW-R1 has 18 incoming links.
+- **Consequences:** To be recorded at selection.
+- **Candidate links:** Addresses VIEW-R2, VIEW-R10.
+
+## 7. Type toggles in the proposition list
+
+- **Subject:** Control for the type facet.
+- **Alternatives:** Keep the single-select type facet; add list toggles for
+  requirements, decisions, and qualities (multi-select); toggles that also filter
+  the graph.
+- **Chosen alternative:** Not chosen. The user requested list toggles.
+- **Rationale:** To be recorded at selection.
+- **Consequences:** Toggles change the type facet from single-select to
+  multi-select. Hidden counts must stay visible (VIEW-R2).
+- **Candidate links:** Addresses VIEW-R2. Relates to VIEW-D16.
 
 ## Completion handoff
 

@@ -1,0 +1,5673 @@
+{
+"source": "systura_review.py graph / status --all, working state, HEAD 515cad5, 2026-11-17",
+"nodes": [
+{
+"id": "CLI-D1",
+"entity": "systura-cli",
+"type": "decisions",
+"lifecycle": "active",
+"title": "Use One Operation Lock and Atomic File Replacement",
+"revision": 1
+},
+{
+"id": "CLI-R1",
+"entity": "systura-cli",
+"type": "requirements",
+"lifecycle": "active",
+"title": "Operate Systura Models Reliably from the Command Line",
+"revision": 1
+},
+{
+"id": "CLI-R10",
+"entity": "systura-cli",
+"type": "requirements",
+"lifecycle": "active",
+"title": "Validate Records and Rebuild Derived Indexes",
+"revision": 1
+},
+{
+"id": "CLI-R11",
+"entity": "systura-cli",
+"type": "requirements",
+"lifecycle": "active",
+"title": "Apply Explicit Changes Against Reviewed Inputs",
+"revision": 1
+},
+{
+"id": "CLI-R12",
+"entity": "systura-cli",
+"type": "requirements",
+"lifecycle": "active",
+"title": "Maintain Navigation Without Changing Relationship Bases",
+"revision": 1
+},
+{
+"id": "CLI-R13",
+"entity": "systura-cli",
+"type": "requirements",
+"lifecycle": "active",
+"title": "Report and Reconcile Direct Relationship Bases",
+"revision": 1
+},
+{
+"id": "CLI-R14",
+"entity": "systura-cli",
+"type": "requirements",
+"lifecycle": "active",
+"title": "Document and Distinguish Operation Results",
+"revision": 1
+},
+{
+"id": "CLI-R15",
+"entity": "systura-cli",
+"type": "requirements",
+"lifecycle": "active",
+"title": "Export a Coherent Node and Edge Dataset",
+"revision": 1
+},
+{
+"id": "CLI-R16",
+"entity": "systura-cli",
+"type": "requirements",
+"lifecycle": "active",
+"title": "Maintain Prototype Maturity",
+"revision": 1
+},
+{
+"id": "CLI-R17",
+"entity": "systura-cli",
+"type": "requirements",
+"lifecycle": "active",
+"title": "Coordinate Local Repository Operations",
+"revision": 1
+},
+{
+"id": "CLI-R2",
+"entity": "systura-cli",
+"type": "requirements",
+"lifecycle": "active",
+"title": "Make Relevant Model Information Accessible",
+"revision": 1
+},
+{
+"id": "CLI-R3",
+"entity": "systura-cli",
+"type": "requirements",
+"lifecycle": "active",
+"title": "Expose Structural Defects Without Damaging the Model",
+"revision": 1
+},
+{
+"id": "CLI-R4",
+"entity": "systura-cli",
+"type": "requirements",
+"lifecycle": "active",
+"title": "Make Authorized Model Maintenance Safe and Low Effort",
+"revision": 1
+},
+{
+"id": "CLI-R5",
+"entity": "systura-cli",
+"type": "requirements",
+"lifecycle": "active",
+"title": "Direct Review Attention Without Making the Judgment",
+"revision": 1
+},
+{
+"id": "CLI-R6",
+"entity": "systura-cli",
+"type": "requirements",
+"lifecycle": "active",
+"title": "Provide Predictable Interfaces for People and Automation",
+"revision": 1
+},
+{
+"id": "CLI-R7",
+"entity": "systura-cli",
+"type": "requirements",
+"lifecycle": "active",
+"title": "Expose the Proposition Graph as Reusable Data",
+"revision": 1
+},
+{
+"id": "CLI-R8",
+"entity": "systura-cli",
+"type": "requirements",
+"lifecycle": "active",
+"title": "Retrieve Selected Propositions and Their Neighbors",
+"revision": 1
+},
+{
+"id": "CLI-R9",
+"entity": "systura-cli",
+"type": "requirements",
+"lifecycle": "active",
+"title": "Retrieve Revision History Without Guessing Exact Content",
+"revision": 1
+},
+{
+"id": "D1",
+"entity": "systura",
+"type": "decisions",
+"lifecycle": "active",
+"title": "Use TSV for index files",
+"revision": 1
+},
+{
+"id": "D10",
+"entity": "systura",
+"type": "decisions",
+"lifecycle": "active",
+"title": "Maintain Document Authority",
+"revision": 1
+},
+{
+"id": "D11",
+"entity": "systura",
+"type": "decisions",
+"lifecycle": "retired",
+"title": "Version Requirement Changes and Unknown Resolution",
+"revision": 1
+},
+{
+"id": "D12",
+"entity": "systura",
+"type": "decisions",
+"lifecycle": "retired",
+"title": "Use Compact Git Version References",
+"revision": 1
+},
+{
+"id": "D13",
+"entity": "systura",
+"type": "decisions",
+"lifecycle": "retired",
+"title": "Provide Git-backed Assessment Tooling",
+"revision": 1
+},
+{
+"id": "D14",
+"entity": "systura",
+"type": "decisions",
+"lifecycle": "active",
+"title": "Automate Navigation and Index Maintenance",
+"revision": 1
+},
+{
+"id": "D15",
+"entity": "systura",
+"type": "decisions",
+"lifecycle": "active",
+"title": "Treat Attachments as Unversioned Supporting Evidence",
+"revision": 1
+},
+{
+"id": "D16",
+"entity": "systura",
+"type": "decisions",
+"lifecycle": "retired",
+"title": "Provide Relation-aware Review Tooling",
+"revision": 1
+},
+{
+"id": "D17",
+"entity": "task-010-relation-aware-reviews",
+"type": "decisions",
+"lifecycle": "active",
+"title": "Normalize Typed Streams Without Migrating Events",
+"revision": 1
+},
+{
+"id": "D18",
+"entity": "task-010-relation-aware-reviews",
+"type": "decisions",
+"lifecycle": "active",
+"title": "Extend Assess With Explicit Relation Selection",
+"revision": 1
+},
+{
+"id": "D19",
+"entity": "task-010-relation-aware-reviews",
+"type": "decisions",
+"lifecycle": "active",
+"title": "Separate Review Report From Dependency Check",
+"revision": 1
+},
+{
+"id": "D2",
+"entity": "systura",
+"type": "decisions",
+"lifecycle": "active",
+"title": "Use Separate File for each Proposition",
+"revision": 1
+},
+{
+"id": "D20",
+"entity": "task-010-relation-aware-reviews",
+"type": "decisions",
+"lifecycle": "active",
+"title": "Verify With Real Git Acceptance Fixtures",
+"revision": 1
+},
+{
+"id": "D21",
+"entity": "systura",
+"type": "decisions",
+"lifecycle": "active",
+"title": "Use Per-proposition Revision Numbers",
+"revision": 1
+},
+{
+"id": "D22",
+"entity": "systura",
+"type": "decisions",
+"lifecycle": "active",
+"title": "Use Revision-pinned Links for Local Review",
+"revision": 1
+},
+{
+"id": "D23",
+"entity": "systura",
+"type": "decisions",
+"lifecycle": "active",
+"title": "Require Proposition Fields and Revision Metadata",
+"revision": 1
+},
+{
+"id": "D24",
+"entity": "systura",
+"type": "decisions",
+"lifecycle": "active",
+"title": "Pin Reviewable Relationship Target Revisions",
+"revision": 1
+},
+{
+"id": "D25",
+"entity": "task-012-material-revision-tooling",
+"type": "decisions",
+"lifecycle": "active",
+"title": "Share One Numbered Catalog and Typed Link Model",
+"revision": 1
+},
+{
+"id": "D26",
+"entity": "task-012-material-revision-tooling",
+"type": "decisions",
+"lifecycle": "active",
+"title": "Index Retained Numbered Occurrences Per Invocation",
+"revision": 1
+},
+{
+"id": "D27",
+"entity": "task-012-material-revision-tooling",
+"type": "decisions",
+"lifecycle": "active",
+"title": "Expose Freshness Queries and Explicit Authoring Commands",
+"revision": 1
+},
+{
+"id": "D28",
+"entity": "task-012-material-revision-tooling",
+"type": "decisions",
+"lifecycle": "active",
+"title": "Share Guarded Publication Across All Record Writers",
+"revision": 1
+},
+{
+"id": "D29",
+"entity": "task-012-material-revision-tooling",
+"type": "decisions",
+"lifecycle": "active",
+"title": "Keep Semantic Review Separate From Mechanical Freshness",
+"revision": 1
+},
+{
+"id": "D3",
+"entity": "systura",
+"type": "decisions",
+"lifecycle": "active",
+"title": "Use Markdown for Proposition Definitions",
+"revision": 1
+},
+{
+"id": "D30",
+"entity": "task-012-material-revision-tooling",
+"type": "decisions",
+"lifecycle": "active",
+"title": "Verify With Real Git and Fault-oriented Acceptance Cases",
+"revision": 1
+},
+{
+"id": "D31",
+"entity": "systura",
+"type": "decisions",
+"lifecycle": "active",
+"title": "Express Requirement Refinement Explicitly",
+"revision": 1
+},
+{
+"id": "D32",
+"entity": "task-012-material-revision-tooling",
+"type": "decisions",
+"lifecycle": "active",
+"title": "Project Discovery and Graph Data from Captured Catalogs",
+"revision": 1
+},
+{
+"id": "D33",
+"entity": "systura",
+"type": "decisions",
+"lifecycle": "active",
+"title": "Leave Concurrency Policy to Implementations",
+"revision": 1
+},
+{
+"id": "D4",
+"entity": "systura",
+"type": "decisions",
+"lifecycle": "retired",
+"title": "Author Typed Relationships in Definitions",
+"revision": 1
+},
+{
+"id": "D5",
+"entity": "systura",
+"type": "decisions",
+"lifecycle": "active",
+"title": "Generate Relationship Index from Definitions",
+"revision": 1
+},
+{
+"id": "D6",
+"entity": "systura",
+"type": "decisions",
+"lifecycle": "active",
+"title": "Preserve Repository-wide Proposition Identity",
+"revision": 1
+},
+{
+"id": "D7",
+"entity": "systura",
+"type": "decisions",
+"lifecycle": "retired",
+"title": "Retain Retired Propositions and Replace Material Changes",
+"revision": 1
+},
+{
+"id": "D8",
+"entity": "systura",
+"type": "decisions",
+"lifecycle": "retired",
+"title": "Require Minimum Proposition Fields",
+"revision": 1
+},
+{
+"id": "D9",
+"entity": "systura",
+"type": "decisions",
+"lifecycle": "active",
+"title": "Keep Protocol and Development Description Independent",
+"revision": 1
+},
+{
+"id": "KAOS-D1",
+"entity": "kaos-skill",
+"type": "decisions",
+"lifecycle": "active",
+"title": "Use Explicit Goal Groups and Single-agent Leaves",
+"revision": 1
+},
+{
+"id": "KAOS-D2",
+"entity": "kaos-skill",
+"type": "decisions",
+"lifecycle": "active",
+"title": "Keep Unresolved Models Explicitly Draft",
+"revision": 1
+},
+{
+"id": "KAOS-D3",
+"entity": "kaos-skill",
+"type": "decisions",
+"lifecycle": "active",
+"title": "Preserve KAOS Semantics Beside Systura Records",
+"revision": 1
+},
+{
+"id": "KAOS-Q1",
+"entity": "kaos-skill",
+"type": "qualities",
+"lifecycle": "active",
+"title": "Evidence and Maturity Transparency",
+"revision": 1
+},
+{
+"id": "KAOS-Q2",
+"entity": "kaos-skill",
+"type": "qualities",
+"lifecycle": "active",
+"title": "Traceability and Refinement Quality",
+"revision": 1
+},
+{
+"id": "KAOS-Q3",
+"entity": "kaos-skill",
+"type": "qualities",
+"lifecycle": "active",
+"title": "Modeling and Navigation Effort",
+"revision": 1
+},
+{
+"id": "KAOS-R1",
+"entity": "kaos-skill",
+"type": "requirements",
+"lifecycle": "active",
+"title": "Provide a Reviewable Goal-oriented Model",
+"revision": 1
+},
+{
+"id": "KAOS-R10",
+"entity": "kaos-skill",
+"type": "requirements",
+"lifecycle": "active",
+"title": "Respect the Authorized Modeling Scope",
+"revision": 1
+},
+{
+"id": "KAOS-R11",
+"entity": "kaos-skill",
+"type": "requirements",
+"lifecycle": "active",
+"title": "Resolve Material Intent Decisions",
+"revision": 1
+},
+{
+"id": "KAOS-R12",
+"entity": "kaos-skill",
+"type": "requirements",
+"lifecycle": "active",
+"title": "Review Domain Evidence and External Responsibilities",
+"revision": 1
+},
+{
+"id": "KAOS-R2",
+"entity": "kaos-skill",
+"type": "requirements",
+"lifecycle": "active",
+"title": "Define Scope Before Refinement",
+"revision": 1
+},
+{
+"id": "KAOS-R3",
+"entity": "kaos-skill",
+"type": "requirements",
+"lifecycle": "active",
+"title": "Preserve Sources and Claim Status",
+"revision": 1
+},
+{
+"id": "KAOS-R4",
+"entity": "kaos-skill",
+"type": "requirements",
+"lifecycle": "active",
+"title": "Model Objects and Agent Capabilities",
+"revision": 1
+},
+{
+"id": "KAOS-R5",
+"entity": "kaos-skill",
+"type": "requirements",
+"lifecycle": "active",
+"title": "Refine and Allocate Goals Explicitly",
+"revision": 1
+},
+{
+"id": "KAOS-R6",
+"entity": "kaos-skill",
+"type": "requirements",
+"lifecycle": "active",
+"title": "Analyze Obstacles and Conditional Conflicts",
+"revision": 1
+},
+{
+"id": "KAOS-R7",
+"entity": "kaos-skill",
+"type": "requirements",
+"lifecycle": "active",
+"title": "Operationalize Each Selected Software Leaf",
+"revision": 1
+},
+{
+"id": "KAOS-R8",
+"entity": "kaos-skill",
+"type": "requirements",
+"lifecycle": "active",
+"title": "Check Coverage and Separate Verification from Validation",
+"revision": 1
+},
+{
+"id": "KAOS-R9",
+"entity": "kaos-skill",
+"type": "requirements",
+"lifecycle": "active",
+"title": "Report Maturity and the Remaining Decision",
+"revision": 1
+},
+{
+"id": "Q1",
+"entity": "systura",
+"type": "qualities",
+"lifecycle": "active",
+"title": "LLM Context Usage",
+"revision": 1
+},
+{
+"id": "Q2",
+"entity": "systura",
+"type": "qualities",
+"lifecycle": "active",
+"title": "Maintenance Cost",
+"revision": 1
+},
+{
+"id": "R0",
+"entity": "systura",
+"type": "requirements",
+"lifecycle": "active",
+"title": "Record System Develepmont as First Class Entities",
+"revision": 1
+},
+{
+"id": "R1",
+"entity": "systura",
+"type": "requirements",
+"lifecycle": "active",
+"title": "Relevant Propositions are Discoverable",
+"revision": 1
+},
+{
+"id": "R10",
+"entity": "systura",
+"type": "requirements",
+"lifecycle": "active",
+"title": "Identify Decisions Needing Reconsideration",
+"revision": 1
+},
+{
+"id": "R11",
+"entity": "task-010-relation-aware-reviews",
+"type": "requirements",
+"lifecycle": "active",
+"title": "Preserve Typed Review Identity",
+"revision": 1
+},
+{
+"id": "R12",
+"entity": "task-010-relation-aware-reviews",
+"type": "requirements",
+"lifecycle": "active",
+"title": "Preserve Immutable Review History",
+"revision": 1
+},
+{
+"id": "R13",
+"entity": "task-010-relation-aware-reviews",
+"type": "requirements",
+"lifecycle": "active",
+"title": "Detect Relation-specific Review Needs",
+"revision": 1
+},
+{
+"id": "R14",
+"entity": "task-010-relation-aware-reviews",
+"type": "requirements",
+"lifecycle": "active",
+"title": "Report Without Implied Governance Approval",
+"revision": 1
+},
+{
+"id": "R15",
+"entity": "task-010-relation-aware-reviews",
+"type": "requirements",
+"lifecycle": "active",
+"title": "Preserve Existing Tooling Contracts",
+"revision": 1
+},
+{
+"id": "R16",
+"entity": "task-010-relation-aware-reviews",
+"type": "requirements",
+"lifecycle": "active",
+"title": "Demonstrate Review Behavior and Document Limits",
+"revision": 1
+},
+{
+"id": "R17",
+"entity": "systura",
+"type": "requirements",
+"lifecycle": "active",
+"title": "Make Protocol Standalone and Mechanistic",
+"revision": 1
+},
+{
+"id": "R18",
+"entity": "systura",
+"type": "requirements",
+"lifecycle": "active",
+"title": "Preserve Revision Identity Across History Rewrites",
+"revision": 1
+},
+{
+"id": "R19",
+"entity": "task-012-material-revision-tooling",
+"type": "requirements",
+"lifecycle": "active",
+"title": "Parse Numbered Definitions and Pinned Relationships",
+"revision": 2
+},
+{
+"id": "R2",
+"entity": "systura",
+"type": "requirements",
+"lifecycle": "active",
+"title": "Sip Decision and Requirement Details",
+"revision": 1
+},
+{
+"id": "R20",
+"entity": "task-012-material-revision-tooling",
+"type": "requirements",
+"lifecycle": "active",
+"title": "Retrieve Material Revisions and Exact Historical Occurrences",
+"revision": 1
+},
+{
+"id": "R21",
+"entity": "task-012-material-revision-tooling",
+"type": "requirements",
+"lifecycle": "active",
+"title": "Report Direct Pin Freshness Without Approval",
+"revision": 1
+},
+{
+"id": "R22",
+"entity": "task-012-material-revision-tooling",
+"type": "requirements",
+"lifecycle": "active",
+"title": "Record Explicit Revision and Pin Judgments Safely",
+"revision": 1
+},
+{
+"id": "R23",
+"entity": "task-012-material-revision-tooling",
+"type": "requirements",
+"lifecycle": "active",
+"title": "Preserve Pins Through Navigation and Lifecycle Maintenance",
+"revision": 1
+},
+{
+"id": "R24",
+"entity": "task-012-material-revision-tooling",
+"type": "requirements",
+"lifecycle": "active",
+"title": "Replace SHA and Event Interfaces Without Compatibility Layers",
+"revision": 2
+},
+{
+"id": "R25",
+"entity": "task-012-material-revision-tooling",
+"type": "requirements",
+"lifecycle": "active",
+"title": "Demonstrate Protocol Conformance With Real Git Fixtures",
+"revision": 2
+},
+{
+"id": "R26",
+"entity": "task-012-material-revision-tooling",
+"type": "requirements",
+"lifecycle": "active",
+"title": "Provide Targeted Catalog Discovery",
+"revision": 1
+},
+{
+"id": "R27",
+"entity": "task-012-material-revision-tooling",
+"type": "requirements",
+"lifecycle": "active",
+"title": "Export the Complete Proposition Graph as Data",
+"revision": 1
+},
+{
+"id": "R28",
+"entity": "systura",
+"type": "requirements",
+"lifecycle": "active",
+"title": "Scope the Protocol to Single-developer Use",
+"revision": 1
+},
+{
+"id": "R3",
+"entity": "systura",
+"type": "requirements",
+"lifecycle": "active",
+"title": "Discover Incoming and Outgoing Relationships",
+"revision": 1
+},
+{
+"id": "R4",
+"entity": "systura",
+"type": "requirements",
+"lifecycle": "active",
+"title": "Preserve Relationship Integrity",
+"revision": 1
+},
+{
+"id": "R5",
+"entity": "systura",
+"type": "requirements",
+"lifecycle": "active",
+"title": "Preserve Independent Completeness",
+"revision": 1
+},
+{
+"id": "R6",
+"entity": "systura",
+"type": "requirements",
+"lifecycle": "active",
+"title": "Detect Outdated Information",
+"revision": 1
+},
+{
+"id": "R7",
+"entity": "systura",
+"type": "requirements",
+"lifecycle": "active",
+"title": "Minimize Mechanical Maintenance",
+"revision": 1
+},
+{
+"id": "R8",
+"entity": "systura",
+"type": "requirements",
+"lifecycle": "active",
+"title": "Keep References Compact",
+"revision": 1
+},
+{
+"id": "R9",
+"entity": "systura",
+"type": "requirements",
+"lifecycle": "active",
+"title": "Separate Supporting Evidence from Proposition Meaning",
+"revision": 1
+},
+{
+"id": "VIEW-D1",
+"entity": "systura-viewer",
+"type": "decisions",
+"lifecycle": "active",
+"title": "Use Browser-based Local Delivery",
+"revision": 1
+},
+{
+"id": "VIEW-D10",
+"entity": "systura-viewer",
+"type": "decisions",
+"lifecycle": "active",
+"title": "Restrict Service Resources and Origins",
+"revision": 1
+},
+{
+"id": "VIEW-D11",
+"entity": "systura-viewer",
+"type": "decisions",
+"lifecycle": "retired",
+"title": "Start with Desktop Chromium Support",
+"revision": 2
+},
+{
+"id": "VIEW-D12",
+"entity": "systura-viewer",
+"type": "decisions",
+"lifecycle": "active",
+"title": "Use Desktop Chromium with Basic Accessibility Checks",
+"revision": 1
+},
+{
+"id": "VIEW-D13",
+"entity": "systura-viewer",
+"type": "decisions",
+"lifecycle": "active",
+"title": "Compose link evidence from separate public reads with an agreement check",
+"revision": 1
+},
+{
+"id": "VIEW-D14",
+"entity": "systura-viewer",
+"type": "decisions",
+"lifecycle": "active",
+"title": "Require explicit choice among same-revision occurrences",
+"revision": 1
+},
+{
+"id": "VIEW-D15",
+"entity": "systura-viewer",
+"type": "decisions",
+"lifecycle": "active",
+"title": "Compare basis and current target as labeled literal panes",
+"revision": 1
+},
+{
+"id": "VIEW-D16",
+"entity": "systura-viewer",
+"type": "decisions",
+"lifecycle": "active",
+"title": "Resolve representation by override, region default, then fallback",
+"revision": 1
+},
+{
+"id": "VIEW-D17",
+"entity": "systura-viewer",
+"type": "decisions",
+"lifecycle": "active",
+"title": "Keep structural and freshness findings as separate streams",
+"revision": 1
+},
+{
+"id": "VIEW-D18",
+"entity": "systura-viewer",
+"type": "decisions",
+"lifecycle": "active",
+"title": "Provide a model summary and a neighborhood diagram as the overview",
+"revision": 1
+},
+{
+"id": "VIEW-D19",
+"entity": "systura-viewer",
+"type": "decisions",
+"lifecycle": "active",
+"title": "Use one global state selector for model reads",
+"revision": 1
+},
+{
+"id": "VIEW-D2",
+"entity": "systura-viewer",
+"type": "decisions",
+"lifecycle": "active",
+"title": "Check Material Revisions and Pins Before Confirmation",
+"revision": 1
+},
+{
+"id": "VIEW-D20",
+"entity": "systura-viewer",
+"type": "decisions",
+"lifecycle": "active",
+"title": "Accept known-conflict files only at startup",
+"revision": 1
+},
+{
+"id": "VIEW-D21",
+"entity": "systura-viewer",
+"type": "decisions",
+"lifecycle": "active",
+"title": "Limit verification of prototype viewer tasks to a test budget",
+"revision": 1
+},
+{
+"id": "VIEW-D22",
+"entity": "systura-viewer",
+"type": "decisions",
+"lifecycle": "active",
+"title": "Inject nullable read infrastructure",
+"revision": 1
+},
+{
+"id": "VIEW-D3",
+"entity": "systura-viewer",
+"type": "decisions",
+"lifecycle": "active",
+"title": "Use a Request Token and Localhost by Default",
+"revision": 1
+},
+{
+"id": "VIEW-D4",
+"entity": "systura-viewer",
+"type": "decisions",
+"lifecycle": "active",
+"title": "Use a Dependency-light Python and Browser Stack",
+"revision": 1
+},
+{
+"id": "VIEW-D5",
+"entity": "systura-viewer",
+"type": "decisions",
+"lifecycle": "active",
+"title": "Use Same-origin HTTP and JSON",
+"revision": 1
+},
+{
+"id": "VIEW-D6",
+"entity": "systura-viewer",
+"type": "decisions",
+"lifecycle": "active",
+"title": "Bind One Foreground Service to One Worktree",
+"revision": 1
+},
+{
+"id": "VIEW-D7",
+"entity": "systura-viewer",
+"type": "decisions",
+"lifecycle": "active",
+"title": "Invoke a Same-checkout CLI Through Bounded Subprocesses",
+"revision": 1
+},
+{
+"id": "VIEW-D8",
+"entity": "systura-viewer",
+"type": "decisions",
+"lifecycle": "active",
+"title": "Use Direct Semantic Inputs Before a Context Framework",
+"revision": 1
+},
+{
+"id": "VIEW-D9",
+"entity": "systura-viewer",
+"type": "decisions",
+"lifecycle": "active",
+"title": "Display Definition Content as Literal Text",
+"revision": 1
+},
+{
+"id": "VIEW-R1",
+"entity": "systura-viewer",
+"type": "requirements",
+"lifecycle": "active",
+"title": "Explore and Review Systura Models",
+"revision": 3
+},
+{
+"id": "VIEW-R10",
+"entity": "systura-viewer",
+"type": "requirements",
+"lifecycle": "active",
+"title": "Prioritize Findings Without Hiding Their Meaning",
+"revision": 1
+},
+{
+"id": "VIEW-R11",
+"entity": "systura-viewer",
+"type": "requirements",
+"lifecycle": "active",
+"title": "Support Accessible Exploration and Review",
+"revision": 2
+},
+{
+"id": "VIEW-R12",
+"entity": "systura-viewer",
+"type": "requirements",
+"lifecycle": "active",
+"title": "Make Loading and Failure States Explicit",
+"revision": 2
+},
+{
+"id": "VIEW-R13",
+"entity": "systura-viewer",
+"type": "requirements",
+"lifecycle": "active",
+"title": "Keep Local Repository Operations Safe",
+"revision": 2
+},
+{
+"id": "VIEW-R14",
+"entity": "systura-viewer",
+"type": "requirements",
+"lifecycle": "active",
+"title": "Maintain Prototype Maturity",
+"revision": 1
+},
+{
+"id": "VIEW-R15",
+"entity": "systura-viewer",
+"type": "requirements",
+"lifecycle": "active",
+"title": "Use the Systura CLI as the Graph Provider",
+"revision": 1
+},
+{
+"id": "VIEW-R16",
+"entity": "systura-viewer",
+"type": "requirements",
+"lifecycle": "active",
+"title": "Use the Systura CLI for Model Operations",
+"revision": 2
+},
+{
+"id": "VIEW-R17",
+"entity": "systura-viewer",
+"type": "requirements",
+"lifecycle": "active",
+"title": "Keep the Repository Authoritative",
+"revision": 1
+},
+{
+"id": "VIEW-R18",
+"entity": "systura-viewer",
+"type": "requirements",
+"lifecycle": "active",
+"title": "Coexist with Editors and Git Operations",
+"revision": 2
+},
+{
+"id": "VIEW-R19",
+"entity": "systura-viewer",
+"type": "requirements",
+"lifecycle": "active",
+"title": "Make CLI Compatibility and Availability Explicit",
+"revision": 1
+},
+{
+"id": "VIEW-R2",
+"entity": "systura-viewer",
+"type": "requirements",
+"lifecycle": "active",
+"title": "Explore Propositions Without Losing Context",
+"revision": 1
+},
+{
+"id": "VIEW-R20",
+"entity": "systura-viewer",
+"type": "requirements",
+"lifecycle": "active",
+"title": "Operate Locally Without Hosted Dependencies",
+"revision": 1
+},
+{
+"id": "VIEW-R3",
+"entity": "systura-viewer",
+"type": "requirements",
+"lifecycle": "active",
+"title": "Inspect Directed Typed Relationships",
+"revision": 1
+},
+{
+"id": "VIEW-R4",
+"entity": "systura-viewer",
+"type": "requirements",
+"lifecycle": "active",
+"title": "Identify Model State and Evidence Scope",
+"revision": 2
+},
+{
+"id": "VIEW-R5",
+"entity": "systura-viewer",
+"type": "requirements",
+"lifecycle": "active",
+"title": "Distinguish Consistency Findings from Review Judgments",
+"revision": 1
+},
+{
+"id": "VIEW-R6",
+"entity": "systura-viewer",
+"type": "requirements",
+"lifecycle": "active",
+"title": "Inspect the Evidence for a Local Link Review",
+"revision": 1
+},
+{
+"id": "VIEW-R7",
+"entity": "systura-viewer",
+"type": "requirements",
+"lifecycle": "active",
+"title": "Confirm No Source Change for One Outdated Link",
+"revision": 1
+},
+{
+"id": "VIEW-R8",
+"entity": "systura-viewer",
+"type": "requirements",
+"lifecycle": "active",
+"title": "Apply Review Updates to the Working Repository",
+"revision": 3
+},
+{
+"id": "VIEW-R9",
+"entity": "systura-viewer",
+"type": "requirements",
+"lifecycle": "active",
+"title": "Adapt Representation to Semantic Context",
+"revision": 1
+}
+],
+"edges": [
+{
+"source": "CLI-D1",
+"target": "CLI-R17",
+"kind": "addresses",
+"pin": null,
+"reviewable": true
+},
+{
+"source": "CLI-D1",
+"target": "D28",
+"kind": "related-to",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "CLI-R10",
+"target": "CLI-R3",
+"kind": "refines",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "CLI-R11",
+"target": "CLI-R4",
+"kind": "refines",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "CLI-R12",
+"target": "CLI-R4",
+"kind": "refines",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "CLI-R13",
+"target": "CLI-R5",
+"kind": "refines",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "CLI-R14",
+"target": "CLI-R6",
+"kind": "refines",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "CLI-R15",
+"target": "CLI-R7",
+"kind": "refines",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "CLI-R16",
+"target": "CLI-R1",
+"kind": "related-to",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "CLI-R17",
+"target": "CLI-R4",
+"kind": "refines",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "CLI-R17",
+"target": "CLI-R6",
+"kind": "refines",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "CLI-R2",
+"target": "CLI-R1",
+"kind": "related-to",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "CLI-R3",
+"target": "CLI-R1",
+"kind": "related-to",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "CLI-R4",
+"target": "CLI-R1",
+"kind": "related-to",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "CLI-R5",
+"target": "CLI-R1",
+"kind": "related-to",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "CLI-R6",
+"target": "CLI-R1",
+"kind": "related-to",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "CLI-R7",
+"target": "CLI-R1",
+"kind": "related-to",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "CLI-R7",
+"target": "CLI-R2",
+"kind": "related-to",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "CLI-R7",
+"target": "CLI-R6",
+"kind": "related-to",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "CLI-R8",
+"target": "CLI-R2",
+"kind": "refines",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "CLI-R9",
+"target": "CLI-R2",
+"kind": "refines",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "D1",
+"target": "R1",
+"kind": "addresses",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "D1",
+"target": "Q1",
+"kind": "affects",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "D1",
+"target": "Q2",
+"kind": "affects",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "D10",
+"target": "R7",
+"kind": "addresses",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "D10",
+"target": "Q1",
+"kind": "affects",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "D10",
+"target": "Q2",
+"kind": "affects",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "D10",
+"target": "D2",
+"kind": "depends-on",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "D10",
+"target": "D3",
+"kind": "depends-on",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "D10",
+"target": "D4",
+"kind": "depends-on",
+"pin": null,
+"reviewable": true
+},
+{
+"source": "D11",
+"target": "R1",
+"kind": "addresses",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "D11",
+"target": "R4",
+"kind": "addresses",
+"pin": null,
+"reviewable": true
+},
+{
+"source": "D11",
+"target": "R6",
+"kind": "addresses",
+"pin": null,
+"reviewable": true
+},
+{
+"source": "D11",
+"target": "R7",
+"kind": "addresses",
+"pin": null,
+"reviewable": true
+},
+{
+"source": "D11",
+"target": "Q2",
+"kind": "affects",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "D11",
+"target": "D10",
+"kind": "depends-on",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "D11",
+"target": "D6",
+"kind": "depends-on",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "D11",
+"target": "D7",
+"kind": "replaces",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "D12",
+"target": "R1",
+"kind": "addresses",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "D12",
+"target": "R4",
+"kind": "addresses",
+"pin": null,
+"reviewable": true
+},
+{
+"source": "D12",
+"target": "R6",
+"kind": "addresses",
+"pin": null,
+"reviewable": true
+},
+{
+"source": "D12",
+"target": "R7",
+"kind": "addresses",
+"pin": null,
+"reviewable": true
+},
+{
+"source": "D12",
+"target": "R8",
+"kind": "addresses",
+"pin": null,
+"reviewable": true
+},
+{
+"source": "D12",
+"target": "Q2",
+"kind": "affects",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "D12",
+"target": "D10",
+"kind": "depends-on",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "D12",
+"target": "D2",
+"kind": "depends-on",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "D12",
+"target": "D6",
+"kind": "depends-on",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "D12",
+"target": "D11",
+"kind": "replaces",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "D13",
+"target": "R6",
+"kind": "addresses",
+"pin": null,
+"reviewable": true
+},
+{
+"source": "D13",
+"target": "R7",
+"kind": "addresses",
+"pin": null,
+"reviewable": true
+},
+{
+"source": "D13",
+"target": "R8",
+"kind": "addresses",
+"pin": null,
+"reviewable": true
+},
+{
+"source": "D13",
+"target": "Q1",
+"kind": "affects",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "D13",
+"target": "Q2",
+"kind": "affects",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "D13",
+"target": "D10",
+"kind": "depends-on",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "D13",
+"target": "D12",
+"kind": "depends-on",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "D14",
+"target": "R4",
+"kind": "addresses",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "D14",
+"target": "R7",
+"kind": "addresses",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "D14",
+"target": "Q2",
+"kind": "affects",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "D14",
+"target": "D10",
+"kind": "depends-on",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "D14",
+"target": "D12",
+"kind": "depends-on",
+"pin": null,
+"reviewable": true
+},
+{
+"source": "D15",
+"target": "R7",
+"kind": "addresses",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "D15",
+"target": "R9",
+"kind": "addresses",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "D15",
+"target": "Q2",
+"kind": "affects",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "D15",
+"target": "D10",
+"kind": "depends-on",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "D15",
+"target": "D2",
+"kind": "depends-on",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "D16",
+"target": "R10",
+"kind": "addresses",
+"pin": null,
+"reviewable": true
+},
+{
+"source": "D16",
+"target": "R6",
+"kind": "addresses",
+"pin": null,
+"reviewable": true
+},
+{
+"source": "D16",
+"target": "R7",
+"kind": "addresses",
+"pin": null,
+"reviewable": true
+},
+{
+"source": "D16",
+"target": "R8",
+"kind": "addresses",
+"pin": null,
+"reviewable": true
+},
+{
+"source": "D16",
+"target": "Q1",
+"kind": "affects",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "D16",
+"target": "Q2",
+"kind": "affects",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "D16",
+"target": "D10",
+"kind": "depends-on",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "D16",
+"target": "D12",
+"kind": "depends-on",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "D16",
+"target": "D13",
+"kind": "replaces",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "D17",
+"target": "R11",
+"kind": "addresses",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "D17",
+"target": "R12",
+"kind": "addresses",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "D17",
+"target": "R13",
+"kind": "addresses",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "D17",
+"target": "R15",
+"kind": "addresses",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "D17",
+"target": "D16",
+"kind": "depends-on",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "D18",
+"target": "R11",
+"kind": "addresses",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "D18",
+"target": "R12",
+"kind": "addresses",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "D18",
+"target": "R15",
+"kind": "addresses",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "D18",
+"target": "D16",
+"kind": "depends-on",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "D19",
+"target": "R13",
+"kind": "addresses",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "D19",
+"target": "R14",
+"kind": "addresses",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "D19",
+"target": "R15",
+"kind": "addresses",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "D19",
+"target": "D16",
+"kind": "depends-on",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "D2",
+"target": "R2",
+"kind": "addresses",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "D2",
+"target": "Q1",
+"kind": "affects",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "D2",
+"target": "Q2",
+"kind": "affects",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "D20",
+"target": "R12",
+"kind": "addresses",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "D20",
+"target": "R13",
+"kind": "addresses",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "D20",
+"target": "R14",
+"kind": "addresses",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "D20",
+"target": "R15",
+"kind": "addresses",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "D20",
+"target": "R16",
+"kind": "addresses",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "D20",
+"target": "D16",
+"kind": "depends-on",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "D21",
+"target": "R18",
+"kind": "addresses",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "D21",
+"target": "R4",
+"kind": "addresses",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "D21",
+"target": "R6",
+"kind": "addresses",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "D21",
+"target": "R7",
+"kind": "addresses",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "D21",
+"target": "R8",
+"kind": "addresses",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "D21",
+"target": "Q1",
+"kind": "affects",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "D21",
+"target": "Q2",
+"kind": "affects",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "D21",
+"target": "D10",
+"kind": "depends-on",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "D21",
+"target": "D2",
+"kind": "depends-on",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "D21",
+"target": "D6",
+"kind": "depends-on",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "D21",
+"target": "D12",
+"kind": "replaces",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "D22",
+"target": "R10",
+"kind": "addresses",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "D22",
+"target": "R18",
+"kind": "addresses",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "D22",
+"target": "R6",
+"kind": "addresses",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "D22",
+"target": "R7",
+"kind": "addresses",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "D22",
+"target": "R8",
+"kind": "addresses",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "D22",
+"target": "Q1",
+"kind": "affects",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "D22",
+"target": "Q2",
+"kind": "affects",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "D22",
+"target": "D10",
+"kind": "depends-on",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "D22",
+"target": "D21",
+"kind": "depends-on",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "D22",
+"target": "D16",
+"kind": "replaces",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "D23",
+"target": "R0",
+"kind": "addresses",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "D23",
+"target": "R18",
+"kind": "addresses",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "D23",
+"target": "Q1",
+"kind": "affects",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "D23",
+"target": "Q2",
+"kind": "affects",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "D23",
+"target": "D21",
+"kind": "depends-on",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "D23",
+"target": "D8",
+"kind": "replaces",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "D24",
+"target": "R10",
+"kind": "addresses",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "D24",
+"target": "R3",
+"kind": "addresses",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "D24",
+"target": "R4",
+"kind": "addresses",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "D24",
+"target": "R6",
+"kind": "addresses",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "D24",
+"target": "Q1",
+"kind": "affects",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "D24",
+"target": "Q2",
+"kind": "affects",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "D24",
+"target": "D21",
+"kind": "depends-on",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "D24",
+"target": "D22",
+"kind": "depends-on",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "D24",
+"target": "D4",
+"kind": "replaces",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "D25",
+"target": "R19",
+"kind": "addresses",
+"pin": null,
+"reviewable": true
+},
+{
+"source": "D25",
+"target": "R21",
+"kind": "addresses",
+"pin": null,
+"reviewable": true
+},
+{
+"source": "D25",
+"target": "R23",
+"kind": "addresses",
+"pin": null,
+"reviewable": true
+},
+{
+"source": "D25",
+"target": "D23",
+"kind": "depends-on",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "D25",
+"target": "D24",
+"kind": "depends-on",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "D26",
+"target": "R20",
+"kind": "addresses",
+"pin": null,
+"reviewable": true
+},
+{
+"source": "D26",
+"target": "R22",
+"kind": "addresses",
+"pin": null,
+"reviewable": true
+},
+{
+"source": "D26",
+"target": "D21",
+"kind": "depends-on",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "D27",
+"target": "R21",
+"kind": "addresses",
+"pin": null,
+"reviewable": true
+},
+{
+"source": "D27",
+"target": "R22",
+"kind": "addresses",
+"pin": null,
+"reviewable": true
+},
+{
+"source": "D27",
+"target": "R24",
+"kind": "addresses",
+"pin": null,
+"reviewable": true
+},
+{
+"source": "D27",
+"target": "D22",
+"kind": "depends-on",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "D27",
+"target": "D24",
+"kind": "depends-on",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "D28",
+"target": "R22",
+"kind": "addresses",
+"pin": null,
+"reviewable": true
+},
+{
+"source": "D28",
+"target": "R23",
+"kind": "addresses",
+"pin": null,
+"reviewable": true
+},
+{
+"source": "D28",
+"target": "D21",
+"kind": "depends-on",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "D28",
+"target": "D22",
+"kind": "depends-on",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "D29",
+"target": "R21",
+"kind": "addresses",
+"pin": null,
+"reviewable": true
+},
+{
+"source": "D29",
+"target": "R22",
+"kind": "addresses",
+"pin": null,
+"reviewable": true
+},
+{
+"source": "D29",
+"target": "R25",
+"kind": "addresses",
+"pin": null,
+"reviewable": true
+},
+{
+"source": "D29",
+"target": "D21",
+"kind": "depends-on",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "D29",
+"target": "D22",
+"kind": "depends-on",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "D3",
+"target": "R0",
+"kind": "addresses",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "D3",
+"target": "Q1",
+"kind": "affects",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "D3",
+"target": "Q2",
+"kind": "affects",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "D30",
+"target": "R19",
+"kind": "addresses",
+"pin": null,
+"reviewable": true
+},
+{
+"source": "D30",
+"target": "R20",
+"kind": "addresses",
+"pin": null,
+"reviewable": true
+},
+{
+"source": "D30",
+"target": "R21",
+"kind": "addresses",
+"pin": null,
+"reviewable": true
+},
+{
+"source": "D30",
+"target": "R22",
+"kind": "addresses",
+"pin": null,
+"reviewable": true
+},
+{
+"source": "D30",
+"target": "R23",
+"kind": "addresses",
+"pin": null,
+"reviewable": true
+},
+{
+"source": "D30",
+"target": "R24",
+"kind": "addresses",
+"pin": null,
+"reviewable": true
+},
+{
+"source": "D30",
+"target": "R25",
+"kind": "addresses",
+"pin": null,
+"reviewable": true
+},
+{
+"source": "D30",
+"target": "D21",
+"kind": "depends-on",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "D30",
+"target": "D22",
+"kind": "depends-on",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "D30",
+"target": "D23",
+"kind": "depends-on",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "D30",
+"target": "D24",
+"kind": "depends-on",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "D31",
+"target": "R3",
+"kind": "addresses",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "D31",
+"target": "D24",
+"kind": "related-to",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "D32",
+"target": "R26",
+"kind": "addresses",
+"pin": null,
+"reviewable": true
+},
+{
+"source": "D32",
+"target": "R27",
+"kind": "addresses",
+"pin": null,
+"reviewable": true
+},
+{
+"source": "D32",
+"target": "D25",
+"kind": "depends-on",
+"pin": null,
+"reviewable": true
+},
+{
+"source": "D32",
+"target": "D27",
+"kind": "depends-on",
+"pin": null,
+"reviewable": true
+},
+{
+"source": "D32",
+"target": "D31",
+"kind": "depends-on",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "D33",
+"target": "R28",
+"kind": "addresses",
+"pin": null,
+"reviewable": true
+},
+{
+"source": "D33",
+"target": "CLI-D1",
+"kind": "related-to",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "D33",
+"target": "R5",
+"kind": "related-to",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "D4",
+"target": "R3",
+"kind": "addresses",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "D4",
+"target": "R4",
+"kind": "addresses",
+"pin": null,
+"reviewable": true
+},
+{
+"source": "D4",
+"target": "Q2",
+"kind": "affects",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "D5",
+"target": "R3",
+"kind": "addresses",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "D5",
+"target": "R4",
+"kind": "addresses",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "D5",
+"target": "Q1",
+"kind": "affects",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "D5",
+"target": "Q2",
+"kind": "affects",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "D5",
+"target": "D4",
+"kind": "depends-on",
+"pin": null,
+"reviewable": true
+},
+{
+"source": "D6",
+"target": "R1",
+"kind": "addresses",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "D6",
+"target": "R4",
+"kind": "addresses",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "D6",
+"target": "Q2",
+"kind": "affects",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "D7",
+"target": "R1",
+"kind": "addresses",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "D7",
+"target": "R4",
+"kind": "addresses",
+"pin": null,
+"reviewable": true
+},
+{
+"source": "D7",
+"target": "Q2",
+"kind": "affects",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "D7",
+"target": "D6",
+"kind": "depends-on",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "D8",
+"target": "R0",
+"kind": "addresses",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "D8",
+"target": "Q1",
+"kind": "affects",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "D8",
+"target": "Q2",
+"kind": "affects",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "D9",
+"target": "R0",
+"kind": "addresses",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "D9",
+"target": "R17",
+"kind": "addresses",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "D9",
+"target": "R5",
+"kind": "addresses",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "D9",
+"target": "Q1",
+"kind": "affects",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "D9",
+"target": "Q2",
+"kind": "affects",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "KAOS-D1",
+"target": "KAOS-R4",
+"kind": "addresses",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "KAOS-D1",
+"target": "KAOS-R5",
+"kind": "addresses",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "KAOS-D1",
+"target": "KAOS-R7",
+"kind": "addresses",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "KAOS-D1",
+"target": "KAOS-Q2",
+"kind": "affects",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "KAOS-D2",
+"target": "KAOS-R3",
+"kind": "addresses",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "KAOS-D2",
+"target": "KAOS-R8",
+"kind": "addresses",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "KAOS-D2",
+"target": "KAOS-R9",
+"kind": "addresses",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "KAOS-D2",
+"target": "KAOS-Q1",
+"kind": "affects",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "KAOS-D3",
+"target": "KAOS-R10",
+"kind": "addresses",
+"pin": null,
+"reviewable": true
+},
+{
+"source": "KAOS-D3",
+"target": "KAOS-R5",
+"kind": "addresses",
+"pin": null,
+"reviewable": true
+},
+{
+"source": "KAOS-D3",
+"target": "KAOS-R9",
+"kind": "addresses",
+"pin": null,
+"reviewable": true
+},
+{
+"source": "KAOS-D3",
+"target": "KAOS-Q3",
+"kind": "affects",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "KAOS-R10",
+"target": "KAOS-Q3",
+"kind": "affects",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "KAOS-R3",
+"target": "KAOS-Q1",
+"kind": "affects",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "KAOS-R5",
+"target": "KAOS-R4",
+"kind": "related-to",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "KAOS-R8",
+"target": "KAOS-Q2",
+"kind": "affects",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "KAOS-R9",
+"target": "KAOS-Q1",
+"kind": "affects",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "R10",
+"target": "Q2",
+"kind": "affects",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "R10",
+"target": "R6",
+"kind": "related-to",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "R10",
+"target": "R7",
+"kind": "related-to",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "R11",
+"target": "D16",
+"kind": "depends-on",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "R11",
+"target": "R10",
+"kind": "related-to",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "R12",
+"target": "D16",
+"kind": "depends-on",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "R12",
+"target": "R10",
+"kind": "related-to",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "R13",
+"target": "D16",
+"kind": "depends-on",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "R13",
+"target": "R10",
+"kind": "related-to",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "R14",
+"target": "D16",
+"kind": "depends-on",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "R14",
+"target": "R10",
+"kind": "related-to",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "R15",
+"target": "D16",
+"kind": "depends-on",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "R15",
+"target": "R10",
+"kind": "related-to",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "R16",
+"target": "D16",
+"kind": "depends-on",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "R16",
+"target": "R10",
+"kind": "related-to",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "R17",
+"target": "R5",
+"kind": "related-to",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "R18",
+"target": "R10",
+"kind": "related-to",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "R18",
+"target": "R6",
+"kind": "related-to",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "R18",
+"target": "R7",
+"kind": "related-to",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "R18",
+"target": "R8",
+"kind": "related-to",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "R19",
+"target": "D23",
+"kind": "depends-on",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "R19",
+"target": "D24",
+"kind": "depends-on",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "R19",
+"target": "D31",
+"kind": "depends-on",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "R19",
+"target": "CLI-R10",
+"kind": "refines",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "R2",
+"target": "Q1",
+"kind": "affects",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "R20",
+"target": "D21",
+"kind": "depends-on",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "R20",
+"target": "CLI-R9",
+"kind": "refines",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "R21",
+"target": "D21",
+"kind": "depends-on",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "R21",
+"target": "D22",
+"kind": "depends-on",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "R21",
+"target": "D24",
+"kind": "depends-on",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "R21",
+"target": "CLI-R13",
+"kind": "refines",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "R22",
+"target": "D21",
+"kind": "depends-on",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "R22",
+"target": "D22",
+"kind": "depends-on",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "R22",
+"target": "D23",
+"kind": "depends-on",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "R22",
+"target": "D24",
+"kind": "depends-on",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "R22",
+"target": "CLI-R11",
+"kind": "refines",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "R22",
+"target": "CLI-R13",
+"kind": "refines",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "R23",
+"target": "D21",
+"kind": "depends-on",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "R23",
+"target": "D24",
+"kind": "depends-on",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "R23",
+"target": "CLI-R12",
+"kind": "refines",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "R24",
+"target": "D21",
+"kind": "depends-on",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "R24",
+"target": "D22",
+"kind": "depends-on",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "R24",
+"target": "D24",
+"kind": "depends-on",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "R24",
+"target": "CLI-R14",
+"kind": "refines",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "R25",
+"target": "D21",
+"kind": "depends-on",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "R25",
+"target": "D22",
+"kind": "depends-on",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "R25",
+"target": "D23",
+"kind": "depends-on",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "R25",
+"target": "D24",
+"kind": "depends-on",
+"pin": 1,
+"reviewable": true
+},
+{
+"source": "R26",
+"target": "CLI-R8",
+"kind": "refines",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "R27",
+"target": "CLI-R15",
+"kind": "refines",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "R3",
+"target": "Q1",
+"kind": "affects",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "R3",
+"target": "R1",
+"kind": "related-to",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "R4",
+"target": "R3",
+"kind": "related-to",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "R6",
+"target": "R4",
+"kind": "related-to",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "R7",
+"target": "Q2",
+"kind": "affects",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "R7",
+"target": "R5",
+"kind": "related-to",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "R7",
+"target": "R6",
+"kind": "related-to",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "R8",
+"target": "Q1",
+"kind": "affects",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "R8",
+"target": "Q2",
+"kind": "affects",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "R8",
+"target": "R7",
+"kind": "related-to",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "R9",
+"target": "Q2",
+"kind": "affects",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "R9",
+"target": "R6",
+"kind": "related-to",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "R9",
+"target": "R7",
+"kind": "related-to",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "VIEW-D1",
+"target": "VIEW-R13",
+"kind": "related-to",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "VIEW-D1",
+"target": "VIEW-R16",
+"kind": "related-to",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "VIEW-D1",
+"target": "VIEW-R20",
+"kind": "related-to",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "VIEW-D10",
+"target": "VIEW-R13",
+"kind": "addresses",
+"pin": null,
+"reviewable": true
+},
+{
+"source": "VIEW-D10",
+"target": "VIEW-D3",
+"kind": "related-to",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "VIEW-D11",
+"target": "VIEW-R11",
+"kind": "addresses",
+"pin": null,
+"reviewable": true
+},
+{
+"source": "VIEW-D11",
+"target": "VIEW-R14",
+"kind": "addresses",
+"pin": null,
+"reviewable": true
+},
+{
+"source": "VIEW-D12",
+"target": "VIEW-R11",
+"kind": "addresses",
+"pin": null,
+"reviewable": true
+},
+{
+"source": "VIEW-D12",
+"target": "VIEW-R14",
+"kind": "addresses",
+"pin": null,
+"reviewable": true
+},
+{
+"source": "VIEW-D12",
+"target": "VIEW-D11",
+"kind": "replaces",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "VIEW-D13",
+"target": "VIEW-R16",
+"kind": "addresses",
+"pin": null,
+"reviewable": true
+},
+{
+"source": "VIEW-D13",
+"target": "VIEW-R4",
+"kind": "addresses",
+"pin": null,
+"reviewable": true
+},
+{
+"source": "VIEW-D13",
+"target": "VIEW-R6",
+"kind": "addresses",
+"pin": null,
+"reviewable": true
+},
+{
+"source": "VIEW-D13",
+"target": "VIEW-D2",
+"kind": "depends-on",
+"pin": null,
+"reviewable": true
+},
+{
+"source": "VIEW-D13",
+"target": "VIEW-D7",
+"kind": "depends-on",
+"pin": null,
+"reviewable": true
+},
+{
+"source": "VIEW-D14",
+"target": "VIEW-R6",
+"kind": "addresses",
+"pin": null,
+"reviewable": true
+},
+{
+"source": "VIEW-D15",
+"target": "VIEW-R11",
+"kind": "addresses",
+"pin": null,
+"reviewable": true
+},
+{
+"source": "VIEW-D15",
+"target": "VIEW-R6",
+"kind": "addresses",
+"pin": null,
+"reviewable": true
+},
+{
+"source": "VIEW-D15",
+"target": "VIEW-D9",
+"kind": "related-to",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "VIEW-D16",
+"target": "VIEW-R10",
+"kind": "addresses",
+"pin": null,
+"reviewable": true
+},
+{
+"source": "VIEW-D16",
+"target": "VIEW-R9",
+"kind": "addresses",
+"pin": null,
+"reviewable": true
+},
+{
+"source": "VIEW-D16",
+"target": "VIEW-D8",
+"kind": "depends-on",
+"pin": null,
+"reviewable": true
+},
+{
+"source": "VIEW-D17",
+"target": "VIEW-R10",
+"kind": "addresses",
+"pin": null,
+"reviewable": true
+},
+{
+"source": "VIEW-D17",
+"target": "VIEW-R12",
+"kind": "addresses",
+"pin": null,
+"reviewable": true
+},
+{
+"source": "VIEW-D17",
+"target": "VIEW-R5",
+"kind": "addresses",
+"pin": null,
+"reviewable": true
+},
+{
+"source": "VIEW-D17",
+"target": "VIEW-R4",
+"kind": "related-to",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "VIEW-D18",
+"target": "VIEW-R11",
+"kind": "addresses",
+"pin": null,
+"reviewable": true
+},
+{
+"source": "VIEW-D18",
+"target": "VIEW-R2",
+"kind": "addresses",
+"pin": null,
+"reviewable": true
+},
+{
+"source": "VIEW-D18",
+"target": "VIEW-R9",
+"kind": "addresses",
+"pin": null,
+"reviewable": true
+},
+{
+"source": "VIEW-D19",
+"target": "VIEW-R4",
+"kind": "addresses",
+"pin": null,
+"reviewable": true
+},
+{
+"source": "VIEW-D2",
+"target": "VIEW-R12",
+"kind": "addresses",
+"pin": null,
+"reviewable": true
+},
+{
+"source": "VIEW-D2",
+"target": "VIEW-R16",
+"kind": "addresses",
+"pin": null,
+"reviewable": true
+},
+{
+"source": "VIEW-D2",
+"target": "VIEW-R18",
+"kind": "addresses",
+"pin": null,
+"reviewable": true
+},
+{
+"source": "VIEW-D2",
+"target": "VIEW-R4",
+"kind": "addresses",
+"pin": null,
+"reviewable": true
+},
+{
+"source": "VIEW-D2",
+"target": "VIEW-R8",
+"kind": "addresses",
+"pin": null,
+"reviewable": true
+},
+{
+"source": "VIEW-D20",
+"target": "VIEW-R13",
+"kind": "addresses",
+"pin": null,
+"reviewable": true
+},
+{
+"source": "VIEW-D20",
+"target": "VIEW-R6",
+"kind": "addresses",
+"pin": null,
+"reviewable": true
+},
+{
+"source": "VIEW-D20",
+"target": "VIEW-D6",
+"kind": "related-to",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "VIEW-D21",
+"target": "VIEW-R14",
+"kind": "addresses",
+"pin": null,
+"reviewable": true
+},
+{
+"source": "VIEW-D21",
+"target": "VIEW-D12",
+"kind": "related-to",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "VIEW-D3",
+"target": "VIEW-R13",
+"kind": "addresses",
+"pin": null,
+"reviewable": true
+},
+{
+"source": "VIEW-D3",
+"target": "VIEW-D1",
+"kind": "related-to",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "VIEW-D4",
+"target": "VIEW-R14",
+"kind": "addresses",
+"pin": null,
+"reviewable": true
+},
+{
+"source": "VIEW-D4",
+"target": "VIEW-R20",
+"kind": "addresses",
+"pin": null,
+"reviewable": true
+},
+{
+"source": "VIEW-D4",
+"target": "VIEW-D1",
+"kind": "related-to",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "VIEW-D5",
+"target": "VIEW-R12",
+"kind": "addresses",
+"pin": null,
+"reviewable": true
+},
+{
+"source": "VIEW-D5",
+"target": "VIEW-R20",
+"kind": "addresses",
+"pin": null,
+"reviewable": true
+},
+{
+"source": "VIEW-D5",
+"target": "VIEW-D1",
+"kind": "related-to",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "VIEW-D5",
+"target": "VIEW-D3",
+"kind": "related-to",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "VIEW-D6",
+"target": "VIEW-R13",
+"kind": "addresses",
+"pin": null,
+"reviewable": true
+},
+{
+"source": "VIEW-D6",
+"target": "VIEW-R18",
+"kind": "addresses",
+"pin": null,
+"reviewable": true
+},
+{
+"source": "VIEW-D6",
+"target": "VIEW-D1",
+"kind": "related-to",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "VIEW-D6",
+"target": "VIEW-D3",
+"kind": "related-to",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "VIEW-D7",
+"target": "VIEW-R15",
+"kind": "addresses",
+"pin": null,
+"reviewable": true
+},
+{
+"source": "VIEW-D7",
+"target": "VIEW-R16",
+"kind": "addresses",
+"pin": null,
+"reviewable": true
+},
+{
+"source": "VIEW-D7",
+"target": "VIEW-R19",
+"kind": "addresses",
+"pin": null,
+"reviewable": true
+},
+{
+"source": "VIEW-D7",
+"target": "VIEW-D1",
+"kind": "related-to",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "VIEW-D8",
+"target": "VIEW-R11",
+"kind": "addresses",
+"pin": null,
+"reviewable": true
+},
+{
+"source": "VIEW-D8",
+"target": "VIEW-R2",
+"kind": "addresses",
+"pin": null,
+"reviewable": true
+},
+{
+"source": "VIEW-D8",
+"target": "VIEW-R9",
+"kind": "addresses",
+"pin": null,
+"reviewable": true
+},
+{
+"source": "VIEW-D9",
+"target": "VIEW-R13",
+"kind": "addresses",
+"pin": null,
+"reviewable": true
+},
+{
+"source": "VIEW-D9",
+"target": "VIEW-R2",
+"kind": "addresses",
+"pin": null,
+"reviewable": true
+},
+{
+"source": "VIEW-D9",
+"target": "VIEW-R20",
+"kind": "addresses",
+"pin": null,
+"reviewable": true
+},
+{
+"source": "VIEW-R10",
+"target": "VIEW-R1",
+"kind": "refines",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "VIEW-R11",
+"target": "VIEW-R1",
+"kind": "refines",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "VIEW-R12",
+"target": "VIEW-R1",
+"kind": "refines",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "VIEW-R13",
+"target": "VIEW-R1",
+"kind": "refines",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "VIEW-R14",
+"target": "VIEW-R1",
+"kind": "related-to",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "VIEW-R15",
+"target": "VIEW-R1",
+"kind": "refines",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "VIEW-R15",
+"target": "CLI-R15",
+"kind": "related-to",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "VIEW-R16",
+"target": "VIEW-R1",
+"kind": "refines",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "VIEW-R17",
+"target": "VIEW-R1",
+"kind": "refines",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "VIEW-R18",
+"target": "VIEW-R1",
+"kind": "refines",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "VIEW-R19",
+"target": "VIEW-R1",
+"kind": "refines",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "VIEW-R2",
+"target": "VIEW-R1",
+"kind": "refines",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "VIEW-R20",
+"target": "VIEW-R1",
+"kind": "refines",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "VIEW-R3",
+"target": "VIEW-R1",
+"kind": "refines",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "VIEW-R4",
+"target": "VIEW-R1",
+"kind": "refines",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "VIEW-R5",
+"target": "VIEW-R1",
+"kind": "refines",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "VIEW-R6",
+"target": "VIEW-R1",
+"kind": "refines",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "VIEW-R7",
+"target": "VIEW-R1",
+"kind": "refines",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "VIEW-R8",
+"target": "VIEW-R7",
+"kind": "refines",
+"pin": null,
+"reviewable": false
+},
+{
+"source": "VIEW-R9",
+"target": "VIEW-R1",
+"kind": "refines",
+"pin": null,
+"reviewable": false
+}
+],
+"freshness": [
+{
+"source": "CLI-D1",
+"target": "CLI-R17",
+"kind": "addresses",
+"status": "unassessed",
+"pin": null,
+"reason": "no revision pin",
+"target_revision": 1
+},
+{
+"source": "D1",
+"target": "R1",
+"kind": "addresses",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "D10",
+"target": "R7",
+"kind": "addresses",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "D11",
+"target": "R1",
+"kind": "addresses",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "D11",
+"target": "R4",
+"kind": "addresses",
+"status": "unassessed",
+"pin": null,
+"reason": "no revision pin",
+"target_revision": 1
+},
+{
+"source": "D11",
+"target": "R6",
+"kind": "addresses",
+"status": "unassessed",
+"pin": null,
+"reason": "no revision pin",
+"target_revision": 1
+},
+{
+"source": "D11",
+"target": "R7",
+"kind": "addresses",
+"status": "unassessed",
+"pin": null,
+"reason": "no revision pin",
+"target_revision": 1
+},
+{
+"source": "D12",
+"target": "R1",
+"kind": "addresses",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "D12",
+"target": "R4",
+"kind": "addresses",
+"status": "unassessed",
+"pin": null,
+"reason": "no revision pin",
+"target_revision": 1
+},
+{
+"source": "D12",
+"target": "R6",
+"kind": "addresses",
+"status": "unassessed",
+"pin": null,
+"reason": "no revision pin",
+"target_revision": 1
+},
+{
+"source": "D12",
+"target": "R7",
+"kind": "addresses",
+"status": "unassessed",
+"pin": null,
+"reason": "no revision pin",
+"target_revision": 1
+},
+{
+"source": "D12",
+"target": "R8",
+"kind": "addresses",
+"status": "unassessed",
+"pin": null,
+"reason": "no revision pin",
+"target_revision": 1
+},
+{
+"source": "D13",
+"target": "R6",
+"kind": "addresses",
+"status": "unassessed",
+"pin": null,
+"reason": "no revision pin",
+"target_revision": 1
+},
+{
+"source": "D13",
+"target": "R7",
+"kind": "addresses",
+"status": "unassessed",
+"pin": null,
+"reason": "no revision pin",
+"target_revision": 1
+},
+{
+"source": "D13",
+"target": "R8",
+"kind": "addresses",
+"status": "unassessed",
+"pin": null,
+"reason": "no revision pin",
+"target_revision": 1
+},
+{
+"source": "D14",
+"target": "R4",
+"kind": "addresses",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "D14",
+"target": "R7",
+"kind": "addresses",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "D15",
+"target": "R7",
+"kind": "addresses",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "D15",
+"target": "R9",
+"kind": "addresses",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "D16",
+"target": "R10",
+"kind": "addresses",
+"status": "unassessed",
+"pin": null,
+"reason": "no revision pin",
+"target_revision": 1
+},
+{
+"source": "D16",
+"target": "R6",
+"kind": "addresses",
+"status": "unassessed",
+"pin": null,
+"reason": "no revision pin",
+"target_revision": 1
+},
+{
+"source": "D16",
+"target": "R7",
+"kind": "addresses",
+"status": "unassessed",
+"pin": null,
+"reason": "no revision pin",
+"target_revision": 1
+},
+{
+"source": "D16",
+"target": "R8",
+"kind": "addresses",
+"status": "unassessed",
+"pin": null,
+"reason": "no revision pin",
+"target_revision": 1
+},
+{
+"source": "D17",
+"target": "R11",
+"kind": "addresses",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "D17",
+"target": "R12",
+"kind": "addresses",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "D17",
+"target": "R13",
+"kind": "addresses",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "D17",
+"target": "R15",
+"kind": "addresses",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "D18",
+"target": "R11",
+"kind": "addresses",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "D18",
+"target": "R12",
+"kind": "addresses",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "D18",
+"target": "R15",
+"kind": "addresses",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "D19",
+"target": "R13",
+"kind": "addresses",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "D19",
+"target": "R14",
+"kind": "addresses",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "D19",
+"target": "R15",
+"kind": "addresses",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "D2",
+"target": "R2",
+"kind": "addresses",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "D20",
+"target": "R12",
+"kind": "addresses",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "D20",
+"target": "R13",
+"kind": "addresses",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "D20",
+"target": "R14",
+"kind": "addresses",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "D20",
+"target": "R15",
+"kind": "addresses",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "D20",
+"target": "R16",
+"kind": "addresses",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "D21",
+"target": "R18",
+"kind": "addresses",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "D21",
+"target": "R4",
+"kind": "addresses",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "D21",
+"target": "R6",
+"kind": "addresses",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "D21",
+"target": "R7",
+"kind": "addresses",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "D21",
+"target": "R8",
+"kind": "addresses",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "D22",
+"target": "R10",
+"kind": "addresses",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "D22",
+"target": "R18",
+"kind": "addresses",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "D22",
+"target": "R6",
+"kind": "addresses",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "D22",
+"target": "R7",
+"kind": "addresses",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "D22",
+"target": "R8",
+"kind": "addresses",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "D23",
+"target": "R0",
+"kind": "addresses",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "D23",
+"target": "R18",
+"kind": "addresses",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "D24",
+"target": "R10",
+"kind": "addresses",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "D24",
+"target": "R3",
+"kind": "addresses",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "D24",
+"target": "R4",
+"kind": "addresses",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "D24",
+"target": "R6",
+"kind": "addresses",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "D25",
+"target": "R19",
+"kind": "addresses",
+"status": "unassessed",
+"pin": null,
+"reason": "no revision pin",
+"target_revision": 2
+},
+{
+"source": "D25",
+"target": "R21",
+"kind": "addresses",
+"status": "unassessed",
+"pin": null,
+"reason": "no revision pin",
+"target_revision": 1
+},
+{
+"source": "D25",
+"target": "R23",
+"kind": "addresses",
+"status": "unassessed",
+"pin": null,
+"reason": "no revision pin",
+"target_revision": 1
+},
+{
+"source": "D26",
+"target": "R20",
+"kind": "addresses",
+"status": "unassessed",
+"pin": null,
+"reason": "no revision pin",
+"target_revision": 1
+},
+{
+"source": "D26",
+"target": "R22",
+"kind": "addresses",
+"status": "unassessed",
+"pin": null,
+"reason": "no revision pin",
+"target_revision": 1
+},
+{
+"source": "D27",
+"target": "R21",
+"kind": "addresses",
+"status": "unassessed",
+"pin": null,
+"reason": "no revision pin",
+"target_revision": 1
+},
+{
+"source": "D27",
+"target": "R22",
+"kind": "addresses",
+"status": "unassessed",
+"pin": null,
+"reason": "no revision pin",
+"target_revision": 1
+},
+{
+"source": "D27",
+"target": "R24",
+"kind": "addresses",
+"status": "unassessed",
+"pin": null,
+"reason": "no revision pin",
+"target_revision": 2
+},
+{
+"source": "D28",
+"target": "R22",
+"kind": "addresses",
+"status": "unassessed",
+"pin": null,
+"reason": "no revision pin",
+"target_revision": 1
+},
+{
+"source": "D28",
+"target": "R23",
+"kind": "addresses",
+"status": "unassessed",
+"pin": null,
+"reason": "no revision pin",
+"target_revision": 1
+},
+{
+"source": "D29",
+"target": "R21",
+"kind": "addresses",
+"status": "unassessed",
+"pin": null,
+"reason": "no revision pin",
+"target_revision": 1
+},
+{
+"source": "D29",
+"target": "R22",
+"kind": "addresses",
+"status": "unassessed",
+"pin": null,
+"reason": "no revision pin",
+"target_revision": 1
+},
+{
+"source": "D29",
+"target": "R25",
+"kind": "addresses",
+"status": "unassessed",
+"pin": null,
+"reason": "no revision pin",
+"target_revision": 2
+},
+{
+"source": "D3",
+"target": "R0",
+"kind": "addresses",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "D30",
+"target": "R19",
+"kind": "addresses",
+"status": "unassessed",
+"pin": null,
+"reason": "no revision pin",
+"target_revision": 2
+},
+{
+"source": "D30",
+"target": "R20",
+"kind": "addresses",
+"status": "unassessed",
+"pin": null,
+"reason": "no revision pin",
+"target_revision": 1
+},
+{
+"source": "D30",
+"target": "R21",
+"kind": "addresses",
+"status": "unassessed",
+"pin": null,
+"reason": "no revision pin",
+"target_revision": 1
+},
+{
+"source": "D30",
+"target": "R22",
+"kind": "addresses",
+"status": "unassessed",
+"pin": null,
+"reason": "no revision pin",
+"target_revision": 1
+},
+{
+"source": "D30",
+"target": "R23",
+"kind": "addresses",
+"status": "unassessed",
+"pin": null,
+"reason": "no revision pin",
+"target_revision": 1
+},
+{
+"source": "D30",
+"target": "R24",
+"kind": "addresses",
+"status": "unassessed",
+"pin": null,
+"reason": "no revision pin",
+"target_revision": 2
+},
+{
+"source": "D30",
+"target": "R25",
+"kind": "addresses",
+"status": "unassessed",
+"pin": null,
+"reason": "no revision pin",
+"target_revision": 2
+},
+{
+"source": "D31",
+"target": "R3",
+"kind": "addresses",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "D32",
+"target": "R26",
+"kind": "addresses",
+"status": "unassessed",
+"pin": null,
+"reason": "no revision pin",
+"target_revision": 1
+},
+{
+"source": "D32",
+"target": "R27",
+"kind": "addresses",
+"status": "unassessed",
+"pin": null,
+"reason": "no revision pin",
+"target_revision": 1
+},
+{
+"source": "D33",
+"target": "R28",
+"kind": "addresses",
+"status": "unassessed",
+"pin": null,
+"reason": "no revision pin",
+"target_revision": 1
+},
+{
+"source": "D4",
+"target": "R3",
+"kind": "addresses",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "D4",
+"target": "R4",
+"kind": "addresses",
+"status": "unassessed",
+"pin": null,
+"reason": "no revision pin",
+"target_revision": 1
+},
+{
+"source": "D5",
+"target": "R3",
+"kind": "addresses",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "D5",
+"target": "R4",
+"kind": "addresses",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "D6",
+"target": "R1",
+"kind": "addresses",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "D6",
+"target": "R4",
+"kind": "addresses",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "D7",
+"target": "R1",
+"kind": "addresses",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "D7",
+"target": "R4",
+"kind": "addresses",
+"status": "unassessed",
+"pin": null,
+"reason": "no revision pin",
+"target_revision": 1
+},
+{
+"source": "D8",
+"target": "R0",
+"kind": "addresses",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "D9",
+"target": "R0",
+"kind": "addresses",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "D9",
+"target": "R17",
+"kind": "addresses",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "D9",
+"target": "R5",
+"kind": "addresses",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "KAOS-D1",
+"target": "KAOS-R4",
+"kind": "addresses",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "KAOS-D1",
+"target": "KAOS-R5",
+"kind": "addresses",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "KAOS-D1",
+"target": "KAOS-R7",
+"kind": "addresses",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "KAOS-D2",
+"target": "KAOS-R3",
+"kind": "addresses",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "KAOS-D2",
+"target": "KAOS-R8",
+"kind": "addresses",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "KAOS-D2",
+"target": "KAOS-R9",
+"kind": "addresses",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "KAOS-D3",
+"target": "KAOS-R10",
+"kind": "addresses",
+"status": "unassessed",
+"pin": null,
+"reason": "no revision pin",
+"target_revision": 1
+},
+{
+"source": "KAOS-D3",
+"target": "KAOS-R5",
+"kind": "addresses",
+"status": "unassessed",
+"pin": null,
+"reason": "no revision pin",
+"target_revision": 1
+},
+{
+"source": "KAOS-D3",
+"target": "KAOS-R9",
+"kind": "addresses",
+"status": "unassessed",
+"pin": null,
+"reason": "no revision pin",
+"target_revision": 1
+},
+{
+"source": "VIEW-D10",
+"target": "VIEW-R13",
+"kind": "addresses",
+"status": "unassessed",
+"pin": null,
+"reason": "no revision pin",
+"target_revision": 2
+},
+{
+"source": "VIEW-D11",
+"target": "VIEW-R11",
+"kind": "addresses",
+"status": "unassessed",
+"pin": null,
+"reason": "no revision pin",
+"target_revision": 2
+},
+{
+"source": "VIEW-D11",
+"target": "VIEW-R14",
+"kind": "addresses",
+"status": "unassessed",
+"pin": null,
+"reason": "no revision pin",
+"target_revision": 1
+},
+{
+"source": "VIEW-D12",
+"target": "VIEW-R11",
+"kind": "addresses",
+"status": "unassessed",
+"pin": null,
+"reason": "no revision pin",
+"target_revision": 2
+},
+{
+"source": "VIEW-D12",
+"target": "VIEW-R14",
+"kind": "addresses",
+"status": "unassessed",
+"pin": null,
+"reason": "no revision pin",
+"target_revision": 1
+},
+{
+"source": "VIEW-D13",
+"target": "VIEW-R16",
+"kind": "addresses",
+"status": "unassessed",
+"pin": null,
+"reason": "no revision pin",
+"target_revision": 2
+},
+{
+"source": "VIEW-D13",
+"target": "VIEW-R4",
+"kind": "addresses",
+"status": "unassessed",
+"pin": null,
+"reason": "no revision pin",
+"target_revision": 2
+},
+{
+"source": "VIEW-D13",
+"target": "VIEW-R6",
+"kind": "addresses",
+"status": "unassessed",
+"pin": null,
+"reason": "no revision pin",
+"target_revision": 1
+},
+{
+"source": "VIEW-D14",
+"target": "VIEW-R6",
+"kind": "addresses",
+"status": "unassessed",
+"pin": null,
+"reason": "no revision pin",
+"target_revision": 1
+},
+{
+"source": "VIEW-D15",
+"target": "VIEW-R11",
+"kind": "addresses",
+"status": "unassessed",
+"pin": null,
+"reason": "no revision pin",
+"target_revision": 2
+},
+{
+"source": "VIEW-D15",
+"target": "VIEW-R6",
+"kind": "addresses",
+"status": "unassessed",
+"pin": null,
+"reason": "no revision pin",
+"target_revision": 1
+},
+{
+"source": "VIEW-D16",
+"target": "VIEW-R10",
+"kind": "addresses",
+"status": "unassessed",
+"pin": null,
+"reason": "no revision pin",
+"target_revision": 1
+},
+{
+"source": "VIEW-D16",
+"target": "VIEW-R9",
+"kind": "addresses",
+"status": "unassessed",
+"pin": null,
+"reason": "no revision pin",
+"target_revision": 1
+},
+{
+"source": "VIEW-D17",
+"target": "VIEW-R10",
+"kind": "addresses",
+"status": "unassessed",
+"pin": null,
+"reason": "no revision pin",
+"target_revision": 1
+},
+{
+"source": "VIEW-D17",
+"target": "VIEW-R12",
+"kind": "addresses",
+"status": "unassessed",
+"pin": null,
+"reason": "no revision pin",
+"target_revision": 2
+},
+{
+"source": "VIEW-D17",
+"target": "VIEW-R5",
+"kind": "addresses",
+"status": "unassessed",
+"pin": null,
+"reason": "no revision pin",
+"target_revision": 1
+},
+{
+"source": "VIEW-D18",
+"target": "VIEW-R11",
+"kind": "addresses",
+"status": "unassessed",
+"pin": null,
+"reason": "no revision pin",
+"target_revision": 2
+},
+{
+"source": "VIEW-D18",
+"target": "VIEW-R2",
+"kind": "addresses",
+"status": "unassessed",
+"pin": null,
+"reason": "no revision pin",
+"target_revision": 1
+},
+{
+"source": "VIEW-D18",
+"target": "VIEW-R9",
+"kind": "addresses",
+"status": "unassessed",
+"pin": null,
+"reason": "no revision pin",
+"target_revision": 1
+},
+{
+"source": "VIEW-D19",
+"target": "VIEW-R4",
+"kind": "addresses",
+"status": "unassessed",
+"pin": null,
+"reason": "no revision pin",
+"target_revision": 2
+},
+{
+"source": "VIEW-D2",
+"target": "VIEW-R12",
+"kind": "addresses",
+"status": "unassessed",
+"pin": null,
+"reason": "no revision pin",
+"target_revision": 2
+},
+{
+"source": "VIEW-D2",
+"target": "VIEW-R16",
+"kind": "addresses",
+"status": "unassessed",
+"pin": null,
+"reason": "no revision pin",
+"target_revision": 2
+},
+{
+"source": "VIEW-D2",
+"target": "VIEW-R18",
+"kind": "addresses",
+"status": "unassessed",
+"pin": null,
+"reason": "no revision pin",
+"target_revision": 2
+},
+{
+"source": "VIEW-D2",
+"target": "VIEW-R4",
+"kind": "addresses",
+"status": "unassessed",
+"pin": null,
+"reason": "no revision pin",
+"target_revision": 2
+},
+{
+"source": "VIEW-D2",
+"target": "VIEW-R8",
+"kind": "addresses",
+"status": "unassessed",
+"pin": null,
+"reason": "no revision pin",
+"target_revision": 3
+},
+{
+"source": "VIEW-D20",
+"target": "VIEW-R13",
+"kind": "addresses",
+"status": "unassessed",
+"pin": null,
+"reason": "no revision pin",
+"target_revision": 2
+},
+{
+"source": "VIEW-D20",
+"target": "VIEW-R6",
+"kind": "addresses",
+"status": "unassessed",
+"pin": null,
+"reason": "no revision pin",
+"target_revision": 1
+},
+{
+"source": "VIEW-D21",
+"target": "VIEW-R14",
+"kind": "addresses",
+"status": "unassessed",
+"pin": null,
+"reason": "no revision pin",
+"target_revision": 1
+},
+{
+"source": "VIEW-D3",
+"target": "VIEW-R13",
+"kind": "addresses",
+"status": "unassessed",
+"pin": null,
+"reason": "no revision pin",
+"target_revision": 2
+},
+{
+"source": "VIEW-D4",
+"target": "VIEW-R14",
+"kind": "addresses",
+"status": "unassessed",
+"pin": null,
+"reason": "no revision pin",
+"target_revision": 1
+},
+{
+"source": "VIEW-D4",
+"target": "VIEW-R20",
+"kind": "addresses",
+"status": "unassessed",
+"pin": null,
+"reason": "no revision pin",
+"target_revision": 1
+},
+{
+"source": "VIEW-D5",
+"target": "VIEW-R12",
+"kind": "addresses",
+"status": "unassessed",
+"pin": null,
+"reason": "no revision pin",
+"target_revision": 2
+},
+{
+"source": "VIEW-D5",
+"target": "VIEW-R20",
+"kind": "addresses",
+"status": "unassessed",
+"pin": null,
+"reason": "no revision pin",
+"target_revision": 1
+},
+{
+"source": "VIEW-D6",
+"target": "VIEW-R13",
+"kind": "addresses",
+"status": "unassessed",
+"pin": null,
+"reason": "no revision pin",
+"target_revision": 2
+},
+{
+"source": "VIEW-D6",
+"target": "VIEW-R18",
+"kind": "addresses",
+"status": "unassessed",
+"pin": null,
+"reason": "no revision pin",
+"target_revision": 2
+},
+{
+"source": "VIEW-D7",
+"target": "VIEW-R15",
+"kind": "addresses",
+"status": "unassessed",
+"pin": null,
+"reason": "no revision pin",
+"target_revision": 1
+},
+{
+"source": "VIEW-D7",
+"target": "VIEW-R16",
+"kind": "addresses",
+"status": "unassessed",
+"pin": null,
+"reason": "no revision pin",
+"target_revision": 2
+},
+{
+"source": "VIEW-D7",
+"target": "VIEW-R19",
+"kind": "addresses",
+"status": "unassessed",
+"pin": null,
+"reason": "no revision pin",
+"target_revision": 1
+},
+{
+"source": "VIEW-D8",
+"target": "VIEW-R11",
+"kind": "addresses",
+"status": "unassessed",
+"pin": null,
+"reason": "no revision pin",
+"target_revision": 2
+},
+{
+"source": "VIEW-D8",
+"target": "VIEW-R2",
+"kind": "addresses",
+"status": "unassessed",
+"pin": null,
+"reason": "no revision pin",
+"target_revision": 1
+},
+{
+"source": "VIEW-D8",
+"target": "VIEW-R9",
+"kind": "addresses",
+"status": "unassessed",
+"pin": null,
+"reason": "no revision pin",
+"target_revision": 1
+},
+{
+"source": "VIEW-D9",
+"target": "VIEW-R13",
+"kind": "addresses",
+"status": "unassessed",
+"pin": null,
+"reason": "no revision pin",
+"target_revision": 2
+},
+{
+"source": "VIEW-D9",
+"target": "VIEW-R2",
+"kind": "addresses",
+"status": "unassessed",
+"pin": null,
+"reason": "no revision pin",
+"target_revision": 1
+},
+{
+"source": "VIEW-D9",
+"target": "VIEW-R20",
+"kind": "addresses",
+"status": "unassessed",
+"pin": null,
+"reason": "no revision pin",
+"target_revision": 1
+},
+{
+"source": "D10",
+"target": "D2",
+"kind": "depends-on",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "D10",
+"target": "D3",
+"kind": "depends-on",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "D10",
+"target": "D4",
+"kind": "depends-on",
+"status": "unassessed",
+"pin": null,
+"reason": "no revision pin",
+"target_revision": 1
+},
+{
+"source": "D11",
+"target": "D10",
+"kind": "depends-on",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "D11",
+"target": "D6",
+"kind": "depends-on",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "D12",
+"target": "D10",
+"kind": "depends-on",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "D12",
+"target": "D2",
+"kind": "depends-on",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "D12",
+"target": "D6",
+"kind": "depends-on",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "D13",
+"target": "D10",
+"kind": "depends-on",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "D13",
+"target": "D12",
+"kind": "depends-on",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "D14",
+"target": "D10",
+"kind": "depends-on",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "D14",
+"target": "D12",
+"kind": "depends-on",
+"status": "unassessed",
+"pin": null,
+"reason": "no revision pin",
+"target_revision": 1
+},
+{
+"source": "D15",
+"target": "D10",
+"kind": "depends-on",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "D15",
+"target": "D2",
+"kind": "depends-on",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "D16",
+"target": "D10",
+"kind": "depends-on",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "D16",
+"target": "D12",
+"kind": "depends-on",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "D17",
+"target": "D16",
+"kind": "depends-on",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "D18",
+"target": "D16",
+"kind": "depends-on",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "D19",
+"target": "D16",
+"kind": "depends-on",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "D20",
+"target": "D16",
+"kind": "depends-on",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "D21",
+"target": "D10",
+"kind": "depends-on",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "D21",
+"target": "D2",
+"kind": "depends-on",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "D21",
+"target": "D6",
+"kind": "depends-on",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "D22",
+"target": "D10",
+"kind": "depends-on",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "D22",
+"target": "D21",
+"kind": "depends-on",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "D23",
+"target": "D21",
+"kind": "depends-on",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "D24",
+"target": "D21",
+"kind": "depends-on",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "D24",
+"target": "D22",
+"kind": "depends-on",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "D25",
+"target": "D23",
+"kind": "depends-on",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "D25",
+"target": "D24",
+"kind": "depends-on",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "D26",
+"target": "D21",
+"kind": "depends-on",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "D27",
+"target": "D22",
+"kind": "depends-on",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "D27",
+"target": "D24",
+"kind": "depends-on",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "D28",
+"target": "D21",
+"kind": "depends-on",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "D28",
+"target": "D22",
+"kind": "depends-on",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "D29",
+"target": "D21",
+"kind": "depends-on",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "D29",
+"target": "D22",
+"kind": "depends-on",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "D30",
+"target": "D21",
+"kind": "depends-on",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "D30",
+"target": "D22",
+"kind": "depends-on",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "D30",
+"target": "D23",
+"kind": "depends-on",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "D30",
+"target": "D24",
+"kind": "depends-on",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "D32",
+"target": "D25",
+"kind": "depends-on",
+"status": "unassessed",
+"pin": null,
+"reason": "no revision pin",
+"target_revision": 1
+},
+{
+"source": "D32",
+"target": "D27",
+"kind": "depends-on",
+"status": "unassessed",
+"pin": null,
+"reason": "no revision pin",
+"target_revision": 1
+},
+{
+"source": "D32",
+"target": "D31",
+"kind": "depends-on",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "D5",
+"target": "D4",
+"kind": "depends-on",
+"status": "unassessed",
+"pin": null,
+"reason": "no revision pin",
+"target_revision": 1
+},
+{
+"source": "D7",
+"target": "D6",
+"kind": "depends-on",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "R11",
+"target": "D16",
+"kind": "depends-on",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "R12",
+"target": "D16",
+"kind": "depends-on",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "R13",
+"target": "D16",
+"kind": "depends-on",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "R14",
+"target": "D16",
+"kind": "depends-on",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "R15",
+"target": "D16",
+"kind": "depends-on",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "R16",
+"target": "D16",
+"kind": "depends-on",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "R19",
+"target": "D23",
+"kind": "depends-on",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "R19",
+"target": "D24",
+"kind": "depends-on",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "R19",
+"target": "D31",
+"kind": "depends-on",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "R20",
+"target": "D21",
+"kind": "depends-on",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "R21",
+"target": "D21",
+"kind": "depends-on",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "R21",
+"target": "D22",
+"kind": "depends-on",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "R21",
+"target": "D24",
+"kind": "depends-on",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "R22",
+"target": "D21",
+"kind": "depends-on",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "R22",
+"target": "D22",
+"kind": "depends-on",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "R22",
+"target": "D23",
+"kind": "depends-on",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "R22",
+"target": "D24",
+"kind": "depends-on",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "R23",
+"target": "D21",
+"kind": "depends-on",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "R23",
+"target": "D24",
+"kind": "depends-on",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "R24",
+"target": "D21",
+"kind": "depends-on",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "R24",
+"target": "D22",
+"kind": "depends-on",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "R24",
+"target": "D24",
+"kind": "depends-on",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "R25",
+"target": "D21",
+"kind": "depends-on",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "R25",
+"target": "D22",
+"kind": "depends-on",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "R25",
+"target": "D23",
+"kind": "depends-on",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "R25",
+"target": "D24",
+"kind": "depends-on",
+"status": "fresh",
+"pin": 1,
+"reason": "pin matches committed target revision 1",
+"target_revision": 1
+},
+{
+"source": "VIEW-D13",
+"target": "VIEW-D2",
+"kind": "depends-on",
+"status": "unassessed",
+"pin": null,
+"reason": "no revision pin",
+"target_revision": 1
+},
+{
+"source": "VIEW-D13",
+"target": "VIEW-D7",
+"kind": "depends-on",
+"status": "unassessed",
+"pin": null,
+"reason": "no revision pin",
+"target_revision": 1
+},
+{
+"source": "VIEW-D16",
+"target": "VIEW-D8",
+"kind": "depends-on",
+"status": "unassessed",
+"pin": null,
+"reason": "no revision pin",
+"target_revision": 1
+}
+]
+}

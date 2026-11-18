@@ -8,9 +8,10 @@ long page scrolls. The layout must be a design, not a side effect of the DOM ord
 Success means that one selected layout replaces the current layout, and all
 current read-only behavior stays the same.
 
-Status: **design in progress.** The layout option is not selected. The
-[mockups](mockups/index.html) support the discussion. Write `plan.md` and
-`steps.md` after the selection.
+Status: **design in progress.** Round 1 compared four layouts. The user prefers
+the graph-first layout (B), with a visible definition area. Round 2 refines it as
+**B2** (see [mockups](mockups/index.html)). Write `plan.md` and `steps.md` after
+the open questions below have answers.
 
 ## Problem
 
@@ -67,6 +68,14 @@ failure behavior.
 In scope:
 
 - Page structure: global bar, filter and summary bar, panes, and findings placement.
+- Graph-first center column: graph area above a visible definition area.
+- Type toggles (requirements, decisions, qualities) in the list header, and a
+  "needs attention" toggle.
+- Clear marking of links that need attention: in the list, the graph, the links
+  pane, and a findings drawer.
+- Graph area modes: neighborhood, top-level propositions, and whole-model map
+  (subject to open question 3).
+- A strategy for large neighborhoods.
 - Use of the full viewport width, with panes that scroll independently.
 - One-line list rows and one-line relationship rows.
 - Endpoint titles in relationship rows.
@@ -78,7 +87,8 @@ In scope:
 Out of scope:
 
 - New CLI reads, new CLI fields, or changes to the CLI.
-- Whole-model graph layout. VIEW-D18 requires a separate decision for this.
+- A general graph layout engine (VIEW-D4). A model map, if selected, uses a
+  deterministic layout computed in plain JavaScript.
 - Writes, review judgments, and pin confirmation.
 - Persistent layout preferences.
 - Visual theme work beyond what the layout needs.
@@ -97,11 +107,48 @@ Out of scope:
 - Definition text stays literal (VIEW-D9).
 - Structural and freshness findings stay separate streams (VIEW-D17).
 - Keep the 320 px layout check. All content must stay reachable at narrow widths.
+- "Needs attention" comes from the freshness stream (`status --all`) only:
+  links that are stale or that have no reviewed pin. Show it with the freshness
+  observation. Do not merge it with structural findings. VIEW-D17 requires two
+  streams with their own observations and no combined verdict. Note: today the 95
+  structural `incomplete-pin` findings and the 95 freshness `unassessed` entries
+  report the same links. Show this as two counts, not one merged count.
+- Attention annotations in list rows, graph edges, and link rows also come from
+  the freshness observation. When that read is stale or failed, show that state;
+  do not show "no attention needed".
+- Mark link status with line style and text, not color alone (VIEW-R10, VIEW-R11).
+- Top-level propositions and the model map use only the graph read. The graph read
+  already includes all nodes and edges; no new CLI read is necessary.
 
 ## Layout options
 
-See [mockups/index.html](mockups/index.html). Each mockup uses the same data:
-VIEW-R2 selected, with the entity filter set to `systura-viewer`.
+See [mockups/index.html](mockups/index.html).
+
+### Round 2 — B2: graph-first with definition (current direction)
+
+| Page | Shows |
+|---|---|
+| [Neighborhood](mockups/b2-neighborhood.html) | List with type toggles; graph above definition; links pane with "needs attention" first; findings drawer closed, with an attention summary bar |
+| [Findings open](mockups/b2-findings-open.html) | Drawer open on "Needs attention" (freshness stream); structural findings in their own tab |
+| [Large neighborhood](mockups/b2-large-neighborhood.html) | VIEW-R1, 18 incoming links: compact two-column nodes, attention-first order, kind summary |
+| [Top level](mockups/b2-top-level.html) | Refinement roots for each entity, with scope size and attention counts |
+| [Model map](mockups/b2-model-map.html) | All 142 propositions, grouped by entity, at fixed computed positions, with the links of the selected proposition highlighted |
+
+Large-neighborhood strategies (answer to round-1 question 4). They can be combined:
+
+1. **Attention first.** Order links by status: stale, no reviewed pin, fresh, not
+   reviewable. Show attention links individually always.
+2. **Compact wrap.** Above about 8 nodes on one side, show compact nodes (ID only,
+   title on hover and focus) in two columns. Shown in the mockup.
+3. **Bundle by kind.** Collapse each kind group above a threshold into one
+   "+N refines" node that expands in place or filters the links pane.
+4. **Follow the list toggles.** Hide types that the list hides.
+5. **Scroll, do not shrink.** Keep a fixed node size; scroll the graph area.
+
+### Round 1 — four layout options
+
+Each round-1 mockup uses the same data: VIEW-R2 selected, with the entity filter
+set to `systura-viewer`.
 
 | Option | Shape |
 |---|---|
@@ -114,13 +161,22 @@ All options share these properties: full-width global bars, one-line rows,
 endpoint titles, selectable graph nodes, independent pane scrolling, and compact
 provenance.
 
-Open questions:
+Round-1 answers: (1) graph-first, with a definition area; (2) a drawer, with clear
+marking of links that need attention; (3) a whole-model map is of interest, or a
+toggle with top-level propositions; (4) no preference; see the strategies above.
+The user also asked for type toggles in the list.
 
-1. Which option, or which combination?
-2. Findings: drawer, side panel, separate view, or table tab?
-3. Is a whole-model overview needed now? It is out of scope in this task.
-4. How large must the graph be? Large neighborhoods exist; VIEW-R1 has 19
-   incoming links.
+Open questions (round 2):
+
+1. Is B2 the layout? Is the definition area large enough below the graph?
+2. Graph modes: neighborhood only, or also top level, model map, or both?
+   The model map is small in the center column at 1440 px. Must the map mode
+   widen the graph area (for example, collapse the list or the links pane)?
+3. Which large-neighborhood strategies (1–5)?
+4. Type toggles: do they filter only the list, or the graph too? Do they replace
+   the type facet select (they make the type facet multi-select)?
+5. Top level: is "active requirement that refines nothing" the right definition?
+   It gives 44 roots; many `systura` requirements have no parent.
 
 ## Acceptance (draft; complete after the layout selection)
 
@@ -131,6 +187,10 @@ Open questions:
 - Each relationship row shows the endpoint title from the graph observation, or
   an explicit state when no title is available.
 - Selection of a neighborhood node opens that endpoint, by pointer and by keyboard.
+- The definition stays visible together with the graph at 1440×900 px.
+- Each link that is stale or has no reviewed pin is marked, with text, in the
+  links pane and in the graph. The drawer shows the attention count while closed.
+- The list type toggles hide and show requirements, decisions, and qualities.
 - At 320 px width, all content and actions stay reachable.
 - All current read-only behavior and its tests continue to pass, except tests
   that check the replaced layout.

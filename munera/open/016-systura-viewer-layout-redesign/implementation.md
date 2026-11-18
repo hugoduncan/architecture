@@ -31,3 +31,30 @@ Four static mockups are in [mockups/](mockups/index.html). All use the shared
 `mockup.css`. `mockups/generate.py` writes the HTML files from shared data
 fragments. Edit it, not the HTML, then run `python3 generate.py`. At 1440×900 px, the page does not scroll in any mockup; panes scroll
 independently. The mockups have no behavior and no narrow-width layout.
+
+## 2026-11-17 — round-1 feedback and round-2 mockups
+
+User feedback on round 1: graph-first (B) preferred, but it lacks a definition
+area; findings in a drawer with clear marking of links that need attention; a
+whole-model map or a top-level toggle is of interest; no preference for large
+neighborhoods; add type toggles to the list.
+
+Round 2 adds five B2 pages, generated from `mockups/data/model-snapshot.json`
+(graph and `status --all`, working state, HEAD `b8eeafb`).
+
+Discoveries:
+
+- The `graph` read has all 142 nodes and 364 edges. A top-level view and a model
+  map need no new CLI read.
+- The 95 structural `incomplete-pin` findings and the 95 freshness `unassessed`
+  entries describe the same links.
+- A first draft of the drawer merged both streams into one row for each link.
+  That conflicts with VIEW-D17. The draft now derives "needs attention" from the
+  freshness stream only.
+- The current model has no stale links. The mockups mark one link
+  (VIEW-D9 → VIEW-R2) as stale for illustration and say so on the page.
+- "Active requirement that refines nothing" gives 44 top-level roots. Many
+  `systura` requirements have no parent.
+- At 1440 px, the model map in the center column is small (pill text ≈ 7 px).
+- Layout check (headless Chrome, 1440×900): no page scroll on any page; no graph
+  node overlaps; no node text outside its box.

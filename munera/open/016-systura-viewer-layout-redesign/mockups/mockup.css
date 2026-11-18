@@ -104,3 +104,58 @@ select, input[type=search] { border: 1px solid var(--line); border-radius: 4px; 
 .ftable th { text-align: left; font-weight: 500; color: var(--muted); font-size: 11px; padding: 3px 6px; position: sticky; top: 0; background: var(--panel); border-bottom: 1px solid var(--line); }
 .ftable td { padding: 3px 6px; border-top: 1px solid var(--bg); white-space: nowrap; }
 .ftable td.wrap { white-space: normal; }
+
+/* ---- Round 2: attention, toggles, graph modes, drawer ---- */
+:root { --stale: #c2410c; --stale-soft: #fde8dc; --nopin: #a16207; }
+.b-stale { background: var(--stale-soft); color: var(--stale); font-weight: 600; }
+.toggles { display: flex; gap: 4px; flex-wrap: wrap; }
+.toggle { border: 1px solid var(--line); border-radius: 12px; padding: 1px 9px; background: var(--panel); font-size: 12px; }
+.toggle[aria-pressed=true] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.toggle[aria-pressed=false] { color: var(--muted); text-decoration: line-through; }
+.toggle.attn[aria-pressed=false] { text-decoration: none; }
+.panel > .sub { padding: 5px 10px; border-bottom: 1px solid var(--line); display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.plist .att { font-size: 11px; white-space: nowrap; }
+.plist .att .s { color: var(--stale); font-weight: 600; }
+.plist .att .n { color: var(--nopin); }
+.modes { display: inline-flex; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
+.modes a { padding: 2px 10px; color: var(--muted); border-right: 1px solid var(--line); }
+.modes a:last-child { border-right: 0; }
+.modes a.on { background: var(--accent); color: #fff; }
+.legend { display: flex; gap: 12px; font-size: 11px; color: var(--muted); align-items: center; flex-wrap: wrap; }
+.legend svg { vertical-align: middle; }
+.graph path.e-stale, .graph line.e-stale { stroke: var(--stale); stroke-width: 2.5; }
+.graph path.e-nopin, .graph line.e-nopin { stroke: var(--nopin); stroke-width: 1.5; stroke-dasharray: 5 3; }
+.graph path.e-fresh, .graph line.e-fresh { stroke: #2f855a; stroke-width: 1.2; }
+.graph path.e-none, .graph line.e-none { stroke: #b8c0cc; stroke-width: 1.2; stroke-dasharray: 1 3; }
+.graph text.e-stale { fill: var(--stale); font-weight: 600; }
+.graph text.e-nopin { fill: var(--nopin); }
+.graph .node.attn rect { stroke: var(--stale); stroke-width: 2; }
+.graph .more rect { fill: var(--bg); stroke-dasharray: 4 3; }
+.graph .grouplabel { fill: var(--muted); font-size: 10px; text-transform: uppercase; letter-spacing: .05em; }
+/* model map */
+.map .cluster { fill: none; stroke: var(--line); }
+.map .clabel { font-weight: 700; font-size: 10px; fill: var(--muted); }
+.map .rowlabel { font-size: 8px; fill: var(--muted); }
+.map a.mnode rect { fill: var(--panel); stroke: #9aa6b5; stroke-width: .7; }
+.map a.mnode.dec rect { fill: #f3f0fb; }
+.map a.mnode.qual rect { fill: #eef7f7; }
+.map a.mnode.nopin rect { stroke: var(--nopin); stroke-width: 1.2; }
+.map a.mnode.retired text { fill: var(--muted); text-decoration: line-through; }
+.map a.mnode.sel rect { fill: var(--accent); stroke: var(--accent); }
+.map a.mnode.sel text { fill: #fff; }
+.map a.mnode.nb rect { stroke: var(--accent); stroke-width: 1.5; }
+.map a.mnode:hover rect, .map a.mnode:focus rect { stroke: var(--accent); stroke-width: 2; }
+.map a.mnode text { font-size: 8px; }
+.map line.faint { stroke: #9aa6b5; stroke-opacity: .12; stroke-width: .6; }
+/* top-level cards */
+.tl { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+.tl section h3 { margin-bottom: 4px; }
+.tlcard { display: block; border: 1px solid var(--line); border-radius: 5px; padding: 4px 7px; margin-bottom: 4px; color: var(--ink); background: var(--panel); }
+.tlcard:hover, .tlcard:focus { border-color: var(--accent); text-decoration: none; }
+.tlcard b { margin-right: 4px; }
+.tlcard .m { display: block; font-size: 11px; color: var(--muted); }
+/* drawer */
+.dbar { display: flex; align-items: center; gap: 10px; padding: 5px 12px; background: var(--panel); border-top: 1px solid var(--line); flex-wrap: wrap; }
+.dbar .attn-sum { font-weight: 500; }
+.rel tr.needs td { background: #fff8f3; }
+.rel .grp td { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .04em; padding-top: 8px; background: none; }

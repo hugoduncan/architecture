@@ -70,7 +70,7 @@ PROPS = [
  ('VIEW-R15','Use the Systura CLI as the Graph Provider','req'),
 ]
 FIND = {'VIEW-D13':5,'VIEW-D14':1,'VIEW-D15':3,'VIEW-D16':3,'VIEW-D17':4,'VIEW-D18':3,'VIEW-D19':1,'VIEW-D20':3,'VIEW-D21':2,'VIEW-D8':3,'VIEW-D9':3}
-INOUT = {'VIEW-R1':(19,0),'VIEW-R2':(3,1),'VIEW-R9':(3,1),'VIEW-R11':(4,1),'VIEW-D18':(0,3)}
+INOUT = {'VIEW-R1':(18,0),'VIEW-R2':(3,1),'VIEW-R9':(3,1),'VIEW-R11':(4,1),'VIEW-D18':(0,3)}
 
 INC = [('VIEW-D18','Provide a model summary and a neighborhood diagram as the overview'),
        ('VIEW-D8','Use Direct Semantic Inputs Before a Context Framework'),
@@ -232,7 +232,7 @@ page('a-workbench.html', 'A — Workbench (three panes + findings drawer)',
     <div class="body">{defpre()}
       <details style="margin-top:10px"><summary><b>Retained history</b> <span class="count">1 revision</span></summary><button>Load</button></details></div></section>
   <section class="panel" aria-label="Relationships"><header><h2>Relationships</h2><span class="count">3 in · 1 out</span><span class="spacer"></span><span class="stale-ok">click a node to open</span></header>
-    <div class="body">{graph(420, 240)}
+    <div class="body">{graph(560, 240)}
       <div style="margin-top:8px">{reltable(compact=True)}</div>
       <h3 style="margin-top:10px">Outgoing freshness <span class="count">status read 14:02:12</span></h3>
       <table class="rel"><tr><td class="dir">→</td><td class="kind">refines</td><td class="ep"><a href="#">VIEW-R1</a></td><td><span class="badge b-none">not reviewable</span></td></tr></table>
@@ -319,7 +319,7 @@ page('d-table-split.html', 'D — Table with split detail',
   <div class="resize" aria-hidden="true">⋯ drag to resize ⋯</div>
   <section class="panel lower" aria-label="Selected proposition"><header style="display:block">{dhead()}</header>
     <div class="cols"><div class="body">{defpre()}</div>
-      <div class="body" style="border-left:1px solid var(--line)">{graph(460, 200)}<div style="margin-top:6px">{reltable()}</div></div></div></section>
+      <div class="body" style="border-left:1px solid var(--line)">{graph(560, 200)}<div style="margin-top:6px">{reltable()}</div></div></div></section>
 </div>''',
  css='''.split { flex: 1; min-height: 0; display: grid; grid-template-rows: minmax(0,1fr) 12px minmax(0,1.3fr); padding: 8px; }
 .resize { text-align: center; font-size: 9px; color: var(--muted); line-height: 12px; cursor: row-resize; }
@@ -332,16 +332,19 @@ page('d-table-split.html', 'D — Table with split detail',
 # ---------- index ----------
 CUR = '''<li><b>Current</b> (measured 1440×1000, VIEW-R2 selected): content capped at 1120&nbsp;px width; 142 list rows ≈ 214&nbsp;px each (30&nbsp;400&nbsp;px list);
 relationship rows ≈ 200&nbsp;px each, ID only; neighborhood SVG below the lists and not clickable; findings start at y&nbsp;≈&nbsp;31&nbsp;400&nbsp;px; page height 251&nbsp;256&nbsp;px.</li>'''
-(OUT/'index.html').write_text(f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Task 016 layout mockups</title>
+def write_index(round2=''):
+  (OUT/'index.html').write_text(f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Task 016 layout mockups</title>
 <link rel="stylesheet" href="mockup.css"><style>body{{overflow:auto;height:auto;display:block;padding:16px 24px;max-width:1100px}} td,th{{vertical-align:top;padding:4px 8px;border-top:1px solid var(--line);text-align:left}} table{{border-collapse:collapse}}</style></head><body>
 <h1 style="font-size:18px">Task 016 — Systura viewer layout mockups</h1>
+{round2}
+<h2 style="margin-top:16px">Round 1 — four layout options</h2>
 <p>Static HTML. Same data in each (VIEW-R2 selected, entity filter <i>systura-viewer</i>). No behaviour, no product code. Open at ≥1280&nbsp;px width.</p>
 <ul>{CUR}</ul>
 <table>
 <tr><th>Option</th><th>Shape</th><th>Strong for</th><th>Costs / risks</th></tr>
 <tr><td><a href="a-workbench.html">A — Workbench</a></td><td>Global bars; list | definition | links+graph; findings bottom drawer</td><td>Everything visible at once; small change from current two columns; links next to text</td><td>Three panes need ≥1280&nbsp;px; drawer competes for height</td></tr>
 <tr><td><a href="b-graph-first.html">B — Graph-first</a></td><td>Global bars; list | big graph + detail tabs | findings panel</td><td>Navigation by graph; overview intent (VIEW-R2) strongest</td><td>Definition hidden behind a tab; graph quality matters more; VIEW-D18 must change most</td></tr>
-<tr><td><a href="c-document-margins.html">C — Document + margins</a></td><td>Explore/Findings top-level views; list drawer | incoming | definition | outgoing</td><td>Reading and following links; direction is spatial (in left, out right); titles natural</td><td>Many links (VIEW-R1 has 19 incoming) make a long margin; findings not visible while exploring</td></tr>
+<tr><td><a href="c-document-margins.html">C — Document + margins</a></td><td>Explore/Findings top-level views; list drawer | incoming | definition | outgoing</td><td>Reading and following links; direction is spatial (in left, out right); titles natural</td><td>Many links (VIEW-R1 has 18 incoming) make a long margin; findings not visible while exploring</td></tr>
 <tr><td><a href="d-table-split.html">D — Table + split</a></td><td>Sortable table with counts on top; detail split below</td><td>Scanning and comparing many propositions; finding counts per row</td><td>Less room for definition text; table columns need care at narrow widths</td></tr>
 </table>
 <h2 style="margin-top:16px">Common to all options</h2>
@@ -356,3 +359,352 @@ relationship rows ≈ 200&nbsp;px each, ID only; neighborhood SVG below the list
 </body></html>
 ''')
 print('ok')
+
+
+# =====================================================================
+# Round 2: graph-first refinement (B2). Uses data/model-snapshot.json.
+# =====================================================================
+import json, collections
+SNAP = json.loads((OUT/'data'/'model-snapshot.json').read_text())
+NODES = {n['id']: n for n in SNAP['nodes']}
+FRESH = {(f['source'], f['kind'], f['target']): f for f in SNAP['freshness']}
+# Illustrative only: the current model has no stale links.
+ILLUSTRATIVE_STALE = {('VIEW-D9', 'addresses', 'VIEW-R2')}
+
+def edge_status(e):
+    key = (e['source'], e['kind'], e['target'])
+    if key in ILLUSTRATIVE_STALE: return 'stale'
+    if not e['reviewable']: return 'none'
+    f = FRESH.get(key)
+    if not f: return 'none'
+    return {'fresh': 'fresh', 'unassessed': 'nopin'}.get(f['status'], 'stale')
+
+STATUS_LABEL = {'stale': ('b-stale', '⚠ stale — review'), 'nopin': ('b-warn', 'no reviewed pin'),
+                'fresh': ('b-ok', 'fresh'), 'none': ('b-none', 'not reviewable')}
+STATUS_RANK = {'stale': 0, 'nopin': 1, 'fresh': 2, 'none': 3}
+
+def attention(pid):
+    out = [e for e in SNAP['edges'] if e['source'] == pid]
+    c = collections.Counter(edge_status(e) for e in out)
+    return c['stale'], c['nopin']
+
+TYPE_NAME = {'requirements': 'requirement', 'decisions': 'decision', 'qualities': 'quality'}
+
+def banner2(name, note):
+    pages = [('index.html','index'),('b2-neighborhood.html','B2 neighborhood'),('b2-findings-open.html','B2 findings open'),
+             ('b2-large-neighborhood.html','B2 large neighborhood'),('b2-top-level.html','B2 top level'),('b2-model-map.html','B2 model map')]
+    links = ' · '.join(f'<a href="{f}">{l}</a>' for f,l in pages)
+    return f'<div class="mock-banner"><span>Task 016 mockup, round 2 — <b>{name}</b></span><span>{note}</span><span class="spacer"></span><span>{links}</span></div>'
+
+def list2(entity, selected, types=('requirements','decisions'), attn_only=False):
+    items = sorted((n for n in SNAP['nodes'] if n['entity'] == entity),
+                   key=lambda n: (n['type'], int(''.join(ch for ch in n['id'].split('-')[-1] if ch.isdigit()) or 0)))
+    counts = collections.Counter(n['type'] for n in items)
+    toggles = ''.join(f'<button class="toggle" aria-pressed="{"true" if t in types else "false"}">{TYPE_NAME[t].capitalize()}s {counts.get(t,0)}</button>'
+                      for t in ('requirements','decisions','qualities'))
+    toggles += f'<button class="toggle attn" aria-pressed="{"true" if attn_only else "false"}">⚠ Needs attention</button>'
+    rows, cur, shown = [], None, 0
+    for n in items:
+        if n['type'] not in types: continue
+        s, p = attention(n['id'])
+        if attn_only and not (s or p): continue
+        if n['type'] != cur:
+            rows.append(f'<li class="group">{TYPE_NAME[n["type"]]}s</li>'); cur = n['type']
+        sel = ' class="sel" aria-current="true"' if n['id'] == selected else ''
+        att = (f'<span class="s">⚠{s} stale</span> ' if s else '') + (f'<span class="n">{p} no pin</span>' if p else '')
+        rows.append(f'<li{sel} tabindex="0"><span class="id">{n["id"]}</span><span class="t" title="{E(n["title"])}">{E(n["title"])}</span><span class="att">{att}</span></li>')
+        shown += 1
+    hidden = [f'{counts[t]} {t}' for t in counts if t not in types]
+    return f'''<section class="panel" aria-label="Propositions"><header><h2>Propositions</h2><span class="count">{shown} shown{" · hidden: " + ", ".join(hidden) if hidden else ""}</span></header>
+<div class="sub" role="group" aria-label="Show proposition types">{toggles}</div>
+<div class="body"><ul class="plist">{"".join(rows)}</ul></div></section>'''
+
+def modes(on):
+    labels = [('neighborhood','Neighborhood','b2-neighborhood.html'),('top','Top level','b2-top-level.html'),('map','Model map','b2-model-map.html')]
+    return '<span class="modes" role="group" aria-label="Graph view">' + ''.join(
+        f'<a href="{h}" class="{"on" if k==on else ""}" aria-current="{"true" if k==on else "false"}">{l}</a>' for k,l,h in labels) + '</span>'
+
+def legend():
+    def sw(cls): return f'<svg class="graph" width="26" height="8" style="display:inline;width:26px"><line class="{cls}" x1="0" y1="4" x2="26" y2="4"/></svg>'
+    return f'''<span class="legend">{sw("e-stale")} ⚠ stale — review {sw("e-nopin")} no reviewed pin {sw("e-fresh")} fresh {sw("e-none")} not reviewable</span>'''
+
+def wrap2(title, n):
+    l1, l2 = '', ''
+    for wd in title.split():
+        if len(l1) + len(wd) < n and not l2: l1 = (l1 + ' ' + wd).strip()
+        else: l2 = (l2 + ' ' + wd).strip()
+    return [l1, l2 if len(l2) <= n else l2[:n-1] + '…']
+
+def nb_graph(center, w=760, max_side=8, compact_over=8):
+    """Neighborhood: incoming left, outgoing right. Attention-first ordering.
+    Above compact_over nodes, a side wraps into two compact columns (ID only)."""
+    inc = sorted((e for e in SNAP['edges'] if e['target'] == center), key=lambda e: (STATUS_RANK[edge_status(e)], e['kind'], e['source']))
+    out = sorted((e for e in SNAP['edges'] if e['source'] == center), key=lambda e: (STATUS_RANK[edge_status(e)], e['kind'], e['target']))
+    c = NODES[center]
+    def layout(edges, side):
+        compact = len(edges) > compact_over
+        nw, nh, gap = (78, 22, 6) if compact else (170, 40, 10)
+        cols = 2 if compact else 1
+        rows = -(-len(edges) // cols) if edges else 0
+        return compact, nw, nh, gap, cols, rows
+    L, R = layout(inc, 'in'), layout(out, 'out')
+    # group labels per kind add a little height
+    h = max(160, max(L[5]*(L[2]+L[3]), R[5]*(R[2]+R[3])) + 40)
+    cw, ch = 190, 66
+    cx, cy = w/2 - cw/2, h/2 - ch/2
+    parts = ['<defs>' + ''.join(f'<marker id="ar-{s}" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" style="fill:{col};stroke:none"/></marker>'
+             for s, col in [('stale','#c2410c'),('nopin','#a16207'),('fresh','#2f855a'),('none','#b8c0cc')]) + '</defs>']
+    def node(x, y, nw, nh, pid, compact):
+        n = NODES.get(pid, {'title': '(not in graph read)', 'type': ''})
+        title = n['title']
+        lines = []
+        if not compact:
+            l1, l2 = '', ''
+            for wd in title.split():
+                if len(l1) + len(wd) < 27 and not l2: l1 = (l1 + ' ' + wd).strip()
+                else: l2 = (l2 + ' ' + wd).strip()
+            if len(l2) > 27: l2 = l2[:26] + '…'
+            lines = [l1, l2]
+        t = f'<text class="nid" x="{x+nw/2}" y="{y+(14 if not compact else 15)}" text-anchor="middle">{pid}</text>'
+        for i, l in enumerate(lines): t += f'<text x="{x+nw/2}" y="{y+26+i*11}" text-anchor="middle" style="font-size:10px">{E(l)}</text>'
+        return f'<a class="node" href="#" aria-label="Open {pid}: {E(title)}"><rect x="{x}" y="{y}" width="{nw}" height="{nh}"/>{t}<title>{pid}: {E(title)}</title></a>'
+    def side(edges, spec, left):
+        compact, nw, nh, gap, cols, rows = spec
+        total_h = rows * (nh + gap) - gap
+        y0 = h/2 - total_h/2
+        for i, e in enumerate(edges):
+            col, row = (i % cols, i // cols) if compact else (0, i)
+            x = (10 + col*(nw+8)) if left else (w - 10 - (cols-col)*(nw+8) + 8)
+            y = y0 + row*(nh+gap)
+            st = edge_status(e)
+            ny = y + nh/2
+            if left:
+                x1, x2 = x + nw, cx
+                d = f'M{x1},{ny} C{(x1+x2)/2},{ny} {(x1+x2)/2},{h/2} {x2},{h/2}'
+            else:
+                x1, x2 = cx + cw, x
+                d = f'M{x1},{h/2} C{(x1+x2)/2},{h/2} {(x1+x2)/2},{ny} {x2},{ny}'
+            parts.append(f'<path class="e-{st}" d="{d}" marker-end="url(#ar-{st})"/>')
+            if not compact:
+                lx = x + nw + 6 if left else x - 6
+                mark = '⚠ ' if st == 'stale' else ''
+                parts.append(f'<text class="edge e-{st}" x="{lx}" y="{ny-5}" text-anchor="{"start" if left else "end"}">{mark}{e["kind"]}</text>')
+            parts.append(node(x, y, nw, nh, e['source'] if left else e['target'], compact))
+        if compact:
+            kinds = collections.Counter(e['kind'] for e in edges)
+            label = ', '.join(f'{k} {v}' for k, v in kinds.items())
+            parts.append(f'<text class="grouplabel" x="{10 if left else w-10}" y="{y0-8}" text-anchor="{"start" if left else "end"}">{"← incoming" if left else "outgoing →"}: {label}</text>')
+    side(inc, L, True); side(out, R, False)
+    stale_n = sum(1 for e in inc + out if edge_status(e) == 'stale')
+    cls = 'node center' + (' attn' if stale_n else '')
+    parts.append(f'<g class="{cls}" aria-current="true"><rect x="{cx}" y="{cy}" width="{cw}" height="{ch}"/>'
+                 f'<text class="nid" x="{cx+cw/2}" y="{cy+16}" text-anchor="middle">{center}</text>'
+                 + ''.join(f'<text x="{cx+cw/2}" y="{cy+31+i*12}" text-anchor="middle" style="font-size:10px">{E(l)}</text>' for i, l in enumerate(wrap2(c["title"], 31))) +
+                 f'<text class="edge" x="{cx+cw/2}" y="{cy+59}" text-anchor="middle">{len(inc)} in · {len(out)} out</text></g>')
+    return f'<div class="graph"><svg viewBox="0 0 {w} {h}" role="group" aria-label="Neighborhood of {center}: {len(inc)} incoming, {len(out)} outgoing">{"".join(parts)}</svg></div>', inc, out
+
+def links2(center, inc, out):
+    rows = []
+    def row(e, d):
+        st = edge_status(e)
+        pid = e['source'] if d == '←' else e['target']
+        n = NODES.get(pid)
+        cls, lab = STATUS_LABEL[st]
+        btn = '<button>Inspect evidence</button>' if st in ('stale', 'nopin') else ''
+        return (f'<tr class="{"needs" if st in ("stale","nopin") else ""}"><td class="dir">{d}</td><td class="kind">{e["kind"]}</td>'
+                f'<td class="ep"><a href="#">{pid}</a><div class="ept" style="font-weight:400">{E(n["title"]) if n else "<i>title unavailable</i>"}</div></td>'
+                f'<td><span class="badge {cls}">{lab}</span></td><td class="act">{btn}</td></tr>')
+    allr = [(e, '←') for e in inc] + [(e, '→') for e in out]
+    needs = [r for r in allr if edge_status(r[0]) in ('stale', 'nopin')]
+    other = [r for r in allr if edge_status(r[0]) not in ('stale', 'nopin')]
+    if needs:
+        rows.append(f'<tr class="grp"><td colspan="5">Needs attention · {len(needs)}</td></tr>')
+        rows += [row(*r) for r in sorted(needs, key=lambda r: STATUS_RANK[edge_status(r[0])])]
+    rows.append(f'<tr class="grp"><td colspan="5">Other links · {len(other)}</td></tr>')
+    rows += [row(*r) for r in other]
+    return f'<table class="rel">{"".join(rows)}</table>'
+
+def dhead2(pid, illustrative_rev=None):
+    n = NODES[pid]
+    rev = illustrative_rev or n['revision']
+    return (f'<div class="dhead"><span class="id">{pid}</span><span class="title">{E(n["title"])}</span>'
+            f'<span class="badge b-type">{TYPE_NAME[n["type"]]}</span><span class="badge b-ok">{n["lifecycle"]}</span><span class="badge b-none">not pending</span></div>'
+            f'<div class="meta"><span>entity <b>{n["entity"]}</b></span><span>revision <b>{rev}</b></span>'
+            f'<span class="stale-ok">node read working 14:02:12 · <a href="#">provenance</a></span></div>')
+
+STRUCT_N = 95
+def attention_summary():
+    st = sum(1 for e in SNAP['edges'] if edge_status(e) == 'stale')
+    np_ = sum(1 for e in SNAP['edges'] if edge_status(e) == 'nopin')
+    return st, np_
+
+def drawer(open_=False):
+    st, np_ = attention_summary()
+    bar = (f'<div class="dbar" role="region" aria-label="Findings drawer"><span class="attn-sum">Links needing attention <span class="count">(freshness read 14:02:11)</span>:</span>'
+           f'<span class="badge b-stale">⚠ {st} stale — review</span><span class="badge b-warn">{np_} no reviewed pin</span>'
+           f'<span class="count">· structural stream (validate): {STRUCT_N} findings, incomplete-pin {STRUCT_N}</span>'
+           f'<span class="spacer"></span><a href="{"b2-neighborhood.html" if open_ else "b2-findings-open.html"}"><button>{"▾ Close findings" if open_ else "▴ Open findings"}</button></a></div>')
+    if not open_: return bar
+    needs = sorted((e for e in SNAP['edges'] if edge_status(e) in ('stale','nopin')), key=lambda e: (STATUS_RANK[edge_status(e)], e['source']))
+    def frow(e):
+        st = edge_status(e); cls, lab = STATUS_LABEL[st]
+        f = FRESH.get((e['source'], e['kind'], e['target']), {})
+        reason = 'pin 1, target revision 2 (illustrative)' if st == 'stale' else f.get('reason', '')
+        return (f'<tr><td><span class="badge {cls}">{lab}</span></td><td><a href="#">{e["source"]}</a> <span class="count">{E(NODES[e["source"]]["title"][:38])}</span></td>'
+                f'<td>{e["kind"]}</td><td><a href="#">{e["target"]}</a> <span class="count">{E(NODES[e["target"]]["title"][:38])}</span></td><td class="wrap">{reason}</td>'
+                f'<td><button>Inspect evidence</button></td></tr>')
+    table = ('<p class="count" style="margin:0 0 4px">From the freshness stream only (status --all, working, read 14:02:11). Structural findings stay in their own tab (VIEW-D17).</p><table class="ftable"><tr><th>Attention</th><th>Source</th><th>Kind</th><th>Target</th><th>Freshness reason</th><th></th></tr>'
+             + ''.join(frow(e) for e in needs[:14]) + '</table>')
+    return f'''{bar}<section class="panel" style="height:300px;margin:0 8px 8px" aria-label="Findings">
+<div class="tabs"><a class="on" href="#">Needs attention <span class="count">{st + np_}</span></a><a href="#">Structural <span class="count">{STRUCT_N}</span></a><a href="#">Freshness <span class="count">{len(SNAP["freshness"])}</span></a>
+<span class="spacer" style="flex:1"></span><span style="align-self:center" class="count">Group by: <select><option>status</option><option>source entity</option><option>proposition</option></select></span></div>
+<div class="body">{table}</div></section>'''
+
+B2CSS = '''.b2 { flex: 1; min-height: 0; display: grid; grid-template-columns: 330px minmax(0,1fr) 400px; gap: 8px; padding: 8px; }
+.b2 .center { display: flex; flex-direction: column; gap: 8px; min-height: 0; }
+.b2 .center > .gpanel { flex: 0 0 auto; max-height: 52%; }
+.b2 .center > .gpanel.tall { max-height: 70%; }
+.b2 .center > .dpanel { flex: 1; }
+.b2 .gpanel header .spacer { flex: 1; }'''
+
+def b2_page(fname, title, note, selected, graph_html, graph_label, links_html, center_tall=False,
+            drawer_open=False, types=('requirements','decisions'), attn_only=False, def_text=None, rev=None):
+    defn = def_text if def_text is not None else f'<pre>{E(DEF)}</pre>'
+    body = f'''{topbar()}
+{filterbar()}
+<div class="b2">
+  {list2(NODES[selected]['entity'], selected, types, attn_only)}
+  <div class="center">
+    <section class="panel gpanel{" tall" if center_tall else ""}" aria-label="Graph"><header>{modes(graph_label)}<span class="spacer"></span>{legend()}</header>
+      <div class="body">{graph_html}</div></section>
+    <section class="panel dpanel" aria-label="Definition"><header style="display:block">{dhead2(selected, rev)}</header>
+      <div class="body">{defn}</div></section>
+  </div>
+  <section class="panel" aria-label="Links"><header><h2>Links</h2><span class="spacer" style="flex:1"></span><span class="stale-ok">titles and status from graph + status reads</span></header>
+    <div class="body">{links_html}
+      <details style="margin-top:10px"><summary><b>Retained history</b></summary><button>Load</button></details></div></section>
+</div>
+{drawer(drawer_open)}'''
+    (OUT/fname).write_text(f'''<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>{title} — task 016 mockup</title>
+<link rel="stylesheet" href="mockup.css"><style>{B2CSS}</style></head>
+<body>
+{banner2(title, note)}
+{body}
+</body></html>
+''')
+
+STALE_NOTE = '* The stale link VIEW-D9 → VIEW-R2 and VIEW-R2 revision 2 are illustrative; the current model has no stale links.'
+
+g, inc, out = nb_graph('VIEW-R2')
+b2_page('b2-neighborhood.html', 'B2 — Graph-first with definition', STALE_NOTE, 'VIEW-R2', g, 'neighborhood', links2('VIEW-R2', inc, out), rev='2*')
+b2_page('b2-findings-open.html', 'B2 — Findings drawer open', 'Drawer opens on links that need attention, from the freshness stream. Structural findings keep their own tab and observation (VIEW-D17). ' + STALE_NOTE,
+        'VIEW-R2', g, 'neighborhood', links2('VIEW-R2', inc, out), rev='2*', drawer_open=True)
+
+# Large neighborhood: VIEW-R1 (18 incoming).
+r1_def = None
+g, inc, out = nb_graph('VIEW-R1')
+b2_page('b2-large-neighborhood.html', 'B2 — Large neighborhood (VIEW-R1, 18 incoming)',
+        'More than 8 links on one side: compact two-column nodes (ID only; title on focus/hover), attention-first order, kind summary label.',
+        'VIEW-R1', g, 'neighborhood', links2('VIEW-R1', inc, out), def_text='<pre>' + E('# VIEW-R1 Explore and Review Systura Models\n\nRevision: 3\n\n(definition text …)') + '</pre>')
+
+# Top level: refinement roots per entity.
+refined_by = collections.defaultdict(list)
+for e in SNAP['edges']:
+    if e['kind'] == 'refines': refined_by[e['target']].append(e['source'])
+def descendants(pid, seen=None):
+    seen = seen if seen is not None else set()
+    for c in refined_by[pid]:
+        if c not in seen: seen.add(c); descendants(c, seen)
+    return seen
+roots = [n for n in SNAP['nodes'] if n['type'] == 'requirements' and n['lifecycle'] == 'active'
+         and not any(e['source'] == n['id'] and e['kind'] == 'refines' for e in SNAP['edges'])]
+by_entity = collections.defaultdict(list)
+for n in roots:
+    d = descendants(n['id']); scope = d | {n['id']}
+    addr = [e for e in SNAP['edges'] if e['target'] in scope and e['kind'] in ('addresses', 'depends-on')]
+    np_ = sum(1 for e in addr if edge_status(e) == 'nopin')
+    by_entity[n['entity']].append((len(d), n, len({e['source'] for e in addr}), np_))
+cards = ''
+for ent in sorted(by_entity, key=lambda k: -len(by_entity[k])):
+    items = sorted(by_entity[ent], key=lambda t: (-t[0], t[1]['id']))
+    cards += f'<section><h3>{ent} · {len(items)} top-level</h3>' + ''.join(
+        f'<a class="tlcard{" " if True else ""}" href="#" {"aria-current=true style=border-color:var(--accent)" if n["id"]=="VIEW-R1" else ""}><b>{n["id"]}</b>{E(n["title"])}'
+        f'<span class="m">{dn} refining · {nd} decisions/links in scope{" · <span style=color:var(--nopin)>" + str(np_) + " no pin</span>" if np_ else ""}</span></a>'
+        for dn, n, nd, np_ in items) + '</section>'
+tl_html = f'<p class="count" style="margin:0 0 6px">Top level = active requirements that refine nothing. Sorted by number of refining requirements. Select a card to open its neighborhood.</p><div class="tl">{cards}</div>'
+b2_page('b2-top-level.html', 'B2 — Top-level propositions', 'Graph area toggled to top level: refinement roots per entity, with scope size and attention counts.',
+        'VIEW-R1', tl_html, 'top', links2('VIEW-R1', *nb_graph('VIEW-R1')[1:]), center_tall=True,
+        def_text='<pre>' + E('# VIEW-R1 Explore and Review Systura Models\n\nRevision: 3\n\n(definition text …)') + '</pre>')
+
+# Model map: deterministic cluster layout, no layout engine.
+def model_map(selected, W=760):
+    ents = sorted({n['entity'] for n in SNAP['nodes']}, key=lambda k: -sum(1 for n in SNAP['nodes'] if n['entity'] == k))
+    depth = {}
+    parent = {e['source']: e['target'] for e in SNAP['edges'] if e['kind'] == 'refines'}
+    def dep(pid, k=0):
+        return k if pid not in parent or k > 10 else dep(parent[pid], k + 1)
+    pos, parts, boxes = {}, [], []
+    cols, cw, pw, ph, gx, gy = 2, (W - 30) / 2, 44, 13, 3, 4
+    per_row = int((cw - 60) // (pw + gx))
+    col_y = [10, 10]
+    for i, ent in enumerate(ents):
+        ci = col_y.index(min(col_y)); x0 = 10 + ci * (cw + 10); y = col_y[ci] + 16
+        ns = [n for n in SNAP['nodes'] if n['entity'] == ent]
+        groups = collections.OrderedDict()
+        for n in sorted(ns, key=lambda n: n['id']):
+            key = f'R depth {dep(n["id"])}' if n['type'] == 'requirements' else ('D' if n['type'] == 'decisions' else 'Q')
+            groups.setdefault(key, []).append(n)
+        order = sorted(groups, key=lambda k: (k[0] != 'R', k))
+        y0 = y
+        for key in order:
+            label = {'D': 'decisions', 'Q': 'qualities'}.get(key, key.replace('R depth ', 'req L'))
+            parts.append(f'<text class="rowlabel" x="{x0+4}" y="{y+9}">{label}</text>')
+            for j, n in enumerate(groups[key]):
+                px = x0 + 52 + (j % per_row) * (pw + gx); py = y + (j // per_row) * (ph + gy)
+                pos[n['id']] = (px, py, n)
+            y += (-(-len(groups[key]) // per_row)) * (ph + gy) + 3
+        boxes.append(f'<rect class="cluster" x="{x0}" y="{y0-16}" width="{cw}" height="{y-y0+20}" rx="6"/><text class="clabel" x="{x0+6}" y="{y0-4}">{ent} · {len(ns)}</text>')
+        col_y[ci] = y + 14
+    H = max(col_y) + 4
+    nbrs = {e['target'] for e in SNAP['edges'] if e['source'] == selected} | {e['source'] for e in SNAP['edges'] if e['target'] == selected}
+    lines = []
+    for e in SNAP['edges']:
+        if e['source'] in pos and e['target'] in pos:
+            a, b = pos[e['source']], pos[e['target']]
+            hl = selected in (e['source'], e['target'])
+            cls = f'e-{edge_status(e)}' if hl else 'faint'
+            lines.append(f'<line class="{cls}" x1="{a[0]+pw/2}" y1="{a[1]+ph/2}" x2="{b[0]+pw/2}" y2="{b[1]+ph/2}"/>')
+    hl_lines = [l for l in lines if 'faint' not in l]; faint = [l for l in lines if 'faint' in l]
+    nodes = []
+    for pid, (px, py, n) in pos.items():
+        cls = ['mnode', {'decisions': 'dec', 'qualities': 'qual'}.get(n['type'], 'req')]
+        if attention(pid)[1]: cls.append('nopin')
+        if n['lifecycle'] == 'retired': cls.append('retired')
+        if pid == selected: cls.append('sel')
+        elif pid in nbrs: cls.append('nb')
+        nodes.append(f'<a class="{" ".join(cls)}" href="#" aria-label="Open {pid}: {E(n["title"])}"><rect x="{px}" y="{py}" width="{pw}" height="{ph}" rx="3"/>'
+                     f'<text x="{px+pw/2}" y="{py+9.5}" text-anchor="middle">{pid}</text><title>{pid}: {E(n["title"])}</title></a>')
+    return (f'<div class="graph map"><svg viewBox="0 0 {W} {H}" role="group" aria-label="Model map: {len(pos)} propositions in {len(ents)} entities">'
+            + ''.join(boxes) + ''.join(faint) + ''.join(nodes) + ''.join(hl_lines) + '</svg></div>')
+mm = model_map('VIEW-R2')
+mm = ('<p class="count" style="margin:0 0 4px">Clusters = entities. Rows = requirement refinement level, then decisions, then qualities. '
+      'Faint lines = all links; coloured lines = links of the selected proposition; amber border = has links without a reviewed pin. '
+      'Positions are deterministic (no layout engine).</p>' + mm)
+g, inc, out = nb_graph('VIEW-R2')
+b2_page('b2-model-map.html', 'B2 — Whole-model map', 'Graph area toggled to the model map; built from the existing graph read (142 nodes, 364 edges). ' + STALE_NOTE,
+        'VIEW-R2', mm, 'map', links2('VIEW-R2', inc, out), center_tall=True, rev='2*')
+write_index('''<h2>Round 2 — B2: graph-first with definition (current direction)</h2>
+<p>Feedback on round 1: graph-first preferred, but it needs a definition area; findings in a drawer, with clear marking of links that need attention;
+interest in a whole-model map or a top-level view; ask for large-neighborhood options; type toggles in the list.</p>
+<table>
+<tr><th>Page</th><th>Shows</th></tr>
+<tr><td><a href="b2-neighborhood.html">Neighborhood</a></td><td>List with type toggles | graph above definition | links (needs-attention first). Findings drawer closed: attention summary bar.</td></tr>
+<tr><td><a href="b2-findings-open.html">Findings open</a></td><td>Drawer open on “Needs attention”: freshness-stream links that are stale or have no reviewed pin. Structural findings keep their own tab (VIEW-D17).</td></tr>
+<tr><td><a href="b2-large-neighborhood.html">Large neighborhood</a></td><td>VIEW-R1 with 18 incoming links: compact two-column nodes, attention-first order, kind summary.</td></tr>
+<tr><td><a href="b2-top-level.html">Top level</a></td><td>Graph area toggled to refinement roots per entity, with scope size and attention counts.</td></tr>
+<tr><td><a href="b2-model-map.html">Model map</a></td><td>Graph area toggled to all 142 propositions, clustered by entity, deterministic positions, selected links highlighted.</td></tr>
+</table>
+<p>Link status marking uses line style and text, not colour only: <b>⚠ stale — review</b> (thick solid), <b>no reviewed pin</b> (dashed), fresh (thin solid), not reviewable (dotted).
+The one stale link shown is illustrative; the current model has none. Data: <code>data/model-snapshot.json</code>.</p>''')
+print('round 2 ok')
