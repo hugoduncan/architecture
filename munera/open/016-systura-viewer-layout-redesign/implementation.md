@@ -1985,3 +1985,14 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
 ## 2026-11-18 — code-shaper review 16
 
 - Added 2 steps to be addressed. The design-status step is still open.
+
+## 2026-11-18 — review follow-up 43: code-shaper review 16
+
+- Addressed 2 review steps. `topLevelScopes` builds each scope summary from
+  `outgoing.attention[source].items` (matched with `sameEdge`, one entry per
+  item) and no longer calls `attentionSummary`. `neighborhoodMembership` no
+  longer returns `complete`; `showLinks` passes `listed` directly.
+- 123 Node tests pass. Renderer and observation browser checks pass. Doc
+  counts unchanged.
+- Design-status step still blocked: it requires a `design.md` edit; this pass
+  has `design.md` as read-only context.

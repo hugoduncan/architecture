@@ -1205,7 +1205,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
 
 ## Code-shaper review 16 follow-up — 2026-11-18
 
-- [ ] Take the top-level scope attention from the shared outgoing value.
+- [x] Take the top-level scope attention from the shared outgoing value.
   `topLevelScopes` (`viewer/presentation.mjs`) calls
   `attentionSummary(links, freshnessRegion)` for each root, so it classifies
   each scope link again. `outgoingAttention` already classified every graph
@@ -1218,7 +1218,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
   card counts, items, and `attentionCounts` text. Update the
   `topLevelScopes` comment. Run the Node tests and the renderer check.
 
-- [ ] Remove two unused values in the graph-area code.
+- [x] Remove two unused values in the graph-area code.
   `neighborhoodMembership` (`viewer/presentation.mjs`) returns `complete` on
   each side, but `neighborhoodLayout` reads only `items`, `total`, `hidden`,
   and `unknown`. Earlier follow-ups removed unused layout fields (`columns`,

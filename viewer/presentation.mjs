@@ -423,7 +423,7 @@ function neighborhoodMembership(input, graphRegion, types) {
       return {edge, annotation, hidden: annotation.type !== null
         && !types.includes(annotation.type)};
     });
-    return {complete, items: complete.filter(row => !row.hidden),
+    return {items: complete.filter(row => !row.hidden),
       total: complete.length, hidden: complete.filter(row => row.hidden).length,
       unknown: complete.filter(row => row.annotation.type === null).length};
   };
@@ -546,10 +546,18 @@ export function neighborhoodLayout(input, graphRegion, freshnessRegion, types, v
 }
 
 // Structure is computed before list filtering, once for each graph and freshness
-// read. Freshness remains a separate annotation; a partial known attention count
-// must retain its unknown count.
+// read. Scope attention reuses the per-source items of the outgoing value, so the
+// list, the map, and the cards share one classification. Freshness remains a
+// separate annotation; a partial known attention count must retain its unknown count.
 export function topLevelScopes(outgoing) {
-  const {graph, freshness: freshnessRegion} = outgoing;
+  const {graph, attention} = outgoing;
+  // Per-source items are already deduplicated; a Set keeps each item once when the
+  // graph repeats a link.
+  const scopeAttention = links => {
+    const items = new Set(links.map(edge =>
+      attention[edge.source].items.find(item => sameEdge(item.edge, edge))));
+    return tally([...items]);
+  };
   const requirements = new Map(graph.nodes.filter(node => node.type === 'requirements')
     .map(node => [node.id, node]));
   // Sources of refines links have a parent, so they are not roots.
@@ -579,7 +587,7 @@ export function topLevelScopes(outgoing) {
         ['addresses', 'depends-on'].includes(edge.kind) && scope.has(edge.target));
       return {node, descendantCount: scope.size - 1,
         sourceCount: new Set(links.map(edge => edge.source)).size,
-        attention: attentionSummary(links, freshnessRegion)};
+        attention: scopeAttention(links)};
     })
     .sort((a, b) => a.node.entity.localeCompare(b.node.entity) ||
       b.descendantCount - a.descendantCount || a.node.id.localeCompare(b.node.id));

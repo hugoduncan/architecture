@@ -178,7 +178,7 @@ function showLinks() {
   const graphRegion = region('graph');
   const freshness = region('freshness');
   if (!changed(links, [node, graphRegion, freshness, listed])) return;
-  renderMembership(links, graphRegion.good?.result, listed ?? {items: []});
+  renderMembership(links, graphRegion.good?.result, listed);
   renderRelationshipTitles(links, graphRegion);
   renderRelationshipAttention(links, freshness);
 }
