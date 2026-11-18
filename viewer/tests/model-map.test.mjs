@@ -18,6 +18,12 @@ const pathEnds = path => {
   const [x1, y1, , , , , x2, y2] = path.match(/^M ([^M]*)/)[1].match(/-?[\d.]+/g).map(Number);
   return {start: {x: x1, y: y1}, end: {x: x2, y: y2}};
 };
+// A point lies on a node box: inside it and on one of its edges.
+const onBoundary = (point, box, {width, height}) => {
+  const inside = point.x >= box.x && point.x <= box.x + width && point.y >= box.y && point.y <= box.y + height;
+  const onEdge = [box.x, box.x + width].includes(point.x) || [box.y, box.y + height].includes(point.y);
+  return inside && onEdge;
+};
 const coords = layout => Object.fromEntries(positions(layout).map(item => [item.node.id, [item.x, item.y]]));
 
 test('map rows collapse cycles and follow the longest parent path, retaining every node', () => {
@@ -138,15 +144,10 @@ test('map node size and edge anchors come from the layout: nodes never overlap, 
   }
   assert.ok(layout.clusters.every(cluster => cluster.x + cluster.width <= layout.width));
   const at = Object.fromEntries(items.map(item => [item.node.id, item]));
-  const onBoundary = (point, box) => {
-    const inside = point.x >= box.x && point.x <= box.x + width && point.y >= box.y && point.y <= box.y + height;
-    const onEdge = [box.x, box.x + width].includes(point.x) || [box.y, box.y + height].includes(point.y);
-    return inside && onEdge;
-  };
   for (const {edge, path} of layout.edges) {
     const {start, end} = pathEnds(path);
-    assert.ok(onBoundary(start, at[edge.source]), `${edge.source} → ${edge.target} starts on the source boundary`);
-    assert.ok(onBoundary(end, at[edge.target]), `${edge.source} → ${edge.target} ends on the target boundary`);
+    assert.ok(onBoundary(start, at[edge.source], layout.node), `${edge.source} → ${edge.target} starts on the source boundary`);
+    assert.ok(onBoundary(end, at[edge.target], layout.node), `${edge.source} → ${edge.target} ends on the target boundary`);
   }
 });
 
@@ -159,22 +160,18 @@ test('one layout for each graph read serves every list and selection', () => {
   assert.equal(filtered.hidden, 2);
 });
 
-test('map link paths run from start to end and stay distinct for parallel kinds and self-loops', () => {
+test('map link paths stay distinct for parallel kinds and self-loops', () => {
   const link = (source, target, kind) => ({source, target, kind, reviewable: false, pin: null});
   const graph = {nodes: ['A', 'B'].map(id => node(id)), edges: [refines('B', 'A'),
     link('B', 'A', 'depends-on'), link('B', 'A', 'addresses'), link('A', 'A', 'depends-on'),
     refines('A', 'A')]};
-  const {edges} = map(graph);
-  assert.equal(edges.length, 5);
-  assert.equal(new Set(edges.map(item => item.path)).size, 5);
   const layout = map(graph);
-  const {width, height} = layout.node;
+  assert.equal(layout.edges.length, 5);
+  assert.equal(new Set(layout.edges.map(item => item.path)).size, 5);
   const at = Object.fromEntries(positions(layout).map(item => [item.node.id, item]));
   for (const {edge, path} of layout.edges) {
     const {start, end} = pathEnds(path);
-    for (const [point, id] of [[start, edge.source], [end, edge.target]]) {
-      assert.ok(point.x >= at[id].x && point.x <= at[id].x + width
-        && point.y >= at[id].y && point.y <= at[id].y + height, `${path} touches ${id}`);
-    }
+    assert.ok(onBoundary(start, at[edge.source], layout.node), `${path} starts on ${edge.source}`);
+    assert.ok(onBoundary(end, at[edge.target], layout.node), `${path} ends on ${edge.target}`);
   }
 });

@@ -1940,3 +1940,14 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
 ## 2026-11-18 — code-shaper review 13
 
 - Added 2 steps to be addressed. The design-status step is still open.
+
+## 2026-11-18 — review follow-up 40: code-shaper review 13
+
+- Addressed 2 review steps. `show()` keys the detail render with
+  `changed(byId('detail'), [node])`; `shownDetail` and `nodeChanged` are
+  removed. The map test "map link paths stay distinct for parallel kinds and
+  self-loops" calls `map(graph)` once and uses the shared `onBoundary` check.
+- 123 Node tests pass. Renderer, neighborhood, empty-model, and observation
+  browser checks pass. Doc counts unchanged.
+- Design-status step still blocked: it requires a `design.md` edit; this pass
+  has `design.md` as read-only context.

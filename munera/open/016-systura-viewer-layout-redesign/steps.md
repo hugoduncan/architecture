@@ -1133,7 +1133,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
 
 ## Code-shaper review 13 follow-up — 2026-11-18
 
-- [ ] Key the detail render with the one keyed-value rule. `show()` in
+- [x] Key the detail render with the one keyed-value rule. `show()` in
   `viewer/app.mjs` keeps a separate `shownDetail` variable and a single-use
   `nodeChanged` local for the `renderDetail` call. The other render
   boundaries use `changed`/`update` ("One rule for every keyed value").
@@ -1143,7 +1143,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
   the detail render. Run the Node tests, the neighborhood check, and the
   empty-model and observation browser tests.
 
-- [ ] Remove the duplicate anchor check in `viewer/tests/model-map.test.mjs`.
+- [x] Remove the duplicate anchor check in `viewer/tests/model-map.test.mjs`.
   "map link paths run from start to end and stay distinct…" calls
   `map(graph)` twice (`edges` and `layout`), and its loop again checks that
   each path end lies inside its node box. That is a weaker copy of the

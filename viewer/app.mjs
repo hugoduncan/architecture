@@ -16,7 +16,6 @@ const comparison = renderEvidenceComparison(byId('evidence-comparison'));
 const history = [];
 const filters = initialFilters();
 const categories = {structural: '', freshness: ''};
-let shownDetail = null;
 let shownHistory = null;
 let shownHistoricalText = null;
 const region = name => driver.state.regions[name] || emptyRegion();
@@ -284,9 +283,7 @@ function show() {
     });
   }
   const node = region('detail-node').good;
-  const nodeChanged = node !== shownDetail;
-  if (nodeChanged) {
-    shownDetail = node;
+  if (changed(byId('detail'), [node])) {
     if (node) {
       renderDetail(byId('detail'), byId('relationships'), currentDetail(), select,
         {includeObservation: false, inspect});
