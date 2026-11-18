@@ -582,8 +582,16 @@ function refinementLevels(graph) {
   return new Map([...componentOf].map(([id, component]) => [id, component.level]));
 }
 
+// Map geometry in fixed logical pixels, not viewport sizes. The renderer sizes
+// nodes and headings from these values, so edge anchors stay on the nodes.
+const mapNode = {width: 180, height: 80, anchorY: 20};
+const mapSlot = 200, mapRow = 100, mapColumns = 4, mapInset = 20, mapTop = 48;
+const mapClusterGap = 20;
+const mapClusterWidth = 2 * mapInset + (mapColumns - 1) * mapSlot + mapNode.width;
+const mapClusterStep = mapClusterWidth + mapClusterGap;
+
 // Coordinates use the full graph only. Filter the returned nodes at rendering
-// time, without packing gaps. Units are fixed logical pixels, not viewport sizes.
+// time, without packing gaps.
 function modelMapLayout(graph) {
   const levels = refinementLevels(graph);
   const entities = new Map();
@@ -603,19 +611,21 @@ function modelMapLayout(graph) {
         items.push(node);
         rows.set(row, items);
       }
-      let y = 48;
+      let y = mapTop;
       const positioned = [];
       for (const [, items] of [...rows].sort((a, b) => a[0] - b[0])) {
         items.sort((a, b) => a.id.localeCompare(b.id)).forEach((node, slot) => {
           positioned.push({node,
-            x: index * 840 + 20 + (slot % 4) * 200,
-            y: y + Math.floor(slot / 4) * 100});
+            x: index * mapClusterStep + mapInset + (slot % mapColumns) * mapSlot,
+            y: y + Math.floor(slot / mapColumns) * mapRow});
         });
-        y += Math.ceil(items.length / 4) * 100;
+        y += Math.ceil(items.length / mapColumns) * mapRow;
       }
-      return {entity, x: index * 840, y: 0, width: 820, height: y, nodes: positioned};
+      return {entity, x: index * mapClusterStep, y: 0, width: mapClusterWidth, height: y,
+        nodes: positioned};
     });
-  return {clusters, width: clusters.length ? clusters.length * 840 - 20 : 0,
+  return {clusters, node: {width: mapNode.width, height: mapNode.height},
+    width: clusters.length ? clusters.length * mapClusterStep - mapClusterGap : 0,
     height: Math.max(0, ...clusters.map(cluster => cluster.height))};
 }
 
@@ -633,6 +643,10 @@ export function modelMap(graph, listed, selectedId, freshnessRegion) {
     .map(item => [item.node.id, item]));
   const edges = graph.edges.filter(edge => endpoints.has(edge.source) && endpoints.has(edge.target))
     .map(edge => ({edge, from: endpoints.get(edge.source), to: endpoints.get(edge.target),
+      // Links leave the source's right side and enter the target's left side.
+      start: {x: endpoints.get(edge.source).x + mapNode.width,
+        y: endpoints.get(edge.source).y + mapNode.anchorY},
+      end: {x: endpoints.get(edge.target).x, y: endpoints.get(edge.target).y + mapNode.anchorY},
       selected: edge.source === selectedId || edge.target === selectedId,
       attention: edgeAttention(edge, freshnessRegion)}));
   return {...layout, clusters, edges, total: graph.nodes.length, visible,

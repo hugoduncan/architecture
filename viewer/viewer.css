@@ -96,20 +96,22 @@ h2, h3, p, li, summary { overflow-wrap: anywhere; }
 }
 .relationship-line > * { min-width: 0; overflow-wrap: anywhere; }
 
-/* Fixed slots scroll locally rather than shrinking endpoint labels. */
+/* Fixed slots scroll locally rather than shrinking endpoint labels. The renderer
+   places items in explicit grid cells; this one value sets every slot width. */
+.interactive-neighborhood { --neighborhood-slot: 12rem; }
 .interactive-neighborhood { overflow: auto; max-width: 100%; }
 .neighborhood-slots { display: flex; gap: 1rem; width: max-content; }
-.neighborhood-side { display: grid; gap: .5rem; }
+.neighborhood-side { display: grid; grid-auto-columns: var(--neighborhood-slot); gap: .5rem; }
 .graph-status-legend { display: flex; flex-wrap: wrap; gap: .5rem 1rem; list-style: none; padding: 0; }
 .graph-status-legend li { flex: 1 1 12rem; border-top: 2px solid; }
-.neighborhood-side article { width: 12rem; overflow-wrap: anywhere; border-top: 2px solid; }
+.neighborhood-side article { width: var(--neighborhood-slot); overflow-wrap: anywhere; border-top: 2px solid; }
 .graph-status-legend [data-attention="attention"],
 .neighborhood-side article[data-attention="attention"] { border-top-style: dashed; }
 .graph-status-legend [data-attention="unknown"],
 .neighborhood-side article[data-attention="unknown"] { border-top-style: dotted; }
 .neighborhood-side a { display: block; box-sizing: border-box; padding: .4rem; }
 .neighborhood-side button, .neighborhood-side a { width: 100%; min-height: 2.5rem; overflow-wrap: anywhere; }
-.neighborhood-center { width: 12rem; align-self: center; overflow-wrap: anywhere; }
+.neighborhood-center { width: var(--neighborhood-slot); align-self: center; overflow-wrap: anywhere; }
 .neighborhood-focus-title { display: none; }
 .neighborhood-side article:focus-within .neighborhood-focus-title,
 .neighborhood-side article:hover .neighborhood-focus-title { display: block; }
@@ -117,9 +119,10 @@ h2, h3, p, li, summary { overflow-wrap: anywhere; }
 /* Map coordinates use logical pixels; filtering leaves empty slots in place. */
 .model-map { max-width: 100%; overflow: auto; }
 .model-map-canvas { position: relative; }
-.model-map-canvas h3 { position: absolute; margin: 0; width: 820px; }
+/* The layout supplies heading and node sizes with the coordinates. */
+.model-map-canvas h3 { position: absolute; margin: 0; }
 .model-map-node {
-  position: absolute; box-sizing: border-box; width: 180px; height: 80px; overflow: auto;
+  position: absolute; box-sizing: border-box; overflow: auto;
   padding: .4rem; border: 1px solid; background: Canvas; color: CanvasText;
   overflow-wrap: anywhere;
 }

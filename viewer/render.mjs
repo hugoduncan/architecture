@@ -363,7 +363,6 @@ export function renderNeighborhoodLayout(container, input, select, expand) {
       `${direction}: ${side.total} relationships; ${side.hidden} hidden by type; ${side.unknown} retained with unknown type.`));
     const slots = element(document, 'div');
     slots.className = 'neighborhood-side';
-    slots.style.gridTemplateColumns = `repeat(${side.columns}, 12rem)`;
     for (const item of side.nodes) {
       const row = element(document, 'article');
       row.style.gridColumn = String(item.column + 1);
@@ -804,11 +803,11 @@ export function renderModelMap(container, input, select) {
   facts.append(element(document, 'summary', 'Visible map links and separate freshness annotations'));
   const parallelCounts = new Map();
   input.edges.forEach(item => {
-    const {edge, from, to, attention} = item;
-    // Route from the right side to the target's left side. Self-loops remain
-    // visible; offset curves keep parallel kinds from sharing the same path.
-    const x1 = from.x + 180, y1 = from.y + 20;
-    const x2 = to.x, y2 = to.y + 20;
+    const {edge, start, end, attention} = item;
+    // Anchors come from the layout. Self-loops remain visible; offset curves
+    // keep parallel kinds from sharing the same path.
+    const {x: x1, y: y1} = start;
+    const {x: x2, y: y2} = end;
     const pair = JSON.stringify([edge.source, edge.target]);
     const parallelIndex = parallelCounts.get(pair) || 0;
     parallelCounts.set(pair, parallelIndex + 1);
@@ -833,6 +832,7 @@ export function renderModelMap(container, input, select) {
     const heading = element(document, 'h3', cluster.entity);
     heading.style.left = `${cluster.x}px`;
     heading.style.top = `${cluster.y}px`;
+    heading.style.width = `${cluster.width}px`;
     canvas.append(heading);
     for (const item of cluster.nodes) {
       const {node, attention} = item;
@@ -849,6 +849,8 @@ export function renderModelMap(container, input, select) {
       control.title = `${name}; ${mark}`;
       control.style.left = `${item.x}px`;
       control.style.top = `${item.y}px`;
+      control.style.width = `${input.node.width}px`;
+      control.style.height = `${input.node.height}px`;
       control.append(element(document, 'span', `${name}; ${mark}`));
       control.addEventListener('click', event => {
         event.preventDefault();

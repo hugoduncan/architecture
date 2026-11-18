@@ -111,3 +111,28 @@ test('map freshness failure retains separate evidence without clear marks or coo
   const empty = {nodes: [], edges: []};
   assert.equal(modelMap(empty, list(empty), null, null).status, 'empty-model');
 });
+
+test('map node size and edge anchors come from the layout: nodes never overlap, anchors touch nodes', () => {
+  const graph = {nodes: ['A', 'B', 'C', 'D', 'E', 'F'].map(id => node(id))
+    .concat([node('X', {entity: 'other'})]),
+  edges: [refines('B', 'A'), {source: 'A', target: 'X', kind: 'depends-on', reviewable: false, pin: null}]};
+  const layout = map(graph);
+  const {width, height} = layout.node;
+  const items = positions(layout);
+  for (const [i, a] of items.entries()) {
+    for (const b of items.slice(i + 1)) {
+      assert.ok(a.x + width <= b.x || b.x + width <= a.x || a.y + height <= b.y || b.y + height <= a.y,
+        `${a.node.id} and ${b.node.id} overlap`);
+    }
+  }
+  for (const cluster of layout.clusters) {
+    assert.ok(cluster.nodes.every(item => item.x >= cluster.x && item.x + width <= cluster.x + cluster.width));
+  }
+  assert.ok(layout.clusters.every(cluster => cluster.x + cluster.width <= layout.width));
+  for (const {from, to, start, end} of layout.edges) {
+    assert.equal(start.x, from.x + width);
+    assert.equal(end.x, to.x);
+    assert.ok(start.y > from.y && start.y < from.y + height);
+    assert.ok(end.y > to.y && end.y < to.y + height);
+  }
+});
