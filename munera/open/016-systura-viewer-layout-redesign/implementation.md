@@ -1969,3 +1969,15 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
 ## 2026-11-18 — code-shaper review 15
 
 - Added 3 steps to be addressed. The design-status step is still open.
+
+## 2026-11-18 — review follow-up 42: code-shaper review 15
+
+- Addressed 3 review steps. `modelMap` takes link attention from
+  `listed.outgoing.attention[source].items` (matched with `sameEdge`) and no
+  longer calls `edgeAttention`. `show()` keys retained history and historical
+  text with `changed`; `shownHistory` and `shownHistoricalText` are removed.
+  The Close handler clears containers and deletes their keys from one list.
+- 123 Node tests pass. Renderer, history app, and evidence app browser checks
+  pass. Doc counts unchanged.
+- Design-status step still blocked: it requires a `design.md` edit; this pass
+  has `design.md` as read-only context.

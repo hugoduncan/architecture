@@ -1171,7 +1171,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
 
 ## Code-shaper review 15 follow-up — 2026-11-18
 
-- [ ] Take the map link attention from the shared outgoing value.
+- [x] Take the map link attention from the shared outgoing value.
   `modelMap` (`viewer/presentation.mjs`) calls `edgeAttention(edge,
   freshness)` for each visible link. `outgoingAttention` already classified
   each of these links once for the same graph and freshness read
@@ -1184,7 +1184,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
   classification. Keep the `freshnessFacts` display and the edge grouping by
   `data-attention`. Run the Node tests and the renderer check.
 
-- [ ] Use the one keyed-value rule for retained history and historical text.
+- [x] Use the one keyed-value rule for retained history and historical text.
   `show()` (`viewer/app.mjs`) keeps `shownHistory` and `shownHistoricalText`
   as separate variables with their own `!==` checks. Code-shaper review 13
   removed the same pattern for the detail render (`shownDetail`), and the
@@ -1194,7 +1194,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
   variables. Keep `shownBasis`: it also holds the basis choice input. Run the
   Node tests and `tests/test_systura_viewer_browser_history_app.py`.
 
-- [ ] Name the evidence containers once in the Close handler. The
+- [x] Name the evidence containers once in the Close handler. The
   `close-evidence` handler (`viewer/app.mjs`) clears five containers
   (`evidence-status-content`, `evidence-source-content`,
   `evidence-agreement`, and the basis and current comparison contents), then

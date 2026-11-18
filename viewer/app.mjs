@@ -16,8 +16,6 @@ const comparison = renderEvidenceComparison(byId('evidence-comparison'));
 const history = [];
 const filters = initialFilters();
 const categories = {structural: '', freshness: ''};
-let shownHistory = null;
-let shownHistoricalText = null;
 const region = name => driver.state.regions[name] || emptyRegion();
 const context = () => ({selected: graphState.selected, evidence, state: byId('state').value});
 
@@ -300,14 +298,12 @@ function show() {
       nodeState: node?.observation.state, statusState: detailStatus.good?.observation.state}));
   byId('retained-history').hidden = graphState.selected === null;
   const retained = region('history').good;
-  if (retained !== shownHistory) {
-    shownHistory = retained;
+  if (changed(byId('history-content'), [retained])) {
     renderHistory(byId('history-content'), retained ? retainedHistory(retained.result) : null,
       revision => driver.change('revision', {...context(), revision}));
   }
   const historical = region('historical-text').good;
-  if (historical !== shownHistoricalText) {
-    shownHistoricalText = historical;
+  if (changed(byId('historical-text-content'), [historical])) {
     renderHistoricalText(byId('historical-text-content'),
       historical ? historicalText(historical.result) : null);
   }
@@ -386,10 +382,12 @@ byId('close-evidence').addEventListener('click', () => {
   evidence = null;
   shownBasis = null;
   basisChoice = null;
-  for (const id of ['evidence-status-content', 'evidence-source-content', 'evidence-agreement']) byId(id).replaceChildren();
-  comparison.basis.content.replaceChildren();
-  comparison.current.content.replaceChildren();
-  for (const container of [byId('evidence-status-content'), byId('evidence-source-content'), byId('evidence-agreement'), comparison.basis.content, comparison.current.content]) shownInputs.delete(container);
+  // One list: each cleared container also loses its key, so the same evidence renders again.
+  for (const container of [byId('evidence-status-content'), byId('evidence-source-content'),
+    byId('evidence-agreement'), comparison.basis.content, comparison.current.content]) {
+    container.replaceChildren();
+    shownInputs.delete(container);
+  }
   driver.change('close');
   const control = [...document.querySelectorAll('[data-inspect-location]')].find(item =>
     item.dataset.inspectLocation === location && item.dataset.edgeKey === key);

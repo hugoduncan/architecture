@@ -721,13 +721,19 @@ export function modelMapLayout(graph) {
 
 // Membership and annotations never repack the full-model coordinate canvas.
 // Outgoing attention comes from the list input, which counts it before filtering,
-// so hidden targets do not clear marks. The list and the map share one value, and
-// edge attention uses the same freshness region as the node marks. The layout and
-// the list must come from the same graph.
+// so hidden targets do not clear marks. The list and the map share one value: node
+// marks and link attention both come from it, so they use one freshness read and
+// links are classified once for each read. The layout and the list must come from
+// the same graph.
 export function modelMap(layout, listed, selectedId) {
   const {graph, ...geometry} = layout;
   if (graph !== listed.outgoing.graph) throw new Error('Map layout and list use different graphs.');
-  const {attention, freshness} = listed.outgoing;
+  const {attention} = listed.outgoing;
+  // attentionSummary removes duplicate links, so match the classified item by sameEdge.
+  const linkAttention = edge => {
+    const {edge: _, ...value} = attention[edge.source].items.find(item => sameEdge(item.edge, edge));
+    return value;
+  };
   const visibleIds = new Set(listed.items.map(item => item.id));
   const clusters = geometry.clusters.map(cluster => ({...cluster,
     nodes: cluster.nodes.filter(item => visibleIds.has(item.node.id)).map(item => ({...item,
@@ -748,7 +754,7 @@ export function modelMap(layout, listed, selectedId) {
       return {edge,
         path: mapLinkPath(start, end, parallelIndex, edge.source === edge.target),
         selected: edge.source === selectedId || edge.target === selectedId,
-        attention: edgeAttention(edge, freshness)};
+        attention: linkAttention(edge)};
     });
   return {...geometry, clusters, edges, total: graph.nodes.length, visible,
     hidden: graph.nodes.length - visible,
