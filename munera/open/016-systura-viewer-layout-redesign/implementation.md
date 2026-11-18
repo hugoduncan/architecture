@@ -98,3 +98,7 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
   checklist, viewer presentation/rendering/read-state code, CLI status and node
   contracts, and relevant pure/browser tests. Mockups remain reference only.
   This pass did not run tests or perform the later inconsistency review.
+
+## 2026-11-17 — plan-review: inconsistency
+
+- No new inconsistency review feedback. The two ambiguity follow-ups remain open.
