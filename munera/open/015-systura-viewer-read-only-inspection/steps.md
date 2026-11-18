@@ -379,3 +379,20 @@ dated evidence in implementation.md, and a commit. All nine implementation slice
   table-driven checks for these decisions and retain existing real-browser
   evidence. Keep current and retained status inputs separate; this is a
   behavior-preserving change, not a new evidence-state framework.
+
+## Code-shaper re-review follow-up — 2026-11-17
+
+- [ ] Replace chained source-text edits in
+  `tests/test_systura_viewer_evidence_ordering.py` `check_status_overlap` with
+  explicit browser scenarios and data parameters. The helper uses `page.index`,
+  slices, and repeated `replace` calls to derive same-key, different-key, loaded,
+  chosen-occurrence, changed-set, and Refresh scenarios from the Close scenario.
+  Later edits depend on text inserted by earlier edits; some replacements affect
+  multiple locations. Thus the executed scenario cannot be understood locally,
+  and a harmless source edit can remove an action or assertion without a clear
+  construction error. Apply the explicit-scenario approach already used for the
+  browser failure tests to this separate ordering module. Keep common real
+  service setup and CLI entry barriers. Preserve all eight cases, exact HTTP/CLI
+  order checks, late-response consumption, occurrence-choice assertions, Close
+  focus, and repository-preservation checks. Do not add cases or replace real
+  responses. Run the existing eight tests after the change.

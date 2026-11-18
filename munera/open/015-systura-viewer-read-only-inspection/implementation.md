@@ -3567,3 +3567,7 @@
 
 - Addressed 1 review step: extracted pure basis-message decisions and used exact status lookup for retained facts. Current and retained status remain separate. Added table-driven waiting/loading, failure, no-entry/no-pin, and skipped retained-read checks. No new component or model decision; design and plan are unchanged.
 - Verification: 83 Node tests and 28 real-browser evidence, ordering, and failure tests passed without skips; diff check passed. Full regression and offline checks were not rerun.
+
+## Code-shaper re-review — 2026-11-17
+
+- Added 1 step to be addressed.
