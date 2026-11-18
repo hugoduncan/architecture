@@ -667,3 +667,46 @@ Record results and limits in `implementation.md`, with evidence or commit refere
   other fields. Code-shaper review 2 and test reviews 8 and 9 removed the same
   pattern. Remove these fields, and assert the same behavior through `groups`,
   `retainedGroups`, and `message`. Run the Node tests and the renderer check.
+
+## Code-shaper review 4 follow-up — 2026-11-18
+
+- [ ] Use one source for outgoing attention. `listItems` returns `attention`
+  from `outgoingAttention(graph, freshnessRegion)`, and `renderList` reads it.
+  `modelMap` in `viewer/presentation.mjs` calls `outgoingAttention` again with
+  the same graph and freshness region, although the app passes it the same
+  `listed` input. Thus the map and the list compute the same value twice, and
+  the two copies can become different. Let `modelMap` use `listed.attention`
+  (or let one function supply it to both). Keep the counts before filtering.
+  Run the Node tests and the renderer check.
+
+- [ ] Use one text form for attention counts. The same "N need attention;
+  M unknown" text is written four times: `counts` in `findingsAttention`
+  (`viewer/presentation.mjs`), and in `renderList` ("Outgoing links: …
+  (freshness observation)"), `renderTopLevelCards` ("Incoming scope links: …"),
+  and `renderModelMap` ("… outgoing links need attention; … unknown") in
+  `viewer/render.mjs`. Add one pure function that returns the count text of an
+  attention summary, and use it in the four places with their own prefixes.
+  Keep the visible and accessible texts. Run the Node tests, the renderer
+  check, and the keyboard flows that read these names.
+
+- [ ] Use one change-detection idiom in `show()` (`viewer/app.mjs`). This task
+  added `shownListFreshness` and the `listChanged` guard around
+  `showListPane`, and `shownGraph` controls both that guard and the summary
+  render. `currentList` already keys the list input, and `update`/`changed`
+  key the other regions. Also, `findingsAttention(freshness)` and the summary
+  text run on every driver change, outside the `[freshness]` key. Key
+  `renderFilters` and the findings attention input with `changed` on their
+  inputs, call `showListPane` without the guard, and remove
+  `shownListFreshness`. Keep the read order and the control state. Run the
+  Node tests and the keyboard, layout, and findings-freshness checks.
+
+- [ ] Give `edgeAttention` one result shape. The non-reviewable branch returns
+  no `retained` field, while the reviewable branch returns `retained` (null or
+  a classification), so `freshnessFacts` depends on `undefined` handling.
+  `bundleRows` reads `item.attention.entry.status` for every bundle-eligible
+  reviewable row; this is safe only because `attentionValue` is the only
+  eligible reviewable source, which is not visible at the call. Return
+  `retained: null` for non-reviewable edges, and give the classification its
+  status for counts (for example a `status` field: CLI status or
+  `not-reviewable`), so `bundleRows` does not read `entry`. Keep the bundle
+  status counts. Run the Node tests and the renderer check.
