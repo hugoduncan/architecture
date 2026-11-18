@@ -1089,3 +1089,21 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
   evidence and limits, then Systura reconciliation. No dependency, component,
   read, or project choice changed. Design scope is unchanged. Task notes suffice
   because this test-only slice changes no feature or project structure.
+
+
+## 2026-11-18 — slice 5e: implementation decision reconciliation
+
+- Reconciled all seven choices against the presentation, renderer, application,
+  markup, and CSS. Choices and task-local boundaries remain unchanged; no new
+  component entity is needed. Replaced the stale “not implemented” status in
+  project-decisions.md with an explicit recording-pending status.
+- Next: model-scale measurements and acceptance evidence, then Systura recording.
+  VIEW-D18 revision 1 still states the old interaction choice; reconciliation is
+  not a revision. Preserve its summary choice when recording the interaction and
+  whole-model changes. Pending and unknown attention qualifications must survive
+  the transfer; do not reduce them to a stale/no-pin shortcut.
+- Verification: all 113 Node tests passed; diff whitespace check passed. No
+  product code changed, so browser/Python regression was not repeated. No manual
+  checks or approval claims. Clojure standards were read; no Clojure changed.
+  No mocks added. Task notes suffice for this documentation-only slice; working
+  state already identifies final verification as open.

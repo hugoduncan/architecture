@@ -6,9 +6,9 @@ IDs. Allocate IDs only at handoff, after index discovery. Candidate links need
 review; record no reviewed pins. Record presence does not imply approval or
 satisfaction.
 
-Status: **chosen in design, not implemented.** The user selected these choices
-from the [mockups](mockups/index.html) in two rounds. Implementation can still
-change details; update this file if it does.
+Status: **implemented; Systura recording pending.** The user selected these choices
+from the [mockups](mockups/index.html) in two rounds. The reconciliation below
+records implementation evidence and limits. It does not establish approval.
 
 ## 1. Use a graph-first page layout with a visible definition
 
@@ -126,3 +126,31 @@ At task completion, review each decision against the implementation. Add a
 Systura decision under `systura-viewer`, or identify an existing decision that
 records it. Handle decision 2 as an explicit change to VIEW-D18. Follow Systura
 revision, recording, and relationship rules. Record the resulting IDs and paths here.
+
+
+## Implementation reconciliation — 2026-11-18
+
+All seven choices remain selected. No new component entity was introduced:
+presentation calculations, DOM renderers, application state, and CSS remain in
+the existing viewer modules. DOM regions are not new independently governed
+components. No dependency, service route, or CLI read was added.
+
+| Choice | Implementation evidence | Qualification for recording |
+|---|---|---|
+| 1 — B2 layout | `viewer/index.html` regions and `viewer/viewer.css` desktop grid, independent overflow, and narrow flow | Desktop breakpoint is 80rem (1280 px at the default font size). Global/filter bars are bounded at 25vh each; drawer at 30vh. Fixture checks pass; final model-scale measurements remain open. |
+| 2 — Selectable neighborhood | `renderNeighborhoodLayout` in `viewer/render.mjs`; `showNeighborhood` in `viewer/app.mjs` | Native links select endpoints; complete relationship lists remain. Explicitly change VIEW-D18's non-interactive SVG and list-only navigation clauses. Preserve its model-summary choice. |
+| 3 — Graph-owned titles | `renderRelationshipTitles` and `endpointAnnotation` | Titles remain separate annotations. Unavailable, stale, failed, and missing endpoints show a cause, not a retained title presented as current. Node-owned facts stay unchanged. |
+| 4 — Freshness-only attention | `edgeAttention`, `attentionSummary`, and `findingsAttention`; `renderRelationshipAttention` | Use the pending-case table in plan.md, not a stale/no-pin shortcut. Unknown counts stay separate; retained counts are stale. Structural and Freshness tabs retain their own observations. No approval claim follows from a matching pin. |
+| 5 — Three modes and width | `topLevelScopes`, `topLevelCards`, `modelMapLayout`, and `modelMap`; `showNeighborhood` and `setGraphWidth` | Root scopes precede filtering. Map positions use the full graph, cycle-safe levels, and fixed wrapped slots. Cards switch to neighborhood; map selection stays in map. Either rail restores both panes. Record the separate whole-model choice required by VIEW-D18. |
+| 6 — Large neighborhoods | `neighborhoodLayout` | Thresholds remain greater than 6 eligible links per kind and greater than 8 displayed nodes per side. Unknown reviewable links stay individual. Pending-match may bundle but retains its pending status; mixed bundles are not called fresh. Expansion resets on selection or successful observation replacement. |
+| 7 — Multi-select types | `listItems`, `neighborhoodMembership`, and application filter wiring | Overview modes use all list filters; neighborhood uses types only. Unknown endpoint types remain visible even with all types disabled. The selected neighborhood center and complete links pane remain visible. |
+
+Task-local choices remain unchanged: mockups are not product assets, the read
+layer is unchanged, and verification follows VIEW-D21. Tests and implementation
+do not replace model-scale measurements or Systura relationship review.
+
+Recording is still required. VIEW-D18 remains revision 1 with its old interaction
+choice; do not treat this reconciliation as a model revision. Discover current
+indexes and recording rules before allocating IDs. Record resulting paths here,
+validate definitions and indexes, and leave candidate reviewable links unassessed
+without invented pins.
