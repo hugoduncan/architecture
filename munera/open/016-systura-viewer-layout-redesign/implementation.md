@@ -1385,3 +1385,18 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
 ## 2026-11-18 — test review 7
 
 - Added 2 steps to be addressed. The design-status step is still open.
+
+## 2026-11-18 — review follow-up 13: test review 7
+
+- Addressed 2 of 3 open review steps.
+- `render.html` and the neighborhood check: visibility from `checkVisibility()`
+  and a non-empty rendered box, not `display`; visible focus as a change in the
+  rendered focus indicator (outline, box shadow, border) between the unfocused
+  and the focused link, not `outlineStyle !== 'none'`.
+- `model-map.test.mjs`: slots wrap to a lower row that restarts at the first
+  column; positions are unique and stable for reversed input; no 100-unit
+  spacing. `render.html`: one node width per side, and the 288 px container
+  keeps the wide node width; no `>= 192` constant.
+- Verification: 111 Node tests, the renderer check, and the neighborhood check pass.
+- Design-status step blocked: it requires a `design.md` edit; this pass has
+  `design.md` as read-only context.

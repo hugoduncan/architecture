@@ -45,6 +45,8 @@ const select = async id => {
   await wait(() => ready('detail-status'));
 };
 const diagram = () => doc.querySelector('.interactive-neighborhood');
+const shown = item => item.checkVisibility({visibilityProperty: true, opacityProperty: true}) &&
+  [...item.getClientRects()].some(box => box.width > 0 && box.height > 0);
 const rows = () => [...diagram().querySelectorAll('article')];
 // Read observable output only: the side region name and the visible row text
 // "source → target; kind; ...". The focus-restoration key is not inspected.
@@ -82,7 +84,7 @@ try {
       && parallel.some(row => label(row).includes('related-to')), 'parallel kinds preserved');
     assert(rows().every(forward), 'arrows follow source to target');
     assert(rows().every(named), 'accessible names state direction and kind');
-    assert(frame.contentWindow.getComputedStyle(diagram()).display !== 'none', 'wide diagram visible');
+    assert(shown(diagram()), 'wide diagram visible');
     assert(diagram().querySelectorAll('a').length === 4, 'native graph links');
     const decisions = doc.querySelector('#filter-type input[value="decisions"]');
     decisions.click();
@@ -105,7 +107,7 @@ try {
     frame.style.width = '400px';
     await new Promise(resolve => frame.contentWindow.requestAnimationFrame(resolve));
     assert(frame.contentWindow.matchMedia('(max-width:45rem)').matches, 'narrow viewport');
-    assert(frame.contentWindow.getComputedStyle(diagram()).display !== 'none', 'narrow graph reachable');
+    assert(shown(diagram()), 'narrow graph reachable');
     navigate('R1'); await wait(() => ready('detail-status'));
     assert(rows().some(row => endpoint(row) === 'R2' && label(row).includes('refines')
       && side(row) === 'incoming' && forward(row)), 'incoming Refines and narrow navigation');

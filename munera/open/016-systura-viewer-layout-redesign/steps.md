@@ -311,7 +311,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
 
 ## Test review follow-up 7 — 2026-11-18
 
-- [ ] Make the visibility and focus checks independent of the CSS mechanism.
+- [x] Make the visibility and focus checks independent of the CSS mechanism.
   `viewer/tests/render.html` (about lines 277, 279, 291, 388, and 451) and
   `tests/test_systura_viewer_browser_neighborhood.py` (about lines 85 and 108)
   use `getComputedStyle(...).display` to decide if a title, a full value, or the
@@ -324,7 +324,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
   the unfocused control. Keep the accessible-name, title-text, and reachability
   assertions. Run the renderer check and the neighborhood check.
 
-- [ ] Remove the exact layout constants from the tests. `viewer/tests/model-map.test.mjs`
+- [x] Remove the exact layout constants from the tests. `viewer/tests/model-map.test.mjs`
   (about line 56) requires `items[4].y === items[0].y + 100`, and
   `viewer/tests/render.html` (about lines 261 and 285) requires node widths
   `>= 192` (12rem). The 100-unit row spacing, the four-slot row, and the 12rem

@@ -52,8 +52,13 @@ test('wide rows wrap at fixed slots and disconnected cycles remain level zero', 
   const items = positions(modelMapLayout(graph));
   assert.deepEqual(items.map(item => item.node.id), ['A', 'B', 'C', 'D', 'E', 'F', 'G']);
   assert.ok(items.every(item => item.level === 0));
-  assert.equal(items[4].x, items[0].x);
-  assert.equal(items[4].y, items[0].y + 100);
+  // Slots wrap below the first row and restart at the first column.
+  const wrapped = items.find(item => item.y !== items[0].y);
+  assert.ok(wrapped && wrapped.y > items[0].y);
+  assert.equal(wrapped.x, items[0].x);
+  assert.ok(items.slice(0, items.indexOf(wrapped)).every(item => item.y === items[0].y));
+  assert.equal(new Set(items.map(item => `${item.x},${item.y}`)).size, items.length);
+  assert.deepEqual(positions(modelMapLayout({nodes: [...graph.nodes].reverse(), edges: graph.edges})), items);
 });
 
 test('map membership keeps fixed slots, visible-endpoint edges, and full outgoing attention', () => {

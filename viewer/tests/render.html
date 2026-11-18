@@ -19,6 +19,14 @@ try {
   const target = document.querySelector('#detail');
   let selected;
   const select = id => { selected = id; };
+  // Observable rendering, not the CSS mechanism, decides visibility and focus.
+  const shown = item => item.checkVisibility({visibilityProperty: true, opacityProperty: true}) &&
+    [...item.getClientRects()].some(box => box.width > 0 && box.height > 0);
+  const focusIndicator = item => {
+    const style = getComputedStyle(item);
+    return [style.outlineStyle, style.outlineWidth, style.outlineColor, style.outlineOffset,
+      style.boxShadow, style.borderTopStyle, style.borderTopWidth, style.borderTopColor].join('|');
+  };
   renderList(list, listInput({nodes: [node], edges: []}), select);
   assert(list.textContent.includes(hostile), 'literal title');
   assert(list.textContent.includes('Showing 1 of 1'), 'counts');
@@ -258,11 +266,12 @@ try {
   const sideColumns = [...target.querySelectorAll('.neighborhood-side')].map(side => {
     const boxes = [...side.querySelectorAll('article')].map(item => item.getBoundingClientRect());
     return {nodes: boxes.length, columns: new Set(boxes.map(box => Math.round(box.left))).size,
-      readable: boxes.every(box => box.width >= 192)};
+      widths: new Set(boxes.map(box => Math.round(box.width))).size};
   });
   assert(JSON.stringify(sideColumns) === JSON.stringify([
-    {nodes: 8, columns: 1, readable: true}, {nodes: 9, columns: 2, readable: true}]),
-    'one slot column at 8 nodes, two above 8, without label shrinkage');
+    {nodes: 8, columns: 1, widths: 1}, {nodes: 9, columns: 2, widths: 1}]),
+    'one slot column at 8 nodes, two above 8, with one node width');
+  const wideNodeWidth = target.querySelector('.neighborhood-side article').getBoundingClientRect().width;
   // Measure the packaged styles with real graph annotations at a narrow width.
   const titleGraph = {phase: 'idle', stale: false, failure: null, good: {
     observation: {state: 'working'}, result: {nodes: neighborhoodRows.map(row => ({
@@ -274,21 +283,23 @@ try {
   const focusTitle = target.querySelector('.neighborhood-focus-title');
   assert(compactLink.textContent === 'N0' && compactLink.getAttribute('aria-label').includes('Endpoint title N0'),
     'compact link keeps its full annotated accessible name');
-  assert(getComputedStyle(focusTitle).display === 'none', 'compact title starts hidden');
+  assert(!shown(focusTitle), 'compact title starts hidden');
+  const unfocusedIndicator = focusIndicator(compactLink);
   compactLink.focus();
-  assert(getComputedStyle(focusTitle).display !== 'none' && focusTitle.textContent.includes('Endpoint title N0'),
+  assert(shown(focusTitle) && focusTitle.textContent.includes('Endpoint title N0'),
     'keyboard focus reveals the full graph title');
-  assert(getComputedStyle(compactLink).outlineStyle !== 'none', 'graph link has visible keyboard focus');
+  assert(focusIndicator(compactLink) !== unfocusedIndicator, 'graph link has visible keyboard focus');
   assert(graphArea.clientWidth <= 288 && graphArea.scrollWidth > graphArea.clientWidth,
     'narrow graph scrolls locally instead of shrinking nodes');
   const boxes = [...target.querySelectorAll('.neighborhood-side article')].map(item => item.getBoundingClientRect());
-  assert(boxes.every(box => box.width >= 192), 'fixed readable node widths');
+  assert(boxes.every(box => Math.round(box.width) === Math.round(wideNodeWidth)),
+    'narrow container keeps the wide node width');
   assert(boxes[1].left >= boxes[0].right && boxes[2].top >= boxes[0].bottom,
     'compact columns and rows do not overlap');
   graphArea.scrollLeft = graphArea.scrollWidth;
   assert(graphArea.scrollLeft > 0, 'narrow endpoints remain reachable by local scrolling');
   compactLink.blur();
-  assert(getComputedStyle(focusTitle).display === 'none', 'title hides after focus leaves');
+  assert(!shown(focusTitle), 'title hides after focus leaves');
   target.style.removeProperty('width');
   renderNeighborhoodLayout(target, layoutInput(interactiveInput), select, () => {});
   assert(target.querySelector('a').dataset.graphControl === endpointIdentity,
@@ -385,7 +396,7 @@ try {
   mapControl.focus();
   assert(document.activeElement === mapControl && mapControl.getAttribute('aria-label').includes('1 unknown'),
     'selected map node has focus and outgoing unknown count');
-  assert(getComputedStyle(mapControl.querySelector('span')).display !== 'none', 'map focus exposes full title');
+  assert(shown(mapControl.querySelector('span')), 'map focus exposes full title');
   assert(target.textContent.includes(hostile) && !target.querySelector('img'), 'map labels remain literal');
   const position = mapPlace(mapControl);
   const unfilteredCanvas = canvasSize();
@@ -448,7 +459,7 @@ try {
     first.focus();
     const fullValue = first.querySelector('span');
     assert(fullValue.textContent.includes(longMapGraph.nodes[0].id) &&
-      getComputedStyle(fullValue).display !== 'none', 'focus exposes complete value');
+      shown(fullValue), 'focus exposes complete value');
     first.scrollTop = first.scrollHeight;
     assert(first.scrollTop > 0 && fullValue.getBoundingClientRect().bottom <= first.getBoundingClientRect().bottom,
       'complete value scrolls within the bounded link');
