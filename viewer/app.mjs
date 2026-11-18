@@ -1,8 +1,8 @@
 import {exactStatusEntry} from './basis.mjs';
 import {ReadDriver} from './driver.mjs';
-import {basisMessage, evidenceAgreement, evidenceDetails, basisSelection, listItems, modelSummary, detail, retainedHistory, historicalText, structuralFindings, freshnessFindings, findingsAttention, graphViewState, graphViewTransition, neighborhoodLayout} from './presentation.mjs';
+import {basisMessage, evidenceAgreement, evidenceDetails, basisSelection, listItems, modelSummary, detail, retainedHistory, historicalText, structuralFindings, freshnessFindings, findingsAttention, graphViewState, graphViewTransition, neighborhoodLayout, topLevelCards} from './presentation.mjs';
 import {emptyRegion, regionDisplay} from './regions.mjs';
-import {preserveRenderInteraction, renderNeighborhoodLayout, renderFindingsAttention, renderEvidenceComparison, renderEvidenceAgreement, renderEvidenceFacts, renderEvidenceEndpoint, renderBasis, renderHistory, renderHistoricalText, renderDetailFreshness, renderFreshnessFindings, renderStructuralFindings, renderMembership, renderRelationshipTitles, renderRelationshipAttention, renderSummary, renderFilters, renderList, renderRegionObservation, renderDetail} from './render.mjs';
+import {preserveRenderInteraction, renderTopLevelCards, renderNeighborhoodLayout, renderFindingsAttention, renderEvidenceComparison, renderEvidenceAgreement, renderEvidenceFacts, renderEvidenceEndpoint, renderBasis, renderHistory, renderHistoricalText, renderDetailFreshness, renderFreshnessFindings, renderStructuralFindings, renderMembership, renderRelationshipTitles, renderRelationshipAttention, renderSummary, renderFilters, renderList, renderRegionObservation, renderDetail} from './render.mjs';
 
 const byId = id => document.getElementById(id);
 const driver = new ReadDriver();
@@ -80,6 +80,30 @@ function showNeighborhood() {
   graphState = graphViewTransition(graphState, {type: 'select', id: selected});
   graphState = graphViewTransition(graphState, {type: 'observations',
     graph: region('graph').good, node});
+  const overview = graphState.mode === 'top-level';
+  byId('graph-mode').value = graphState.mode;
+  byId('neighborhood').hidden = overview;
+  byId('top-level').hidden = !overview;
+  byId('overview-observation').hidden = !overview;
+  if (overview) {
+    const graph = region('graph');
+    showObservation(byId('overview-observation'), graph);
+    update(byId('top-level'), [graph, region('freshness'), byId('search').value,
+      ...Object.values(filters)], () => {
+      if (!graph.good) {
+        byId('top-level').textContent = 'Top-level requirements unavailable: no graph result.';
+        return;
+      }
+      renderTopLevelCards(byId('top-level'), topLevelCards(graph.good.result,
+        listItems(graph.good.result, byId('search').value, filters, region('freshness')),
+        region('freshness')), id => {
+        graphState = graphViewTransition(graphState, {type: 'select', id, origin: 'top-level'});
+        select(id);
+        showNeighborhood();
+        byId('neighborhood').focus();
+      });
+    });
+  }
   update(byId('neighborhood'), [node, region('graph'), region('freshness'),
     filters.type, graphState.expanded], () => {
     if (!node) return byId('neighborhood').replaceChildren();
@@ -236,6 +260,11 @@ function select(id) {
   selected = id;
   return driver.change('select', {...context(), previousSelected});
 }
+
+byId('graph-mode').addEventListener('change', event => {
+  graphState = graphViewTransition(graphState, {type: 'mode', mode: event.target.value});
+  showNeighborhood();
+});
 
 for (const name of ['entity', 'lifecycle']) {
   byId(`filter-${name}`).addEventListener('change', event => {

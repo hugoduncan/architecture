@@ -97,6 +97,26 @@ try {
     await select('R9');
     assert(rows().length === 0 && diagram().querySelector('.neighborhood-center').textContent.includes('R9'), 'isolated center');
     assert(diagram().textContent.includes('incoming: 0 relationships') && diagram().textContent.includes('outgoing: 0 relationships'), 'isolated text');
+    const mode = doc.querySelector('#graph-mode');
+    const definition = doc.querySelector('#detail').textContent;
+    const observation = doc.querySelector('#graph-observation').textContent;
+    mode.value = 'top-level'; mode.dispatchEvent(new Event('change'));
+    assert(doc.querySelector('#neighborhood').hidden, 'overview replaces only graph');
+    assert(doc.querySelector('#detail').textContent === definition, 'mode retains definition');
+    assert(doc.querySelector('#overview-observation [data-state="ready"]'), 'overview owns graph provenance');
+    assert(doc.querySelector('#top-level').textContent.includes('roots shown'), 'root counts');
+    const search = doc.querySelector('#search');
+    search.value = 'no-such-root'; search.dispatchEvent(new Event('input'));
+    assert(doc.querySelector('#top-level').textContent.includes('No top-level requirements match'), 'overview uses list filters');
+    doc.querySelector('#clear-search').click();
+    assert(doc.querySelector('#graph-observation').textContent === observation, 'presentation retains graph observation');
+    const card = [...doc.querySelectorAll('#top-level a')].find(a => a.textContent.startsWith('R1:'));
+    assert(card, 'full graph root available');
+    card.focus();
+    assert(doc.activeElement === card && card.getAttribute('aria-label').includes('Open neighborhood'), 'native named focus target');
+    card.click(); await wait(() => ready('detail-status'));
+    assert(mode.value === 'neighborhood' && !doc.querySelector('#neighborhood').hidden, 'card returns to neighborhood');
+    assert(diagram().querySelector('.neighborhood-center').textContent.includes('R1'), 'card selects root');
     frame.style.width = '1000px';
     await new Promise(resolve => frame.contentWindow.requestAnimationFrame(resolve));
   }
@@ -147,9 +167,9 @@ await fetch('/test-result', {method:'POST', body:outcome});
         self.assertEqual(before, tree_state(self.repo.root))
         self.assertEqual(head, self.repo.git('rev-parse', 'HEAD'))
         for state in ('working', 'head'):
-            expected = ['D1', 'D0', 'D1', 'R2', 'R1', 'R9']
+            expected = ['D1', 'D0', 'D1', 'R2', 'R1', 'R9', 'R1']
             if state == 'head':
-                expected.insert(0, 'R9')  # State change reloads the selection.
+                expected.insert(0, 'R1')  # State change reloads the selection.
             self.assertEqual(
                 [f'/api/node?id={ident}&state={state}' for ident in expected],
                 [path for path in reads if path.startswith('/api/node?')

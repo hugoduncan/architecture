@@ -838,3 +838,19 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
   changed. Clojure standards were read; no Clojure changed. Design scope is
   unchanged. Task notes suffice for this unwired renderer; no feature or structure
   shift requires a working-state update.
+
+
+## 2026-11-18 — slice 4d: application top-level cards
+
+- Added a native two-mode control and wired cards to existing selection. Card
+  selection returns to neighborhood and focuses that region. Overview uses full
+  graph-region provenance, including retained-state labels; no successful graph
+  shows an explicit unavailable message. No reads, dependencies, or components added.
+- Verification: all 108 Node tests and two real-Chromium neighborhood/layout tests
+  passed without mocks. The existing smoke now covers Working/HEAD card navigation,
+  root filtering, native focus, definition retention, and unchanged node-read order.
+  Full regression and explicit overview failure/recovery smoke remain open.
+- Next: add model-map layout and its third mode option, then widening. The current
+  control intentionally exposes only implemented modes. No Clojure changed; its
+  standards were read. Design scope and project choices are unchanged. Task notes
+  suffice; working-state orientation already lists overview work as incomplete.

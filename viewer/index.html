@@ -47,6 +47,13 @@
       </section>
       <section class="center-pane" aria-label="Selected proposition">
         <div class="graph-slot">
+        <label for="graph-mode">Graph mode</label>
+        <select id="graph-mode">
+          <option value="neighborhood">Neighborhood</option>
+          <option value="top-level">Top level</option>
+        </select>
+        <div id="overview-observation" aria-live="polite" hidden></div>
+        <div id="top-level" tabindex="-1" hidden></div>
         <p id="detail-status" role="status">Select a proposition.</p>
         <div id="detail-node-observation" aria-live="polite"></div>
         <div id="neighborhood" tabindex="-1"></div>

@@ -70,7 +70,8 @@ Record results and limits in `implementation.md`, with evidence or commit refere
 - [x] Test root detection before filtering, transitive deduplication, multiple parents, cycles, and unavailable attention without invented counts.
 - [x] Add pure entity-grouped card inputs using list membership, full-model scope counts, stable ordering, hidden counts, and distinct empty states; verify combined filters and input-order independence without mocks.
 - [x] Render standalone entity-grouped top-level cards with full-scope counts, hidden roots, literal labels, native links, distinct empty states, and separate freshness annotations; verify in real Chromium.
-- [ ] Wire top-level cards to the existing selection action and neighborhood mode; verify application navigation and regional graph states.
+- [x] Wire top-level cards to the existing selection action and neighborhood mode, with separate regional graph provenance and a no-result message. Working/HEAD navigation and filter smoke checks pass.
+- [ ] Extend overview smoke coverage for loading, stale, and failed graph states when completing the three-mode switch.
 - [ ] Implement fixed map coordinates with stable entity ordering, numeric refinement levels, ID order, deterministic multiple-parent handling, and a bounded cycle fallback.
 - [ ] Test stable coordinates across input order, filters, selection, and width; include retired and cyclic nodes.
 - [ ] Render map nodes and visible-endpoint edges with selection highlighting, status styles/text, outgoing-attention accessible names, hidden counts, and keyboard selection that stays in map mode.
