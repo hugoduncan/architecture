@@ -485,3 +485,17 @@ Record results and limits in `implementation.md`, with evidence or commit refere
   `viewer/README.md`. Review follow-up "map labels" changed map links to
   shortened labels with the full text available on focus or hover. The README
   describes full titles on focus or hover only for the neighborhood.
+
+## Documentation review 2 follow-up — 2026-11-18
+
+- [ ] Correct the timing of the last full viewer run in `viewer/README.md`
+  (Verification evidence, first paragraph). It says "The last full viewer run
+  after these changes had 145 tests" and "The launcher tests pass in the
+  foreground". That run was in review follow-up 8. Follow-ups 9–18 came later
+  and changed product code (`presentation.mjs` exports, defaults, and the
+  scalar `filters.type` branch; `app.mjs` use of `initialFilters`) and many
+  tests. The foreground launcher pass is from slice 5a, before the test-review
+  changes. State that the 145-test run followed review follow-up 8, that later
+  follow-ups have focused checks only, and that the foreground launcher
+  evidence is from slice 5a. `ramora/systura-viewer.md` (Product scope) does
+  not say "after these changes"; keep its wording consistent with the README.
