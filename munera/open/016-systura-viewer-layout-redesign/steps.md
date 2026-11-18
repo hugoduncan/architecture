@@ -157,3 +157,27 @@ Record results and limits in `implementation.md`, with evidence or commit refere
   classification, and endpoint-type rules unchanged. This is a separate step
   from the `design.md` status step; a pass that is allowed to edit task design
   files can do both. Review verification otherwise passed: 113 Node tests.
+
+## Test review follow-up — 2026-11-18
+
+- [ ] Remove the legacy SVG neighborhood path that only tests use. The only
+  production caller, `viewer/app.mjs`, calls `renderDetail` with
+  `graphContainer: null`. Thus `renderNeighborhood` in `viewer/render.mjs`, the
+  `graphContainer` default and `overviewSemantics` option of `renderDetail`, and
+  `neighborhood` in `viewer/presentation.mjs` run only in
+  `tests/test_systura_viewer_browser_observations.py` (`.neighborhood svg`,
+  about lines 204–290 and 445–454) and `viewer/tests/render.html` (about line 90).
+  This is a test-only production path, and those tests cover code the product
+  does not run. Remove the legacy path and its tests. Before removal, keep any
+  center-intent diagnostic (stale or unsupported intent) that the app still needs
+  by asserting it against `renderNeighborhoodLayout` or the app. Keep the
+  separate links and definition destinations that the app uses. Run the Node
+  tests, the renderer check, and the observation tests.
+
+- [ ] Replace the inline-style assertion in `viewer/tests/render.html` (about
+  line 231) that requires `style.gridTemplateColumns` to equal
+  `repeat(1, 12rem)` and `repeat(2, 12rem)`. It fixes the CSS mechanism and the
+  exact width, not the behavior. Assert the observable result instead: one slot
+  column at 8 nodes and two columns above 8, from the slot positions, without
+  label shrinkage. The geometry checks at about lines 252–255 already measure
+  width and overlap.

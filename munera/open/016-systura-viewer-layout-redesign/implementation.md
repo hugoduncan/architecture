@@ -1250,3 +1250,7 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
 - No new steps. No code changed since review 6. The design-status step is still
   open. Five follow-up passes could not edit `design.md`, so it needs a pass
   that is allowed to edit `design.md`.
+
+## 2026-11-18 — test review
+
+- Added 2 steps to be addressed. The design-status step is still open.
