@@ -1098,7 +1098,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
 - [ ] Remove the test-only `start` and `end` fields from `modelMap` edges
   (`viewer/presentation.mjs`). Since follow-up 38, `renderModelMap` reads only
   `path`, `selected`, and `attention`. Only `viewer/tests/model-map.test.mjs`
-  ("map layout keeps nodes…" boundary check, and "map link paths run from start
+  ("map node size and edge anchors come from the layout…" and "map link paths run from start
   to end…") reads `start` and `end`. Code-shaper review 2 and test reviews 8
   and 9 removed the same pattern. Keep the anchors local to the edge mapping.
   Assert the source and target boundaries through the first `M x y` point and
