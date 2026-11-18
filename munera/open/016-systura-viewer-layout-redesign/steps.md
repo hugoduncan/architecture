@@ -1018,7 +1018,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
 
 ## Documentation review 4 follow-up — 2026-11-18
 
-- [ ] Correct the stale verification sentence in the last paragraph of the
+- [x] Correct the stale verification sentence in the last paragraph of the
   `viewer/README.md` "Verification evidence" section: "Focused renderer,
   layout, keyboard, observation, and Node checks passed after these changes;
   the full Python regression was not repeated in the foreground." It refers

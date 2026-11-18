@@ -240,9 +240,11 @@ model are complete. At 1440×900, measured modes had no page scrolling; at 320 p
 all modes stayed within the page width but required long document scrolling.
 The review follow-ups corrected long-ID map overlap and stale handoff
 documentation. Test-review follow-ups then removed test-only product code and
-made tests independent of CSS mechanisms and internal representations. Focused
-renderer, layout, keyboard, observation, and Node checks passed after these
-changes; the full Python regression was not repeated in the foreground. No manual visual inspection, spoken
+made tests independent of CSS mechanisms and internal representations. The
+viewer run after code-shaper review 10 covers the earlier test-review and
+code-shaper follow-ups. The test review 15–19 follow-ups (test changes and the
+removed `edgeAttention` export) have Node and renderer checks only. The full
+Systura Python regression (408 tests) was last run in slice 5a. No manual visual inspection, spoken
 screen-reader check, large-model performance claim, or full layout conformance is
 implied. See the [task-016 checklist](../munera/open/016-systura-viewer-layout-redesign/steps.md)
 and [implementation evidence](../munera/open/016-systura-viewer-layout-redesign/implementation.md)

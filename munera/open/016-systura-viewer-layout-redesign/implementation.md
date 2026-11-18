@@ -1885,3 +1885,13 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
 ## 2026-11-18 — documentation review 4
 
 - Added 1 step to be addressed. The design-status step is still open.
+
+## 2026-11-18 — review follow-up 37: documentation review 4
+
+- Addressed 1 review step. `viewer/README.md` and `ramora/systura-viewer.md`
+  now state that the viewer run after code-shaper review 10 covers the earlier
+  follow-ups, that test review 15–19 follow-ups have Node and renderer checks
+  only, and that the full Systura Python regression (408 tests) was last run in
+  slice 5a. No local links changed; existing task links resolve.
+- Design-status step still blocked: it requires a `design.md` edit; this pass
+  has `design.md` as read-only context.
