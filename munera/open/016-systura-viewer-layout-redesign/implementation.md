@@ -669,3 +669,20 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
   and expansion state before replacing the old diagram assertions. No Clojure
   changed; its standards were read. Design scope and project choices are unchanged.
   Task notes suffice; no completed feature or structure shift requires state.md.
+
+
+## 2026-11-18 — slice 3d: graph focus restoration
+
+- Application render boundaries now use `preserveRenderInteraction` in the existing
+  renderer. Links join buttons and summaries; graph controls restore focus by
+  identity, not label or position. Removed graph controls fall back to their region.
+  Existing disclosure and non-graph focus behavior remains unchanged.
+- Verification: 104 Node tests, the real-Chromium renderer test, and three keyboard
+  flows passed without mocks. New DOM checks cover changed endpoint labels/order,
+  changed bundle counts, and removed endpoints. An initial keyboard discovery
+  pattern matched no tests; the corrected module passed all three.
+- Next: wire the neighborhood renderer and full regional inputs, then verify
+  integrated graph navigation and CSS. Full regression was not repeated. No reads,
+  dependencies, components, or project choices changed. Clojure standards were read;
+  no Clojure changed. Design scope is unchanged. Task notes suffice; no completed
+  feature or structure shift requires a working-state update.

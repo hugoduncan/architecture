@@ -54,6 +54,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
 - [x] Test boundary counts 6/7 and 8/9, separate side/kind expansion, unknown status, parallel edges, cycles, and a hidden selected type.
 - [x] Add and verify the neighborhood layout renderer with endpoint and bundle controls, fixed slots, directed text arrows, unknown counts, and separate annotation disclosures. Application consumption remains unchecked below.
 - [x] Align the standalone renderer with native endpoint links and stable endpoint/bundle identities; verify local navigation and focus in Chromium. Application focus restoration remains in the wiring slice.
+- [x] Preserve endpoint and bundle focus by stable graph-control identity across render replacement; verify changed labels, order, counts, and removed-control fallback in Chromium. Integrated graph wiring remains below.
 - [ ] Render selectable neighborhood endpoints with accessible names, fixed readable node sizes, focus-visible titles, and source-to-target arrows.
 - [ ] Wire graph selection and bundle activation for pointer and keyboard; preserve complete links-pane navigation and show hidden counts and status legend.
 - [ ] Recompute neighborhood type annotations, membership, counts, and bundle inputs on graph-region state changes (not only successful-result replacement), node replacement, and type toggles; show unavailable-type causes and separate graph/node provenance without new reads.

@@ -1,5 +1,30 @@
 import {representation, priority, regionIntents, nestedIntents, listMembership, neighborhood, detailFreshness, endpointAnnotation, edgeAttention} from './presentation.mjs';
 
+// Keep local interaction state across replacement, without relying on graph labels.
+export function preserveRenderInteraction(container, render) {
+  const disclosures = [...container.querySelectorAll('details')].map(item => item.open);
+  const active = container.contains(container.ownerDocument.activeElement)
+    ? container.ownerDocument.activeElement : null;
+  const selector = 'button, summary, a';
+  const controls = [...container.querySelectorAll(selector)];
+  const activeIndex = controls.indexOf(active);
+  const label = active?.textContent;
+  const graphIdentity = active?.dataset.graphControl;
+  render();
+  [...container.querySelectorAll('details')].forEach((item, index) => {
+    if (disclosures[index] !== undefined) item.open = disclosures[index];
+  });
+  if (active && !active.isConnected) {
+    const replacements = [...container.querySelectorAll(selector)];
+    // A removed graph control must not transfer focus to a different endpoint.
+    const replacement = graphIdentity !== undefined
+      ? replacements.find(item => item.dataset.graphControl === graphIdentity)
+      : replacements[activeIndex]?.textContent === label
+        ? replacements[activeIndex] : replacements.find(item => item.textContent === label);
+    (replacement || container).focus();
+  }
+}
+
 // DOM boundary: authored values enter textContent only, never markup or URLs.
 function element(document, tag, text) {
   const node = document.createElement(tag);

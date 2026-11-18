@@ -2,7 +2,7 @@ import {exactStatusEntry} from './basis.mjs';
 import {ReadDriver} from './driver.mjs';
 import {basisMessage, evidenceAgreement, evidenceDetails, basisSelection, listItems, modelSummary, detail, retainedHistory, historicalText, structuralFindings, freshnessFindings, findingsAttention} from './presentation.mjs';
 import {emptyRegion, regionDisplay} from './regions.mjs';
-import {renderFindingsAttention, renderEvidenceComparison, renderEvidenceAgreement, renderEvidenceFacts, renderEvidenceEndpoint, renderBasis, renderHistory, renderHistoricalText, renderDetailFreshness, renderFreshnessFindings, renderStructuralFindings, renderMembership, renderRelationshipTitles, renderRelationshipAttention, renderSummary, renderFilters, renderList, renderRegionObservation, renderDetail} from './render.mjs';
+import {preserveRenderInteraction, renderFindingsAttention, renderEvidenceComparison, renderEvidenceAgreement, renderEvidenceFacts, renderEvidenceEndpoint, renderBasis, renderHistory, renderHistoricalText, renderDetailFreshness, renderFreshnessFindings, renderStructuralFindings, renderMembership, renderRelationshipTitles, renderRelationshipAttention, renderSummary, renderFilters, renderList, renderRegionObservation, renderDetail} from './render.mjs';
 
 const byId = id => document.getElementById(id);
 const driver = new ReadDriver();
@@ -30,21 +30,7 @@ function update(container, inputs, render) {
   const previous = shownInputs.get(container);
   if (previous && inputs.every((value, index) => value === previous[index])) return;
   shownInputs.set(container, inputs);
-  const disclosures = [...container.querySelectorAll('details')].map(item => item.open);
-  const active = container.contains(document.activeElement) ? document.activeElement : null;
-  const controls = [...container.querySelectorAll('button, summary')];
-  const activeIndex = controls.indexOf(active);
-  const label = active?.textContent;
-  render();
-  [...container.querySelectorAll('details')].forEach((item, index) => {
-    if (disclosures[index] !== undefined) item.open = disclosures[index];
-  });
-  if (active && !active.isConnected) {
-    const replacements = [...container.querySelectorAll('button, summary')];
-    const replacement = replacements[activeIndex]?.textContent === label
-      ? replacements[activeIndex] : replacements.find(item => item.textContent === label);
-    (replacement || container).focus();
-  }
+  preserveRenderInteraction(container, render);
 }
 
 // Tabs change visibility only; each stream keeps its category and observation.
