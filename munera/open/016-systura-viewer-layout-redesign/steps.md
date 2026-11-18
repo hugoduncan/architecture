@@ -1157,7 +1157,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
 
 ## Code-shaper review 14 follow-up — 2026-11-18
 
-- [ ] Remove the dead condition in `renderFilters` (`viewer/render.mjs`).
+- [x] Remove the dead condition in `renderFilters` (`viewer/render.mjs`).
   Code-shaper follow-up "type filter" made `messages` start with
   `Hidden by type: …`. Before that, `messages` started empty. Now
   `if (messages.length)` is always true, so the count text always ends with

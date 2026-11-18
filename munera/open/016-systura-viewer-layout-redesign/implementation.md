@@ -1955,3 +1955,13 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
 ## 2026-11-18 — code-shaper review 14
 
 - Added 1 step to be addressed. The design-status step is still open.
+
+## 2026-11-18 — review follow-up 41: code-shaper review 14
+
+- Addressed 1 review step. `renderFilters` adds the type message only when
+  `input.hidden.type > 0`, so the overlap note shows only with a hidden count.
+  The facets browser test asserts empty count text after Clear filters.
+- 123 Node tests pass. Renderer and facets browser checks pass. Doc counts
+  unchanged.
+- Design-status step still blocked: it requires a `design.md` edit; this pass
+  has `design.md` as read-only context.

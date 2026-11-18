@@ -74,6 +74,7 @@ try {
   assert([...document.querySelectorAll('#filter-type input:checked')].map(input => input.value).join() === 'decisions', 'summary applies type');
   document.querySelector('#clear-filters').click();
   assert(search.value === '' && count().includes('Showing 7 of 7'), 'clear all');
+  assert(text() === '', 'no hidden counts without an active exclusion');
   for (const input of document.querySelectorAll('#filter-type input')) input.click();
   assert(count().includes('Showing 0 of 7'), 'all types disabled');
   document.querySelector('#filter-type input[value="requirements"]').click();

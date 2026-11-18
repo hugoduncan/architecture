@@ -124,7 +124,8 @@ export function renderSummary(container, input, applyFacet) {
 // Keep the select elements mounted so changing a facet preserves keyboard focus.
 export function renderFilters(container, counts, input, search) {
   const document = container.ownerDocument;
-  const messages = [`Hidden by type: ${input.hidden.type}.`];
+  const messages = [];
+  if (input.hidden.type > 0) messages.push(`Hidden by type: ${input.hidden.type}.`);
   for (const [name, facet] of Object.entries(input.facets)) {
     const control = container.querySelector(`#filter-${name}`);
     const values = facet.absent ? [...facet.values, facet.selected] : facet.values;
