@@ -3553,3 +3553,7 @@
 - No new actionable issues found. Verification passed 12 focused Node tests and
   6 Python launcher/facet tests. Documentation file links and launcher help checked;
   full regression was not rerun.
+
+## Code-shaper review — 2026-11-17
+
+- Added 2 steps to be addressed.

@@ -350,3 +350,32 @@ dated evidence in implementation.md, and a commit. All nine implementation slice
   `systura/decisions-index.tsv`, task project-decisions.md, and
   `ramora/systura-viewer.md` already identify this choice; do not allocate a new
   decision or imply approval.
+
+## Code-shaper review follow-ups — 2026-11-17
+
+- [ ] Give exact edge matching one pure implementation. `basisRequest` in
+  `viewer/basis.mjs`, `detailFreshness` and `evidenceAgreement` in
+  `viewer/presentation.mjs` each implement the source/kind/target predicate;
+  evidence agreement repeats it for the source node's outgoing edges. These
+  copies govern the same identity invariant but can change independently.
+  Reuse a small exact-edge predicate and a status-entry lookup where useful.
+  Keep caller-specific rules explicit: evidence and basis require exactly one
+  status entry, detail preserves all matching entries, and a missing committed
+  edge makes the agreement's edge row disagree and its pin row unavailable.
+  Preserve these distinctions with the existing basis, detail-freshness, and
+  agreement tests. Do not introduce a general graph abstraction or change the
+  CLI contract.
+
+- [ ] Separate basis-display decisions from DOM orchestration in
+  `viewer/app.mjs` `showEvidence`. Its nested conditional for
+  `evidence-basis-message` computes presentation rules while the same function
+  coordinates observations, agreement, endpoint rendering, and occurrence state.
+  It also calls `evidenceAgreement` with two null endpoints merely to obtain the
+  retained status entry, computing unused comparison rows. Use the exact-entry
+  lookup directly and move the basis-message decision into a small pure
+  presentation function with explicit region/current-status inputs. Preserve
+  waiting/loading behavior, failed basis reads, first-open no-pin/no-entry text,
+  and distinct stale retained-basis explanations after a skipped read. Add
+  table-driven checks for these decisions and retain existing real-browser
+  evidence. Keep current and retained status inputs separate; this is a
+  behavior-preserving change, not a new evidence-state framework.
