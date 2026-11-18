@@ -1,8 +1,14 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {edgeAttention, attentionSummary, outgoingAttention, freshnessFindings, findingsAttention} from '../presentation.mjs';
+import {edgeAttention, freshnessFindings, findingsAttention, listItems, initialFilters} from '../presentation.mjs';
 
 const edge = {source: 'D1', target: 'R1', kind: 'addresses', pin: 2, reviewable: true};
+// Per-source summaries are observed through listItems, as the list renders them,
+// and source retention through the list attention filter.
+const listed = (edges, region, attention = false) => listItems(
+  {nodes: [{id: 'D1'}, {id: 'R1'}, {id: 'D2'}].map(node => ({...node, title: node.id,
+    entity: 'E', type: 'requirements', lifecycle: 'active'})), edges},
+  '', {...initialFilters(), attention}, region);
 const regionFor = entries => ({phase: 'idle', stale: false, failure: null,
   good: {observation: {state: 'working'}, result: {dependencies: [], addresses: entries, diagnostics: []}}});
 
@@ -22,10 +28,11 @@ test('pending attention preserves CLI categories and supplies ordering and bundl
       [group, rank, bundleEligible]);
     assert.equal(annotation.entry, entry);
     assert.equal(annotation.entry.status, 'pending');
-    const summary = attentionSummary([displayed, displayed], region);
+    const summary = listed([displayed, displayed], region).attention.D1;
     assert.equal(summary.attention, Number(group === 'attention'));
     assert.equal(summary.unknown, Number(group === 'unknown'));
-    assert.equal(summary.retainSource, group !== 'other');
+    assert.deepEqual(listed([displayed, displayed], region, true).items.map(item => item.id),
+      group === 'other' ? [] : ['D1']);
     assert.equal(freshnessFindings(region.good.result).counts[0].count, 1);
   }
 });
@@ -50,7 +57,7 @@ test('unavailable reads retain attributed old facts but supply only unknown curr
     assert.equal(annotation.retained.group, 'attention');
     assert.equal(annotation.retained.stale, true);
     assert.equal(annotation.observation, region.good.observation);
-    const summary = attentionSummary([edge], unavailable);
+    const summary = listed([edge], unavailable).attention.D1;
     assert.deepEqual([summary.attention, summary.unknown, summary.complete], [0, 1, false]);
   }
   assert.equal(edgeAttention(edge, null).group, 'unknown');
@@ -58,13 +65,10 @@ test('unavailable reads retain attributed old facts but supply only unknown curr
 });
 
 test('source retention uses outgoing edges only and includes unknown sources', () => {
-  const graph = {nodes: [{id: 'D1'}, {id: 'R1'}, {id: 'D2'}],
-    edges: [edge, {...edge, source: 'D2'}]};
-  const result = outgoingAttention(graph,
-    regionFor([{...edge, status: 'fresh', comparison: 'match'}]));
-  assert.equal(result.D1.retainSource, false);
-  assert.equal(result.R1.retainSource, false);
-  assert.equal(result.D2.retainSource, true);
+  const view = listed([edge, {...edge, source: 'D2'}],
+    regionFor([{...edge, status: 'fresh', comparison: 'match'}]), true);
+  assert.deepEqual(view.items.map(item => item.id), ['D2']);
+  assert.equal(view.hidden.attention, 2);
 });
 
 

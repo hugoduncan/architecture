@@ -1428,3 +1428,22 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
 ## 2026-11-18 — test review 9
 
 - Added 2 steps to be addressed. The design-status step is still open.
+
+## 2026-11-18 — review follow-up 15: test review 9
+
+- Addressed 2 of 3 open review steps.
+- `presentation.mjs`: `nodeTypes`, `attentionSummary`, `outgoingAttention`,
+  `neighborhoodMembership`, and `graphBundleExpanded` are no longer exported.
+  `neighborhoodLayout` sides return only `total`, `hidden`, `unknown`,
+  `nodes`, `compact`, and `columns`; bundle nodes no longer carry `rows`.
+- Tests use the app functions: per-source summaries and source retention
+  through `listItems` (`attention` map and attention filter); membership and
+  endpoint annotations through `neighborhoodLayout` endpoint nodes; bundle
+  expansion through bundle presence in `neighborhoodLayout` after each
+  `graphViewTransition`; bundle constituents (including the self-loop row)
+  through endpoint nodes after expansion; the type list through
+  `initialFilters().type`.
+- Verification: 111 Node tests, the renderer check, the neighborhood check, and
+  the four keyboard flows pass.
+- Design-status step blocked: it requires a `design.md` edit; this pass has
+  `design.md` as read-only context.

@@ -2,14 +2,14 @@
 <link rel="stylesheet" href="../viewer.css">
 <div id="list"></div><div id="detail"></div><pre id="result">NOT RUN</pre>
 <script type="module">
-import { modelMap, topLevelCards, neighborhoodLayout, findingsAttention, listItems, detail, initialFilters, nodeTypes, graphViewState } from '../presentation.mjs';
+import { modelMap, topLevelCards, neighborhoodLayout, findingsAttention, listItems, detail, initialFilters, graphViewState } from '../presentation.mjs';
 import { renderModelMap, renderTopLevelCards, preserveRenderInteraction, renderNeighborhoodLayout, renderFindingsAttention, renderRelationshipAttention, renderRelationshipTitles, renderList, renderDetail, renderDetailFreshness, renderRegionObservation, renderEvidenceAgreement } from '../render.mjs';
 const assert = (value, message) => { if (!value) throw Error(message); };
 // The app passes complete filters, an explicit freshness region, types, and graph state.
 const listInput = (graph, search = '', freshness = null) =>
   listItems(graph, search, initialFilters(), freshness);
 const layoutInput = (input, graphRegion = null) =>
-  neighborhoodLayout(input, graphRegion, null, nodeTypes, graphViewState());
+  neighborhoodLayout(input, graphRegion, null, initialFilters().type, graphViewState());
 try {
   const hostile = '<img src="https://example.invalid/attack" onerror="alert(1)">';
   const huge = '9'.repeat(100);
@@ -232,7 +232,7 @@ try {
     observation: {state: 'working'}, result: {addresses: [], dependencies: [
       {source: 'R1', target: 'G0', kind: 'depends-on', pin: null, status: 'unassessed', reason: 'No pin'}]}}};
   const legendLayout = neighborhoodLayout({node, incoming: [], outgoing: legendRows},
-    null, legendFreshness, nodeTypes, graphViewState());
+    null, legendFreshness, initialFilters().type, graphViewState());
   const legendTarget = document.createElement('div');
   target.after(legendTarget);
   renderNeighborhoodLayout(legendTarget, legendLayout, select, () => {});

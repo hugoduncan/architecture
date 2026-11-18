@@ -1,15 +1,25 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {graphViewState, graphViewTransition, graphBundleExpanded} from '../presentation.mjs';
+import {graphViewState, graphViewTransition, neighborhoodLayout, initialFilters} from '../presentation.mjs';
 import {emptyRegion, prepareRegion} from '../regions.mjs';
 
 const transition = graphViewTransition;
-// Observe expansion only through graphBundleExpanded, not its internal representation.
-const bundles = [['incoming', 'refines'], ['outgoing', 'refines'],
-  ['incoming', 'addresses'], ['outgoing', 'addresses']];
-const expandedBundles = state => bundles
-  .filter(([direction, kind]) => graphBundleExpanded(state, direction, kind))
-  .map(([direction, kind]) => `${direction}/${kind}`);
+// Observe expansion through the nodes that neighborhoodLayout returns: seven
+// non-reviewable rows per side and kind form a bundle unless that bundle is expanded.
+const kinds = ['refines', 'addresses'];
+const sideRows = direction => kinds.flatMap(kind => Array.from({length: 7}, (_, index) => {
+  const endpoint = `${kind}-${index}`;
+  return {source: direction === 'incoming' ? endpoint : 'R1',
+    target: direction === 'incoming' ? 'R1' : endpoint,
+    endpoint, direction, kind, reviewable: false, pin: null};
+}));
+const center = {node: {id: 'R1'}, incoming: sideRows('incoming'), outgoing: sideRows('outgoing')};
+const expandedBundles = state => {
+  const view = neighborhoodLayout(center, null, null, initialFilters().type, state);
+  return ['incoming', 'outgoing'].flatMap(direction => kinds
+    .filter(kind => !view[direction].nodes.some(node => node.type === 'bundle' && node.kind === kind))
+    .map(kind => `${direction}/${kind}`));
+};
 
 test('mode changes retain selection; only top-level navigation returns to neighborhood', () => {
   const initial = graphViewState();
@@ -35,9 +45,7 @@ test('expansion is independent by side and kind and resets on selection changes'
   const selected = transition(graphViewState(), {type: 'select', id: 'R1'});
   const action = {type: 'expand', direction: 'incoming', kind: 'refines'};
   const expanded = transition(selected, action);
-  assert.equal(graphBundleExpanded(expanded, 'incoming', 'refines'), true);
-  assert.equal(graphBundleExpanded(expanded, 'outgoing', 'refines'), false);
-  assert.equal(graphBundleExpanded(expanded, 'incoming', 'addresses'), false);
+  assert.deepEqual(expandedBundles(expanded), ['incoming/refines']);
   assert.deepEqual(expandedBundles(transition(expanded, action)), ['incoming/refines']);
   assert.deepEqual(expandedBundles(selected), []);
   const both = transition(expanded, {...action, direction: 'outgoing'});

@@ -2,7 +2,7 @@ import {sameEdge, statusEntries, exactStatusEntry} from './basis.mjs';
 
 // Pure representation inputs. Only validated viewer transport values enter here.
 const facetNames = ['entity', 'type', 'lifecycle'];
-export const nodeTypes = ['requirements', 'decisions', 'qualities'];
+const nodeTypes = ['requirements', 'decisions', 'qualities'];
 
 // The cleared list filters: every type selected, no facet value, no attention filter.
 export function initialFilters() {
@@ -306,7 +306,7 @@ export function edgeAttention(edge, region) {
     retained: unavailable && region?.good ? {...matched, stale: true} : null};
 }
 
-export function attentionSummary(edges, region) {
+function attentionSummary(edges, region) {
   // Duplicate rows in an observation do not inflate edge counts. Ambiguous status
   // entries still yield unknown, rather than an arbitrary classification.
   const unique = edges.filter((edge, index) =>
@@ -348,7 +348,7 @@ export function findingsAttention(region) {
       ? ` Retained stale counts: ${counts(retained)}.` : '')};
 }
 
-export function outgoingAttention(graph, region) {
+function outgoingAttention(graph, region) {
   return Object.fromEntries(graph.nodes.map(node => [node.id,
     attentionSummary(graph.edges.filter(edge => edge.source === node.id), region)]));
 }
@@ -369,7 +369,7 @@ export function endpointAnnotation(id, region) {
 
 // Keep complete node-owned rows separate from the filtered graph inputs. Count
 // relationship rows, not endpoint IDs: parallel edges must remain visible.
-export function neighborhoodMembership(input, graphRegion, types) {
+function neighborhoodMembership(input, graphRegion, types) {
   const side = direction => {
     const complete = input[direction].map(edge => {
       const annotation = endpointAnnotation(edge.endpoint, graphRegion);
@@ -419,12 +419,13 @@ export function graphViewTransition(state, action) {
   }
 }
 
-export function graphBundleExpanded(state, direction, kind) {
+function graphBundleExpanded(state, direction, kind) {
   return state.expanded.includes(JSON.stringify([state.selected, direction, kind]));
 }
 
 // Compose node-owned membership with independent freshness annotations. Bundles
-// retain their rows and status counts; they never stand for a majority verdict.
+// keep their counts and status counts; expansion shows their rows. A bundle never
+// stands for a majority verdict.
 export function neighborhoodLayout(input, graphRegion, freshnessRegion,
   types, state) {
   const membership = neighborhoodMembership(input, graphRegion, types);
@@ -456,15 +457,15 @@ export function neighborhoodLayout(input, graphRegion, freshnessRegion,
           const status = item.edge.reviewable ? item.attention.entry.status : 'not-reviewable';
           statusCounts[status] = (statusCounts[status] ?? 0) + 1;
         }
-        nodes.push({type: 'bundle', direction, kind, rows: group,
-          count: group.length, statusCounts,
+        nodes.push({type: 'bundle', direction, kind, count: group.length, statusCounts,
           unknownTypes: group.filter(item => item.annotation.type === null).length});
       } else {
         nodes.push({type: 'endpoint', direction, ...row});
       }
     }
     const compact = nodes.length > 8;
-    return {...member, rows, nodes: nodes.map((node, index) => ({...node,
+    return {total: member.total, hidden: member.hidden, unknown: member.unknown,
+      nodes: nodes.map((node, index) => ({...node,
       column: compact ? index % 2 : 0, row: compact ? Math.floor(index / 2) : index})),
     compact, columns: compact ? 2 : 1};
   };

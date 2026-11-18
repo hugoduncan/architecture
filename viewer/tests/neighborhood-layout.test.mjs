@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {neighborhoodLayout, graphViewState, graphViewTransition, nodeTypes} from '../presentation.mjs';
+import {neighborhoodLayout, graphViewState, graphViewTransition, initialFilters} from '../presentation.mjs';
 
 const center = {id: 'CENTER', type: 'requirements'};
 const edges = (count, kind = 'refines', direction = 'outgoing') =>
@@ -13,6 +13,7 @@ const edges = (count, kind = 'refines', direction = 'outgoing') =>
 const input = (outgoing, incoming = []) => ({node: center, incoming, outgoing});
 const freshness = rows => ({phase: 'idle', good: {observation: {state: 'working'},
   result: {dependencies: rows, addresses: []}}});
+const nodeTypes = initialFilters().type;
 const selected = graphViewTransition(graphViewState(), {type: 'select', id: center.id});
 
 test('six rows stay individual; seven bundle with unknown types and exact rows', () => {
@@ -27,7 +28,9 @@ test('six rows stay individual; seven bundle with unknown types and exact rows',
   assert.equal(bundle.count, 7);
   assert.equal(bundle.unknownTypes, 7);
   assert.deepEqual(bundle.statusCounts, {'not-reviewable': 7});
-  assert.deepEqual(bundle.rows.map(row => row.edge), rows);
+  const expanded = graphViewTransition(selected, {type: 'expand', direction: 'outgoing', kind: 'refines'});
+  assert.deepEqual(neighborhoodLayout(input(rows), null, null, [], expanded)
+    .outgoing.nodes.map(node => [node.type, node.edge]), rows.map(row => ['endpoint', row]));
 });
 
 test('expansion is per side and kind; wrapping starts after eight displayed nodes', () => {
@@ -75,11 +78,14 @@ test('type filtering precedes bundles and preserves parallel edges, cycles, and 
   assert.equal(view.center, center);
   assert.equal(view.outgoing.total, 9);
   assert.equal(view.outgoing.hidden, 1);
-  assert.equal(view.outgoing.complete.length, 9);
   assert.equal(view.outgoing.nodes.length, 2);
   assert.equal(view.outgoing.nodes[0].edge.kind, 'addresses');
   assert.equal(view.outgoing.nodes[1].count, 7);
   const all = neighborhoodLayout(input(rows), graph, null, nodeTypes, selected);
   assert.equal(all.outgoing.nodes[1].count, 8);
-  assert.ok(all.outgoing.nodes[1].rows.some(row => row.edge.target === center.id));
+  const expanded = graphViewTransition(selected, {type: 'expand', direction: 'outgoing', kind: 'refines'});
+  const constituents = neighborhoodLayout(input(rows), graph, null, nodeTypes, expanded).outgoing.nodes;
+  assert.equal(constituents.length, 9);
+  assert.ok(constituents.every(node => node.type === 'endpoint'));
+  assert.ok(constituents.some(node => node.edge.target === center.id && node.edge.kind === 'refines'));
 });

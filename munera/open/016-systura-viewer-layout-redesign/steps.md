@@ -367,7 +367,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
 
 ## Test review follow-up 9 — 2026-11-18
 
-- [ ] Do not export presentation helpers only for tests. Test review 8 applied
+- [x] Do not export presentation helpers only for tests. Test review 8 applied
   this rule to `topLevelScopes` and `modelMapLayout`, but these exports of
   `viewer/presentation.mjs` that this task added still have only test readers
   (no other module imports them): `neighborhoodMembership`
@@ -389,7 +389,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
   expansion reset on selection, mode, and observation changes). Run the Node
   tests and the renderer check.
 
-- [ ] Remove the test-only output fields of `neighborhoodLayout` in
+- [x] Remove the test-only output fields of `neighborhoodLayout` in
   `viewer/presentation.mjs`. Each side spreads the membership fields `complete`
   and `items` and adds `rows`, and each bundle node carries `rows`.
   `renderNeighborhoodLayout` reads only `total`, `hidden`, `unknown`,
