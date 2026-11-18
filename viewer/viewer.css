@@ -131,3 +131,9 @@ h2, h3, p, li, summary { overflow-wrap: anywhere; }
 .model-map-node span { display: none; }
 .model-map-node:focus, .model-map-node:hover { z-index: 1; }
 .model-map-node:focus span, .model-map-node:hover span { display: block; }
+
+.model-map-edges { position: absolute; inset: 0; pointer-events: none; }
+.model-map-edges path { fill: none; stroke: currentColor; stroke-width: 1; opacity: .25; }
+.model-map-edges path[data-selected="true"] { stroke-width: 2; opacity: 1; }
+.model-map-edges path[data-attention="attention"] { stroke-dasharray: 8 4; }
+.model-map-edges path[data-attention="unknown"] { stroke-dasharray: 2 4; }

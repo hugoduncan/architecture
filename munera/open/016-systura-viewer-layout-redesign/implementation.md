@@ -908,3 +908,20 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
   or project choice. Clojure standards were read; no Clojure changed. Design
   scope is unchanged. Task notes suffice for this unwired renderer; no completed
   feature or project structure shift requires a working-state update.
+
+
+## 2026-11-18 — slice 4h: map edge renderer
+
+- The standalone map now draws directed visible-endpoint edges behind nodes.
+  Selected links are emphasized; dashed/dotted/solid styles and text distinguish
+  attention, unknown, and other states. Native disclosures retain exact graph
+  edges and separate freshness facts. Self-loops and parallel kinds remain drawn.
+- Verification: 113 Node tests and the real-Chromium renderer check passed without
+  mocks. New DOM checks cover selection emphasis, status styles, hidden endpoints,
+  direction, provenance, parallel kinds, and self-loops. The first check expected
+  “unavailable” instead of the actual “Freshness not loaded”; corrected it.
+  Full regression and integrated layout/keyboard checks were not run.
+- Next: wire the third mode and preserve map mode on selection, then widening.
+  No reads, dependencies, components, or project choices changed. Clojure standards
+  were read; no Clojure changed. Design scope is unchanged. Task notes suffice
+  for this unwired renderer; no feature or structure shift requires state.md.

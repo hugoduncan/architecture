@@ -838,6 +838,43 @@ export function renderModelMap(container, input, select) {
   canvas.className = 'model-map-canvas';
   canvas.style.width = `${input.width}px`;
   canvas.style.height = `${input.height}px`;
+  section.append(element(document, 'p',
+    'Arrows run from source to target. Selected links are emphasized: dashed means attention, ' +
+    'dotted means unknown, solid means other. Freshness is separate; fresh is not approval.'));
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.classList.add('model-map-edges');
+  svg.setAttribute('width', input.width);
+  svg.setAttribute('height', input.height);
+  svg.setAttribute('aria-hidden', 'true');
+  const facts = element(document, 'details');
+  facts.append(element(document, 'summary', 'Visible map links and separate freshness annotations'));
+  const parallelCounts = new Map();
+  input.edges.forEach(item => {
+    const {edge, from, to, attention} = item;
+    // Route from the right side to the target's left side. Self-loops remain
+    // visible; offset curves keep parallel kinds from sharing the same path.
+    const x1 = from.x + 180, y1 = from.y + 20;
+    const x2 = to.x, y2 = to.y + 20;
+    const pair = JSON.stringify([edge.source, edge.target]);
+    const parallelIndex = parallelCounts.get(pair) || 0;
+    parallelCounts.set(pair, parallelIndex + 1);
+    const bend = 30 + parallelIndex * 8;
+    const curve = edge.source === edge.target
+      ? `M ${x1} ${y1} C ${x1 + bend} ${y1 - 70}, ${x2 - bend} ${y2 - 70}, ${x2} ${y2}`
+      : `M ${x1} ${y1} C ${x1 + bend} ${y1}, ${x2 - bend} ${y2}, ${x2} ${y2}`;
+    const path = document.createElementNS(svg.namespaceURI, 'path');
+    path.setAttribute('d', `${curve} M ${x2 - 6} ${y2 - 5} L ${x2} ${y2} L ${x2 - 6} ${y2 + 5}`);
+    path.dataset.selected = String(item.selected);
+    path.dataset.attention = attention.group;
+    svg.append(path);
+    const row = element(document, 'details');
+    row.dataset.selected = String(item.selected);
+    row.append(element(document, 'summary',
+      `${item.selected ? 'Selected link: ' : ''}${edge.source} → ${edge.target}; ${edge.kind}; ${attention.message}`),
+    fields(document, {graph: edge, freshness: attention}));
+    facts.append(row);
+  });
+  canvas.append(svg);
   for (const cluster of input.clusters) {
     const heading = element(document, 'h3', cluster.entity);
     heading.style.left = `${cluster.x}px`;
@@ -865,6 +902,6 @@ export function renderModelMap(container, input, select) {
       canvas.append(control);
     }
   }
-  section.append(canvas);
+  section.append(canvas, facts);
   container.replaceChildren(section);
 }

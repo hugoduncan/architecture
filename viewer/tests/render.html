@@ -325,6 +325,17 @@ try {
   const mapInput = modelMap(rootsGraph, listItems(rootsGraph, ''), 'OTHER', null);
   renderModelMap(target, mapInput, select);
   assert(target.querySelectorAll('.model-map-node').length === 3, 'all visible map nodes');
+  const mapEdges = [...target.querySelectorAll('.model-map-edges path')];
+  assert(mapEdges.length === 2, 'visible endpoint edges rendered');
+  const selectedEdge = mapEdges.find(edge => edge.dataset.selected === 'true');
+  assert(selectedEdge.dataset.attention === 'unknown' &&
+    getComputedStyle(selectedEdge).strokeDasharray !== 'none', 'selected unknown edge is dotted');
+  assert(getComputedStyle(selectedEdge).opacity === '1' &&
+    getComputedStyle(mapEdges.find(edge => edge !== selectedEdge)).opacity === '0.25',
+    'selection emphasizes only incident links');
+  assert(target.textContent.includes('OTHER → CHILD; addresses;') &&
+    target.textContent.includes('Visible map links and separate freshness annotations') &&
+    target.textContent.includes('Freshness not loaded'), 'direction and separate freshness facts are available as text');
   const mapControl = target.querySelector('[aria-current="true"]');
   mapControl.focus();
   assert(document.activeElement === mapControl && mapControl.getAttribute('aria-label').includes('1 unknown'),
@@ -339,7 +350,22 @@ try {
   assert(filteredControl.style.left === position[0] && filteredControl.style.top === position[1],
     'filter does not move map nodes');
   assert(target.textContent.includes('1 of 3 propositions shown; 2 hidden'), 'map hidden counts');
+  assert(!target.querySelector('.model-map-edges path'), 'hidden endpoints remove edges');
   assert(target.querySelector('.model-map-canvas').style.width === `${mapInput.width}px`, 'filter retains canvas bounds');
+  const edgeGraph = {...rootsGraph, edges: [...rootsGraph.edges,
+    {source: 'OTHER', target: 'OTHER', kind: 'depends-on', reviewable: true, pin: null},
+    {source: 'OTHER', target: 'CHILD', kind: 'depends-on', reviewable: true, pin: null}]};
+  const mapFreshness = {phase: 'idle', good: {observation: {state: 'working'}, result: {
+    dependencies: edgeGraph.edges.slice(2).map(edge => ({...edge, status: 'unassessed'})),
+    addresses: [{...edgeGraph.edges[1], status: 'unassessed'}]}}};
+  renderModelMap(target, modelMap(edgeGraph, listItems(edgeGraph), 'OTHER', mapFreshness), select);
+  const paths = [...target.querySelectorAll('.model-map-edges path')];
+  assert(paths.length === 4 && new Set(paths.map(path => path.getAttribute('d'))).size === 4,
+    'self-loops and parallel kinds retain distinct visible paths');
+  assert(paths.slice(1).every(path => path.dataset.attention === 'attention' &&
+    getComputedStyle(path).strokeDasharray === '8px, 4px'), 'known attention uses dashed lines');
+  assert(target.textContent.includes('No reviewed pin') && target.textContent.includes('working'),
+    'attention text and observation stay available separately');
   for (const [graph, search, message] of [
     [{nodes: [], edges: []}, '', 'Empty model.'],
     [rootsGraph, 'absent', 'No propositions match the list filters.']]) {
