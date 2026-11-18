@@ -120,10 +120,17 @@ try {
     mode.value = 'model-map'; mode.dispatchEvent(new Event('change'));
     const mapNode = id => [...doc.querySelectorAll('#model-map a')]
       .find(a => JSON.parse(a.dataset.graphControl)[1] === id);
-    const position = mapNode('R1').style.cssText;
+    // Rendered position relative to the map canvas, and the canvas size.
+    const place = id => {
+      const canvas = doc.querySelector('#model-map .model-map-canvas').getBoundingClientRect();
+      const bounds = mapNode(id).getBoundingClientRect();
+      return JSON.stringify([bounds.left - canvas.left, bounds.top - canvas.top,
+        canvas.width, canvas.height].map(Math.round));
+    };
+    const position = place('R1');
     assert(mapNode('R1').getAttribute('aria-current') === 'true', 'map retains selection');
     search.value = 'R1'; search.dispatchEvent(new Event('input'));
-    assert(mapNode('R1').style.cssText === position, 'map filtering keeps coordinates');
+    assert(place('R1') === position, 'map filtering keeps coordinates');
     doc.querySelector('#clear-search').click();
     const target = mapNode('R2');
     target.focus();
@@ -132,14 +139,14 @@ try {
     assert(mode.value === 'model-map' && !doc.querySelector('#model-map').hidden, 'map selection keeps mode');
     assert(mapNode('R2').getAttribute('aria-current') === 'true', 'map selection highlighted');
     assert(doc.querySelector('#detail').textContent.includes('R2'), 'map selection loads definition');
-    assert(mapNode('R1').style.cssText === position, 'selection keeps coordinates');
+    assert(place('R1') === position, 'selection keeps coordinates');
     assert(doc.querySelector('#graph-observation').textContent === observation, 'map keeps graph observation');
     doc.querySelector('#widen-graph').click();
-    assert(mapNode('R1').style.cssText === position &&
+    assert(place('R1') === position &&
            mapNode('R2').getAttribute('aria-current') === 'true',
            'widen keeps map coordinates and selection');
     doc.querySelector('#restore-links').click();
-    assert(mapNode('R1').style.cssText === position && mode.value === 'model-map',
+    assert(place('R1') === position && mode.value === 'model-map',
            'restore keeps map coordinates and mode');
 
     mode.value = 'neighborhood'; mode.dispatchEvent(new Event('change'));

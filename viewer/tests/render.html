@@ -334,6 +334,19 @@ try {
     assert(target.textContent.includes(message) && !target.querySelector('a'), 'distinct empty card state');
   }
 
+  // Rendered geometry relative to the map canvas, not the inline-style mechanism.
+  const mapPlace = control => {
+    const canvas = control.closest('.model-map-canvas').getBoundingClientRect();
+    const bounds = control.getBoundingClientRect();
+    return JSON.stringify([bounds.left - canvas.left, bounds.top - canvas.top].map(Math.round));
+  };
+  const canvasSize = () => {
+    const canvas = target.querySelector('.model-map-canvas').getBoundingClientRect();
+    return JSON.stringify([canvas.width, canvas.height].map(Math.round));
+  };
+  const lineStyle = path => getComputedStyle(path).strokeDasharray;
+  const prominence = path => parseFloat(getComputedStyle(path).opacity) *
+    parseFloat(getComputedStyle(path).strokeWidth);
   const mapInput = modelMap(rootsGraph, listInput(rootsGraph, ''), 'OTHER', null);
   renderModelMap(target, mapInput, select);
   assert(target.querySelectorAll('.model-map-node').length === 3, 'all visible map nodes');
@@ -342,9 +355,10 @@ try {
   const selectedEdge = mapEdges.find(edge => edge.dataset.selected === 'true');
   assert(selectedEdge.dataset.attention === 'unknown' &&
     getComputedStyle(selectedEdge).strokeDasharray !== 'none', 'selected unknown edge is dotted');
-  assert(getComputedStyle(selectedEdge).opacity === '1' &&
-    getComputedStyle(mapEdges.find(edge => edge !== selectedEdge)).opacity === '0.25',
+  const otherEdge = mapEdges.find(edge => edge !== selectedEdge);
+  assert(otherEdge.dataset.selected !== 'true' && prominence(selectedEdge) > prominence(otherEdge),
     'selection emphasizes only incident links');
+  const unknownStyle = lineStyle(selectedEdge);
   assert(target.textContent.includes('OTHER → CHILD; addresses;') &&
     target.textContent.includes('Visible map links and separate freshness annotations') &&
     target.textContent.includes('Freshness not loaded'), 'direction and separate freshness facts are available as text');
@@ -354,16 +368,16 @@ try {
     'selected map node has focus and outgoing unknown count');
   assert(getComputedStyle(mapControl.querySelector('span')).display !== 'none', 'map focus exposes full title');
   assert(target.textContent.includes(hostile) && !target.querySelector('img'), 'map labels remain literal');
-  const position = [mapControl.style.left, mapControl.style.top];
+  const position = mapPlace(mapControl);
+  const unfilteredCanvas = canvasSize();
   mapControl.click();
   assert(selected === 'OTHER', 'map native link selects exact identity');
   renderModelMap(target, modelMap(rootsGraph, listInput(rootsGraph, 'OTHER'), 'OTHER', null), select);
   const filteredControl = target.querySelector('a');
-  assert(filteredControl.style.left === position[0] && filteredControl.style.top === position[1],
-    'filter does not move map nodes');
+  assert(mapPlace(filteredControl) === position, 'filter does not move map nodes');
   assert(target.textContent.includes('1 of 3 propositions shown; 2 hidden'), 'map hidden counts');
   assert(!target.querySelector('.model-map-edges path'), 'hidden endpoints remove edges');
-  assert(target.querySelector('.model-map-canvas').style.width === `${mapInput.width}px`, 'filter retains canvas bounds');
+  assert(canvasSize() === unfilteredCanvas, 'filter retains canvas bounds');
   const edgeGraph = {...rootsGraph, edges: [...rootsGraph.edges,
     {source: 'OTHER', target: 'OTHER', kind: 'depends-on', reviewable: true, pin: null},
     {source: 'OTHER', target: 'CHILD', kind: 'depends-on', reviewable: true, pin: null}]};
@@ -374,8 +388,11 @@ try {
   const paths = [...target.querySelectorAll('.model-map-edges path')];
   assert(paths.length === 4 && new Set(paths.map(path => path.getAttribute('d'))).size === 4,
     'self-loops and parallel kinds retain distinct visible paths');
+  const attentionStyle = lineStyle(paths[1]);
   assert(paths.slice(1).every(path => path.dataset.attention === 'attention' &&
-    getComputedStyle(path).strokeDasharray === '8px, 4px'), 'known attention uses dashed lines');
+    lineStyle(path) === attentionStyle), 'known attention links share one line style');
+  assert(paths[0].dataset.attention === 'other' && new Set([attentionStyle, unknownStyle,
+    lineStyle(paths[0])]).size === 3, 'attention, unknown, and other links have different line styles');
   assert(target.textContent.includes('No reviewed pin') && target.textContent.includes('working'),
     'attention text and observation stay available separately');
   for (const [graph, search, message] of [
@@ -391,7 +408,7 @@ try {
     target.style.width = `${width}px`;
     renderModelMap(target, modelMap(longMapGraph, listInput(longMapGraph), null, null), select);
     const controls = [...target.querySelectorAll('.model-map-node')];
-    const positions = controls.map(control => control.style.cssText);
+    const positions = controls.map(mapPlace);
     const first = controls[0];
     const nextRow = controls[4];
     assert(first.getBoundingClientRect().bottom <= nextRow.getBoundingClientRect().top,
@@ -416,7 +433,7 @@ try {
     first.scrollTop = first.scrollHeight;
     assert(first.scrollTop > 0 && fullValue.getBoundingClientRect().bottom <= first.getBoundingClientRect().bottom,
       'complete value scrolls within the bounded link');
-    assert(controls.every((control, index) => control.style.cssText === positions[index]),
+    assert(controls.every((control, index) => mapPlace(control) === positions[index]),
       'inspection retains fixed coordinates');
   }
   target.style.width = '';
