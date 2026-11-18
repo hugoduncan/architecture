@@ -69,6 +69,15 @@ try {
     assert(rows().every(forward), 'arrows follow source to target');
     assert(frame.contentWindow.getComputedStyle(diagram()).display !== 'none', 'wide diagram visible');
     assert(diagram().querySelectorAll('a').length === 4, 'native graph links');
+    const decisions = doc.querySelector('#filter-type input[value="decisions"]');
+    decisions.click();
+    assert(rows().length === 1 && endpoint(rows()[0]) === 'R1', 'disabled endpoint types hidden');
+    assert(diagram().textContent.includes('incoming: 1 relationships; 1 hidden by type')
+      && diagram().textContent.includes('outgoing: 3 relationships; 2 hidden by type'), 'per-side hidden counts');
+    assert(diagram().querySelector('.neighborhood-center').textContent.includes('D1'), 'hidden selected type retains center');
+    assert(doc.querySelectorAll('#relationships [data-inspect-location]').length > 0, 'complete links retain evidence controls');
+    decisions.click();
+    assert(rows().length === 4, 'reenabled types restore parallel edges');
     const navigate = id => rows().find(row => endpoint(row) === id).querySelector('a').click();
     navigate('D0'); await wait(() => ready('detail-status'));
     assert(diagram().querySelector('.neighborhood-center').textContent.includes('D0'), 'cycle first step');

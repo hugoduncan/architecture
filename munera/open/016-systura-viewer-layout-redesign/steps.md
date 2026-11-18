@@ -60,7 +60,9 @@ Record results and limits in `implementation.md`, with evidence or commit refere
 - [ ] Wire graph selection and bundle activation for pointer and keyboard; preserve complete links-pane navigation and show hidden counts and status legend.
 - [x] Recompute neighborhood type annotations, membership, counts, and bundle inputs on graph-region state changes (not only successful-result replacement), node replacement, and type toggles; show unavailable-type causes and separate graph/node provenance without new reads.
 - [x] Replace obsolete non-interactive/hidden-diagram test assertions with an integrated neighborhood smoke scenario; retain directed-edge, parallel-edge, and read-order checks. Existing keyboard flows retain Back coverage.
-- [ ] Extend integrated graph smoke coverage for keyboard endpoint activation, bundle activation, and type-toggle counts; audit remaining legacy diagram selectors.
+- [x] Extend existing real-browser flows for keyboard endpoint activation and type-toggle counts, including hidden selected type and restored parallel edges.
+- [ ] Add integrated bundle keyboard activation coverage.
+- [ ] Repair the legacy SVG center assertions in `test_systura_viewer_browser_evidence_pending_app.py`; preserve identity, revision, lifecycle, and pending behavior coverage. The standalone `renderDetail` SVG checks in observations still exercise a supported default renderer, not the app.
 
 ## 4. Overview modes and width
 

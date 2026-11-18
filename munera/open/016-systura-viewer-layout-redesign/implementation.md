@@ -719,3 +719,20 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
   diagram selectors, then overview modes. Full regression was not repeated.
   Existing keyboard flows pass but do not prove new graph keyboard activation.
   No design choice changed; Systura handoff remains scheduled in slice 5.
+
+
+## 2026-11-18 — slice 3g: graph keyboard and filter smoke checks
+
+- Extended the existing real-Chromium keyboard flow with native graph-link Enter
+  activation, visible focus, accessible endpoint name, and Back. Extended the
+  neighborhood flow with per-side type exclusions, selected-center retention,
+  retained evidence controls, and parallel-edge restoration in Working and HEAD.
+- Verification: 104 Node tests and four browser tests passed (neighborhood and
+  three keyboard flows). Tests use real browser/service/CLI collaborators, not
+  mocks. No product, dependency, component, or read changes; no Clojure changed.
+- Selector audit found an app evidence test that still expects SVG center metadata.
+  Repair remains explicit in steps; do not remove its revision/lifecycle/pending
+  checks. Observation tests use the supported standalone legacy renderer and
+  should retain their assertions. Bundle keyboard coverage remains next work.
+- Design scope is unchanged. Full regression was not run. Task notes suffice
+  because this test-only slice changes no feature or project structure.

@@ -58,6 +58,15 @@ try {
   await focus('#back');
   await enter();
   await until(`document.querySelector('#detail h2')?.textContent === 'R1'`);
+  await until(`document.querySelector('#detail-status-observation [data-state="ready"]')`);
+  await focus('#neighborhood a');
+  assert.equal(await evaluate(`document.activeElement.getAttribute('aria-label').includes('R2')`), true);
+  await enter();
+  await until(`document.querySelector('#detail h2')?.textContent === 'R2' && document.querySelector('#detail-status-observation [data-state="ready"]')`);
+  await focus('#back');
+  await enter();
+  await until(`document.querySelector('#detail h2')?.textContent === 'R1' && document.querySelector('#detail-status-observation [data-state="ready"]')`);
+  console.log('PASS: keyboard neighborhood endpoint navigation');
   await focus('#refresh');
   await enter();
   await until(`document.querySelector('#detail h2')?.textContent === 'R1' && document.querySelector('#freshness-observation [data-state="ready"]') && document.querySelector('#detail-status-observation [data-state="ready"]')`);
