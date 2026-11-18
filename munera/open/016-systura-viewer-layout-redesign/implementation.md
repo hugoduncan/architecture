@@ -86,3 +86,7 @@ Mockups: the mode switch and a Widen graph control are on all B2 pages; new
 Discovery: `.panel { display: flex }` overrides the `hidden` attribute. The
 mockup needed `[hidden] { display: none }`; the product CSS needs the same care
 for collapsed panes.
+
+## 2026-11-17 — mode defaults confirmed
+
+The user confirmed the five graph-mode defaults. Design is ready for planning.

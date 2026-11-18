@@ -249,9 +249,8 @@ The user also asked for type toggles in the list.
 Round-2 answers: (1) B2 is the layout; (2) first neighborhood only, then the
 user put the top-level and model-map views in this task; (3) attention first,
 bundle by kind, and compact wrap; (4) the type toggles filter the list, the graph,
-and the map; (5) the top-level definition is acceptable. The mode behavior in
-[graph area modes](#graph-area-modes) uses defaults chosen by the designer; the
-user can change them before planning.
+and the map; (5) the top-level definition is acceptable. The user confirmed the mode behavior in
+[graph area modes](#graph-area-modes).
 
 ## Acceptance
 
