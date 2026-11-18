@@ -33,7 +33,8 @@
       <p id="filter-counts" role="status"></p>
     </section>
     <div class="explorer">
-      <section class="list-pane" aria-label="Proposition list">
+      <button id="restore-list" class="pane-rail" type="button" hidden>Restore proposition list</button>
+      <section id="list-pane" class="list-pane" aria-label="Proposition list">
         <h2>Propositions</h2>
         <fieldset id="filter-type">
           <legend>Proposition types</legend>
@@ -53,6 +54,7 @@
           <option value="top-level">Top level</option>
           <option value="model-map">Model map</option>
         </select>
+        <button id="widen-graph" type="button" aria-controls="list-pane links-pane" aria-pressed="false">Widen graph</button>
         <div id="overview-observation" aria-live="polite" hidden></div>
         <div id="top-level" tabindex="-1" hidden></div>
         <div id="model-map" tabindex="-1" hidden></div>
@@ -76,7 +78,8 @@
     </section>
         </div>
       </section>
-      <section class="links-pane" aria-label="Links and history">
+      <button id="restore-links" class="pane-rail" type="button" hidden>Restore links and history</button>
+      <section id="links-pane" class="links-pane" aria-label="Links and history">
         <h2>Links and history</h2>
         <div id="relationships" tabindex="-1"></div>
         <section aria-label="Detail freshness"><div id="detail-status-observation"></div><div id="detail-freshness-content"></div></section>

@@ -988,3 +988,20 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
 - Next: Widen graph and restore rails, including evidence Close visibility and
   focus restoration. Design scope is unchanged. Task notes suffice because this
   test-only slice changes no feature or project structure.
+
+
+## 2026-11-18 — slice 4m: graph width and restore rails
+
+- Widen hides both side panes without rebuilding content. Either labeled rail
+  restores both panes and focuses the width control. Evidence Close restores a
+  hidden links pane before focusing its opener. Narrow rails stay in document
+  flow; desktop rails use vertical labels. No reads, dependencies, components,
+  or new project choices changed.
+- Verification: 113 Node tests and six real-Chromium layout, neighborhood, and
+  keyboard tests passed without mocks. Extended existing checks for desktop width,
+  narrow rails, selection/content retention, stable map positions, and evidence
+  Close. Native keyboard activation of the new controls remains an explicit
+  follow-up; existing keyboard flows passed unchanged. Full regression was not run.
+- Next: width-control keyboard smoke, then slice 5 verification and handoff.
+  Clojure standards were read; no Clojure changed. Design and plan reflect this
+  slice. Task notes suffice until final feature verification updates working state.

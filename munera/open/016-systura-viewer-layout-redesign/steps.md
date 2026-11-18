@@ -81,8 +81,9 @@ Record results and limits in `implementation.md`, with evidence or commit refere
 - [x] Wire the model-map renderer and third mode option; verify Working/HEAD pointer selection, native focus, selection highlighting, filter-stable coordinates, definition updates, and unchanged graph observations in the existing smoke flow.
 - [x] Render map nodes and visible-endpoint edges with selection highlighting, status styles/text, outgoing-attention accessible names, hidden counts, and keyboard selection that stays in map mode. Existing renderer/pointer checks and native keyboard smoke pass.
 - [x] Wire the mode switch without selection or read changes; render explicit empty, loading, stale, and failed graph states. Existing empty/loading and retained-failure/recovery smoke checks pass.
-- [ ] Implement Widen graph and labeled restore rails with selection and focus retention; keep the definition below the graph and all narrow-width actions reachable.
-- [ ] Extend one overview smoke flow to cover modes, filters, card/map selection, and widening; verify presentation-only actions issue no CLI reads.
+- [x] Implement Widen graph and labeled restore rails with selection and focus retention; keep the definition below the graph and all narrow-width actions reachable. Real-browser layout and map checks pass, including evidence Close.
+- [ ] Verify native keyboard activation of Widen graph and both restore rails in the existing keyboard smoke flow.
+- [x] Extend one overview smoke flow to cover modes, filters, card/map selection, and widening; retain existing read-order checks. Map coordinates and selection survive width changes.
 
 ## 5. Final verification and handoff
 

@@ -134,6 +134,14 @@ try {
     assert(doc.querySelector('#detail').textContent.includes('R2'), 'map selection loads definition');
     assert(mapNode('R1').style.cssText === position, 'selection keeps coordinates');
     assert(doc.querySelector('#graph-observation').textContent === observation, 'map keeps graph observation');
+    doc.querySelector('#widen-graph').click();
+    assert(mapNode('R1').style.cssText === position &&
+           mapNode('R2').getAttribute('aria-current') === 'true',
+           'widen keeps map coordinates and selection');
+    doc.querySelector('#restore-links').click();
+    assert(mapNode('R1').style.cssText === position && mode.value === 'model-map',
+           'restore keeps map coordinates and mode');
+
     mode.value = 'neighborhood'; mode.dispatchEvent(new Event('change'));
     frame.style.width = '1000px';
     await new Promise(resolve => frame.contentWindow.requestAnimationFrame(resolve));

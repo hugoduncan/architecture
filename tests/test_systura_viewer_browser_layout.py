@@ -152,10 +152,32 @@ try {
   desktopFits('populated drawer and expanded provenance');
   drawer.open = false;
   desktopFits('populated closed drawer');
+  const widen = doc.querySelector('#widen-graph');
+  const originalDetail = doc.querySelector('#detail').textContent;
+  const originalGraph = doc.querySelector('#neighborhood').innerHTML;
+  const normalWidth = doc.querySelector('.center-pane').getBoundingClientRect().width;
+  widen.focus(); widen.click();
+  assert(doc.activeElement === widen && widen.getAttribute('aria-pressed') === 'true',
+         'widen retains control focus and exposes state');
+  assert(doc.querySelector('.list-pane').hidden && doc.querySelector('.links-pane').hidden,
+         'side panes hidden');
+  assert(doc.querySelector('.center-pane').getBoundingClientRect().width > normalWidth,
+         'graph and definition gain width');
+  desktopFits('widened graph');
+  assert(doc.querySelector('#detail').textContent === originalDetail &&
+         doc.querySelector('#neighborhood').innerHTML === originalGraph,
+         'widen preserves selection and graph');
+  doc.querySelector('#restore-list').click();
+  assert(!doc.querySelector('.list-pane').hidden && !doc.querySelector('.links-pane').hidden &&
+         doc.activeElement === widen, 'rail restores panes and visible focus');
+  widen.click();
+
   frame.style.width = '320px';
   frame.style.height = '800px';
   drawer.open = true;
   fits('restored populated narrow drawer');
+  doc.querySelector('#restore-links').click();
+  fits('narrow restored rails');
   assert(doc.querySelector('#detail h2').textContent.length === 121, 'long identity');
   assert(doc.querySelector('#detail').textContent.includes('Definition'.repeat(100)),
          'long definition preserved');
@@ -181,7 +203,11 @@ try {
   }
   assert(doc.querySelector('#evidence').textContent.includes('Basis'.repeat(100)),
          'complete basis text');
+  widen.click();
   doc.querySelector('#close-evidence').click();
+  assert(!doc.querySelector('.links-pane').hidden &&
+         doc.activeElement.matches('#relationships [data-inspect-location]'),
+         'evidence Close reveals collapsed opener and restores focus');
   doc.querySelector('#relationships button').click();
   await until(() => doc.querySelector('#detail h2')?.textContent === 'R2');
   fits('endpoint');

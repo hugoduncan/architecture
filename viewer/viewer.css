@@ -137,3 +137,10 @@ h2, h3, p, li, summary { overflow-wrap: anywhere; }
 .model-map-edges path[data-selected="true"] { stroke-width: 2; opacity: 1; }
 .model-map-edges path[data-attention="attention"] { stroke-dasharray: 8 4; }
 .model-map-edges path[data-attention="unknown"] { stroke-dasharray: 2 4; }
+
+/* Rails restore both panes without rebuilding graph or definition content. */
+.pane-rail { align-self: start; }
+@media (min-width: 80rem) {
+  .explorer.graph-wide { grid-template-columns: 3rem minmax(0, 1fr) 3rem; }
+  .pane-rail { writing-mode: vertical-rl; padding: .5rem; }
+}
