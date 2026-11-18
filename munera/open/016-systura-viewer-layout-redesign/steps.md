@@ -268,3 +268,16 @@ Record results and limits in `implementation.md`, with evidence or commit refere
   transition (repeat expansion, both sides, same selection, new selection, mode
   change, waiting observation, and replacement observations). Keep every
   behavior assertion. Run the Node tests.
+
+## Test review follow-up 5 — 2026-11-18
+
+- [ ] Make the map-position checks in `viewer/tests/keyboard.mjs` (about lines
+  89, 106, and 116) independent of the inline-style mechanism. They compare
+  `node.style.cssText` of each `#model-map a` before and after Widen graph,
+  rail restore, and 320/1440 px resizing. A change from inline styles to CSS
+  classes or SVG coordinates would fail with no change in behavior. Test review
+  3 fixed the same pattern in `render.html` and the neighborhood test, but not
+  here. Compare node positions relative to the map canvas
+  (`getBoundingClientRect`) with the node text, as in those tests. Keep the
+  selection, mode, focus, and observation assertions. Run the keyboard
+  exploration flow.
