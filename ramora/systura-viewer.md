@@ -47,9 +47,9 @@ measurements are complete. Narrow pages still require long scrolling. The later
 review follow-ups corrected long-ID map overlap and stale documentation. Test
 review follow-ups then removed test-only product code and changed many tests.
 Code-shaper review follow-ups then simplified product code and added tests.
-Now 114 Node tests pass. The last full viewer run followed code-shaper review 2
+Now 115 Node tests pass. The last full viewer run followed code-shaper review 2
 and ran in the foreground: all 145 viewer Python tests passed, including the 4
-launcher tests. No manual visual,
+launcher tests. Code-shaper reviews 3 and 4 have focused browser checks only. No manual visual,
 spoken screen-reader, large-model performance, or full conformance claim is made.
 See the [task evidence](../munera/open/016-systura-viewer-layout-redesign/implementation.md).
 Git diffs, staging, and commits remain in separate Git tools.

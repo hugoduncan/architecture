@@ -16,8 +16,6 @@ const comparison = renderEvidenceComparison(byId('evidence-comparison'));
 const history = [];
 const filters = initialFilters();
 const categories = {structural: '', freshness: ''};
-let shownGraph = null;
-let shownListFreshness = null;
 let shownDetail = null;
 let shownHistory = null;
 let shownHistoricalText = null;
@@ -89,7 +87,9 @@ function showListPane() {
   byId('filter-attention').checked = filters.attention;
   const {key, value: input} = currentList();
   if (!input) return;
-  renderFilters(byId('filters'), byId('filter-counts'), input, byId('search').value);
+  if (changed(byId('filters'), key)) {
+    renderFilters(byId('filters'), byId('filter-counts'), input, byId('search').value);
+  }
   update(byId('list'), key, () => renderList(byId('list'), input, select));
 }
 
@@ -239,10 +239,12 @@ function show() {
     {failed: Boolean(structural.failure),
       changeCategory: value => { categories.structural = value; show(); }}));
   const freshness = region('freshness');
-  const attention = findingsAttention(freshness);
-  byId('findings-attention-summary').textContent = attention.message;
-  update(byId('findings-attention-content'), [freshness], () =>
-    renderFindingsAttention(byId('findings-attention-content'), attention, select));
+  if (changed(byId('findings-attention-summary'), [freshness])) {
+    const attention = findingsAttention(freshness);
+    byId('findings-attention-summary').textContent = attention.message;
+    preserveRenderInteraction(byId('findings-attention-content'), () =>
+      renderFindingsAttention(byId('findings-attention-content'), attention, select));
+  }
   update(byId('freshness-content'), [freshness.good, freshness.failure, categories.freshness], () => renderFreshnessFindings(byId('freshness-content'),
     freshness.good ? freshnessFindings(freshness.good.result, categories.freshness) : null, select,
     {failed: Boolean(freshness.failure), inspect,
@@ -251,15 +253,10 @@ function show() {
   // A driver change is the only source of new graph or node observations.
   graphState = graphViewTransition(graphState, {type: 'observations',
     graph, node: region('detail-node').good});
-  // Each graph-area render runs once per change: list pane, then the links
+  // Each graph-area render is keyed on its inputs: list pane, then the links
   // annotations after the detail render (both write the links pane), then the graph modes.
-  const listChanged = graph !== shownGraph || freshness !== shownListFreshness;
-  if (listChanged) {
-    showListPane();
-    shownListFreshness = freshness;
-  }
-  if (graph !== shownGraph) {
-    shownGraph = graph;
+  showListPane();
+  if (changed(byId('model-summary'), [graph])) {
     if (graph) renderSummary(byId('model-summary'), modelSummary(graph.result), (name, value) => {
       filters[name] = name === 'type' ? [value] : value;
       showList();

@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {edgeAttention, orderByAttention, freshnessFindings, findingsAttention, listItems, initialFilters} from '../presentation.mjs';
+import {attentionCounts, edgeAttention, orderByAttention, freshnessFindings, findingsAttention, listItems, initialFilters} from '../presentation.mjs';
 
 const edge = {source: 'D1', target: 'R1', kind: 'addresses', pin: 2, reviewable: true};
 // Per-source summaries are observed through listItems, as the list renders them,
@@ -44,7 +44,20 @@ test('exact matching, pins, and ambiguity never invent clear status', () => {
     assert.equal(edgeAttention(edge, regionFor(entries)).group, 'unknown');
   }
   assert.match(edgeAttention(edge, regionFor([entry])).message, /not approval/);
-  assert.equal(edgeAttention({...edge, reviewable: false}, null).rank, 6);
+  assert.equal(edgeAttention(edge, regionFor([entry])).status, 'fresh');
+  assert.equal(edgeAttention(edge, regionFor([entry, entry])).status, 'unavailable');
+  const notReviewable = edgeAttention({...edge, reviewable: false}, null);
+  assert.equal(notReviewable.rank, 6);
+  // Every edge has the same result shape; a non-reviewable edge retains nothing.
+  assert.equal(notReviewable.status, 'not-reviewable');
+  assert.equal(notReviewable.retained, null);
+});
+
+test('attention count text names the counted links only when a subject is given', () => {
+  const summary = {attention: 2, unknown: 1};
+  assert.equal(attentionCounts(summary), '2 need attention; 1 unknown');
+  assert.equal(attentionCounts(summary, 'outgoing links'),
+    '2 outgoing links need attention; 1 unknown');
 });
 
 test('unavailable reads retain attributed old facts but supply only unknown current counts', () => {

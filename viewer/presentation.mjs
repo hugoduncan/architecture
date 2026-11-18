@@ -300,9 +300,11 @@ function unknownAttention(message) {
   return {group: 'unknown', rank: 3, message, bundleEligible: false};
 }
 
+// One result shape for every edge. `status` is the count key: the CLI status of
+// the matched entry, `not-reviewable`, or `unavailable` with no unique entry.
 export function edgeAttention(edge, region) {
-  if (!edge.reviewable) return {group: 'other', rank: 6,
-    message: 'Not reviewable', bundleEligible: true, entry: null, observation: null};
+  if (!edge.reviewable) return {group: 'other', rank: 6, message: 'Not reviewable',
+    bundleEligible: true, entry: null, observation: null, status: 'not-reviewable', retained: null};
   const observation = region?.good?.observation ?? null;
   const entries = statusEntries(edge, region?.good?.result);
   const entry = entries.length === 1 ? entries[0] : null;
@@ -311,7 +313,7 @@ export function edgeAttention(edge, region) {
     ? unknownAttention('Pin disagreement; refresh') : attentionValue(entry);
   const unavailable = regionAvailability(region, 'Freshness').cause;
   return {...(unavailable ? unknownAttention(unavailable) : matched), entry, observation,
-    retained: unavailable && region?.good ? {...matched, stale: true} : null};
+    status: entry?.status ?? 'unavailable', retained: unavailable && region?.good ? {...matched, stale: true} : null};
 }
 
 // Attention order: rank, then kind, then a caller-supplied tie comparison. The
@@ -349,16 +351,22 @@ export function findingsAttention(region) {
   // unavailable region; they are not a current verdict.
   const retained = !available && result ? tally(summary.items.map(item => ({
     edge: item.edge, entry: item.entry, observation: item.observation, ...item.retained}))) : null;
-  const counts = value => `${value.attention} need attention; ${value.unknown} unknown`;
   // Keep unavailable current groups distinct from valid empty groups.
   const groups = value => value ? ['attention', 'unknown'].map(group => ({
     group, items: value.items.filter(item => item.group === group).sort(findingsOrder)
   })) : null;
   return {observation: region?.good?.observation ?? null,
     groups: available ? groups(summary) : null, retainedGroups: groups(retained),
-    message: `Freshness observation (${state}): ${available ? counts(summary)
+    message: `Freshness observation (${state}): ${available ? attentionCounts(summary)
       : 'current attention counts unavailable'}.` + (retained
-      ? ` Retained stale counts: ${counts(retained)}.` : '')};
+      ? ` Retained stale counts: ${attentionCounts(retained)}.` : '')};
+}
+
+// One count text for every attention summary. The subject names the counted
+// links (for example "outgoing links"); callers add their own prefix.
+export function attentionCounts(summary, subject = '') {
+  const noun = subject ? `${subject} ` : '';
+  return `${summary.attention} ${noun}need attention; ${summary.unknown} unknown`;
 }
 
 function outgoingAttention(graph, region) {
@@ -488,7 +496,7 @@ function bundleRows(rows, direction, state) {
     const group = eligible.get(kind);
     const statusCounts = {};
     for (const item of group) {
-      const status = item.edge.reviewable ? item.attention.entry.status : 'not-reviewable';
+      const {status} = item.attention;
       statusCounts[status] = (statusCounts[status] ?? 0) + 1;
     }
     nodes.push({type: 'bundle', direction, kind, count: group.length, statusCounts,
@@ -670,11 +678,12 @@ function modelMapLayout(graph) {
 }
 
 // Membership and annotations never repack the full-model coordinate canvas.
-// Count outgoing attention before filtering so hidden targets do not clear marks.
+// Outgoing attention comes from the list input, which counts it before filtering,
+// so hidden targets do not clear marks. The list and the map share one value.
 export function modelMap(graph, listed, selectedId, freshnessRegion) {
   const layout = modelMapLayout(graph);
   const visibleIds = new Set(listed.items.map(item => item.id));
-  const attention = outgoingAttention(graph, freshnessRegion);
+  const attention = listed.attention;
   const clusters = layout.clusters.map(cluster => ({...cluster,
     nodes: cluster.nodes.filter(item => visibleIds.has(item.node.id)).map(item => ({...item,
       selected: item.node.id === selectedId, attention: attention[item.node.id]}))}));

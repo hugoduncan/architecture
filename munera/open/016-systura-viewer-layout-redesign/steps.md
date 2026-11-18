@@ -670,7 +670,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
 
 ## Code-shaper review 4 follow-up — 2026-11-18
 
-- [ ] Use one source for outgoing attention. `listItems` returns `attention`
+- [x] Use one source for outgoing attention. `listItems` returns `attention`
   from `outgoingAttention(graph, freshnessRegion)`, and `renderList` reads it.
   `modelMap` in `viewer/presentation.mjs` calls `outgoingAttention` again with
   the same graph and freshness region, although the app passes it the same
@@ -679,7 +679,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
   (or let one function supply it to both). Keep the counts before filtering.
   Run the Node tests and the renderer check.
 
-- [ ] Use one text form for attention counts. The same "N need attention;
+- [x] Use one text form for attention counts. The same "N need attention;
   M unknown" text is written four times: `counts` in `findingsAttention`
   (`viewer/presentation.mjs`), and in `renderList` ("Outgoing links: …
   (freshness observation)"), `renderTopLevelCards` ("Incoming scope links: …"),
@@ -689,7 +689,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
   Keep the visible and accessible texts. Run the Node tests, the renderer
   check, and the keyboard flows that read these names.
 
-- [ ] Use one change-detection idiom in `show()` (`viewer/app.mjs`). This task
+- [x] Use one change-detection idiom in `show()` (`viewer/app.mjs`). This task
   added `shownListFreshness` and the `listChanged` guard around
   `showListPane`, and `shownGraph` controls both that guard and the summary
   render. `currentList` already keys the list input, and `update`/`changed`
@@ -700,7 +700,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
   `shownListFreshness`. Keep the read order and the control state. Run the
   Node tests and the keyboard, layout, and findings-freshness checks.
 
-- [ ] Give `edgeAttention` one result shape. The non-reviewable branch returns
+- [x] Give `edgeAttention` one result shape. The non-reviewable branch returns
   no `retained` field, while the reviewable branch returns `retained` (null or
   a classification), so `freshnessFacts` depends on `undefined` handling.
   `bundleRows` reads `item.attention.entry.status` for every bundle-eligible

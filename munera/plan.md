@@ -6,8 +6,9 @@
    [implementation evidence](open/016-systura-viewer-layout-redesign/implementation.md).
    Implementation, test, and documentation review follow-ups are addressed:
    bounded long-ID map labels, removal of test-only product code, and
-   behavior-based tests. Code-shaper review follow-ups are addressed. 114 Node
-   tests and all 145 viewer Python tests pass (foreground run). Open: the design-status step (prune the progress log in `design.md`),
+   behavior-based tests. Code-shaper review follow-ups are addressed. 115 Node
+   tests pass; all 145 viewer Python tests passed in the foreground run after
+   code-shaper review 2 (reviews 3 and 4 have focused checks only). Open: the design-status step (prune the progress log in `design.md`),
    which needs a pass that can edit `design.md`. Next: that step, then decide
    task closure. No conformance or approval claim.
 

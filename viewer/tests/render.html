@@ -410,7 +410,8 @@ try {
   const mapFreshness = {phase: 'idle', good: {observation: {state: 'working'}, result: {
     dependencies: edgeGraph.edges.slice(2).map(edge => ({...edge, status: 'unassessed'})),
     addresses: [{...edgeGraph.edges[1], status: 'unassessed'}]}}};
-  renderModelMap(target, modelMap(edgeGraph, listInput(edgeGraph), 'OTHER', mapFreshness), select);
+  renderModelMap(target, modelMap(edgeGraph, listInput(edgeGraph, '', mapFreshness), 'OTHER',
+    mapFreshness), select);
   const paths = [...target.querySelectorAll('.model-map-edges path')];
   assert(paths.length === 4 && new Set(paths.map(path => path.getAttribute('d'))).size === 4,
     'self-loops and parallel kinds retain distinct visible paths');

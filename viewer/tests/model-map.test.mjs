@@ -2,9 +2,9 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {modelMap, listItems, initialFilters} from '../presentation.mjs';
 
-// The app passes complete filters and an explicit freshness region.
-const list = (graph, search = '', filters = {}) =>
-  listItems(graph, search, {...initialFilters(), ...filters}, null);
+// The app passes complete filters and the same freshness region to the list and the map.
+const list = (graph, search = '', filters = {}, freshness = null) =>
+  listItems(graph, search, {...initialFilters(), ...filters}, freshness);
 
 const node = (id, extra = {}) => ({id, title: id, entity: 'viewer',
   type: 'requirements', lifecycle: 'active', ...extra});
@@ -76,13 +76,13 @@ test('map membership keeps fixed slots, visible-endpoint edges, and full outgoin
   const freshness = {phase: 'idle', good: {observation: {label: 'separate status read'},
     result: {dependencies: [{...link, status: 'unassessed'}], addresses: []}}};
   const before = structuredClone(graph);
-  const all = modelMap(graph, list(graph), 'A', freshness);
+  const all = modelMap(graph, list(graph, '', {}, freshness), 'A', freshness);
   assert.equal(all.edges.length, 3);
   assert.ok(all.edges.every(item => item.selected));
   assert.equal(all.edges[0].attention.group, 'attention');
   assert.equal(all.edges[1].attention.group, 'unknown');
   assert.equal(all.edges[0].attention.observation, freshness.good.observation);
-  const filtered = modelMap(graph, list(graph, 'A'), 'B', freshness);
+  const filtered = modelMap(graph, list(graph, 'A', {}, freshness), 'B', freshness);
   assert.deepEqual([filtered.total, filtered.visible, filtered.hidden], [3, 1, 2]);
   assert.equal(filtered.edges.length, 1); // Self-loop remains; absent endpoints never draw.
   const item = positions(filtered)[0];
@@ -99,8 +99,9 @@ test('map freshness failure retains separate evidence without clear marks or coo
   const graph = {nodes: [node('A'), node('B')], edges: [edge]};
   const region = {phase: 'idle', good: {observation: {label: 'status'},
     result: {dependencies: [{...edge, status: 'fresh'}], addresses: []}}};
-  const current = modelMap(graph, list(graph), 'A', region);
-  const failed = modelMap(graph, list(graph), 'B', {...region, failure: {message: 'failed'}});
+  const current = modelMap(graph, list(graph, '', {}, region), 'A', region);
+  const failedRegion = {...region, failure: {message: 'failed'}};
+  const failed = modelMap(graph, list(graph, '', {}, failedRegion), 'B', failedRegion);
   assert.equal(failed.edges[0].attention.group, 'unknown');
   assert.equal(failed.edges[0].attention.retained.group, 'other');
   assert.equal(positions(failed)[0].attention.unknown, 1);

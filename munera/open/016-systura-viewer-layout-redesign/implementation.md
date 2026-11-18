@@ -1640,3 +1640,22 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
 ## 2026-11-18 — code-shaper review 4
 
 - Added 4 steps to be addressed. The design-status step is still open.
+
+## 2026-11-18 — review follow-up 24: code-shaper review 4
+
+- Addressed 4 of 5 open review steps.
+- `modelMap` reads `listed.attention`; the list and the map share one value.
+  Tests pass the same freshness region to `listItems` and `modelMap`.
+- `attentionCounts(summary, subject)` gives the one count text; the findings
+  message, list rows, top-level cards, and map names use it. Texts unchanged.
+- `show()`: `renderFilters`, the findings attention input, and the model
+  summary are keyed with `changed`; `showListPane` runs without a guard;
+  `shownListFreshness` and `shownGraph` removed.
+- `edgeAttention` always returns `retained` (null when not reviewable) and a
+  `status` count key; `bundleRows` reads `attention.status`, not `entry`.
+- Checks: 115 Node tests; renderer, 4 keyboard flows, layout, neighborhood,
+  findings-freshness, empty, facets, app, evidence-app, and observation browser
+  tests pass. Full viewer suite not repeated. Docs and `munera/plan.md` counts
+  updated.
+- Design-status step still blocked: it requires a `design.md` edit; this pass
+  has `design.md` as read-only context.

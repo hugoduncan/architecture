@@ -1,4 +1,4 @@
-import {representation, priority, regionIntents, nestedIntents, listMembership, detailFreshness, endpointAnnotation, orderByAttention, freshnessFacts, graphFacts} from './presentation.mjs';
+import {representation, priority, regionIntents, nestedIntents, listMembership, detailFreshness, endpointAnnotation, orderByAttention, freshnessFacts, graphFacts, attentionCounts} from './presentation.mjs';
 
 // Keep local interaction state across replacement, without relying on graph labels.
 export function preserveRenderInteraction(container, render) {
@@ -150,7 +150,7 @@ export function renderList(container, input, select) {
     const attention = input.attention?.[item.id];
     if (attention && (attention.attention || attention.unknown)) {
       line.append(element(document, 'span',
-        `Outgoing links: ${attention.attention} need attention; ${attention.unknown} unknown (freshness observation).`));
+        `Outgoing links: ${attentionCounts(attention)} (freshness observation).`));
     }
     const metadata = element(document, 'details');
     metadata.append(element(document, 'summary', `Metadata for ${item.id}`),
@@ -756,7 +756,7 @@ export function renderTopLevelCards(container, input, select) {
       row.append(control, element(document, 'p',
         `${card.descendantCount} refining requirements; ${card.sourceCount} incoming-link sources. Counts use the full model.`),
       element(document, 'p',
-        `Incoming scope links: ${card.attention.attention} need attention; ${card.attention.unknown} unknown. Freshness is separate; no approval is implied.`));
+        `Incoming scope links: ${attentionCounts(card.attention)}. Freshness is separate; no approval is implied.`));
       const facts = element(document, 'details');
       facts.append(element(document, 'summary', `Freshness annotations for ${card.node.id}`));
       for (const item of card.attention.items) {
@@ -833,7 +833,7 @@ export function renderModelMap(container, input, select) {
     for (const item of cluster.nodes) {
       const {node, attention} = item;
       const name = `${node.id}: ${node.title}`;
-      const mark = `${attention.attention} outgoing links need attention; ${attention.unknown} unknown`;
+      const mark = attentionCounts(attention, 'outgoing links');
       const control = graphLink(document, undefined, ['model-map', node.id], node.id,
         `${name}; ${mark}. Freshness is separate; not approval.`, select);
       control.append(element(document, 'strong', node.id));
