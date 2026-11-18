@@ -1,6 +1,21 @@
 // Real browser failure scenarios. Inputs select data, not source transformations.
 const assert = (value, message) => { if (!value) throw Error(message); };
 
+// Compare observation metadata, not the summary that describes its current state.
+const metadata = (panel, label = 'Read state') =>
+  panel.querySelector(`section[aria-label="${label}"]`)?.textContent;
+function failureProvenance(panel, cliFailure, retained) {
+  const disclosure = panel.querySelector('details');
+  assert(panel.querySelectorAll('details').length === 1, 'one compact disclosure');
+  assert(!disclosure.open, 'failure disclosure starts closed');
+  assert(Boolean(metadata(panel, 'Reported state')) === cliFailure,
+    'only CLI failures have reported metadata');
+  assert(Boolean(metadata(panel, 'Retained result state')) === retained,
+    'only retained results have retained metadata');
+  assert(disclosure.querySelector('summary').textContent.includes(errorCode),
+    'failure code remains visible while collapsed');
+}
+
 async function retainedModel({doc, state, observation, until, control, errorCode, retained}) {
   const regions = ['graph', 'detail-node', 'detail-status', 'structural', 'freshness'];
   await until('freshness ready', () => state('freshness', 'ready'));
@@ -8,7 +23,7 @@ async function retainedModel({doc, state, observation, until, control, errorCode
   await until('detail-status ready', () => state('detail-status', 'ready'));
   const list = doc.querySelector('#list').textContent;
   const detail = doc.querySelector('#detail').textContent;
-  const provenance = regions.map(id => observation(id).querySelector('details').textContent);
+  const provenance = regions.map(id => metadata(observation(id)));
   await control('remove');
   doc.querySelector('#refresh').click();
   await until('freshness failed', () => state('freshness', 'failed'));
@@ -19,9 +34,8 @@ async function retainedModel({doc, state, observation, until, control, errorCode
     assert(panel.textContent.includes(errorCode), id + ' error code');
     assert(panel.textContent.includes('Retained result is stale.'), id + ' stale label');
     assert(panel.textContent.includes('Retained result state: working'), id + ' retained state');
-    const disclosures = [...panel.querySelectorAll('details')];
-    assert(disclosures.at(-1).textContent === provenance[index], id + ' retained provenance');
-    assert(disclosures.length === (cliFailure ? 2 : 1), id + ' no invented failure provenance');
+    assert(metadata(panel, 'Retained result state') === provenance[index], id + ' retained provenance');
+    failureProvenance(panel, cliFailure, true);
     if (!cliFailure) assert(panel.textContent.includes('Reported state: unavailable (service failure).'),
       id + ' service failure label');
   });
@@ -48,8 +62,7 @@ async function initialModel({doc, state, observation, until, control, errorCode,
     assert(panel, id + ' initial failure');
     assert(panel.textContent.includes(errorCode), id + ' error code');
     assert(!panel.textContent.includes('Retained result'), id + ' no invented retained result');
-    assert(panel.querySelectorAll('details').length === (cliFailure ? 1 : 0),
-      id + ' only real failure provenance');
+    failureProvenance(panel, cliFailure, false);
     if (!cliFailure) assert(panel.textContent.includes('Reported state: unavailable (service failure).'),
       id + ' service failure label');
   });
@@ -80,8 +93,7 @@ async function initialDetail({doc, state, observation, until, control, errorCode
     assert(panel, id + ' initial failure');
     assert(panel.textContent.includes(errorCode), id + ' error code');
     assert(!panel.textContent.includes('Retained result'), id + ' no invented retained result');
-    assert(panel.querySelectorAll('details').length === (cliFailure ? 1 : 0),
-      id + ' only real failure provenance');
+    failureProvenance(panel, cliFailure, false);
     if (!cliFailure) assert(panel.textContent.includes('Reported state: unavailable (service failure).'),
       id + ' service failure label');
   });
@@ -114,7 +126,7 @@ async function history({doc, state, observation, until, control, errorCode, reta
     load();
     await until('history ready', () => state('history', 'ready'));
     previousContent = content();
-    previousProvenance = observation('history').querySelector('details').textContent;
+    previousProvenance = metadata(observation('history'));
   }
   await control('remove');
   load();
@@ -123,13 +135,12 @@ async function history({doc, state, observation, until, control, errorCode, reta
   const cliFailure = ['writer-busy', 'recovery-required', 'invalid-conflict', 'invalid-catalog'].includes(errorCode);
   assert(panel.textContent.includes(errorCode), 'history error code');
   assert(panel.textContent.includes('Requested state: retained'), 'requested retained state');
-  const disclosures = [...panel.querySelectorAll('details')];
-  assert(disclosures.length === Number(cliFailure) + Number(retained), 'only actual provenance');
+  failureProvenance(panel, cliFailure, retained);
   if (retained) {
     assert(content() === previousContent, 'history content retained');
     assert(panel.textContent.includes('Retained result is stale.'), 'stale history label');
     assert(panel.textContent.includes('Retained result state: retained'), 'retained content state');
-    assert(disclosures.at(-1).textContent === previousProvenance, 'retained provenance unchanged');
+    assert(metadata(panel, 'Retained result state') === previousProvenance, 'retained provenance unchanged');
   } else {
     assert(!doc.querySelector('#history-content article'), 'no invented occurrence');
     assert(!panel.textContent.includes('Retained result'), 'no invented retained result');
@@ -164,7 +175,7 @@ async function historicalText({doc, state, observation, until, control, errorCod
     load();
     await until('historical-text ready', () => state('historical-text', 'ready'));
     previousContent = content();
-    previousProvenance = observation('historical-text').querySelector('details').textContent;
+    previousProvenance = metadata(observation('historical-text'));
   }
   await control('remove');
   load();
@@ -173,13 +184,12 @@ async function historicalText({doc, state, observation, until, control, errorCod
   const cliFailure = ['writer-busy', 'recovery-required', 'invalid-conflict', 'invalid-catalog'].includes(errorCode);
   assert(panel.textContent.includes(errorCode), 'history error code');
   assert(panel.textContent.includes('Requested state: retained'), 'requested retained state');
-  const disclosures = [...panel.querySelectorAll('details')];
-  assert(disclosures.length === Number(cliFailure) + Number(retained), 'only actual provenance');
+  failureProvenance(panel, cliFailure, retained);
   if (retained) {
     assert(content() === previousContent, 'history content retained');
     assert(panel.textContent.includes('Retained result is stale.'), 'stale history label');
     assert(panel.textContent.includes('Retained result state: retained'), 'retained content state');
-    assert(disclosures.at(-1).textContent === previousProvenance, 'retained provenance unchanged');
+    assert(metadata(panel, 'Retained result state') === previousProvenance, 'retained provenance unchanged');
   } else {
     assert(!doc.querySelector('#historical-text-content article'), 'no invented occurrence');
     assert(!panel.textContent.includes('Retained result'), 'no invented retained result');
@@ -216,7 +226,7 @@ async function evidence({doc, state, observation, until, control, errorCode, ret
     inspect();
     await until('evidence basis ready', () => frameState(3, 'ready'));
     content = parts.map(part => part[1].textContent);
-    provenance = parts.map(part => part[0].querySelector('details').textContent);
+    provenance = parts.map(part => metadata(part[0]));
   }
   await control('remove');
   inspect();
@@ -225,12 +235,11 @@ async function evidence({doc, state, observation, until, control, errorCode, ret
   parts.slice(0, 3).forEach((part, index) => {
     const panel = frameState(index, 'failed');
     assert(panel && panel.textContent.includes(errorCode), 'evidence error ' + index);
-    const disclosures = [...panel.querySelectorAll('details')];
-    assert(disclosures.length === Number(cliFailure) + Number(retained), 'actual provenance ' + index);
+    failureProvenance(panel, cliFailure, retained);
     if (retained) {
       assert(part[1].textContent === content[index], 'retained evidence content ' + index);
       assert(panel.textContent.includes('Retained result is stale.'), 'stale evidence ' + index);
-      assert(disclosures.at(-1).textContent === provenance[index], 'retained provenance ' + index);
+      assert(metadata(panel, 'Retained result state') === provenance[index], 'retained provenance ' + index);
     } else {
       assert(!part[1].querySelector('pre'), 'no invented evidence fields ' + index);
       assert(!panel.textContent.includes('Retained result'), 'no invented retained result ' + index);
@@ -243,7 +252,7 @@ async function evidence({doc, state, observation, until, control, errorCode, ret
   if (retained) {
     assert(parts[3][1].textContent === content[3], 'skipped basis retains text');
     assert(parts[3][0].textContent.includes('Retained result is stale.'), 'skipped basis stale');
-    assert(parts[3][0].querySelector('details').textContent === provenance[3], 'basis provenance unchanged');
+    assert(metadata(parts[3][0], 'Retained result state') === provenance[3], 'basis provenance unchanged');
   } else {
     assert(!parts[3][0].querySelector('[data-state]'), 'skipped basis has no read frame');
     assert(!parts[3][1].querySelector('pre'), 'no invented basis');
@@ -279,7 +288,7 @@ async function basis({doc, state, observation, until, control, errorCode, retain
     inspect();
     await until('evidence basis ready', () => frameState(3, 'ready'));
     content = parts.map(part => part[1].textContent);
-    provenance = parts.map(part => part[0].querySelector('details').textContent);
+    provenance = parts.map(part => metadata(part[0]));
   }
   await control('remove');
   inspect();
@@ -297,12 +306,11 @@ async function basis({doc, state, observation, until, control, errorCode, retain
   assert(panel.textContent.includes('Requested state: retained'), 'basis requested state');
   assert(panel.textContent.includes(errorCode === 'invalid-catalog' ? 'Reported state: working' : cliFailure ? 'Reported state: null' :
     'Reported state: unavailable (service failure).'), 'actual basis failure state: ' + panel.textContent);
-  assert(panel.querySelectorAll('details').length === Number(retained) + Number(cliFailure),
-    'only actual basis provenance');
+  failureProvenance(panel, cliFailure, retained);
   if (retained) {
     assert(parts[3][1].textContent === content[3], 'failed basis retains literal text');
     assert(panel.textContent.includes('Retained result is stale.'), 'basis stale label');
-    assert([...panel.querySelectorAll('details')].at(-1).textContent === provenance[3], 'basis retained provenance');
+    assert(metadata(panel, 'Retained result state') === provenance[3], 'basis retained provenance');
   } else {
     assert(!parts[3][1].querySelector('pre'), 'no invented basis text');
     assert(!panel.textContent.includes('Retained result'), 'no invented retained basis');

@@ -37,7 +37,9 @@ Record results and limits in `implementation.md`, with evidence or commit refere
 - [ ] Implement drawer opening and keyboard-operable Needs attention, Structural, and Freshness tabs with separate observations, category counts, and category-filter persistence.
 - [ ] Wire status-all annotations and the closed-drawer attention summary to regional changes, including stale/failure changes that retain the same successful result object.
 - [x] Repair compact-disclosure assertions in browser app, empty, history, and observation flows; retain separate failure/result metadata checks. Update hostile-content control checks to permit only the four read-only filter checkboxes. Seven focused browser flows pass.
-- [ ] Repair remaining old provenance assertions exposed by the full viewer run (separate disclosure counts, retained disclosure text, and failure visibility); investigate freshness timeout/read-order failures without weakening behavior checks. Two representative failures reproduce at the starting commit.
+- [x] Repair the failure/recovery scenario assertions for compact disclosures, unchanged retained metadata, and collapsed failure visibility. All 19 failure/recovery tests pass, including timeout cases.
+- [x] Recheck freshness and read ordering without weakening behavior checks: 3 freshness/evidence flows and 21 ordering tests pass.
+- [ ] Repeat the full viewer run to identify any remaining regressions from the earlier 73 failures; focused repairs do not establish a full-suite pass.
 - [ ] Update renderer, facets, findings, evidence, and layout assertions; retain behavior checks and run tests.
 
 ## 3. Interactive neighborhood

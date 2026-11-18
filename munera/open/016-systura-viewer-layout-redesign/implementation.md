@@ -376,3 +376,20 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
   repair checklist item stays open; full regression remains scheduled. No new
   component, dependency, API, or Systura choice. Design remains synchronized
   without changes; task notes suffice for working-state orientation.
+
+
+## 2026-11-17 — slice 2g: failure/recovery regression repair
+
+- Repaired the shared browser failure scenarios to compare observation metadata,
+  not the disclosure summary that changes when a result becomes stale. Tests now
+  require one closed disclosure, separate real CLI/retained metadata, and a visible
+  failure code. Service failures still must not invent CLI provenance.
+- Verification: reproduced the old retained-provenance failure, then passed all
+  19 failure/recovery tests (including their parameterized cases), 3 freshness/
+  evidence flows, 21 ordering tests, and 96 Node tests. Existing real-service,
+  real-Chromium, repository-preservation, and recovery assertions remain. No mocks.
+- No product code, reads, dependencies, components, or design choices changed.
+  Clojure standards were read; no Clojure changed. Task notes suffice for working
+  state. Next: remaining B2 panes; repeat the full viewer suite before claiming
+  all earlier failures resolved. Focused runs did not reproduce timeout/order
+  failures and do not establish their cause in the earlier full run.
