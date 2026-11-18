@@ -1919,3 +1919,7 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
   browser checks pass. Doc counts updated (121 → 123).
 - Design-status step still blocked: it requires a `design.md` edit; this pass
   has `design.md` as read-only context.
+
+## 2026-11-18 — code-shaper review 12
+
+- Added 4 steps to be addressed. The design-status step is still open.

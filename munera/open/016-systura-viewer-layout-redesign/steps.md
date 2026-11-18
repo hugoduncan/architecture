@@ -1092,3 +1092,41 @@ Record results and limits in `implementation.md`, with evidence or commit refere
   A change to the tab list breaks keyboard navigation with no other change.
   Use `findingTabs.length` (and `length - 1` for End). Run the keyboard
   structural flow.
+
+## Code-shaper review 12 follow-up — 2026-11-18
+
+- [ ] Remove the test-only `start` and `end` fields from `modelMap` edges
+  (`viewer/presentation.mjs`). Since follow-up 38, `renderModelMap` reads only
+  `path`, `selected`, and `attention`. Only `viewer/tests/model-map.test.mjs`
+  ("map layout keeps nodes…" boundary check, and "map link paths run from start
+  to end…") reads `start` and `end`. Code-shaper review 2 and test reviews 8
+  and 9 removed the same pattern. Keep the anchors local to the edge mapping.
+  Assert the source and target boundaries through the first `M x y` point and
+  the end point of each `path`. Run the Node tests and the renderer check.
+
+- [ ] Encode the bundle expansion key in one place. `graphViewTransition`
+  (`expand` case) and `graphBundleExpanded` in `viewer/presentation.mjs` each
+  build `JSON.stringify([selected, direction, kind])`. Bundle expansion
+  depends on the two encodings staying equal; code-shaper review 11 removed
+  the same duplication for the graph focus identity (`setGraphIdentity`). Add
+  one `bundleKey(selected, direction, kind)` helper and use it in both places.
+  Keep the expansion reset rules. Run the Node tests and the keyboard bundle
+  check.
+
+- [ ] Correct the comments that follow-up 38 made stale or misplaced. In
+  `viewer/presentation.mjs`, the `graphViewTransition` comment says callers
+  "use the state identity as a render input"; no caller does now. The
+  neighborhood keys on `selected` and `expanded`, and the model map on
+  `selected`. State that a no-op transition keeps these values (and the
+  `expanded` array) identical. In `viewer/render.mjs`, the `graphLink`
+  comment ("Graph controls are native links…") now sits above
+  `setGraphIdentity`, stacked on its own comment. Move it back above
+  `graphLink`, and keep one identity comment on `setGraphIdentity`.
+
+- [ ] Simplify the neighborhood view input. `neighborhoodLayout`
+  (`viewer/presentation.mjs`) destructures `{selected, expanded}` and then
+  rebuilds `view = {selected, expanded}` for `bundleRows`. Take one `view`
+  parameter and pass it through. In `showNeighborhood` (`viewer/app.mjs`), the
+  name `node` now holds the detail input from `currentDetail()`, not the node
+  read that `node` means in `show()` and `showLinks`. Rename it (for example
+  `input`). Run the Node tests and the neighborhood check.
