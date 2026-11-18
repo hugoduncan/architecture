@@ -923,3 +923,29 @@ Record results and limits in `implementation.md`, with evidence or commit refere
   `end` is on the boundary of the target node box (inside the box, on an
   edge). Keep the node non-overlap and cluster-bounds assertions. Run the Node
   tests.
+
+## Test review 16 follow-up — 2026-11-18
+
+- [ ] Remove the object-identity and rejection assertions that fix the
+  memoization design (added in code-shaper review follow-ups 29–30):
+  `viewer/tests/list-filters.test.mjs` "outgoing attention is computed once per
+  read and reused" (`outgoing.graph === graph`, `outgoing.freshness === region`,
+  `view.outgoing === outgoing`), and the `assert.throws(... /different graphs/)`
+  and `assert.throws(... /different reads/)` checks in
+  `viewer/tests/model-map.test.mjs` and `viewer/tests/top-level.test.mjs`. These
+  assert how the app shares one value, not what the user sees. A change to
+  another caching or argument shape with the same output would fail them. The
+  design requires one attention source, so assert that: for one graph and
+  freshness read, the list rows, the map node names, and the top-level cards
+  give the same outgoing attention and unknown counts for each node, across
+  searches and filters. Keep the per-source summary check and the filtered
+  coordinate and descendant-count checks. Run the Node tests.
+
+- [ ] Replace `viewer/tests/graph-state.test.mjs` "transitions that change
+  nothing keep the state identity" (`transition(expanded, action) === expanded`).
+  State identity is the app's render-key choice (follow-up 21), not observable
+  behaviour. Assert the state values instead: after each no-op action, the
+  selection, mode, and expanded bundles are unchanged. Keep the top-level →
+  root-selection checks. If no-op re-render avoidance must be shown, check it in
+  an existing browser flow through retained focus or open disclosures after the
+  action. Run the Node tests.
