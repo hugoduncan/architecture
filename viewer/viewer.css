@@ -117,3 +117,17 @@ h2, h3, p, li, summary { overflow-wrap: anywhere; }
 .neighborhood-focus-title { display: none; }
 .neighborhood-side article:focus-within .neighborhood-focus-title,
 .neighborhood-side article:hover .neighborhood-focus-title { display: block; }
+
+/* Map coordinates use logical pixels; filtering leaves empty slots in place. */
+.model-map { max-width: 100%; overflow: auto; }
+.model-map-canvas { position: relative; }
+.model-map-canvas h3 { position: absolute; margin: 0; width: 820px; }
+.model-map-node {
+  position: absolute; box-sizing: border-box; width: 180px; min-height: 40px;
+  padding: .4rem; border: 1px solid; background: Canvas; color: CanvasText;
+  overflow-wrap: anywhere;
+}
+.model-map-node[data-selected="true"] { border-width: 3px; }
+.model-map-node span { display: none; }
+.model-map-node:focus, .model-map-node:hover { z-index: 1; }
+.model-map-node:focus span, .model-map-node:hover span { display: block; }

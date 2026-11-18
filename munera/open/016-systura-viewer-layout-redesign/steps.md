@@ -75,6 +75,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
 - [x] Implement fixed map coordinates with stable entity ordering, numeric refinement levels, ID order, deterministic multiple-parent handling, and a bounded cycle fallback.
 - [x] Test stable coordinates across input order and filter membership; include retired and cyclic nodes. Selection and width are not coordinate inputs. Integrated rendering and width checks remain below.
 - [x] Add pure map display inputs for filtered nodes, visible-endpoint edges, selection highlights, full-model outgoing attention, hidden counts, and empty states; verify stable coordinates and failed freshness without mocks.
+- [x] Render standalone fixed-position map nodes with native links, selection marks, focus-visible titles, outgoing-attention accessible names, hidden counts, and empty states; verify literal values and unchanged filtered coordinates in real Chromium.
 - [ ] Render map nodes and visible-endpoint edges with selection highlighting, status styles/text, outgoing-attention accessible names, hidden counts, and keyboard selection that stays in map mode.
 - [ ] Wire the mode switch without selection or read changes; render explicit empty, loading, stale, and failed graph states.
 - [ ] Implement Widen graph and labeled restore rails with selection and focus retention; keep the definition below the graph and all narrow-width actions reachable.

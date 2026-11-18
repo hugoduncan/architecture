@@ -821,3 +821,50 @@ export function renderTopLevelCards(container, input, select) {
   }
   container.replaceChildren(section);
 }
+
+// Full-graph coordinates remain unchanged when membership or selection changes.
+// The caller owns graph provenance and the selection action's mode behavior.
+export function renderModelMap(container, input, select) {
+  const document = container.ownerDocument;
+  const section = element(document, 'section');
+  section.className = 'model-map';
+  section.setAttribute('aria-label', 'Model map');
+  section.append(element(document, 'p',
+    `${input.visible} of ${input.total} propositions shown; ${input.hidden} hidden by list filters.`));
+  const empty = {'empty-model': 'Empty model.',
+    'no-match': 'No propositions match the list filters.'}[input.status];
+  if (empty) section.append(element(document, 'p', empty));
+  const canvas = element(document, 'div');
+  canvas.className = 'model-map-canvas';
+  canvas.style.width = `${input.width}px`;
+  canvas.style.height = `${input.height}px`;
+  for (const cluster of input.clusters) {
+    const heading = element(document, 'h3', cluster.entity);
+    heading.style.left = `${cluster.x}px`;
+    heading.style.top = `${cluster.y}px`;
+    canvas.append(heading);
+    for (const item of cluster.nodes) {
+      const {node, attention} = item;
+      const name = `${node.id}: ${node.title}`;
+      const mark = `${attention.attention} outgoing links need attention; ${attention.unknown} unknown`;
+      const control = element(document, 'a', node.id);
+      control.className = 'model-map-node';
+      control.href = '#neighborhood';
+      control.dataset.graphControl = JSON.stringify(['model-map', node.id]);
+      control.dataset.selected = String(item.selected);
+      control.setAttribute('aria-label', `${name}; ${mark}. Freshness is separate; not approval.`);
+      if (item.selected) control.setAttribute('aria-current', 'true');
+      control.title = `${name}; ${mark}`;
+      control.style.left = `${item.x}px`;
+      control.style.top = `${item.y}px`;
+      control.append(element(document, 'span', `${name}; ${mark}`));
+      control.addEventListener('click', event => {
+        event.preventDefault();
+        select(node.id);
+      });
+      canvas.append(control);
+    }
+  }
+  section.append(canvas);
+  container.replaceChildren(section);
+}

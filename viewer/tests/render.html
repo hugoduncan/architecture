@@ -2,8 +2,8 @@
 <link rel="stylesheet" href="../viewer.css">
 <div id="list"></div><div id="detail"></div><pre id="result">NOT RUN</pre>
 <script type="module">
-import { topLevelCards, neighborhoodLayout, findingsAttention, listItems, detail } from '../presentation.mjs';
-import { renderTopLevelCards, preserveRenderInteraction, renderNeighborhoodLayout, renderFindingsAttention, renderRelationshipAttention, renderRelationshipTitles, renderList, renderDetail, renderDetailFreshness, renderRegionObservation, renderEvidenceAgreement } from '../render.mjs';
+import { modelMap, topLevelCards, neighborhoodLayout, findingsAttention, listItems, detail } from '../presentation.mjs';
+import { renderModelMap, renderTopLevelCards, preserveRenderInteraction, renderNeighborhoodLayout, renderFindingsAttention, renderRelationshipAttention, renderRelationshipTitles, renderList, renderDetail, renderDetailFreshness, renderRegionObservation, renderEvidenceAgreement } from '../render.mjs';
 const assert = (value, message) => { if (!value) throw Error(message); };
 try {
   const hostile = '<img src="https://example.invalid/attack" onerror="alert(1)">';
@@ -320,6 +320,31 @@ try {
     [rootsGraph, 'absent', 'No top-level requirements match']]) {
     renderTopLevelCards(target, topLevelCards(graph, listItems(graph, search), null), select);
     assert(target.textContent.includes(message) && !target.querySelector('a'), 'distinct empty card state');
+  }
+
+  const mapInput = modelMap(rootsGraph, listItems(rootsGraph, ''), 'OTHER', null);
+  renderModelMap(target, mapInput, select);
+  assert(target.querySelectorAll('.model-map-node').length === 3, 'all visible map nodes');
+  const mapControl = target.querySelector('[aria-current="true"]');
+  mapControl.focus();
+  assert(document.activeElement === mapControl && mapControl.getAttribute('aria-label').includes('1 unknown'),
+    'selected map node has focus and outgoing unknown count');
+  assert(getComputedStyle(mapControl.querySelector('span')).display !== 'none', 'map focus exposes full title');
+  assert(target.textContent.includes(hostile) && !target.querySelector('img'), 'map labels remain literal');
+  const position = [mapControl.style.left, mapControl.style.top];
+  mapControl.click();
+  assert(selected === 'OTHER', 'map native link selects exact identity');
+  renderModelMap(target, modelMap(rootsGraph, listItems(rootsGraph, 'OTHER'), 'OTHER', null), select);
+  const filteredControl = target.querySelector('a');
+  assert(filteredControl.style.left === position[0] && filteredControl.style.top === position[1],
+    'filter does not move map nodes');
+  assert(target.textContent.includes('1 of 3 propositions shown; 2 hidden'), 'map hidden counts');
+  assert(target.querySelector('.model-map-canvas').style.width === `${mapInput.width}px`, 'filter retains canvas bounds');
+  for (const [graph, search, message] of [
+    [{nodes: [], edges: []}, '', 'Empty model.'],
+    [rootsGraph, 'absent', 'No propositions match the list filters.']]) {
+    renderModelMap(target, modelMap(graph, listItems(graph, search), null, null), select);
+    assert(target.textContent.includes(message) && !target.querySelector('a'), 'distinct empty map state');
   }
 
   renderEvidenceAgreement(target, {result: 'Evidence disagrees', note: 'Not approval',

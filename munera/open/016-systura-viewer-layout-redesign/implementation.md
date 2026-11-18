@@ -891,3 +891,20 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
   and canvas bounds when filtering; do not repack. No dependency, component, read,
   or project choice changed. Design scope is unchanged. Task notes suffice because
   no implemented UI feature or project structure changed.
+
+
+## 2026-11-18 — slice 4g: map node renderer
+
+- Added standalone `renderModelMap` in the existing renderer. Native node links
+  retain full-model pixel positions and canvas bounds after filtering. Selection,
+  full focus-visible titles, outgoing attention/unknown counts, and empty states
+  are explicit. The caller owns graph provenance and selection mode behavior.
+- Verification: all 113 Node tests and the real-Chromium renderer check passed
+  without mocks. DOM checks cover literal hostile values, focus, selection,
+  unknown attention, hidden counts, and unchanged filtered positions/bounds.
+  Full regression and application keyboard/narrow measurements were not run.
+- Next: render visible-endpoint edges with direction, status styles/text, and
+  separate freshness facts before app wiring. No new read, dependency, component,
+  or project choice. Clojure standards were read; no Clojure changed. Design
+  scope is unchanged. Task notes suffice for this unwired renderer; no completed
+  feature or project structure shift requires a working-state update.
