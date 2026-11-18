@@ -2,7 +2,7 @@
 <div id="list"></div><div id="detail"></div><pre id="result">NOT RUN</pre>
 <script type="module">
 import { listItems, detail } from '../presentation.mjs';
-import { renderRelationshipTitles, renderList, renderDetail, renderDetailFreshness, renderRegionObservation, renderEvidenceAgreement } from '../render.mjs';
+import { renderRelationshipAttention, renderRelationshipTitles, renderList, renderDetail, renderDetailFreshness, renderRegionObservation, renderEvidenceAgreement } from '../render.mjs';
 const assert = (value, message) => { if (!value) throw Error(message); };
 try {
   const hostile = '<img src="https://example.invalid/attack" onerror="alert(1)">';
@@ -85,6 +85,35 @@ try {
   }
   renderRelationshipTitles(links, graphRegion);
   assert(titleAnnotation.textContent === hostile, 'same-result recovery restores annotation');
+
+  renderDetail(target, {...splitInput, outgoing: detail({...splitInput,
+    outgoing: [edge, attentionGraph.edges[0], {...attentionGraph.edges[0], target: 'R3'}],
+    incoming: []}, 'node').outgoing}, select, {linksContainer: links, graphContainer: graph});
+  document.body.append(links);
+  const opener = links.querySelector('button');
+  opener.focus();
+  links.querySelector('details').open = true;
+  renderRelationshipAttention(links, freshness);
+  assert(links.querySelector('[data-attention-group="attention"] article').textContent.includes('No reviewed pin'),
+    'known attention is grouped first with text');
+  assert(links.querySelector('[data-attention-group="unknown"] article').textContent.includes('Missing freshness entry'),
+    'unmatched links remain unknown');
+  assert(links.querySelector('[data-attention-group="other"] article').textContent.includes('Not reviewable'),
+    'non-reviewable links remain separate');
+  assert(document.activeElement === opener && opener.closest('article').querySelector('details').open,
+    'group moves preserve focus and disclosures');
+  for (const state of [{stale: true}, {phase: 'loading'}, {failure: {code: 'failed'}}]) {
+    renderRelationshipAttention(links, {...freshness, ...state});
+    assert(links.querySelector('[data-attention-group="attention"]').hidden &&
+      links.querySelectorAll('[data-attention-group="unknown"] article').length === 2,
+      'retained status cannot provide current attention');
+  }
+  renderRelationshipAttention(links, freshness);
+  assert(!links.querySelector('[data-attention-group="attention"]').hidden &&
+    links.querySelector('[data-link-freshness-provenance]').textContent.includes('working'),
+    'same-result recovery restores current groups with provenance');
+  assert(links.querySelectorAll('article').length === 3, 'all node-owned edges retained');
+  links.remove();
 
   const counts = list.querySelector('[role="status"]');
   assert(counts?.textContent.includes('Showing 1 of 1'), 'live result counts');

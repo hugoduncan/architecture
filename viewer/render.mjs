@@ -1,4 +1,4 @@
-import {representation, priority, regionIntents, nestedIntents, listMembership, neighborhood, detailFreshness, endpointAnnotation} from './presentation.mjs';
+import {representation, priority, regionIntents, nestedIntents, listMembership, neighborhood, detailFreshness, endpointAnnotation, edgeAttention} from './presentation.mjs';
 
 // DOM boundary: authored values enter textContent only, never markup or URLs.
 function element(document, tag, text) {
@@ -166,17 +166,21 @@ function renderRelationships(container, input, select, inspect) {
     const section = element(document, 'section');
     section.setAttribute('aria-label', `${direction} relationships`);
     section.append(element(document, 'h3', `${direction} relationships`));
+    section.dataset.relationshipDirection = direction;
     if (!input[direction].length) section.append(element(document, 'p', 'None.'));
     for (const edge of input[direction]) {
       const row = element(document, 'article');
       semanticEntity(row, 'relationship', regionIntents.detail, edge);
+      row.relationshipEdge = edge;
       const line = element(document, 'div');
       line.className = 'relationship-line';
       line.append(element(document, 'span', `${direction} · ${edge.kind}`),
         button(document, `Open ${edge.endpoint}`, edge.endpoint, select));
       const title = element(document, 'span');
       title.dataset.graphEndpoint = edge.endpoint;
-      line.append(title);
+      const attention = element(document, 'span');
+      attention.dataset.linkAttention = '';
+      line.append(title, attention);
       inspectControl(line, edge, 'detail', inspect);
       const disclosure = element(document, 'details');
       disclosure.append(element(document, 'summary', `Link facts: ${edge.endpoint}`),
@@ -187,7 +191,9 @@ function renderRelationships(container, input, select, inspect) {
       membership.dataset.listEndpoint = edge.endpoint;
       const provenance = element(document, 'p');
       provenance.dataset.graphTitleProvenance = edge.endpoint;
-      disclosure.append(membership, provenance);
+      const freshness = element(document, 'p');
+      freshness.dataset.linkFreshnessProvenance = '';
+      disclosure.append(membership, provenance, freshness);
       row.append(line, disclosure);
       section.append(row);
     }
@@ -261,6 +267,43 @@ export function renderRelationshipTitles(container, graphRegion) {
     const provenance = label.closest('article').querySelector('[data-graph-title-provenance]');
     provenance.textContent = `Graph observation: ${JSON.stringify(annotation.observation)}; ` +
       `state: ${JSON.stringify(annotation.state)}`;
+  }
+}
+
+// Move existing rows rather than rebuilding controls or losing open disclosures.
+export function renderRelationshipAttention(container, freshnessRegion) {
+  const document = container.ownerDocument;
+  const focused = document.activeElement;
+  for (const section of container.querySelectorAll('[data-relationship-direction]')) {
+    const rows = [...section.querySelectorAll('article')];
+    if (!rows.length) continue;
+    const annotated = rows.map(row => ({row, edge: row.relationshipEdge,
+      attention: edgeAttention(row.relationshipEdge, freshnessRegion)}));
+    annotated.sort((a, b) => a.attention.rank - b.attention.rank ||
+      a.edge.kind.localeCompare(b.edge.kind) || a.edge.endpoint.localeCompare(b.edge.endpoint));
+    for (const [group, label] of [['attention', 'Needs attention'], ['unknown', 'Unknown'], ['other', 'Other']]) {
+      let holder = section.querySelector(`[data-attention-group="${group}"]`);
+      if (!holder) {
+        holder = element(document, 'section');
+        holder.dataset.attentionGroup = group;
+        holder.append(element(document, 'h4', label));
+        section.append(holder);
+      }
+      const members = annotated.filter(item => item.attention.group === group);
+      holder.hidden = members.length === 0;
+      for (const {row, attention} of members) {
+        row.querySelector('[data-link-attention]').textContent =
+          `Freshness: ${attention.message}`;
+        row.querySelector('[data-link-freshness-provenance]').textContent =
+          `Freshness observation: ${JSON.stringify(attention.observation)}; ` +
+          `CLI status: ${attention.entry?.status ?? 'unavailable'}; ` +
+          `retained annotation: ${JSON.stringify(attention.retained ?? null)}`;
+        holder.append(row);
+      }
+    }
+  }
+  if (focused && container.contains(focused) && document.activeElement !== focused) {
+    focused.focus({preventScroll: true});
   }
 }
 

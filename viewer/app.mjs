@@ -2,7 +2,7 @@ import {exactStatusEntry} from './basis.mjs';
 import {ReadDriver} from './driver.mjs';
 import {basisMessage, evidenceAgreement, evidenceDetails, basisSelection, listItems, modelSummary, detail, retainedHistory, historicalText, structuralFindings, freshnessFindings} from './presentation.mjs';
 import {emptyRegion, regionDisplay} from './regions.mjs';
-import {renderEvidenceComparison, renderEvidenceAgreement, renderEvidenceFacts, renderEvidenceEndpoint, renderBasis, renderHistory, renderHistoricalText, renderDetailFreshness, renderFreshnessFindings, renderStructuralFindings, renderMembership, renderRelationshipTitles, renderSummary, renderFilters, renderList, renderRegionObservation, renderDetail} from './render.mjs';
+import {renderEvidenceComparison, renderEvidenceAgreement, renderEvidenceFacts, renderEvidenceEndpoint, renderBasis, renderHistory, renderHistoricalText, renderDetailFreshness, renderFreshnessFindings, renderStructuralFindings, renderMembership, renderRelationshipTitles, renderRelationshipAttention, renderSummary, renderFilters, renderList, renderRegionObservation, renderDetail} from './render.mjs';
 
 const byId = id => document.getElementById(id);
 const driver = new ReadDriver();
@@ -174,6 +174,7 @@ function show() {
     showMembership();
   }
   renderRelationshipTitles(byId('relationships'), region('graph'));
+  renderRelationshipAttention(byId('relationships'), freshness);
   const detailStatus = region('detail-status');
   update(byId('detail-freshness-content'), [node, detailStatus.good, detailStatus.failure], () => renderDetailFreshness(byId('detail-freshness-content'),
     node ? detail(node.result, node.observation.loadedAt) : null,

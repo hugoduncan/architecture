@@ -467,3 +467,23 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
 - Next slice must add freshness annotation/grouping without moving source-status
   facts into node-owned fields. Task notes suffice for this partial UI change;
   no completed feature or structure shift requires a working-state update.
+
+
+## 2026-11-17 — slice 2l: links-pane attention
+
+- Links now use Needs attention, Unknown, and Other groups per direction, ordered
+  by the existing freshness ranks, kind, and endpoint. Node facts and exact pins
+  remain unchanged in disclosures; status-all provenance and retained annotations
+  are separate. Every show pass recomputes attention, including failure/stale
+  changes and recovery with the same successful result.
+- Existing rows move between groups instead of rebuilding controls. Open
+  disclosures and keyboard focus survive moves. No new reads, dependencies,
+  components, or project choices. Design scope is unchanged. Next: findings
+  drawer, closed summary, and remaining-viewport sizing; keep evidence Close
+  restoration aware of drawer visibility.
+- Verification: all 96 Node tests, the real-Chromium renderer test, three keyboard
+  flows, and the narrow layout test passed. Added DOM checks for grouping,
+  unavailable freshness, recovery, complete links, provenance, and focus retention.
+  No mocks; no Clojure changed. Full regression and final desktop measurements
+  remain scheduled. Task notes suffice; no completed feature or structure shift
+  requires a working-state update.
