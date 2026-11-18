@@ -420,6 +420,10 @@ try {
     lineStyle(path) === attentionStyle), 'known attention links share one line style');
   assert(paths[0].dataset.attention === 'other' && new Set([attentionStyle, unknownStyle,
     lineStyle(paths[0])]).size === 3, 'attention, unknown, and other links have different line styles');
+  const mapLegend = target.querySelector('.model-map [aria-label="Graph status legend"]');
+  assert(mapLegend && statusLegend.textContent === mapLegend.textContent &&
+    ['attention', 'unknown', 'other'].every(group => mapLegend.querySelector(`[data-attention="${group}"]`)),
+    'map and neighborhood use one line-style legend');
   assert(target.textContent.includes('No reviewed pin') && target.textContent.includes('working'),
     'attention text and observation stay available separately');
   for (const [graph, search, message] of [

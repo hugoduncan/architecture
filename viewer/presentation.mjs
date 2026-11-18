@@ -521,7 +521,7 @@ export function neighborhoodLayout(input, graphRegion, freshnessRegion,
     return {total: member.total, hidden: member.hidden, unknown: member.unknown,
       nodes: nodes.map((node, index) => ({...node,
         column: compact ? index % 2 : 0, row: compact ? Math.floor(index / 2) : index})),
-      compact, columns: compact ? 2 : 1};
+      compact};
   };
   return {center: membership.center, incoming: side('incoming'), outgoing: side('outgoing')};
 }

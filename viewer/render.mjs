@@ -339,6 +339,26 @@ export function renderRelationshipAttention(container, freshnessRegion) {
   }
 }
 
+// One group-to-line-style rule for both graph modes. The `data-attention`
+// values select the line styles in viewer.css.
+const graphLineStyles = [
+  ['attention', 'Dashed', 'needs attention — stale, committed-target mismatch, or no reviewed pin.'],
+  ['unknown', 'Dotted', 'unknown — missing, conflicting, or unavailable freshness.'],
+  ['other', 'Solid', 'other — fresh, pending with a matching committed target, or not reviewable.'],
+];
+
+function graphStatusLegend(document) {
+  const legend = element(document, 'ul');
+  legend.className = 'graph-status-legend';
+  legend.setAttribute('aria-label', 'Graph status legend');
+  for (const [group, line, meaning] of graphLineStyles) {
+    const item = element(document, 'li', `${line}: ${meaning}`);
+    item.dataset.attention = group;
+    legend.append(item);
+  }
+  return legend;
+}
+
 // Render computed slots without borrowing relationship facts from graph annotations.
 // The application owns selection, expansion, and observation updates.
 export function renderNeighborhoodLayout(container, input, select, expand) {
@@ -347,20 +367,9 @@ export function renderNeighborhoodLayout(container, input, select, expand) {
   section.className = 'interactive-neighborhood';
   section.setAttribute('aria-label', 'Selectable neighborhood');
   section.append(element(document, 'p',
-    'Arrows run from source to target. Freshness is separate from node relationships; fresh is not approval.'));
-  const legend = element(document, 'ul');
-  legend.className = 'graph-status-legend';
-  legend.setAttribute('aria-label', 'Graph status legend');
-  for (const [group, text] of [
-    ['attention', 'Dashed: needs attention — stale, committed-target mismatch, or no reviewed pin.'],
-    ['unknown', 'Dotted: unknown — missing, conflicting, or unavailable freshness.'],
-    ['other', 'Solid: other — fresh, pending with a matching committed target, or not reviewable. Bundles keep their status counts.'],
-  ]) {
-    const item = element(document, 'li', text);
-    item.dataset.attention = group;
-    legend.append(item);
-  }
-  section.append(legend);
+    'Arrows run from source to target. Freshness is separate from node relationships; fresh is not approval. ' +
+    'Bundles keep their status counts.'));
+  section.append(graphStatusLegend(document));
   const diagram = element(document, 'div');
   diagram.className = 'neighborhood-slots';
   const center = element(document, 'div', `Selected: ${input.center.id}`);
@@ -789,8 +798,8 @@ export function renderModelMap(container, input, select) {
   canvas.style.width = `${input.width}px`;
   canvas.style.height = `${input.height}px`;
   section.append(element(document, 'p',
-    'Arrows run from source to target. Selected links are emphasized: dashed means attention, ' +
-    'dotted means unknown, solid means other. Freshness is separate; fresh is not approval.'));
+    'Arrows run from source to target. Selected links are emphasized. Freshness is separate; fresh is not approval.'));
+  section.append(graphStatusLegend(document));
   const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   svg.classList.add('model-map-edges');
   svg.setAttribute('width', input.width);

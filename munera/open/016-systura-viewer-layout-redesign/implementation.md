@@ -1696,3 +1696,16 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
 ## 2026-11-18 — code-shaper review 7
 
 - Added 2 steps to be addressed. The design-status step is still open.
+
+## 2026-11-18 — review follow-up 27: code-shaper review 7
+
+- Addressed 2 review steps.
+- `neighborhoodLayout` sides no longer return `columns`; `compact` is the one form.
+- `graphLineStyles` (`[group, line, meaning]`) and `graphStatusLegend` in
+  `viewer/render.mjs` give one legend for both modes; the map shows the same
+  legend list in place of its sentence. The bundle note moved to the
+  neighborhood intro. New renderer check: map and neighborhood legend text match.
+- Checks: 116 Node tests; renderer and neighborhood browser tests pass. Full
+  viewer suite not repeated. Doc counts unchanged.
+- Design-status step still blocked: it requires a `design.md` edit; this pass
+  has `design.md` as read-only context.

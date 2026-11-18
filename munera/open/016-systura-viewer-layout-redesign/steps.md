@@ -760,7 +760,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
 
 ## Code-shaper review 7 follow-up — 2026-11-18
 
-- [ ] Remove the unused `columns` field of `neighborhoodLayout`
+- [x] Remove the unused `columns` field of `neighborhoodLayout`
   (`viewer/presentation.mjs`, about line 524). Each side returns both
   `compact` and `columns: compact ? 2 : 1`, but `renderNeighborhoodLayout`
   reads only `compact` and the `column`/`row` of each node, and no test reads
@@ -769,7 +769,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
   Code-shaper reviews 2 and 3 and test reviews 8 and 9 removed the same
   pattern. Remove `columns`. Run the Node tests and the renderer check.
 
-- [ ] Use one legend for the graph line styles in `viewer/render.mjs`.
+- [x] Use one legend for the graph line styles in `viewer/render.mjs`.
   `renderNeighborhoodLayout` writes the line-style meanings as legend items
   ("Dashed: needs attention — …", "Dotted: unknown — …", "Solid: other — …"),
   and `renderModelMap` writes them again as a sentence ("dashed means
