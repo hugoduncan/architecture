@@ -26,11 +26,14 @@ const context = () => ({selected: graphState.selected, evidence, state: byId('st
 
 // Each render boundary owns its inputs and its local interaction state.
 const shownInputs = new WeakMap();
-function update(container, inputs, render) {
+function changed(container, inputs) {
   const previous = shownInputs.get(container);
-  if (previous && inputs.every((value, index) => value === previous[index])) return;
+  if (previous && inputs.every((value, index) => value === previous[index])) return false;
   shownInputs.set(container, inputs);
-  preserveRenderInteraction(container, render);
+  return true;
+}
+function update(container, inputs, render) {
+  if (changed(container, inputs)) preserveRenderInteraction(container, render);
 }
 
 // Tabs change visibility only; each stream keeps its category and observation.
@@ -72,10 +75,10 @@ function currentList() {
   return shownList;
 }
 
-// Filter controls change the list, the membership, and the graph area together.
+// Filter controls change the list, the links annotations, and the graph area together.
 function showList() {
   showListPane();
-  showMembership();
+  showLinks();
   showGraph();
 }
 
@@ -90,10 +93,9 @@ function showListPane() {
   update(byId('list'), key, () => renderList(byId('list'), input, select));
 }
 
-// Mode changes visibility only; each mode has its own render boundary.
+// Mode changes visibility only; each mode has its own render boundary. Graph
+// state changes belong to show() and the event handlers, not to this render.
 function showGraph() {
-  graphState = graphViewTransition(graphState, {type: 'observations',
-    graph: region('graph').good, node: region('detail-node').good});
   const {mode} = graphState;
   byId('graph-mode').value = mode;
   byId('neighborhood').hidden = mode !== 'neighborhood';
@@ -149,9 +151,18 @@ function showNeighborhood() {
   });
 }
 
-function showMembership() {
-  renderMembership(byId('relationships'), region('graph').good?.result,
-    currentList().value ?? {items: []});
+// One boundary for the links-pane annotations. It runs after the detail render
+// and moves existing rows, so it does not restore disclosures by index.
+function showLinks() {
+  const links = byId('relationships');
+  const node = region('detail-node').good;
+  const listed = currentList().value;
+  const graphRegion = region('graph');
+  const freshness = region('freshness');
+  if (!changed(links, [node, graphRegion, freshness, listed])) return;
+  renderMembership(links, graphRegion.good?.result, listed ?? {items: []});
+  renderRelationshipTitles(links, graphRegion);
+  renderRelationshipAttention(links, freshness);
 }
 
 function inspect(edge, location) {
@@ -237,8 +248,11 @@ function show() {
     {failed: Boolean(freshness.failure), inspect,
       changeCategory: value => { categories.freshness = value; show(); }}));
   const graph = region('graph').good;
-  // Each graph-area render runs once per change: list pane, then membership
-  // after the detail render (both write the links pane), then the graph modes.
+  // A driver change is the only source of new graph or node observations.
+  graphState = graphViewTransition(graphState, {type: 'observations',
+    graph, node: region('detail-node').good});
+  // Each graph-area render runs once per change: list pane, then the links
+  // annotations after the detail render (both write the links pane), then the graph modes.
   const listChanged = graph !== shownGraph || freshness !== shownListFreshness;
   if (listChanged) {
     showListPane();
@@ -263,10 +277,8 @@ function show() {
       for (const id of ['detail', 'relationships', 'neighborhood']) byId(id).replaceChildren();
     }
   }
-  if (listChanged || nodeChanged) showMembership();
+  showLinks();
   showGraph();
-  renderRelationshipTitles(byId('relationships'), region('graph'));
-  renderRelationshipAttention(byId('relationships'), freshness);
   const detailStatus = region('detail-status');
   update(byId('detail-freshness-content'), [node, detailStatus.good, detailStatus.failure], () => renderDetailFreshness(byId('detail-freshness-content'),
     node ? detail(node.result, node.observation.loadedAt) : null,

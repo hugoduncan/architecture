@@ -354,8 +354,7 @@ export function findingsAttention(region) {
   const groups = value => value ? ['attention', 'unknown'].map(group => ({
     group, items: value.items.filter(item => item.group === group).sort(findingsOrder)
   })) : null;
-  return {state, observation: region?.good?.observation ?? null,
-    current: available ? summary : null, retained,
+  return {observation: region?.good?.observation ?? null,
     groups: available ? groups(summary) : null, retainedGroups: groups(retained),
     message: `Freshness observation (${state}): ${available ? counts(summary)
       : 'current attention counts unavailable'}.` + (retained
@@ -367,16 +366,29 @@ function outgoingAttention(graph, region) {
     attentionSummary(graph.edges.filter(edge => edge.source === node.id), region)]));
 }
 
+// Displayed freshness facts: one shape for every annotation disclosure. Sort and
+// bundle fields stay internal.
+export function freshnessFacts(attention) {
+  const retained = attention.retained;
+  return {message: attention.message, observation: attention.observation,
+    'CLI status': attention.entry?.status ?? 'unavailable',
+    'retained classification': retained
+      ? {group: retained.group, message: retained.message, stale: true} : null};
+}
+
+// Displayed graph-annotation facts, separate from freshness provenance.
+export function graphFacts(annotation) {
+  return {title: annotation.title, type: annotation.type,
+    observation: annotation.observation, cause: annotation.cause || null};
+}
+
 // These fields belong to the graph observation, never to the node-read edge.
 export function endpointAnnotation(id, region) {
   const unavailable = regionAvailability(region, 'Graph').cause;
   const node = !unavailable ? region.good.result.nodes.find(item => item.id === id) : null;
   const cause = unavailable || (!node ? 'Endpoint absent from graph' : '');
   return {id, title: node?.title ?? null, type: node?.type ?? null,
-    observation: region?.good?.observation ?? null,
-    state: {phase: region?.phase ?? 'idle', stale: region?.stale ?? false,
-      failure: region?.failure ?? null},
-    cause, message: cause ? `Title unavailable; ${cause}. Type unavailable; retained despite type filters.` : ''};
+    observation: region?.good?.observation ?? null, cause, message: cause ? `Title unavailable; ${cause}. Type unavailable; retained despite type filters.` : ''};
 }
 
 // Keep complete node-owned rows separate from the filtered graph inputs. Count
@@ -628,6 +640,7 @@ function modelMapLayout(graph) {
     nodes.push(node);
     entities.set(node.entity, nodes);
   }
+  let height = 0;
   const clusters = [...entities].sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]))
     .map(([entity, nodes], index) => {
       const lastLevel = Math.max(-1, ...nodes.filter(node => levels.has(node.id)).map(node => levels.get(node.id)));
@@ -649,12 +662,11 @@ function modelMapLayout(graph) {
         });
         y += Math.ceil(items.length / mapColumns) * mapRow;
       }
-      return {entity, x: index * mapClusterStep, y: 0, width: mapClusterWidth, height: y,
-        nodes: positioned};
+      height = Math.max(height, y);
+      return {entity, x: index * mapClusterStep, width: mapClusterWidth, nodes: positioned};
     });
   return {clusters, node: {width: mapNode.width, height: mapNode.height},
-    width: clusters.length ? clusters.length * mapClusterStep - mapClusterGap : 0,
-    height: Math.max(0, ...clusters.map(cluster => cluster.height))};
+    width: clusters.length ? clusters.length * mapClusterStep - mapClusterGap : 0, height};
 }
 
 // Membership and annotations never repack the full-model coordinate canvas.

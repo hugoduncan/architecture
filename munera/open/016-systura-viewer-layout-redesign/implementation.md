@@ -1616,3 +1616,23 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
 ## 2026-11-18 — code-shaper review 3
 
 - Added 4 steps to be addressed. The design-status step is still open.
+
+## 2026-11-18 — review follow-up 23: code-shaper review 3
+
+- Addressed 4 of 5 open review steps.
+- `show()` applies the graph `observations` transition once; `showGraph` only
+  sets mode visibility and renders.
+- `freshnessFacts` and `graphFacts` (presentation) give one displayed shape;
+  the neighborhood, map, top-level cards, and links pane use them. Map
+  disclosures keep the literal graph edge. `endpointAnnotation` drops `state`.
+- `showLinks()` applies membership, titles, and attention, keyed on node,
+  graph region, freshness region, and list input. It uses a key check without
+  `preserveRenderInteraction`, because rows move and index-based disclosure
+  restoration would be wrong.
+- Removed cluster `y`/`height` (CSS `top: 0`) and `findingsAttention`
+  `current`/`retained`/`state`; tests use `groups`, `retainedGroups`, `message`.
+- Checks: 114 Node tests; renderer, 4 keyboard flows, neighborhood, layout,
+  empty, findings-freshness, evidence-app, and observation browser tests pass.
+  Full viewer suite not repeated.
+- Design-status step still blocked: it requires a `design.md` edit; this pass
+  has `design.md` as read-only context.

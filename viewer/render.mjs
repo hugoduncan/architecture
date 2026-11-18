@@ -1,4 +1,4 @@
-import {representation, priority, regionIntents, nestedIntents, listMembership, detailFreshness, endpointAnnotation, orderByAttention} from './presentation.mjs';
+import {representation, priority, regionIntents, nestedIntents, listMembership, detailFreshness, endpointAnnotation, orderByAttention, freshnessFacts, graphFacts} from './presentation.mjs';
 
 // Keep local interaction state across replacement, without relying on graph labels.
 export function preserveRenderInteraction(container, render) {
@@ -39,6 +39,11 @@ function fields(document, values) {
       typeof value === 'string' ? value : JSON.stringify(value)));
   }
   return list;
+}
+
+// One-line text form of displayed facts, for rows that show facts without a list.
+function factText(values) {
+  return Object.entries(values).map(([key, value]) => `${key}: ${JSON.stringify(value)}`).join('; ');
 }
 
 function button(document, label, id, select) {
@@ -297,8 +302,7 @@ export function renderRelationshipTitles(container, graphRegion) {
     label.textContent = annotation.title === null
       ? `Title unavailable; ${annotation.cause}` : annotation.title;
     const provenance = label.closest('article').querySelector('[data-graph-title-provenance]');
-    provenance.textContent = `Graph observation: ${JSON.stringify(annotation.observation)}; ` +
-      `state: ${JSON.stringify(annotation.state)}`;
+    provenance.textContent = `Graph annotation: ${factText(graphFacts(annotation))}`;
   }
 }
 
@@ -325,9 +329,7 @@ export function renderRelationshipAttention(container, freshnessRegion) {
         row.querySelector('[data-link-attention]').textContent =
           `Freshness: ${attention.message}`;
         row.querySelector('[data-link-freshness-provenance]').textContent =
-          `Freshness observation: ${JSON.stringify(attention.observation)}; ` +
-          `CLI status: ${attention.entry?.status ?? 'unavailable'}; ` +
-          `retained annotation: ${JSON.stringify(attention.retained ?? null)}`;
+          `Freshness annotation: ${factText(freshnessFacts(attention))}`;
         holder.append(row);
       }
     }
@@ -395,7 +397,7 @@ export function renderNeighborhoodLayout(container, input, select, expand) {
           `${edge.source} → ${edge.target}; ${edge.kind}; ${attention.message}`));
         const metadata = element(document, 'details');
         metadata.append(element(document, 'summary', 'Separate annotations'),
-          fields(document, {graph: annotation, freshness: attention}));
+          fields(document, {graph: graphFacts(annotation), freshness: freshnessFacts(attention)}));
         row.append(element(document, 'p', annotation.message), metadata);
       }
       slots.append(row);
@@ -760,8 +762,7 @@ export function renderTopLevelCards(container, input, select) {
       for (const item of card.attention.items) {
         facts.append(element(document, 'p',
           `${item.edge.source} → ${item.edge.target}; ${item.edge.kind}: ${item.message}`),
-        fields(document, {observation: item.observation, status: item.entry?.status ?? 'unavailable',
-          retained: item.retained ?? null}));
+        fields(document, freshnessFacts(item)));
       }
       row.append(facts);
       entity.append(row);
@@ -820,14 +821,13 @@ export function renderModelMap(container, input, select) {
     row.dataset.selected = String(item.selected);
     row.append(element(document, 'summary',
       `${item.selected ? 'Selected link: ' : ''}${edge.source} → ${edge.target}; ${edge.kind}; ${attention.message}`),
-    fields(document, {graph: edge, freshness: attention}));
+    fields(document, {graph: edge, freshness: freshnessFacts(attention)}));
     facts.append(row);
   });
   canvas.append(svg);
   for (const cluster of input.clusters) {
     const heading = element(document, 'h3', cluster.entity);
     heading.style.left = `${cluster.x}px`;
-    heading.style.top = `${cluster.y}px`;
     heading.style.width = `${cluster.width}px`;
     canvas.append(heading);
     for (const item of cluster.nodes) {

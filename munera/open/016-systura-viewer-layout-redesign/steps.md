@@ -621,7 +621,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
 
 ## Code-shaper review 3 follow-up — 2026-11-18
 
-- [ ] Do not change graph state in a render function. `showGraph` in
+- [x] Do not change graph state in a render function. `showGraph` in
   `viewer/app.mjs` starts with a `graphViewTransition` `observations` action,
   so a render call can reset bundle expansion. `showList` (filter controls) and
   the graph-mode handler also call `showGraph`, but only a driver change can
@@ -630,7 +630,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
   mode visibility and render. Keep the expansion reset rules and the render
   keys. Run the Node tests and the keyboard bundle and neighborhood checks.
 
-- [ ] Use one shape for the freshness and graph annotation disclosures.
+- [x] Use one shape for the freshness and graph annotation disclosures.
   `renderNeighborhoodLayout` shows `fields({graph: annotation, freshness:
   attention})`, and `renderModelMap` shows `fields({graph: edge, freshness:
   attention})`. These dump the complete internal objects, including the sort
@@ -645,7 +645,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
   (title, type, observation, cause). Keep the separate graph and freshness
   provenance. Run the renderer check and the neighborhood check.
 
-- [ ] Give the links-pane annotations one render boundary. `show()` calls
+- [x] Give the links-pane annotations one render boundary. `show()` calls
   `renderRelationshipTitles` and `renderRelationshipAttention` on every driver
   change, with no input key, and `showMembership` is a third separate writer
   to `#relationships`. The other regions use `update` with their inputs. Thus
@@ -657,7 +657,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
   disclosures, and focus. Run the Node tests, the renderer check, and the
   keyboard occurrences flow.
 
-- [ ] Remove the unused and test-only output fields that remain.
+- [x] Remove the unused and test-only output fields that remain.
   `modelMapLayout` gives each cluster `y: 0`, which never changes, and
   `height`, which no renderer or test reads; `renderModelMap` sets the heading
   top from the constant. `findingsAttention` returns `current`, `retained`,

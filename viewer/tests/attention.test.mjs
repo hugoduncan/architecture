@@ -78,9 +78,11 @@ test('findings totals belong only to status-all and count ambiguous edges once',
     {...pending, target: 'R3', comparison: 'match'}, pending]);
   const input = findingsAttention(region);
   assert.equal(input.observation, region.good.observation);
-  assert.deepEqual([input.current.items.length, input.current.attention, input.current.unknown], [3, 1, 1]);
+  // The duplicated R1 entry is one ambiguous (unknown) edge, not two.
+  assert.deepEqual(input.groups.map(({group, items}) => [group, items.map(item => item.edge.target)]),
+    [['attention', ['R2']], ['unknown', ['R1']]]);
   assert.match(input.message, /1 need attention; 1 unknown/);
-  assert.equal(input.retained, null);
+  assert.equal(input.retainedGroups, null);
 });
 
 test('findings unavailable counts never imply zero attention, even for an empty retained read', () => {
@@ -88,15 +90,16 @@ test('findings unavailable counts never imply zero attention, even for an empty 
     for (const change of [{stale: true}, {failure: {code: 'read-error'}},
       {phase: 'waiting'}, {phase: 'loading'}]) {
       const input = findingsAttention({...region, ...change});
-      assert.equal(input.current, null);
+      assert.equal(input.groups, null);
       assert.match(input.message, /current attention counts unavailable/);
       assert.match(input.message, /Retained stale counts/);
-      assert.equal(input.retained.attention, region.good.result.addresses.length);
+      assert.equal(input.retainedGroups[0].items.length, region.good.result.addresses.length);
     }
-    assert.notEqual(findingsAttention(region).current, null);
+    assert.notEqual(findingsAttention(region).groups, null);
   }
-  assert.equal(findingsAttention(null).current, null);
-  assert.equal(findingsAttention(null).retained, null);
+  assert.equal(findingsAttention(null).groups, null);
+  assert.equal(findingsAttention(null).retainedGroups, null);
+  assert.match(findingsAttention(null).message, /current attention counts unavailable/);
   assert.match(findingsAttention(regionFor([])).message, /0 need attention; 0 unknown/);
 });
 
@@ -139,7 +142,7 @@ test('drawer groups distinguish unavailable, retained, ambiguous, and valid empt
       [item.edge, item.group, item.message, item.entry, item.observation])]);
     assert.deepEqual(facts(unavailable.retainedGroups), facts(input.groups));
     assert.ok(unavailable.retainedGroups.every(({items}) => items.every(item => item.stale)));
-    assert.notEqual(unavailable.state, 'current');
+    assert.match(unavailable.message, /current attention counts unavailable/);
     assert.equal(unavailable.observation, region.good.observation);
   }
   assert.deepEqual(findingsAttention(region).groups, input.groups);
