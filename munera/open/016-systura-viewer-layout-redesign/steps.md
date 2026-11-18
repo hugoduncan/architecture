@@ -143,7 +143,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
 
 ## Implementation-review follow-up 5 — 2026-11-18
 
-- [ ] Prune the accreted progress log from the `plan.md` Approach section. The
+- [x] Prune the accreted progress log from the `plan.md` Approach section. The
   paragraph that starts "Slice 1 pure inputs and the assertion inventory are
   complete" is about 1,200 words of per-slice progress. It repeats
   `implementation.md`, and it contradicts itself with stale claims: "final

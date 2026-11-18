@@ -1226,3 +1226,12 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
 ## 2026-11-18 — implementation review 5
 
 - Added 1 step to be addressed. The design-status step is still open.
+
+## 2026-11-18 — review follow-up 5: plan and design status
+
+- Addressed 1 of 2 review steps. Replaced the ~1,080-word progress paragraph in
+  the `plan.md` Approach with one sentence that points to `steps.md` and
+  `implementation.md`. Other plan sections are unchanged. The assertion-inventory
+  link remains in `steps.md`.
+- Design-status step blocked: it requires a `design.md` edit; this pass has
+  `design.md` as read-only context.
