@@ -1071,3 +1071,21 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
 - Next: final measurements and acceptance review, then Systura reconciliation.
   No Clojure changed; its standards were read. No mocks added. Task notes suffice
   because this documentation change has no feature or structure shift.
+
+
+## 2026-11-18 — slice 5d: final keyboard smoke pass
+
+- Reviewed and ran all four existing keyboard flows. Extended exploration with
+  320/1440 px resize checks: selection, map slots, observations, native rail
+  activation, restored focus, and graph-link reachability remain intact. Existing
+  flows cover named controls, visible focus, non-spatial navigation, bundles,
+  findings tabs, and evidence Close. No product change was needed.
+- Verification: four real-Chromium keyboard tests passed in 21.518 seconds;
+  all 113 Node tests passed. Real browser/service/CLI collaborators; no mocks.
+  No manual visual or spoken screen-reader check was performed. Full Python
+  regression was not repeated for this test-only change. No Clojure changed;
+  its standards were read.
+- Next: final model-scale desktop/narrow measurements, consolidated acceptance
+  evidence and limits, then Systura reconciliation. No dependency, component,
+  read, or project choice changed. Design scope is unchanged. Task notes suffice
+  because this test-only slice changes no feature or project structure.

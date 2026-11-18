@@ -106,6 +106,22 @@ try {
     assert.deepEqual(await evaluate(`[...document.querySelectorAll('#model-map a')].map(node => [node.textContent, node.style.cssText])`), mapPositions);
     assert.deepEqual(await evaluate(`['graph', 'detail-node', 'detail-status', 'structural', 'freshness'].map(region => document.querySelector('#' + region + '-observation').textContent)`), overviewObservations);
   }
+  // Resizing must retain the keyboard route, selection, and fixed map slots.
+  for (const width of [320, 1440]) {
+    await send('Emulation.setDeviceMetricsOverride', {
+      width, height: 900, deviceScaleFactor: 1, mobile: false,
+    });
+    assert.equal(await evaluate(`document.querySelector('#detail h2').textContent`), 'R1');
+    assert.equal(await evaluate(`document.querySelector('#graph-mode').value`), 'model-map');
+    assert.deepEqual(await evaluate(`[...document.querySelectorAll('#model-map a')].map(node => [node.textContent, node.style.cssText])`), mapPositions);
+    assert.deepEqual(await evaluate(`['graph', 'detail-node', 'detail-status', 'structural', 'freshness'].map(region => document.querySelector('#' + region + '-observation').textContent)`), overviewObservations);
+    await focus('#widen-graph');
+    await enter();
+    await focus('#restore-links');
+    await enter();
+    assert.equal(await evaluate(`document.activeElement.id`), 'widen-graph');
+    await focus('#model-map a:not([aria-current="true"])');
+  }
   console.log('PASS: keyboard graph width and both restore rails');
   await focus('#model-map a:not([aria-current="true"])');
   assert.equal(await evaluate(`document.activeElement.getAttribute('aria-label').includes('R2') && document.activeElement.getAttribute('aria-label').includes('outgoing links')`), true);
