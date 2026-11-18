@@ -1296,3 +1296,7 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
   tests pass in the foreground (5 tests), as slice 5a records.
 - Design-status step blocked: it requires a `design.md` edit; this pass has
   `design.md` as read-only context.
+
+## 2026-11-18 — test review 3
+
+- Added 3 steps to be addressed. The design-status step is still open.

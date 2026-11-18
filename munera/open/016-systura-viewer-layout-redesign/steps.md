@@ -205,3 +205,44 @@ Record results and limits in `implementation.md`, with evidence or commit refere
   browser tests, or set a completion limit with clear margin above the measured
   duration. Do not remove assertions. Then run the full viewer suite and record
   a clean result.
+
+## Test review follow-up 3 — 2026-11-18
+
+- [ ] Remove the test-only input paths that this task added to
+  `viewer/presentation.mjs`. The only production caller, `viewer/app.mjs`,
+  always passes an array for `filters.type`, a graph with `edges`, a type array
+  to `neighborhoodLayout`, and its own `graphState`. Only tests use the other
+  paths: the scalar `filters.type` branch of `listItems` (with its comment
+  "Scalar values remain supported…") and `graph.edges ?? []` (commit 2c9452e),
+  and the `types = null` and `state = graphViewState()` defaults of
+  `neighborhoodLayout` and `neighborhoodMembership`. Remove these paths, and
+  change the tests to pass the shapes that the app passes
+  (`viewer/tests/presentation.test.mjs` about lines 15 and 58–75,
+  `viewer/tests/neighborhood-layout.test.mjs`, `viewer/tests/endpoint-annotations.test.mjs`
+  about line 38, `viewer/tests/model-map.test.mjs`, and the
+  `neighborhoodLayout(...)` calls in `viewer/tests/render.html`). Keep every
+  behavior assertion. Run the Node tests and the renderer check.
+
+- [ ] Replace the CSS-mechanism assertions in
+  `tests/test_systura_viewer_browser_layout.py` with checks of the observable
+  result. Line 79 requires `whiteSpace === 'nowrap'`; assert instead that a
+  list row and a relationship row each use one line (for example, row height
+  is about one line height with long values). Lines 98 and 120 require
+  `overflowY === 'auto'`; assert instead that each pane and the open drawer
+  accept their own scroll offset while the document does not scroll (slice 5f
+  measured this, but the check is not in the suite). Lines 126–129 set
+  `hidden` on the filter bar, which the product never hides; this checks a CSS
+  rule, not a behavior. Remove it; the Widen graph checks already cover hidden
+  panes. Keep the other layout assertions.
+
+- [ ] Make the model-map assertions independent of exact style values and the
+  inline-style mechanism. `viewer/tests/render.html` requires opacity `'1'` and
+  `'0.25'` (lines 340–341) and `strokeDasharray === '8px, 4px'` (line 373);
+  assert instead that the selected links are more prominent than the other
+  links, and that attention, unknown, and other links have different line
+  styles. Lines 357, 361, and 414 and
+  `tests/test_systura_viewer_browser_neighborhood.py` lines 126–142 compare
+  `style.left`, `style.top`, `style.width`, or `style.cssText`. Compare
+  rendered positions relative to the map canvas, and the canvas size
+  (`getBoundingClientRect`), before and after the change. Keep the stability,
+  filter, and selection checks.
