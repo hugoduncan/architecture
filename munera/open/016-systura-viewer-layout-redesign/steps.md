@@ -710,3 +710,26 @@ Record results and limits in `implementation.md`, with evidence or commit refere
   status for counts (for example a `status` field: CLI status or
   `not-reviewable`), so `bundleRows` does not read `entry`. Keep the bundle
   status counts. Run the Node tests and the renderer check.
+
+## Code-shaper review 5 follow-up — 2026-11-18
+
+- [ ] Use the `status` field of `edgeAttention` in `freshnessFacts`
+  (`viewer/presentation.mjs`). Review follow-up 24 added `status` as the one
+  count key, but `freshnessFacts` derives `'CLI status'` again from
+  `attention.entry?.status ?? 'unavailable'`. Thus the two rules give different
+  values for a non-reviewable edge: `status` is `not-reviewable`, and the
+  disclosure shows `CLI status: unavailable`, which states that a read is
+  missing when no freshness stream exists. Read `attention.status` in
+  `freshnessFacts`, and add a Node check for the non-reviewable disclosure
+  value. Run the Node tests and the renderer check.
+
+- [ ] Give `modelMap` one freshness source. Node marks come from
+  `listed.attention`, which `listItems` computed with its freshness region,
+  but edge attention uses the separate `freshnessRegion` argument. The two must
+  be the same region, and only the caller enforces this; review follow-up 24
+  had to change each test to pass the region twice. Let `listItems` return the
+  freshness region that it used (or let `modelMap` take its edge attention from
+  the same source), and remove the separate `freshnessRegion` argument of
+  `modelMap`. Keep the counts before filtering and the separate edge freshness
+  facts. Run the Node tests, the renderer check, and the keyboard exploration
+  flow.
