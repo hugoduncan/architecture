@@ -174,8 +174,8 @@ cover new reads with packaged assets and local CLI access. They do not claim sil
 from browser background networking. Spoken screen-reader checks are out of scope.
 Port-80 rules have parsed-header coverage only, not a live port-80 check.
 
-See the [task-015 checklist](../munera/open/015-systura-viewer-read-only-inspection/steps.md)
-and [acceptance evidence](../munera/open/015-systura-viewer-read-only-inspection/evidence-acceptance.md)
+See the [task-015 checklist](../munera/closed/015-systura-viewer-read-only-inspection/steps.md)
+and [acceptance evidence](../munera/closed/015-systura-viewer-read-only-inspection/evidence-acceptance.md)
 for coverage and limits. VIEW-D13–VIEW-D20 record the eight implemented choices;
 record, index, and documentation-link validation is complete. No full viewer conformance, production readiness,
 or acceptance of CLI tasks 012/013 is claimed.

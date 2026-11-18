@@ -13,7 +13,7 @@ retained history, and link evidence from separately attributed reads. Review
 judgments and writes are not implemented. Multiple retained occurrences require
 explicit choice; agreement of revision and pin values is not approval.
 
-The [task-015 evidence map](../../munera/open/015-systura-viewer-read-only-inspection/evidence-acceptance.md)
+The [task-015 evidence map](../../munera/closed/015-systura-viewer-read-only-inspection/evidence-acceptance.md)
 records regression, bounded offline, and ordinary/linked-worktree preservation
 checks. Basic accessibility reconciliation is complete. VIEW-D13–VIEW-D20 record the
 implemented task-015 choices; task handoff validation is complete. VIEW-D12 requires basic accessibility checks,

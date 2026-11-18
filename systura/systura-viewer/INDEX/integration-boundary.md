@@ -63,7 +63,7 @@ Read API admission checks Host, optional Origin, and same-origin fetch metadata;
 it is not authentication of local programs. No write route, confirmation control,
 or write token is implemented. The viewer does not parse repository model files.
 
-The [task-015 acceptance evidence](../../../munera/open/015-systura-viewer-read-only-inspection/evidence-acceptance.md)
+The [task-015 acceptance evidence](../../../munera/closed/015-systura-viewer-read-only-inspection/evidence-acceptance.md)
 records real CLI/HTTP/Chromium checks and limitations. Keyboard, accessibility-tree,
 and narrow-layout checks cover the added regions. Native-select activation and
 basic accessibility reconciliation are complete. VIEW-D12 does not require spoken

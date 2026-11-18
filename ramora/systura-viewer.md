@@ -25,7 +25,7 @@ approval. Multiple retained occurrences require explicit choice. Earlier results
 can remain visibly stale after failure. Refresh marks loaded history stale; history
 reload and failed-read retries require explicit action.
 
-The [task-015 evidence map](../munera/open/015-systura-viewer-read-only-inspection/evidence-acceptance.md)
+The [task-015 evidence map](../munera/closed/015-systura-viewer-read-only-inspection/evidence-acceptance.md)
 records executed checks and their limits. Native-select keyboard activation and
 basic accessibility reconciliation are complete. The eight project choices are
 recorded as VIEW-D13–VIEW-D20. This evidence does not establish approval, full

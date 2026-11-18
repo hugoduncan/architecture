@@ -24,7 +24,7 @@ new decision.
 
 ## Evidence and review limits
 
-Implemented in task 015. See the [acceptance evidence](../../../munera/open/015-systura-viewer-read-only-inspection/evidence-acceptance.md).
+Implemented in task 015. See the [acceptance evidence](../../../munera/closed/015-systura-viewer-read-only-inspection/evidence-acceptance.md).
 Expected benefits are not measured outcomes. Reviewable links remain unassessed
 and unpinned; implementation and tests do not establish approval or satisfaction.
 
