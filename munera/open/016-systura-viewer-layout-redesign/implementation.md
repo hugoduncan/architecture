@@ -1005,3 +1005,17 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
 - Next: width-control keyboard smoke, then slice 5 verification and handoff.
   Clojure standards were read; no Clojure changed. Design and plan reflect this
   slice. Task notes suffice until final feature verification updates working state.
+
+
+## 2026-11-18 — slice 4n: width-control keyboard smoke
+
+- Extended the existing real-Chromium keyboard flow for Widen graph and both
+  restore rails. Enter/Space activation, accessible rail names, visible focus
+  restoration, selection, map positions, and unchanged observations pass.
+- Verification: all 113 Node tests and the keyboard exploration flow passed
+  without mocks. No product changes, reads, dependencies, components, or project
+  choices. Clojure standards were read; no Clojure changed. Full post-layout
+  regression and final model-scale measurements remain open.
+- Next: slice 5 regression, layout measurements, documentation, and Systura
+  handoff. Design scope is unchanged. Task notes suffice because this test-only
+  slice changes no feature or project structure.

@@ -85,6 +85,28 @@ try {
     assert.equal(await evaluate(`document.querySelector('#detail h2').textContent`), 'R1');
     assert.deepEqual(await evaluate(`['graph', 'detail-node', 'detail-status', 'structural', 'freshness'].map(region => document.querySelector('#' + region + '-observation').textContent)`), overviewObservations);
   }
+  // Width controls change visibility only; both rails restore keyboard focus.
+  const mapPositions = await evaluate(`[...document.querySelectorAll('#model-map a')].map(node => [node.textContent, node.style.cssText])`);
+  for (const [restore, activate] of [
+    ['#restore-list', enter], ['#restore-links', () => key(' ', 'Space', 32)],
+  ]) {
+    await focus('#widen-graph');
+    await activate();
+    assert.equal(await evaluate(`document.activeElement.id === 'widen-graph' && document.querySelector('#widen-graph').getAttribute('aria-pressed') === 'true' && document.querySelector('#list-pane').hidden && document.querySelector('#links-pane').hidden`), true);
+    const widthTree = await send('Accessibility.getFullAXTree');
+    for (const name of ['Restore proposition list', 'Restore links and history']) {
+      assert.equal(widthTree.nodes.some(node => !node.ignored &&
+        node.role?.value === 'button' && node.name?.value === name), true);
+    }
+    await focus(restore);
+    await activate();
+    assert.equal(await evaluate(`document.activeElement.id === 'widen-graph' && document.activeElement.matches(':focus-visible') && document.querySelector('#widen-graph').getAttribute('aria-pressed') === 'false' && !document.querySelector('#list-pane').hidden && !document.querySelector('#links-pane').hidden && document.querySelector('#restore-list').hidden && document.querySelector('#restore-links').hidden`), true);
+    assert.equal(await evaluate(`document.querySelector('#detail h2').textContent`), 'R1');
+    assert.equal(await evaluate(`document.querySelector('#graph-mode').value`), 'model-map');
+    assert.deepEqual(await evaluate(`[...document.querySelectorAll('#model-map a')].map(node => [node.textContent, node.style.cssText])`), mapPositions);
+    assert.deepEqual(await evaluate(`['graph', 'detail-node', 'detail-status', 'structural', 'freshness'].map(region => document.querySelector('#' + region + '-observation').textContent)`), overviewObservations);
+  }
+  console.log('PASS: keyboard graph width and both restore rails');
   await focus('#model-map a:not([aria-current="true"])');
   assert.equal(await evaluate(`document.activeElement.getAttribute('aria-label').includes('R2') && document.activeElement.getAttribute('aria-label').includes('outgoing links')`), true);
   await enter();
