@@ -393,3 +393,21 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
   state. Next: remaining B2 panes; repeat the full viewer suite before claiming
   all earlier failures resolved. Focused runs did not reproduce timeout/order
   failures and do not establish their cause in the earlier full run.
+
+
+## 2026-11-17 — slice 2h: full viewer regression repair
+
+- The full viewer run found two remaining failures: keyboard exploration and
+  occurrence choice still searched for relationship controls inside `#detail`.
+  Updated those selectors to `#relationships`, including evidence Close focus
+  checks. No product behavior changed; keyboard activation, visible focus,
+  accessibility-tree, and repository-preservation assertions remain intact.
+- Verification: initial full run had 2 failures in 144 tests; all 3 focused
+  keyboard tests then passed. A second full run passed all 144 viewer Python
+  tests in 491.635 seconds; all 96 Node tests passed. Tests use real Chromium,
+  service, and CLI collaborators without mocks. No Clojure files changed.
+- Next: remaining B2 panes, compact links, evidence placement, and drawer.
+  This resolves the earlier viewer regressions at the current layout only;
+  full CLI regression and final B2 acceptance measurements remain unchecked.
+  No dependencies, components, API, or design choices changed. Task notes
+  suffice; working-state orientation has no feature or structure change.

@@ -56,8 +56,8 @@ try {
   await until(`document.querySelector('#list button')`);
   await focus('#list button');
   await enter();
-  await until(`document.querySelector('#detail [data-inspect-location]')`);
-  await focus('#detail [data-inspect-location]');
+  await until(`document.querySelector('#relationships [data-inspect-location]')`);
+  await focus('#relationships [data-inspect-location]');
   await enter();
   await until(`document.querySelector('[data-role="basis-pane"] > div:last-child article button')`);
   const basis = '[data-role="basis-pane"] > div:last-child';
@@ -87,7 +87,7 @@ try {
   assert.ok(texts.some(text => text.includes('Second keyboard basis.')));
   await focus('#close-evidence');
   await enter();
-  assert.equal(await evaluate(`document.querySelector('#evidence').hidden && document.activeElement.matches('#detail [data-inspect-location]')`), true);
+  assert.equal(await evaluate(`document.querySelector('#evidence').hidden && document.activeElement.matches('#relationships [data-inspect-location]')`), true);
   console.log('PASS: keyboard occurrence choice');
 } finally {
   clearTimeout(timeout);

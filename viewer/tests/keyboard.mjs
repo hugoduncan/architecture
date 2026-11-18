@@ -52,7 +52,7 @@ try {
   await focus('#list button');
   await enter();
   await until(`document.querySelector('#detail h2')?.textContent === 'R1'`);
-  await focus('#detail button');
+  await focus('#relationships button');
   await enter();
   await until(`document.querySelector('#detail h2')?.textContent === 'R2'`);
   await focus('#back');
@@ -82,7 +82,7 @@ try {
   await focus('#history-content summary');
   await enter();
   assert.equal(await evaluate(`document.activeElement.parentElement.open`), true);
-  await focus('#detail [data-inspect-location]');
+  await focus('#relationships [data-inspect-location]');
   await enter();
   await until(`document.querySelector('[data-role="retained-basis"] pre')`);
   assert.equal(await evaluate(`document.querySelector('#evidence-agreement').textContent.includes('Evidence reads agree on revisions and pin.')`), true);
@@ -98,7 +98,7 @@ try {
   }
   await focus('#close-evidence');
   await enter();
-  assert.equal(await evaluate(`document.querySelector('#evidence').hidden && document.activeElement.matches('#detail [data-inspect-location]')`), true);
+  assert.equal(await evaluate(`document.querySelector('#evidence').hidden && document.activeElement.matches('#relationships [data-inspect-location]')`), true);
   // Selecting the target replaces detail controls; Close must find the same edge.
   await enter();
   await until(`document.querySelector('[data-role="retained-basis"] pre')`);
@@ -107,7 +107,7 @@ try {
   await until(`document.querySelector('#detail h2')?.textContent === 'R2' && document.querySelector('#detail-status-observation [data-state="ready"]')`);
   await focus('#close-evidence');
   await enter();
-  assert.equal(await evaluate(`document.querySelector('#evidence').hidden && document.activeElement.matches('#detail [data-inspect-location]')`), true);
+  assert.equal(await evaluate(`document.querySelector('#evidence').hidden && document.activeElement.matches('#relationships [data-inspect-location]')`), true);
   await enter();
   await until(`document.querySelector('[data-role="retained-basis"] pre')`);
   // Source navigation must also work by keyboard, not just expose a named button.
@@ -124,7 +124,7 @@ try {
   assert.equal(await evaluate(`!document.querySelector('#evidence').hidden && Boolean(document.querySelector('[data-role="retained-basis"] pre'))`), true);
   await focus('#close-evidence');
   await enter();
-  assert.equal(await evaluate(`document.querySelector('#evidence').hidden && document.activeElement.matches('#detail [data-inspect-location]')`), true);
+  assert.equal(await evaluate(`document.querySelector('#evidence').hidden && document.activeElement.matches('#relationships [data-inspect-location]')`), true);
   console.log('PASS: keyboard evidence source navigation');
   await focus('#back');
   await enter();
