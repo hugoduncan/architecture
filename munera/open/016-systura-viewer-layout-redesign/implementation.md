@@ -270,3 +270,24 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
   closed disclosures, and literal hostile failure text; no mocks. Full browser
   flows and desktop/narrow measurements remain unchecked. Clojure standards were
   read; no Clojure changed. Task notes suffice; no working-state feature shift.
+
+
+## 2026-11-17 — slice 2b: global/filter shell
+
+- Moved existing controls and their unchanged IDs into full-width global/filter
+  bars. Removed the 70rem cap; model-summary groups now wrap horizontally.
+  Added explicit hidden handling and stacking below 1280 px. No read, route,
+  dependency, component, or filter behavior changed.
+- This is a partial shell, not the completed B2 layout. Content panes still use
+  the old renderer; independent scrolling, graph/definition separation, drawer,
+  and compact rows remain unchecked. Keep type-control migration together with
+  the existing keyboard/facet assertion updates in the next slice.
+- Verification: 96 Node tests passed. Real-Chromium layout, facet, and renderer
+  tests passed (3 tests); the extended layout test then passed again. It checks
+  full available bar width at 1440×900, removal of the width cap, hidden handling,
+  and return to 320 px with long content. This does not prove no desktop page
+  scroll. Full regression and keyboard verification remain for subsequent work.
+- Tests use the real browser/service and state assertions, without mocks.
+  Clojure standards were read; no Clojure changed. Design scope is unchanged.
+  Task notes suffice for this partial layout; working-state orientation remains
+  accurate and no new Systura component needs recording.

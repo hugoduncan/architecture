@@ -1,6 +1,6 @@
 :root { color-scheme: light dark; font-family: system-ui, sans-serif; }
 body { margin: 0; padding: 1rem; }
-main { max-width: 70rem; margin-inline: auto; }
+main { min-width: 0; }
 :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
 .explorer { display: grid; grid-template-columns: minmax(15rem, 1fr) minmax(0, 2fr); gap: 2rem; }
 .explorer > section { min-width: 0; }
@@ -30,3 +30,21 @@ h2, h3, p, li, summary { overflow-wrap: anywhere; }
 [data-role="observation"] { min-width: 0; font-size: .85rem; }
 [data-role="observation"] > details > summary { padding-block: .2rem; }
 [data-role="observation"] > details > section { margin-block: .5rem; }
+
+/* Full-width controls are independent of the scrolling content panes. */
+[hidden] { display: none !important; }
+.global-bar, .search-controls, #filters {
+  display: flex; align-items: center; flex-wrap: wrap; gap: .5rem;
+}
+.global-bar h1 { font-size: 1.2rem; margin: 0; }
+.global-bar > p { margin: 0; }
+#graph-observation { flex: 1 1 24rem; }
+.filter-bar { min-width: 0; margin-block: .5rem; }
+#filters { min-width: 0; margin: 0; }
+#model-summary { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+#model-summary h3 { font-size: 1rem; margin: 0; }
+#model-summary fieldset { min-width: 0; margin: 0; padding: .2rem .5rem; }
+#model-summary p, #filter-counts { margin-block: .25rem; }
+@media (max-width: 79.99rem) {
+  .explorer { grid-template-columns: minmax(0, 1fr); }
+}

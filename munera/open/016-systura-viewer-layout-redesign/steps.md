@@ -24,6 +24,8 @@ Record results and limits in `implementation.md`, with evidence or commit refere
 
 ## 2. B2 shell and existing content
 
+- [x] Move global controls, graph provenance, search, facets, and model summary into full-width bars; remove the page width cap and verify narrow reachability.
+
 - [ ] Rebuild `index.html` into global/filter bars, list, graph/definition center, links/history pane, and closed findings drawer; retain observation and action targets.
 - [ ] Implement desktop panes and narrow stacking; verify `[hidden]`, pane scrolling, and long-value reachability.
 - [x] Render compact per-region provenance summaries with full disclosures, retained-result labels, requested/reported state, and service-versus-CLI failure distinctions.

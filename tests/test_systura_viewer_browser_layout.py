@@ -57,6 +57,24 @@ try {
     }
   };
   fits('list');
+  frame.style.width = '1440px';
+  frame.style.height = '900px';
+  const main = doc.querySelector('main').getBoundingClientRect();
+  for (const selector of ['.global-bar', '.filter-bar']) {
+    const bounds = doc.querySelector(selector).getBoundingClientRect();
+    assert(bounds.left === main.left && bounds.right === main.right,
+           selector + ': full available width');
+  }
+  assert(main.width > 1400, 'no former 70rem width cap');
+  assert(doc.querySelector('.global-bar #graph-observation'), 'global graph provenance');
+  assert(doc.querySelector('.filter-bar #model-summary'), 'global model summary');
+  const filterBar = doc.querySelector('.filter-bar');
+  filterBar.hidden = true;
+  assert(filterBar.getBoundingClientRect().height === 0, 'hidden overrides layout display');
+  filterBar.hidden = false;
+  frame.style.width = '320px';
+  frame.style.height = '800px';
+  fits('restored narrow controls');
   const sections = doc.querySelectorAll('.explorer > section');
   assert(sections[1].getBoundingClientRect().top >=
          sections[0].getBoundingClientRect().bottom, 'stacked regions');

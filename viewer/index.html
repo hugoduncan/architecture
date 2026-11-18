@@ -8,28 +8,34 @@
 </head>
 <body>
   <main>
-    <h1>Systura viewer</h1>
-    <p>Read-only prototype.</p>
-    <button id="refresh" type="button">Refresh</button>
-    <button id="back" type="button" disabled>Back</button>
-    <label for="state">Model state</label>
-    <select id="state"><option value="working">Working tree</option><option value="head">Committed (HEAD)</option></select>
-    <div class="explorer">
-      <section aria-label="Proposition list">
-        <h2>Propositions</h2>
+    <header class="global-bar">
+      <h1>Systura viewer</h1>
+      <p>Read-only prototype.</p>
+      <button id="back" type="button" disabled>Back</button>
+      <label for="state">Model state</label>
+      <select id="state"><option value="working">Working tree</option><option value="head">Committed (HEAD)</option></select>
+      <button id="refresh" type="button">Refresh</button>
+      <div id="graph-observation" aria-live="polite"></div>
+    </header>
+    <section class="filter-bar" aria-label="Model filters">
+      <div class="search-controls">
         <label for="search">Search ID or title</label>
         <input id="search" type="search">
         <button id="clear-search" type="button">Clear search</button>
-        <fieldset id="filters">
-          <legend>Facet filters</legend>
-          <label for="filter-entity">Entity</label><select id="filter-entity"><option value="">All</option></select>
-          <label for="filter-type">Type</label><select id="filter-type"><option value="">All</option></select>
-          <label for="filter-lifecycle">Lifecycle</label><select id="filter-lifecycle"><option value="">All</option></select>
-          <button id="clear-filters" type="button">Clear all filters</button>
-        </fieldset>
-        <div id="graph-observation" aria-live="polite"></div>
-        <div id="model-summary"></div>
-        <p id="filter-counts" role="status"></p>
+      </div>
+      <fieldset id="filters">
+        <legend>Facet filters</legend>
+        <label for="filter-entity">Entity</label><select id="filter-entity"><option value="">All</option></select>
+        <label for="filter-type">Type</label><select id="filter-type"><option value="">All</option></select>
+        <label for="filter-lifecycle">Lifecycle</label><select id="filter-lifecycle"><option value="">All</option></select>
+        <button id="clear-filters" type="button">Clear all filters</button>
+      </fieldset>
+      <div id="model-summary"></div>
+      <p id="filter-counts" role="status"></p>
+    </section>
+    <div class="explorer">
+      <section aria-label="Proposition list">
+        <h2>Propositions</h2>
         <div id="list"></div>
 
       </section>
