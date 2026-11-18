@@ -784,7 +784,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
 
 ## Code-shaper review 8 follow-up — 2026-11-18
 
-- [ ] Use one label table for the attention groups in `viewer/render.mjs`.
+- [x] Use one label table for the attention groups in `viewer/render.mjs`.
   `renderRelationshipAttention` (about line 318) writes the headings from a
   local list (`attention` → "Needs attention", `unknown` → "Unknown", `other`
   → "Other"). `renderFindingsAttention` (about line 481) writes them again with
@@ -797,7 +797,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
   ("Needs attention: 1", "Retained stale — Needs attention: 1"). Run the
   renderer check and the keyboard occurrences flow.
 
-- [ ] Do not show the internal `statusCounts` object as JSON text.
+- [x] Do not show the internal `statusCounts` object as JSON text.
   `renderNeighborhoodLayout` writes `Status counts:
   ${JSON.stringify(item.statusCounts)}` for each bundle (about line 394), so
   the user sees `{"fresh":7,"pending":1}`. Review follow-up 23 removed the same
@@ -806,7 +806,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
   with `fields`. Keep every status key and count. Add a renderer check for the
   bundle count text. Run the renderer check and the neighborhood check.
 
-- [ ] Remove the dead `.explorer` column rules in `viewer/viewer.css`. This
+- [x] Remove the dead `.explorer` column rules in `viewer/viewer.css`. This
   task added `@media (max-width: 79.99rem) { .explorer {
   grid-template-columns: minmax(0, 1fr); } }` and the three-column rule for
   `min-width: 80rem`. Together they cover every width, so the base

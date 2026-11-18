@@ -306,6 +306,15 @@ export function renderRelationshipTitles(container, graphRegion) {
   }
 }
 
+// One table for the attention groups: headings, graph line styles, and legend
+// meanings. The `data-attention` values select the line styles in viewer.css.
+const attentionGroups = [
+  ['attention', 'Needs attention', 'Dashed', 'stale, committed-target mismatch, or no reviewed pin.'],
+  ['unknown', 'Unknown', 'Dotted', 'missing, conflicting, or unavailable freshness.'],
+  ['other', 'Other', 'Solid', 'fresh, pending with a matching committed target, or not reviewable.'],
+];
+const attentionGroupLabel = Object.fromEntries(attentionGroups.map(([group, label]) => [group, label]));
+
 // Move existing rows rather than rebuilding controls or losing open disclosures.
 export function renderRelationshipAttention(container, freshnessRegion) {
   const document = container.ownerDocument;
@@ -315,7 +324,7 @@ export function renderRelationshipAttention(container, freshnessRegion) {
     if (!rows.length) continue;
     const annotated = orderByAttention(rows.map(row => ({row, edge: row.relationshipEdge})),
       freshnessRegion);
-    for (const [group, label] of [['attention', 'Needs attention'], ['unknown', 'Unknown'], ['other', 'Other']]) {
+    for (const [group, label] of attentionGroups) {
       let holder = section.querySelector(`[data-attention-group="${group}"]`);
       if (!holder) {
         holder = element(document, 'section');
@@ -339,20 +348,18 @@ export function renderRelationshipAttention(container, freshnessRegion) {
   }
 }
 
-// One group-to-line-style rule for both graph modes. The `data-attention`
-// values select the line styles in viewer.css.
-const graphLineStyles = [
-  ['attention', 'Dashed', 'needs attention — stale, committed-target mismatch, or no reviewed pin.'],
-  ['unknown', 'Dotted', 'unknown — missing, conflicting, or unavailable freshness.'],
-  ['other', 'Solid', 'other — fresh, pending with a matching committed target, or not reviewable.'],
-];
+
+// Show bundle status counts as text in a stable (sorted) key order.
+function statusCountText(counts) {
+  return Object.keys(counts).sort().map(status => `${status}: ${counts[status]}`).join('; ');
+}
 
 function graphStatusLegend(document) {
   const legend = element(document, 'ul');
   legend.className = 'graph-status-legend';
   legend.setAttribute('aria-label', 'Graph status legend');
-  for (const [group, line, meaning] of graphLineStyles) {
-    const item = element(document, 'li', `${line}: ${meaning}`);
+  for (const [group, label, line, detail] of attentionGroups) {
+    const item = element(document, 'li', `${line}: ${label.toLowerCase()} — ${detail}`);
     item.dataset.attention = group;
     legend.append(item);
   }
@@ -391,7 +398,7 @@ export function renderNeighborhoodLayout(container, input, select, expand) {
           value => expand(value.direction, value.kind));
         control.dataset.graphControl = JSON.stringify([direction, 'bundle', item.kind]);
         row.append(control, element(document, 'p',
-          `Status counts: ${JSON.stringify(item.statusCounts)}; unknown types: ${item.unknownTypes}`));
+          `Status counts: ${statusCountText(item.statusCounts)}; unknown types: ${item.unknownTypes}`));
       } else {
         const {edge, annotation, attention} = item;
         const name = `${edge.endpoint}${annotation.title === null ? '' : ': ' + annotation.title}`;
@@ -478,7 +485,7 @@ export function renderFindingsAttention(container, input, select) {
     'Attention is not approval. Structural findings are a separate stream.'));
   for (const {group, items} of groups) {
     const section = element(document, 'section');
-    const title = group === 'attention' ? 'Needs attention' : 'Unknown';
+    const title = attentionGroupLabel[group];
     section.append(element(document, 'h3',
       `${retained ? 'Retained stale — ' : ''}${title}: ${items.length}`));
     for (const item of items) {

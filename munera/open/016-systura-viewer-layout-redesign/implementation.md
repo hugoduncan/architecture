@@ -1713,3 +1713,20 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
 ## 2026-11-18 — code-shaper review 8
 
 - Added 3 steps to be addressed. The design-status step is still open.
+
+## 2026-11-18 — review follow-up 28: code-shaper review 8
+
+- Addressed 3 review steps.
+- `attentionGroups` (`[group, label, line, detail]`) in `viewer/render.mjs` is
+  the one table for links-pane headings, findings-drawer headings, and both
+  graph legends; visible texts are unchanged.
+- Bundle status counts render as sorted text (`status: N; …`), not JSON. New
+  renderer check: exact bundle count text.
+- `viewer/viewer.css`: one narrow `.explorer` rule (base) plus the desktop
+  rule; removed the dead base two-column and two max-width rules; merged the
+  `.interactive-neighborhood` rules.
+- Checks: 116 Node tests; renderer, neighborhood, layout (320/1440 px), and
+  keyboard (occurrences, bundle) browser tests pass. Full viewer suite not
+  repeated. Doc counts unchanged.
+- Design-status step still blocked: it requires a `design.md` edit; this pass
+  has `design.md` as read-only context.

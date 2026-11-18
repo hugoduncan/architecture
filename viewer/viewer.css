@@ -2,14 +2,14 @@
 body { margin: 0; padding: 1rem; }
 main { min-width: 0; }
 :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
-.explorer { display: grid; grid-template-columns: minmax(15rem, 1fr) minmax(0, 2fr); gap: 2rem; }
+/* Narrow layout: one column. The min-width: 80rem rule sets the desktop columns. */
+.explorer { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; }
 .explorer > section { min-width: 0; }
 pre { white-space: pre-wrap; overflow-wrap: anywhere; }
 dd { margin-inline-start: 1rem; overflow-wrap: anywhere; }
 button, input, select { font: inherit; max-width: 100%; margin-block: .3rem; }
 button { overflow-wrap: anywhere; }
 li { margin-block: .5rem; }
-@media (max-width: 45rem) { .explorer { grid-template-columns: minmax(0, 1fr); } }
 /* IDs and diagnostics can contain long tokens at narrow viewport widths. */
 h2, h3, p, li, summary { overflow-wrap: anywhere; }
 /* Semantic hooks change emphasis, not identity or available actions. */
@@ -41,9 +41,6 @@ h2, h3, p, li, summary { overflow-wrap: anywhere; }
 #model-summary h3 { font-size: 1rem; margin: 0; }
 #model-summary fieldset { min-width: 0; margin: 0; padding: .2rem .5rem; }
 #model-summary p, #filter-counts { margin-block: .25rem; }
-@media (max-width: 79.99rem) {
-  .explorer { grid-template-columns: minmax(0, 1fr); }
-}
 
 /* Keep the navigation row compact; exact metadata remains available on demand. */
 #list ul { list-style: none; padding: 0; }
@@ -98,8 +95,7 @@ h2, h3, p, li, summary { overflow-wrap: anywhere; }
 
 /* Fixed slots scroll locally rather than shrinking endpoint labels. The renderer
    places items in explicit grid cells; this one value sets every slot width. */
-.interactive-neighborhood { --neighborhood-slot: 12rem; }
-.interactive-neighborhood { overflow: auto; max-width: 100%; }
+.interactive-neighborhood { --neighborhood-slot: 12rem; overflow: auto; max-width: 100%; }
 .neighborhood-slots { display: flex; gap: 1rem; width: max-content; }
 .neighborhood-side { display: grid; grid-auto-columns: var(--neighborhood-slot); gap: .5rem; }
 .graph-status-legend { display: flex; flex-wrap: wrap; gap: .5rem 1rem; list-style: none; padding: 0; }
