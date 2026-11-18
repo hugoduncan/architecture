@@ -1168,3 +1168,37 @@ Record results and limits in `implementation.md`, with evidence or commit refere
   overlap note shows only when there is a hidden count. Keep the check in
   `tests/test_systura_viewer_browser_facets.py` ("Hidden by type: 3"). Run the
   renderer check and the facets browser test.
+
+## Code-shaper review 15 follow-up — 2026-11-18
+
+- [ ] Take the map link attention from the shared outgoing value.
+  `modelMap` (`viewer/presentation.mjs`) calls `edgeAttention(edge,
+  freshness)` for each visible link. `outgoingAttention` already classified
+  each of these links once for the same graph and freshness read
+  (`listed.outgoing.attention[edge.source].items`), and the node marks use
+  that value. The map render keys on the selection, so each selection
+  classifies all visible links again. The comment states that the link and
+  node attention use the same region, but only the call arguments keep this
+  true. Look up the link item in `attention[edge.source].items` (match with
+  `sameEdge`, because `attentionSummary` removes duplicate links), and use its
+  classification. Keep the `freshnessFacts` display and the edge grouping by
+  `data-attention`. Run the Node tests and the renderer check.
+
+- [ ] Use the one keyed-value rule for retained history and historical text.
+  `show()` (`viewer/app.mjs`) keeps `shownHistory` and `shownHistoricalText`
+  as separate variables with their own `!==` checks. Code-shaper review 13
+  removed the same pattern for the detail render (`shownDetail`), and the
+  comment above `sameInputs` says there is one rule for every keyed value.
+  Replace them with `changed(byId('history-content'), [retained])` and
+  `changed(byId('historical-text-content'), [historical])`, and remove the two
+  variables. Keep `shownBasis`: it also holds the basis choice input. Run the
+  Node tests and `tests/test_systura_viewer_browser_history_app.py`.
+
+- [ ] Name the evidence containers once in the Close handler. The
+  `close-evidence` handler (`viewer/app.mjs`) clears five containers
+  (`evidence-status-content`, `evidence-source-content`,
+  `evidence-agreement`, and the basis and current comparison contents), then
+  lists the same five again to delete their `shownInputs` keys. The two lists
+  must stay equal; a container in only the first list keeps a stale key and
+  is not rendered again when the same evidence opens. Use one array for both
+  operations. Run `tests/test_systura_viewer_browser_evidence_app.py`.
