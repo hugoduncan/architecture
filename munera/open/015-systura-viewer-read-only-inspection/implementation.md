@@ -3547,3 +3547,9 @@
 
 - Addressed 1 review step: linked existing VIEW-D22 in the architecture decision map, separate from the original eight-choice handoff and later-task VIEW-D21. No new decision or approval claim; design and plan are unchanged.
 - Verification: summary matches VIEW-D22; all decision-map document file links resolve and its record path matches the decisions index. Diff check passed. Documentation only; full regression was not rerun.
+
+## Documentation re-review — 2026-11-17
+
+- No new actionable issues found. Verification passed 12 focused Node tests and
+  6 Python launcher/facet tests. Documentation file links and launcher help checked;
+  full regression was not rerun.
