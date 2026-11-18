@@ -972,3 +972,19 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
 - Next: extend the existing failure/recovery smoke, then implement widening.
   Design scope is unchanged. Task notes suffice because this test-only slice
   changes no feature or project structure.
+
+
+## 2026-11-18 — slice 4l: overview failure and recovery
+
+- Extended the existing failure smoke for both overview modes. It checks retained
+  nodes, exact graph metadata, explicit stale/failure state, selected definition,
+  map selection, and recovery. Mode changes preserve the graph observation.
+  Existing real-service read-order and repository-preservation checks remain.
+- Verification: 113 Node tests and four real-Chromium failure/recovery flows
+  passed (unavailable CLI, busy CLI, disconnection, timeout). After strengthening
+  map-selection assertions, the unavailable-CLI flow passed again. No mocks,
+  product changes, dependencies, components, or new project choices. Clojure
+  standards were read; no Clojure changed. Full regression was not run.
+- Next: Widen graph and restore rails, including evidence Close visibility and
+  focus restoration. Design scope is unchanged. Task notes suffice because this
+  test-only slice changes no feature or project structure.

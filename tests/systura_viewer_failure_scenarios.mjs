@@ -16,6 +16,37 @@ function failureProvenance(panel, cliFailure, retained) {
     'failure code remains visible while collapsed');
 }
 
+// Reuse the failure smoke: modes must expose the graph observation, not a new snapshot.
+function checkRetainedOverviews(doc, expectedState, expectedMetadata, stale) {
+  const originalMode = doc.querySelector('#graph-mode').value;
+  const graphObservation = doc.querySelector('#graph-observation').textContent;
+  const definition = doc.querySelector('#detail').textContent;
+  for (const mode of ['top-level', 'model-map']) {
+    const control = doc.querySelector('#graph-mode');
+    control.value = mode;
+    control.dispatchEvent(new Event('change'));
+    const panel = doc.getElementById(mode);
+    assert(!panel.hidden && panel.querySelectorAll('a').length === 2,
+      mode + ' retains both real propositions');
+    const observation = doc.querySelector('#overview-observation');
+    assert(!observation.hidden && observation.querySelector(`[data-state="${expectedState}"]`),
+      mode + ' exposes graph read state');
+    assert(metadata(observation, stale ? 'Retained result state' : 'Read state') === expectedMetadata,
+      mode + ' exposes exact graph metadata');
+    assert(observation.textContent.includes('Retained result is stale.') === stale,
+      mode + ' labels retained content only while stale');
+    assert(doc.querySelector('#graph-observation').textContent === graphObservation,
+      mode + ' preserves graph observation');
+    assert(doc.querySelector('#detail').textContent === definition,
+      mode + ' preserves the selected definition');
+    if (mode === 'model-map') assert(panel.querySelector('a[aria-current="true"]'),
+      'map retains the selected proposition');
+  }
+  const control = doc.querySelector('#graph-mode');
+  control.value = originalMode;
+  control.dispatchEvent(new Event('change'));
+}
+
 async function retainedModel({doc, state, observation, until, control, errorCode, retained}) {
   const regions = ['graph', 'detail-node', 'detail-status', 'structural', 'freshness'];
   await until('freshness ready', () => state('freshness', 'ready'));
@@ -24,6 +55,7 @@ async function retainedModel({doc, state, observation, until, control, errorCode
   const list = doc.querySelector('#list').textContent;
   const detail = doc.querySelector('#detail').textContent;
   const provenance = regions.map(id => metadata(observation(id)));
+  checkRetainedOverviews(doc, 'ready', provenance[0], false);
   await control('remove');
   doc.querySelector('#refresh').click();
   await until('freshness failed', () => state('freshness', 'failed'));
@@ -39,6 +71,7 @@ async function retainedModel({doc, state, observation, until, control, errorCode
     if (!cliFailure) assert(panel.textContent.includes('Reported state: unavailable (service failure).'),
       id + ' service failure label');
   });
+  checkRetainedOverviews(doc, 'failed', provenance[0], true);
   assert(doc.querySelector('#list').textContent === list, 'failed read retains list');
   assert(doc.querySelector('#detail').textContent === detail, 'same identity retains detail');
   await control('restore');
@@ -49,6 +82,7 @@ async function retainedModel({doc, state, observation, until, control, errorCode
     assert(state(id, 'ready'), id + ' explicit recovery');
     assert(!observation(id).textContent.includes('Retained result is stale.'), id + ' current result');
   });
+  checkRetainedOverviews(doc, 'ready', metadata(observation('graph')), false);
   assert(doc.querySelector('#list').textContent === list, 'recovered list');
 }
 

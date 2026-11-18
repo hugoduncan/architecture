@@ -72,7 +72,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
 - [x] Render standalone entity-grouped top-level cards with full-scope counts, hidden roots, literal labels, native links, distinct empty states, and separate freshness annotations; verify in real Chromium.
 - [x] Wire top-level cards to the existing selection action and neighborhood mode, with separate regional graph provenance and a no-result message. Working/HEAD navigation and filter smoke checks pass.
 - [x] Extend the existing empty-model smoke for both overview modes during initial loading, successful empty reads, search, and refresh; preserve observation and selection checks.
-- [ ] Extend overview smoke coverage for stale and failed graph states and recovery when completing the three-mode switch.
+- [x] Extend overview smoke coverage for retained-stale failed graph states and explicit recovery in both modes; preserve exact graph metadata and selection.
 - [x] Implement fixed map coordinates with stable entity ordering, numeric refinement levels, ID order, deterministic multiple-parent handling, and a bounded cycle fallback.
 - [x] Test stable coordinates across input order and filter membership; include retired and cyclic nodes. Selection and width are not coordinate inputs. Integrated rendering and width checks remain below.
 - [x] Add pure map display inputs for filtered nodes, visible-endpoint edges, selection highlights, full-model outgoing attention, hidden counts, and empty states; verify stable coordinates and failed freshness without mocks.
@@ -80,7 +80,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
 - [x] Render standalone map edges with direction, selection emphasis, status styles/text, and separate freshness disclosures; verify hidden endpoints, parallel kinds, and self-loops in Chromium.
 - [x] Wire the model-map renderer and third mode option; verify Working/HEAD pointer selection, native focus, selection highlighting, filter-stable coordinates, definition updates, and unchanged graph observations in the existing smoke flow.
 - [x] Render map nodes and visible-endpoint edges with selection highlighting, status styles/text, outgoing-attention accessible names, hidden counts, and keyboard selection that stays in map mode. Existing renderer/pointer checks and native keyboard smoke pass.
-- [ ] Wire the mode switch without selection or read changes; render explicit empty, loading, stale, and failed graph states.
+- [x] Wire the mode switch without selection or read changes; render explicit empty, loading, stale, and failed graph states. Existing empty/loading and retained-failure/recovery smoke checks pass.
 - [ ] Implement Widen graph and labeled restore rails with selection and focus retention; keep the definition below the graph and all narrow-width actions reachable.
 - [ ] Extend one overview smoke flow to cover modes, filters, card/map selection, and widening; verify presentation-only actions issue no CLI reads.
 
