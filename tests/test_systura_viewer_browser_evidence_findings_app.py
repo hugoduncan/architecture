@@ -48,7 +48,7 @@ try {
   assert(inspect(), 'findings provide Inspect without a detail selection');
   inspect().click();
   await wait(basisReady);
-  assert(byId('back').disabled && !byId('detail').querySelector('[data-inspect-location]'),
+  assert(byId('back').disabled && !byId('relationships').querySelector('[data-inspect-location]'),
     'findings Inspect does not select detail');
   assert(byId('evidence-agreement').textContent.includes('Evidence reads agree on revisions and pin.'),
     'findings evidence uses real matching reads');

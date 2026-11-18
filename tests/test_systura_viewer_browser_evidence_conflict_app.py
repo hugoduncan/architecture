@@ -51,7 +51,7 @@ try {
     .find(button => button.textContent.startsWith('B:')).click();
   await wait(() => frame('detail-status', 'failed'));
   assert(frame('detail-node', 'ready'), 'node survives status conflict');
-  document.querySelector('#detail [data-inspect-location]').click();
+  document.querySelector('#relationships [data-inspect-location]').click();
   await wait(() => byId('evidence-comparison').querySelector('[data-role="current-pane"] [data-state="ready"]'));
   assert(frame('evidence-status', 'failed'), 'evidence status fails');
   const status = byId('evidence-status-observation');

@@ -149,7 +149,7 @@ try {
   assert(nodeFields().pending_states === '["index"]', 'HEAD index-only pending detail');
   click('D1'); await wait(() => ready('detail-status'));
   set('type', 'decisions');
-  const labels = () => [...document.querySelectorAll('#detail [data-list-endpoint]')];
+  const labels = () => [...document.querySelectorAll('#relationships [data-list-endpoint]')];
   assert(labels().some(label => label.dataset.listEndpoint === 'R1'
     && label.textContent === 'Hidden by current filters'), 'detail uses current type filter');
   const definition = document.querySelector('#detail pre').textContent;

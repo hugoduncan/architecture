@@ -31,11 +31,12 @@ Record results and limits in `implementation.md`, with evidence or commit refere
 - [x] Render compact per-region provenance summaries with full disclosures, retained-result labels, requested/reported state, and service-versus-CLI failure distinctions.
 - [x] Render compact one-line desktop proposition rows with exact metadata disclosures and freshness-derived text attention marks.
 - [x] Wire list type/attention toggles and summary controls without reads. Graph membership wiring remains in slices 3 and 4.
-- [ ] Separate definition, links, and graph rendering; retain literal content, metadata, source-status facts, and history.
+- [x] Separate definition, links, and graph rendering; retain literal content, metadata, source-status facts, and history.
 - [ ] Render compact link rows with direction, kind, exact pin information, attributed endpoint titles, attention-first groups, status text, and Inspect evidence controls.
 - [ ] Place existing evidence in the center definition slot; preserve occurrence choice and agreement, and implement focus entry and Close restoration to a visible opener or region.
 - [ ] Implement drawer opening and keyboard-operable Needs attention, Structural, and Freshness tabs with separate observations, category counts, and category-filter persistence.
 - [ ] Wire status-all annotations and the closed-drawer attention summary to regional changes, including stale/failure changes that retain the same successful result object.
+- [ ] Repair remaining old provenance assertions exposed by the full viewer run (separate disclosure counts, retained disclosure text, and failure visibility); investigate freshness timeout/read-order failures without weakening behavior checks. Two representative failures reproduce at the starting commit.
 - [ ] Update renderer, facets, findings, evidence, and layout assertions; retain behavior checks and run tests.
 
 ## 3. Interactive neighborhood

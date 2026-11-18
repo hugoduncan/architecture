@@ -56,7 +56,7 @@ try {
   [...document.querySelectorAll('#list button')]
     .find(button => button.textContent.startsWith('B:')).click();
   await wait(() => ready('detail-status'));
-  const inspect = document.querySelector('#detail [data-inspect-location]');
+  const inspect = document.querySelector('#relationships [data-inspect-location]');
   const basisReady = () => byId('evidence-comparison').querySelector(
     '[data-role="basis-pane"] [data-state="ready"]');
   inspect.click();

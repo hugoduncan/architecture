@@ -76,7 +76,7 @@ try {
     'literal historical Markdown');
   assert(!historical.querySelector('img, script, a, svg'), 'no historical active elements');
   assert(!frame.contentWindow.authoredExecuted, 'no historical script execution');
-  doc.querySelector('#detail [data-inspect-location]').click();
+  doc.querySelector('#relationships [data-inspect-location]').click();
   await until(() => doc.querySelector('[data-role="basis-pane"] [data-state="ready"]'));
   for (const selector of ['#evidence-source-content', '[data-role="retained-basis"]',
     '[data-role="current-pane"]']) {

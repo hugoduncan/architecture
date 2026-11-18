@@ -67,7 +67,7 @@ function showList() {
 
 function showMembership() {
   const graph = region('graph').good?.result;
-  renderMembership(byId('detail'), graph,
+  renderMembership(byId('relationships'), graph,
     graph ? listItems(graph, byId('search').value, filters, region('freshness')) : {items: []});
 }
 
@@ -164,8 +164,11 @@ function show() {
     shownDetail = node;
     if (node) {
       renderDetail(byId('detail'), detail(node.result, node.observation.loadedAt), select,
-        {includeObservation: false, inspect});
-    } else byId('detail').replaceChildren();
+        {includeObservation: false, inspect,
+          linksContainer: byId('relationships'), graphContainer: byId('neighborhood')});
+    } else {
+      for (const id of ['detail', 'relationships', 'neighborhood']) byId(id).replaceChildren();
+    }
     showMembership();
   }
   const detailStatus = region('detail-status');
@@ -243,7 +246,7 @@ byId('close-evidence').addEventListener('click', () => {
   driver.change('close');
   const control = [...document.querySelectorAll('[data-inspect-location]')].find(item =>
     item.dataset.inspectLocation === location && item.dataset.edgeKey === key);
-  (control || byId(location === 'detail' ? 'detail' : 'freshness-content')).focus();
+  (control || byId(location === 'detail' ? 'relationships' : 'freshness-content')).focus();
 });
 for (const role of ['source', 'target']) {
   byId(`evidence-select-${role}`).addEventListener('click', () => select(evidence[role]));

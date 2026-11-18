@@ -133,7 +133,19 @@ export function renderList(container, input, select) {
   counts.textContent = `Showing ${input.visible} of ${input.total}. ${status}`;
 }
 
-export function renderDetail(container, input, select, {includeObservation = true, inspect, overviewSemantics = {}} = {}) {
+// Explicit destinations keep node-owned content together without requiring one pane.
+export function renderDetail(container, input, select, {
+  includeObservation = true, inspect, overviewSemantics = {},
+  linksContainer = container, graphContainer = container,
+} = {}) {
+  renderDefinition(container, input, includeObservation);
+  if (linksContainer !== container) linksContainer.replaceChildren();
+  renderRelationships(linksContainer, input, select, inspect);
+  if (graphContainer !== container && graphContainer !== linksContainer) graphContainer.replaceChildren();
+  renderNeighborhood(graphContainer, neighborhood(input), overviewSemantics);
+}
+
+function renderDefinition(container, input, includeObservation) {
   const document = container.ownerDocument;
   const provenance = element(document, 'section');
   provenance.setAttribute('aria-label', 'Detail observation');
@@ -146,6 +158,10 @@ export function renderDetail(container, input, select, {includeObservation = tru
     element(document, 'pre', input.content));
   container.replaceChildren(proposition);
   if (includeObservation) container.append(provenance);
+}
+
+function renderRelationships(container, input, select, inspect) {
+  const document = container.ownerDocument;
   for (const direction of ['incoming', 'outgoing']) {
     const section = element(document, 'section');
     section.setAttribute('aria-label', `${direction} relationships`);
@@ -166,7 +182,6 @@ export function renderDetail(container, input, select, {includeObservation = tru
     }
     container.append(section);
   }
-  renderNeighborhood(container, neighborhood(input), overviewSemantics);
 }
 
 // Render the observation at the start of a read-owned part. Content rendering

@@ -52,7 +52,7 @@ try {
     return response.text();
   };
   const counts = () => doc.querySelector('#list').textContent.includes('Showing 2 of 2');
-  const open = id => [...doc.querySelectorAll('#detail button')]
+  const open = id => [...doc.querySelectorAll('#relationships button')]
     .find(button => button.textContent === 'Open ' + id).click();
   const loaded = id => until(() => doc.querySelector('#detail h2')?.textContent === id);
   assert(counts(), 'initial counts');

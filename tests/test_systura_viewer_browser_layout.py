@@ -112,7 +112,7 @@ try {
   fits('history and complete commits');
   assert(doc.querySelector('#historical-text-content').textContent.includes('Definition'.repeat(100)),
          'complete historical definition');
-  doc.querySelector('#detail [data-inspect-location]').click();
+  doc.querySelector('#relationships [data-inspect-location]').click();
   await until(() => doc.querySelector('[data-role="retained-basis"] pre'));
   for (const disclosure of doc.querySelectorAll('#evidence details')) disclosure.open = true;
   fits('evidence and expanded provenance');
@@ -124,7 +124,7 @@ try {
   assert(doc.querySelector('#evidence').textContent.includes('Basis'.repeat(100)),
          'complete basis text');
   doc.querySelector('#close-evidence').click();
-  doc.querySelector('#detail button').click();
+  doc.querySelector('#relationships button').click();
   await until(() => doc.querySelector('#detail h2')?.textContent === 'R2');
   fits('endpoint');
   doc.querySelector('#back').click();

@@ -86,7 +86,7 @@ async function prepare({loaded, choice, refresh = false}) {
   click('R2');
   await wait(() => ready('detail-status'));
   if (loaded) {
-    document.querySelector('#detail [data-inspect-location]').click();
+    document.querySelector('#relationships [data-inspect-location]').click();
     await wait(() => document.querySelector(
       '#evidence-comparison [data-role="basis-pane"] [data-state="ready"]'));
     assert(document.querySelector('#evidence-source-content').textContent.includes('R2'),
@@ -106,7 +106,7 @@ async function prepare({loaded, choice, refresh = false}) {
       'one explicit choice');
   }
   await fetch('/arm', {method: 'POST'});
-  const inspect = document.querySelector('#detail [data-inspect-location]');
+  const inspect = document.querySelector('#relationships [data-inspect-location]');
   if (refresh) document.querySelector('#refresh').click();
   else inspect.click();
   assert((await fetch('/blocked', {method: 'POST'})).ok, 'CLI entry barrier');
@@ -281,7 +281,7 @@ async function refreshScenario(options) {
   await wait(() => ready('freshness'));
   document.querySelector('#close-evidence').click();
   assert(document.querySelector('#evidence').hidden, 'Close hides replacement evidence');
-  assert(document.activeElement === document.querySelector('#detail [data-inspect-location]'),
+  assert(document.activeElement === document.querySelector('#relationships [data-inspect-location]'),
     'Close restores latest Inspect focus');
 }
 

@@ -47,7 +47,7 @@ try {
   byId('retained-history').open = true;
   byId('load-history').click();
   await wait(() => ready('history'));
-  document.querySelector('#detail [data-inspect-location]').click();
+  document.querySelector('#relationships [data-inspect-location]').click();
   const basis = () => document.querySelector('[data-role="basis-pane"]');
   const target = () => document.querySelector('[data-role="current-pane"]');
   await wait(() => basis().querySelector('[data-state="ready"]'));
@@ -77,7 +77,7 @@ try {
   assert(byId('structural-content').textContent.includes('Structural findings unavailable'), 'structural unavailable');
   assert(byId('structural-observation').textContent.includes('error'), 'structural error diagnostic');
   assert(!byId('load-history').disabled, 'history Load available');
-  assert(document.querySelector('#detail [data-inspect-location]'), 'stale Inspect available');
+  assert(document.querySelector('#relationships [data-inspect-location]'), 'stale Inspect available');
   byId('load-history').click();
   await wait(() => failed('history'));
   checkFailure(failed('history'), 'retained', 'retained');

@@ -49,6 +49,26 @@ try {
   target.querySelector('button').click();
   assert(selected === '--hostile', 'literal endpoint identity');
   assert(!document.querySelector('img, a, iframe'), 'no active authored elements');
+  const links = document.createElement('div');
+  const graph = document.createElement('div');
+  const splitInput = detail({node, content: hostile, repository: '/root',
+    head: 'captured-head', state: 'working', scope: 'node', pending: [],
+    diagnostics: [], incoming: [], outgoing: [edge]}, 'split observation');
+  renderDetail(target, splitInput, select, {linksContainer: links, graphContainer: graph});
+  assert(target.textContent.includes(hostile) && target.textContent.includes(huge),
+    'split definition keeps literal content and exact metadata');
+  assert(!target.querySelector('button, .neighborhood, [data-role="relationship"]'),
+    'definition excludes graph and relationship controls');
+  assert(links.textContent.includes('Child-to-parent') &&
+    links.textContent.includes('Not applicable (non-reviewable)'), 'split links retain exact facts');
+  links.querySelector('button').click();
+  assert(selected === '--hostile', 'split links navigate');
+  assert(graph.querySelector('.neighborhood svg') &&
+    !graph.querySelector('[data-role="relationship"]'), 'graph has its own destination');
+  renderDetail(target, splitInput, select, {linksContainer: links, graphContainer: graph});
+  assert(links.querySelectorAll('[data-role="relationship"]').length === 1 &&
+    graph.querySelectorAll('svg').length === 1, 'replacement does not duplicate split content');
+
   const counts = list.querySelector('[role="status"]');
   assert(counts?.textContent.includes('Showing 1 of 1'), 'live result counts');
   const changes = new MutationObserver(() => {});

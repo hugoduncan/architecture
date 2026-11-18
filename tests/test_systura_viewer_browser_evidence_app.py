@@ -41,7 +41,7 @@ const wait = predicate => new Promise(resolve => {
 });
 const byId = id => document.getElementById(id);
 const ready = id => document.querySelector(`#${id}-observation [data-state="ready"]`);
-const inspect = () => document.querySelector('#detail [data-inspect-location]');
+const inspect = () => document.querySelector('#relationships [data-inspect-location]');
 let outcome;
 try {
   await wait(() => ready('freshness'));
@@ -151,7 +151,7 @@ try {
   await wait(() => ready('detail-status'));
   assert(!byId('evidence').hidden, 'unrelated selection keeps open evidence');
   byId('close-evidence').click();
-  assert(document.activeElement === byId('detail'), 'Close falls back to detail when edge is absent');
+  assert(document.activeElement === byId('relationships'), 'Close falls back to relationships when edge is absent');
   assert(byId('evidence').hidden, 'fallback Close hides evidence');
   for (const id of ['evidence-status-content', 'evidence-source-content', 'evidence-agreement']) {
     assert(byId(id).textContent === '', 'Close removes ' + id);

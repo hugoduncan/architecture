@@ -68,7 +68,7 @@ try {
     assert(rows().every(forward), 'arrows follow source to target');
     assert(frame.contentWindow.getComputedStyle(diagram()).display !== 'none', 'wide diagram visible');
     assert(!diagram().querySelector('a,button,[tabindex]'), 'non-interactive diagram');
-    const navigate = id => [...doc.querySelectorAll('#detail [data-role="relationship"] button')]
+    const navigate = id => [...doc.querySelectorAll('#relationships [data-role="relationship"] button')]
       .find(button => button.textContent.includes(id)).click();
     navigate('D0'); await wait(() => ready('detail-status'));
     assert(diagram().querySelector('[data-role="proposition"]').textContent.startsWith('D0'), 'cycle first step');

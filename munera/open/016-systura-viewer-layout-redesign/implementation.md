@@ -331,3 +331,28 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
   standards were read; no Clojure changed. Task notes suffice for this partial UI
   change; working-state orientation remains accurate. Next: separate graph,
   definition, and links regions before the remaining B2 shell and drawer work.
+
+
+## 2026-11-17 — slice 2e: separate node-owned rendering regions
+
+- `renderDetail` accepts explicit `linksContainer` and `graphContainer` destinations.
+  The app uses `#detail`, `#relationships`, and `#neighborhood`; the graph now
+  precedes the definition. All three still use the same node observation. Default
+  destinations keep the existing renderer consumers valid. No new component,
+  dependency, read, route, or schema. Source-status and history remain separate.
+- Membership annotations and evidence Close fallback now target relationships.
+  Updated application test selectors without removing navigation, pin, pending,
+  hostile-content, or evidence assertions. Added real-DOM split/replacement checks.
+  Pane placement, compact links, evidence placement, and drawer remain next work.
+- Verification: 96 Node tests and 13 focused real-Chromium tests passed. The full
+  viewer Python run executed 144 tests in 572 seconds and reported 73 failures
+  before the Close fallback assertion was updated. Most report old provenance
+  disclosure assumptions; freshness timeout/read-order failures also need review.
+  Two representative failures (`browser_app` separate provenance and `browser_empty`
+  no invented provenance) reproduce in a clean archive of the starting HEAD.
+  Do not treat the full suite as passing or all failures as baseline failures.
+  Added an explicit follow-up in steps. Full CLI tests and final layout checks
+  were not run. `git diff --check` passed.
+- No design deviation or new Systura choice. Clojure standards were read; no
+  Clojure changed. Tests use real collaborators and Chromium, not mocks. Task
+  notes suffice; no project structure or completed feature shift requires state.md.

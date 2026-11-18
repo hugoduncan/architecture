@@ -90,7 +90,7 @@ try {
     const listRow = [...document.querySelectorAll('#list [data-role="proposition"]')]
       .find(row => row.querySelector('button').textContent.startsWith('B:'));
     const detailRow = document.querySelector('#detail article[data-role="proposition"]');
-    const center = document.querySelector('#detail .neighborhood [data-role="proposition"]');
+    const center = document.querySelector('#neighborhood .neighborhood [data-role="proposition"]');
     const listFields = fields(listRow);
     const detailFields = fields(detailRow);
     assert(detailFields.id === 'B' && center.querySelector('text').textContent === 'B',
@@ -113,7 +113,7 @@ try {
       && byId('detail-node-observation').textContent.includes('Read state: ' + state),
       'each representation has its owning selected-state observation');
     assert(!document.querySelector('[data-fallback]'), 'normal representations have no fallback');
-    document.querySelector('#detail [data-inspect-location]').click();
+    document.querySelector('#relationships [data-inspect-location]').click();
     await wait(() => byId('evidence-comparison').querySelector('[data-role="basis-pane"] [data-state="ready"]'));
     const facts = byId('evidence-status-content');
     const source = byId('evidence-source-content');

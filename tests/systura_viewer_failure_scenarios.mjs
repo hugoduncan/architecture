@@ -203,7 +203,7 @@ async function evidence({doc, state, observation, until, control, errorCode, ret
   await until('detail-status ready', () => state('detail-status', 'ready'));
 
   const modelObservations = regions.map(id => observation(id).textContent);
-  const inspect = () => doc.querySelector('#detail [data-inspect-location]').click();
+  const inspect = () => doc.querySelector('#relationships [data-inspect-location]').click();
   const parts = [
     [doc.querySelector('#evidence-status-observation'), doc.querySelector('#evidence-status-content')],
     [doc.querySelector('#evidence-source-observation'), doc.querySelector('#evidence-source-content')],
@@ -266,7 +266,7 @@ async function basis({doc, state, observation, until, control, errorCode, retain
   await until('detail-status ready', () => state('detail-status', 'ready'));
 
   const modelObservations = regions.map(id => observation(id).textContent);
-  const inspect = () => doc.querySelector('#detail [data-inspect-location]').click();
+  const inspect = () => doc.querySelector('#relationships [data-inspect-location]').click();
   const parts = [
     [doc.querySelector('#evidence-status-observation'), doc.querySelector('#evidence-status-content')],
     [doc.querySelector('#evidence-source-observation'), doc.querySelector('#evidence-source-content')],

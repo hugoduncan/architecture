@@ -57,7 +57,7 @@ try {
   await wait(() => document.querySelector('#detail-status-observation [data-state="failed"]'));
   assert(ready('detail-node'), 'status failure does not fail node');
   assert(document.querySelector('#detail h2').textContent === 'R2', 'node remains visible');
-  assert(document.querySelector('#detail').textContent.includes('Depends on'), 'relationship remains visible');
+  assert(document.querySelector('#relationships').textContent.includes('depends-on'), 'relationship remains visible');
   assert(freshness().includes('Freshness unavailable'), 'unavailable status');
   assert(document.querySelectorAll('#detail-freshness-content article').length === 1, 'retained status entries');
   const observation = document.querySelector('#detail-status-observation').textContent;
