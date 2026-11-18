@@ -1107,3 +1107,41 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
   checks or approval claims. Clojure standards were read; no Clojure changed.
   No mocks added. Task notes suffice for this documentation-only slice; working
   state already identifies final verification as open.
+
+
+## 2026-11-18 — slice 5f: model-scale layout and acceptance evidence
+
+- Measured the production viewer in headless Chromium against a temporary local
+  clone of the current committed model (142 propositions). Real service and CLI;
+  no mocks or product changes. The clone's file bytes and Git index were unchanged.
+  The one-off measurement harness was not added to the smoke suite (VIEW-D21).
+- At 1440×900, every measured mode had a 1440×900 document. Global/filter bars
+  were each 1408 px wide inside the 16 px page margins. Proposition and relationship
+  navigation lines were 33.59 px high with no wrapping. All four content scroll
+  regions accepted independent scroll offsets. With VIEW-R1 selected, graph and
+  definition slots were each 287.70 px high; opening findings reduced each to
+  161.70 px without page scrolling. The +17 refines bundle expanded successfully;
+  graph content height increased from 630 to 1564 px within its scroll region.
+  The map rendered all 142 nodes. Widen increased center width from 688 to 1280 px
+  without page scroll; the definition remained below the graph.
+- At 320×800, all three modes and their restore rails kept document width at
+  320 px. Narrow document heights were 30,929 px for top level, 23,904 px for map,
+  and 23,908 px for expanded neighborhood. With side panes collapsed, these were
+  11,934, 4,909, and 4,913 px. Long document scrolling is a known narrow-layout
+  limit, not a desktop regression. This measurement checks dimensions, not every
+  model value or every action. The existing long-value layout smoke passed again
+  (3.290 seconds): complete definitions/revisions, disclosures, history, evidence,
+  native links, all modes, rails, and resize retention remain reachable.
+- Acceptance evidence: all 113 pure Node tests passed (no skips or failures).
+  The existing four keyboard smoke flows passed in slice 5d; full 408-test Python
+  regression passed in slice 5a. Later layout/keyboard checks cover subsequent
+  changes; full Python regression was not repeated here. Pure checks cover
+  attention cases, filters, roots/scopes, bundles, and stable map coordinates.
+  Browser checks cover real interaction, regional states, focus, layout, and
+  preservation. No manual visual inspection or spoken screen-reader check was
+  performed; no large-model performance or full accessibility conformance claim.
+  No failures occurred in this pass.
+- Next: record and validate the reconciled Systura decisions, especially VIEW-D18,
+  then final diff and working-state handoff. No new decision, component, dependency,
+  or read. Clojure standards were read; no Clojure changed. Task notes suffice for
+  this verification-only slice; final feature orientation remains for handoff.
