@@ -1895,3 +1895,7 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
   slice 5a. No local links changed; existing task links resolve.
 - Design-status step still blocked: it requires a `design.md` edit; this pass
   has `design.md` as read-only context.
+
+## 2026-11-18 — documentation review 5
+
+- No new steps. The design-status step is still open.
