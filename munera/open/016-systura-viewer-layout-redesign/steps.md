@@ -1154,3 +1154,17 @@ Record results and limits in `implementation.md`, with evidence or commit refere
   parallel and self-loop paths, or remove the second loop. Rename the test
   (for example "map link paths stay distinct for parallel kinds and
   self-loops"). Run the Node tests.
+
+## Code-shaper review 14 follow-up — 2026-11-18
+
+- [ ] Remove the dead condition in `renderFilters` (`viewer/render.mjs`).
+  Code-shaper follow-up "type filter" made `messages` start with
+  `Hidden by type: …`. Before that, `messages` started empty. Now
+  `if (messages.length)` is always true, so the count text always ends with
+  "Hidden counts can overlap.", also when no filter hides a node ("Hidden by
+  type: 0. Hidden counts can overlap."). The other facets add a message only
+  when they are active. Use the same rule for type: add the type message only
+  when `input.hidden.type > 0` (or when not all types are selected). Then the
+  overlap note shows only when there is a hidden count. Keep the check in
+  `tests/test_systura_viewer_browser_facets.py` ("Hidden by type: 3"). Run the
+  renderer check and the facets browser test.
