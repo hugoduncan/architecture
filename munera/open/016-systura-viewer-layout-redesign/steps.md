@@ -334,3 +334,33 @@ Record results and limits in `implementation.md`, with evidence or commit refere
   neighborhood node widths are the same in the wide and the 288 px container
   (no label shrinkage). Keep the level, order, wrap-boundary, and overlap
   assertions. Run the Node tests and the renderer check.
+
+## Test review follow-up 8 — 2026-11-18
+
+- [ ] Remove the test-only output fields of the top-level and map inputs, and
+  test through the functions that the app uses. `viewer/app.mjs` calls only
+  `topLevelCards` and `modelMap`. `modelMap` replaces `layout.edges`, and the
+  renderer reads only `x`/`y` of map items and the counts of cards. Thus these
+  fields have only test readers: `edges: graph.edges` of `modelMapLayout`
+  (`viewer/tests/model-map.test.mjs` line 23 also requires the same array
+  object), `level` and `row` of map items (lines 20 and 54), and `scope` of
+  `topLevelScopes` (`viewer/tests/top-level.test.mjs` line 21). Remove these
+  fields, and do not export `topLevelScopes` or `modelMapLayout` only for tests.
+  Assert the behavior through `topLevelCards` and `modelMap`: root identity,
+  `descendantCount`, `sourceCount`, attention counts, and refinement order as
+  relative `y` positions (a child below each of its parents; cycle members and
+  roots on the first row). Also remove two checks that test nothing: the filter
+  loop in `model-map.test.mjs` (lines 40–44) compares `modelMapLayout(graph)`
+  with itself, because filters are not an input; and `top-level.test.mjs`
+  line 24 filters scopes by a test-computed set. `modelMap` test 4 already
+  checks filter-stable coordinates. Keep the cycle, diamond, multiple-parent,
+  retired, missing-endpoint, input-order, wrap, and unavailable-attention
+  assertions. Run the Node tests and the renderer check.
+
+- [ ] Make the visible-focus check in `viewer/tests/keyboard-bundles.mjs`
+  (line 37) independent of the CSS mechanism. This task added the file; its
+  `focus` helper requires `outlineStyle !== 'none'`, so a focus ring made with
+  `box-shadow` or a border fails with no change in behavior. Test review 7
+  fixed the same pattern in `render.html`. Keep `:focus-visible`, and compare
+  the rendered focus indicator (outline, box shadow, border) of the control
+  before and after focus, as `render.html` does. Run the bundle keyboard flow.
