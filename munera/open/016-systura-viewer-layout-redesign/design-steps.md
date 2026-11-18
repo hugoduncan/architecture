@@ -1,6 +1,6 @@
 # Plan review follow-up
 
-- [ ] Define the attention classification for pending freshness entries in `plan.md`.
+- [x] Define the attention classification for pending freshness entries in `plan.md`.
   `scripts/systura_review.py::freshness_entry` assigns `status: pending` before
   checking for a missing pin or a committed-target mismatch. Thus pending entries
   can have `pin: null`, `comparison: mismatch`, or `comparison: match`. The plan

@@ -115,3 +115,14 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
   when adding graph-derived type annotations; do not merely delete the assertion.
   `tests/test_systura_viewer_detail_freshness.py` provides an existing example of
   retained working-state annotations beside HEAD detail after a failed read.
+
+## 2026-11-17 — plan follow-up: pending attention
+
+- Resolved the first follow-up in `plan.md` and scheduled pure checks in
+  `steps.md`; no product behavior changed. Supporting layout and execution sections moved under `plan/` to keep each
+  document below 1,000 words. `plan.md` remains the entry point.
+- `viewer/presentation.mjs::priority` ranks every pending finding high. That
+  existing finding priority is not the new attention-membership or neighborhood
+  order rule; keep those calculations separate.
+- Checked the CLI classifier and viewer contract against the table. Tests were
+  not run for this planning-only change.
