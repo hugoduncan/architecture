@@ -454,3 +454,34 @@ Record results and limits in `implementation.md`, with evidence or commit refere
   Shift modifier. Let `render.html` use the same indicator function. Keep
   every assertion and the failure message. Run the four keyboard flows and the
   renderer check.
+
+## Documentation review follow-up — 2026-11-18
+
+- [ ] Update the verification statements after the test-review changes.
+  `viewer/README.md` (Verification evidence), `ramora/systura-viewer.md`
+  (Product scope), and the task entry in `munera/plan.md` say that only the
+  map correction and documentation fixes followed the full regression, and the
+  README says 113 Node tests. Test review follow-ups 7–18 later removed product
+  code (the legacy SVG `renderNeighborhood` path and `.neighborhood svg` CSS,
+  the `renderDetail` default links destination, test-only presentation exports)
+  and changed many tests. `node --test viewer/tests/*.test.mjs` now runs 111
+  tests. The last full viewer run (review follow-up 8) had 145 tests, with the
+  4 launcher tests failing only because the run was in the background. State
+  the current counts and that these later changes have focused checks only.
+  `munera/plan.md` also still says "Next: review follow-up changes", with no
+  reference to the open design-status step. Keep the existing limits.
+
+- [ ] Correct the decision references. `viewer/README.md` (last paragraph) and
+  `ramora/systura-viewer.md` (Usage and evidence) say that VIEW-D13–VIEW-D20
+  record the eight implemented choices. VIEW-D18 is retired and VIEW-D24
+  replaces it; neither document names VIEW-D23–VIEW-D29, which
+  `systura/systura-viewer/INDEX.md` lists for task 016. The first paragraph
+  of `ramora/systura-viewer.md` still describes the retired VIEW-D18 overview
+  ("a model summary and neighborhood diagram") and not the three graph modes.
+  Name VIEW-D23–VIEW-D29, state that VIEW-D24 replaces retired VIEW-D18, and
+  describe the current overview.
+
+- [ ] Document the bounded model-map labels in the Model map item of
+  `viewer/README.md`. Review follow-up "map labels" changed map links to
+  shortened labels with the full text available on focus or hover. The README
+  describes full titles on focus or hover only for the neighborhood.
