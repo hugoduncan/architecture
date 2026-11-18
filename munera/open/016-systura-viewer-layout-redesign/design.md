@@ -8,10 +8,9 @@ long page scrolls. The layout must be a design, not a side effect of the DOM ord
 Success means that one selected layout replaces the current layout, and all
 current read-only behavior stays the same.
 
-Status: **design in progress.** Round 1 compared four layouts. The user prefers
-the graph-first layout (B), with a visible definition area. Round 2 refines it as
-**B2** (see [mockups](mockups/index.html)). Write `plan.md` and `steps.md` after
-the open questions below have answers.
+Status: **design stable.** Round 1 compared four layouts. Round 2 refined the
+graph-first layout as **B2**, and the user selected it (see
+[mockups](mockups/index.html)). The next step is `plan.md` and `steps.md`.
 
 ## Problem
 
@@ -73,9 +72,7 @@ In scope:
   "needs attention" toggle.
 - Clear marking of links that need attention: in the list, the graph, the links
   pane, and a findings drawer.
-- Graph area modes: neighborhood, top-level propositions, and whole-model map
-  (subject to open question 3).
-- A strategy for large neighborhoods.
+- Neighborhood graph only, with the large-neighborhood rule below.
 - Use of the full viewport width, with panes that scroll independently.
 - One-line list rows and one-line relationship rows.
 - Endpoint titles in relationship rows.
@@ -87,8 +84,11 @@ In scope:
 Out of scope:
 
 - New CLI reads, new CLI fields, or changes to the CLI.
-- A general graph layout engine (VIEW-D4). A model map, if selected, uses a
-  deterministic layout computed in plain JavaScript.
+- Top-level and whole-model map graph views. The user deferred them to a later
+  task. The [deferred mockups](mockups/b2-top-level.html) and the
+  [model map](mockups/b2-model-map.html) stay as input. Agreed definition for later:
+  a top-level proposition is an active requirement that refines nothing.
+- A general graph layout engine (VIEW-D4).
 - Writes, review judgments, and pin confirmation.
 - Persistent layout preferences.
 - Visual theme work beyond what the layout needs.
@@ -117,24 +117,70 @@ Out of scope:
   the freshness observation. When that read is stale or failed, show that state;
   do not show "no attention needed".
 - Mark link status with line style and text, not color alone (VIEW-R10, VIEW-R11).
-- Top-level propositions and the model map use only the graph read. The graph read
-  already includes all nodes and edges; no new CLI read is necessary.
+- The list type toggles (requirements, decisions, qualities) filter the list and
+  the neighborhood graph. They replace the single-select type facet with a
+  multi-select one. Show what the toggles hide, in the list and in the graph.
+  The selected proposition stays visible in the graph center when its type is
+  hidden. A later model map must follow the same toggles.
+
+## Selected layout (B2)
+
+The [neighborhood mockup](mockups/b2-neighborhood.html) is the reference. From top
+to bottom:
+
+1. **Global bar** (full width): name, Back, Working/HEAD selector, Refresh, and a
+   one-line provenance summary with a disclosure.
+2. **Filter bar** (full width): search, entity and lifecycle facets, model summary
+   counts that apply filters, shown and hidden counts, and Clear filters.
+3. **Panes** (fill the remaining height; each scrolls independently):
+   - Left: proposition list. Header with type toggles and a "needs attention"
+     toggle. One-line rows: ID, title, attention marks.
+   - Center top: neighborhood graph with a status legend. Nodes are links.
+   - Center bottom: selected proposition: header (ID, title, type, lifecycle,
+     pending, entity, revision, read provenance) and literal definition.
+   - Right: links pane. "Needs attention" group first, then other links. Each row:
+     direction, kind, endpoint ID and title, status text, Inspect evidence where
+     applicable. Retained history below.
+4. **Findings drawer** (full width, bottom): closed by default, with a one-line
+   attention summary. When open: "Needs attention" (freshness), Structural, and
+   Freshness tabs.
+
+Link evidence keeps its current behavior. The plan selects its place in B2 (for
+example, it replaces the definition area or opens over the center column).
+
+## Large-neighborhood rule
+
+Apply these steps to each side (incoming, outgoing) of the neighborhood graph:
+
+1. **Attention first.** Order links: stale, no reviewed pin, fresh, not
+   reviewable. Show stale and no-pin links as individual nodes always.
+2. **Bundle by kind.** Collapse the other links of one kind into one
+   "+N kind" node when N > 6. Selecting the bundle expands it in place. The links
+   pane always lists all links.
+3. **Compact wrap.** When a side has more than 8 nodes, show ID-only nodes in two
+   columns. The title shows on hover and on focus, and is the accessible name.
+
+The thresholds (6, 8) are starting values; the plan can tune them. See the
+[bundled](mockups/b2-large-neighborhood.html) and
+[expanded](mockups/b2-large-expanded.html) mockups.
 
 ## Layout options
 
 See [mockups/index.html](mockups/index.html).
 
-### Round 2 — B2: graph-first with definition (current direction)
+### Round 2 — B2: graph-first with definition (selected)
 
 | Page | Shows |
 |---|---|
 | [Neighborhood](mockups/b2-neighborhood.html) | List with type toggles; graph above definition; links pane with "needs attention" first; findings drawer closed, with an attention summary bar |
 | [Findings open](mockups/b2-findings-open.html) | Drawer open on "Needs attention" (freshness stream); structural findings in their own tab |
-| [Large neighborhood](mockups/b2-large-neighborhood.html) | VIEW-R1, 18 incoming links: compact two-column nodes, attention-first order, kind summary |
-| [Top level](mockups/b2-top-level.html) | Refinement roots for each entity, with scope size and attention counts |
-| [Model map](mockups/b2-model-map.html) | All 142 propositions, grouped by entity, at fixed computed positions, with the links of the selected proposition highlighted |
+| [Large neighborhood, bundled](mockups/b2-large-neighborhood.html) | VIEW-R1, 18 incoming links: 17 refines links in one "+17 refines" node |
+| [Large neighborhood, expanded](mockups/b2-large-expanded.html) | Bundle expanded: compact two-column nodes, kind summary |
+| [Top level](mockups/b2-top-level.html) (deferred) | Refinement roots for each entity, with scope size and attention counts |
+| [Model map](mockups/b2-model-map.html) (deferred) | All 142 propositions, grouped by entity, at fixed computed positions |
 
-Large-neighborhood strategies (answer to round-1 question 4). They can be combined:
+Large-neighborhood strategies offered in round 2. The user accepted 1, 3, and 2;
+see the [rule](#large-neighborhood-rule):
 
 1. **Attention first.** Order links by status: stale, no reviewed pin, fresh, not
    reviewable. Show attention links individually always.
@@ -166,19 +212,12 @@ marking of links that need attention; (3) a whole-model map is of interest, or a
 toggle with top-level propositions; (4) no preference; see the strategies above.
 The user also asked for type toggles in the list.
 
-Open questions (round 2):
+Round-2 answers: (1) B2 is the layout; (2) neighborhood only; (3) attention
+first, bundle by kind, and compact wrap; (4) the type toggles filter the list and
+the graph (and a later map); (5) the top-level definition is acceptable, for the
+later task. No design questions remain open.
 
-1. Is B2 the layout? Is the definition area large enough below the graph?
-2. Graph modes: neighborhood only, or also top level, model map, or both?
-   The model map is small in the center column at 1440 px. Must the map mode
-   widen the graph area (for example, collapse the list or the links pane)?
-3. Which large-neighborhood strategies (1–5)?
-4. Type toggles: do they filter only the list, or the graph too? Do they replace
-   the type facet select (they make the type facet multi-select)?
-5. Top level: is "active requirement that refines nothing" the right definition?
-   It gives 44 roots; many `systura` requirements have no parent.
-
-## Acceptance (draft; complete after the layout selection)
+## Acceptance
 
 - At 1440×900 px, the page does not scroll. Panes scroll independently.
 - Global controls, state, provenance summary, search, facets, and model summary
@@ -190,7 +229,13 @@ Open questions (round 2):
 - The definition stays visible together with the graph at 1440×900 px.
 - Each link that is stale or has no reviewed pin is marked, with text, in the
   links pane and in the graph. The drawer shows the attention count while closed.
-- The list type toggles hide and show requirements, decisions, and qualities.
+- The list type toggles hide and show requirements, decisions, and qualities in
+  the list and in the graph, with visible hidden counts.
+- On a side with more than 6 non-attention links of one kind, the graph shows one
+  bundle node; selecting it, by pointer or keyboard, expands it. Attention links
+  are never bundled.
+- On a side with more than 8 nodes, the graph uses compact two-column nodes whose
+  accessible names include the title.
 - At 320 px width, all content and actions stay reachable.
 - All current read-only behavior and its tests continue to pass, except tests
   that check the replaced layout.

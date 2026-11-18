@@ -392,7 +392,7 @@ TYPE_NAME = {'requirements': 'requirement', 'decisions': 'decision', 'qualities'
 
 def banner2(name, note):
     pages = [('index.html','index'),('b2-neighborhood.html','B2 neighborhood'),('b2-findings-open.html','B2 findings open'),
-             ('b2-large-neighborhood.html','B2 large neighborhood'),('b2-top-level.html','B2 top level'),('b2-model-map.html','B2 model map')]
+             ('b2-large-neighborhood.html','B2 large bundled'),('b2-large-expanded.html','B2 large expanded'),('b2-top-level.html','top level (deferred)'),('b2-model-map.html','model map (deferred)')]
     links = ' · '.join(f'<a href="{f}">{l}</a>' for f,l in pages)
     return f'<div class="mock-banner"><span>Task 016 mockup, round 2 — <b>{name}</b></span><span>{note}</span><span class="spacer"></span><span>{links}</span></div>'
 
@@ -435,12 +435,31 @@ def wrap2(title, n):
         else: l2 = (l2 + ' ' + wd).strip()
     return [l1, l2 if len(l2) <= n else l2[:n-1] + '…']
 
-def nb_graph(center, w=760, max_side=8, compact_over=8):
-    """Neighborhood: incoming left, outgoing right. Attention-first ordering.
-    Above compact_over nodes, a side wraps into two compact columns (ID only)."""
+def nb_graph(center, w=760, compact_over=8, bundle_over=6, expanded=()):
+    """Neighborhood: incoming left, outgoing right.
+    1. Attention first: stale and no-pin links are always individual nodes.
+    3. Bundle by kind: other links of one kind above bundle_over collapse into one
+       "+N kind" node, unless the kind is in `expanded`.
+    2. Compact wrap: above compact_over items, a side uses two ID-only columns."""
     inc = sorted((e for e in SNAP['edges'] if e['target'] == center), key=lambda e: (STATUS_RANK[edge_status(e)], e['kind'], e['source']))
     out = sorted((e for e in SNAP['edges'] if e['source'] == center), key=lambda e: (STATUS_RANK[edge_status(e)], e['kind'], e['target']))
     c = NODES[center]
+    def st(e): return e['status'] if e.get('bundle') else edge_status(e)
+    def bundle(edges, left):
+        keep = [e for e in edges if edge_status(e) in ('stale', 'nopin')]
+        rest = collections.OrderedDict()
+        for e in edges:
+            if edge_status(e) not in ('stale', 'nopin'): rest.setdefault(e['kind'], []).append(e)
+        for kind, group in rest.items():
+            if len(group) > bundle_over and kind not in expanded:
+                common = collections.Counter(edge_status(e) for e in group).most_common(1)[0][0]
+                keep.append({'bundle': True, 'kind': kind, 'count': len(group), 'status': common,
+                             'source': f'+{len(group)}', 'target': f'+{len(group)}'})
+            else:
+                keep += group
+        return keep
+    inc_all, out_all = inc, out
+    inc, out = bundle(inc, True), bundle(out, False)
     def layout(edges, side):
         compact = len(edges) > compact_over
         nw, nh, gap = (78, 22, 6) if compact else (170, 40, 10)
@@ -464,10 +483,15 @@ def nb_graph(center, w=760, max_side=8, compact_over=8):
                 if len(l1) + len(wd) < 27 and not l2: l1 = (l1 + ' ' + wd).strip()
                 else: l2 = (l2 + ' ' + wd).strip()
             if len(l2) > 27: l2 = l2[:26] + '…'
-            lines = [l1, l2]
+            lines = [l for l in (l1, l2) if l]
         t = f'<text class="nid" x="{x+nw/2}" y="{y+(14 if not compact else 15)}" text-anchor="middle">{pid}</text>'
         for i, l in enumerate(lines): t += f'<text x="{x+nw/2}" y="{y+26+i*11}" text-anchor="middle" style="font-size:10px">{E(l)}</text>'
         return f'<a class="node" href="#" aria-label="Open {pid}: {E(title)}"><rect x="{x}" y="{y}" width="{nw}" height="{nh}"/>{t}<title>{pid}: {E(title)}</title></a>'
+    def bundle_node(x, y, nw, nh, e):
+        return (f'<a class="node more" href="#" aria-label="Expand {e["count"]} {e["kind"]} links" aria-expanded="false">'
+                f'<rect x="{x}" y="{y}" width="{nw}" height="{nh}"/>'
+                f'<text class="nid" x="{x+nw/2}" y="{y+15}" text-anchor="middle">+{e["count"]} {e["kind"]}</text>'
+                f'<text x="{x+nw/2}" y="{y+29}" text-anchor="middle" style="font-size:10px">expand ▸</text><title>Expand {e["count"]} {e["kind"]} links</title></a>')
     def side(edges, spec, left):
         compact, nw, nh, gap, cols, rows = spec
         total_h = rows * (nh + gap) - gap
@@ -476,7 +500,7 @@ def nb_graph(center, w=760, max_side=8, compact_over=8):
             col, row = (i % cols, i // cols) if compact else (0, i)
             x = (10 + col*(nw+8)) if left else (w - 10 - (cols-col)*(nw+8) + 8)
             y = y0 + row*(nh+gap)
-            st = edge_status(e)
+            st_ = st(e)
             ny = y + nh/2
             if left:
                 x1, x2 = x + nw, cx
@@ -484,24 +508,25 @@ def nb_graph(center, w=760, max_side=8, compact_over=8):
             else:
                 x1, x2 = cx + cw, x
                 d = f'M{x1},{h/2} C{(x1+x2)/2},{h/2} {(x1+x2)/2},{ny} {x2},{ny}'
-            parts.append(f'<path class="e-{st}" d="{d}" marker-end="url(#ar-{st})"/>')
+            parts.append(f'<path class="e-{st_}" d="{d}" marker-end="url(#ar-{st_})"/>')
             if not compact:
                 lx = x + nw + 6 if left else x - 6
-                mark = '⚠ ' if st == 'stale' else ''
-                parts.append(f'<text class="edge e-{st}" x="{lx}" y="{ny-5}" text-anchor="{"start" if left else "end"}">{mark}{e["kind"]}</text>')
-            parts.append(node(x, y, nw, nh, e['source'] if left else e['target'], compact))
+                mark = '⚠ ' if st_ == 'stale' else ''
+                parts.append(f'<text class="edge e-{st_}" x="{lx}" y="{ny-5}" text-anchor="{"start" if left else "end"}">{mark}{e["kind"]}</text>')
+            parts.append(bundle_node(x, y, nw, nh, e) if e.get('bundle') else node(x, y, nw, nh, e['source'] if left else e['target'], compact))
         if compact:
-            kinds = collections.Counter(e['kind'] for e in edges)
+            kinds = collections.Counter()
+            for e in edges: kinds[e['kind']] += e.get('count', 1)
             label = ', '.join(f'{k} {v}' for k, v in kinds.items())
             parts.append(f'<text class="grouplabel" x="{10 if left else w-10}" y="{y0-8}" text-anchor="{"start" if left else "end"}">{"← incoming" if left else "outgoing →"}: {label}</text>')
     side(inc, L, True); side(out, R, False)
-    stale_n = sum(1 for e in inc + out if edge_status(e) == 'stale')
+    stale_n = sum(1 for e in inc + out if st(e) == 'stale')
     cls = 'node center' + (' attn' if stale_n else '')
     parts.append(f'<g class="{cls}" aria-current="true"><rect x="{cx}" y="{cy}" width="{cw}" height="{ch}"/>'
                  f'<text class="nid" x="{cx+cw/2}" y="{cy+16}" text-anchor="middle">{center}</text>'
                  + ''.join(f'<text x="{cx+cw/2}" y="{cy+31+i*12}" text-anchor="middle" style="font-size:10px">{E(l)}</text>' for i, l in enumerate(wrap2(c["title"], 31))) +
-                 f'<text class="edge" x="{cx+cw/2}" y="{cy+59}" text-anchor="middle">{len(inc)} in · {len(out)} out</text></g>')
-    return f'<div class="graph"><svg viewBox="0 0 {w} {h}" role="group" aria-label="Neighborhood of {center}: {len(inc)} incoming, {len(out)} outgoing">{"".join(parts)}</svg></div>', inc, out
+                 f'<text class="edge" x="{cx+cw/2}" y="{cy+59}" text-anchor="middle">{len(inc_all)} in · {len(out_all)} out</text></g>')
+    return f'<div class="graph"><svg viewBox="0 0 {w} {h}" role="group" aria-label="Neighborhood of {center}: {len(inc_all)} incoming, {len(out_all)} outgoing">{"".join(parts)}</svg></div>', inc_all, out_all
 
 def links2(center, inc, out):
     rows = []
@@ -567,7 +592,7 @@ B2CSS = '''.b2 { flex: 1; min-height: 0; display: grid; grid-template-columns: 3
 .b2 .center > .dpanel { flex: 1; }
 .b2 .gpanel header .spacer { flex: 1; }'''
 
-def b2_page(fname, title, note, selected, graph_html, graph_label, links_html, center_tall=False,
+def b2_page(fname, title, note, selected, graph_html, graph_label, links_html, center_tall=False, deferred=False,
             drawer_open=False, types=('requirements','decisions'), attn_only=False, def_text=None, rev=None):
     defn = def_text if def_text is not None else f'<pre>{E(DEF)}</pre>'
     body = f'''{topbar()}
@@ -575,7 +600,7 @@ def b2_page(fname, title, note, selected, graph_html, graph_label, links_html, c
 <div class="b2">
   {list2(NODES[selected]['entity'], selected, types, attn_only)}
   <div class="center">
-    <section class="panel gpanel{" tall" if center_tall else ""}" aria-label="Graph"><header>{modes(graph_label)}<span class="spacer"></span>{legend()}</header>
+    <section class="panel gpanel{" tall" if center_tall else ""}" aria-label="Graph"><header>{modes(graph_label) if deferred else '<h2>Neighborhood</h2><span class="count">follows list type toggles</span>'}<span class="spacer"></span>{legend()}</header>
       <div class="body">{graph_html}</div></section>
     <section class="panel dpanel" aria-label="Definition"><header style="display:block">{dhead2(selected, rev)}</header>
       <div class="body">{defn}</div></section>
@@ -603,10 +628,15 @@ b2_page('b2-findings-open.html', 'B2 — Findings drawer open', 'Drawer opens on
 
 # Large neighborhood: VIEW-R1 (18 incoming).
 r1_def = None
+R1_DEF = '<pre>' + E('# VIEW-R1 Explore and Review Systura Models\n\nRevision: 3\n\n(definition text …)') + '</pre>'
 g, inc, out = nb_graph('VIEW-R1')
-b2_page('b2-large-neighborhood.html', 'B2 — Large neighborhood (VIEW-R1, 18 incoming)',
-        'More than 8 links on one side: compact two-column nodes (ID only; title on focus/hover), attention-first order, kind summary label.',
-        'VIEW-R1', g, 'neighborhood', links2('VIEW-R1', inc, out), def_text='<pre>' + E('# VIEW-R1 Explore and Review Systura Models\n\nRevision: 3\n\n(definition text …)') + '</pre>')
+b2_page('b2-large-neighborhood.html', 'B2 — Large neighborhood, bundled (VIEW-R1, 18 incoming)',
+        'Attention links stay individual; more than 6 other links of one kind collapse into one “+N kind” node. Select it to expand.',
+        'VIEW-R1', g, 'neighborhood', links2('VIEW-R1', inc, out), def_text=R1_DEF)
+g, inc, out = nb_graph('VIEW-R1', expanded=('refines',))
+b2_page('b2-large-expanded.html', 'B2 — Large neighborhood, expanded',
+        '“refines” bundle expanded: above 8 nodes on a side, compact two-column ID-only nodes (title on hover and focus).',
+        'VIEW-R1', g, 'neighborhood', links2('VIEW-R1', inc, out), def_text=R1_DEF)
 
 # Top level: refinement roots per entity.
 refined_by = collections.defaultdict(list)
@@ -633,9 +663,9 @@ for ent in sorted(by_entity, key=lambda k: -len(by_entity[k])):
         f'<span class="m">{dn} refining · {nd} decisions/links in scope{" · <span style=color:var(--nopin)>" + str(np_) + " no pin</span>" if np_ else ""}</span></a>'
         for dn, n, nd, np_ in items) + '</section>'
 tl_html = f'<p class="count" style="margin:0 0 6px">Top level = active requirements that refine nothing. Sorted by number of refining requirements. Select a card to open its neighborhood.</p><div class="tl">{cards}</div>'
-b2_page('b2-top-level.html', 'B2 — Top-level propositions', 'Graph area toggled to top level: refinement roots per entity, with scope size and attention counts.',
+b2_page('b2-top-level.html', 'B2 — Top-level propositions (DEFERRED)', 'Not in task 016: neighborhood only. Kept for a later task. Top level = active requirement that refines nothing.',
         'VIEW-R1', tl_html, 'top', links2('VIEW-R1', *nb_graph('VIEW-R1')[1:]), center_tall=True,
-        def_text='<pre>' + E('# VIEW-R1 Explore and Review Systura Models\n\nRevision: 3\n\n(definition text …)') + '</pre>')
+        def_text=R1_DEF, deferred=True)
 
 # Model map: deterministic cluster layout, no layout engine.
 def model_map(selected, W=760):
@@ -692,18 +722,21 @@ mm = ('<p class="count" style="margin:0 0 4px">Clusters = entities. Rows = requi
       'Faint lines = all links; coloured lines = links of the selected proposition; amber border = has links without a reviewed pin. '
       'Positions are deterministic (no layout engine).</p>' + mm)
 g, inc, out = nb_graph('VIEW-R2')
-b2_page('b2-model-map.html', 'B2 — Whole-model map', 'Graph area toggled to the model map; built from the existing graph read (142 nodes, 364 edges). ' + STALE_NOTE,
-        'VIEW-R2', mm, 'map', links2('VIEW-R2', inc, out), center_tall=True, rev='2*')
-write_index('''<h2>Round 2 — B2: graph-first with definition (current direction)</h2>
+b2_page('b2-model-map.html', 'B2 — Whole-model map (DEFERRED)', 'Not in task 016: neighborhood only. Kept for a later task; built from the existing graph read. ' + STALE_NOTE,
+        'VIEW-R2', mm, 'map', links2('VIEW-R2', inc, out), center_tall=True, rev='2*', deferred=True)
+write_index('''<h2>Round 2 — B2: graph-first with definition (selected)</h2>
+<p><b>Round-2 answers:</b> B2 selected; neighborhood only (top level and model map deferred to a later task);
+large neighborhoods use attention-first order, kind bundles, and compact wrap; type toggles filter the list and the graph.</p>
 <p>Feedback on round 1: graph-first preferred, but it needs a definition area; findings in a drawer, with clear marking of links that need attention;
 interest in a whole-model map or a top-level view; ask for large-neighborhood options; type toggles in the list.</p>
 <table>
 <tr><th>Page</th><th>Shows</th></tr>
 <tr><td><a href="b2-neighborhood.html">Neighborhood</a></td><td>List with type toggles | graph above definition | links (needs-attention first). Findings drawer closed: attention summary bar.</td></tr>
 <tr><td><a href="b2-findings-open.html">Findings open</a></td><td>Drawer open on “Needs attention”: freshness-stream links that are stale or have no reviewed pin. Structural findings keep their own tab (VIEW-D17).</td></tr>
-<tr><td><a href="b2-large-neighborhood.html">Large neighborhood</a></td><td>VIEW-R1 with 18 incoming links: compact two-column nodes, attention-first order, kind summary.</td></tr>
-<tr><td><a href="b2-top-level.html">Top level</a></td><td>Graph area toggled to refinement roots per entity, with scope size and attention counts.</td></tr>
-<tr><td><a href="b2-model-map.html">Model map</a></td><td>Graph area toggled to all 142 propositions, clustered by entity, deterministic positions, selected links highlighted.</td></tr>
+<tr><td><a href="b2-large-neighborhood.html">Large neighborhood, bundled</a></td><td>VIEW-R1 with 18 incoming links: attention links individual; 17 “refines” links in one “+17 refines” node.</td></tr>
+<tr><td><a href="b2-large-expanded.html">Large neighborhood, expanded</a></td><td>Bundle expanded: compact two-column ID-only nodes, kind summary label.</td></tr>
+<tr><td><a href="b2-top-level.html">Top level (deferred)</a></td><td>Not in task 016. Refinement roots per entity, with scope size and attention counts.</td></tr>
+<tr><td><a href="b2-model-map.html">Model map (deferred)</a></td><td>Not in task 016. All 142 propositions, clustered by entity, deterministic positions.</td></tr>
 </table>
 <p>Link status marking uses line style and text, not colour only: <b>⚠ stale — review</b> (thick solid), <b>no reviewed pin</b> (dashed), fresh (thin solid), not reviewable (dotted).
 The one stale link shown is illustrative; the current model has none. Data: <code>data/model-snapshot.json</code>.</p>''')

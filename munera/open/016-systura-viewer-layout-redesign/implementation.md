@@ -58,3 +58,15 @@ Discoveries:
 - At 1440 px, the model map in the center column is small (pill text ≈ 7 px).
 - Layout check (headless Chrome, 1440×900): no page scroll on any page; no graph
   node overlaps; no node text outside its box.
+
+## 2026-11-17 — round-2 answers; design stable
+
+User answers: B2 selected; neighborhood only (top level and model map deferred);
+large neighborhoods use attention first, kind bundles, and compact wrap; type
+toggles filter the list and the graph; top-level definition accepted for later.
+
+Mockups updated: neighborhood pages drop the mode switch; new bundled and
+expanded large-neighborhood pages; top-level and map pages marked deferred.
+Layout check: 11 pages, no page scroll at 1440×900, no node overlaps, no node
+text outside its box (empty title lines are now omitted; they gave a false
+positive).
