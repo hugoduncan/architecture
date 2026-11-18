@@ -845,3 +845,46 @@ Record results and limits in `implementation.md`, with evidence or commit refere
   `min-width: 80rem` block for the desktop layout and the single-line rows,
   and give `.proposition-line` and `.relationship-line` one shared rule. Run
   the layout check at 320 px and 1440 px.
+
+## Code-shaper review 10 follow-up — 2026-11-18
+
+- [ ] Compute the map layout and the top-level scopes once for each graph read,
+  not for each list or selection change. `modelMap` (`viewer/presentation.mjs`)
+  calls `modelMapLayout(graph)` on every call, and that calls
+  `refinementLevels` (one reachability walk for each requirement). `showModelMap`
+  in `viewer/app.mjs` calls `modelMap` on each search keystroke, filter change,
+  and selection, because its key holds the list key and `graphState.selected`.
+  `topLevelCards` likewise calls `topLevelScopes(graph, listed.freshness)` (one
+  scope walk and one attention summary for each root) on each list change. The
+  comments state that both values use the full graph only. Thus each function
+  computes a filter-independent value and also filters it, the same pattern
+  that review follow-up 29 removed from `listItems`. Split each into a step
+  keyed on the graph read (and the freshness read for scope attention) and a
+  filter/selection step that receives its output. Keep the full-model
+  coordinates, the scope counts before filtering, and the empty and no-match
+  states. Run the Node tests and the renderer check.
+
+- [ ] Use one keyed-memo helper in `viewer/app.mjs`. `currentOutgoing` and
+  `currentList` each hold a `{key, value}` record and repeat the
+  `key.some((value, index) => value !== shown.key[index])` comparison that
+  `changed` also implements with `every`. Thus three copies state one
+  "recompute when an input identity changes" rule, and the step above adds more
+  keyed values. Define one helper (for example `memo(compute)` that returns
+  `{key, value}` for an input list, with the comparison of `changed`) and use it
+  for outgoing attention, the list input, and the new graph-keyed values. Keep
+  the list key that `showListPane`, `showTopLevel`, and `showModelMap` use. Run
+  the Node tests and the keyboard and neighborhood browser checks.
+
+- [ ] Make it impossible to pair a list with the attention of a different
+  graph. `listItems(graph, search, filters, outgoing)` reads
+  `attention[node.id].retainSource` for each node of `graph`, but `outgoing`
+  comes from a separate `outgoingAttention(graph, region)` call; only a comment
+  states that both use the same graph. A different graph gives a `TypeError`
+  for an unknown node, or wrong marks. Also, `listItems` copies `attention` and
+  `freshness` from `outgoing` to its result only so that `modelMap` and
+  `topLevelCards` can read them. Let `outgoingAttention` return its graph with
+  the attention and freshness region, and let `listItems` take that value in
+  place of the separate graph (or check that the graphs are the same object).
+  Keep one source of attention for the list, the map, and the top-level cards.
+  Update the `listItems` wrappers in the six Node test files and the browser
+  tests. Run the Node tests, the renderer check, and the observation test.
