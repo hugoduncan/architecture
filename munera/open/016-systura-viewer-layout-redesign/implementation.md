@@ -102,3 +102,16 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
 ## 2026-11-17 — plan-review: inconsistency
 
 - No new inconsistency review feedback. The two ambiguity follow-ups remain open.
+
+## 2026-11-17 — handoff for ambiguity follow-ups
+
+- `viewer/tests/findings.test.mjs` tests grouping, not CLI classification: its
+  synthetic `unassessed` entry has a non-null pin. Do not use those combinations
+  as the attention truth table. Check `scripts/systura_review.py::freshness_entry`
+  and `scripts/systura_viewer_contract.py::freshness_entry`; the latter validates
+  fields but does not enforce their classification relationships.
+- `viewer/tests/presentation.test.mjs` explicitly forbids borrowed endpoint
+  metadata in node-owned neighborhood inputs. Preserve that observation boundary
+  when adding graph-derived type annotations; do not merely delete the assertion.
+  `tests/test_systura_viewer_detail_freshness.py` provides an existing example of
+  retained working-state annotations beside HEAD detail after a failed read.
