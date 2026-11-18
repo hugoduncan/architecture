@@ -1095,7 +1095,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
 
 ## Code-shaper review 12 follow-up — 2026-11-18
 
-- [ ] Remove the test-only `start` and `end` fields from `modelMap` edges
+- [x] Remove the test-only `start` and `end` fields from `modelMap` edges
   (`viewer/presentation.mjs`). Since follow-up 38, `renderModelMap` reads only
   `path`, `selected`, and `attention`. Only `viewer/tests/model-map.test.mjs`
   ("map node size and edge anchors come from the layout…" and "map link paths run from start
@@ -1104,7 +1104,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
   Assert the source and target boundaries through the first `M x y` point and
   the end point of each `path`. Run the Node tests and the renderer check.
 
-- [ ] Encode the bundle expansion key in one place. `graphViewTransition`
+- [x] Encode the bundle expansion key in one place. `graphViewTransition`
   (`expand` case) and `graphBundleExpanded` in `viewer/presentation.mjs` each
   build `JSON.stringify([selected, direction, kind])`. Bundle expansion
   depends on the two encodings staying equal; code-shaper review 11 removed
@@ -1113,7 +1113,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
   Keep the expansion reset rules. Run the Node tests and the keyboard bundle
   check.
 
-- [ ] Correct the comments that follow-up 38 made stale or misplaced. In
+- [x] Correct the comments that follow-up 38 made stale or misplaced. In
   `viewer/presentation.mjs`, the `graphViewTransition` comment says callers
   "use the state identity as a render input"; no caller does now. The
   neighborhood keys on `selected` and `expanded`, and the model map on
@@ -1123,7 +1123,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
   `setGraphIdentity`, stacked on its own comment. Move it back above
   `graphLink`, and keep one identity comment on `setGraphIdentity`.
 
-- [ ] Simplify the neighborhood view input. `neighborhoodLayout`
+- [x] Simplify the neighborhood view input. `neighborhoodLayout`
   (`viewer/presentation.mjs`) destructures `{selected, expanded}` and then
   rebuilds `view = {selected, expanded}` for `bundleRows`. Take one `view`
   parameter and pass it through. In `showNeighborhood` (`viewer/app.mjs`), the

@@ -13,6 +13,11 @@ const positions = layout => layout.clusters.flatMap(cluster => cluster.nodes);
 
 // The app reads map coordinates through modelMap; refinement order is relative y.
 const map = graph => modelMap(modelMapLayout(graph), list(graph), null);
+// The first point of a link path, and the end point of its first curve segment.
+const pathEnds = path => {
+  const [x1, y1, , , , , x2, y2] = path.match(/^M ([^M]*)/)[1].match(/-?[\d.]+/g).map(Number);
+  return {start: {x: x1, y: y1}, end: {x: x2, y: y2}};
+};
 const coords = layout => Object.fromEntries(positions(layout).map(item => [item.node.id, [item.x, item.y]]));
 
 test('map rows collapse cycles and follow the longest parent path, retaining every node', () => {
@@ -138,7 +143,8 @@ test('map node size and edge anchors come from the layout: nodes never overlap, 
     const onEdge = [box.x, box.x + width].includes(point.x) || [box.y, box.y + height].includes(point.y);
     return inside && onEdge;
   };
-  for (const {edge, start, end} of layout.edges) {
+  for (const {edge, path} of layout.edges) {
+    const {start, end} = pathEnds(path);
     assert.ok(onBoundary(start, at[edge.source]), `${edge.source} → ${edge.target} starts on the source boundary`);
     assert.ok(onBoundary(end, at[edge.target]), `${edge.source} → ${edge.target} ends on the target boundary`);
   }
@@ -161,8 +167,14 @@ test('map link paths run from start to end and stay distinct for parallel kinds 
   const {edges} = map(graph);
   assert.equal(edges.length, 5);
   assert.equal(new Set(edges.map(item => item.path)).size, 5);
-  for (const {path, start, end} of edges) {
-    assert.ok(path.startsWith(`M ${start.x} ${start.y} `), path);
-    assert.ok(path.includes(`${end.x} ${end.y}`), path);
+  const layout = map(graph);
+  const {width, height} = layout.node;
+  const at = Object.fromEntries(positions(layout).map(item => [item.node.id, item]));
+  for (const {edge, path} of layout.edges) {
+    const {start, end} = pathEnds(path);
+    for (const [point, id] of [[start, edge.source], [end, edge.target]]) {
+      assert.ok(point.x >= at[id].x && point.x <= at[id].x + width
+        && point.y >= at[id].y && point.y <= at[id].y + height, `${path} touches ${id}`);
+    }
   }
 });

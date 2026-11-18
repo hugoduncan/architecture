@@ -158,13 +158,13 @@ function showModelMap() {
 }
 
 function showNeighborhood() {
-  const node = currentDetail();
+  const input = currentDetail();
   const {selected, expanded} = graphState;
-  update(byId('neighborhood'), [node, region('graph'), region('freshness'),
+  update(byId('neighborhood'), [input, region('graph'), region('freshness'),
     filters.type, selected, expanded], () => {
-    if (!node) return byId('neighborhood').replaceChildren();
+    if (!input) return byId('neighborhood').replaceChildren();
     renderNeighborhoodLayout(byId('neighborhood'), neighborhoodLayout(
-      node, region('graph'), region('freshness'), filters.type, {selected, expanded}),
+      input, region('graph'), region('freshness'), filters.type, {selected, expanded}),
     select, (direction, kind) => {
       graphState = graphViewTransition(graphState, {type: 'expand', direction, kind});
       showNeighborhood();

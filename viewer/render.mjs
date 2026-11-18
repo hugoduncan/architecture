@@ -53,14 +53,14 @@ function button(document, label, id, select) {
   return control;
 }
 
-// Graph controls are native links to a constant local fragment; authored IDs never
-// become URLs. The identity restores focus across render replacement.
 // The one encoding of a graph control's focus identity, which
 // preserveRenderInteraction matches across replacement.
 function setGraphIdentity(control, identity) {
   control.dataset.graphControl = JSON.stringify(identity);
 }
 
+// Graph controls are native links to a constant local fragment; authored IDs never
+// become URLs. The identity restores focus across render replacement.
 function graphLink(document, text, identity, id, label, select) {
   const control = element(document, 'a', text);
   control.href = '#neighborhood';

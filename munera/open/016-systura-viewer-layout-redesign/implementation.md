@@ -1923,3 +1923,16 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
 ## 2026-11-18 — code-shaper review 12
 
 - Added 4 steps to be addressed. The design-status step is still open.
+
+## 2026-11-18 — review follow-up 39: code-shaper review 12
+
+- Addressed 4 review steps. `modelMap` edges carry no `start`/`end`; the map
+  tests read the anchors from the first point and the first-curve end of
+  `path`. One `bundleKey` encodes expansion keys. The `graphViewTransition`
+  comment states the keyed values; the `graphLink` comment is back above
+  `graphLink`. `neighborhoodLayout` takes one `view`; `showNeighborhood` names
+  the detail input `input`.
+- 123 Node tests pass. Renderer, neighborhood, and 4 keyboard browser checks
+  pass. Doc counts unchanged.
+- Design-status step still blocked: it requires a `design.md` edit; this pass
+  has `design.md` as read-only context.

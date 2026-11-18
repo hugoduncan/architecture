@@ -436,8 +436,14 @@ export function graphViewState() {
     graphObservation: null, nodeObservation: null};
 }
 
-// A transition that changes nothing returns the same state object, so callers
-// can use the state identity as a render input.
+// The one encoding of an expanded-bundle key.
+function bundleKey(selected, direction, kind) {
+  return JSON.stringify([selected, direction, kind]);
+}
+
+// A transition that changes nothing keeps the values that the renders key on:
+// the neighborhood keys on selected and expanded (the same array), and the model
+// map keys on selected.
 export function graphViewTransition(state, action) {
   switch (action.type) {
     case 'mode':
@@ -460,7 +466,7 @@ export function graphViewTransition(state, action) {
       if (!['incoming', 'outgoing'].includes(action.direction)) {
         throw new RangeError(`Unknown bundle direction: ${action.direction}`);
       }
-      const key = JSON.stringify([state.selected, action.direction, action.kind]);
+      const key = bundleKey(state.selected, action.direction, action.kind);
       return state.expanded.includes(key) ? state
         : {...state, expanded: [...state.expanded, key]};
     }
@@ -471,7 +477,7 @@ export function graphViewTransition(state, action) {
 
 // view: the selection and the expanded bundle keys of the graph state.
 function graphBundleExpanded({selected, expanded}, direction, kind) {
-  return expanded.includes(JSON.stringify([selected, direction, kind]));
+  return expanded.includes(bundleKey(selected, direction, kind));
 }
 
 // A side bundles one kind's bundle-eligible rows when it has more than this many.
@@ -525,9 +531,7 @@ function bundleRows(rows, direction, view) {
 // keep their counts and status counts; expansion shows their rows. A bundle never
 // stands for a majority verdict. view holds only the graph-state values that the
 // layout reads: {selected, expanded}.
-export function neighborhoodLayout(input, graphRegion, freshnessRegion,
-  types, {selected, expanded}) {
-  const view = {selected, expanded};
+export function neighborhoodLayout(input, graphRegion, freshnessRegion, types, view) {
   const membership = neighborhoodMembership(input, graphRegion, types);
   const side = direction => {
     const member = membership[direction];
@@ -741,7 +745,7 @@ export function modelMap(layout, listed, selectedId) {
       const pair = JSON.stringify([edge.source, edge.target]);
       const parallelIndex = parallelCounts.get(pair) ?? 0;
       parallelCounts.set(pair, parallelIndex + 1);
-      return {edge, start, end,
+      return {edge,
         path: mapLinkPath(start, end, parallelIndex, edge.source === edge.target),
         selected: edge.source === selectedId || edge.target === selectedId,
         attention: edgeAttention(edge, freshness)};
