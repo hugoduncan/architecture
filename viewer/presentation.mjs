@@ -473,7 +473,7 @@ export function neighborhoodLayout(input, graphRegion, freshnessRegion,
 
 // Structure is computed before list filtering. Freshness remains a separate
 // annotation; a partial known attention count must retain its unknown count.
-export function topLevelScopes(graph, freshnessRegion) {
+function topLevelScopes(graph, freshnessRegion) {
   const requirements = new Map(graph.nodes.filter(node => node.type === 'requirements')
     .map(node => [node.id, node]));
   const parents = new Set();
@@ -500,7 +500,7 @@ export function topLevelScopes(graph, freshnessRegion) {
       }
       const links = graph.edges.filter(edge =>
         ['addresses', 'depends-on'].includes(edge.kind) && scope.has(edge.target));
-      return {node, scope: [...scope].sort(), descendantCount: scope.size - 1,
+      return {node, descendantCount: scope.size - 1,
         sourceCount: new Set(links.map(edge => edge.source)).size,
         attention: attentionSummary(links, freshnessRegion)};
     })
@@ -579,7 +579,7 @@ function refinementLevels(graph) {
 
 // Coordinates use the full graph only. Filter the returned nodes at rendering
 // time, without packing gaps. Units are fixed logical pixels, not viewport sizes.
-export function modelMapLayout(graph) {
+function modelMapLayout(graph) {
   const levels = refinementLevels(graph);
   const entities = new Map();
   for (const node of graph.nodes) {
@@ -600,9 +600,9 @@ export function modelMapLayout(graph) {
       }
       let y = 48;
       const positioned = [];
-      for (const [row, items] of [...rows].sort((a, b) => a[0] - b[0])) {
+      for (const [, items] of [...rows].sort((a, b) => a[0] - b[0])) {
         items.sort((a, b) => a.id.localeCompare(b.id)).forEach((node, slot) => {
-          positioned.push({node, level: levels.get(node.id) ?? null, row,
+          positioned.push({node,
             x: index * 840 + 20 + (slot % 4) * 200,
             y: y + Math.floor(slot / 4) * 100});
         });
@@ -611,7 +611,7 @@ export function modelMapLayout(graph) {
       return {entity, x: index * 840, y: 0, width: 820, height: y, nodes: positioned};
     });
   return {clusters, width: clusters.length ? clusters.length * 840 - 20 : 0,
-    height: Math.max(0, ...clusters.map(cluster => cluster.height)), edges: graph.edges};
+    height: Math.max(0, ...clusters.map(cluster => cluster.height))};
 }
 
 // Membership and annotations never repack the full-model coordinate canvas.

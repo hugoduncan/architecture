@@ -1404,3 +1404,23 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
 ## 2026-11-18 — test review 8
 
 - Added 2 steps to be addressed. The design-status step is still open.
+
+## 2026-11-18 — review follow-up 14: test review 8
+
+- Addressed 2 of 3 open review steps.
+- `presentation.mjs`: `topLevelScopes` and `modelMapLayout` are no longer
+  exported; removed `scope` from scopes, `level`/`row` from map items, and
+  `edges` from the layout (`modelMap` supplies its own edges).
+- `top-level.test.mjs` and `model-map.test.mjs` test through `topLevelCards`
+  and `modelMap`: root identity, `descendantCount`, `sourceCount`, attention
+  counts, and refinement order as relative `y` (child below each parent; cycle
+  members share a row; roots, self-loops, and missing parents on the first
+  row). Removed the self-comparing filter loop and the test-computed scope
+  filter; added a filtered-root check that keeps the full descendant count.
+- `keyboard-bundles.mjs`: `focus` records the rendered indicator (outline, box
+  shadow, border) of each matching control before Tab and requires a change on
+  focus, with `:focus-visible`; no `outlineStyle !== 'none'`.
+- Verification: 111 Node tests, the renderer check, the neighborhood check, and
+  the four keyboard flows pass.
+- Design-status step blocked: it requires a `design.md` edit; this pass has
+  `design.md` as read-only context.

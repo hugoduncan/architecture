@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {modelMapLayout, modelMap, listItems, initialFilters} from '../presentation.mjs';
+import {modelMap, listItems, initialFilters} from '../presentation.mjs';
 
 // The app passes complete filters and an explicit freshness region.
 const list = (graph, search = '', filters = {}) =>
@@ -11,18 +11,29 @@ const node = (id, extra = {}) => ({id, title: id, entity: 'viewer',
 const refines = (source, target) => ({source, target, kind: 'refines'});
 const positions = layout => layout.clusters.flatMap(cluster => cluster.nodes);
 
-test('map levels collapse cycles and take the longest parent path, retaining every node and edge', () => {
+// The app reads map coordinates through modelMap; refinement order is relative y.
+const map = graph => modelMap(graph, list(graph), null, null);
+const coords = layout => Object.fromEntries(positions(layout).map(item => [item.node.id, [item.x, item.y]]));
+
+test('map rows collapse cycles and follow the longest parent path, retaining every node', () => {
   const graph = {nodes: ['A', 'B', 'C', 'D', 'E', 'SELF', 'MISSING'].map(id => node(id)),
     edges: [refines('B', 'A'), refines('C', 'B'), refines('B', 'C'),
       refines('D', 'C'), refines('E', 'A'), refines('E', 'D'),
       refines('SELF', 'SELF'), refines('MISSING', 'absent')]};
-  const layout = modelMapLayout(graph);
-  assert.deepEqual(Object.fromEntries(positions(layout).map(item => [item.node.id, item.level])),
-    {A: 0, MISSING: 0, SELF: 0, B: 1, C: 1, D: 2, E: 3});
-  assert.equal(positions(layout).length, graph.nodes.length);
-  assert.equal(layout.edges, graph.edges);
-  const reversed = modelMapLayout({nodes: [...graph.nodes].reverse(), edges: [...graph.edges].reverse()});
-  assert.deepEqual(reversed.clusters, layout.clusters);
+  const at = coords(map(graph));
+  const y = id => at[id][1];
+  assert.equal(positions(map(graph)).length, graph.nodes.length);
+  // Roots, self-loops, and missing parents share the first row.
+  const first = Math.min(...Object.values(at).map(([, top]) => top));
+  assert.deepEqual(['A', 'SELF', 'MISSING'].map(y), [first, first, first]);
+  // Cycle members share a row below their parent.
+  assert.equal(y('B'), y('C'));
+  assert.ok(y('B') > y('A'));
+  // Each child is below each of its parents; E follows the longer path through D.
+  assert.ok(y('D') > y('C'));
+  assert.ok(y('E') > y('A') && y('E') > y('D'));
+  const reversed = {nodes: [...graph.nodes].reverse(), edges: [...graph.edges].reverse()};
+  assert.deepEqual(coords(map(reversed)), at);
 });
 
 test('fixed map slots sort entities by size/name and numeric levels before decisions and qualities', () => {
@@ -30,35 +41,32 @@ test('fixed map slots sort entities by size/name and numeric levels before decis
     edges: Array.from({length: 11}, (_, i) => refines(`R${i + 1}`, `R${i}`))};
   graph.nodes.push(node('D', {type: 'decisions'}), node('Q', {type: 'qualities'}),
     node('Z', {entity: 'zeta'}), node('A', {entity: 'alpha'}));
-  const layout = modelMapLayout(graph);
+  const layout = map(graph);
   assert.deepEqual(layout.clusters.map(cluster => cluster.entity), ['viewer', 'alpha', 'zeta']);
-  assert.deepEqual(layout.clusters[0].nodes.map(item => item.node.id),
+  const viewer = layout.clusters[0].nodes;
+  assert.deepEqual(viewer.map(item => item.node.id),
     [...Array.from({length: 12}, (_, i) => `R${i}`), 'D', 'Q']);
+  // Each refinement level, then decisions, then qualities, takes a lower row.
+  assert.ok(viewer.every((item, i) => i === 0 || item.y > viewer[i - 1].y));
   assert.equal(new Set(positions(layout).map(item => `${item.x},${item.y}`)).size, graph.nodes.length);
-  // Membership, selection, and viewport belong to consumers, not coordinate inputs.
-  const before = structuredClone(layout.clusters);
-  for (const filters of [{type: []}, {lifecycle: 'retired'}, {entity: 'alpha'}]) {
-    const ids = new Set(list(graph, '', filters).items.map(item => item.id));
-    const visible = positions(layout).filter(item => ids.has(item.node.id));
-    for (const item of visible) assert.deepEqual(item, positions(modelMapLayout(graph)).find(other => other.node.id === item.node.id));
-  }
-  assert.deepEqual(layout.clusters, before);
-  assert.deepEqual(modelMapLayout({nodes: [], edges: []}), {clusters: [], width: 0, height: 0, edges: []});
+  const empty = map({nodes: [], edges: []});
+  assert.deepEqual([empty.clusters, empty.width, empty.height], [[], 0, 0]);
 });
 
-test('wide rows wrap at fixed slots and disconnected cycles remain level zero', () => {
+test('wide rows wrap at fixed slots and disconnected cycles remain on the first row', () => {
   const graph = {nodes: ['G', 'F', 'E', 'D', 'C', 'B', 'A'].map(id => node(id)),
     edges: [refines('A', 'B'), refines('B', 'A')]};
-  const items = positions(modelMapLayout(graph));
+  const items = positions(map(graph));
   assert.deepEqual(items.map(item => item.node.id), ['A', 'B', 'C', 'D', 'E', 'F', 'G']);
-  assert.ok(items.every(item => item.level === 0));
+  assert.equal(items[1].y, items[0].y);
   // Slots wrap below the first row and restart at the first column.
   const wrapped = items.find(item => item.y !== items[0].y);
   assert.ok(wrapped && wrapped.y > items[0].y);
   assert.equal(wrapped.x, items[0].x);
   assert.ok(items.slice(0, items.indexOf(wrapped)).every(item => item.y === items[0].y));
   assert.equal(new Set(items.map(item => `${item.x},${item.y}`)).size, items.length);
-  assert.deepEqual(positions(modelMapLayout({nodes: [...graph.nodes].reverse(), edges: graph.edges})), items);
+  const reversed = {nodes: [...graph.nodes].reverse(), edges: graph.edges};
+  assert.deepEqual(coords(map(reversed)), coords(map(graph)));
 });
 
 test('map membership keeps fixed slots, visible-endpoint edges, and full outgoing attention', () => {

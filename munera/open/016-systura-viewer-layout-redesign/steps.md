@@ -337,7 +337,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
 
 ## Test review follow-up 8 — 2026-11-18
 
-- [ ] Remove the test-only output fields of the top-level and map inputs, and
+- [x] Remove the test-only output fields of the top-level and map inputs, and
   test through the functions that the app uses. `viewer/app.mjs` calls only
   `topLevelCards` and `modelMap`. `modelMap` replaces `layout.edges`, and the
   renderer reads only `x`/`y` of map items and the counts of cards. Thus these
@@ -357,7 +357,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
   retired, missing-endpoint, input-order, wrap, and unavailable-attention
   assertions. Run the Node tests and the renderer check.
 
-- [ ] Make the visible-focus check in `viewer/tests/keyboard-bundles.mjs`
+- [x] Make the visible-focus check in `viewer/tests/keyboard-bundles.mjs`
   (line 37) independent of the CSS mechanism. This task added the file; its
   `focus` helper requires `outlineStyle !== 'none'`, so a focus ring made with
   `box-shadow` or a border fails with no change in behavior. Test review 7

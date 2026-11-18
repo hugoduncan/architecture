@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {topLevelScopes, topLevelCards, listItems, initialFilters} from '../presentation.mjs';
+import {topLevelCards, listItems, initialFilters} from '../presentation.mjs';
 
 // The app passes complete filters and an explicit freshness region.
 const list = (graph, search = '', filters = {}) =>
@@ -12,17 +12,21 @@ const refines = (source, target) => ({source, target, kind: 'refines', reviewabl
 const link = (source, target, kind = 'addresses') =>
   ({source, target, kind, reviewable: true, pin: null});
 
+// The app reads root cards through topLevelCards.
+const cardsOf = (graph, region = null, search = '') =>
+  topLevelCards(graph, list(graph, search), region).groups.flatMap(group => group.cards);
+
 test('roots precede filters; scopes deduplicate diamonds, multiple parents, and cycles', () => {
   const graph = {nodes: ['A', 'B', 'C', 'D', 'E', 'X', 'Y'].map(id => node(id)),
     edges: [refines('C', 'A'), refines('D', 'A'), refines('E', 'C'),
       refines('E', 'D'), refines('E', 'B'), refines('C', 'E'),
       refines('X', 'Y'), refines('Y', 'X')]};
-  const scopes = topLevelScopes(graph, null);
-  assert.deepEqual(scopes.map(item => [item.node.id, item.scope, item.descendantCount]),
-    [['A', ['A', 'C', 'D', 'E'], 3], ['B', ['B', 'C', 'E'], 2]]);
-  const visible = new Set(list(graph, 'C').items.map(item => item.id));
-  assert.deepEqual(scopes.filter(item => visible.has(item.node.id)), []);
-  assert.deepEqual(topLevelScopes({nodes: [], edges: []}, null), []);
+  assert.deepEqual(cardsOf(graph).map(card => [card.node.id, card.descendantCount]),
+    [['A', 3], ['B', 2]]);
+  // A filter that hides every descendant changes neither roots nor scope counts.
+  assert.deepEqual(cardsOf(graph, null, 'A').map(card => [card.node.id, card.descendantCount]),
+    [['A', 3]]);
+  assert.deepEqual(cardsOf({nodes: [], edges: []}), []);
 });
 
 test('only active requirement roots qualify; retired descendants and cross-entity links count', () => {
@@ -36,22 +40,22 @@ test('only active requirement roots qualify; retired descendants and cross-entit
   const region = {phase: 'idle', good: {observation: {state: 'working'}, result: {
     addresses: entries.filter(edge => edge.kind === 'addresses'),
     dependencies: entries.filter(edge => edge.kind === 'depends-on')}}};
-  const [scope] = topLevelScopes(graph, region);
-  assert.equal(topLevelScopes(graph, region).length, 1);
-  assert.equal(scope.descendantCount, 1);
-  assert.equal(scope.sourceCount, 2);
-  assert.equal(scope.attention.attention, 3);
-  assert.equal(scope.attention.unknown, 0);
-  assert.equal(scope.attention.items[0].observation, region.good.observation);
+  const cards = cardsOf(graph, region);
+  assert.deepEqual(cards.map(card => card.node.id), ['A']);
+  const [card] = cards;
+  assert.equal(card.descendantCount, 1);
+  assert.equal(card.sourceCount, 2);
+  assert.equal(card.attention.attention, 3);
+  assert.equal(card.attention.unknown, 0);
+  assert.equal(card.attention.items[0].observation, region.good.observation);
   for (const unavailable of [null, {...region, stale: true},
     {...region, phase: 'loading'}, {...region, failure: {message: 'failed'}}]) {
-    const attention = topLevelScopes(graph, unavailable)[0].attention;
+    const attention = cardsOf(graph, unavailable)[0].attention;
     assert.equal(attention.attention, 0);
     assert.equal(attention.unknown, 3);
     assert.equal(attention.complete, false);
   }
 });
-
 
 test('cards use list membership while full scopes and entity ordering stay unchanged', () => {
   const graph = {nodes: [node('Z'), node('B'), node('A'), node('CHILD'),
