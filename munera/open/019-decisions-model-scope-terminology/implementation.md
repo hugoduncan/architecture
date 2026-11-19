@@ -447,3 +447,7 @@ pin, or viewer behavior was changed. D35 adds no relationship assertions.
 - No new findings. Passed 5 source-declaration checks and 8 Model map checks;
   maintained result-reference links resolve. Full regression and browser checks
   were not rerun.
+
+## 2026-11-19 — Code-shaper review
+
+- No new actionable findings. Passed 24 focused Python checks and 124 pure viewer tests. Full regression and browser checks were not rerun.
