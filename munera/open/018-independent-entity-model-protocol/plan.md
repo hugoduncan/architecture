@@ -10,11 +10,13 @@ when selecting Entities storage. No internal layout is selected yet.
 2. Define the standalone subject and requirements; review the prior choices rather
    than silently inheriting Systura scope or copying task contents.
 3. Settle the model boundary, semantic model IDs, prefixed entity identity, and isolation.
-4. Specify version identity and independent lifecycle next. Include retained exact
-   references, missing history, rename versus alternative, and conflicting replicas.
+4. Use whole-model material revisions (EM-D4) with Decisions-style numbered
+   revisions, pending edits, and retained Git occurrences (EM-D5). Complete materiality
+   cases, independent lifecycle, historical retrieval, and replica reconciliation.
+   Include missing history and rename versus alternative.
 5. Select reference syntax, record/storage/index/glossary formats, and maintenance.
-   Do not inherit proposition revisions or pins merely because Systura describes
-   this protocol's development.
+   State the selected material-revision rules independently. Do not introduce
+   Decisions pins, review ledgers, or runtime dependencies.
 6. Publish standalone protocol documentation and an independently complete
    development description. Model any introduced design/software components.
 7. Review positive, negative, and lifecycle examples; document unsupported tooling

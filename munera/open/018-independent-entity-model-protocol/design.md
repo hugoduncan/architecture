@@ -76,8 +76,47 @@ changing the generation method alone does not decide identity.
   Creating an independent alternative allocates a new ID. Duplicate/conflicting
   copies must be reported, not silently merged or selected by path order.
 
-A model ID identifies a continuing model, not an exact version. Version identity,
-retention, publication, and cross-protocol citations need separate rules.
+A model ID identifies a continuing model, not an exact version.
+
+## Selected material revision model
+
+Use numbered whole-model material revisions, following the Systura Decisions
+pattern. Review the model header, entity definitions, source-owned links, and local
+vocabulary together. Entities have no independent revisions. A model ID and revision
+identify materially unchanged model meaning, not byte-identical content.
+
+Material changes to a continuing model advance its revision. Non-material wording,
+navigation, or metadata changes may retain it after review. Changes that invalidate
+continuing model identity require a new model under the boundary rules above.
+Detailed materiality cases remain to be specified; structural checks and byte
+comparisons cannot supply that judgment.
+
+Numbers are positive decimal integers without leading zeroes, starting at 1.
+Allocate the next unused number above all retained allocations for that model after
+materiality review; gaps are harmless. Never reuse a number for materially different
+meaning. Different models have independent sequences. The current model declaration,
+not the largest historical number, selects the current revision.
+
+Working and staged differences from HEAD are pending, even with an unchanged
+revision number. New uncommitted models have no committed reference. Authorized
+Git commits record changes; no separate publication operation is introduced.
+
+A model revision can have several retained exact occurrences. Return those with
+commit provenance rather than guess one exact state. Exact retrieval additionally
+requires a full retained, reachable Git commit ID and matching model ID/revision.
+An entity citation also identifies its full entity ID within that occurrence.
+Resolve historical links and vocabulary there, not against current content or paths.
+Keep required history reachable. Report unavailable content or mismatches; never
+substitute HEAD, another revision, or another model.
+
+Review independent allocations before integration. Materially conflicting allocations
+must be reported, not silently selected, merged, or renumbered. Non-material text
+differences alone are not allocation conflicts. Equal numbers prove neither byte
+equality nor completed semantic review.
+
+These rules use the Decisions pattern without requiring Decisions tools, pins,
+review ledgers, or lifecycle transitions. Detailed materiality examples, retirement,
+replica reconciliation, reference syntax, and storage remain open.
 
 ## Entity content and links
 
@@ -119,7 +158,8 @@ until model versioning is specified. No existing tools claim support.
 
 ## Remaining decisions
 
-Model version and retirement semantics; version-reference syntax; storage/index/glossary
+Detailed model materiality and retirement semantics; replica reconciliation and
+historical retrieval operations; revision-reference syntax; storage/index/glossary
 layout; record grammar; independent replica/conflict behavior; relationship extensions;
 validation operations; and future cross-protocol reference integration. These do
 not reopen the selected model boundary or prefixed identity scheme.

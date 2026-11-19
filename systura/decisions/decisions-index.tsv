@@ -30,6 +30,8 @@ D6	systura-decisions-protocol	Preserve Repository-wide Proposition Identity	syst
 D9	systura-decisions-protocol	Keep Protocol and Development Description Independent	systura/decisions/systura-decisions-protocol/decisions/D9-keep-protocol-and-development-description-independent.md
 EM-D1	entity-model-protocol	Separate Entity Model and Decision Protocols	systura/decisions/entity-model-protocol/decisions/EM-D1-separate-entity-model-and-decision-protocols.md
 EM-D3	entity-model-protocol	Use Semantic Model IDs and Prefixed Entity IDs	systura/decisions/entity-model-protocol/decisions/EM-D3-use-semantic-model-ids-and-prefixed-entity-ids.md
+EM-D4	entity-model-protocol	Use Whole-model Versions	systura/decisions/entity-model-protocol/decisions/EM-D4-use-whole-model-versions.md
+EM-D5	entity-model-protocol	Use Model-local Numbered Versions	systura/decisions/entity-model-protocol/decisions/EM-D5-use-model-local-numbered-versions.md
 KAOS-D1	kaos-skill	Use Explicit Goal Groups and Single-agent Leaves	systura/decisions/kaos-skill/decisions/KAOS-D1-use-explicit-goal-groups-and-single-agent-leaves.md
 KAOS-D2	kaos-skill	Keep Unresolved Models Explicitly Draft	systura/decisions/kaos-skill/decisions/KAOS-D2-keep-unresolved-models-explicitly-draft.md
 KAOS-D3	kaos-skill	Preserve KAOS Semantics Beside Systura Records	systura/decisions/kaos-skill/decisions/KAOS-D3-preserve-kaos-semantics-beside-systura-records.md

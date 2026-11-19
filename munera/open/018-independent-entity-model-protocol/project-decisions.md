@@ -1,6 +1,6 @@
 # Project decisions
 
-These choices govern the independent protocol. EM-D1, EM-D3, and D34 record them in its
+These choices govern the independent protocol. EM-D1, EM-D3, EM-D4, EM-D5, and D34 record them in its
 Systura development description; recording them does not implement the protocol.
 Further retained entity/link choices are reviewed in carry-forward-review.md.
 
@@ -57,3 +57,37 @@ Further retained entity/link choices are reviewed in carry-forward-review.md.
   Task 020 separately selects the Decisions path migration; it proposes
   `systura/entities/` for later storage design, not an implemented Entities store.
   No Entities implementation or cross-protocol integration is implied.
+
+## 4. Version the whole model (EM-D4)
+
+- **Subject:** Unit of versioning.
+- **Alternatives:** Whole-model revisions; independent record revisions with a manifest.
+- **Chosen alternative:** Review the model header, entity definitions, outgoing
+  links, and local vocabulary as one unit. Entities have no independent revisions.
+  A model revision preserves materially unchanged meaning, not byte-identical text.
+- **Rationale:** The user selected whole-model versions, then clarified that these
+  must use Decisions-style material revisions, not immutable snapshot numbers.
+- **Consequences:** A material entity change can advance the whole-model revision.
+  Non-material edits may retain it. Exact citations require retained Git occurrence
+  context. No separate publication operation or tool implementation is introduced.
+
+## 5. Identify versions with model-local numbers (EM-D5)
+
+- **Subject:** Numbered material revisions and exact historical references.
+- **Alternatives:** Material revision numbers with Git occurrences; immutable
+  snapshot numbers; content digests.
+- **Chosen alternative:** Use Decisions-style material revisions at model scope.
+  Start at 1; use positive decimal integers without leading zeroes. Allocate above
+  all retained allocations after materiality review; never reuse a number for
+  materially different meaning. Non-material edits may retain a revision. Working
+  and staged differences from HEAD are pending. Authorized Git commits record
+  changes. Exact retrieval requires a full retained, reachable commit ID and a
+  matching model ID/revision; revision-only retrieval returns retained occurrences.
+- **Rationale:** The user selected readable numbers and explicitly corrected the
+  assistant's assumption that numbers must identify immutable exact content.
+- **Consequences:** Different models have independent sequences. Equal numbers do
+  not prove byte equality or completed review. Non-material text differences alone
+  are not allocation conflicts. Report materially conflicting allocations and missing
+  history without silent selection, substitution, or citation renumbering. Detailed
+  materiality cases, lifecycle, reconciliation, reference syntax, and storage remain
+  open. No Decisions runtime dependency or separate publication step is introduced.

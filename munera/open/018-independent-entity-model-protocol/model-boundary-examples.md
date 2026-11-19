@@ -41,7 +41,8 @@ outside the viewer's composition. Model membership is not the Part of relation.
 
 - Rename A or move its directory: preserve model/entity IDs.
 - Refine A's definitions without changing continuing purpose or membership meaning:
-  preserve model identity; revision consequences are a later decision.
+  preserve model identity; advance the whole-model revision for material changes.
+  Non-material wording changes may retain it after review.
 - Regenerate A with another method: do not decide identity from the method alone;
   review continuity and require explicit matching of existing entity identities.
 - Copy A to explore a separately maintained alternative: allocate a new model ID.
@@ -54,12 +55,16 @@ outside the viewer's composition. Model membership is not the Part of relation.
 
 ## References and lifecycle boundary
 
-A semantic model ID names a logical model, not its exact content. A future retained citation
-must identify a version/state through separately specified rules. Retiring A must
-not retire a Systura decision referring to A or silently redirect it to B. Missing
-historical material must be reported as unavailable rather than replaced by current
-content. This case states the obligation; it does not select a version encoding.
+A semantic model ID names a logical model. A whole-model revision identifies
+materially unchanged meaning across its header, entities, links, and vocabulary.
+An exact citation to SYSFCA-publication also identifies a retained Git commit with
+the matching SYSFCA revision. Resolve its links and vocabulary from that occurrence.
+A material change to SYSFCA-publication can advance SYSFCA's revision without
+changing SYSKAOS or assigning an independent revision to either entity.
 
+Retiring A must not retire a Systura decision referring to A or silently redirect
+it to B. Missing historical content is unavailable, not a request for current
+content. Detailed retirement and historical retrieval operations remain open.
 
 ## Collision and readability checks
 
@@ -70,3 +75,27 @@ Global uniqueness is within the managed collection, not guaranteed worldwide.
 
 SYSFCA may remain the identifier after a display-name or method change if the model
 continues semantically. The mnemonic is a stable reference, not a live classification.
+
+## Numbered material revision cases
+
+SYSFCA revision 3 and SYSKAOS revision 3 identify distinct model revisions. The
+shared number establishes no relationship between them. A citation to
+SYSFCA-publication in SYSFCA revision 3 does not follow a later SYSFCA revision.
+These words show reference components, not selected citation syntax.
+
+After review, a spelling correction to SYSFCA can retain revision 3. Before commit,
+that changed model is pending. After an authorized commit, revision 3 has another
+exact occurrence; the earlier occurrence remains available if its commit is retained.
+Revision-only retrieval reports the occurrences; exact retrieval requires a matching
+retained commit. A missing commit must not resolve to HEAD.
+
+A material change to an entity's responsibility requires a new model revision if
+model/entity identity continues. If 3 is the highest retained allocation, allocate
+4 after review. A change that invalidates continuing model identity needs a new
+model ID instead, not merely revision 4.
+
+Two replicas claiming SYSFCA revision 3 with materially different meanings have
+an allocation conflict. Report it without silently selecting, merging, or renumbering.
+Non-material text differences under revision 3 alone are not an allocation conflict;
+review is needed to establish that they are non-material. Detailed reconciliation
+procedures remain open.

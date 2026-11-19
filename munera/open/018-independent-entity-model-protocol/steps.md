@@ -8,7 +8,12 @@
 - [x] Review model examples against identity and scope rules; readable model prefixes
   keep repeated local suffixes separate. This is design review, not tool conformance.
 - [x] Adopt Systura family naming: Decisions and Entities, without technical migration.
-- [ ] Specify model versions, retention, retirement, and replica/conflict behavior.
+- [x] Select whole-model material revisions covering header, entities, links, and
+  local vocabulary; no independent entity revisions (EM-D4).
+- [x] Select Decisions-style model-local revision numbers, pending edits, retained
+  Git occurrences for exact content, and material allocation-conflict reporting (EM-D5).
+- [ ] Complete materiality cases, retirement/restoration, historical retrieval
+  operations, and replica reconciliation.
 - [ ] Select reference syntax, storage, indexes, glossaries, and record grammar.
   Consider `systura/entities/` as the proposed family-scoped location; task 020
   does not select its internal layout or implement an Entities store.

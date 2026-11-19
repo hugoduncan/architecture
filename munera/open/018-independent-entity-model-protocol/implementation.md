@@ -58,3 +58,66 @@ commands, tool names, pin bases, or entity-model lifecycle choices changed.
   records about Entities. Updated current links and task context for that move.
 - Recorded `systura/entities/` as a location candidate for the unfinished storage
   design. No Entities layout, format, or implementation is selected by this note.
+
+## 2026-11-19 — Select the version unit
+
+The user selected whole-model versions. EM-D4 records one immutable model state
+covering header, entities, outgoing links, and local vocabulary, without independent
+entity versions. Updated the current design, plan, and steps. The broader lifecycle
+step remains open: version identifiers, publication, retention, retirement, and
+replica reconciliation are not selected. Reference syntax and storage remain open.
+The new Addresses link is unassessed; no pin or complete requirement satisfaction
+is claimed. Changes remain uncommitted.
+
+Validation: regenerated the derived relationship index and passed its structural
+check. It reports 127 incomplete-pin diagnostics, including EM-D4's new unassessed
+Addresses link. No existing pin changed. Whitespace checks pass. The model example
+now distinguishes a whole-model version from continuing entity identity. These
+checks do not establish protocol implementation or complete lifecycle design.
+
+## 2026-11-19 — Select numbered versions
+
+The user selected model-local numbered versions. EM-D5 records immutable
+model/version allocations, explicit conflict reporting, and no silent citation
+renumbering. Updated current design, examples, steps, and orientation. Number
+grammar, allocation sequence, publication, retention, retirement, and reconciliation
+remain open. EM-D4's open-question note now points to EM-D5; this is a non-material
+navigation update and leaves EM-D4 at revision 1. Its whole-model choice is unchanged.
+EM-D5's Addresses link remains unassessed. No existing pin is changed. No protocol
+implementation, digest mechanism, or commit is implied.
+
+Validation: regenerated and checked the relationship index successfully. The check
+reports 128 incomplete pins, including the new unassessed EM-D5 link. Whitespace
+checks pass. Examples distinguish equal numbers across models and conflicting
+allocations within one model. Changes remain uncommitted.
+
+## 2026-11-19 — Correct the draft to material revisions
+
+The user rejected the divergence from Decisions and explicitly selected
+Decisions-style material revisions at whole-model scope. The assistant had added
+immutable exact-state semantics to the user's choices of whole-model and numbered
+versions. Corrected the uncommitted EM-D4/EM-D5 drafts and all current design guidance;
+prior entries above describe the discarded draft, not current rules.
+
+No retained allocation exists for EM-D4/EM-D5. Both are initial, uncommitted drafts
+at revision 1; this is correction before initial recording, not replacement of an
+established committed choice. Exact historical content now uses retained Git commits;
+non-material edits may retain the model revision. Pending state and material
+allocation conflicts follow the Decisions pattern. Separate publication was only
+proposed, never selected, and is not introduced. Detailed model materiality and
+lifecycle cases remain open. No existing pins changed; no commit is authorized.
+
+
+Validation: the full catalog/relationship check passes with 128 incomplete-pin
+diagnostics, unchanged from the previous draft. Current examples cover non-material
+edits under one revision, pending state, material revision advance, exact Git
+occurrences, missing content, and material versus non-material replica differences.
+Local Markdown targets resolve and whitespace checks pass. No tooling support or
+complete lifecycle specification is claimed.
+
+## 2026-11-19 — Record the selected revision design
+
+The user authorized committing the corrected whole-model material-revision design.
+EM-D4 and EM-D5 enter retained history at revision 1 with unassessed Addresses links.
+The discarded immutable-snapshot wording was not committed as a governing choice.
+Materiality details, lifecycle, reference syntax, and storage work remain open.

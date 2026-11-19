@@ -24,8 +24,17 @@ Using Systura Decisions for these records does not couple model lifecycle to dec
   the retired [EM-D2 UUID choice](decisions/archived/EM-D2-use-purpose-bounded-models-and-qualified-identity.md).
   Prefix collisions must be resolved explicitly; worldwide uniqueness is not claimed.
 
-Addresses links are unassessed; structural validity is not approval. Model version,
-storage, lifecycle, and cross-protocol integration rules remain incomplete.
+- [EM-D4 — Whole-model versions](decisions/EM-D4-use-whole-model-versions.md):
+  review header, entities, links, and vocabulary as one material-revision unit;
+  no independent entity revisions.
+
+- [EM-D5 — Model-local numbered versions](decisions/EM-D5-use-model-local-numbered-versions.md):
+  Decisions-style material revisions, pending edits, retained Git occurrences for
+  exact content, and explicit reporting of materially conflicting allocations.
+
+Addresses links are unassessed; structural validity is not approval. Detailed
+materiality cases, historical retrieval operations, storage, lifecycle, replica
+reconciliation, and cross-protocol integration remain incomplete.
 [Task 018](../../../munera/open/018-independent-entity-model-protocol/design.md) tracks
 that work and reviews the prior task's entity/link choices for the new scope.
 

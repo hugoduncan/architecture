@@ -19,10 +19,14 @@
 Systura Entities, independent of Systura Decisions within the Systura family. Several purpose-bounded models can
 coexist for one subject and evolve independently of decision models. Selected:
 short semantic model IDs and full prefixed entity IDs (e.g. SYSFCA-publication),
-model-local links/vocabulary, and explicit membership.
+model-local links/vocabulary, and explicit membership. Whole-model material revisions
+cover the header, entities, links, and local vocabulary (EM-D4). EM-D5 selects
+Decisions-style revision numbers: non-material edits may retain a number, edits
+are pending until committed, and retained Git commits identify exact occurrences.
+No independent entity revisions or separate publication operation are introduced.
 The [development description](../systura/decisions/entity-model-protocol/INDEX.md) records
-EM-R1–R3 and EM-D1/EM-D3; R29 and the UUID choice EM-D2 are retired. Version/storage/lifecycle mechanics remain
-open. No protocol or tooling implementation is claimed. Task 017 closed as superseded.
+EM-R1–R3 and EM-D1/EM-D3–D5; R29 and the UUID choice EM-D2 are retired. Detailed materiality cases, historical retrieval operations, replica reconciliation,
+storage, and lifecycle mechanics remain open. No protocol or tooling implementation is claimed. Task 017 closed as superseded.
 
 ## Systura Decisions
 
