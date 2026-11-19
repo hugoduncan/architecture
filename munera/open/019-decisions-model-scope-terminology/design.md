@@ -8,9 +8,9 @@ protocol, data interfaces, tools, and current documentation. Prevent confusion
 with an entity defined in a Systura Entities model.
 
 This task is separate from [task 018](../018-independent-entity-model-protocol/design.md).
-It does not implement Systura Entities. Status: design-first migration task;
-compatibility and historical-read choices are recorded below; their surface inventory
-and design checks must be complete before implementation.
+It does not implement Systura Entities. Design choices and inventories are complete.
+Implementation has started with preservation baselines; runtime migration is not
+yet implemented.
 
 ## Current problem and evidence
 

@@ -91,3 +91,25 @@ pin, or viewer behavior was changed. D35 adds no relationship assertions.
 - No new actionable inconsistency review feedback across the plan, steps, design
   sections, and decisions. The current plan resolves the earlier plan-reconciliation
   note. No new design steps; `steps.md` unchanged.
+
+## 2026-11-19 — Slice 1: preservation baseline
+
+- Pre-change tool: `2fdc1a3c073526167bd2fe2017f8fbc2972ec459`. Python 3.14.6,
+  Node v26.12.0, Google Chrome 157.0.8103.79 at the standard macOS application path.
+  No separate actor-step worktree or PR metadata was supplied; used the current
+  repository and task 019 only.
+- Captured real Git history and clean/pending public reads in `baseline/`; see its
+  README for exact-state replay. The Git bundle preserves commit identity, while
+  text snapshots preserve working bytes and staging evidence. Do not regenerate
+  old results with migrated tools. No runtime/schema changes or new components.
+- `documentation-edit-manifest.md` defines candidate sections and preserved history;
+  actual governing edits still require materiality review. Real-repository baseline
+  includes all tracked Systura paths/indexes and archived-definition hashes.
+- Verification: capture completed with preservation assertions; graph tests passed
+  (13), history tests passed (24), using `python3 -m unittest discover -s tests -p
+  'test_systura_graph.py'` and the same command for `test_systura_history.py`.
+  Browser version was checked; browser behavior was not tested in this slice.
+- Next: optional declaration parsing (slice 2). The fixture intentionally lacks a
+  relationship index; establish coherent derived relationships before slice-5
+  maintenance checks. Baseline reads cover working selection plus retained/exact
+  resolution; broader migration contract and pending-state cases remain unchecked.

@@ -1,0 +1,382 @@
+{
+  "commands": [
+    [
+      "current",
+      "R1",
+      "--state",
+      "working"
+    ],
+    [
+      "find",
+      "",
+      "--state",
+      "working"
+    ],
+    [
+      "node",
+      "R1",
+      "--content",
+      "--state",
+      "working"
+    ],
+    [
+      "graph",
+      "--state",
+      "working"
+    ],
+    [
+      "history",
+      "R1",
+      "--content"
+    ],
+    [
+      "resolve",
+      "R1@1",
+      "--content"
+    ],
+    [
+      "resolve",
+      "R1@1",
+      "--commit",
+      "d5d565f3eac6ed6a40722bd2a8e76ed4527508d5",
+      "--content"
+    ]
+  ],
+  "results": [
+    {
+      "committed_reference": "R1@1",
+      "committed_revision": 1,
+      "diagnostics": [],
+      "effect": "read",
+      "format": "systura/1",
+      "head": "29d357ab3f0c76d554fd22b25f75d8ec2b2ab4a2",
+      "node": {
+        "committed_reference": "R1@1",
+        "committed_revision": 1,
+        "entity": "alpha",
+        "id": "R1",
+        "lifecycle": "active",
+        "location": "systura/alpha/requirements/R1-record.md",
+        "pending": false,
+        "pending_states": [],
+        "revision": 1,
+        "title": "R1",
+        "type": "requirements"
+      },
+      "pending": [],
+      "pending_record": null,
+      "repository": "/private/var/folders/x5/8r5m3r493jl6t0qdbnvn6h3w0000gn/T/tmprb5uvzd1/catalog",
+      "scope": "current",
+      "state": "working"
+    },
+    {
+      "diagnostics": [],
+      "effect": "read",
+      "format": "systura/1",
+      "head": "29d357ab3f0c76d554fd22b25f75d8ec2b2ab4a2",
+      "match": "title-substring",
+      "pending": [],
+      "query": "",
+      "repository": "/private/var/folders/x5/8r5m3r493jl6t0qdbnvn6h3w0000gn/T/tmprb5uvzd1/catalog",
+      "results": [
+        {
+          "committed_reference": "D1@1",
+          "committed_revision": 1,
+          "entity": "beta",
+          "id": "D1",
+          "lifecycle": "active",
+          "location": "systura/beta/decisions/D1-record.md",
+          "pending": false,
+          "pending_states": [],
+          "revision": 1,
+          "title": "D1",
+          "type": "decisions"
+        },
+        {
+          "committed_reference": "R1@1",
+          "committed_revision": 1,
+          "entity": "alpha",
+          "id": "R1",
+          "lifecycle": "active",
+          "location": "systura/alpha/requirements/R1-record.md",
+          "pending": false,
+          "pending_states": [],
+          "revision": 1,
+          "title": "R1",
+          "type": "requirements"
+        },
+        {
+          "committed_reference": "R9@1",
+          "committed_revision": 1,
+          "entity": "beta",
+          "id": "R9",
+          "lifecycle": "retired",
+          "location": "systura/beta/requirements/archived/R9-record.md",
+          "pending": false,
+          "pending_states": [],
+          "revision": 1,
+          "title": "R9",
+          "type": "requirements"
+        }
+      ],
+      "scope": "find",
+      "state": "working"
+    },
+    {
+      "content": "# R1 R1\n\nRevision: 1\n\nEntity: alpha\n\nRetained clarification.\n",
+      "diagnostics": [],
+      "effect": "read",
+      "format": "systura/1",
+      "head": "29d357ab3f0c76d554fd22b25f75d8ec2b2ab4a2",
+      "incoming": [
+        {
+          "kind": "addresses",
+          "pin": 1,
+          "reviewable": true,
+          "source": "D1",
+          "target": "R1"
+        }
+      ],
+      "node": {
+        "committed_reference": "R1@1",
+        "committed_revision": 1,
+        "entity": "alpha",
+        "id": "R1",
+        "lifecycle": "active",
+        "location": "systura/alpha/requirements/R1-record.md",
+        "pending": false,
+        "pending_states": [],
+        "revision": 1,
+        "title": "R1",
+        "type": "requirements"
+      },
+      "outgoing": [],
+      "pending": [],
+      "repository": "/private/var/folders/x5/8r5m3r493jl6t0qdbnvn6h3w0000gn/T/tmprb5uvzd1/catalog",
+      "scope": "node",
+      "state": "working"
+    },
+    {
+      "diagnostics": [],
+      "edges": [
+        {
+          "kind": "addresses",
+          "pin": 1,
+          "reviewable": true,
+          "source": "D1",
+          "target": "R1"
+        }
+      ],
+      "effect": "read",
+      "format": "systura/1",
+      "head": "29d357ab3f0c76d554fd22b25f75d8ec2b2ab4a2",
+      "nodes": [
+        {
+          "committed_reference": "D1@1",
+          "committed_revision": 1,
+          "entity": "beta",
+          "id": "D1",
+          "lifecycle": "active",
+          "location": "systura/beta/decisions/D1-record.md",
+          "pending": false,
+          "pending_states": [],
+          "revision": 1,
+          "title": "D1",
+          "type": "decisions"
+        },
+        {
+          "committed_reference": "R1@1",
+          "committed_revision": 1,
+          "entity": "alpha",
+          "id": "R1",
+          "lifecycle": "active",
+          "location": "systura/alpha/requirements/R1-record.md",
+          "pending": false,
+          "pending_states": [],
+          "revision": 1,
+          "title": "R1",
+          "type": "requirements"
+        },
+        {
+          "committed_reference": "R9@1",
+          "committed_revision": 1,
+          "entity": "beta",
+          "id": "R9",
+          "lifecycle": "retired",
+          "location": "systura/beta/requirements/archived/R9-record.md",
+          "pending": false,
+          "pending_states": [],
+          "revision": 1,
+          "title": "R9",
+          "type": "requirements"
+        }
+      ],
+      "pending": [],
+      "repository": "/private/var/folders/x5/8r5m3r493jl6t0qdbnvn6h3w0000gn/T/tmprb5uvzd1/catalog",
+      "reviewable_kinds": [
+        "addresses",
+        "depends-on"
+      ],
+      "scope": "complete",
+      "state": "working"
+    },
+    {
+      "diagnostics": [],
+      "effect": "read",
+      "format": "systura/1",
+      "head": "29d357ab3f0c76d554fd22b25f75d8ec2b2ab4a2",
+      "id": "R1",
+      "occurrences": [
+        {
+          "commits": [
+            "29d357ab3f0c76d554fd22b25f75d8ec2b2ab4a2"
+          ],
+          "content": "# R1 R1\n\nRevision: 1\n\nEntity: alpha\n\nRetained clarification.\n",
+          "exact_available": true,
+          "id": "R1",
+          "metadata": {
+            "entity": "alpha",
+            "lifecycle": "active",
+            "location": "systura/alpha/requirements/R1-record.md",
+            "title": "R1",
+            "type": "requirements"
+          },
+          "outgoing": [],
+          "revision": 1
+        },
+        {
+          "commits": [
+            "d5d565f3eac6ed6a40722bd2a8e76ed4527508d5"
+          ],
+          "content": "# R1 R1\n\nRevision: 1\n\nEntity: alpha\n\nOriginal.\n",
+          "exact_available": true,
+          "id": "R1",
+          "metadata": {
+            "entity": "alpha",
+            "lifecycle": "active",
+            "location": "systura/alpha/requirements/R1-record.md",
+            "title": "R1",
+            "type": "requirements"
+          },
+          "outgoing": [],
+          "revision": 1
+        }
+      ],
+      "pending": [],
+      "pre_numbering_commits": [],
+      "repository": "/private/var/folders/x5/8r5m3r493jl6t0qdbnvn6h3w0000gn/T/tmprb5uvzd1/catalog",
+      "scope": "history",
+      "state": "retained"
+    },
+    {
+      "diagnostics": [],
+      "effect": "read",
+      "format": "systura/1",
+      "head": "29d357ab3f0c76d554fd22b25f75d8ec2b2ab4a2",
+      "id": "R1",
+      "occurrences": [
+        {
+          "commits": [
+            "29d357ab3f0c76d554fd22b25f75d8ec2b2ab4a2"
+          ],
+          "content": "# R1 R1\n\nRevision: 1\n\nEntity: alpha\n\nRetained clarification.\n",
+          "exact_available": true,
+          "id": "R1",
+          "metadata": {
+            "entity": "alpha",
+            "lifecycle": "active",
+            "location": "systura/alpha/requirements/R1-record.md",
+            "title": "R1",
+            "type": "requirements"
+          },
+          "outgoing": [],
+          "revision": 1
+        },
+        {
+          "commits": [
+            "d5d565f3eac6ed6a40722bd2a8e76ed4527508d5"
+          ],
+          "content": "# R1 R1\n\nRevision: 1\n\nEntity: alpha\n\nOriginal.\n",
+          "exact_available": true,
+          "id": "R1",
+          "metadata": {
+            "entity": "alpha",
+            "lifecycle": "active",
+            "location": "systura/alpha/requirements/R1-record.md",
+            "title": "R1",
+            "type": "requirements"
+          },
+          "outgoing": [],
+          "revision": 1
+        }
+      ],
+      "pending": [],
+      "repository": "/private/var/folders/x5/8r5m3r493jl6t0qdbnvn6h3w0000gn/T/tmprb5uvzd1/catalog",
+      "revision": 1,
+      "scope": "resolve",
+      "selector_commit": null,
+      "state": "retained"
+    },
+    {
+      "diagnostics": [],
+      "effect": "read",
+      "format": "systura/1",
+      "head": "29d357ab3f0c76d554fd22b25f75d8ec2b2ab4a2",
+      "id": "R1",
+      "occurrences": [
+        {
+          "commits": [
+            "d5d565f3eac6ed6a40722bd2a8e76ed4527508d5"
+          ],
+          "content": "# R1 R1\n\nRevision: 1\n\nEntity: alpha\n\nOriginal.\n",
+          "exact_available": true,
+          "id": "R1",
+          "metadata": {
+            "entity": "alpha",
+            "lifecycle": "active",
+            "location": "systura/alpha/requirements/R1-record.md",
+            "title": "R1",
+            "type": "requirements"
+          },
+          "outgoing": [],
+          "revision": 1
+        }
+      ],
+      "pending": [],
+      "repository": "/private/var/folders/x5/8r5m3r493jl6t0qdbnvn6h3w0000gn/T/tmprb5uvzd1/catalog",
+      "revision": 1,
+      "scope": "resolve",
+      "selector_commit": "d5d565f3eac6ed6a40722bd2a8e76ed4527508d5",
+      "state": "retained"
+    }
+  ],
+  "storage": {
+    "files": {
+      "systura/alpha/requirements/R1-record.md": {
+        "content": "# R1 R1\n\nRevision: 1\n\nEntity: alpha\n\nRetained clarification.\n",
+        "sha256": "cc0f13d5460684d5e57e84108e3c73b0e8bd9a686afc5b0126f78624d26eaea4"
+      },
+      "systura/archived/requirements-index.tsv": {
+        "content": "R9\tbeta\tR9\tsystura/beta/requirements/archived/R9-record.md\n",
+        "sha256": "e13b0abb690dfca8fbebd3b270797467b4f07afab5fab980d9c39cd89aede171"
+      },
+      "systura/beta/decisions/D1-record.md": {
+        "content": "# D1 D1\n\nRevision: 1\n\nText.\n\n## Relationships\n\n- Addresses: [R1@1 \u2014 R1](../../alpha/requirements/R1-record.md)\n",
+        "sha256": "39fecd34b6142ac5bc6676d50c0672ae7ddc7b67e9906078b365fbfe35963fcf"
+      },
+      "systura/beta/requirements/archived/R9-record.md": {
+        "content": "# R9 R9\n\nRevision: 1\n\nText.\n",
+        "sha256": "4fffcf5c8600ebbdbd767a4b445c9ac9e45a8a68e6783793ccbf13e15ae9f84c"
+      },
+      "systura/decisions-index.tsv": {
+        "content": "D1\tbeta\tD1\tsystura/beta/decisions/D1-record.md\n",
+        "sha256": "63fe393fda1f17f3477fbc832b08a09b1ad428ec799a866b1bb7d61d3b7b3503"
+      },
+      "systura/requirements-index.tsv": {
+        "content": "R1\talpha\tR1\tsystura/alpha/requirements/R1-record.md\n",
+        "sha256": "a54c299f5235d22a67f9b6a7a80ba8e248f5b0a372a4a980665a0fcbb471d51d"
+      }
+    },
+    "staging": "100644 8dfb2e47de49ef0b89aef057019511ff6d4f508c 0\tsystura/alpha/requirements/R1-record.md\n100644 47fb61b958eec428eab91990ac9bcd6b37451bf4 0\tsystura/archived/requirements-index.tsv\n100644 009f3d544aac3ae2c530e0cb54723c51d88c8fb0 0\tsystura/beta/decisions/D1-record.md\n100644 8fb7458f0814497a9f1f0974a46a26150985bdc8 0\tsystura/beta/requirements/archived/R9-record.md\n100644 6caa1ed3bd485cc3cdbdf35a989cb77248637762 0\tsystura/decisions-index.tsv\n100644 5456a1a6c3466c845687bcaa616d9d3b954e65f3 0\tsystura/requirements-index.tsv\n"
+  }
+}

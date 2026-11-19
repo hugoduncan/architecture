@@ -48,6 +48,8 @@ real-repository baseline of ID/model/path fields, type-index layout, archived
 source bytes, and file inventory for the later manifest comparison.
 
 Exit: repeatable case-A/C baselines and an explicit allowed-edit boundary.
+Captured in [baseline](baseline/README.md) and the
+[documentation edit manifest](documentation-edit-manifest.md). Next: slice 2.
 
 ### 2. Enforce optional source declarations
 

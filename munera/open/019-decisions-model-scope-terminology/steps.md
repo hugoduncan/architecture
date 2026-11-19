@@ -7,11 +7,11 @@ completes. Do not treat unchecked items as unresolved design choices.
 
 ## 1. Baselines and edit boundary
 
-- [ ] Record the pre-change tool SHA, available Python/Node/Chromium versions, and focused test commands in `implementation.md`.
-- [ ] Build the real Git fixture for preservation case A using existing helpers: multiple models, active/retired records, cross-model pins, retained states, and clean/pending variants.
-- [ ] Capture old-tool current/find/node/graph/history/resolve results and fixture commits for repeatable comparisons against identical states with new tools.
-- [ ] Capture case-C active/archived index bytes, definition paths, file inventory, and Git staging entries before migration.
-- [ ] Create an explicit documentation edit manifest from `design/documents.md`, identifying maintained sections, preserved historical sections, and allowed content/title edits.
+- [x] Record the pre-change tool SHA, available Python/Node/Chromium versions, and focused test commands in `implementation.md`.
+- [x] Build the real Git fixture for preservation case A using existing helpers: multiple models, active/retired records, cross-model pins, retained states, and clean/pending variants.
+- [x] Capture old-tool current/find/node/graph/history/resolve results and fixture commits for repeatable comparisons against identical states with new tools.
+- [x] Capture case-C active/archived index bytes, definition paths, file inventory, and Git staging entries before migration.
+- [x] Create an explicit documentation edit manifest from `design/documents.md`, identifying maintained sections, preserved historical sections, and allowed content/title edits.
 
 ## 2. Optional source declarations
 
