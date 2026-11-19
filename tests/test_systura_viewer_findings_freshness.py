@@ -84,7 +84,7 @@ try {
   }
   // Retained findings remain usable without treating their old status as current.
   const inspect = () => [...content().querySelectorAll('[data-inspect-location]')]
-    .find(control => JSON.parse(control.dataset.edgeKey).source === 'B');
+    .find(control => JSON.parse(control.dataset.edgeKey)[0] === 'B');
   drawer.open = true;
   document.querySelector('#freshness-tab').click();
   assert(shown(document.querySelector('#freshness-panel')), 'freshness controls are reachable');

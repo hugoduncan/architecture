@@ -1,4 +1,4 @@
-import {exactStatusEntry} from './basis.mjs';
+import {edgeIdentity, exactStatusEntry, sameEdge} from './basis.mjs';
 import {ReadDriver} from './driver.mjs';
 import {basisMessage, evidenceAgreement, evidenceDetails, basisSelection, listItems, outgoingAttention, topLevelScopes, modelMapLayout, modelSummary, detail, retainedHistory, historicalText, structuralFindings, freshnessFindings, findingsAttention, regionAvailability, graphViewState, graphViewTransition, linkAttention, neighborhoodLayout, topLevelCards, modelMap, initialFilters} from './presentation.mjs';
 import {emptyRegion, regionDisplay} from './regions.mjs';
@@ -190,7 +190,7 @@ function inspect(edge, location) {
   const previousEvidence = evidence;
   evidence = edge;
   openingLocation = location;
-  if (JSON.stringify(previousEvidence) !== JSON.stringify(edge)) {
+  if (previousEvidence === null || !sameEdge(previousEvidence, edge)) {
     shownBasis = null;
     basisChoice = null;
     comparison.basis.content.replaceChildren();
@@ -380,7 +380,7 @@ byId('back').addEventListener('click', () => {
   driver.change('select', {...context(), previousSelected});
 });
 byId('close-evidence').addEventListener('click', () => {
-  const key = JSON.stringify(evidence);
+  const key = JSON.stringify(edgeIdentity(evidence));
   const location = openingLocation;
   evidence = null;
   shownBasis = null;

@@ -198,7 +198,7 @@ async function differentKeyScenario(options) {
       'same-key repeat retains explicit choice while status is held');
   }
   const replacement = [...document.querySelectorAll('#freshness-content [data-inspect-location]')]
-    .find(control => JSON.parse(control.dataset.edgeKey).source === 'R3');
+    .find(control => JSON.parse(control.dataset.edgeKey)[0] === 'R3');
   replacement.click();
   assert(!document.querySelector('#evidence').hidden, 'replacement stays open');
   assert(!document.querySelector('#evidence-status-content pre'), 'old status removed immediately');
@@ -242,7 +242,7 @@ async function differentKeyScenario(options) {
   document.querySelector('#close-evidence').click();
   assert(document.querySelector('#evidence').hidden, 'Close hides new evidence');
   const currentControl = [...document.querySelectorAll('#freshness-content [data-inspect-location]')]
-    .find(control => JSON.parse(control.dataset.edgeKey).source === 'R3');
+    .find(control => JSON.parse(control.dataset.edgeKey)[0] === 'R3');
   assert(document.activeElement === currentControl, 'Close finds latest opening location and edge');
 }
 

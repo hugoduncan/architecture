@@ -1,30 +1,53 @@
+import {edgeIdentity} from './basis.mjs';
 import {representation, priority, regionIntents, nestedIntents, listMembership, detailFreshness, endpointAnnotation, orderByAttention, freshnessFacts, graphFacts, attentionCounts} from './presentation.mjs';
 
 // Keep local interaction state across replacement, without relying on graph labels.
-// Row disclosures (graph rows, list rows, findings rows) carry an identity, so a row
-// change cannot move an open state to a different row; other disclosures restore by index.
 export function preserveRenderInteraction(container, render) {
-  const keyed = item => item.dataset.disclosure !== undefined;
-  const allDisclosures = () => [...container.querySelectorAll('details')];
-  const disclosures = allDisclosures().filter(item => !keyed(item)).map(item => item.open);
-  const openIdentities = new Map(allDisclosures().filter(keyed)
-    .map(item => [item.dataset.disclosure, item.open]));
+  const disclosures = restoreDisclosures(container);
+  const focus = restoreFocus(container);
+  render();
+  disclosures();
+  focus();
+}
+
+// Row disclosures (graph rows, list rows, findings rows) carry an identity, so a row
+// change cannot move an open state to a different row; other disclosures restore by
+// index. Returns the step to run after the render.
+function restoreDisclosures(container) {
+  const partition = () => {
+    const indexed = [];
+    const keyed = [];
+    for (const item of container.querySelectorAll('details')) {
+      (item.dataset.disclosure === undefined ? indexed : keyed).push(item);
+    }
+    return {indexed, keyed};
+  };
+  const before = partition();
+  const indexed = before.indexed.map(item => item.open);
+  const keyed = new Map(before.keyed.map(item => [item.dataset.disclosure, item.open]));
+  return () => {
+    const after = partition();
+    after.indexed.forEach((item, index) => {
+      if (indexed[index] !== undefined) item.open = indexed[index];
+    });
+    // A disclosure whose identity was not present keeps its rendered (closed) state.
+    for (const item of after.keyed) {
+      if (keyed.has(item.dataset.disclosure)) item.open = keyed.get(item.dataset.disclosure);
+    }
+  };
+}
+
+// Focus follows the graph identity of a replaced graph control, else its position and
+// label. Returns the step to run after the render.
+function restoreFocus(container) {
   const active = container.contains(container.ownerDocument.activeElement)
     ? container.ownerDocument.activeElement : null;
   const selector = 'button, summary, a';
-  const controls = [...container.querySelectorAll(selector)];
-  const activeIndex = controls.indexOf(active);
+  const activeIndex = [...container.querySelectorAll(selector)].indexOf(active);
   const label = active?.textContent;
   const graphIdentity = active?.dataset.graphControl;
-  render();
-  allDisclosures().filter(item => !keyed(item)).forEach((item, index) => {
-    if (disclosures[index] !== undefined) item.open = disclosures[index];
-  });
-  // A disclosure whose identity was not present keeps its rendered (closed) state.
-  for (const item of allDisclosures().filter(keyed)) {
-    if (openIdentities.has(item.dataset.disclosure)) item.open = openIdentities.get(item.dataset.disclosure);
-  }
-  if (active && !active.isConnected) {
+  return () => {
+    if (!active || active.isConnected) return;
     const replacements = [...container.querySelectorAll(selector)];
     // A removed graph control must not transfer focus to a different endpoint.
     const replacement = graphIdentity !== undefined
@@ -32,7 +55,7 @@ export function preserveRenderInteraction(container, render) {
       : replacements[activeIndex]?.textContent === label
         ? replacements[activeIndex] : replacements.find(item => item.textContent === label);
     (replacement || container).focus();
-  }
+  };
 }
 
 // DOM boundary: authored values enter textContent only, never markup or URLs.
@@ -95,7 +118,7 @@ function inspectControl(row, edge, location, inspect) {
   const key = {source: edge.source, kind: edge.kind, target: edge.target};
   const control = button(row.ownerDocument, 'Inspect evidence', key,
     value => inspect(value, location));
-  control.dataset.edgeKey = JSON.stringify(key);
+  control.dataset.edgeKey = JSON.stringify(edgeIdentity(edge));
   control.dataset.inspectLocation = location;
   row.append(control);
 }
@@ -176,7 +199,7 @@ export function renderList(container, input, select) {
         `Outgoing links: ${attentionCounts(attention)} (freshness observation).`));
     }
     const metadata = element(document, 'details');
-    setDisclosureIdentity(metadata, ['list', item.id]);
+    setDisclosureIdentity(metadata, item.id);
     metadata.append(element(document, 'summary', `Metadata for ${item.id}`),
       fields(document, {revision: item.revision, lifecycle: item.lifecycle,
         pending: item.pending, pending_states: item.pending_states}));
@@ -427,8 +450,10 @@ export function renderNeighborhoodLayout(container, input, select, expand) {
       } else {
         const {edge, annotation, attention} = item;
         const name = `${edge.endpoint}${annotation.title === null ? '' : ': ' + annotation.title}`;
+        // Direction keeps a self-loop's incoming and outgoing rows distinct.
+        const identity = [direction, ...edgeIdentity(edge)];
         const control = graphLink(document, side.compact ? edge.endpoint : name,
-          [direction, edge.source, edge.kind, edge.target], edge.endpoint,
+          identity, edge.endpoint,
           `Open ${name}; ${edge.source} → ${edge.target}; ${edge.kind}; ${attention.message}`, select);
         control.title = name;
         const title = element(document, 'span', name);
@@ -437,7 +462,7 @@ export function renderNeighborhoodLayout(container, input, select, expand) {
         row.append(control, title, element(document, 'p',
           `${edge.source} → ${edge.target}; ${edge.kind}; ${attention.message}`));
         const metadata = element(document, 'details');
-        setDisclosureIdentity(metadata, [direction, edge.source, edge.kind, edge.target]);
+        setDisclosureIdentity(metadata, identity);
         metadata.append(element(document, 'summary', 'Separate annotations'),
           fields(document, {graph: graphFacts(annotation), freshness: freshnessFacts(attention)}));
         row.append(element(document, 'p', annotation.message), metadata);
@@ -520,8 +545,7 @@ export function renderFindingsAttention(container, input, select) {
       row.append(element(document, 'p',
         `${item.edge.source} → ${item.edge.target} · ${item.edge.kind} · ${item.message}`));
       const facts = element(document, 'details');
-      setDisclosureIdentity(facts,
-        ['findings', retained, group, item.edge.source, item.edge.kind, item.edge.target]);
+      setDisclosureIdentity(facts, [retained, group, ...edgeIdentity(item.edge)]);
       facts.append(element(document, 'summary', 'Exact freshness facts'));
       // An ambiguous identity must not display an arbitrarily selected entry.
       facts.append(item.entry ? fields(document, item.entry)
@@ -796,14 +820,14 @@ export function renderTopLevelCards(container, input, select) {
     for (const card of group.cards) {
       const row = element(document, 'article');
       const name = `${card.node.id}: ${card.node.title}`;
-      const control = graphLink(document, name, ['top-level', card.node.id], card.node.id,
+      const control = graphLink(document, name, card.node.id, card.node.id,
         `Open neighborhood for ${name}`, select);
       row.append(control, element(document, 'p',
         `${card.descendantCount} refining requirements; ${card.sourceCount} incoming-link sources. Counts use the full model.`),
       element(document, 'p',
         `Incoming scope links: ${attentionCounts(card.attention)}. Freshness is separate; no approval is implied.`));
       const facts = element(document, 'details');
-      setDisclosureIdentity(facts, ['top-level', card.node.id]);
+      setDisclosureIdentity(facts, card.node.id);
       facts.append(element(document, 'summary', `Freshness annotations for ${card.node.id}`));
       for (const item of card.attention.items) {
         facts.append(element(document, 'p',
@@ -853,7 +877,7 @@ export function renderModelMap(container, input, select) {
     path.dataset.attention = attention.group;
     svg.append(path);
     const row = element(document, 'details');
-    setDisclosureIdentity(row, ['model-map', edge.source, edge.kind, edge.target]);
+    setDisclosureIdentity(row, edgeIdentity(edge));
     row.dataset.selected = String(item.selected);
     row.append(element(document, 'summary',
       `${item.selected ? 'Selected link: ' : ''}${edge.source} → ${edge.target}; ${edge.kind}; ${attention.message}`),
@@ -870,7 +894,7 @@ export function renderModelMap(container, input, select) {
       const {node, attention} = item;
       const name = `${node.id}: ${node.title}`;
       const mark = attentionCounts(attention, 'outgoing links');
-      const control = graphLink(document, undefined, ['model-map', node.id], node.id,
+      const control = graphLink(document, undefined, node.id, node.id,
         `${name}; ${mark}. Freshness is separate; not approval.`, select);
       control.append(element(document, 'strong', node.id));
       control.className = 'model-map-node';

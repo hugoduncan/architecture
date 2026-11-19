@@ -2212,3 +2212,19 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
 ## 2026-11-18 — code-shaper review 21
 
 - Added 2 steps to be addressed. The design-status step is still open.
+
+## 2026-11-18 — review follow-up 56: code-shaper review 21
+
+- Addressed 2 review steps. `edgeIdentity(edge)` in `viewer/basis.mjs` (beside
+  `sameEdge`) is the one `[source, kind, target]` tuple; `render.mjs`
+  (neighborhood, model map, findings, `edgeKey`), `changes.mjs`
+  (`evidenceReads`), and `app.mjs` (Close lookup; `inspect` now uses
+  `sameEdge`) use it. Container prefixes removed from disclosure and graph
+  identities; the neighborhood computes `[direction, ...edgeIdentity]` once.
+  The `edgeKey` encoding changed from an object to the tuple, so three Python
+  checks that parse it were updated. `preserveRenderInteraction` now composes
+  `restoreDisclosures` (one partition before and after) and `restoreFocus`.
+- Node tests (123), renderer, neighborhood, evidence app, observations,
+  evidence ordering, and findings-freshness checks pass. Doc counts unchanged.
+- Design-status step still blocked: it requires a `design.md` edit; this pass
+  has `design.md` as read-only context.

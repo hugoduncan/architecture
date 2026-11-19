@@ -338,7 +338,7 @@ try {
     const control = links.querySelector('[data-inspect-location="detail"]');
     assert(control.textContent === 'Inspect evidence' && control.type === 'button',
       'labeled non-submit detail control');
-    assert(control.dataset.edgeKey === JSON.stringify(expectedKey),
+    assert(control.dataset.edgeKey === JSON.stringify(['R2', 'depends-on', 'R1']),
       'incoming and outgoing controls keep source-to-target identity');
     const beforeNavigation = opened.length;
     control.click();

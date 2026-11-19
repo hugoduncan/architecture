@@ -4,6 +4,12 @@ export function sameEdge(left, right) {
     left.target === right.target;
 }
 
+// The one identity tuple of an edge, in the field set of sameEdge. Callers add
+// context (direction, retained state, group) around it and encode it as JSON.
+export function edgeIdentity(edge) {
+  return [edge.source, edge.kind, edge.target];
+}
+
 export function statusEntries(edge, result) {
   return result ? [...result.dependencies, ...result.addresses]
     .filter(item => sameEdge(item, edge)) : [];

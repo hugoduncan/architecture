@@ -1534,7 +1534,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
 
 ## Code-shaper review 21 follow-up — 2026-11-18
 
-- [ ] Use one edge identity encoding. Follow-ups 48 and 49 added three more
+- [x] Use one edge identity encoding. Follow-ups 48 and 49 added three more
   forms of the `(source, kind, target)` identity. `viewer/render.mjs` now
   writes `[direction, source, kind, target]` twice on adjacent lines in
   `renderNeighborhoodLayout` (graph link and disclosure),
@@ -1555,7 +1555,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
   identity. Run the Node tests, the renderer check, and the evidence app
   check.
 
-- [ ] Split `preserveRenderInteraction` (`viewer/render.mjs`) into one step
+- [x] Split `preserveRenderInteraction` (`viewer/render.mjs`) into one step
   for disclosures and one step for focus. Follow-up 48 added a third
   restoration rule to the function (index disclosures, identity disclosures,
   and focus). It now calls `allDisclosures()` four times and filters with
