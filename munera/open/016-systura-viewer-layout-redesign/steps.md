@@ -1791,3 +1791,18 @@ Record results and limits in `implementation.md`, with evidence or commit refere
   count each group of the list. Keep the summary fields, the counts, the
   drawer groups, and which rows bundle. Run the Node tests, the renderer
   check, and the findings-freshness check.
+
+## Code-shaper review 30 follow-up — 2026-11-18
+
+- [ ] Derive the attention count text from `flaggedGroups`
+  (`viewer/presentation.mjs`). Follow-up 64 made `tally`, `needsAttention`,
+  `bundleEligible`, and the drawer groups use `flaggedGroups`, but
+  `attentionCounts` still reads `summary.attention` and `summary.unknown` by
+  name and writes its own nouns (`need attention`, `unknown`). A new flagged
+  group is counted and makes a row need attention, but the list rows, the
+  drawer summary, and the top-level cards do not show its count. Put the count
+  noun of each flagged group in one table keyed by `flaggedGroups` (check or
+  derive the key order) and make `attentionCounts` join one part for each
+  group. Keep the current texts. Also remove the `export` from
+  `flaggedGroups`: no other module uses it. Run the Node tests, the renderer
+  check, and the findings-freshness check.
