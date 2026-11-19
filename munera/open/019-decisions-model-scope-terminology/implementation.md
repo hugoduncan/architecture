@@ -345,3 +345,24 @@ pin, or viewer behavior was changed. D35 adds no relationship assertions.
   regression, then finish the terminology/link audit and acceptance handoff.
   This repository-specific check is task evidence, not a permanent prohibition
   on future modeled changes. Frozen baseline artifacts were not modified.
+
+
+## 2026-11-19 — Slice 5e: integration regression
+
+- `node --test viewer/tests/*.test.mjs` passed all 124 tests. Foreground
+  `python3 -m unittest discover -s tests -p 'test_systura*.py'` passed all
+  426 tests in 860 seconds after the correction below; no skips were reported.
+  Real Chrome checks include model facets/grouping and retained detail through
+  the production HTTP/CLI boundary. Existing browser coverage was reused; no new
+  broad tests, mocks, dependencies, components, or production behavior were added.
+- The first full run had one failure: the regional-observation test still expected
+  old evidence-control locations. Updated its selectors and callback expectations
+  to the existing `relationships` and `freshness-content` locations. The focused
+  test and full rerun pass. Browser failures now include their stack for diagnosis.
+  This is a test correction, not a result-contract or design-policy change.
+- `git diff --check` passed. No Clojure changes; Clojure-specific standards do not
+  apply. No separate actor-step worktree or PR metadata was supplied. No manual
+  browser or spoken screen-reader verification is claimed; VIEW-D21 limits remain.
+- Next: final terminology/link audit, protocol-copy and model/index checks, then
+  acceptance handoff and orientation updates. Preservation evidence is recorded
+  in slices 5a–5d; regression success does not imply relationship approval.

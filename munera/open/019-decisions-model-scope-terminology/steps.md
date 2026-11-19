@@ -55,8 +55,8 @@ completes. Do not treat unchecked items as unresolved design choices.
 - [x] Verify case-B title/index edits remain pending, inconsistent edits fail, and existing new/deleted-ID and pin-change regressions pass.
 - [x] Verify case-C coherent relationship build/reindex preview/apply preserves index bytes/paths; stale-index repair retains grouping identity and cross-model maintenance requests fail.
 - [x] Compare real-repository ID/model/path/index-layout fields against the manifest baseline, allowing only reviewed content/title changes and preserving retained indexes and archived definitions.
-- [ ] Run pure viewer tests and one or two real-browser exploration smoke checks covering model filtering, grouping, and retained detail through the public service.
-- [ ] Run existing Python regression in the foreground and record results, unavailable checks, and manual/pure-only evidence limits under VIEW-D21.
+- [x] Run pure viewer tests and one or two real-browser exploration smoke checks covering model filtering, grouping, and retained detail through the public service.
+- [x] Run existing Python regression in the foreground and record results, unavailable checks, and manual/pure-only evidence limits under VIEW-D21.
 
 ## 6. Audit and handoff
 

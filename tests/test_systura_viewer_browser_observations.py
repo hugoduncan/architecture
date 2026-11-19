@@ -335,7 +335,7 @@ try {
   for (const id of ['R2', 'R1']) {
     renderDetail(part, links, detail(await readNode(id), 'inspect observation'),
       value => opened.push(value), {inspect});
-    const control = links.querySelector('[data-inspect-location="detail"]');
+    const control = links.querySelector('[data-inspect-location="relationships"]');
     assert(control.textContent === 'Inspect evidence' && control.type === 'button',
       'labeled non-submit detail control');
     assert(control.dataset.edgeKey === JSON.stringify(['R2', 'depends-on', 'R1']),
@@ -344,14 +344,14 @@ try {
     control.click();
     assert(opened.length === beforeNavigation, 'Inspect does not navigate');
     assert(JSON.stringify(inspected.at(-1)) === JSON.stringify({key: expectedKey,
-      location: 'detail'}), 'detail reports exact key and location');
+      location: 'relationships'}), 'detail reports exact key and location');
   }
   renderFreshnessFindings(part, freshness, () => {}, {inspect});
   for (const [index, {item}] of freshness.items.entries()) {
-    const control = part.querySelectorAll('[data-inspect-location="freshness"]')[index];
+    const control = part.querySelectorAll('[data-inspect-location="freshness-content"]')[index];
     control.click();
     assert(JSON.stringify(inspected.at(-1)) === JSON.stringify({key: {
-      source: item.source, kind: item.kind, target: item.target}, location: 'freshness'}),
+      source: item.source, kind: item.kind, target: item.target}, location: 'freshness-content'}),
       'freshness control excludes status and pin from identity');
   }
   // Presentation overrides remain separate from the literal CLI finding fields.
@@ -390,7 +390,7 @@ try {
           control.click();
           const item = input.items[0].item;
           assert(JSON.stringify(inspected.at(-1)) === JSON.stringify({key: {
-            source: item.source, kind: item.kind, target: item.target}, location: 'freshness'}),
+            source: item.source, kind: item.kind, target: item.target}, location: 'freshness-content'}),
             'override preserves evidence identity');
         }
       }
@@ -417,7 +417,7 @@ try {
   renderDetail(part, links, selected, () => {});
   assert(!links.querySelector('[data-edge-key]'), 'unconnected renderer has no inert Inspect');
   document.querySelector('#result').textContent = 'PASS: browser observations';
-} catch (error) { document.querySelector('#result').textContent = 'FAIL: ' + error.message; }
+} catch (error) { document.querySelector('#result').textContent = 'FAIL: ' + error.stack; }
 await fetch('/test-result', {method: 'POST', body: document.querySelector('#result').textContent});
 </script>'''
 
