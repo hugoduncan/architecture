@@ -11,6 +11,15 @@ refresh.
 This is separate from the [EventStorming viewer](event-storming-viewer.md), which
 opens board data in a browser without a local service.
 
+## CLI result migration
+
+All non-help CLI results now use `systura/2`; grouping metadata uses only
+`model`. Bundled consumers reject old results. This is a breaking output change,
+not a stored-data migration: optional legacy Entity source declarations remain
+supported, stored paths and index values are unchanged, and publication requests
+remain version 1. See the [current result contract](../systura/systura-cli/result-contract.md)
+for compatibility and input boundaries.
+
 ## Usage and evidence
 
 Use the [viewer usage guide](../viewer/README.md) for:

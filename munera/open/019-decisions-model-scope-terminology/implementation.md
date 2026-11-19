@@ -417,3 +417,9 @@ pin, or viewer behavior was changed. D35 adds no relationship assertions.
 ## 2026-11-19 — Documentation review
 
 - Added 2 steps to be addressed.
+
+## 2026-11-19 — Documentation-review follow-up 1
+
+- Addressed 1 review step: added linked migration notices to both entry guides.
+  Checked compatibility wording against the maintained result contract; relative
+  links resolve and `git diff --check` passes. No tests run; documentation only.

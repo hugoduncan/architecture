@@ -82,6 +82,15 @@ still describe the earlier SHA-based tool status. Updating them is a proposition
 that needs an explicit revision judgment; until then this boundary supersedes that
 status prose only, not their requirements or choices.
 
+## CLI result migration
+
+All non-help CLI results now use `systura/2`; grouping metadata uses only
+`model`. Bundled consumers reject old results. This is a breaking output change,
+not a stored-data migration: optional legacy Entity source declarations remain
+supported, stored paths and index values are unchanged, and publication requests
+remain version 1. See the [current result contract](systura/systura-cli/result-contract.md)
+for compatibility and input boundaries.
+
 ## Routine use
 
 Search proposition indexes, then read selected definitions and relationships.
