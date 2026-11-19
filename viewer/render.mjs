@@ -479,8 +479,11 @@ export function renderNeighborhoodLayout(container, input, select, expand) {
         setDisclosureIdentity(metadata, identity);
         metadata.append(element(document, 'summary', 'Separate annotations'),
           fields(document, {graph: graphFacts(annotation), freshness: freshnessFacts(attention)}));
-        row.append(element(document, 'p', annotation.cause
-          ? `${unavailableTitle(annotation)}. Type unavailable; retained despite type filters.` : ''), metadata);
+        if (annotation.cause) {
+          row.append(element(document, 'p',
+            `${unavailableTitle(annotation)}. Type unavailable; retained despite type filters.`));
+        }
+        row.append(metadata);
       }
       slots.append(row);
     }

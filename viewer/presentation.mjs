@@ -299,34 +299,39 @@ export function regionAvailability(region, name) {
 // group and a rank inside that group (0 first).
 export const attentionGroupOrder = ['attention', 'unknown', 'other'];
 
+// One rule: only `other` links bundle; attention and unknown links stay individual.
+function bundleEligible(attention) {
+  return attention.group === 'other';
+}
+
 // Attention is a status-all annotation, not a structural or approval verdict.
 function attentionValue(entry) {
   if (entry.pin === null) return {group: 'attention', rank: 1,
-    message: 'No reviewed pin', bundleEligible: false};
+    message: 'No reviewed pin'};
   if (entry.status === 'stale' || (entry.status === 'pending' && entry.comparison === 'mismatch')) {
     return {group: 'attention', rank: 0, message: entry.status === 'pending'
-      ? 'Pending; committed-target mismatch' : 'Stale', bundleEligible: false};
+      ? 'Pending; committed-target mismatch' : 'Stale'};
   }
   if (entry.status === 'pending' && entry.comparison === 'no-committed-target') {
     return unknownAttention('No committed target');
   }
   if (entry.status === 'pending' && entry.comparison === 'match') {
-    return {group: 'other', rank: 0, message: 'Pending; committed target matches', bundleEligible: true};
+    return {group: 'other', rank: 0, message: 'Pending; committed target matches'};
   }
   if (entry.status === 'fresh') return {group: 'other', rank: 1,
-    message: 'Fresh; not approval', bundleEligible: true};
+    message: 'Fresh; not approval'};
   return unknownAttention('Unclassified freshness entry');
 }
 
 function unknownAttention(message) {
-  return {group: 'unknown', rank: 0, message, bundleEligible: false};
+  return {group: 'unknown', rank: 0, message};
 }
 
 // One result shape for every edge. `status` is the count key: the CLI status of
 // the matched entry, `not-reviewable`, or `unavailable` with no unique entry.
 function edgeAttention(edge, region) {
   if (!edge.reviewable) return {group: 'other', rank: 2, message: 'Not reviewable',
-    bundleEligible: true, entry: null, observation: null, status: 'not-reviewable', retained: null};
+    entry: null, observation: null, status: 'not-reviewable', retained: null};
   const observation = region?.good?.observation ?? null;
   const entries = statusEntries(edge, region?.good?.result);
   const entry = entries.length === 1 ? entries[0] : null;
@@ -545,7 +550,7 @@ export function orderByAttention(items, links) {
 // Replace each unexpanded large group of bundle-eligible rows of one kind with a
 // bundle at the position of its first row. Other rows stay endpoints, in order.
 function bundleRows(rows, direction, view) {
-  const eligible = groupBy(rows.filter(row => row.attention.bundleEligible),
+  const eligible = groupBy(rows.filter(row => bundleEligible(row.attention)),
     row => row.edge.kind);
   const bundled = kind => eligible.get(kind)?.length > bundleThreshold
     && !graphBundleExpanded(view, direction, kind);
@@ -553,7 +558,7 @@ function bundleRows(rows, direction, view) {
   const nodes = [];
   for (const row of rows) {
     const kind = row.edge.kind;
-    if (!row.attention.bundleEligible || !bundled(kind)) {
+    if (!bundleEligible(row.attention) || !bundled(kind)) {
       nodes.push({type: 'endpoint', direction, ...row});
       continue;
     }

@@ -2338,3 +2338,15 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
 ## 2026-11-18 — code-shaper review 28
 
 - Added 2 steps to be addressed. The design-status step is still open.
+
+## 2026-11-18 — review follow-up 63: code-shaper review 28
+
+- Addressed 2 review steps. `bundleEligible(attention)` beside
+  `attentionGroupOrder` (`group === 'other'`) replaces the `bundleEligible`
+  field in the classification literals; `bundleRows` uses it. The
+  neighborhood row appends the unavailable-title paragraph only when
+  `annotation.cause` is set.
+- Node tests (123), the renderer check, and the neighborhood check pass. Doc
+  counts unchanged.
+- Design-status step still blocked: it requires a `design.md` edit; this pass
+  has `design.md` as read-only context.

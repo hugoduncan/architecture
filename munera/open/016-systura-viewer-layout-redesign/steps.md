@@ -1754,7 +1754,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
 
 ## Code-shaper review 28 follow-up — 2026-11-18
 
-- [ ] Derive bundle eligibility from the attention group
+- [x] Derive bundle eligibility from the attention group
   (`viewer/presentation.mjs`). Each classification literal in
   `attentionValue`, `unknownAttention`, and `edgeAttention` sets
   `bundleEligible` beside `group`. The value is always
@@ -1768,7 +1768,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
   `bundleRows`, and remove the field from the literals. Do not change which
   rows bundle. Run the Node tests and the neighborhood check.
 
-- [ ] Do not add an empty paragraph to each neighborhood endpoint row.
+- [x] Do not add an empty paragraph to each neighborhood endpoint row.
   `renderNeighborhoodLayout` (`viewer/render.mjs`) appends
   `element(document, 'p', annotation.cause ? … : '')`, so every row whose
   endpoint has a title gets an empty `p`. Follow-up 62 kept this from the
