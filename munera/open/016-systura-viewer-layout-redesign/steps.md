@@ -1652,3 +1652,35 @@ Record results and limits in `implementation.md`, with evidence or commit refere
   and use it in the four places. The `render.html` check splits the drawer
   text on ` · `; update it to the new form. Run the renderer check and the
   findings-freshness check.
+
+## Code-shaper review 25 follow-up — 2026-11-18
+
+- [ ] Derive the requirement refinement relation once
+  (`viewer/presentation.mjs`). `topLevelScopes` builds `children` (target →
+  sources) and `refinementLevels` builds `parents` (source → targets). Both
+  read the same rule: `refines` links whose two endpoints are requirements.
+  Each function also has its own iterative reachability walk (descendants in
+  `topLevelScopes`, ancestors in `refinementLevels`). A change to the rule
+  (for example, to ignore retired nodes) must find both copies by search. Add
+  one function for the relation (for example, `requirementRefinements(graph)`
+  that returns parents and children) and one walk (for example,
+  `reachable(start, next)`), and use them in both places. Keep `refining` in
+  `topLevelScopes` as it is (any `refines` source is not a root). Run the Node
+  tests.
+
+- [ ] Use one grouping idiom in `viewer/presentation.mjs`. The task groups
+  values into a Map in four places: `eligible` in `bundleRows`, `groups` in
+  `topLevelCards`, and `entities` and `rows` in `modelMapLayout`. Three use
+  `get(key) ?? []` then `push` then `set`; `bundleRows` copies the array
+  (`[...eligible.get(kind) ?? [], row]`). Add one function (for example,
+  `groupBy(items, key)` that returns a Map in first-seen order) and use it in
+  the four places. Keep the current order of groups and members. Run the Node
+  tests.
+
+- [ ] Indent `viewer/index.html` to show its structure. The task moved
+  elements without a new indent: the children of `.graph-slot` are at the
+  level of `.graph-slot`, `#evidence` is four levels less than its parent
+  `#definition-slot`, and the three tab panels are less than their parent
+  `.findings-body`. A reader must count tags to know which pane holds an
+  element. Indent each element one level more than its parent; change no
+  element or attribute. Run the renderer check and the layout check.
