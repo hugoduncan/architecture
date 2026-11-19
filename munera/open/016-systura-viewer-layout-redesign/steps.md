@@ -1497,3 +1497,20 @@ Record results and limits in `implementation.md`, with evidence or commit refere
   this check fails, but the user sees the same focus. Identify the row by its
   displayed source, kind, and target (or the accessible name of the control).
   Keep the focus assertion. Run the evidence app check.
+
+## Test review 26 follow-up — 2026-11-18
+
+- [ ] Check the last visibility facts that this task added from the rendered
+  result, not from the `hidden` property. Test reviews 24 and 25 did not
+  list these reads. In `tests/systura_viewer_failure_scenarios.mjs`,
+  `checkRetainedOverviews` (added by this task) asserts the mode change with
+  `!panel.hidden` (`#top-level`, `#model-map`) and `!observation.hidden`
+  (`#overview-observation`). In
+  `tests/test_systura_viewer_findings_freshness.py`, this task added
+  `!document.querySelector('#freshness-panel').hidden` for the findings tab.
+  If a mode panel or a tab panel is hidden with CSS, these checks fail, but
+  the user sees the same result. Use the shared `shown` rule
+  (`viewer/tests/rendered-visibility.mjs`, through
+  `with_rendered_visibility` in the Python page, or the same source in the
+  scenarios script). Do not change the other assertions. Run the browser
+  failures check and the findings-freshness check.
