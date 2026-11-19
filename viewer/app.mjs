@@ -85,7 +85,7 @@ const currentDetail = () => detailInput([region('detail-node').good]).value;
 // One classification of the detail links for each detail and freshness read: the
 // links pane and the neighborhood order their rows from it.
 const linksInput = memo((input, freshness) => input ? linkAttention(input, freshness) : null);
-const currentLinkAttention = () => linksInput([currentDetail(), region('freshness')]).value;
+const currentLinks = () => linksInput([currentDetail(), region('freshness')]).value;
 
 // The list input and the values it depends on. Every list, membership, and
 // overview render reads the same input; it is recomputed only when a value changes.
@@ -159,7 +159,7 @@ function showModelMap() {
 }
 
 function showNeighborhood() {
-  const links = currentLinkAttention();
+  const links = currentLinks();
   const {selected, expanded} = graphState;
   update(byId('neighborhood'), [links, region('graph'),
     filters.type, selected, expanded], () => {
@@ -176,15 +176,14 @@ function showNeighborhood() {
 // One boundary for the links-pane annotations. It runs after the detail render
 // and moves existing rows, so it does not restore disclosures by index.
 function showLinks() {
-  const links = byId('relationships');
-  const node = region('detail-node').good;
+  const container = byId('relationships');
   const listed = currentList().value;
   const graphRegion = region('graph');
-  const attention = currentLinkAttention();
-  if (!changed(links, [node, graphRegion, attention, listed])) return;
-  renderMembership(links, graphRegion.good?.result, listed);
-  renderRelationshipTitles(links, graphRegion);
-  renderRelationshipAttention(links, attention);
+  const links = currentLinks();
+  if (!changed(container, [graphRegion, links, listed])) return;
+  renderMembership(container, graphRegion.good?.result, listed);
+  renderRelationshipTitles(container, graphRegion);
+  renderRelationshipAttention(container, links);
 }
 
 function inspect(edge, location) {

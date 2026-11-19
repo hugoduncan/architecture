@@ -2050,3 +2050,14 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
 ## 2026-11-18 — code-shaper review 20
 
 - Added 1 step to be addressed. The design-status step is still open.
+
+## 2026-11-18 — review follow-up 47: code-shaper review 20
+
+- Addressed 1 review step. `currentLinkAttention` is `currentLinks`; `showLinks`
+  names the container `container` and the value `links`, and keys on
+  `[graphRegion, links, listed]` (no `node`). Removed the stale comment above
+  `layoutInput` in `render.html`.
+- 124 Node tests pass. Renderer and observation browser checks pass. Doc
+  counts unchanged.
+- Design-status step still blocked: it requires a `design.md` edit; this pass
+  has `design.md` as read-only context.

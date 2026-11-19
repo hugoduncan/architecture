@@ -10,7 +10,6 @@ const assert = (value, message) => { if (!value) throw Error(message); };
 const listInput = (graph, search = '', freshness = null) =>
   listItems(outgoingAttention(graph, freshness), search, initialFilters());
 const cardsFor = listed => topLevelCards(topLevelScopes(listed.outgoing), listed);
-// The app classifies the detail links once for each freshness read.
 const layoutInput = (input, graphRegion = null) =>
   neighborhoodLayout(linkAttention(input, null), graphRegion, initialFilters().type, graphViewState());
 try {

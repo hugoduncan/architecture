@@ -1318,7 +1318,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
 
 ## Code-shaper review 20 follow-up — 2026-11-18
 
-- [ ] Use one name for the `linkAttention` value in `viewer/app.mjs`, and key
+- [x] Use one name for the `linkAttention` value in `viewer/app.mjs`, and key
   `showLinks` on it. Follow-up 46 renamed this value to `links` in
   `neighborhoodLayout`, `orderByAttention`, `renderRelationshipAttention`, and
   `showNeighborhood`. `showLinks` still calls it `attention` and uses `links`
