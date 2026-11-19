@@ -17,8 +17,8 @@ must distinguish proposals from selected choices and use the same substantive fi
   implementation. The extension does not establish existence, conformance, or evidence.
   Separate future work may describe assertion status or realisation.
 
-Common content and label choices are selected below; relationship vocabulary
-and storage remain open.
+Common content, labels, and initial relationship meanings are selected below;
+storage remains open.
 
 ## 2. Keep types distinct from their instances
 
@@ -90,7 +90,8 @@ and storage remain open.
   optional multiple source locators. No kind-dependent required fields.
 - **Rationale:** The user accepted the recommendation supported by all three examples.
 - **Consequences:** Data, operations, and contracts can share one definition.
-  Serialization, revision metadata, and unknown-content rules remain open.
+  Serialization and revision metadata remain open. Choice 9 below governs
+  unresolved content.
 
 ## 7. Use optional overlapping kind labels for navigation
 
@@ -102,5 +103,23 @@ and storage remain open.
   permissions and do not establish semantic validity.
 - **Rationale:** The user accepted this recommendation; aspects overlap without
   requiring classification for every entity.
-- **Consequences:** Label governance and semantic endpoint validation remain open.
+- **Consequences:** Choices 8–11 below govern labels, endpoint meaning, and validation.
   Omitting labels does not invalidate otherwise sufficient entity content.
+
+
+## Further selected choices
+
+[Labels, definitions, and validation](project-decisions/labels-definitions-and-validation.md)
+records choices 8–11: project-defined labels with shared meanings; useful partial
+definitions; semantic endpoint roles independent of labels; and structural checking
+separate from semantic review. This split keeps each document small.
+
+
+[Initial relationship vocabulary](project-decisions/relationship-vocabulary.md)
+records choices 12–14: six relation meanings, explicit directional assertions,
+prose conditions, composition constraints, and excluded initial relation types.
+
+
+[Link structure and identity](project-decisions/link-structure-and-identity.md)
+records choices 15–17: source-owned assertions, endpoint/relation identity,
+uniqueness, prose descriptions, and explicit decomposition keys for Part of.

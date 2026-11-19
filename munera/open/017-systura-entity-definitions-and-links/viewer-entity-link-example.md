@@ -2,7 +2,8 @@
 
 This example applies [design.md](design.md) to viewer source inspected on
 2026-11-18. It is a selective candidate model, not a complete inventory or an
-approved vocabulary. Names are example references, not allocated IDs.
+approved schema. Names are example references, not allocated IDs. Relationships
+follow [choices 12–14](project-decisions/relationship-vocabulary.md).
 
 ## Selected entities
 
@@ -32,12 +33,19 @@ because interaction must be separated from data.
 
 ## Candidate links
 
+All Part of links explicitly use `logical-structure`: composition by responsibility
+within the named application/library. Each row is an outgoing assertion owned by
+its source record, not a separate authoritative edge record. This notation is
+illustrative; selected identity and scope rules are in
+[choices 15–17](project-decisions/link-structure-and-identity.md).
+
+
 ```text
-Browser application — Part of → Systura viewer
-Local HTTP service — Part of → Systura viewer
-CLI read adapter — Part of → Systura viewer
-Read orchestration — Part of → Browser application
-Network transport — Part of → Browser application
+Browser application — Part of {decomposition: logical-structure} → Systura viewer
+Local HTTP service — Part of {decomposition: logical-structure} → Systura viewer
+CLI read adapter — Part of {decomposition: logical-structure} → Systura viewer
+Read orchestration — Part of {decomposition: logical-structure} → Browser application
+Network transport — Part of {decomposition: logical-structure} → Browser application
 Local HTTP service — Provides → Viewer read API
 Browser application — Uses → Viewer read API
 Systura CLI — Provides → CLI read interface
@@ -50,7 +58,8 @@ Network transport — Uses → Viewer read API
 `Part of` describes this logical decomposition, not filesystem containment or
 shared lifecycle. `Uses` identifies the contract needed by the source. `Provides`
 identifies the contract supplied by the source, not proof of complete conformance.
-No inverse or transitive assertions are added. Relation names remain candidates.
+No inverse or transitive assertions are added. Relation meanings are selected;
+entity selection and link serialization remain illustrative.
 
 ## Shared contract without requiring realisation
 

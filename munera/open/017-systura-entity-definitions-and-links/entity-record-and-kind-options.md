@@ -29,8 +29,8 @@ select storage, serialization, or revision metadata.
 Data shape, operations, and contract may be described together inside the definition.
 Separate headings are permitted for readability; they do not create separate entities.
 No field requires an existing relationship. Details that are not useful remain absent.
-Required-content handling for unresolved values still needs a rule; identity must not
-be guessed. Revision, lifecycle, and authoritative links await their own design choices.
+Partial definitions must distinguish the entity and explain its modeling purpose;
+substantive gaps are explicit questions. `Unknown` alone is insufficient. Revision, lifecycle, and authoritative links await their own design choices.
 
 ## Kind alternatives
 
@@ -43,9 +43,9 @@ be guessed. Revision, lifecycle, and authoritative links await their own design 
 
 **Selected:** Optional multiple descriptive labels, with no schema or
 relationship permissions selected by a label. Their purpose is navigation. The
-labels remain language-independent. Whether labels use a small controlled list
-or project-defined definitions is still open; do not introduce unconstrained
-synonyms without considering retrieval costs.
+labels remain language-independent. The user selected project-defined labels
+with short shared-glossary meanings and reuse of existing fitting labels. Glossary
+storage and maintenance remain open.
 
 If validation later needs semantic categories, define that need explicitly rather
 than silently turning descriptive labels into a type system.
@@ -76,8 +76,11 @@ The user accepted one common content model with required ID, name, and substanti
 definition; optional source locators; no kind-dependent required fields; and
 optional overlapping kind labels used for navigation, not semantic authority.
 
-Next resolve label governance, unresolved-content rules, and relationship endpoint
-validation. Semantic validity cannot be inferred from an optional label: a `Calls`
-endpoint still needs a callable meaning. The validation mechanism remains open.
-Storage, serialization, revision metadata, and lifecycle are not selected by these
-content choices. Protocol implementation remains gated on the remaining design.
+The user also selected [choices 8–11](project-decisions/labels-definitions-and-validation.md):
+shared label meanings, useful partial definitions, semantic endpoint roles independent
+of labels, and structural checking separate from semantic review. These resolve the
+policy questions, not their implementation. [Choices 12–14](project-decisions/relationship-vocabulary.md)
+select the initial relationship vocabulary. [Choices 15–17](project-decisions/link-structure-and-identity.md) select logical link
+structure and identity. Next resolve entity IDs, file syntax, and storage.
+Glossary storage, link serialization, validation mechanisms, revision, and lifecycle
+remain open. Protocol implementation remains gated on the remaining design.

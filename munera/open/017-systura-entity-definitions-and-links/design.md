@@ -11,18 +11,11 @@ implementation.
 
 ## Problem and context
 
-Systura currently defines requirements, decisions, and qualities. Its `entity`
-path component groups propositions but supplies no entity definition. Existing
-relationships describe proposition links, not a general entity graph.
-
-Sources:
-
-- [Protocol](../../../systura.md) and [relationships](../../../systura-protocol/relationships.md).
-- [Architecture assertion metamodel](../../../ramora/system-design/meta-model.md):
-  prior vocabulary, not authority for this extension or its assertion statuses.
-- User discussion on 2026-11-18: entities and link descriptions, no decision
-  connections, realisation-independent definitions, language independence, bounded
-  scope, and abstractions that can combine data and operations.
+The [protocol](../../../systura.md) defines propositions, not explicit entities.
+Its entity-directory grouping supplies no entity definition. Existing
+[relationships](../../../systura-protocol/relationships.md) connect propositions.
+The [prior metamodel](../../../ramora/system-design/meta-model.md) is input, not
+authority. User discussion on 2026-11-18 established the constraints below.
 
 Enclosing concerns: retrieval (R0/R1), independent completeness (R5), low mechanical
 maintenance (R7), compact references (R8), and language-independent bounded scope
@@ -77,48 +70,63 @@ Documentation does not establish current tool support.
 
 ## Decision status and next choices
 
-### Settled principles
+### Selected content and validation
 
-The scope rules above settle cohesion, overlapping aspects, selective identity,
-language independence, and extraction depth. A source declaration need not define
-an entity boundary. A contract or operation gets independent identity when it
-needs independent references and relationships; this is not a mandatory partition.
+Use one common record: known ID/name and a substantive definition of cohesive
+meaning, responsibility/contract, boundary, and independent identity. Locators
+are optional and may be multiple. No kind-dependent required fields apply.
 
-### Selected record and labels
+Project-defined kind labels are optional, overlapping, language-independent
+navigation aids. Define each in a shared glossary; reuse fitting labels. Labels
+select neither schemas nor relationship permissions. Glossary storage remains open.
 
-Use one common record: required known ID and name, and a substantive definition
-covering cohesive meaning, responsibility/contract, boundary, and independent
-identity. Source locators are optional and may be multiple. No kind-dependent
-required fields apply. Data and operations may share descriptive sections.
+Permit partial definitions that distinguish the entity and explain its modeling
+purpose. State substantive gaps as open questions; `Unknown` alone is insufficient.
+Optional labels/locators can be absent without an unknown marker.
 
-Kind labels are optional, overlapping, language-independent navigation aids.
-They do not select schemas, relationship permissions, or semantic validity.
-The [comparison](entity-record-and-kind-options.md) retains alternatives and limits.
+Relationship types define meanings, endpoint roles, and constraints independently
+of labels. Structural checks do not prove semantic validity; review appropriateness,
+scope, and conditions separately under
+[choices 8–11](project-decisions/labels-definitions-and-validation.md).
 
-### Supported proposals, not selected choices
+### Selected relationships
 
-The [CLI](cli-entity-link-example.md), [viewer](viewer-entity-link-example.md), and
-[Scry](scry-entity-link-example.md) examples support a small relationship vocabulary
-and prose for incidental detail unless queries or validation need qualifiers.
-They show no current need for independent link IDs or qualified parallel links;
-this does not prohibit them. Relations and link representation remain open.
+Use Part of, Uses, Provides, Calls, Accepts, and Returns under
+[choices 12–14](project-decisions/relationship-vocabulary.md). Author one direction;
+derive incoming navigation. Infer no extra assertions. Prefer precise relations
+over redundant Uses links. Conditions initially belong in link descriptions.
+Part of rejects self-links/cycles within one decomposition, but permits multiple
+parents. Recursive Calls can be valid. Other constraints follow semantic meaning.
 
-**Next:** Resolve label governance, unresolved-content rules, and relationship
-vocabulary/endpoint validation, then identity, storage, and lifecycle mechanics.
+Exclude Declares, Instance of, Implements/Realises, Owns, and Related to initially.
+Locators describe source organization. The [CLI](cli-entity-link-example.md),
+[viewer](viewer-entity-link-example.md), and [Scry](scry-entity-link-example.md) examples
+use these meanings with explicit composition scope.
+
+### Selected link structure
+
+[Choices 15–17](project-decisions/link-structure-and-identity.md) put outgoing links
+in source records; incoming navigation/indexes are derived. Identity is
+source/type/target, plus an explicit glossary-defined decomposition key for Part of.
+No independent link IDs or duplicate assertions. Descriptions carry reasons/conditions;
+require them when omission obscures meaning. Composition checks apply per key,
+not kind label, with no implicit default.
+
+**Next:** Entity IDs, file syntax, storage, revision, and lifecycle.
 
 ### Unresolved choices and mechanics
 
-- Unknown/inapplicable substantive content, optional additions, and label governance.
-- Relationship vocabulary, endpoint checks, and any structured qualifier needs.
+- Vocabulary extension and validation mechanisms.
+- Shared glossary storage and maintenance; optional content additions.
 - Logical IDs, storage locations, and existing entity-directory names.
-- Link authority, identity, duplicate rules, and concrete need for parallel links.
+- Link serialization and decomposition-key maintenance.
 - Revision and lifecycle rules for entities, relationship types, and links; no
   automatic inheritance of proposition pin semantics.
 - Derived discovery and maintenance without manual backlinks or target changes.
 - Current catalog/tool compatibility and explicit unsupported forms.
 
 Resolve or defer these explicitly before protocol implementation. The examples
-are semantic checks, not an approved vocabulary or complete coverage claim.
+are semantic checks, not complete coverage or implemented protocol claims.
 
 ## Acceptance criteria
 

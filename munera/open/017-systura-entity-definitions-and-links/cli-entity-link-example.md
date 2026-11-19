@@ -2,7 +2,8 @@
 
 This example applies [design.md](design.md) to the Python CLI source inspected on
 2026-11-18. It is a selective candidate model, not a complete extraction or an
-approved schema. Names are example references, not allocated IDs.
+approved schema. Names are example references, not allocated IDs. Relationship
+meanings follow [choices 12–14](project-decisions/relationship-vocabulary.md).
 
 ## Selected entities
 
@@ -36,23 +37,29 @@ the component is a responsibility boundary, not simply a file grouping.
 
 ## Candidate links
 
+All Part of links explicitly use `logical-structure`: composition by responsibility
+within the named application/library. Each row is an outgoing assertion owned by
+its source record, not a separate authoritative edge record. This notation is
+illustrative; selected identity and scope rules are in
+[choices 15–17](project-decisions/link-structure-and-identity.md).
+
+
 | Source → relation → target | Meaning and limit |
 | --- | --- |
-| Catalog processing → Part of → Systura CLI | Logical composition, not directory containment |
-| Graph discovery → Part of → Systura CLI | Distinct responsibility within the application |
-| Publication and recovery → Part of → Systura CLI | Write/recovery responsibility, not shared lifecycle inference |
-| Catalog module → Declares → Catalog | Locates this abstraction's enclosing source declaration |
-| Catalog module → Declares → Record | Locates this abstraction's enclosing source declaration |
+| Catalog processing → Part of {decomposition: logical-structure} → Systura CLI | Logical composition, not directory containment |
+| Graph discovery → Part of {decomposition: logical-structure} → Systura CLI | Distinct responsibility within the application |
+| Publication and recovery → Part of {decomposition: logical-structure} → Systura CLI | Write/recovery responsibility, not shared lifecycle inference |
 | Graph module → Uses → Catalog module | Code dependency, not a complete call graph |
 | Parse catalog → Returns → Catalog | Successful return conforms to the Catalog abstraction; no runtime value node |
 | Project graph → Accepts → Catalog | Input contract, not a parameter entity |
 | Review dispatch → Calls → Project graph | A supported command branch calls the function; not every execution does |
 
-`Declares` applies to these source declarations; it is not a universal requirement
-that abstractions have an enclosing declaration. `Accepts` and `Returns` concern
-values described by an abstraction, not a claim that a value is the definition.
-Relation names and endpoint rules remain proposals. No inverse or transitive links
-are inferred. Code use does not acquire proposition `Depends on` semantics.
+Source organization stays in locators, not Declares assertions. Accepts and Returns
+concern values described by an abstraction, not a claim that a value is the definition.
+Relation meanings are selected; entity selection and link serialization remain examples.
+No inverse or transitive assertions are inferred. Code use does not acquire
+proposition Depends on semantics. Do not add Uses merely to repeat a specific call
+or input/output claim. Conditions remain in descriptions.
 
 ## Details deliberately kept inside descriptions
 

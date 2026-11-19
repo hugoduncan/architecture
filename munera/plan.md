@@ -18,7 +18,9 @@
    descriptions, and entity-to-entity links. Entities need not be realised;
    intended/observed status is orthogonal. Decision connections are excluded.
    Selected: one common record and optional overlapping kind labels.
-   Next: label governance, unresolved-content rules, and relationship validation,
-   then storage and lifecycle mechanics before protocol edits. CLI/viewer support is outside this task.
+   Adopted: shared label meanings, explicit definition gaps, and separate structural
+   and semantic validation, six relationships, source-owned links, composite link
+   identity, and explicit decomposition keys. Next: entity IDs, file syntax, storage,
+   and lifecycle before protocol edits. CLI/viewer support is outside this task.
 
 Closed tasks are in [closed/](closed/).

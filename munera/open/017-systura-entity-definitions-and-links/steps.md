@@ -13,8 +13,13 @@
 - [x] Separate settled principles, supported proposals, and unresolved mechanics.
 - [x] Compare common-record and kind options against all three examples.
 - [x] Select one common record and optional overlapping kind labels with the user.
-- [ ] Resolve label governance and unknown/inapplicable substantive content.
-- [ ] Resolve relation vocabulary, endpoint validation, and structured qualifier needs.
+- [x] Adopt shared label meanings and useful partial definitions with explicit gaps.
+- [x] Adopt semantic endpoint roles independent of labels and separate structural
+  checking from semantic review.
+- [x] Adopt the six initial relations and shared rules; exclude deferred kinds.
+- [x] Adopt source-owned links, composite identity, uniqueness, prose descriptions,
+  and explicit decomposition keys.
+- [ ] Resolve file syntax and validation mechanisms.
 - [ ] Resolve identity, storage, revision, lifecycle, discovery, and compatibility.
 - [ ] Resolve the open design questions with the user.
 - [ ] Record selected project/task choices and confirm the design and plan.

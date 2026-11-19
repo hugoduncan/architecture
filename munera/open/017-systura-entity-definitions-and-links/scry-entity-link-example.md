@@ -4,7 +4,8 @@ This example applies [design.md](design.md) to five Clojure files inspected on
 2026-11-18 under `~/projects/hugoduncan/scry/scry-master/src/`, at HEAD `a1ab0e6`.
 No source changes were reported there. The optional `src-kaocha/` adapter was not
 inspected. The external checkout is a source locator, not a repository dependency.
-Names and relations are candidates, not allocated identities or approved vocabulary.
+Entity names are candidates, not allocated identities. Relations follow
+[choices 12–14](project-decisions/relationship-vocabulary.md); serialization is open.
 
 ## Selected entities
 
@@ -47,9 +48,16 @@ because five namespace declarations exist. Dotted names do not establish composi
 
 ## Candidate links
 
+All Part of links explicitly use `logical-structure`: composition by responsibility
+within the named application/library. Each row is an outgoing assertion owned by
+its source record, not a separate authoritative edge record. This notation is
+illustrative; selected identity and scope rules are in
+[choices 15–17](project-decisions/link-structure-and-identity.md).
+
+
 ```text
-Test execution — Part of → Scry
-CLI orchestration — Part of → Scry
+Test execution — Part of {decomposition: logical-structure} → Scry
+CLI orchestration — Part of {decomposition: logical-structure} → Scry
 Scry — Provides → Public run API
 Test execution — Uses → Capture context
 CLI orchestration — Uses → Result sink
@@ -61,7 +69,7 @@ Run tests — Calls → Execute tests
 contract required by the source, not runtime ownership. `Provides` identifies a
 supplied contract without proving conformance. `Calls` describes function-level
 invocation, not call-site identities or an execution trace. No inverse/transitive
-assertions are inferred. Candidate relations are not proposition `Depends on`.
+assertions are inferred. These relations are not proposition `Depends on`.
 
 The CLI supplies callback behavior that operates on the Result sink. The callback
 contract does not require a closure entity or a reverse module dependency from the
