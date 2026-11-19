@@ -50,9 +50,9 @@ completes. Do not treat unchecked items as unresolved design choices.
 
 - [x] Compare old/new case-A outputs on identical fixture states, normalizing only marker/key names; assert identity, content, provenance, occurrence partitions, edges/pins, and clean/pre-existing pending states.
 - [x] Verify case-A reads preserve source/index bytes and staging entries, with existing lock artifacts outside catalog data.
-- [ ] Exercise all four case-B HEAD/index/working states for a reviewed non-material Entity-to-Model edit at the same revision, checking pending metadata and reviewable-edge status precedence.
-- [ ] Verify both committed exact states remain retrievable at one revision with original blobs/provenance through history/resolve, content options, and CLI exact-commit selection.
-- [ ] Verify case-B title/index edits remain pending, inconsistent edits fail, and existing new/deleted-ID and pin-change regressions pass.
+- [x] Exercise all four case-B HEAD/index/working states for a reviewed non-material Entity-to-Model edit at the same revision, checking pending metadata and reviewable-edge status precedence.
+- [x] Verify both committed exact states remain retrievable at one revision with original blobs/provenance through history/resolve, content options, and CLI exact-commit selection.
+- [x] Verify case-B title/index edits remain pending, inconsistent edits fail, and existing new/deleted-ID and pin-change regressions pass.
 - [ ] Verify case-C coherent relationship build/reindex preview/apply preserves index bytes/paths; stale-index repair retains grouping identity and cross-model maintenance requests fail.
 - [ ] Compare real-repository ID/model/path/index-layout fields against the manifest baseline, allowing only reviewed content/title changes and preserving retained indexes and archived definitions.
 - [ ] Run pure viewer tests and one or two real-browser exploration smoke checks covering model filtering, grouping, and retained detail through the public service.

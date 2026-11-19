@@ -283,3 +283,23 @@ pin, or viewer behavior was changed. D35 adds no relationship assertions.
   this replay proves unchanged projection, not source-edit behavior. Case C,
   browser smoke, full regression, and final audit remain open. Frozen baseline
   artifacts were not modified. No new project or task decision was needed.
+
+## 2026-11-19 — Slice 5b: source-edit preservation
+
+- Added real-Git case-B tests in `tests/test_systura_model_migration.py`. Matching
+  Entity-to-Model edits retain revision 1 across all four HEAD/index/working states.
+  Pending endpoint status takes precedence over a matching pin. After commit,
+  both exact source states remain available through history and resolve, with and
+  without content and with exact commit selection. Reads preserve files and staging.
+- Matching title/index changes remain pending; inconsistent working edits fail as
+  invalid catalogs. Existing history and status regressions cover new/deleted IDs
+  and pin changes. Fresh status is not approval. No production component, dependency,
+  schema, or design-policy change; no new Systura decision is needed.
+- Verification: `python3 -m unittest discover -s tests -p` with
+  `test_systura_model_migration.py` (2), `test_systura_history.py` (25), and
+  `test_systura_status.py` (17) passed. `git diff --check` passed. No mocks or
+  Clojure changes; Clojure standards are not applicable to this Python-only slice.
+- Next: case C must check coherent maintenance, stale-index repair, cross-model
+  rejection, and the real-repository manifest exception for VIEW-D7/VIEW-D30.
+  Browser smoke, full regression, and final audit remain open. Frozen baseline
+  artifacts are unchanged. No separate actor-step worktree or PR data was supplied.

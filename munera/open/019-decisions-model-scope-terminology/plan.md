@@ -53,7 +53,7 @@ Captured in [baseline](baseline/README.md) and the
 standalone copy, plus the independent index, glossary, navigation, attachment, and
 relationship guidance. Grouping terminology in 19 active definitions is now updated. VIEW-D30 now replaces VIEW-D7’s explicit result-version choice; VIEW-D7 is retired
 at revision 2. Case A now passes through the repeatable public-CLI replay. Next: preservation
-cases B–C. The result reference is written and linked. Maintained
+case C. Case B now passes with real Git staging, pending-edge, title/index, and exact-state retrieval checks. The result reference is written and linked. Maintained
 usage examples and extraction-workflow terminology are updated; contract links
 and producer schema pointers now use the maintained reference.
 
