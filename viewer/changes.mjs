@@ -1,6 +1,6 @@
 // Pure change-table planning. Requests contain transport parameters, not URLs.
 // Identity excludes selected state: retained results keep their own provenance.
-import {edgeIdentity} from './basis.mjs';
+import {edgeKey} from './basis.mjs';
 const historyRegions = ['history', 'historical-text'];
 const evidenceRegions = ['evidence-status', 'evidence-source', 'evidence-target', 'evidence-basis'];
 
@@ -20,7 +20,7 @@ function detailReads(selected, state) {
 
 function evidenceReads(edge) {
   if (edge === null) return [];
-  const identity = JSON.stringify(edgeIdentity(edge));
+  const identity = edgeKey(edge);
   return [read('evidence-status', identity, 'status', 'working', {id: edge.source, state: 'working'}),
     read('evidence-source', identity, 'node', 'head', {id: edge.source, state: 'head'}),
     read('evidence-target', identity, 'node', 'head', {id: edge.target, state: 'head'}),

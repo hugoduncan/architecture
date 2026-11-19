@@ -2232,3 +2232,15 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
 ## 2026-11-18 — code-shaper review 22
 
 - Added 2 steps to be addressed. The design-status step is still open.
+
+## 2026-11-18 — review follow-up 57: code-shaper review 22
+
+- Addressed 2 review steps. `edgeKey(edge)` in `viewer/basis.mjs` (beside
+  `edgeIdentity`) is the one evidence edge key encoding; `inspectControl`
+  (`render.mjs`), the Close handler (`app.mjs`), and `evidenceReads`
+  (`changes.mjs`) use it. `inspectControl` local renamed `key` → `value`.
+  `restoreDisclosures` outer values renamed `indexedOpen` and `keyedOpen`.
+- Node tests (123), renderer, evidence app, and evidence ordering checks pass.
+  Doc counts unchanged.
+- Design-status step still blocked: it requires a `design.md` edit; this pass
+  has `design.md` as read-only context.

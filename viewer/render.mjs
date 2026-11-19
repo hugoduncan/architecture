@@ -1,4 +1,4 @@
-import {edgeIdentity} from './basis.mjs';
+import {edgeIdentity, edgeKey} from './basis.mjs';
 import {representation, priority, regionIntents, nestedIntents, listMembership, detailFreshness, endpointAnnotation, orderByAttention, freshnessFacts, graphFacts, attentionCounts} from './presentation.mjs';
 
 // Keep local interaction state across replacement, without relying on graph labels.
@@ -23,16 +23,18 @@ function restoreDisclosures(container) {
     return {indexed, keyed};
   };
   const before = partition();
-  const indexed = before.indexed.map(item => item.open);
-  const keyed = new Map(before.keyed.map(item => [item.dataset.disclosure, item.open]));
+  const indexedOpen = before.indexed.map(item => item.open);
+  const keyedOpen = new Map(before.keyed.map(item => [item.dataset.disclosure, item.open]));
   return () => {
     const after = partition();
     after.indexed.forEach((item, index) => {
-      if (indexed[index] !== undefined) item.open = indexed[index];
+      if (indexedOpen[index] !== undefined) item.open = indexedOpen[index];
     });
     // A disclosure whose identity was not present keeps its rendered (closed) state.
     for (const item of after.keyed) {
-      if (keyed.has(item.dataset.disclosure)) item.open = keyed.get(item.dataset.disclosure);
+      if (keyedOpen.has(item.dataset.disclosure)) {
+        item.open = keyedOpen.get(item.dataset.disclosure);
+      }
     }
   };
 }
@@ -115,10 +117,10 @@ function graphLink(document, text, identity, id, label, select) {
 // Store only identity and location so Close can find a replacement control.
 function inspectControl(row, edge, location, inspect) {
   if (!inspect || !['depends-on', 'addresses'].includes(edge.kind)) return;
-  const key = {source: edge.source, kind: edge.kind, target: edge.target};
-  const control = button(row.ownerDocument, 'Inspect evidence', key,
-    value => inspect(value, location));
-  control.dataset.edgeKey = JSON.stringify(edgeIdentity(edge));
+  const value = {source: edge.source, kind: edge.kind, target: edge.target};
+  const control = button(row.ownerDocument, 'Inspect evidence', value,
+    item => inspect(item, location));
+  control.dataset.edgeKey = edgeKey(edge);
   control.dataset.inspectLocation = location;
   row.append(control);
 }

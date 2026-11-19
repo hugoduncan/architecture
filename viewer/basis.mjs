@@ -10,6 +10,12 @@ export function edgeIdentity(edge) {
   return [edge.source, edge.kind, edge.target];
 }
 
+// The one text encoding of an edge identity: the evidence control key and the
+// evidence read identity.
+export function edgeKey(edge) {
+  return JSON.stringify(edgeIdentity(edge));
+}
+
 export function statusEntries(edge, result) {
   return result ? [...result.dependencies, ...result.addresses]
     .filter(item => sameEdge(item, edge)) : [];
