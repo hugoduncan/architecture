@@ -66,3 +66,10 @@ pin, or viewer behavior was changed. D35 adds no relationship assertions.
   retained-read, and preservation sections. The versioned result change preserves
   storage authority and the public CLI/viewer boundary. No new design steps;
   frozen scope unchanged. Task plan and steps not reviewed.
+
+## 2026-11-19 — Ambiguity review after design follow-ups
+
+- No new ambiguity review feedback. The completed design sections resolve the
+  earlier compatibility, source-declaration, documentation, and preservation
+  questions. Existing project and task decisions remain sufficient; no new
+  design steps. Frozen scope unchanged; task plan and steps not reviewed.
