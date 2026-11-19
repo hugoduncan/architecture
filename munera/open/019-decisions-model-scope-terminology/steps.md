@@ -48,8 +48,8 @@ completes. Do not treat unchecked items as unresolved design choices.
 
 ## 5. Preservation and integration evidence
 
-- [ ] Compare old/new case-A outputs on identical fixture states, normalizing only marker/key names; assert identity, content, provenance, occurrence partitions, edges/pins, and clean/pre-existing pending states.
-- [ ] Verify case-A reads preserve source/index bytes and staging entries, with existing lock artifacts outside catalog data.
+- [x] Compare old/new case-A outputs on identical fixture states, normalizing only marker/key names; assert identity, content, provenance, occurrence partitions, edges/pins, and clean/pre-existing pending states.
+- [x] Verify case-A reads preserve source/index bytes and staging entries, with existing lock artifacts outside catalog data.
 - [ ] Exercise all four case-B HEAD/index/working states for a reviewed non-material Entity-to-Model edit at the same revision, checking pending metadata and reviewable-edge status precedence.
 - [ ] Verify both committed exact states remain retrievable at one revision with original blobs/provenance through history/resolve, content options, and CLI exact-commit selection.
 - [ ] Verify case-B title/index edits remain pending, inconsistent edits fail, and existing new/deleted-ID and pin-change regressions pass.

@@ -262,3 +262,24 @@ pin, or viewer behavior was changed. D35 adds no relationship assertions.
 - Verification correction: the first build only previewed index changes, so its
   following check reported index drift. Applied a fresh saved preview and reran
   check successfully before handoff; the derived index is now coherent.
+
+## 2026-11-19 — Slice 5a: projection-only preservation
+
+- Added `verify-projection.py`, a task-local replay check using the frozen bundle,
+  real Git, and the public CLI. It refuses an occupied fixture path and removes
+  only its own clone. No production component, dependency, or schema changed.
+- All 14 recorded clean/pending reads match complete old results after only the
+  `format` marker and structured grouping-key rename. This covers literal content,
+  retained occurrence partitions, provenance, pins, and existing pending metadata.
+  Exact files (including active/archived indexes) and staging entries match before
+  and after each read. Git-internal lock artifacts are outside this file oracle.
+- Verification: `python3 munera/open/019-decisions-model-scope-terminology/verify-projection.py`
+  passed (one test, 14 command comparisons); `git diff --check` passed. The first
+  run exposed a test-oracle typo (`schema` instead of `format`), corrected before
+  the passing run. No mocks or Clojure changes; the requested Clojure standards
+  do not apply to these Python-only changes. No actor-step worktree or PR metadata
+  was supplied.
+- Next: case B must exercise all four HEAD/index/working combinations separately;
+  this replay proves unchanged projection, not source-edit behavior. Case C,
+  browser smoke, full regression, and final audit remain open. Frozen baseline
+  artifacts were not modified. No new project or task decision was needed.

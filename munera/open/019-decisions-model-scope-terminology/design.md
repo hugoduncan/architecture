@@ -14,8 +14,8 @@ The coordinated result-contract and viewer migration is implemented. Maintained
 documentation is partly updated: root protocol and standalone copy now use model
 scope and document legacy source labels. The independent development index, glossary, navigation, attachment, and relationship
 guidance now use model scope. Grouping terminology in 19 active definitions is updated. VIEW-D7’s explicit result-version choice is replaced by VIEW-D30 under the material
-decision replacement rules. Preservation comparisons,
-and full integration verification remain. The maintained result reference and its required
+decision replacement rules. Projection-only preservation case A now passes against identical frozen Git states.
+Source-edit case B, maintenance case C, and full integration verification remain. The maintained result reference and its required
 entry-point links now describe the current contract. Maintained usage and extraction-workflow
 terminology now match the implemented model fields and result marker.
 
