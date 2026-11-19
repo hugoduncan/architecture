@@ -1336,3 +1336,39 @@ Record results and limits in `implementation.md`, with evidence or commit refere
   `linksOf` was removed; remove it or move it to a statement that it
   describes. Run the Node tests, the renderer check, and the observation
   browser test.
+
+## Implementation review 10 follow-up — 2026-11-18
+
+- [ ] Do not move open disclosures to other links when a graph render changes
+  its rows. `preserveRenderInteraction` (`viewer/render.mjs`) restores the
+  `open` state of `details` by index. The graph renders of this task add one
+  disclosure for each row: "Separate annotations" in
+  `renderNeighborhoodLayout`, one link disclosure for each visible edge in
+  `renderModelMap`, and "Freshness annotations for …" in
+  `renderTopLevelCards`. A type-filter change, a bundle expansion, or a list
+  filter change adds or removes rows before an open row, so the open state
+  moves to the disclosure of a different link or card. The same function
+  already refuses to move focus to a different graph control ("A removed
+  graph control must not transfer focus to a different endpoint"), and
+  `showLinks` moves rows so that it does not restore disclosures by index.
+  Use the same identity rule for disclosures in graph rows (for example, key
+  each disclosure on the graph identity of its row or edge, and leave a
+  disclosure closed when its identity is not present). Keep index restoration
+  for containers without identities. Add a renderer check: open the
+  disclosure of one neighborhood endpoint, hide or add a row before it, and
+  assert that the same endpoint's disclosure is open and no other is. Run the
+  renderer check and the neighborhood check.
+
+- [ ] Run the full viewer suite in the foreground after code-shaper review
+  follow-ups 34–47, and update the verification evidence. These follow-ups
+  changed `viewer/app.mjs`, `viewer/presentation.mjs`, `viewer/render.mjs`,
+  and the graph branch of `scripts/systura_viewer_contract.py` (edge-source
+  check), with focused checks only. The last full viewer run followed
+  code-shaper review 10. `node --test viewer/tests/*.test.mjs` now runs 124
+  tests, but `viewer/README.md`, `ramora/systura-viewer.md`, and
+  `munera/plan.md` state 123, and they name only the code-shaper review 11
+  follow-ups as having focused checks. Use a timeout that is longer than the
+  run (about 23 min) so that the 4 launcher tests also run. Record the result
+  and the duration in `implementation.md`, and state the current Node count
+  and the full-run scope in the three documents. If a test fails, add a step
+  for it.
