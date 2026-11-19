@@ -413,3 +413,7 @@ pin, or viewer behavior was changed. D35 adds no relationship assertions.
 ## 2026-11-19 — Test-shaper request-version recheck
 
 - No new findings after the request-version fix. Passed: 30 focused Python tests and 124 pure viewer tests. Full Python and browser suites were not rerun.
+
+## 2026-11-19 — Documentation review
+
+- Added 2 steps to be addressed.
