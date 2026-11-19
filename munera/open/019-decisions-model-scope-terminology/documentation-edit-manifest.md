@@ -92,4 +92,17 @@ unclassified grouping use before declaring migration complete.
 
 ## Applied edits and materiality
 
-None yet. Baseline capture changes only task artifacts.
+### 2026-11-19 — Root protocol and standalone copy
+
+Updated `systura.md`, `skills/systura/systura.md`, and the five listed
+`systura-protocol` documents. Grouping terms now say model; Subject and actual
+entity meanings remain distinct. Definition fields document the selected optional
+source-label grammar, not a new required field. This applies D35 and project
+decision 3; it does not change grouping values, storage, or lifecycle obligations.
+
+These files are protocol guidance, not numbered proposition definitions. No active
+numbered definition, title, revision, pin, index, archive, or retained source was
+edited. Numbered-definition materiality review remains for the next slice.
+The standalone protocol is byte-identical to the root; both skill symlinks remain
+unchanged. `skills/systura/SKILL.md` already distinguishes the protocols and needs
+no grouping correction.

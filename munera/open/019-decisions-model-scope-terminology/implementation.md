@@ -157,3 +157,20 @@ pin, or viewer behavior was changed. D35 adds no relationship assertions.
 - Next: slice 4 documentation. Do not regenerate frozen baseline results. Full
   regression, browser smoke, and separate preservation comparisons remain slice 5;
   no browser execution or complete acceptance claim is made in this slice.
+
+
+## 2026-11-19 — Slice 4a: root protocol guidance
+
+- Updated path/index/maintenance terminology in root protocol guidance and its
+  standalone copy. Documented the implemented optional Model/Entity source forms
+  and the distinction between model membership and Subject. No code, component,
+  dependency, numbered definition, revision, pin, or stored index changed.
+- Verification: real catalog tests passed (32), real history tests passed (25),
+  using `python3 -m unittest discover -s tests -p 'test_systura_catalog.py'`
+  and the same command for `test_systura_history.py`. `git diff --check` passed.
+  Root/copy equality and unchanged symlink targets checked. No mocks or Clojure
+  changes were needed. No browser or full-regression claim for this documentation slice.
+- Next: finish slice 4 with independent development guidance and active-definition
+  materiality review, then the maintained result reference and its consumers' links.
+  The root optional-field rules now contain the source grammar; do not add a
+  mandatory field or rewrite legacy source bytes. Cases A–C remain unverified.

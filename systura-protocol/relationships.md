@@ -19,7 +19,7 @@ Use logical targets without pins for the other kinds:
 - Related to: [R-example — Example requirement](../requirements/R-example-example-requirement.md)
 ```
 
-Examples assume indexed records in the same hypothetical entity; substitute actual
+Examples assume indexed records in the same hypothetical model; substitute actual
 IDs, titles, revisions, and paths. A pin uses `<ID>@<N>`, split at the final `@`;
 N is positive decimal without leading zeroes. Use a literal em dash before the
 current indexed title. The ordinary relative Markdown path navigates to the current
@@ -55,7 +55,7 @@ Matching pins establish neither approval nor completion of source review.
 Author `Refines: [PARENT-ID — Parent title](relative-path.md)` from child to parent.
 The child must state a more concrete obligation contributing to the parent; explain
 that contribution in its rationale or a refinement map. Reject self-links and cycles
-in the Refines subgraph, including archived records and cross-entity links. Multiple
+in the Refines subgraph, including archived records and cross-model links. Multiple
 parents are permitted; each asserted contribution needs justification.
 
 Refines is unpinned and has no automatic freshness stream. It asserts neither complete

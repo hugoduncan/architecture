@@ -11,7 +11,10 @@ This task is separate from [task 018](../018-independent-entity-model-protocol/d
 It does not implement Systura Entities. Design choices and inventories are complete.
 Preservation baselines and optional source-declaration validation are implemented.
 The coordinated result-contract and viewer migration is implemented. Maintained
-documentation, preservation comparisons, and full integration verification remain.
+documentation is partly updated: root protocol and standalone copy now use model
+scope and document legacy source labels. Independent development guidance, the
+result reference, remaining usage documentation, preservation comparisons, and full
+integration verification remain.
 
 ## Current problem and evidence
 

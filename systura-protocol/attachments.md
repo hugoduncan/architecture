@@ -5,7 +5,7 @@ applicability condition, satisfaction criterion, assessment method, or dependenc
 Definitions must state governing meaning without attachments supplying missing fields.
 
 Store attachments outside canonical definition locations, e.g.
-`systura/<entity>/attachments/`. Use ordinary Markdown links outside Relationships;
+`systura/<model>/attachments/`. Use ordinary Markdown links outside Relationships;
 no special manifest is required. Attachments receive no Systura IDs, versions, or
 assessment endpoints merely by being attached.
 

@@ -9,7 +9,7 @@ Git; archives contain editable retired records, not immutable snapshots.
 
 Retire by moving the definition and index entry to:
 
-- `systura/<entity>/<type>/archived/<ID>-<title-slug>.md`
+- `systura/<model>/<type>/archived/<ID>-<title-slug>.md`
 - `systura/archived/<type>-index.tsv`
 
 Archived indexes use the [same schema](../systura.md) as active indexes. Require one
