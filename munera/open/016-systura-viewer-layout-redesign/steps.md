@@ -1684,3 +1684,44 @@ Record results and limits in `implementation.md`, with evidence or commit refere
   `.findings-body`. A reader must count tags to know which pane holds an
   element. Indent each element one level more than its parent; change no
   element or attribute. Run the renderer check and the layout check.
+
+## Code-shaper review 26 follow-up — 2026-11-18
+
+- [ ] Use one rule for "this source has outgoing links that need attention or
+  are unknown". `attentionSummary` (`viewer/presentation.mjs`) adds
+  `retainSource: items.some(item => item.group !== 'other')` to every summary,
+  and `listItems` filters on it. `renderList` (`viewer/render.mjs`) decides the
+  same fact for the row mark with `attention.attention || attention.unknown`.
+  The two expressions agree only because `tally` counts the same groups. The
+  name `retainSource` also states the use of one caller (the list filter), but
+  `findingsAttention` and `linkAttention` summaries carry it too. Add one
+  predicate beside `tally` (for example, `needsAttention(summary)`, from the
+  `attention` and `unknown` counts), use it in `listItems` and `renderList`,
+  and remove `retainSource`. Update the `retainSource` assertion in
+  `viewer/tests/list-filters.test.mjs` to assert the list behaviour. Run the
+  Node tests and the renderer check.
+
+- [ ] State the graph modes and the proposition types once. The three modes
+  are written in `index.html` (`#graph-mode` options), in
+  `graphViewTransition` (`['neighborhood', 'top-level', 'model-map']`), and in
+  `showGraph` (`viewer/app.mjs`, one `hidden` line for each panel ID). The
+  three types are written in `nodeTypes` (`viewer/presentation.mjs`) and in the
+  `#filter-type` checkboxes in `index.html`; the type change handler reads only
+  the checkboxes, and `initialFilters` reads only `nodeTypes`. A change to one
+  list breaks mode switching or the type filter with no other change.
+  Code-shaper review 11 fixed the same issue for `findingTabs`. Export one
+  `graphModes` list and use it in `graphViewTransition` and in a `showGraph`
+  loop over the panel IDs; export `nodeTypes` and check (or render) the
+  `#filter-type` checkboxes from it. Keep the option labels and the control
+  order. Run the Node tests, the keyboard flows, and the facets and layout
+  browser checks.
+
+- [ ] Key the findings attention render on the container that it renders.
+  `show()` (`viewer/app.mjs`) calls `changed(byId('findings-attention-summary'),
+  [freshness])` and then calls `preserveRenderInteraction` on
+  `#findings-attention-content`. All other render boundaries key the container
+  that they render, through `update` ("One rule for every keyed value").
+  Use `update(byId('findings-attention-content'), [freshness], …)` and set the
+  summary text in the same render function. Keep the summary update on each
+  freshness-region change. Run the renderer check and the findings-freshness
+  check.
