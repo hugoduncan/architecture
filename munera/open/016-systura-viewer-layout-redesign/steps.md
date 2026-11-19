@@ -1375,7 +1375,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
 
 ## Implementation review 11 follow-up — 2026-11-18
 
-- [ ] Apply the disclosure identity rule of follow-up 48 to the two other row
+- [x] Apply the disclosure identity rule of follow-up 48 to the two other row
   lists of this task that restore `open` by index. `showListPane` renders
   `#list` through `update` → `preserveRenderInteraction`; each proposition
   row has a "Metadata for …" disclosure (`renderList`), and a search or

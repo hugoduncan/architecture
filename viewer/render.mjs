@@ -1,8 +1,8 @@
 import {representation, priority, regionIntents, nestedIntents, listMembership, detailFreshness, endpointAnnotation, orderByAttention, freshnessFacts, graphFacts, attentionCounts} from './presentation.mjs';
 
 // Keep local interaction state across replacement, without relying on graph labels.
-// Graph-row disclosures carry an identity, so a row change cannot move an open state
-// to a different link or card; other disclosures restore by index.
+// Row disclosures (graph rows, list rows, findings rows) carry an identity, so a row
+// change cannot move an open state to a different row; other disclosures restore by index.
 export function preserveRenderInteraction(container, render) {
   const keyed = item => item.dataset.disclosure !== undefined;
   const allDisclosures = () => [...container.querySelectorAll('details')];
@@ -69,7 +69,7 @@ function setGraphIdentity(control, identity) {
   control.dataset.graphControl = JSON.stringify(identity);
 }
 
-// The one encoding of a graph-row disclosure identity, which
+// The one encoding of a row disclosure identity, which
 // preserveRenderInteraction matches across replacement.
 function setDisclosureIdentity(disclosure, identity) {
   disclosure.dataset.disclosure = JSON.stringify(identity);
@@ -176,6 +176,7 @@ export function renderList(container, input, select) {
         `Outgoing links: ${attentionCounts(attention)} (freshness observation).`));
     }
     const metadata = element(document, 'details');
+    setDisclosureIdentity(metadata, ['list', item.id]);
     metadata.append(element(document, 'summary', `Metadata for ${item.id}`),
       fields(document, {revision: item.revision, lifecycle: item.lifecycle,
         pending: item.pending, pending_states: item.pending_states}));
@@ -519,6 +520,8 @@ export function renderFindingsAttention(container, input, select) {
       row.append(element(document, 'p',
         `${item.edge.source} → ${item.edge.target} · ${item.edge.kind} · ${item.message}`));
       const facts = element(document, 'details');
+      setDisclosureIdentity(facts,
+        ['findings', retained, group, item.edge.source, item.edge.kind, item.edge.target]);
       facts.append(element(document, 'summary', 'Exact freshness facts'));
       // An ambiguous identity must not display an arbitrarily selected entry.
       facts.append(item.entry ? fields(document, item.entry)

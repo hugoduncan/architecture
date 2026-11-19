@@ -47,6 +47,41 @@ try {
   assert(list.querySelector('.proposition-line').textContent.includes('0 need attention; 1 unknown'),
     'retained stale freshness does not supply a current attention count');
 
+  // An open row disclosure follows its row when rows before it change, and a removed
+  // row does not pass its open state to another row.
+  const rowNode = id => ({...node, id, title: id});
+  const listGraph = ids => ({nodes: ids.map(rowNode), edges: []});
+  const openListRows = () => [...list.querySelectorAll('li')]
+    .filter(row => row.querySelector('details').open).map(row => row.querySelector('button').textContent);
+  renderList(list, listInput(listGraph(['L1', 'L2', 'L3'])), select);
+  list.querySelectorAll('details')[1].open = true;
+  for (const ids of [['L2', 'L3'], ['L1', 'L2', 'L3']]) {
+    preserveRenderInteraction(list, () => renderList(list, listInput(listGraph(ids)), select));
+    assert(JSON.stringify(openListRows()) === '["L2: L2"]',
+      `open list disclosure stays with its row when ${ids.length} rows render`);
+  }
+  preserveRenderInteraction(list, () => renderList(list, listInput(listGraph(['L1', 'L3'])), select));
+  assert(openListRows().length === 0, 'a removed list row does not pass its open disclosure');
+  renderList(list, listInput(attentionGraph, '', freshness), select);
+  const drawerRead = targets => ({...freshness, good: {...freshness.good, result: {
+    dependencies: targets.map(to => ({...attentionGraph.edges[0], target: to, status: 'unassessed',
+      reason: 'No pin'})), addresses: []}}});
+  const openDrawerRows = () => [...target.querySelectorAll('article')]
+    .filter(row => row.querySelector('details').open)
+    .map(row => row.querySelector('p').textContent.split(' · ')[0]);
+  renderFindingsAttention(target, findingsAttention(drawerRead(['D1', 'D2', 'D3'])), select);
+  [...target.querySelectorAll('article')].find(row => row.textContent.includes('R1 → D2'))
+    .querySelector('details').open = true;
+  for (const targets of [['D2', 'D3'], ['D1', 'D2', 'D3']]) {
+    preserveRenderInteraction(target, () =>
+      renderFindingsAttention(target, findingsAttention(drawerRead(targets)), select));
+    assert(JSON.stringify(openDrawerRows()) === '["R1 → D2"]',
+      `open findings disclosure stays with its link when ${targets.length} rows render`);
+  }
+  preserveRenderInteraction(target, () =>
+    renderFindingsAttention(target, findingsAttention(drawerRead(['D1', 'D3'])), select));
+  assert(openDrawerRows().length === 0, 'a removed findings row does not pass its open disclosure');
+
   renderFindingsAttention(target, findingsAttention(freshness), select);
   assert(target.textContent.includes('Needs attention: 1') &&
     target.textContent.includes('Unknown: 0'), 'separate attention groups');

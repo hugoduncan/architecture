@@ -2081,3 +2081,14 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
 ## 2026-11-18 — implementation review 11
 
 - Added 1 step to be addressed. The design-status step is still open.
+
+## 2026-11-18 — review follow-up 49: implementation review 11
+
+- Addressed 1 review step. `renderList` keys each "Metadata for …" disclosure
+  on `['list', id]`; `renderFindingsAttention` keys each "Exact freshness
+  facts" disclosure on `['findings', retained, group, source, kind, target]`.
+  New renderer checks for both row lists (each fails without its fix).
+- 124 Node tests pass. Renderer, facets, and findings-freshness browser tests
+  pass. Doc counts unchanged.
+- Design-status step still blocked: it requires a `design.md` edit; this pass
+  has `design.md` as read-only context.
