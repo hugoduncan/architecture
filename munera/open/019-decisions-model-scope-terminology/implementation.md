@@ -434,3 +434,10 @@ pin, or viewer behavior was changed. D35 adds no relationship assertions.
 ## 2026-11-19 — Documentation-review recheck
 
 - Added 1 step to be addressed.
+
+## 2026-11-19 — Documentation-review follow-up 3
+
+- Addressed 1 review step: corrected Model map status and linked VIEW-D27; kept
+  task-015 evidence separate and review judgments and writes deferred. All 8
+  model-map tests pass; link target exists and `git diff --check` passes.
+  Browser and full regression tests were not rerun. No blockers.

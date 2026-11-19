@@ -89,5 +89,10 @@ or completion of later review follow-ups; see the task checklist.
   model sizes, latency targets, and user evaluation conditions. No performance or
   usability threshold is claimed yet.
 
-Whole-model spatial graph layout, review judgments, and writes remain deferred. The read-only implementation
-and recorded choices do not establish full viewer conformance or accept CLI tasks 012/013.
+The fixed Model map is implemented in task 016 under
+[VIEW-D27](../decisions/VIEW-D27-provide-three-graph-modes-with-fixed-model-map-coordinates.md).
+It groups propositions by model at fixed coordinates; it has no zoom, pan, or dragging
+and no performance guarantee for large models. The task-015 evidence above does not
+verify this later map. Review judgments and writes remain deferred. The read-only
+implementation and recorded choices do not establish full viewer conformance or
+accept CLI tasks 012/013.
