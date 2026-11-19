@@ -1284,3 +1284,34 @@ Record results and limits in `implementation.md`, with evidence or commit refere
   pane and to `neighborhoodLayout`, and order the rows from it. Do not change
   the order, the groups, or the messages. Run the Node tests, the renderer
   check, the neighborhood check, and the observation browser test.
+
+## Code-shaper review 19 follow-up — 2026-11-18
+
+- [ ] Make the link classification carry the detail input it came from.
+  `linkAttention(edges, freshnessRegion)` (`viewer/presentation.mjs`) returns a
+  `Map` keyed by edge object identity. `orderByAttention` reads
+  `attention.get(item.edge)`. When an edge is not a key, `item.attention` is
+  `undefined` and the sort throws a `TypeError`. Only the callers keep the rows
+  and the map from the same `currentDetail()` value. `outgoingAttention` uses
+  the opposite rule: it carries its graph, so a list cannot pair one graph
+  with the attention of another (follow-up "make it impossible to pair").
+  Also, each caller spreads `[...input.incoming, ...input.outgoing]`: `app.mjs`
+  and four test helpers (`render.html`, `endpoint-annotations`,
+  `graph-state`, and `neighborhood-layout` tests). Change `linkAttention` to
+  take the detail input and return `{input, attention}`. Make
+  `neighborhoodLayout` take this value in place of `input` and `attention`.
+  Make `orderByAttention` throw a clear error for an edge that the value does
+  not contain. Remove the spreads. In `neighborhood-layout.test.mjs`, do not
+  shadow `neighborhoodLayout` with a wrapper of the same name; use a distinct
+  name, as the other tests do (`layout`, `layoutInput`). Run the Node tests,
+  the renderer check, the neighborhood check, and the observation browser
+  test.
+
+- [ ] Rename the local `linkAttention` in `modelMap`
+  (`viewer/presentation.mjs`). Follow-up 45 added the exported function
+  `linkAttention(edges, region)`, which classifies edges. `modelMap` defines a
+  local closure with the same name that looks up an already classified item
+  by `sameEdge` and returns a different shape (no `edge`). The local name
+  shadows the export in that function, and one name now has two meanings in
+  one module. Rename the closure (for example `classifiedLink`). Run the Node
+  tests.
