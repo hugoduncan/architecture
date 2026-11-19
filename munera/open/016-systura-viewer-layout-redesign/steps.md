@@ -1372,3 +1372,22 @@ Record results and limits in `implementation.md`, with evidence or commit refere
   and the duration in `implementation.md`, and state the current Node count
   and the full-run scope in the three documents. If a test fails, add a step
   for it.
+
+## Implementation review 11 follow-up — 2026-11-18
+
+- [ ] Apply the disclosure identity rule of follow-up 48 to the two other row
+  lists of this task that restore `open` by index. `showListPane` renders
+  `#list` through `update` → `preserveRenderInteraction`; each proposition
+  row has a "Metadata for …" disclosure (`renderList`), and a search or
+  filter change adds or removes rows before an open row. The findings
+  drawer renders through `preserveRenderInteraction` on each freshness
+  read; each attention row has an "Exact freshness facts" disclosure
+  (`renderFindingsAttention`), and a new read moves rows between groups or
+  changes their order. In both cases the open state moves to a different
+  proposition or link. Key the list disclosure on the node ID and the
+  drawer disclosure on the group (or retained state) and the edge identity
+  with `setDisclosureIdentity`. Add renderer checks: open one row
+  disclosure, render with a row before it removed and then added, and
+  assert that the same row's disclosure is open and no other is; remove
+  that row and assert that no disclosure is open. Run the renderer check,
+  the facets browser test, and the findings-freshness browser test.
