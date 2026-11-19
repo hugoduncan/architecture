@@ -409,3 +409,7 @@ pin, or viewer behavior was changed. D35 adds no relationship assertions.
 ## 2026-11-19 — Test-shaper follow-up
 
 - Addressed 1 review step: copy the valid request and change only its version; assert `usage`. All 19 ReindexTests pass. Removing the version check makes this assertion fail with `stale-preview`; restored production code after the check. No blockers.
+
+## 2026-11-19 — Test-shaper request-version recheck
+
+- No new findings after the request-version fix. Passed: 30 focused Python tests and 124 pure viewer tests. Full Python and browser suites were not rerun.
