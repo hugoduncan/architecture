@@ -1751,3 +1751,27 @@ Record results and limits in `implementation.md`, with evidence or commit refere
   example, a `render.mjs` function from the annotation, used by both
   renderers, with `endpointAnnotation` keeping only the facts) and keep the
   displayed texts. Run the Node tests and the renderer check.
+
+## Code-shaper review 28 follow-up — 2026-11-18
+
+- [ ] Derive bundle eligibility from the attention group
+  (`viewer/presentation.mjs`). Each classification literal in
+  `attentionValue`, `unknownAttention`, and `edgeAttention` sets
+  `bundleEligible` beside `group`. The value is always
+  `group === 'other'` (attention and unknown: `false`; pending-match, fresh,
+  and not reviewable: `true`). This is the rule of the design ("Attention
+  links are never bundled"). Code-shaper review 27 removed the same pattern for
+  `rank`: two values that agree only by the literals. The same group fact is
+  also written as `group !== 'other'` in `findingsAttention` and as the two
+  counted groups in `tally`. Add one predicate beside `attentionGroupOrder`
+  (for example, `bundleEligible(attention)` from the group), use it in
+  `bundleRows`, and remove the field from the literals. Do not change which
+  rows bundle. Run the Node tests and the neighborhood check.
+
+- [ ] Do not add an empty paragraph to each neighborhood endpoint row.
+  `renderNeighborhoodLayout` (`viewer/render.mjs`) appends
+  `element(document, 'p', annotation.cause ? … : '')`, so every row whose
+  endpoint has a title gets an empty `p`. Follow-up 62 kept this from the
+  removed `annotation.message` (`''` with no cause). Append the paragraph only
+  when `annotation.cause` is set. Keep the text. Run the renderer check and the
+  neighborhood check.
