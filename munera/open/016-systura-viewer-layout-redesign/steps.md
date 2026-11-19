@@ -1413,3 +1413,16 @@ Record results and limits in `implementation.md`, with evidence or commit refere
   `render.html` with `getPointAtLength(0)` and `getPointAtLength(total)` of a
   link-only path). Keep the boundary check and the distinct-path check. Run
   the Node tests and, if changed, the renderer check.
+
+## Test review 23 follow-up — 2026-11-18
+
+- [ ] Replace the reference-identity checks on edges, CLI entries, and the
+  center node in the task's Node tests with value checks. `assert.equal`
+  (`Object.is`) in `classify` of `viewer/tests/attention.test.mjs`
+  (`item.edge` vs. the displayed edge), the "pending attention preserves CLI
+  categories" test (`annotation.entry` vs. the entry), and the two
+  `view.center` checks in `viewer/tests/neighborhood-layout.test.mjs` fail if
+  the product copies or normalizes these values, which the display cannot
+  observe. Use `assert.deepEqual`. Keep the observation identity checks: they
+  show which read supplied the observation (the design keeps separate
+  provenance for each read). Run the Node tests.
