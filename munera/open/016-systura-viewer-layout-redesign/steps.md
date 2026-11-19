@@ -1429,7 +1429,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
 
 ## Test review 24 follow-up — 2026-11-18
 
-- [ ] Remove the remaining reference-identity checks from
+- [x] Remove the remaining reference-identity checks from
   `viewer/tests/endpoint-annotations.test.mjs`. Test review 23 fixed the same
   kind of check in `attention.test.mjs` and `neighborhood-layout.test.mjs`
   only. `assert.equal(view.center, input.node)` (two tests) and
@@ -1442,7 +1442,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
   displayed annotation. Keep the observation identity checks. Run the Node
   tests.
 
-- [ ] Check pane and graph-mode visibility from the rendered result, not from
+- [x] Check pane and graph-mode visibility from the rendered result, not from
   the `hidden` property. Widen graph, the restore rails, the mode switch, and
   evidence-replaces-definition are checked with `.hidden` in
   `tests/test_systura_viewer_browser_layout.py` (`.list-pane`, `.links-pane`),

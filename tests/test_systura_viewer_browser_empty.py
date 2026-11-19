@@ -31,6 +31,9 @@ const assert = (value, message) => { if (!value) throw Error(message); };
 const frame = document.querySelector('#app');
 await new Promise(resolve => frame.addEventListener('load', resolve));
 const doc = frame.contentDocument;
+// Visibility is the rendered result (test review 13), not the `hidden` property.
+const shown = item => item.checkVisibility({visibilityProperty: true, opacityProperty: true}) &&
+  [...item.getClientRects()].some(box => box.width > 0 && box.height > 0);
 function until(predicate) {
   if (predicate()) return Promise.resolve();
   return new Promise(resolve => {
@@ -61,8 +64,8 @@ try {
       control.value = mode;
       control.dispatchEvent(new Event('change'));
       const panel = doc.getElementById(mode);
-      assert(!panel.hidden && panel.textContent.includes(text), mode + ': ' + text);
-      assert(!doc.querySelector('#overview-observation').hidden, 'overview provenance visible');
+      assert(shown(panel) && panel.textContent.includes(text), mode + ': ' + text);
+      assert(shown(doc.querySelector('#overview-observation')), 'overview provenance visible');
       assert(doc.querySelector('#overview-observation [data-state="' + state + '"]'),
         mode + ' has its graph observation state');
       assert(doc.querySelector('#graph-observation').textContent === observation,

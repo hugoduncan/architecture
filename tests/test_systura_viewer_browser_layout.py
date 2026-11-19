@@ -34,6 +34,9 @@ const assert = (value, message) => { if (!value) throw Error(message); };
 const frame = document.querySelector('#app');
 await new Promise(resolve => frame.addEventListener('load', resolve));
 const doc = frame.contentDocument;
+// Visibility is the rendered result (test review 13), not the `hidden` property.
+const shown = item => item.checkVisibility({visibilityProperty: true, opacityProperty: true}) &&
+  [...item.getClientRects()].some(box => box.width > 0 && box.height > 0);
 function until(predicate) {
   if (predicate()) return Promise.resolve();
   return new Promise(resolve => {
@@ -204,7 +207,7 @@ try {
   widen.focus(); widen.click();
   assert(doc.activeElement === widen && widen.getAttribute('aria-pressed') === 'true',
          'widen retains control focus and exposes state');
-  assert(doc.querySelector('.list-pane').hidden && doc.querySelector('.links-pane').hidden,
+  assert(!shown(doc.querySelector('.list-pane')) && !shown(doc.querySelector('.links-pane')),
          'side panes hidden');
   assert(doc.querySelector('.center-pane').getBoundingClientRect().width > normalWidth,
          'graph and definition gain width');
@@ -213,7 +216,7 @@ try {
          doc.querySelector('#neighborhood').innerHTML === originalGraph,
          'widen preserves selection and graph');
   doc.querySelector('#restore-list').click();
-  assert(!doc.querySelector('.list-pane').hidden && !doc.querySelector('.links-pane').hidden &&
+  assert(shown(doc.querySelector('.list-pane')) && shown(doc.querySelector('.links-pane')) &&
          doc.activeElement === widen, 'rail restores panes and visible focus');
   widen.click();
 
@@ -250,7 +253,7 @@ try {
          'complete basis text');
   widen.click();
   doc.querySelector('#close-evidence').click();
-  assert(!doc.querySelector('.links-pane').hidden &&
+  assert(shown(doc.querySelector('.links-pane')) &&
          doc.activeElement.matches('#relationships [data-inspect-location]'),
          'evidence Close reveals collapsed opener and restores focus');
   doc.querySelector('#relationships button').click();

@@ -118,7 +118,7 @@ try {
     const definition = doc.querySelector('#detail').textContent;
     const observation = doc.querySelector('#graph-observation').textContent;
     mode.value = 'top-level'; mode.dispatchEvent(new Event('change'));
-    assert(doc.querySelector('#neighborhood').hidden, 'overview replaces only graph');
+    assert(!shown(doc.querySelector('#neighborhood')), 'overview replaces only graph');
     assert(doc.querySelector('#detail').textContent === definition, 'mode retains definition');
     assert(doc.querySelector('#overview-observation [data-state="ready"]'), 'overview owns graph provenance');
     assert(doc.querySelector('#top-level').textContent.includes('roots shown'), 'root counts');
@@ -132,7 +132,7 @@ try {
     card.focus();
     assert(doc.activeElement === card && card.getAttribute('aria-label').includes('Open neighborhood'), 'native named focus target');
     card.click(); await wait(() => ready('detail-status'));
-    assert(mode.value === 'neighborhood' && !doc.querySelector('#neighborhood').hidden, 'card returns to neighborhood');
+    assert(mode.value === 'neighborhood' && shown(doc.querySelector('#neighborhood')), 'card returns to neighborhood');
     assert(diagram().querySelector('.neighborhood-center').textContent.includes('R1'), 'card selects root');
     mode.value = 'model-map'; mode.dispatchEvent(new Event('change'));
     const mapNode = id => [...doc.querySelectorAll('#model-map a')]
@@ -153,7 +153,7 @@ try {
     target.focus();
     assert(doc.activeElement === target && target.getAttribute('aria-label').includes('outgoing links'), 'map native focus and attention name');
     target.click(); await wait(() => ready('detail-status'));
-    assert(mode.value === 'model-map' && !doc.querySelector('#model-map').hidden, 'map selection keeps mode');
+    assert(mode.value === 'model-map' && shown(doc.querySelector('#model-map')), 'map selection keeps mode');
     assert(mapNode('R2').getAttribute('aria-current') === 'true', 'map selection highlighted');
     assert(doc.querySelector('#detail').textContent.includes('R2'), 'map selection loads definition');
     assert(place('R1') === position, 'selection keeps coordinates');

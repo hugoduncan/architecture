@@ -4,6 +4,9 @@ import assert from 'node:assert/strict';
 
 const [browser, profile, url] = process.argv.slice(2);
 const {send, evaluate, until, key, enter, focus, close} = await keyboardSession(browser, profile);
+// Visibility is the rendered result (test review 13), not the `hidden` property.
+const shown = selector => `((item) => item.checkVisibility({visibilityProperty: true, opacityProperty: true}) &&
+  [...item.getClientRects()].some(box => box.width > 0 && box.height > 0))(document.querySelector('${selector}'))`;
 try {
   await send('Emulation.setDeviceMetricsOverride', {
     width: 320, height: 800, deviceScaleFactor: 1, mobile: false,
@@ -25,9 +28,9 @@ try {
   await enter();
   await until(`document.querySelector('[data-role="basis-pane"] > div:last-child article button')`);
   assert.equal(await evaluate(`document.activeElement.id`), 'evidence-heading');
-  assert.equal(await evaluate(`document.querySelector('#detail').hidden`), true);
+  assert.equal(await evaluate(shown('#detail')), false);
   assert.equal(await evaluate(`document.querySelector('#definition-slot > #evidence') !== null`), true);
-  assert.equal(await evaluate(`!document.querySelector('#neighborhood').hidden`), true);
+  assert.equal(await evaluate(shown('#neighborhood')), true);
   const basis = '[data-role="basis-pane"] > div:last-child';
   assert.equal(await evaluate(`Boolean(document.querySelector('[data-role="retained-basis"] pre'))`), false);
   const tree = await send('Accessibility.getFullAXTree');
@@ -56,7 +59,7 @@ try {
   await focus('#close-evidence');
   await enter();
   assert.equal(await evaluate(`document.querySelector('#evidence').hidden && document.activeElement.matches('#relationships [data-inspect-location]')`), true);
-  assert.equal(await evaluate(`document.querySelector('#detail').hidden`), false);
+  assert.equal(await evaluate(shown('#detail')), true);
   console.log('PASS: keyboard occurrence choice');
 } finally {
   await close();

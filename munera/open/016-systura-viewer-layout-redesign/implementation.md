@@ -2131,3 +2131,18 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
 ## 2026-11-18 — test review 24
 
 - Added 2 steps to be addressed. The design-status step is still open.
+
+## 2026-11-18 — review follow-up 52: test review 24
+
+- Addressed 2 review steps. `endpoint-annotations.test.mjs`: `deepEqual` for
+  `view.center` (two tests), row found by edge source, target, and kind, and
+  the `finishRegion` result-identity check removed. Observation identity
+  checks kept. Pane and graph-mode visibility in the layout, neighborhood,
+  empty, `keyboard.mjs`, and `keyboard-occurrences.mjs` checks now use a
+  `shown` rule (`checkVisibility()` and a non-empty client rect) in place of
+  `.hidden`. The `#evidence` and `#freshness-panel` `.hidden` reads are not in
+  the step scope and stay.
+- 123 Node tests pass. Layout, neighborhood, empty, and four keyboard browser
+  tests pass (7 tests, 96 s). Doc counts unchanged.
+- Design-status step still blocked: it requires a `design.md` edit; this pass
+  has `design.md` as read-only context.

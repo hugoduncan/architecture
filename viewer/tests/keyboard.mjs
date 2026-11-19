@@ -3,6 +3,9 @@ import {keyboardSession} from './keyboard-harness.mjs';
 import assert from 'node:assert/strict';
 
 const [browser, profile, url] = process.argv.slice(2);
+// Visibility is the rendered result (test review 13), not the `hidden` property.
+const shown = selector => `((item) => item.checkVisibility({visibilityProperty: true, opacityProperty: true}) &&
+  [...item.getClientRects()].some(box => box.width > 0 && box.height > 0))(document.querySelector('${selector}'))`;
 let onPaused;
 const {send, evaluate, until, key, tab, enter, focus, close} = await keyboardSession(browser, profile, {
   onMessage: message => { if (message.method === 'Fetch.requestPaused') onPaused?.(message.params); },
@@ -65,7 +68,7 @@ try {
   ]) {
     await focus('#widen-graph');
     await activate();
-    assert.equal(await evaluate(`document.activeElement.id === 'widen-graph' && document.querySelector('#widen-graph').getAttribute('aria-pressed') === 'true' && document.querySelector('#list-pane').hidden && document.querySelector('#links-pane').hidden`), true);
+    assert.equal(await evaluate(`document.activeElement.id === 'widen-graph' && document.querySelector('#widen-graph').getAttribute('aria-pressed') === 'true' && !${shown('#list-pane')} && !${shown('#links-pane')}`), true);
     const widthTree = await send('Accessibility.getFullAXTree');
     for (const name of ['Restore proposition list', 'Restore links and history']) {
       assert.equal(widthTree.nodes.some(node => !node.ignored &&
@@ -73,7 +76,7 @@ try {
     }
     await focus(restore);
     await activate();
-    assert.equal(await evaluate(`document.activeElement.id === 'widen-graph' && document.activeElement.matches(':focus-visible') && document.querySelector('#widen-graph').getAttribute('aria-pressed') === 'false' && !document.querySelector('#list-pane').hidden && !document.querySelector('#links-pane').hidden && document.querySelector('#restore-list').hidden && document.querySelector('#restore-links').hidden`), true);
+    assert.equal(await evaluate(`document.activeElement.id === 'widen-graph' && document.activeElement.matches(':focus-visible') && document.querySelector('#widen-graph').getAttribute('aria-pressed') === 'false' && ${shown('#list-pane')} && ${shown('#links-pane')} && !${shown('#restore-list')} && !${shown('#restore-links')}`), true);
     assert.equal(await evaluate(`document.querySelector('#detail h2').textContent`), 'R1');
     assert.equal(await evaluate(`document.querySelector('#graph-mode').value`), 'model-map');
     assert.deepEqual(await evaluate(mapPlaces), mapPositions);
