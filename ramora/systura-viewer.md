@@ -69,7 +69,7 @@ grouping, and retained detail through the public HTTP/CLI boundary. Later test-r
 changes removed duplicate test discovery, strengthened byte-exact retained-content
 checks, and isolated request-version rejection. Those changes have focused checks
 only; no subsequent full Python or browser rerun is recorded. See the
-[task-019 verification record](../munera/open/019-decisions-model-scope-terminology/implementation.md).
+[task-019 verification record](../munera/closed/019-decisions-model-scope-terminology/implementation.md).
 No new test execution or approval is implied by this summary. No manual visual,
 spoken screen-reader, large-model performance, or full conformance claim is made.
 Git diffs, staging, and commits remain in separate Git tools.

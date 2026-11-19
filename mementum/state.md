@@ -24,10 +24,10 @@ open. No protocol or tooling implementation is claimed. Task 017 closed as super
 
 [D35](../systura/systura/decisions/D35-call-the-decisions-grouping-scope-a-model.md)
 selects model rather than entity for the Decisions grouping scope. CLI results now
-use `systura/2` and `model`; bundled viewer consumers and filters agree. [Task 019](../munera/open/019-decisions-model-scope-terminology/design.md)
+use `systura/2` and `model`; bundled viewer consumers and filters agree. [Task 019](../munera/closed/019-decisions-model-scope-terminology/design.md)
 has implemented optional legacy/preferred declarations, the coordinated result
 boundary, and maintained guidance. Preservation and integration checks pass; the
-implementation is ready for review. Same-named scopes
+implementation review is complete and the task is closed. Same-named scopes
 in Decisions and Entities are not implicitly linked.
 
 The standalone [`extract-task-decisions`](../.psi/workflows/extract-task-decisions.md)

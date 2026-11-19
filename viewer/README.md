@@ -205,7 +205,7 @@ and retained detail through the public HTTP/CLI boundary. Later test-review
 changes removed duplicate test discovery, strengthened byte-exact retained-content
 checks, and isolated request-version rejection. Those changes have focused checks
 only; no subsequent full Python or browser rerun is recorded. See the
-[task-019 verification record](../munera/open/019-decisions-model-scope-terminology/implementation.md).
+[task-019 verification record](../munera/closed/019-decisions-model-scope-terminology/implementation.md).
 These results do not establish approval.
 
 Earlier task-016 evidence: the 2026-11-18 full regression passed 408 Python and
