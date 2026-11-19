@@ -303,3 +303,22 @@ pin, or viewer behavior was changed. D35 adds no relationship assertions.
   rejection, and the real-repository manifest exception for VIEW-D7/VIEW-D30.
   Browser smoke, full regression, and final audit remain open. Frozen baseline
   artifacts are unchanged. No separate actor-step worktree or PR data was supplied.
+
+
+## 2026-11-19 — Slice 5c: maintenance storage preservation
+
+- Added real-Git case-C checks for coherent relationship build and reindex
+  preview/apply. Exact file bytes and staging entries stay unchanged across
+  multiple models, archived records, and a pinned cross-model relationship.
+  A stale derived title is repaired without changing definition paths or models;
+  a cross-model move fails without writes. No production component, dependency,
+  schema, or design-policy change; decision artifacts need no new choice.
+- Verification: migration tests passed (4); maintenance tests passed (56), using
+  `python3 -m unittest discover -s tests -p test_systura_model_migration.py` and
+  `test_systura_maintain.py`. `git diff --check` passed. The initial new test
+  expected the wrong error category; corrected it to the existing
+  `invalid-maintenance` contract. No mocks or Clojure changes.
+- Next: compare the real repository with the frozen manifest baseline, including
+  the VIEW-D7/VIEW-D30 lifecycle exception. These fixture tests do not establish
+  real-repository preservation. Browser smoke, full regression, and final audit
+  remain open. No separate actor-step worktree or PR metadata was supplied.
