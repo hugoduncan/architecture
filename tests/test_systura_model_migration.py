@@ -12,7 +12,7 @@ class ModelLabelPreservationTests(RepoFixture):
         }
         self.edited = {**self.original, "R1": {"body": "Model: ex"}}
         self.first = self.repo.commit("legacy declaration", self.original)
-        self.path = "systura/ex/requirements/R1-record.md"
+        self.path = "systura/decisions/ex/requirements/R1-record.md"
         self.legacy = (self.repo.root / self.path).read_text()
 
     def test_nonmaterial_label_edit_preserves_pending_and_exact_states(self):
@@ -127,17 +127,17 @@ class ModelStoragePreservationTests(RepoFixture):
                 for row in content.decode().splitlines():
                     ident, model, title, location = row.split("\t")
                     self.assertIn(location, files)
-                    self.assertEqual(model, location.split("/")[1])
+                    self.assertEqual(model, location.split("/")[2])
                     self.assertTrue(ident and title)
 
     def test_stale_index_repair_preserves_models_and_cross_model_move_fails(self):
         before, staging = tree_state(self.repo.root)
-        index = "systura/requirements-index.tsv"
+        index = "systura/decisions/requirements-index.tsv"
         self.repo.put(index, before[index].decode().replace("R2\tother\tR2\t", "R2\tother\tStale\t"))
         self.publish("systura_maintain.py", "reindex", "--non-material")
         self.assertEqual((before, staging), tree_state(self.repo.root))
         error = self.command("systura_maintain.py", "change", "R1", "--path",
-                             "systura/other/requirements/R1-record.md", "--non-material",
+                             "systura/decisions/other/requirements/R1-record.md", "--non-material",
                              code=2)["error"]
         self.assertEqual("invalid-maintenance", error["code"])
         self.assertEqual((before, staging), tree_state(self.repo.root))

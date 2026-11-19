@@ -157,13 +157,13 @@ Systura requires a new identity, not an in-place decision-choice revision.
 VIEW-D18 is retired at lifecycle revision 2, with its old meaning preserved.
 VIEW-D24 retains the model summary; VIEW-D27 selects the whole-model layout.
 
-1. [VIEW-D23](../../../systura/systura-viewer/decisions/VIEW-D23-use-a-graph-first-layout-with-a-visible-definition.md)
-2. [VIEW-D24](../../../systura/systura-viewer/decisions/VIEW-D24-keep-model-summary-filters-and-make-neighborhood-nodes-selectable.md)
-3. [VIEW-D25](../../../systura/systura-viewer/decisions/VIEW-D25-annotate-relationship-titles-from-the-graph-observation.md)
-4. [VIEW-D26](../../../systura/systura-viewer/decisions/VIEW-D26-derive-link-attention-from-separate-freshness-observations.md)
-5. [VIEW-D27](../../../systura/systura-viewer/decisions/VIEW-D27-provide-three-graph-modes-with-fixed-model-map-coordinates.md)
-6. [VIEW-D28](../../../systura/systura-viewer/decisions/VIEW-D28-bundle-and-wrap-large-neighborhoods-without-hiding-attention.md)
-7. [VIEW-D29](../../../systura/systura-viewer/decisions/VIEW-D29-use-multi-select-proposition-type-filters.md)
+1. [VIEW-D23](../../../systura/decisions/systura-viewer/decisions/VIEW-D23-use-a-graph-first-layout-with-a-visible-definition.md)
+2. [VIEW-D24](../../../systura/decisions/systura-viewer/decisions/VIEW-D24-keep-model-summary-filters-and-make-neighborhood-nodes-selectable.md)
+3. [VIEW-D25](../../../systura/decisions/systura-viewer/decisions/VIEW-D25-annotate-relationship-titles-from-the-graph-observation.md)
+4. [VIEW-D26](../../../systura/decisions/systura-viewer/decisions/VIEW-D26-derive-link-attention-from-separate-freshness-observations.md)
+5. [VIEW-D27](../../../systura/decisions/systura-viewer/decisions/VIEW-D27-provide-three-graph-modes-with-fixed-model-map-coordinates.md)
+6. [VIEW-D28](../../../systura/decisions/systura-viewer/decisions/VIEW-D28-bundle-and-wrap-large-neighborhoods-without-hiding-attention.md)
+7. [VIEW-D29](../../../systura/decisions/systura-viewer/decisions/VIEW-D29-use-multi-select-proposition-type-filters.md)
 
 Working-catalog validation and relationship-index check pass. Candidate Addresses
 and Depends on edges remain unpinned and explicitly unassessed. Related to and

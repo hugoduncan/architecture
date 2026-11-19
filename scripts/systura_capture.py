@@ -39,6 +39,7 @@ def first_capture(root, head, conflicts=(), navigation=(), writes=(), parse_work
     `systura_conflicts` entries. Writers parse only their proposed bytes afterwards.
     """
     manifest, working = publish.capture(root, head, writes=writes, navigation=navigation, conflicts=conflicts)
+    catalog.require_write_layout(working)
     _, catalogs = catalog.current_catalogs(root, head, working if parse_working else None)
     return manifest, working, catalogs
 

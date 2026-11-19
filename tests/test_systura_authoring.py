@@ -99,7 +99,7 @@ class TamperTests(Repository):
         self.assertEqual("usage", self.apply(saved, result["token"], code=2)["error"]["code"])
 
     def test_source_only_staged_only_and_ref_only_changes_invalidate(self):
-        decision = self.root / "systura/example/decisions/D1-record.md"
+        decision = self.root / "systura/decisions/example/decisions/D1-record.md"
         original = decision.read_text()
         result, saved = self.preview()
         decision.write_text(original.replace("Text.", "Edited."))
@@ -107,7 +107,7 @@ class TamperTests(Repository):
         decision.write_text(original)
         self.assertStale(saved, result["token"], "inputs")  # identical bytes, new lstat identity
         result, saved = self.preview()
-        blob = self.git("rev-parse", "HEAD:systura/example/decisions/D1-record.md").strip()
+        blob = self.git("rev-parse", "HEAD:systura/decisions/example/decisions/D1-record.md").strip()
         self.git("update-index", "--add", "--cacheinfo", f"100644,{blob},unrelated.txt")
         self.assertStale(saved, result["token"], "inputs")
         result, saved = self.preview()
@@ -145,7 +145,7 @@ class TamperTests(Repository):
                 initial, working, catalogs = capture.first_capture(
                     self.root, head, known.entries, writes=(INDEX,))
                 self.assertEqual([], capture.pending(catalogs))
-                path = self.root / "systura/example/requirements/R1-record.md"
+                path = self.root / "systura/decisions/example/requirements/R1-record.md"
                 if change == "staged-only":
                     blob = subprocess.run(["git", "-C", str(self.root), "hash-object", "-w", "--stdin"],
                                           input=path.read_bytes() + b"Edited.\n", capture_output=True,
@@ -171,7 +171,7 @@ class TamperTests(Repository):
 
     def test_new_untracked_definition_invalidates(self):
         result, saved = self.preview()
-        (self.root / "systura/example/requirements/R9-new.md").write_text("# R9 New\n")
+        (self.root / "systura/decisions/example/requirements/R9-new.md").write_text("# R9 New\n")
         error = self.apply(saved, result["token"], code=2)["error"]
         self.assertEqual("invalid-catalog", error["code"])  # unindexed definition rejected first
         self.assertEqual(b"stale\n", (self.root / INDEX).read_bytes())
@@ -225,7 +225,7 @@ class WriterTests(Repository):
 
     def test_invalid_working_catalog_blocks_preview_and_apply(self):
         result, saved = self.preview()
-        decision = self.root / "systura/example/decisions/D1-record.md"
+        decision = self.root / "systura/decisions/example/decisions/D1-record.md"
         decision.write_text(decision.read_text().replace("R1@1", "R1@01"))
         self.assertEqual("invalid-catalog", self.apply(saved, result["token"], code=2)["error"]["code"])
         self.assertEqual("invalid-catalog", self.run_cli(RELATIONSHIPS, "build", code=2)["error"]["code"])
@@ -309,7 +309,7 @@ class AuthoringWriterTests(PinRepository):
         self.assertEqual(original, self.read(D1))
 
     def test_allocating_writers_refuse_contention_and_remaining_journal(self):
-        draft = "systura/example/requirements/R5-new.md"
+        draft = "systura/decisions/example/requirements/R5-new.md"
         cases = (
             ("apply-revision", REVIEW, ("preview-revision", "R1", "--material", "--reason",
                                         "continuing-requirement"), ("apply-revision",), None),
@@ -352,11 +352,11 @@ class SavedAuthoringRequestTests(PinRepository):
         cases = (
             ('preview-pin', CLEAN, 'apply-pin'),
             ('preview-revision', ('R1', '--material', '--reason', 'continuing-requirement'), 'apply-revision'),
-            ('preview-init-marker', ('R5', '--path', 'systura/example/requirements/R5-new.md'), 'init-marker'),
+            ('preview-init-marker', ('R5', '--path', 'systura/decisions/example/requirements/R5-new.md'), 'init-marker'),
         )
         for preview, args, apply in cases:
             if preview == 'preview-init-marker':
-                self.write('systura/example/requirements/R5-new.md', '# R5 Draft\n\nDraft.\n')
+                self.write('systura/decisions/example/requirements/R5-new.md', '# R5 Draft\n\nDraft.\n')
             response = self.run_cli(preview, *args)
             original = response['request']
             mutations = {

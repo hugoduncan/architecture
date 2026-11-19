@@ -34,9 +34,9 @@ Resolve the slug against both task locations. Require exactly one regular direct
 
 ## 2. Read the model and evidence
 
-Read the project's `systura.md` first. Follow its rules for definition fields, revisions, relationships, recording, and navigation maintenance. If the protocol or model is absent, stop without creating a substitute.
+Read the project's `systura-decisions-protocol.md` first. Follow its rules for definition fields, revisions, relationships, recording, and navigation maintenance. If the protocol or model is absent, stop without creating a substitute.
 
-Search active and archived type indexes, then selected definitions and relationship-index rows. Use the project's documented tooling; do not assume another project's commands. Check Git status before edits and preserve unrelated staged and working changes.
+Search active and archived type indexes under `systura/decisions/`, then selected definitions and relationship-index rows. Write only to this Decisions root; retained legacy paths are read-only history. Do not treat another Systura family branch as a Decisions model. Use the project's documented tooling; do not assume another project's commands. Check Git status before edits and preserve unrelated staged and working changes.
 
 Use only task artifacts, explicitly referenced task evidence, and task-scoped Git history to establish decisions:
 
@@ -58,7 +58,7 @@ For each candidate, identify its subject, selected alternative, evidence, and ex
 
 ## 4. Prepare definitions
 
-Allocate unused IDs using project conventions. Check all active and archived types and retained identity history; never reuse an ID for another proposition. New definitions start at revision 1 in `systura/<model>/decisions/<ID>-<title-slug>.md`.
+Allocate unused IDs using project conventions. Check all active and archived types and retained identity history; never reuse an ID for another proposition. New definitions start at revision 1 in `systura/decisions/<model>/decisions/<ID>-<title-slug>.md`.
 
 Include every required decision field: Subject, Alternatives, Chosen alternative, Rationale, and Consequences. Cite task paths/sections and relevant exact commits outside Relationships. Keep governing meaning self-contained. Mark missing rationale, alternatives, or consequences `Unknown` with the open question; never invent them. Subject and chosen alternative must be evidenced. Distinguish expected benefits from observed results and preserve any recorded commitment limits.
 

@@ -12,15 +12,15 @@ owns that scope. The former proposal below is input, not new-protocol authority.
 
 ## Problem and context
 
-The [protocol](../../../systura.md) defines propositions, not explicit entities.
+The [protocol](../../../systura-decisions-protocol.md) defines propositions, not explicit entities.
 Its entity-directory grouping supplies no entity definition. Existing
-[relationships](../../../systura-protocol/relationships.md) connect propositions.
+[relationships](../../../systura-decisions-protocol/relationships.md) connect propositions.
 The [prior metamodel](../../../ramora/system-design/meta-model.md) is input, not
 authority. User discussion on 2026-11-18 established the constraints below.
 
 Enclosing concerns: retrieval (R0/R1), independent completeness (R5), low mechanical
 maintenance (R7), compact references (R8), and language-independent bounded scope
-([R29](../../../systura/systura/requirements/archived/R29-keep-the-entity-model-language-independent-and-bounded.md)).
+([R29](../../../systura/decisions/systura-decisions-protocol/requirements/archived/R29-keep-the-entity-model-language-independent-and-bounded.md)).
 Evaluate context usage (Q1) and maintenance cost (Q2); benefits are not measured.
 
 ## Scope and constraints

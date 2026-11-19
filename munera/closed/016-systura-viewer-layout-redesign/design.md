@@ -42,7 +42,7 @@ this repository (142 propositions):
 ## Context
 
 Enclosing purposes, qualities, and decisions from the
-[viewer model](../../../systura/systura-viewer/INDEX.md):
+[viewer model](../../../systura/decisions/systura-viewer/INDEX.md):
 
 1. VIEW-R2: graph overview, searchable list, and detail; active filters and counts.
 2. VIEW-R3: directed typed relationships.

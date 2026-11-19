@@ -78,7 +78,7 @@ class LineEndingTests(PinRepository):
                                  (self.root / R1).read_bytes())
                 # Return to the initial active revision for the next subtest.
                 self.git('reset', '--hard', 'HEAD~1')
-                draft = 'systura/example/requirements/R5-new.md'
+                draft = 'systura/decisions/example/requirements/R5-new.md'
                 raw = ending.join((b'# R5 New', b'', b'Unchanged prose.', b''))
                 (self.root / draft).write_bytes(raw)
                 self.round_trip(('preview-init-marker', 'R5', '--path', draft), ('init-marker',))

@@ -1,0 +1,45 @@
+# D1 Use TSV for index files
+
+Revision: 2
+
+## Subject
+
+Serialization of Systura proposition indexes.
+
+## Alternatives
+
+TSV, CSV, EDN, JSON, YAML.
+
+## Chosen alternative
+
+Use headerless TSV with literal tabs separating four columns in order: ID, model,
+title, and repository-root-relative definition path. Fields contain
+no tabs or newlines. Maintain `systura/<type>-index.tsv` for each of `requirements`,
+`decisions`, and `qualities`; archived indexes live under `systura/archived/`.
+Each proposition has exactly one entry, active or archived, matching its
+definition's ID, model, title, and path.
+
+## Rationale
+
+Entries have uniform fields containing simple strings. One line per proposition
+supports grep; literal tabs allow field selection with ordinary CLI tools.
+TSV avoids additional quoting syntax for the permitted field contents. No
+comparative claim of maximal compactness or parsing efficiency is established.
+
+## Consequences
+
+Fields cannot contain tabs or newlines. Headerless rows require readers to know
+the schema, and manual edits can break column alignment. Low syntax overhead is
+expected to help context use, but token savings have not been measured.
+
+## Baseline review status
+
+Reviewed pins use committed target baseline 1; unpinned reviewable links remain
+unassessed. See [scoped findings](../../../baseline-adoption/INDEX.md).
+No material source change or archived-choice reactivation is implied.
+
+## Relationships
+
+- Addresses: [R1@1 — Relevant Propositions are Discoverable](../../requirements/R1-relevant-propositions-are-discoverable.md)
+- Affects: [Q1 — LLM Context Usage](../../qualities/Q1-llm-context-usage.md)
+- Affects: [Q2 — Maintenance Cost](../../qualities/Q2-maintenance-cost.md)

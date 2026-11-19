@@ -11,10 +11,10 @@ SHA/event interface or proof that recorded judgments are true.
 
 ## Governing context and ownership
 
-Product scope comes from [CLI-R8–CLI-R15](../../../systura/systura-cli/INDEX.md),
+Product scope comes from [CLI-R8–CLI-R15](../../../systura/decisions/systura-cli/INDEX.md),
 committed at `70ca6a6`; [allocation map](product-allocation.md) records task coverage.
 General constraints are D21–D24@1 and D31@1 (Refines). The independent
-[protocol](../../../systura.md) specifies operation rules. Reconcile discrepancies
+[protocol](../../../systura-decisions-protocol.md) specifies operation rules. Reconcile discrepancies
 explicitly; neither representation supplies missing meaning to the other.
 
 Task-owned records under `systura/task-012-material-revision-tooling/` refine product
@@ -26,27 +26,27 @@ does not retire propositions. No historical task-010 scope is rewritten.
 
 ## Task requirements
 
-- [R19 — Parse Numbered Definitions and Pinned Relationships](../../../systura/task-012-material-revision-tooling/requirements/R19-parse-numbered-definitions-and-pinned-relationships.md)
-- [R20 — Retrieve Material Revisions and Exact Historical Occurrences](../../../systura/task-012-material-revision-tooling/requirements/R20-retrieve-material-revisions-and-exact-historical-occurrences.md)
-- [R21 — Report Direct Pin Freshness Without Approval](../../../systura/task-012-material-revision-tooling/requirements/R21-report-direct-pin-freshness-without-approval.md)
-- [R22 — Record Explicit Revision and Pin Judgments Safely](../../../systura/task-012-material-revision-tooling/requirements/R22-record-explicit-revision-and-pin-judgments-safely.md)
-- [R23 — Preserve Pins Through Navigation and Lifecycle Maintenance](../../../systura/task-012-material-revision-tooling/requirements/R23-preserve-pins-through-navigation-and-lifecycle-maintenance.md)
-- [R24 — Replace SHA and Event Interfaces Without Compatibility Layers](../../../systura/task-012-material-revision-tooling/requirements/R24-replace-sha-and-event-interfaces-without-compatibility-layers.md)
-- [R25 — Demonstrate Protocol Conformance With Real Git Fixtures](../../../systura/task-012-material-revision-tooling/requirements/R25-demonstrate-protocol-conformance-with-real-git-fixtures.md)
+- [R19 — Parse Numbered Definitions and Pinned Relationships](../../../systura/decisions/task-012-material-revision-tooling/requirements/R19-parse-numbered-definitions-and-pinned-relationships.md)
+- [R20 — Retrieve Material Revisions and Exact Historical Occurrences](../../../systura/decisions/task-012-material-revision-tooling/requirements/R20-retrieve-material-revisions-and-exact-historical-occurrences.md)
+- [R21 — Report Direct Pin Freshness Without Approval](../../../systura/decisions/task-012-material-revision-tooling/requirements/R21-report-direct-pin-freshness-without-approval.md)
+- [R22 — Record Explicit Revision and Pin Judgments Safely](../../../systura/decisions/task-012-material-revision-tooling/requirements/R22-record-explicit-revision-and-pin-judgments-safely.md)
+- [R23 — Preserve Pins Through Navigation and Lifecycle Maintenance](../../../systura/decisions/task-012-material-revision-tooling/requirements/R23-preserve-pins-through-navigation-and-lifecycle-maintenance.md)
+- [R24 — Replace SHA and Event Interfaces Without Compatibility Layers](../../../systura/decisions/task-012-material-revision-tooling/requirements/R24-replace-sha-and-event-interfaces-without-compatibility-layers.md)
+- [R25 — Demonstrate Protocol Conformance With Real Git Fixtures](../../../systura/decisions/task-012-material-revision-tooling/requirements/R25-demonstrate-protocol-conformance-with-real-git-fixtures.md)
 
-- [R26 — Provide Targeted Catalog Discovery](../../../systura/task-012-material-revision-tooling/requirements/R26-provide-targeted-catalog-discovery.md)
-- [R27 — Export the Complete Proposition Graph as Data](../../../systura/task-012-material-revision-tooling/requirements/R27-export-the-complete-proposition-graph-as-data.md)
+- [R26 — Provide Targeted Catalog Discovery](../../../systura/decisions/task-012-material-revision-tooling/requirements/R26-provide-targeted-catalog-discovery.md)
+- [R27 — Export the Complete Proposition Graph as Data](../../../systura/decisions/task-012-material-revision-tooling/requirements/R27-export-the-complete-proposition-graph-as-data.md)
 
 ## Implementation decisions
 
-- [D25 — Share One Numbered Catalog and Typed Link Model](../../../systura/task-012-material-revision-tooling/decisions/D25-share-one-numbered-catalog-and-typed-link-model.md)
-- [D26 — Index Retained Numbered Occurrences Per Invocation](../../../systura/task-012-material-revision-tooling/decisions/D26-index-retained-numbered-occurrences-per-invocation.md)
-- [D27 — Expose Freshness Queries and Explicit Authoring Commands](../../../systura/task-012-material-revision-tooling/decisions/D27-expose-freshness-queries-and-explicit-authoring-commands.md)
-- [D28 — Share Guarded Publication Across All Record Writers](../../../systura/task-012-material-revision-tooling/decisions/D28-share-guarded-publication-across-all-record-writers.md)
-- [D29 — Keep Semantic Review Separate From Mechanical Freshness](../../../systura/task-012-material-revision-tooling/decisions/D29-keep-semantic-review-separate-from-mechanical-freshness.md)
-- [D30 — Verify With Real Git and Fault-oriented Acceptance Cases](../../../systura/task-012-material-revision-tooling/decisions/D30-verify-with-real-git-and-fault-oriented-acceptance-cases.md)
+- [D25 — Share One Numbered Catalog and Typed Link Model](../../../systura/decisions/task-012-material-revision-tooling/decisions/D25-share-one-numbered-catalog-and-typed-link-model.md)
+- [D26 — Index Retained Numbered Occurrences Per Invocation](../../../systura/decisions/task-012-material-revision-tooling/decisions/D26-index-retained-numbered-occurrences-per-invocation.md)
+- [D27 — Expose Freshness Queries and Explicit Authoring Commands](../../../systura/decisions/task-012-material-revision-tooling/decisions/D27-expose-freshness-queries-and-explicit-authoring-commands.md)
+- [D28 — Share Guarded Publication Across All Record Writers](../../../systura/decisions/task-012-material-revision-tooling/decisions/D28-share-guarded-publication-across-all-record-writers.md)
+- [D29 — Keep Semantic Review Separate From Mechanical Freshness](../../../systura/decisions/task-012-material-revision-tooling/decisions/D29-keep-semantic-review-separate-from-mechanical-freshness.md)
+- [D30 — Verify With Real Git and Fault-oriented Acceptance Cases](../../../systura/decisions/task-012-material-revision-tooling/decisions/D30-verify-with-real-git-and-fault-oriented-acceptance-cases.md)
 
-- [D32 — Project Discovery and Graph Data from Captured Catalogs](../../../systura/task-012-material-revision-tooling/decisions/D32-project-discovery-and-graph-data-from-captured-catalogs.md)
+- [D32 — Project Discovery and Graph Data from Captured Catalogs](../../../systura/decisions/task-012-material-revision-tooling/decisions/D32-project-discovery-and-graph-data-from-captured-catalogs.md)
 
 These choices select a shared catalog/edge representation, per-operation retained-Git
 occurrence index, breaking query/authoring commands, one guarded publication mechanism,

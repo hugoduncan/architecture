@@ -2,7 +2,7 @@
 
 ## Intent
 
-Apply [D35](../../../systura/systura/decisions/D35-call-the-decisions-grouping-scope-a-model.md):
+Apply [D35](../../../systura/decisions/systura-decisions-protocol/decisions/D35-call-the-decisions-grouping-scope-a-model.md):
 rename the Decisions grouping concept from entity to model consistently across
 protocol, data interfaces, tools, and current documentation. Prevent confusion
 with an entity defined in a Systura Entities model.

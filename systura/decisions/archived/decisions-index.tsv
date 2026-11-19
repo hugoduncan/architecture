@@ -1,0 +1,13 @@
+D1	systura-decisions-protocol	Use TSV for index files	systura/decisions/systura-decisions-protocol/decisions/archived/D1-use-TSV-for-index-files.md
+D11	systura-decisions-protocol	Version Requirement Changes and Unknown Resolution	systura/decisions/systura-decisions-protocol/decisions/archived/D11-version-requirement-changes-and-unknown-resolution.md
+D12	systura-decisions-protocol	Use Compact Git Version References	systura/decisions/systura-decisions-protocol/decisions/archived/D12-use-compact-git-version-references.md
+D13	systura-decisions-protocol	Provide Git-backed Assessment Tooling	systura/decisions/systura-decisions-protocol/decisions/archived/D13-provide-git-backed-assessment-tooling.md
+D16	systura-decisions-protocol	Provide Relation-aware Review Tooling	systura/decisions/systura-decisions-protocol/decisions/archived/D16-provide-relation-aware-review-tooling.md
+D2	systura-decisions-protocol	Use Separate File for each Proposition	systura/decisions/systura-decisions-protocol/decisions/archived/D2-use-separate-file-for-each-item.md
+D4	systura-decisions-protocol	Author Typed Relationships in Definitions	systura/decisions/systura-decisions-protocol/decisions/archived/D4-author-typed-relationships-in-definitions.md
+D7	systura-decisions-protocol	Retain Retired Propositions and Replace Material Changes	systura/decisions/systura-decisions-protocol/decisions/archived/D7-retain-retired-propositions-and-replace-material-changes.md
+D8	systura-decisions-protocol	Require Minimum Proposition Fields	systura/decisions/systura-decisions-protocol/decisions/archived/D8-require-minimum-proposition-fields.md
+EM-D2	entity-model-protocol	Use Purpose-bounded Models and Qualified Identity	systura/decisions/entity-model-protocol/decisions/archived/EM-D2-use-purpose-bounded-models-and-qualified-identity.md
+VIEW-D11	systura-viewer	Start with Desktop Chromium Support	systura/decisions/systura-viewer/decisions/archived/VIEW-D11-start-with-desktop-chromium-support.md
+VIEW-D18	systura-viewer	Provide a model summary and a neighborhood diagram as the overview	systura/decisions/systura-viewer/decisions/archived/VIEW-D18-provide-a-model-summary-and-a-neighborhood-diagram-as-the-overview.md
+VIEW-D7	systura-viewer	Invoke a Same-checkout CLI Through Bounded Subprocesses	systura/decisions/systura-viewer/decisions/archived/VIEW-D7-invoke-a-same-checkout-cli-through-bounded-subprocesses.md

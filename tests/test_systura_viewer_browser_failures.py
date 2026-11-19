@@ -135,7 +135,7 @@ class BrowserFailureTests(RepoFixture):
         held_lock = ExitStack()
         self.addCleanup(held_lock.close)
         journal = publish.journal_path(self.repo.root)
-        catalog = self.repo.root / 'systura/requirements-index.tsv'
+        catalog = self.repo.root / 'systura/decisions/requirements-index.tsv'
         catalog_text = catalog.read_text()
         config = json.dumps({'scenario': scenario, 'errorCode': error_code, 'retained': retained})
         scenarios = Path(__file__).with_name('systura_viewer_failure_scenarios.mjs').read_text()

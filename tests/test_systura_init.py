@@ -10,10 +10,10 @@ import json
 from scripts import systura_publish as publish
 from tests.systura_fixtures import R1, PinRepository as Repository
 
-NEW = "systura/example/requirements/R5-new-thing.md"
+NEW = "systura/decisions/example/requirements/R5-new-thing.md"
 DRAFT = ("# R5 New thing\n\n## Subject\n\nDraft prose.\n\n## Relationships\n\n"
          "- Depends on: [R1 — Find records](R1-record.md)\n")
-INDEX = "systura/requirements-index.tsv"
+INDEX = "systura/decisions/requirements-index.tsv"
 ROW = f"R5\texample\tNew thing\t{NEW}\n"
 
 
@@ -38,18 +38,18 @@ class Init(Repository):
 
 class RoundTripTests(Init):
     def test_preview_writes_nothing_and_apply_initializes_revision_one(self):
-        index, relationships = self.read(INDEX), self.read("systura/relationships-index.tsv")
+        index, relationships = self.read(INDEX), self.read("systura/decisions/relationships-index.tsv")
         result, saved = self.preview()
         self.assertEqual(("init-marker", "preview"), (result["scope"], result["effect"]))
-        self.assertEqual(sorted([NEW, INDEX, "systura/relationships-index.tsv"]), result["changed"])
+        self.assertEqual(sorted([NEW, INDEX, "systura/decisions/relationships-index.tsv"]), result["changed"])
         self.assertEqual({"id": "R5", "path": NEW}, result["request"]["operation"]["arguments"])
         self.assertEqual((DRAFT, index), (self.read(NEW), self.read(INDEX)))
         applied = self.apply(saved, result["token"])
         self.assertEqual(("write", True), (applied["effect"], applied["applied"]))
         self.assertEqual(DRAFT.replace("\n\n## Subject", "\n\nRevision: 1\n\n## Subject", 1), self.read(NEW))
         self.assertIn(ROW, self.read(INDEX))
-        self.assertIn("R5\tdepends-on\tR1", self.read("systura/relationships-index.tsv"))
-        self.assertNotEqual(relationships, self.read("systura/relationships-index.tsv"))
+        self.assertIn("R5\tdepends-on\tR1", self.read("systura/decisions/relationships-index.tsv"))
+        self.assertNotEqual(relationships, self.read("systura/decisions/relationships-index.tsv"))
         self.assertFalse(publish.journal_path(self.root).exists())
         current = self.run_cli("current", "R5", "--state", "working")["node"]
         self.assertEqual((1, None, True), (current["revision"], current["committed_revision"], current["pending"]))
@@ -63,7 +63,7 @@ class RoundTripTests(Init):
 
     def test_preindexed_draft_row_is_accepted(self):
         self.write(INDEX, "".join(sorted(self.read(INDEX).splitlines(True) + [ROW])))
-        self.assertEqual(sorted([NEW, "systura/relationships-index.tsv"]), self.preview()[0]["changed"])
+        self.assertEqual(sorted([NEW, "systura/decisions/relationships-index.tsv"]), self.preview()[0]["changed"])
 
     def test_edit_after_preview_is_stale(self):
         result, saved = self.preview()
@@ -82,8 +82,8 @@ class RejectionTests(Init):
         self.commit()
         self.git("rm", "-q", NEW)
         self.write(INDEX, self.read(INDEX).replace(ROW, ""))
-        self.write("systura/relationships-index.tsv",
-                   "".join(l for l in self.read("systura/relationships-index.tsv").splitlines(True)
+        self.write("systura/decisions/relationships-index.tsv",
+                   "".join(l for l in self.read("systura/decisions/relationships-index.tsv").splitlines(True)
                            if not l.startswith("R5\t")))
         self.commit()
         self.write(NEW, DRAFT)
@@ -108,7 +108,7 @@ class RejectionTests(Init):
         self.assertError("invalid-catalog")
 
     def test_second_unindexed_draft_is_rejected(self):
-        self.write("systura/example/requirements/R6-other.md", "# R6 Other\n\nText.\n")
+        self.write("systura/decisions/example/requirements/R6-other.md", "# R6 Other\n\nText.\n")
         self.assertError("invalid-catalog")
 
     def test_any_known_conflict_for_id_blocks(self):

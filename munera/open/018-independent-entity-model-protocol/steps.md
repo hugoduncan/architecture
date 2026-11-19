@@ -10,6 +10,8 @@
 - [x] Adopt Systura family naming: Decisions and Entities, without technical migration.
 - [ ] Specify model versions, retention, retirement, and replica/conflict behavior.
 - [ ] Select reference syntax, storage, indexes, glossaries, and record grammar.
+  Consider `systura/entities/` as the proposed family-scoped location; task 020
+  does not select its internal layout or implement an Entities store.
 - [ ] Specify discovery, maintenance, and structural/semantic validation operations.
 - [ ] Write the standalone protocol and complete its independent development model.
 - [ ] Review requirement satisfaction without claiming unsupported tooling.

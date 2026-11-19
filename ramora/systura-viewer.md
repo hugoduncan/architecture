@@ -14,10 +14,11 @@ opens board data in a browser without a local service.
 ## CLI result migration
 
 All non-help CLI results now use `systura/2`; grouping metadata uses only
-`model`. Bundled consumers reject old results. This is a breaking output change,
-not a stored-data migration: optional legacy Entity source declarations remain
-supported, stored paths and index values are unchanged, and publication requests
-remain version 1. See the [current result contract](../systura/systura-cli/result-contract.md)
+`model`. Bundled consumers reject old results. Task 019 changed the result format,
+not stored paths or index values. Optional legacy Entity source declarations remain
+supported, and publication requests remain version 1. The separate storage migration
+uses `systura/decisions/` and names the protocol model `systura-decisions-protocol`.
+Command names and the `systura/2` marker are unchanged. See the [current result contract](../systura/decisions/systura-cli/result-contract.md)
 for compatibility and input boundaries.
 
 ## Usage and evidence
@@ -45,7 +46,7 @@ conformance, or completion of later review follow-ups; see the task checklist.
 
 ## Product scope
 
-The [Systura viewer product model](../systura/systura-viewer/INDEX.md) links to the
+The [Systura viewer product model](../systura/decisions/systura-viewer/INDEX.md) links to the
 authoritative requirements and decisions. The implemented prototype does not
 establish full product conformance. Review judgments, pin reconciliation, and
 repository writes are deferred. Editing and persistent browser state are not
@@ -84,4 +85,4 @@ CLI provenance. A null clock disables wall-time sampling. A host can also inject
 production constructor options, not response substitution or test-only modes.
 Browser startup uses enabled defaults. Narrow disabled-state tests supplement,
 but do not replace, real transport and CLI entry-barrier checks. See
-[VIEW-D22](../systura/systura-viewer/decisions/VIEW-D22-inject-nullable-read-infrastructure.md).
+[VIEW-D22](../systura/decisions/systura-viewer/decisions/VIEW-D22-inject-nullable-read-infrastructure.md).

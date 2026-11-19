@@ -35,17 +35,17 @@ No reviewed pins were added.
 
 | Local choice | Systura record | Classification |
 |---|---|---|
-| 1 | [VIEW-D13](../../../systura/systura-viewer/decisions/VIEW-D13-compose-link-evidence-from-separate-public-reads-with-an-agreement-check.md) | New decision, revision 1; links unassessed. |
-| 2 | [VIEW-D14](../../../systura/systura-viewer/decisions/VIEW-D14-require-explicit-choice-among-same-revision-occurrences.md) | New decision, revision 1; links unassessed. |
-| 3 | [VIEW-D15](../../../systura/systura-viewer/decisions/VIEW-D15-compare-basis-and-current-target-as-labeled-literal-panes.md) | New decision, revision 1; links unassessed. |
-| 4 | [VIEW-D16](../../../systura/systura-viewer/decisions/VIEW-D16-resolve-representation-by-override-region-default-then-fallback.md) | New decision, revision 1; links unassessed. |
-| 5 | [VIEW-D17](../../../systura/systura-viewer/decisions/VIEW-D17-keep-structural-and-freshness-findings-as-separate-streams.md) | New decision, revision 1; links unassessed. |
-| 6 | [VIEW-D18](../../../systura/systura-viewer/decisions/archived/VIEW-D18-provide-a-model-summary-and-a-neighborhood-diagram-as-the-overview.md) | New decision, revision 1; links unassessed. |
-| 7 | [VIEW-D19](../../../systura/systura-viewer/decisions/VIEW-D19-use-one-global-state-selector-for-model-reads.md) | New decision, revision 1; links unassessed. |
-| 8 | [VIEW-D20](../../../systura/systura-viewer/decisions/VIEW-D20-accept-known-conflict-files-only-at-startup.md) | New decision, revision 1; links unassessed. |
+| 1 | [VIEW-D13](../../../systura/decisions/systura-viewer/decisions/VIEW-D13-compose-link-evidence-from-separate-public-reads-with-an-agreement-check.md) | New decision, revision 1; links unassessed. |
+| 2 | [VIEW-D14](../../../systura/decisions/systura-viewer/decisions/VIEW-D14-require-explicit-choice-among-same-revision-occurrences.md) | New decision, revision 1; links unassessed. |
+| 3 | [VIEW-D15](../../../systura/decisions/systura-viewer/decisions/VIEW-D15-compare-basis-and-current-target-as-labeled-literal-panes.md) | New decision, revision 1; links unassessed. |
+| 4 | [VIEW-D16](../../../systura/decisions/systura-viewer/decisions/VIEW-D16-resolve-representation-by-override-region-default-then-fallback.md) | New decision, revision 1; links unassessed. |
+| 5 | [VIEW-D17](../../../systura/decisions/systura-viewer/decisions/VIEW-D17-keep-structural-and-freshness-findings-as-separate-streams.md) | New decision, revision 1; links unassessed. |
+| 6 | [VIEW-D18](../../../systura/decisions/systura-viewer/decisions/archived/VIEW-D18-provide-a-model-summary-and-a-neighborhood-diagram-as-the-overview.md) | New decision, revision 1; links unassessed. |
+| 7 | [VIEW-D19](../../../systura/decisions/systura-viewer/decisions/VIEW-D19-use-one-global-state-selector-for-model-reads.md) | New decision, revision 1; links unassessed. |
+| 8 | [VIEW-D20](../../../systura/decisions/systura-viewer/decisions/VIEW-D20-accept-known-conflict-files-only-at-startup.md) | New decision, revision 1; links unassessed. |
 
 ## Test-review infrastructure decision
 
-[VIEW-D22](../../../systura/systura-viewer/decisions/VIEW-D22-inject-nullable-read-infrastructure.md)
+[VIEW-D22](../../../systura/decisions/systura-viewer/decisions/VIEW-D22-inject-nullable-read-infrastructure.md)
 records the new ReadTransport component and nullable constructor dependencies.
 New decision, revision 1; no approval or reviewed pins are asserted.

@@ -71,7 +71,7 @@ class GroupingDeclarationTests(unittest.TestCase):
 
     def test_index_path_agreement_is_independent(self):
         model, _ = self.model("Model: example")
-        index = "systura/requirements-index.tsv"
+        index = "systura/decisions/requirements-index.tsv"
         model.files[index] = model.files[index].replace("\texample\t", "\tother\t")
         with self.assertRaises(catalog.CatalogError) as caught:
             model.parse()
@@ -237,22 +237,22 @@ class GrammarTests(unittest.TestCase):
 
     def test_catalog_identity_rules(self):
         model = base()
-        model.files["systura/example/requirements/R7-stray.md"] = "# R7 Stray\n\nRevision: 1\n"
+        model.files["systura/decisions/example/requirements/R7-stray.md"] = "# R7 Stray\n\nRevision: 1\n"
         self.assertInvalid(model, "unindexed")
         model = base()
         model.add("R1", "requirements", "Again", archived=True)
         self.assertInvalid(model, "duplicate ID")
         model = base()
-        model.files["systura/requirements-index.tsv"] = "R1\texample\tFind records\tsystura/other/requirements/R1-record.md\n"
+        model.files["systura/decisions/requirements-index.tsv"] = "R1\texample\tFind records\tsystura/decisions/other/requirements/R1-record.md\n"
         self.assertInvalid(model, "model/type/archive")
         model = base()
-        model.files["systura/requirements-index.tsv"] = "R1\texample\tFind records\n"
+        model.files["systura/decisions/requirements-index.tsv"] = "R1\texample\tFind records\n"
         self.assertInvalid(model, "four nonempty")
         model = base()
-        model.files["systura/example/requirements/R1-record.md"] = "# R1 Other\n\nRevision: 1\n"
+        model.files["systura/decisions/example/requirements/R1-record.md"] = "# R1 Other\n\nRevision: 1\n"
         self.assertInvalid(model, "heading")
         with self.assertRaises(catalog.CatalogError) as caught:
-            catalog.parse_catalog(snapshot(base().files, symlinks={"systura/example/requirements/R1-record.md"}))
+            catalog.parse_catalog(snapshot(base().files, symlinks={"systura/decisions/example/requirements/R1-record.md"}))
         self.assertIn("symlink", str(caught.exception))
 
     def test_fenced_and_prose_pseudo_assertions_are_inert(self):
@@ -262,7 +262,7 @@ class GrammarTests(unittest.TestCase):
                   body="# D1 Use\n\nRevision: 1\n\n```markdown\n## Relationships\n"
                        "- Addresses: [R9@1 — None](../requirements/R9-x.md)\n```\n")
         self.assertEqual((), model.parse().edges)
-        model.files["systura/example/decisions/D1-record.md"] += (
+        model.files["systura/decisions/example/decisions/D1-record.md"] += (
             "\n## Relationships\n\n```\n- Addresses: [R1@1 — Find](../requirements/R1-record.md)\n```\n")
         self.assertInvalid(model, "only assertions")
 
@@ -270,15 +270,15 @@ class GrammarTests(unittest.TestCase):
         with self.assertRaises(catalog.CatalogError) as caught:
             catalog.parse_catalog(snapshot({}))
         self.assertEqual("missing-model", caught.exception.code)
-        empty = catalog.parse_catalog(snapshot({"systura/requirements-index.tsv": ""}))
+        empty = catalog.parse_catalog(snapshot({"systura/decisions/requirements-index.tsv": ""}))
         self.assertEqual(({}, (), b""), (empty.records, empty.edges, empty.tsv()))
 
     def draft_model(self, indexed=False):
         model = base()
-        path = "systura/example/requirements/R5-new.md"
+        path = "systura/decisions/example/requirements/R5-new.md"
         model.files[path] = "# R5 New thing\n\n## Subject\n\nDraft.\n"
         if indexed:
-            model.files["systura/requirements-index.tsv"] += f"R5\texample\tNew thing\t{path}\n"
+            model.files["systura/decisions/requirements-index.tsv"] += f"R5\texample\tNew thing\t{path}\n"
         return model, path
 
     def test_ordinary_reads_reject_unnumbered_draft(self):
@@ -364,7 +364,7 @@ class GitCliTests(unittest.TestCase):
         self.assertEqual("usage", self.cli("build", "--apply", code=2)["error"]["code"])
 
     def test_invalid_working_catalog_fails_with_input_state_and_preserves_index(self):
-        decision = self.root / "systura/example/decisions/D1-record.md"
+        decision = self.root / "systura/decisions/example/decisions/D1-record.md"
         decision.write_text(decision.read_text().replace("R1@1", "R1@01"))
         prior = (self.root / catalog.RELATIONSHIP_INDEX).read_bytes()
         result = self.cli("build", code=2)
@@ -374,7 +374,7 @@ class GitCliTests(unittest.TestCase):
         self.assertEqual(prior, (self.root / catalog.RELATIONSHIP_INDEX).read_bytes())
 
     def test_staged_only_and_working_edits_are_pending(self):
-        decision = self.root / "systura/example/decisions/D1-record.md"
+        decision = self.root / "systura/decisions/example/decisions/D1-record.md"
         original = decision.read_text()
         decision.write_text(original.replace("Text.", "Staged text."))
         self.git("add", "-A")
@@ -384,14 +384,14 @@ class GitCliTests(unittest.TestCase):
         self.assertEqual([], self.cli("check")["pending"])
         new = Model()
         new.add("R2", "requirements", "New")
-        (self.root / "systura/example/requirements/R2-record.md").write_text(
-            new.files["systura/example/requirements/R2-record.md"])
-        with (self.root / "systura/requirements-index.tsv").open("a") as stream:
-            stream.write(new.files["systura/requirements-index.tsv"])
+        (self.root / "systura/decisions/example/requirements/R2-record.md").write_text(
+            new.files["systura/decisions/example/requirements/R2-record.md"])
+        with (self.root / "systura/decisions/requirements-index.tsv").open("a") as stream:
+            stream.write(new.files["systura/decisions/requirements-index.tsv"])
         self.assertEqual(["R2"], self.cli("check", "--state", "head")["pending"])
 
     def test_staged_invalid_catalog_fails_whole_command(self):
-        stray = self.root / "systura/example/requirements/R7-stray.md"
+        stray = self.root / "systura/decisions/example/requirements/R7-stray.md"
         stray.write_text("# R7 Stray\n\nRevision: 1\n")
         self.git("add", "-A")
         stray.unlink()
@@ -399,7 +399,7 @@ class GitCliTests(unittest.TestCase):
         self.assertEqual("index", result["error"]["detail"]["input_state"])
 
     def test_symlinked_definition_is_rejected(self):
-        target = self.root / "systura/example/requirements/R1-record.md"
+        target = self.root / "systura/decisions/example/requirements/R1-record.md"
         moved = self.root / "elsewhere.md"
         target.rename(moved)
         target.symlink_to(moved)
@@ -462,8 +462,8 @@ class DiagnosticOrderTests(unittest.TestCase):
         (root / catalog.RELATIONSHIP_INDEX).write_bytes(model.parse().tsv())
         git_in(root, "add", "-A")
         git_in(root, "commit", "-qm", "model")
-        d1 = "systura/example/decisions/D1-record.md"
-        d2 = "systura/example/decisions/D2-record.md"
+        d1 = "systura/decisions/example/decisions/D1-record.md"
+        d2 = "systura/decisions/example/decisions/D2-record.md"
         for script, command in ((REVIEW, "validate"), (SCRIPT, "check")):
             with self.subTest(command=command):
                 result = subprocess.run([sys.executable, script, "--root", root, command],
@@ -480,14 +480,15 @@ class DiagnosticOrderTests(unittest.TestCase):
 class WorkingPathTypeTests(unittest.TestCase):
     def test_invalid_model_paths_fail_without_opening_special_files(self):
         cases = (
-            ("systura/example/requirements/R2-record.md", "fifo"),
-            ("systura/example/requirements/R2-record.md", "directory"),
-            ("systura/requirements-index.tsv", "fifo"),
-            ("systura/requirements-index.tsv", "directory"),
-            ("systura/example/requirements", "fifo"),
-            ("systura/example/requirements/archived", "file"),
-            ("systura/example", "file"),
-            ("systura/archived", "file"),
+            ("systura/decisions/example/requirements/R2-record.md", "fifo"),
+            ("systura/decisions/example/requirements/R2-record.md", "directory"),
+            ("systura/decisions/requirements-index.tsv", "fifo"),
+            ("systura/decisions/requirements-index.tsv", "directory"),
+            ("systura/decisions/example/requirements", "fifo"),
+            ("systura/decisions/example/requirements/archived", "file"),
+            ("systura/decisions/example", "file"),
+            ("systura/decisions/archived", "file"),
+            ("systura/decisions", "file"),
             ("systura", "file"),
         )
         for location, kind in cases:

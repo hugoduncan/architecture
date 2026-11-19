@@ -16,7 +16,7 @@ A model of project architecture
       ⟨write task_progress to task artifacts; touch state.md only on real feature/structure shift⟩
   | size(state.md) → small ∧ scannable(≤ ~30s)   ⟨grows → prune, ¬accrete⟩
 
-Use @systura.md for all system development work.
+Use @systura-decisions-protocol.md for all system development work.
 
 Add project-decisions.md and task-decisions.md to each munera task.  Record decisions in a format suitable for later inclusion in a systura model.
 

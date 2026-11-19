@@ -299,7 +299,7 @@ def init_proposal(root, head, arguments, paths):
     changed = sorted(p for p in proposed if proposed[p] != working.files.get(p))
     before = {p: working.files.get(p) for p in changed}
     after = {p: proposed[p] for p in changed}
-    writes = (path, f"systura/{catalog.definition_location(path)[1]}-index.tsv", catalog.RELATIONSHIP_INDEX)
+    writes = (path, f"{catalog.DECISIONS_ROOT}/{catalog.definition_location(path)[1]}-index.tsv", catalog.RELATIONSHIP_INDEX)
     operation = {"name": "preview-init-marker", "arguments": arguments, "conflicts": paths}
     request = publish.bound_request(root, head, operation, initial, before, after,
                                     writes=writes,

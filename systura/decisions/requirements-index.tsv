@@ -1,0 +1,81 @@
+CLI-R1	systura-cli	Operate Systura Models Reliably from the Command Line	systura/decisions/systura-cli/requirements/CLI-R1-operate-systura-models-reliably-from-the-command-line.md
+CLI-R10	systura-cli	Validate Records and Rebuild Derived Indexes	systura/decisions/systura-cli/requirements/CLI-R10-validate-records-and-rebuild-derived-indexes.md
+CLI-R11	systura-cli	Apply Explicit Changes Against Reviewed Inputs	systura/decisions/systura-cli/requirements/CLI-R11-apply-explicit-changes-against-reviewed-inputs.md
+CLI-R12	systura-cli	Maintain Navigation Without Changing Relationship Bases	systura/decisions/systura-cli/requirements/CLI-R12-maintain-navigation-without-changing-relationship-bases.md
+CLI-R13	systura-cli	Report and Reconcile Direct Relationship Bases	systura/decisions/systura-cli/requirements/CLI-R13-report-and-reconcile-direct-relationship-bases.md
+CLI-R14	systura-cli	Document and Distinguish Operation Results	systura/decisions/systura-cli/requirements/CLI-R14-document-and-distinguish-operation-results.md
+CLI-R15	systura-cli	Export a Coherent Node and Edge Dataset	systura/decisions/systura-cli/requirements/CLI-R15-export-a-coherent-node-and-edge-dataset.md
+CLI-R16	systura-cli	Maintain Prototype Maturity	systura/decisions/systura-cli/requirements/CLI-R16-maintain-prototype-maturity.md
+CLI-R17	systura-cli	Coordinate Local Repository Operations	systura/decisions/systura-cli/requirements/CLI-R17-coordinate-local-repository-operations.md
+CLI-R2	systura-cli	Make Relevant Model Information Accessible	systura/decisions/systura-cli/requirements/CLI-R2-make-relevant-model-information-accessible.md
+CLI-R3	systura-cli	Expose Structural Defects Without Damaging the Model	systura/decisions/systura-cli/requirements/CLI-R3-expose-structural-defects-without-damaging-the-model.md
+CLI-R4	systura-cli	Make Authorized Model Maintenance Safe and Low Effort	systura/decisions/systura-cli/requirements/CLI-R4-make-authorized-model-maintenance-safe-and-low-effort.md
+CLI-R5	systura-cli	Direct Review Attention Without Making the Judgment	systura/decisions/systura-cli/requirements/CLI-R5-direct-review-attention-without-making-the-judgment.md
+CLI-R6	systura-cli	Provide Predictable Interfaces for People and Automation	systura/decisions/systura-cli/requirements/CLI-R6-provide-predictable-interfaces-for-people-and-automation.md
+CLI-R7	systura-cli	Expose the Proposition Graph as Reusable Data	systura/decisions/systura-cli/requirements/CLI-R7-expose-the-proposition-graph-as-reusable-data.md
+CLI-R8	systura-cli	Retrieve Selected Propositions and Their Neighbors	systura/decisions/systura-cli/requirements/CLI-R8-retrieve-selected-propositions-and-their-neighbors.md
+CLI-R9	systura-cli	Retrieve Revision History Without Guessing Exact Content	systura/decisions/systura-cli/requirements/CLI-R9-retrieve-revision-history-without-guessing-exact-content.md
+EM-R1	entity-model-protocol	Keep Entity Models Language Independent and Bounded	systura/decisions/entity-model-protocol/requirements/EM-R1-keep-entity-models-language-independent-and-bounded.md
+EM-R2	entity-model-protocol	Support Multiple Independently Bounded Models	systura/decisions/entity-model-protocol/requirements/EM-R2-support-multiple-independently-bounded-models.md
+EM-R3	entity-model-protocol	Preserve Independent Model Lifecycle and References	systura/decisions/entity-model-protocol/requirements/EM-R3-preserve-independent-model-lifecycle-and-references.md
+KAOS-R1	kaos-skill	Provide a Reviewable Goal-oriented Model	systura/decisions/kaos-skill/requirements/KAOS-R1-provide-a-reviewable-goal-oriented-model.md
+KAOS-R10	kaos-skill	Respect the Authorized Modeling Scope	systura/decisions/kaos-skill/requirements/KAOS-R10-respect-the-authorized-modeling-scope.md
+KAOS-R11	kaos-skill	Resolve Material Intent Decisions	systura/decisions/kaos-skill/requirements/KAOS-R11-resolve-material-intent-decisions.md
+KAOS-R12	kaos-skill	Review Domain Evidence and External Responsibilities	systura/decisions/kaos-skill/requirements/KAOS-R12-review-domain-evidence-and-external-responsibilities.md
+KAOS-R2	kaos-skill	Define Scope Before Refinement	systura/decisions/kaos-skill/requirements/KAOS-R2-define-scope-before-refinement.md
+KAOS-R3	kaos-skill	Preserve Sources and Claim Status	systura/decisions/kaos-skill/requirements/KAOS-R3-preserve-sources-and-claim-status.md
+KAOS-R4	kaos-skill	Model Objects and Agent Capabilities	systura/decisions/kaos-skill/requirements/KAOS-R4-model-objects-and-agent-capabilities.md
+KAOS-R5	kaos-skill	Refine and Allocate Goals Explicitly	systura/decisions/kaos-skill/requirements/KAOS-R5-refine-and-allocate-goals-explicitly.md
+KAOS-R6	kaos-skill	Analyze Obstacles and Conditional Conflicts	systura/decisions/kaos-skill/requirements/KAOS-R6-analyze-obstacles-and-conditional-conflicts.md
+KAOS-R7	kaos-skill	Operationalize Each Selected Software Leaf	systura/decisions/kaos-skill/requirements/KAOS-R7-operationalize-each-selected-software-leaf.md
+KAOS-R8	kaos-skill	Check Coverage and Separate Verification from Validation	systura/decisions/kaos-skill/requirements/KAOS-R8-check-coverage-and-separate-verification-from-validation.md
+KAOS-R9	kaos-skill	Report Maturity and the Remaining Decision	systura/decisions/kaos-skill/requirements/KAOS-R9-report-maturity-and-the-remaining-decision.md
+R0	systura-decisions-protocol	Record System Develepmont as First Class Entities	systura/decisions/systura-decisions-protocol/requirements/R0-record-system-develepmont-as-first-class-entities.md
+R1	systura-decisions-protocol	Relevant Propositions are Discoverable	systura/decisions/systura-decisions-protocol/requirements/R1-relevant-propositions-are-discoverable.md
+R10	systura-decisions-protocol	Identify Decisions Needing Reconsideration	systura/decisions/systura-decisions-protocol/requirements/R10-identify-decisions-needing-reconsideration.md
+R11	task-010-relation-aware-reviews	Preserve Typed Review Identity	systura/decisions/task-010-relation-aware-reviews/requirements/R11-preserve-typed-review-identity.md
+R12	task-010-relation-aware-reviews	Preserve Immutable Review History	systura/decisions/task-010-relation-aware-reviews/requirements/R12-preserve-immutable-review-history.md
+R13	task-010-relation-aware-reviews	Detect Relation-specific Review Needs	systura/decisions/task-010-relation-aware-reviews/requirements/R13-detect-relation-specific-review-needs.md
+R14	task-010-relation-aware-reviews	Report Without Implied Governance Approval	systura/decisions/task-010-relation-aware-reviews/requirements/R14-report-without-implied-governance-approval.md
+R15	task-010-relation-aware-reviews	Preserve Existing Tooling Contracts	systura/decisions/task-010-relation-aware-reviews/requirements/R15-preserve-existing-tooling-contracts.md
+R16	task-010-relation-aware-reviews	Demonstrate Review Behavior and Document Limits	systura/decisions/task-010-relation-aware-reviews/requirements/R16-demonstrate-review-behavior-and-document-limits.md
+R17	systura-decisions-protocol	Make Protocol Standalone and Mechanistic	systura/decisions/systura-decisions-protocol/requirements/R17-make-protocol-standalone-and-mechanistic.md
+R18	systura-decisions-protocol	Preserve Revision Identity Across History Rewrites	systura/decisions/systura-decisions-protocol/requirements/R18-preserve-revision-identity-across-history-rewrites.md
+R19	task-012-material-revision-tooling	Parse Numbered Definitions and Pinned Relationships	systura/decisions/task-012-material-revision-tooling/requirements/R19-parse-numbered-definitions-and-pinned-relationships.md
+R2	systura-decisions-protocol	Sip Decision and Requirement Details	systura/decisions/systura-decisions-protocol/requirements/R2-sip-proposition-details.md
+R20	task-012-material-revision-tooling	Retrieve Material Revisions and Exact Historical Occurrences	systura/decisions/task-012-material-revision-tooling/requirements/R20-retrieve-material-revisions-and-exact-historical-occurrences.md
+R21	task-012-material-revision-tooling	Report Direct Pin Freshness Without Approval	systura/decisions/task-012-material-revision-tooling/requirements/R21-report-direct-pin-freshness-without-approval.md
+R22	task-012-material-revision-tooling	Record Explicit Revision and Pin Judgments Safely	systura/decisions/task-012-material-revision-tooling/requirements/R22-record-explicit-revision-and-pin-judgments-safely.md
+R23	task-012-material-revision-tooling	Preserve Pins Through Navigation and Lifecycle Maintenance	systura/decisions/task-012-material-revision-tooling/requirements/R23-preserve-pins-through-navigation-and-lifecycle-maintenance.md
+R24	task-012-material-revision-tooling	Replace SHA and Event Interfaces Without Compatibility Layers	systura/decisions/task-012-material-revision-tooling/requirements/R24-replace-sha-and-event-interfaces-without-compatibility-layers.md
+R25	task-012-material-revision-tooling	Demonstrate Protocol Conformance With Real Git Fixtures	systura/decisions/task-012-material-revision-tooling/requirements/R25-demonstrate-protocol-conformance-with-real-git-fixtures.md
+R26	task-012-material-revision-tooling	Provide Targeted Catalog Discovery	systura/decisions/task-012-material-revision-tooling/requirements/R26-provide-targeted-catalog-discovery.md
+R27	task-012-material-revision-tooling	Export the Complete Proposition Graph as Data	systura/decisions/task-012-material-revision-tooling/requirements/R27-export-the-complete-proposition-graph-as-data.md
+R28	systura-decisions-protocol	Scope the Protocol to Single-developer Use	systura/decisions/systura-decisions-protocol/requirements/R28-scope-the-protocol-to-single-developer-use.md
+R3	systura-decisions-protocol	Discover Incoming and Outgoing Relationships	systura/decisions/systura-decisions-protocol/requirements/R3-discover-incoming-and-outgoing-relationships.md
+R4	systura-decisions-protocol	Preserve Relationship Integrity	systura/decisions/systura-decisions-protocol/requirements/R4-preserve-relationship-integrity.md
+R5	systura-decisions-protocol	Preserve Independent Completeness	systura/decisions/systura-decisions-protocol/requirements/R5-preserve-independent-completeness.md
+R6	systura-decisions-protocol	Detect Outdated Information	systura/decisions/systura-decisions-protocol/requirements/R6-detect-outdated-information.md
+R7	systura-decisions-protocol	Minimize Mechanical Maintenance	systura/decisions/systura-decisions-protocol/requirements/R7-minimize-mechanical-maintenance.md
+R8	systura-decisions-protocol	Keep References Compact	systura/decisions/systura-decisions-protocol/requirements/R8-keep-references-compact.md
+R9	systura-decisions-protocol	Separate Supporting Evidence from Proposition Meaning	systura/decisions/systura-decisions-protocol/requirements/R9-separate-supporting-evidence-from-proposition-meaning.md
+VIEW-R1	systura-viewer	Explore and Review Systura Models	systura/decisions/systura-viewer/requirements/VIEW-R1-explore-and-review-systura-models.md
+VIEW-R10	systura-viewer	Prioritize Findings Without Hiding Their Meaning	systura/decisions/systura-viewer/requirements/VIEW-R10-prioritize-findings-without-hiding-their-meaning.md
+VIEW-R11	systura-viewer	Support Accessible Exploration and Review	systura/decisions/systura-viewer/requirements/VIEW-R11-support-accessible-exploration-and-review.md
+VIEW-R12	systura-viewer	Make Loading and Failure States Explicit	systura/decisions/systura-viewer/requirements/VIEW-R12-make-loading-and-failure-states-explicit.md
+VIEW-R13	systura-viewer	Keep Local Repository Operations Safe	systura/decisions/systura-viewer/requirements/VIEW-R13-keep-local-repository-operations-safe.md
+VIEW-R14	systura-viewer	Maintain Prototype Maturity	systura/decisions/systura-viewer/requirements/VIEW-R14-maintain-prototype-maturity.md
+VIEW-R15	systura-viewer	Use the Systura CLI as the Graph Provider	systura/decisions/systura-viewer/requirements/VIEW-R15-use-the-systura-cli-as-the-graph-provider.md
+VIEW-R16	systura-viewer	Use the Systura CLI for Model Operations	systura/decisions/systura-viewer/requirements/VIEW-R16-use-the-systura-cli-for-model-operations.md
+VIEW-R17	systura-viewer	Keep the Repository Authoritative	systura/decisions/systura-viewer/requirements/VIEW-R17-keep-the-repository-authoritative.md
+VIEW-R18	systura-viewer	Coexist with Editors and Git Operations	systura/decisions/systura-viewer/requirements/VIEW-R18-coexist-with-editors-and-git-operations.md
+VIEW-R19	systura-viewer	Make CLI Compatibility and Availability Explicit	systura/decisions/systura-viewer/requirements/VIEW-R19-make-cli-compatibility-and-availability-explicit.md
+VIEW-R2	systura-viewer	Explore Propositions Without Losing Context	systura/decisions/systura-viewer/requirements/VIEW-R2-explore-propositions-without-losing-context.md
+VIEW-R20	systura-viewer	Operate Locally Without Hosted Dependencies	systura/decisions/systura-viewer/requirements/VIEW-R20-operate-locally-without-hosted-dependencies.md
+VIEW-R3	systura-viewer	Inspect Directed Typed Relationships	systura/decisions/systura-viewer/requirements/VIEW-R3-inspect-directed-typed-relationships.md
+VIEW-R4	systura-viewer	Identify Model State and Evidence Scope	systura/decisions/systura-viewer/requirements/VIEW-R4-identify-model-state-and-evidence-scope.md
+VIEW-R5	systura-viewer	Distinguish Consistency Findings from Review Judgments	systura/decisions/systura-viewer/requirements/VIEW-R5-distinguish-consistency-findings-from-review-judgments.md
+VIEW-R6	systura-viewer	Inspect the Evidence for a Local Link Review	systura/decisions/systura-viewer/requirements/VIEW-R6-inspect-the-evidence-for-a-local-link-review.md
+VIEW-R7	systura-viewer	Confirm No Source Change for One Outdated Link	systura/decisions/systura-viewer/requirements/VIEW-R7-confirm-no-source-change-for-one-outdated-link.md
+VIEW-R8	systura-viewer	Apply Review Updates to the Working Repository	systura/decisions/systura-viewer/requirements/VIEW-R8-apply-review-updates-to-the-working-repository.md
+VIEW-R9	systura-viewer	Adapt Representation to Semantic Context	systura/decisions/systura-viewer/requirements/VIEW-R9-adapt-representation-to-semantic-context.md

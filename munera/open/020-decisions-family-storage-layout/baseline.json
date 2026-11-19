@@ -1,0 +1,1345 @@
+{
+  "head": "06261131199f3079029e5c4dc165f69456219f2c",
+  "records": {
+    "CLI-D1": {
+      "model": "systura-cli",
+      "title": "Use One Operation Lock and Atomic File Replacement",
+      "path": "systura/systura-cli/decisions/CLI-D1-use-one-operation-lock-and-atomic-file-replacement.md",
+      "revision": 1,
+      "sha256": "82d1251ce9642c9e92307a8e360306751d6050b7a2cb74e6e2271b92277e65fc"
+    },
+    "D1": {
+      "model": "systura",
+      "title": "Use TSV for index files",
+      "path": "systura/systura/decisions/D1-use-TSV-for-index-files.md",
+      "revision": 1,
+      "sha256": "5bdc979689052c730433b46ccb234a2a9b55db24e6e2dfdd66117d48f7b60160"
+    },
+    "D10": {
+      "model": "systura",
+      "title": "Maintain Document Authority",
+      "path": "systura/systura/decisions/D10-maintain-document-authority.md",
+      "revision": 1,
+      "sha256": "36c0e1cff6be9e15969263622348ec820ed70bc8d31219d88ce6b61f37f5c095"
+    },
+    "D14": {
+      "model": "systura",
+      "title": "Automate Navigation and Index Maintenance",
+      "path": "systura/systura/decisions/D14-automate-navigation-and-index-maintenance.md",
+      "revision": 1,
+      "sha256": "8bb393ec596e0a95584ce20675ce04f04a3fffae86bd3ecce72261659827cd9a"
+    },
+    "D15": {
+      "model": "systura",
+      "title": "Treat Attachments as Unversioned Supporting Evidence",
+      "path": "systura/systura/decisions/D15-treat-attachments-as-unversioned-supporting-evidence.md",
+      "revision": 1,
+      "sha256": "802de03b36f62277d520445e474b5fd6e7f307a3ccc18d11460ebd89c13980be"
+    },
+    "D17": {
+      "model": "task-010-relation-aware-reviews",
+      "title": "Normalize Typed Streams Without Migrating Events",
+      "path": "systura/task-010-relation-aware-reviews/decisions/D17-normalize-typed-streams-without-migrating-events.md",
+      "revision": 1,
+      "sha256": "59bd07ee9096ccd6ad93d4048e46100810cef46cd99391278cbe5db5c5a3a090"
+    },
+    "D18": {
+      "model": "task-010-relation-aware-reviews",
+      "title": "Extend Assess With Explicit Relation Selection",
+      "path": "systura/task-010-relation-aware-reviews/decisions/D18-extend-assess-with-explicit-relation-selection.md",
+      "revision": 1,
+      "sha256": "6952f960f1ed9a28e78e1a290dac48ca1012f5bfa0e2e3bbf681eb86a7150da4"
+    },
+    "D19": {
+      "model": "task-010-relation-aware-reviews",
+      "title": "Separate Review Report From Dependency Check",
+      "path": "systura/task-010-relation-aware-reviews/decisions/D19-separate-review-report-from-dependency-check.md",
+      "revision": 1,
+      "sha256": "fdc31243f8159c05696652ab4614d57c6bbd52e798ea6fda2efb6f9b3b92b003"
+    },
+    "D2": {
+      "model": "systura",
+      "title": "Use Separate File for each Proposition",
+      "path": "systura/systura/decisions/D2-use-separate-file-for-each-item.md",
+      "revision": 1,
+      "sha256": "e78e03203e6d6672ccc90cfaf76af74de72619d68e48f2664263250e02807bb1"
+    },
+    "D20": {
+      "model": "task-010-relation-aware-reviews",
+      "title": "Verify With Real Git Acceptance Fixtures",
+      "path": "systura/task-010-relation-aware-reviews/decisions/D20-verify-with-real-git-acceptance-fixtures.md",
+      "revision": 1,
+      "sha256": "6d058acf7853abcd5fe48ff8a1a16f49b731bbbdcb32134e43390a04ee455dd1"
+    },
+    "D21": {
+      "model": "systura",
+      "title": "Use Per-proposition Revision Numbers",
+      "path": "systura/systura/decisions/D21-use-per-proposition-revision-numbers.md",
+      "revision": 1,
+      "sha256": "eafedeba9aa8da68947dab6c63572da063970678a4a91122713d47c864908212"
+    },
+    "D22": {
+      "model": "systura",
+      "title": "Use Revision-pinned Links for Local Review",
+      "path": "systura/systura/decisions/D22-use-revision-pinned-links-for-local-review.md",
+      "revision": 1,
+      "sha256": "9c228bf9c0b0511f1f607655aad7a6cdb84f58da81da3aaaa3d683b209b157dc"
+    },
+    "D23": {
+      "model": "systura",
+      "title": "Require Proposition Fields and Revision Metadata",
+      "path": "systura/systura/decisions/D23-require-proposition-fields-and-revision-metadata.md",
+      "revision": 1,
+      "sha256": "45d67229faad31691e7d84ae1ff8e442324763e7cdaac0aa000085c56d81ccf1"
+    },
+    "D24": {
+      "model": "systura",
+      "title": "Pin Reviewable Relationship Target Revisions",
+      "path": "systura/systura/decisions/D24-pin-reviewable-relationship-target-revisions.md",
+      "revision": 1,
+      "sha256": "7fbbe9566d216cd934674737e4b5bf977c58f8f6d1cc166adeaecac3a5b8f816"
+    },
+    "D25": {
+      "model": "task-012-material-revision-tooling",
+      "title": "Share One Numbered Catalog and Typed Link Model",
+      "path": "systura/task-012-material-revision-tooling/decisions/D25-share-one-numbered-catalog-and-typed-link-model.md",
+      "revision": 1,
+      "sha256": "9645a0426e2522d659af16717a78a7515f03d2b1886a103270f881338e323a5b"
+    },
+    "D26": {
+      "model": "task-012-material-revision-tooling",
+      "title": "Index Retained Numbered Occurrences Per Invocation",
+      "path": "systura/task-012-material-revision-tooling/decisions/D26-index-retained-numbered-occurrences-per-invocation.md",
+      "revision": 1,
+      "sha256": "458bbdc04ac2008ff11b57588d4ddad803187e10ba3a5f8ea546461771111e62"
+    },
+    "D27": {
+      "model": "task-012-material-revision-tooling",
+      "title": "Expose Freshness Queries and Explicit Authoring Commands",
+      "path": "systura/task-012-material-revision-tooling/decisions/D27-expose-freshness-queries-and-explicit-authoring-commands.md",
+      "revision": 1,
+      "sha256": "1cce284cb85f4f89ecb3079e9856b191c8929373b4a9fea73286cdb5222e4244"
+    },
+    "D28": {
+      "model": "task-012-material-revision-tooling",
+      "title": "Share Guarded Publication Across All Record Writers",
+      "path": "systura/task-012-material-revision-tooling/decisions/D28-share-guarded-publication-across-all-record-writers.md",
+      "revision": 1,
+      "sha256": "57eed413782f21591d804d02d2b9124683e27002e7e1066eafac5624cff78e68"
+    },
+    "D29": {
+      "model": "task-012-material-revision-tooling",
+      "title": "Keep Semantic Review Separate From Mechanical Freshness",
+      "path": "systura/task-012-material-revision-tooling/decisions/D29-keep-semantic-review-separate-from-mechanical-freshness.md",
+      "revision": 1,
+      "sha256": "a967c7f6bec44ba38f90f35af29272d78560ef8380ef4ef1273eeb50f0c074fb"
+    },
+    "D3": {
+      "model": "systura",
+      "title": "Use Markdown for Proposition Definitions",
+      "path": "systura/systura/decisions/D3-use-markdown-for-proposition-definitions.md",
+      "revision": 1,
+      "sha256": "54c152ddb907b502c11f2f836f6f9ddadc9de67496b3f11e4f51589e14241dff"
+    },
+    "D30": {
+      "model": "task-012-material-revision-tooling",
+      "title": "Verify With Real Git and Fault-oriented Acceptance Cases",
+      "path": "systura/task-012-material-revision-tooling/decisions/D30-verify-with-real-git-and-fault-oriented-acceptance-cases.md",
+      "revision": 1,
+      "sha256": "f00b5c16d4eae65db1f66980074a19581f780a93f6971665b71e3e9360131e9b"
+    },
+    "D31": {
+      "model": "systura",
+      "title": "Express Requirement Refinement Explicitly",
+      "path": "systura/systura/decisions/D31-express-requirement-refinement-explicitly.md",
+      "revision": 1,
+      "sha256": "20c5fa857c3e0ae65d6c36185e3c74b42098cab3189865ce1df7646df379ae90"
+    },
+    "D32": {
+      "model": "task-012-material-revision-tooling",
+      "title": "Project Discovery and Graph Data from Captured Catalogs",
+      "path": "systura/task-012-material-revision-tooling/decisions/D32-project-discovery-and-graph-data-from-captured-catalogs.md",
+      "revision": 1,
+      "sha256": "ae6b78c9c0204ca320b37a7e51fa866350cf8ab2217345df532cdb2c65b253c2"
+    },
+    "D33": {
+      "model": "systura",
+      "title": "Leave Concurrency Policy to Implementations",
+      "path": "systura/systura/decisions/D33-leave-concurrency-policy-to-implementations.md",
+      "revision": 1,
+      "sha256": "570ebfd642d4f983f1cf5ed0ecf04f2c414b3d934db8db37de7cfc27ef1d6e12"
+    },
+    "D34": {
+      "model": "systura",
+      "title": "Name the Family Systura with Decisions and Entities Protocols",
+      "path": "systura/systura/decisions/D34-name-the-family-systura-with-decisions-and-entities-protocols.md",
+      "revision": 1,
+      "sha256": "e36c0855faf2e66ec4198cede4f945cbdd308b94d76082b6d47e92b0cf430663"
+    },
+    "D35": {
+      "model": "systura",
+      "title": "Call the Decisions Grouping Scope a Model",
+      "path": "systura/systura/decisions/D35-call-the-decisions-grouping-scope-a-model.md",
+      "revision": 1,
+      "sha256": "bc2a700ebe497db78b9109198d952924d95e49505dc01c2f9b1d6942ea04d715"
+    },
+    "D5": {
+      "model": "systura",
+      "title": "Generate Relationship Index from Definitions",
+      "path": "systura/systura/decisions/D5-generate-relationship-index-from-definitions.md",
+      "revision": 1,
+      "sha256": "af5fcec74a13d14327b7e08ed2a2316f70fdf36cb5731ee51f9e65ecb39d092b"
+    },
+    "D6": {
+      "model": "systura",
+      "title": "Preserve Repository-wide Proposition Identity",
+      "path": "systura/systura/decisions/D6-preserve-repository-wide-proposition-identity.md",
+      "revision": 1,
+      "sha256": "40d7833883f792ac0b9a558c05ccd644be5ad2cfbd1c69db1b979244a0ad8076"
+    },
+    "D9": {
+      "model": "systura",
+      "title": "Keep Protocol and Development Description Independent",
+      "path": "systura/systura/decisions/D9-keep-protocol-and-development-description-independent.md",
+      "revision": 1,
+      "sha256": "227c4eaa3037fa7c45fb5fc3c4fd2f7148626b71aedd07d28b64acd5a3950292"
+    },
+    "EM-D1": {
+      "model": "entity-model-protocol",
+      "title": "Separate Entity Model and Decision Protocols",
+      "path": "systura/entity-model-protocol/decisions/EM-D1-separate-entity-model-and-decision-protocols.md",
+      "revision": 1,
+      "sha256": "ea39b5f5db6e27c3b5544e1792c7317306c5428415b44b307037636b537fe993"
+    },
+    "EM-D3": {
+      "model": "entity-model-protocol",
+      "title": "Use Semantic Model IDs and Prefixed Entity IDs",
+      "path": "systura/entity-model-protocol/decisions/EM-D3-use-semantic-model-ids-and-prefixed-entity-ids.md",
+      "revision": 1,
+      "sha256": "83f062f5b8b95491a698351fb34468d3c9fa89790cd927882ebf4f663287329e"
+    },
+    "KAOS-D1": {
+      "model": "kaos-skill",
+      "title": "Use Explicit Goal Groups and Single-agent Leaves",
+      "path": "systura/kaos-skill/decisions/KAOS-D1-use-explicit-goal-groups-and-single-agent-leaves.md",
+      "revision": 1,
+      "sha256": "fb5306b8f182c75597a089c00905fccad4f8862177880c20535b7ef3f46f61c5"
+    },
+    "KAOS-D2": {
+      "model": "kaos-skill",
+      "title": "Keep Unresolved Models Explicitly Draft",
+      "path": "systura/kaos-skill/decisions/KAOS-D2-keep-unresolved-models-explicitly-draft.md",
+      "revision": 1,
+      "sha256": "5b9e7dda2d7785977e3e66248ae35657da9e58e8c9cd9bfa675afa43cefa6bab"
+    },
+    "KAOS-D3": {
+      "model": "kaos-skill",
+      "title": "Preserve KAOS Semantics Beside Systura Records",
+      "path": "systura/kaos-skill/decisions/KAOS-D3-preserve-kaos-semantics-beside-systura-records.md",
+      "revision": 1,
+      "sha256": "aecdde6a50ac23ffde28a3e02449627d45a1e31c573d142d0236b8aa3c2c966a"
+    },
+    "VIEW-D1": {
+      "model": "systura-viewer",
+      "title": "Use Browser-based Local Delivery",
+      "path": "systura/systura-viewer/decisions/VIEW-D1-use-browser-based-local-delivery.md",
+      "revision": 1,
+      "sha256": "397d5a6eba08ba3c0e6b2bd8fd112e080acd468229f0ef6784d9c18ec488d985"
+    },
+    "VIEW-D10": {
+      "model": "systura-viewer",
+      "title": "Restrict Service Resources and Origins",
+      "path": "systura/systura-viewer/decisions/VIEW-D10-restrict-service-resources-and-origins.md",
+      "revision": 1,
+      "sha256": "3e2785a4644d03189ead2ac7f0cabf7d44218da753488977653f0019cddea847"
+    },
+    "VIEW-D12": {
+      "model": "systura-viewer",
+      "title": "Use Desktop Chromium with Basic Accessibility Checks",
+      "path": "systura/systura-viewer/decisions/VIEW-D12-use-desktop-chromium-with-basic-accessibility-checks.md",
+      "revision": 1,
+      "sha256": "2be95058ff4db905f64dbd63c388e267535708fa92a26b955b69334e78b26115"
+    },
+    "VIEW-D13": {
+      "model": "systura-viewer",
+      "title": "Compose link evidence from separate public reads with an agreement check",
+      "path": "systura/systura-viewer/decisions/VIEW-D13-compose-link-evidence-from-separate-public-reads-with-an-agreement-check.md",
+      "revision": 1,
+      "sha256": "ece8e6560f14ce82006e53091a3901621b2aa2e6c8391d0df9f9b81a5655aaa6"
+    },
+    "VIEW-D14": {
+      "model": "systura-viewer",
+      "title": "Require explicit choice among same-revision occurrences",
+      "path": "systura/systura-viewer/decisions/VIEW-D14-require-explicit-choice-among-same-revision-occurrences.md",
+      "revision": 1,
+      "sha256": "d0e074452a9ae7e32b44ac53d2c97e4c3dd6eccd4b6a9f187fa33feff7108354"
+    },
+    "VIEW-D15": {
+      "model": "systura-viewer",
+      "title": "Compare basis and current target as labeled literal panes",
+      "path": "systura/systura-viewer/decisions/VIEW-D15-compare-basis-and-current-target-as-labeled-literal-panes.md",
+      "revision": 1,
+      "sha256": "47a715a76e9ceae786d87f754f5bf8792918f7e7380ed0a4bcabc30274ad1399"
+    },
+    "VIEW-D16": {
+      "model": "systura-viewer",
+      "title": "Resolve representation by override, region default, then fallback",
+      "path": "systura/systura-viewer/decisions/VIEW-D16-resolve-representation-by-override-region-default-then-fallback.md",
+      "revision": 1,
+      "sha256": "c4e064a496303ea6af73045ccd58c7bf6cc1ea0d7bc7e92a7160b57087ac2c1e"
+    },
+    "VIEW-D17": {
+      "model": "systura-viewer",
+      "title": "Keep structural and freshness findings as separate streams",
+      "path": "systura/systura-viewer/decisions/VIEW-D17-keep-structural-and-freshness-findings-as-separate-streams.md",
+      "revision": 1,
+      "sha256": "fbfb7acff34f8f7623bdcdf84efe657768b5a055e4b8b59759fe3de22cca7386"
+    },
+    "VIEW-D19": {
+      "model": "systura-viewer",
+      "title": "Use one global state selector for model reads",
+      "path": "systura/systura-viewer/decisions/VIEW-D19-use-one-global-state-selector-for-model-reads.md",
+      "revision": 1,
+      "sha256": "c06cc6847ca486cdfc7aa48d21016ec27cbd83820d8a61e07d665f68a393f869"
+    },
+    "VIEW-D2": {
+      "model": "systura-viewer",
+      "title": "Check Material Revisions and Pins Before Confirmation",
+      "path": "systura/systura-viewer/decisions/VIEW-D2-check-material-revisions-and-pins-before-confirmation.md",
+      "revision": 1,
+      "sha256": "d1fa1c8867df6918f653206aa0b7e612deb2987a48ff6e14c6a2804d2ec11829"
+    },
+    "VIEW-D20": {
+      "model": "systura-viewer",
+      "title": "Accept known-conflict files only at startup",
+      "path": "systura/systura-viewer/decisions/VIEW-D20-accept-known-conflict-files-only-at-startup.md",
+      "revision": 1,
+      "sha256": "1fdc83aecae0636075ba01d27726726f50025770760a6a609e0d17b03c8150f7"
+    },
+    "VIEW-D21": {
+      "model": "systura-viewer",
+      "title": "Limit verification of prototype viewer tasks to a test budget",
+      "path": "systura/systura-viewer/decisions/VIEW-D21-limit-verification-of-prototype-viewer-tasks-to-a-test-budget.md",
+      "revision": 1,
+      "sha256": "9deb8c650927546f681670ea4a78e202926914ecf944a4c0049bf54c550cc285"
+    },
+    "VIEW-D22": {
+      "model": "systura-viewer",
+      "title": "Inject nullable read infrastructure",
+      "path": "systura/systura-viewer/decisions/VIEW-D22-inject-nullable-read-infrastructure.md",
+      "revision": 1,
+      "sha256": "39de07f50f0f8b2ce3b33c41838358fbfdfc51359b47bf0ab8936de119a36816"
+    },
+    "VIEW-D23": {
+      "model": "systura-viewer",
+      "title": "Use a graph-first layout with a visible definition",
+      "path": "systura/systura-viewer/decisions/VIEW-D23-use-a-graph-first-layout-with-a-visible-definition.md",
+      "revision": 1,
+      "sha256": "50aaa480288fb07dc10617025cf43b4d47029d2da78b8e9e7da5bb11899ecdd5"
+    },
+    "VIEW-D24": {
+      "model": "systura-viewer",
+      "title": "Keep model summary filters and make neighborhood nodes selectable",
+      "path": "systura/systura-viewer/decisions/VIEW-D24-keep-model-summary-filters-and-make-neighborhood-nodes-selectable.md",
+      "revision": 1,
+      "sha256": "67600d737a6badfe76f475a33aeaa0ec579065e96650ba0854563aa4be999cec"
+    },
+    "VIEW-D25": {
+      "model": "systura-viewer",
+      "title": "Annotate relationship titles from the graph observation",
+      "path": "systura/systura-viewer/decisions/VIEW-D25-annotate-relationship-titles-from-the-graph-observation.md",
+      "revision": 1,
+      "sha256": "2878d423054697f7a43b92c2579e5e6e77cc7a6e5715aace650e8b105d0bc164"
+    },
+    "VIEW-D26": {
+      "model": "systura-viewer",
+      "title": "Derive link attention from separate freshness observations",
+      "path": "systura/systura-viewer/decisions/VIEW-D26-derive-link-attention-from-separate-freshness-observations.md",
+      "revision": 1,
+      "sha256": "a04707aac78ccfb56037f8f62a043530a8bdd6d8f795320aecf6460ea1aae8d3"
+    },
+    "VIEW-D27": {
+      "model": "systura-viewer",
+      "title": "Provide three graph modes with fixed model-map coordinates",
+      "path": "systura/systura-viewer/decisions/VIEW-D27-provide-three-graph-modes-with-fixed-model-map-coordinates.md",
+      "revision": 1,
+      "sha256": "db19df6ad5c34c3ae80e99a4257d5b0c746a72b40995d928cee5009a66874735"
+    },
+    "VIEW-D28": {
+      "model": "systura-viewer",
+      "title": "Bundle and wrap large neighborhoods without hiding attention",
+      "path": "systura/systura-viewer/decisions/VIEW-D28-bundle-and-wrap-large-neighborhoods-without-hiding-attention.md",
+      "revision": 1,
+      "sha256": "1711b22b1758d37447e55454af7d26b4b32546c02cfa3d64ff315d4693b44efb"
+    },
+    "VIEW-D29": {
+      "model": "systura-viewer",
+      "title": "Use multi-select proposition type filters",
+      "path": "systura/systura-viewer/decisions/VIEW-D29-use-multi-select-proposition-type-filters.md",
+      "revision": 1,
+      "sha256": "349277e9b99009755f1b110d8aeb64965c2b510d17b61802148b767f62fee1bb"
+    },
+    "VIEW-D3": {
+      "model": "systura-viewer",
+      "title": "Use a Request Token and Localhost by Default",
+      "path": "systura/systura-viewer/decisions/VIEW-D3-use-a-request-token-and-localhost-by-default.md",
+      "revision": 1,
+      "sha256": "1221d5085e7e7de9d87061e92f855f1aa831b750f3d1a79868d90f4e54efe23b"
+    },
+    "VIEW-D30": {
+      "model": "systura-viewer",
+      "title": "Use the systura/2 Same-checkout CLI Contract",
+      "path": "systura/systura-viewer/decisions/VIEW-D30-use-the-systura-2-same-checkout-cli-contract.md",
+      "revision": 1,
+      "sha256": "096b1d6cada794c145ec65d8941edcd5a77aa348eaeeebdd3f2e77f6004b17dd"
+    },
+    "VIEW-D4": {
+      "model": "systura-viewer",
+      "title": "Use a Dependency-light Python and Browser Stack",
+      "path": "systura/systura-viewer/decisions/VIEW-D4-use-a-dependency-light-python-and-browser-stack.md",
+      "revision": 1,
+      "sha256": "78eeb0e737fdb646441ffae360fcf70098dd0ae01c11ad0da1ecabaaabb14c07"
+    },
+    "VIEW-D5": {
+      "model": "systura-viewer",
+      "title": "Use Same-origin HTTP and JSON",
+      "path": "systura/systura-viewer/decisions/VIEW-D5-use-same-origin-http-and-json.md",
+      "revision": 1,
+      "sha256": "7d345b91977e1167760322ece6732bcf70301627ea9c7e2817199050a94d89a4"
+    },
+    "VIEW-D6": {
+      "model": "systura-viewer",
+      "title": "Bind One Foreground Service to One Worktree",
+      "path": "systura/systura-viewer/decisions/VIEW-D6-bind-one-foreground-service-to-one-worktree.md",
+      "revision": 1,
+      "sha256": "b69f233ef871d0f1e259d99adf169a70a0e9d1391fb8cd35dff7cc37c9539485"
+    },
+    "VIEW-D8": {
+      "model": "systura-viewer",
+      "title": "Use Direct Semantic Inputs Before a Context Framework",
+      "path": "systura/systura-viewer/decisions/VIEW-D8-use-direct-semantic-inputs-before-a-context-framework.md",
+      "revision": 1,
+      "sha256": "2eb51df9ecdacf1049157429210929af595ba17536846106860b854b05bded06"
+    },
+    "VIEW-D9": {
+      "model": "systura-viewer",
+      "title": "Display Definition Content as Literal Text",
+      "path": "systura/systura-viewer/decisions/VIEW-D9-display-definition-content-as-literal-text.md",
+      "revision": 1,
+      "sha256": "45259d99d7c5abe15eed1334b834d1d54f22677c332ab648263edde17f16c0fb"
+    },
+    "CLI-R1": {
+      "model": "systura-cli",
+      "title": "Operate Systura Models Reliably from the Command Line",
+      "path": "systura/systura-cli/requirements/CLI-R1-operate-systura-models-reliably-from-the-command-line.md",
+      "revision": 1,
+      "sha256": "0d6f7e9364fabb04e5c6e9850b761dd7b6fed4325056cd54f4f3264541037c14"
+    },
+    "CLI-R10": {
+      "model": "systura-cli",
+      "title": "Validate Records and Rebuild Derived Indexes",
+      "path": "systura/systura-cli/requirements/CLI-R10-validate-records-and-rebuild-derived-indexes.md",
+      "revision": 1,
+      "sha256": "cb7f8d1232e39b4641606c8dacf185e11650d30249219ccb3a16772aa3352b4c"
+    },
+    "CLI-R11": {
+      "model": "systura-cli",
+      "title": "Apply Explicit Changes Against Reviewed Inputs",
+      "path": "systura/systura-cli/requirements/CLI-R11-apply-explicit-changes-against-reviewed-inputs.md",
+      "revision": 1,
+      "sha256": "34270f84e5a06f32bfb5614d14f0b61fd5c78e840441282297bc4b38507bb3b2"
+    },
+    "CLI-R12": {
+      "model": "systura-cli",
+      "title": "Maintain Navigation Without Changing Relationship Bases",
+      "path": "systura/systura-cli/requirements/CLI-R12-maintain-navigation-without-changing-relationship-bases.md",
+      "revision": 1,
+      "sha256": "1b9042919fbf5349b3fa0f9e32642152dedcc642b2cd58023e1bcb0a96274b55"
+    },
+    "CLI-R13": {
+      "model": "systura-cli",
+      "title": "Report and Reconcile Direct Relationship Bases",
+      "path": "systura/systura-cli/requirements/CLI-R13-report-and-reconcile-direct-relationship-bases.md",
+      "revision": 1,
+      "sha256": "a4b65cb29851e3ea6788ae755c62b60baa2086f271a5b280fba7bdb5f93aa552"
+    },
+    "CLI-R14": {
+      "model": "systura-cli",
+      "title": "Document and Distinguish Operation Results",
+      "path": "systura/systura-cli/requirements/CLI-R14-document-and-distinguish-operation-results.md",
+      "revision": 1,
+      "sha256": "7c96357401f5af39da5131c42409833c8521d12122b900fe7315505a2d7aa9ba"
+    },
+    "CLI-R15": {
+      "model": "systura-cli",
+      "title": "Export a Coherent Node and Edge Dataset",
+      "path": "systura/systura-cli/requirements/CLI-R15-export-a-coherent-node-and-edge-dataset.md",
+      "revision": 1,
+      "sha256": "0fc386860ccd53e71909e39d93377519293bc4af1086ef3c07f4bfc9943894af"
+    },
+    "CLI-R16": {
+      "model": "systura-cli",
+      "title": "Maintain Prototype Maturity",
+      "path": "systura/systura-cli/requirements/CLI-R16-maintain-prototype-maturity.md",
+      "revision": 1,
+      "sha256": "111d411879b44fb11e189855144c06643bab46e870e802daf2d04a9edf3d43d5"
+    },
+    "CLI-R17": {
+      "model": "systura-cli",
+      "title": "Coordinate Local Repository Operations",
+      "path": "systura/systura-cli/requirements/CLI-R17-coordinate-local-repository-operations.md",
+      "revision": 1,
+      "sha256": "cd6ca33b8d6656f91de304ebbcce4451becc457ba991ddbea6b1912b404e620f"
+    },
+    "CLI-R2": {
+      "model": "systura-cli",
+      "title": "Make Relevant Model Information Accessible",
+      "path": "systura/systura-cli/requirements/CLI-R2-make-relevant-model-information-accessible.md",
+      "revision": 1,
+      "sha256": "0c07ec394f6e28f5e04a834b61b06f1199674747c7c741151ca8488009715a1a"
+    },
+    "CLI-R3": {
+      "model": "systura-cli",
+      "title": "Expose Structural Defects Without Damaging the Model",
+      "path": "systura/systura-cli/requirements/CLI-R3-expose-structural-defects-without-damaging-the-model.md",
+      "revision": 1,
+      "sha256": "1345bc9b76a624e75ce9dc2f7366c2e3fdda068ae0d1a8b9024e8af4321a748b"
+    },
+    "CLI-R4": {
+      "model": "systura-cli",
+      "title": "Make Authorized Model Maintenance Safe and Low Effort",
+      "path": "systura/systura-cli/requirements/CLI-R4-make-authorized-model-maintenance-safe-and-low-effort.md",
+      "revision": 1,
+      "sha256": "bdbea5597c43696728c211fbb6a59185cd856a9cdc65e686b26e44aa8aae74ea"
+    },
+    "CLI-R5": {
+      "model": "systura-cli",
+      "title": "Direct Review Attention Without Making the Judgment",
+      "path": "systura/systura-cli/requirements/CLI-R5-direct-review-attention-without-making-the-judgment.md",
+      "revision": 1,
+      "sha256": "aadb630dfe21ca7880d9db1409f6b9ca076f8b8c181e6c7ef589147b74db13c7"
+    },
+    "CLI-R6": {
+      "model": "systura-cli",
+      "title": "Provide Predictable Interfaces for People and Automation",
+      "path": "systura/systura-cli/requirements/CLI-R6-provide-predictable-interfaces-for-people-and-automation.md",
+      "revision": 1,
+      "sha256": "ee892f3fe43d29ad54778a40ebcb37efb370cd69edfa869904bbadeba65de00b"
+    },
+    "CLI-R7": {
+      "model": "systura-cli",
+      "title": "Expose the Proposition Graph as Reusable Data",
+      "path": "systura/systura-cli/requirements/CLI-R7-expose-the-proposition-graph-as-reusable-data.md",
+      "revision": 1,
+      "sha256": "8286121048a1e3eb07dad0894b771ce1f1fa55a7c77ca5b758892b7a061ef0a2"
+    },
+    "CLI-R8": {
+      "model": "systura-cli",
+      "title": "Retrieve Selected Propositions and Their Neighbors",
+      "path": "systura/systura-cli/requirements/CLI-R8-retrieve-selected-propositions-and-their-neighbors.md",
+      "revision": 1,
+      "sha256": "7f2f38b2e33815d56302e0bef9e866be14645e8cf75fae830af0c53d775e096c"
+    },
+    "CLI-R9": {
+      "model": "systura-cli",
+      "title": "Retrieve Revision History Without Guessing Exact Content",
+      "path": "systura/systura-cli/requirements/CLI-R9-retrieve-revision-history-without-guessing-exact-content.md",
+      "revision": 1,
+      "sha256": "f9de58f32a74b6e209261f765605c7270c47fe6ff54f99b5c0422aa68b3f2d4f"
+    },
+    "EM-R1": {
+      "model": "entity-model-protocol",
+      "title": "Keep Entity Models Language Independent and Bounded",
+      "path": "systura/entity-model-protocol/requirements/EM-R1-keep-entity-models-language-independent-and-bounded.md",
+      "revision": 1,
+      "sha256": "34d6bce72b2aa95f86dfcf3aaa8846f896d85a7248e5b4a31c654257822c7190"
+    },
+    "EM-R2": {
+      "model": "entity-model-protocol",
+      "title": "Support Multiple Independently Bounded Models",
+      "path": "systura/entity-model-protocol/requirements/EM-R2-support-multiple-independently-bounded-models.md",
+      "revision": 2,
+      "sha256": "736f238dc3c51d95e29f8553c645c5f899aaa1d149ca0239fb300e75709ee89b"
+    },
+    "EM-R3": {
+      "model": "entity-model-protocol",
+      "title": "Preserve Independent Model Lifecycle and References",
+      "path": "systura/entity-model-protocol/requirements/EM-R3-preserve-independent-model-lifecycle-and-references.md",
+      "revision": 1,
+      "sha256": "f48a77d825cb34f34ffb36d2704cadcef48c01d38ec464eafff25e06bbe4cc3f"
+    },
+    "KAOS-R1": {
+      "model": "kaos-skill",
+      "title": "Provide a Reviewable Goal-oriented Model",
+      "path": "systura/kaos-skill/requirements/KAOS-R1-provide-a-reviewable-goal-oriented-model.md",
+      "revision": 1,
+      "sha256": "edefe6dfc1f8e14a013c7690337a4bcbbb1e2104eb445b23c09e6b9c63712467"
+    },
+    "KAOS-R10": {
+      "model": "kaos-skill",
+      "title": "Respect the Authorized Modeling Scope",
+      "path": "systura/kaos-skill/requirements/KAOS-R10-respect-the-authorized-modeling-scope.md",
+      "revision": 1,
+      "sha256": "4f467d03b0526ac2116b8344557e4b41ec18d1485c040cc44d5f00628a5c94e2"
+    },
+    "KAOS-R11": {
+      "model": "kaos-skill",
+      "title": "Resolve Material Intent Decisions",
+      "path": "systura/kaos-skill/requirements/KAOS-R11-resolve-material-intent-decisions.md",
+      "revision": 1,
+      "sha256": "7a1a6ca8059b438334bea933768e6db1a984f47586fdca8db9b82c55475a6c2a"
+    },
+    "KAOS-R12": {
+      "model": "kaos-skill",
+      "title": "Review Domain Evidence and External Responsibilities",
+      "path": "systura/kaos-skill/requirements/KAOS-R12-review-domain-evidence-and-external-responsibilities.md",
+      "revision": 1,
+      "sha256": "e311c4dcbd3f09dbac518a1a33bd12f845664f7eea9ddd8307a5ca1838cbb308"
+    },
+    "KAOS-R2": {
+      "model": "kaos-skill",
+      "title": "Define Scope Before Refinement",
+      "path": "systura/kaos-skill/requirements/KAOS-R2-define-scope-before-refinement.md",
+      "revision": 1,
+      "sha256": "d55b214e6b1750ba1b88cb1ad4c658ff04e740fe3a0b1acf7e56bfe3a5634214"
+    },
+    "KAOS-R3": {
+      "model": "kaos-skill",
+      "title": "Preserve Sources and Claim Status",
+      "path": "systura/kaos-skill/requirements/KAOS-R3-preserve-sources-and-claim-status.md",
+      "revision": 1,
+      "sha256": "b056eed6e79d8ab9295b3cc8357232b3c4931f39b230134f8dcfc486dd31b629"
+    },
+    "KAOS-R4": {
+      "model": "kaos-skill",
+      "title": "Model Objects and Agent Capabilities",
+      "path": "systura/kaos-skill/requirements/KAOS-R4-model-objects-and-agent-capabilities.md",
+      "revision": 1,
+      "sha256": "3a0e770d088d6bc2cd72784cc072619a76394445ffdfa6f23708c9d7923afc0c"
+    },
+    "KAOS-R5": {
+      "model": "kaos-skill",
+      "title": "Refine and Allocate Goals Explicitly",
+      "path": "systura/kaos-skill/requirements/KAOS-R5-refine-and-allocate-goals-explicitly.md",
+      "revision": 1,
+      "sha256": "c6ae7b86a45d3000d2805e5ec442e39aab2ae98e1ab1cd971a53d138345e52af"
+    },
+    "KAOS-R6": {
+      "model": "kaos-skill",
+      "title": "Analyze Obstacles and Conditional Conflicts",
+      "path": "systura/kaos-skill/requirements/KAOS-R6-analyze-obstacles-and-conditional-conflicts.md",
+      "revision": 1,
+      "sha256": "7e60feec02bbe9c8d52c451d9c057cfd06d9f72805e2ed6bed952d1910f07b6c"
+    },
+    "KAOS-R7": {
+      "model": "kaos-skill",
+      "title": "Operationalize Each Selected Software Leaf",
+      "path": "systura/kaos-skill/requirements/KAOS-R7-operationalize-each-selected-software-leaf.md",
+      "revision": 1,
+      "sha256": "2132a0f4d62c459fa27222c803e466a452872dc319ef849c17e2e21dca5512a4"
+    },
+    "KAOS-R8": {
+      "model": "kaos-skill",
+      "title": "Check Coverage and Separate Verification from Validation",
+      "path": "systura/kaos-skill/requirements/KAOS-R8-check-coverage-and-separate-verification-from-validation.md",
+      "revision": 1,
+      "sha256": "c284b6479530642a5bf3b6a790ae73a346ff78a710608ffd72a92553b23694cc"
+    },
+    "KAOS-R9": {
+      "model": "kaos-skill",
+      "title": "Report Maturity and the Remaining Decision",
+      "path": "systura/kaos-skill/requirements/KAOS-R9-report-maturity-and-the-remaining-decision.md",
+      "revision": 1,
+      "sha256": "5a80435a3c3f4334a8ec024763b5104a2157c75952b6411f47d06005c1196a1e"
+    },
+    "R0": {
+      "model": "systura",
+      "title": "Record System Develepmont as First Class Entities",
+      "path": "systura/systura/requirements/R0-record-system-develepmont-as-first-class-entities.md",
+      "revision": 1,
+      "sha256": "3a907b3671b404070fd0db80df86336d90685cf1a37c619cc571fade3158e1a8"
+    },
+    "R1": {
+      "model": "systura",
+      "title": "Relevant Propositions are Discoverable",
+      "path": "systura/systura/requirements/R1-relevant-propositions-are-discoverable.md",
+      "revision": 1,
+      "sha256": "25f0e85635c8e76d9b0789d0a2d260950399a636c5301fabec8d4f4ecf4b818b"
+    },
+    "R10": {
+      "model": "systura",
+      "title": "Identify Decisions Needing Reconsideration",
+      "path": "systura/systura/requirements/R10-identify-decisions-needing-reconsideration.md",
+      "revision": 1,
+      "sha256": "39ed03a9c4f4ef40e1ec76229a8a4c63fcb113081aabb347875fd09ba55e2980"
+    },
+    "R11": {
+      "model": "task-010-relation-aware-reviews",
+      "title": "Preserve Typed Review Identity",
+      "path": "systura/task-010-relation-aware-reviews/requirements/R11-preserve-typed-review-identity.md",
+      "revision": 1,
+      "sha256": "fa2d95cab4ad36616e4ad0edcdddcce44be4f8cc628f42c4977aa8c83c85cbab"
+    },
+    "R12": {
+      "model": "task-010-relation-aware-reviews",
+      "title": "Preserve Immutable Review History",
+      "path": "systura/task-010-relation-aware-reviews/requirements/R12-preserve-immutable-review-history.md",
+      "revision": 1,
+      "sha256": "bb18833faaaedfa78ffce4b454fa60ca0087c9851bcf71bfac922796569ae73b"
+    },
+    "R13": {
+      "model": "task-010-relation-aware-reviews",
+      "title": "Detect Relation-specific Review Needs",
+      "path": "systura/task-010-relation-aware-reviews/requirements/R13-detect-relation-specific-review-needs.md",
+      "revision": 1,
+      "sha256": "1c937ed8231c021ed07d4e030d3c3bedd43030b5a49ed792860646d0fa832ce6"
+    },
+    "R14": {
+      "model": "task-010-relation-aware-reviews",
+      "title": "Report Without Implied Governance Approval",
+      "path": "systura/task-010-relation-aware-reviews/requirements/R14-report-without-implied-governance-approval.md",
+      "revision": 1,
+      "sha256": "e7893669555a279b647baf2893dc23871f81c85b8ba484862233ce1b4be676fb"
+    },
+    "R15": {
+      "model": "task-010-relation-aware-reviews",
+      "title": "Preserve Existing Tooling Contracts",
+      "path": "systura/task-010-relation-aware-reviews/requirements/R15-preserve-existing-tooling-contracts.md",
+      "revision": 1,
+      "sha256": "5c9b2ff85bda93d8045fb91a2f5b2bfb570e37bc7978556a36a1375cc8cefc62"
+    },
+    "R16": {
+      "model": "task-010-relation-aware-reviews",
+      "title": "Demonstrate Review Behavior and Document Limits",
+      "path": "systura/task-010-relation-aware-reviews/requirements/R16-demonstrate-review-behavior-and-document-limits.md",
+      "revision": 1,
+      "sha256": "67dfec726b66c9a3da7f6780ea6263d02c11ffc1862e31acbe26dc1d13bdb841"
+    },
+    "R17": {
+      "model": "systura",
+      "title": "Make Protocol Standalone and Mechanistic",
+      "path": "systura/systura/requirements/R17-make-protocol-standalone-and-mechanistic.md",
+      "revision": 1,
+      "sha256": "c989e9d4836677067492a714345b9eede6a45400a6ca80cc14e6eeb8d38fa69b"
+    },
+    "R18": {
+      "model": "systura",
+      "title": "Preserve Revision Identity Across History Rewrites",
+      "path": "systura/systura/requirements/R18-preserve-revision-identity-across-history-rewrites.md",
+      "revision": 1,
+      "sha256": "9277b36ad2ac9b2fc46cf59036eb8f403597b3d0b6c933e1b718022032613d38"
+    },
+    "R19": {
+      "model": "task-012-material-revision-tooling",
+      "title": "Parse Numbered Definitions and Pinned Relationships",
+      "path": "systura/task-012-material-revision-tooling/requirements/R19-parse-numbered-definitions-and-pinned-relationships.md",
+      "revision": 2,
+      "sha256": "3153747a2c5b48219ab9b206b54ae8b2ecffbd679dd6a768a368a2593c640bf0"
+    },
+    "R2": {
+      "model": "systura",
+      "title": "Sip Decision and Requirement Details",
+      "path": "systura/systura/requirements/R2-sip-proposition-details.md",
+      "revision": 1,
+      "sha256": "270b886331240bc790d6814e8c3529a19fc36316ec14d47e453dc7ca9438ba65"
+    },
+    "R20": {
+      "model": "task-012-material-revision-tooling",
+      "title": "Retrieve Material Revisions and Exact Historical Occurrences",
+      "path": "systura/task-012-material-revision-tooling/requirements/R20-retrieve-material-revisions-and-exact-historical-occurrences.md",
+      "revision": 1,
+      "sha256": "0949a22cae86430afe100c806f27032c7086dcbcd13f7fcf5251e9d9d0aaa525"
+    },
+    "R21": {
+      "model": "task-012-material-revision-tooling",
+      "title": "Report Direct Pin Freshness Without Approval",
+      "path": "systura/task-012-material-revision-tooling/requirements/R21-report-direct-pin-freshness-without-approval.md",
+      "revision": 1,
+      "sha256": "980e0059f2c764757fc7f3aebfdb1a9a620ad303c04d7f948fc37a5f021ced4d"
+    },
+    "R22": {
+      "model": "task-012-material-revision-tooling",
+      "title": "Record Explicit Revision and Pin Judgments Safely",
+      "path": "systura/task-012-material-revision-tooling/requirements/R22-record-explicit-revision-and-pin-judgments-safely.md",
+      "revision": 1,
+      "sha256": "35562bb45f6644b7b024dad1d5c72092bb5459e0f38ee8b6dfcf39f21f2199db"
+    },
+    "R23": {
+      "model": "task-012-material-revision-tooling",
+      "title": "Preserve Pins Through Navigation and Lifecycle Maintenance",
+      "path": "systura/task-012-material-revision-tooling/requirements/R23-preserve-pins-through-navigation-and-lifecycle-maintenance.md",
+      "revision": 1,
+      "sha256": "dd5689c5522606d873ac3ee493f507f58bbb02b822a537433574d3d59ac100ef"
+    },
+    "R24": {
+      "model": "task-012-material-revision-tooling",
+      "title": "Replace SHA and Event Interfaces Without Compatibility Layers",
+      "path": "systura/task-012-material-revision-tooling/requirements/R24-replace-sha-and-event-interfaces-without-compatibility-layers.md",
+      "revision": 2,
+      "sha256": "c207d09bd53b6e90f7aaedb7fa8488029e067593d65654105376732e53131f4e"
+    },
+    "R25": {
+      "model": "task-012-material-revision-tooling",
+      "title": "Demonstrate Protocol Conformance With Real Git Fixtures",
+      "path": "systura/task-012-material-revision-tooling/requirements/R25-demonstrate-protocol-conformance-with-real-git-fixtures.md",
+      "revision": 2,
+      "sha256": "2ef418beb29a7bbbd0629e0b69e95af2aaaf38ef708b35250e2716c3dd7a7c72"
+    },
+    "R26": {
+      "model": "task-012-material-revision-tooling",
+      "title": "Provide Targeted Catalog Discovery",
+      "path": "systura/task-012-material-revision-tooling/requirements/R26-provide-targeted-catalog-discovery.md",
+      "revision": 1,
+      "sha256": "9129349fd100774327b593655e96e73586bfeca9fad90936786fa3d04d272919"
+    },
+    "R27": {
+      "model": "task-012-material-revision-tooling",
+      "title": "Export the Complete Proposition Graph as Data",
+      "path": "systura/task-012-material-revision-tooling/requirements/R27-export-the-complete-proposition-graph-as-data.md",
+      "revision": 1,
+      "sha256": "96d68d77d232de5ec2d47282c8d06dae04823efae5080b055be144839d9340ef"
+    },
+    "R28": {
+      "model": "systura",
+      "title": "Scope the Protocol to Single-developer Use",
+      "path": "systura/systura/requirements/R28-scope-the-protocol-to-single-developer-use.md",
+      "revision": 1,
+      "sha256": "ea25eaca117ebad0cda84a8cbfe958f574d383311d02c7fcba628ddbd85963e9"
+    },
+    "R3": {
+      "model": "systura",
+      "title": "Discover Incoming and Outgoing Relationships",
+      "path": "systura/systura/requirements/R3-discover-incoming-and-outgoing-relationships.md",
+      "revision": 1,
+      "sha256": "c572628b7c73f5131738f0ee41be2651da18917e92be190204084d6205073d4a"
+    },
+    "R4": {
+      "model": "systura",
+      "title": "Preserve Relationship Integrity",
+      "path": "systura/systura/requirements/R4-preserve-relationship-integrity.md",
+      "revision": 1,
+      "sha256": "d5860c9361a28382dbb89612de25efb701eb094fdf88a94633bd69ceb87a5079"
+    },
+    "R5": {
+      "model": "systura",
+      "title": "Preserve Independent Completeness",
+      "path": "systura/systura/requirements/R5-preserve-independent-completeness.md",
+      "revision": 1,
+      "sha256": "ebcaf1e2eb04db14d86de06df0725938a1a5ffd4fa7b9a015e109f6c6eec1aed"
+    },
+    "R6": {
+      "model": "systura",
+      "title": "Detect Outdated Information",
+      "path": "systura/systura/requirements/R6-detect-outdated-information.md",
+      "revision": 1,
+      "sha256": "63f7e4423ec6bb360f0790c25fca6309f60f396ea6a7ebb8328950b1eb83dcb0"
+    },
+    "R7": {
+      "model": "systura",
+      "title": "Minimize Mechanical Maintenance",
+      "path": "systura/systura/requirements/R7-minimize-mechanical-maintenance.md",
+      "revision": 1,
+      "sha256": "5866d162aac8ae4b9a49f3a129987935922f88d30af777a5943910b63637a3eb"
+    },
+    "R8": {
+      "model": "systura",
+      "title": "Keep References Compact",
+      "path": "systura/systura/requirements/R8-keep-references-compact.md",
+      "revision": 1,
+      "sha256": "09a11988b35f388e6f952807a59ac67fa7713db2f3ab1a0d52f0727ec9cd8350"
+    },
+    "R9": {
+      "model": "systura",
+      "title": "Separate Supporting Evidence from Proposition Meaning",
+      "path": "systura/systura/requirements/R9-separate-supporting-evidence-from-proposition-meaning.md",
+      "revision": 1,
+      "sha256": "8e9d15ba4951f6d5456be83ccbed30ad680bc12a9e82933fcdca202c82bec11e"
+    },
+    "VIEW-R1": {
+      "model": "systura-viewer",
+      "title": "Explore and Review Systura Models",
+      "path": "systura/systura-viewer/requirements/VIEW-R1-explore-and-review-systura-models.md",
+      "revision": 3,
+      "sha256": "44fa6e396ca01c4fa6a027d4aae4aaf914330d5015ff7cf8f36a98c9701929bc"
+    },
+    "VIEW-R10": {
+      "model": "systura-viewer",
+      "title": "Prioritize Findings Without Hiding Their Meaning",
+      "path": "systura/systura-viewer/requirements/VIEW-R10-prioritize-findings-without-hiding-their-meaning.md",
+      "revision": 1,
+      "sha256": "154b1587734b3de9cf66c1a1f72ccd65d11c391c7440f3de40b9d6b340b3702b"
+    },
+    "VIEW-R11": {
+      "model": "systura-viewer",
+      "title": "Support Accessible Exploration and Review",
+      "path": "systura/systura-viewer/requirements/VIEW-R11-support-accessible-exploration-and-review.md",
+      "revision": 2,
+      "sha256": "4e9a735771fddaa55554fbe6b77e0875fd8c6b250d0a408356971c384d26f2bc"
+    },
+    "VIEW-R12": {
+      "model": "systura-viewer",
+      "title": "Make Loading and Failure States Explicit",
+      "path": "systura/systura-viewer/requirements/VIEW-R12-make-loading-and-failure-states-explicit.md",
+      "revision": 2,
+      "sha256": "b56e26b2517433dfda9b9e56dba85995a407263ed01a802ba41622252486bae2"
+    },
+    "VIEW-R13": {
+      "model": "systura-viewer",
+      "title": "Keep Local Repository Operations Safe",
+      "path": "systura/systura-viewer/requirements/VIEW-R13-keep-local-repository-operations-safe.md",
+      "revision": 2,
+      "sha256": "761fcb5b8865a1a03184175810dea867b1dc726e598921764fa5b390676289fc"
+    },
+    "VIEW-R14": {
+      "model": "systura-viewer",
+      "title": "Maintain Prototype Maturity",
+      "path": "systura/systura-viewer/requirements/VIEW-R14-maintain-prototype-maturity.md",
+      "revision": 1,
+      "sha256": "755be752977e6818c7a50efa39b38bdb0761c4543b85970b36eb0540391ef69e"
+    },
+    "VIEW-R15": {
+      "model": "systura-viewer",
+      "title": "Use the Systura CLI as the Graph Provider",
+      "path": "systura/systura-viewer/requirements/VIEW-R15-use-the-systura-cli-as-the-graph-provider.md",
+      "revision": 1,
+      "sha256": "4f1c5cd58e35159405105452efa3ddcc541371ab3e60971b9e46648b1bbdd7e6"
+    },
+    "VIEW-R16": {
+      "model": "systura-viewer",
+      "title": "Use the Systura CLI for Model Operations",
+      "path": "systura/systura-viewer/requirements/VIEW-R16-use-the-systura-cli-for-model-operations.md",
+      "revision": 2,
+      "sha256": "e58625cb92ef65f6bc2e70e221fbdea7f68a23bd3cad6b78d00d965497530e8d"
+    },
+    "VIEW-R17": {
+      "model": "systura-viewer",
+      "title": "Keep the Repository Authoritative",
+      "path": "systura/systura-viewer/requirements/VIEW-R17-keep-the-repository-authoritative.md",
+      "revision": 1,
+      "sha256": "08a6dcd390261ba502914a9dd7d2417d0dce5b1308c33d09b24f797b193fa218"
+    },
+    "VIEW-R18": {
+      "model": "systura-viewer",
+      "title": "Coexist with Editors and Git Operations",
+      "path": "systura/systura-viewer/requirements/VIEW-R18-coexist-with-editors-and-git-operations.md",
+      "revision": 2,
+      "sha256": "627ba18b94f7acab4d7432516ad2c00e114cd82ba48cddf94f644b2a49e03181"
+    },
+    "VIEW-R19": {
+      "model": "systura-viewer",
+      "title": "Make CLI Compatibility and Availability Explicit",
+      "path": "systura/systura-viewer/requirements/VIEW-R19-make-cli-compatibility-and-availability-explicit.md",
+      "revision": 1,
+      "sha256": "d49bc464a15c989edd039b096d6b1adb859bc8aaa3e06f052cd53e60c6047ca1"
+    },
+    "VIEW-R2": {
+      "model": "systura-viewer",
+      "title": "Explore Propositions Without Losing Context",
+      "path": "systura/systura-viewer/requirements/VIEW-R2-explore-propositions-without-losing-context.md",
+      "revision": 1,
+      "sha256": "cfde0a29536e8856922c68b32e35a426865338a0216d8dceb43ed0c55e21b8c1"
+    },
+    "VIEW-R20": {
+      "model": "systura-viewer",
+      "title": "Operate Locally Without Hosted Dependencies",
+      "path": "systura/systura-viewer/requirements/VIEW-R20-operate-locally-without-hosted-dependencies.md",
+      "revision": 1,
+      "sha256": "0495328a088759da082792ed00c760a2b4b605f9b6c686e061c0c939bda9efde"
+    },
+    "VIEW-R3": {
+      "model": "systura-viewer",
+      "title": "Inspect Directed Typed Relationships",
+      "path": "systura/systura-viewer/requirements/VIEW-R3-inspect-directed-typed-relationships.md",
+      "revision": 1,
+      "sha256": "078807081029c63a1596b48fa1cd9af6e7c8de8c3aa8eab7ef429a1f47773023"
+    },
+    "VIEW-R4": {
+      "model": "systura-viewer",
+      "title": "Identify Model State and Evidence Scope",
+      "path": "systura/systura-viewer/requirements/VIEW-R4-identify-model-state-and-evidence-scope.md",
+      "revision": 2,
+      "sha256": "64ac104c4537f0e63508a999fb6bfcff966a5fd5d29ed186cf07ef8467bfefd2"
+    },
+    "VIEW-R5": {
+      "model": "systura-viewer",
+      "title": "Distinguish Consistency Findings from Review Judgments",
+      "path": "systura/systura-viewer/requirements/VIEW-R5-distinguish-consistency-findings-from-review-judgments.md",
+      "revision": 1,
+      "sha256": "581358731edc2e1de086fdc7206da377e3306250f54433fce876dc16740b8818"
+    },
+    "VIEW-R6": {
+      "model": "systura-viewer",
+      "title": "Inspect the Evidence for a Local Link Review",
+      "path": "systura/systura-viewer/requirements/VIEW-R6-inspect-the-evidence-for-a-local-link-review.md",
+      "revision": 1,
+      "sha256": "ca4cec8391513a62027b9163561570f23659657f1a7b8788544326bd7abeaeb7"
+    },
+    "VIEW-R7": {
+      "model": "systura-viewer",
+      "title": "Confirm No Source Change for One Outdated Link",
+      "path": "systura/systura-viewer/requirements/VIEW-R7-confirm-no-source-change-for-one-outdated-link.md",
+      "revision": 1,
+      "sha256": "8a12cf9d007800169eacb305b4a92e2cfc29b83d5f7526b20735abe78849f17a"
+    },
+    "VIEW-R8": {
+      "model": "systura-viewer",
+      "title": "Apply Review Updates to the Working Repository",
+      "path": "systura/systura-viewer/requirements/VIEW-R8-apply-review-updates-to-the-working-repository.md",
+      "revision": 3,
+      "sha256": "2a73bc16c1b99cb73269171b65db67364d36fd9ad241c099e03cf600db09f3e4"
+    },
+    "VIEW-R9": {
+      "model": "systura-viewer",
+      "title": "Adapt Representation to Semantic Context",
+      "path": "systura/systura-viewer/requirements/VIEW-R9-adapt-representation-to-semantic-context.md",
+      "revision": 1,
+      "sha256": "50a7946ef17eb44e9b027314512d9e589c5de666eb1b14a0748942ff2e678c80"
+    },
+    "KAOS-Q1": {
+      "model": "kaos-skill",
+      "title": "Evidence and Maturity Transparency",
+      "path": "systura/kaos-skill/qualities/KAOS-Q1-evidence-and-maturity-transparency.md",
+      "revision": 1,
+      "sha256": "8e7a062b5bd433b367051ea6d9ac622a8a282c1c08226de48705259115df5b88"
+    },
+    "KAOS-Q2": {
+      "model": "kaos-skill",
+      "title": "Traceability and Refinement Quality",
+      "path": "systura/kaos-skill/qualities/KAOS-Q2-traceability-and-refinement-quality.md",
+      "revision": 1,
+      "sha256": "28f6b370ccaca6a1982f3c032ba844588854b30969ad0d41eacc163362ac409b"
+    },
+    "KAOS-Q3": {
+      "model": "kaos-skill",
+      "title": "Modeling and Navigation Effort",
+      "path": "systura/kaos-skill/qualities/KAOS-Q3-modeling-and-navigation-effort.md",
+      "revision": 1,
+      "sha256": "bdb61999174854bf9699614dfb0feb28f23f83be6cda5a6cc355c734d79017de"
+    },
+    "Q1": {
+      "model": "systura",
+      "title": "LLM Context Usage",
+      "path": "systura/systura/qualities/Q1-llm-context-usage.md",
+      "revision": 1,
+      "sha256": "409fc67d8300009315b500765715111cce026f22efb0b53543a06d48bea940d4"
+    },
+    "Q2": {
+      "model": "systura",
+      "title": "Maintenance Cost",
+      "path": "systura/systura/qualities/Q2-maintenance-cost.md",
+      "revision": 1,
+      "sha256": "0589bacd9113ddae64a51d9d9df590259a56d424d3587051a43cfa98e4ce8bd9"
+    },
+    "D11": {
+      "model": "systura",
+      "title": "Version Requirement Changes and Unknown Resolution",
+      "path": "systura/systura/decisions/archived/D11-version-requirement-changes-and-unknown-resolution.md",
+      "revision": 1,
+      "sha256": "95554f2c24813b1aa6002adee892188213c9b3556566cb3ebc4e05930465b29d"
+    },
+    "D12": {
+      "model": "systura",
+      "title": "Use Compact Git Version References",
+      "path": "systura/systura/decisions/archived/D12-use-compact-git-version-references.md",
+      "revision": 1,
+      "sha256": "aae3691b7589d42f520db007c8b8b34fb8251ca46109c7b9442a0fb00f4850ac"
+    },
+    "D13": {
+      "model": "systura",
+      "title": "Provide Git-backed Assessment Tooling",
+      "path": "systura/systura/decisions/archived/D13-provide-git-backed-assessment-tooling.md",
+      "revision": 1,
+      "sha256": "c27deb3038b4bf531d689f70816b73ef3f6131b5c4b00dbc920d71afb817aa8b"
+    },
+    "D16": {
+      "model": "systura",
+      "title": "Provide Relation-aware Review Tooling",
+      "path": "systura/systura/decisions/archived/D16-provide-relation-aware-review-tooling.md",
+      "revision": 1,
+      "sha256": "4e899082cfd94d5e17e42c1c1cb9ec2fab76138712932758f68a6635301b26eb"
+    },
+    "D4": {
+      "model": "systura",
+      "title": "Author Typed Relationships in Definitions",
+      "path": "systura/systura/decisions/archived/D4-author-typed-relationships-in-definitions.md",
+      "revision": 1,
+      "sha256": "82892aafcfbcb94e0fc10f247e631c4f6e0bc3f4c0e8c18db44c142accfdcd3f"
+    },
+    "D7": {
+      "model": "systura",
+      "title": "Retain Retired Propositions and Replace Material Changes",
+      "path": "systura/systura/decisions/archived/D7-retain-retired-propositions-and-replace-material-changes.md",
+      "revision": 1,
+      "sha256": "cbfca4b2ffc16f26e027182ec435f817118914a58e8d27b1e9438ba3f0777ec2"
+    },
+    "D8": {
+      "model": "systura",
+      "title": "Require Minimum Proposition Fields",
+      "path": "systura/systura/decisions/archived/D8-require-minimum-proposition-fields.md",
+      "revision": 1,
+      "sha256": "80c9736ab2239ea453a991c1cb230fb7d5ce535098349ccb1bcd521b7c3f82a2"
+    },
+    "EM-D2": {
+      "model": "entity-model-protocol",
+      "title": "Use Purpose-bounded Models and Qualified Identity",
+      "path": "systura/entity-model-protocol/decisions/archived/EM-D2-use-purpose-bounded-models-and-qualified-identity.md",
+      "revision": 2,
+      "sha256": "c5716de9f4a93985d85ad9a0e441d434c1d4611b17d008d16800f22f0c63f2c6"
+    },
+    "VIEW-D11": {
+      "model": "systura-viewer",
+      "title": "Start with Desktop Chromium Support",
+      "path": "systura/systura-viewer/decisions/archived/VIEW-D11-start-with-desktop-chromium-support.md",
+      "revision": 2,
+      "sha256": "f69ab548878057c4eb1a3c93d0b57a7fd969469c72e83bf225e2aa3383df3345"
+    },
+    "VIEW-D18": {
+      "model": "systura-viewer",
+      "title": "Provide a model summary and a neighborhood diagram as the overview",
+      "path": "systura/systura-viewer/decisions/archived/VIEW-D18-provide-a-model-summary-and-a-neighborhood-diagram-as-the-overview.md",
+      "revision": 2,
+      "sha256": "07daa760728a66a2528cf16b6d49de5653e264273960577c4ff812d9708d34c4"
+    },
+    "VIEW-D7": {
+      "model": "systura-viewer",
+      "title": "Invoke a Same-checkout CLI Through Bounded Subprocesses",
+      "path": "systura/systura-viewer/decisions/archived/VIEW-D7-invoke-a-same-checkout-cli-through-bounded-subprocesses.md",
+      "revision": 2,
+      "sha256": "ac53f1c5e534e32d886edeae8784532c32e2c8bb487af2064662f3939ee8d066"
+    },
+    "R29": {
+      "model": "systura",
+      "title": "Keep the Entity Model Language Independent and Bounded",
+      "path": "systura/systura/requirements/archived/R29-keep-the-entity-model-language-independent-and-bounded.md",
+      "revision": 3,
+      "sha256": "baccf370330f93d3924db1e9c1b5c7acbaa678cae4bb3a87207c9234ad62b6cf"
+    }
+  },
+  "moves": {
+    "skills/systura/systura-protocol": "skills/systura/systura-decisions-protocol",
+    "skills/systura/systura.md": "skills/systura/systura-decisions-protocol.md",
+    "systura-protocol/attachments.md": "systura-decisions-protocol/attachments.md",
+    "systura-protocol/definition-fields.md": "systura-decisions-protocol/definition-fields.md",
+    "systura-protocol/evolution-requirements/decision-reconsideration.md": "systura-decisions-protocol/evolution-requirements/decision-reconsideration.md",
+    "systura-protocol/lifecycle.md": "systura-decisions-protocol/lifecycle.md",
+    "systura-protocol/navigation-maintenance.md": "systura-decisions-protocol/navigation-maintenance.md",
+    "systura-protocol/relation-aware-reviews.md": "systura-decisions-protocol/relation-aware-reviews.md",
+    "systura-protocol/relationships.md": "systura-decisions-protocol/relationships.md",
+    "systura-protocol/review-reporting.md": "systura-decisions-protocol/review-reporting.md",
+    "systura-protocol/revision-tooling.md": "systura-decisions-protocol/revision-tooling.md",
+    "systura-protocol/versioning.md": "systura-decisions-protocol/versioning.md",
+    "systura.md": "systura-decisions-protocol.md",
+    "systura/INDEX.md": "systura/decisions/INDEX.md",
+    "systura/INDEX/earlier-evaluation.md": "systura/decisions/INDEX/earlier-evaluation.md",
+    "systura/INDEX/revision-baseline.md": "systura/decisions/INDEX/revision-baseline.md",
+    "systura/archived/decisions-index.tsv": "systura/decisions/archived/decisions-index.tsv",
+    "systura/archived/requirements-index.tsv": "systura/decisions/archived/requirements-index.tsv",
+    "systura/assessments/07af43a2f76a4e25accec7495d0c42a5.json": "systura/decisions/assessments/07af43a2f76a4e25accec7495d0c42a5.json",
+    "systura/assessments/16cbf31cfe42484daa683cc2e46f3035.json": "systura/decisions/assessments/16cbf31cfe42484daa683cc2e46f3035.json",
+    "systura/assessments/1a72c43dd4d443c896ae2f43fe9bafb0.json": "systura/decisions/assessments/1a72c43dd4d443c896ae2f43fe9bafb0.json",
+    "systura/assessments/35df85e2754a4ddea925401486dff624.json": "systura/decisions/assessments/35df85e2754a4ddea925401486dff624.json",
+    "systura/assessments/3c803b24e17e4bd7a9037ffe1d8fba7d.json": "systura/decisions/assessments/3c803b24e17e4bd7a9037ffe1d8fba7d.json",
+    "systura/assessments/65a09615b83a4b73b20a521422de4a98.json": "systura/decisions/assessments/65a09615b83a4b73b20a521422de4a98.json",
+    "systura/assessments/6a229acf48c74eab90ead55ed1ca9698.json": "systura/decisions/assessments/6a229acf48c74eab90ead55ed1ca9698.json",
+    "systura/assessments/a616447f2dca40b8b876ba9657455713.json": "systura/decisions/assessments/a616447f2dca40b8b876ba9657455713.json",
+    "systura/assessments/be74df20539e46c6a7aef2dd9a8d1341.json": "systura/decisions/assessments/be74df20539e46c6a7aef2dd9a8d1341.json",
+    "systura/assessments/d99946be5f0e4d31970714c497ca5d95.json": "systura/decisions/assessments/d99946be5f0e4d31970714c497ca5d95.json",
+    "systura/assessments/e6f121340a424af39d2e0a4c82c1a616.json": "systura/decisions/assessments/e6f121340a424af39d2e0a4c82c1a616.json",
+    "systura/baseline-adoption/INDEX.md": "systura/decisions/baseline-adoption/INDEX.md",
+    "systura/baseline-adoption/active-systura.md": "systura/decisions/baseline-adoption/active-systura.md",
+    "systura/baseline-adoption/archived-decisions.md": "systura/decisions/baseline-adoption/archived-decisions.md",
+    "systura/baseline-adoption/kaos-task-010.md": "systura/decisions/baseline-adoption/kaos-task-010.md",
+    "systura/decisions-index.tsv": "systura/decisions/decisions-index.tsv",
+    "systura/entity-model-protocol/INDEX.md": "systura/decisions/entity-model-protocol/INDEX.md",
+    "systura/entity-model-protocol/decisions/EM-D1-separate-entity-model-and-decision-protocols.md": "systura/decisions/entity-model-protocol/decisions/EM-D1-separate-entity-model-and-decision-protocols.md",
+    "systura/entity-model-protocol/decisions/EM-D3-use-semantic-model-ids-and-prefixed-entity-ids.md": "systura/decisions/entity-model-protocol/decisions/EM-D3-use-semantic-model-ids-and-prefixed-entity-ids.md",
+    "systura/entity-model-protocol/decisions/archived/EM-D2-use-purpose-bounded-models-and-qualified-identity.md": "systura/decisions/entity-model-protocol/decisions/archived/EM-D2-use-purpose-bounded-models-and-qualified-identity.md",
+    "systura/entity-model-protocol/requirements/EM-R1-keep-entity-models-language-independent-and-bounded.md": "systura/decisions/entity-model-protocol/requirements/EM-R1-keep-entity-models-language-independent-and-bounded.md",
+    "systura/entity-model-protocol/requirements/EM-R2-support-multiple-independently-bounded-models.md": "systura/decisions/entity-model-protocol/requirements/EM-R2-support-multiple-independently-bounded-models.md",
+    "systura/entity-model-protocol/requirements/EM-R3-preserve-independent-model-lifecycle-and-references.md": "systura/decisions/entity-model-protocol/requirements/EM-R3-preserve-independent-model-lifecycle-and-references.md",
+    "systura/kaos-skill/INDEX.md": "systura/decisions/kaos-skill/INDEX.md",
+    "systura/kaos-skill/attachments/skill-update-review.md": "systura/decisions/kaos-skill/attachments/skill-update-review.md",
+    "systura/kaos-skill/attachments/source-snapshot.md": "systura/decisions/kaos-skill/attachments/source-snapshot.md",
+    "systura/kaos-skill/decisions/KAOS-D1-use-explicit-goal-groups-and-single-agent-leaves.md": "systura/decisions/kaos-skill/decisions/KAOS-D1-use-explicit-goal-groups-and-single-agent-leaves.md",
+    "systura/kaos-skill/decisions/KAOS-D2-keep-unresolved-models-explicitly-draft.md": "systura/decisions/kaos-skill/decisions/KAOS-D2-keep-unresolved-models-explicitly-draft.md",
+    "systura/kaos-skill/decisions/KAOS-D3-preserve-kaos-semantics-beside-systura-records.md": "systura/decisions/kaos-skill/decisions/KAOS-D3-preserve-kaos-semantics-beside-systura-records.md",
+    "systura/kaos-skill/goal-model.md": "systura/decisions/kaos-skill/goal-model.md",
+    "systura/kaos-skill/obstacles-and-conflicts.md": "systura/decisions/kaos-skill/obstacles-and-conflicts.md",
+    "systura/kaos-skill/operations.md": "systura/decisions/kaos-skill/operations.md",
+    "systura/kaos-skill/qualities/KAOS-Q1-evidence-and-maturity-transparency.md": "systura/decisions/kaos-skill/qualities/KAOS-Q1-evidence-and-maturity-transparency.md",
+    "systura/kaos-skill/qualities/KAOS-Q2-traceability-and-refinement-quality.md": "systura/decisions/kaos-skill/qualities/KAOS-Q2-traceability-and-refinement-quality.md",
+    "systura/kaos-skill/qualities/KAOS-Q3-modeling-and-navigation-effort.md": "systura/decisions/kaos-skill/qualities/KAOS-Q3-modeling-and-navigation-effort.md",
+    "systura/kaos-skill/reconciliation-status.md": "systura/decisions/kaos-skill/reconciliation-status.md",
+    "systura/kaos-skill/requirements/KAOS-R1-provide-a-reviewable-goal-oriented-model.md": "systura/decisions/kaos-skill/requirements/KAOS-R1-provide-a-reviewable-goal-oriented-model.md",
+    "systura/kaos-skill/requirements/KAOS-R10-respect-the-authorized-modeling-scope.md": "systura/decisions/kaos-skill/requirements/KAOS-R10-respect-the-authorized-modeling-scope.md",
+    "systura/kaos-skill/requirements/KAOS-R11-resolve-material-intent-decisions.md": "systura/decisions/kaos-skill/requirements/KAOS-R11-resolve-material-intent-decisions.md",
+    "systura/kaos-skill/requirements/KAOS-R12-review-domain-evidence-and-external-responsibilities.md": "systura/decisions/kaos-skill/requirements/KAOS-R12-review-domain-evidence-and-external-responsibilities.md",
+    "systura/kaos-skill/requirements/KAOS-R2-define-scope-before-refinement.md": "systura/decisions/kaos-skill/requirements/KAOS-R2-define-scope-before-refinement.md",
+    "systura/kaos-skill/requirements/KAOS-R3-preserve-sources-and-claim-status.md": "systura/decisions/kaos-skill/requirements/KAOS-R3-preserve-sources-and-claim-status.md",
+    "systura/kaos-skill/requirements/KAOS-R4-model-objects-and-agent-capabilities.md": "systura/decisions/kaos-skill/requirements/KAOS-R4-model-objects-and-agent-capabilities.md",
+    "systura/kaos-skill/requirements/KAOS-R5-refine-and-allocate-goals-explicitly.md": "systura/decisions/kaos-skill/requirements/KAOS-R5-refine-and-allocate-goals-explicitly.md",
+    "systura/kaos-skill/requirements/KAOS-R6-analyze-obstacles-and-conditional-conflicts.md": "systura/decisions/kaos-skill/requirements/KAOS-R6-analyze-obstacles-and-conditional-conflicts.md",
+    "systura/kaos-skill/requirements/KAOS-R7-operationalize-each-selected-software-leaf.md": "systura/decisions/kaos-skill/requirements/KAOS-R7-operationalize-each-selected-software-leaf.md",
+    "systura/kaos-skill/requirements/KAOS-R8-check-coverage-and-separate-verification-from-validation.md": "systura/decisions/kaos-skill/requirements/KAOS-R8-check-coverage-and-separate-verification-from-validation.md",
+    "systura/kaos-skill/requirements/KAOS-R9-report-maturity-and-the-remaining-decision.md": "systura/decisions/kaos-skill/requirements/KAOS-R9-report-maturity-and-the-remaining-decision.md",
+    "systura/kaos-skill/scope-and-domain.md": "systura/decisions/kaos-skill/scope-and-domain.md",
+    "systura/kaos-skill/verification.md": "systura/decisions/kaos-skill/verification.md",
+    "systura/qualities-index.tsv": "systura/decisions/qualities-index.tsv",
+    "systura/relationships-index.tsv": "systura/decisions/relationships-index.tsv",
+    "systura/relationships.md": "systura/decisions/relationships.md",
+    "systura/requirements-index.tsv": "systura/decisions/requirements-index.tsv",
+    "systura/systura-cli/INDEX.md": "systura/decisions/systura-cli/INDEX.md",
+    "systura/systura-cli/decisions/CLI-D1-use-one-operation-lock-and-atomic-file-replacement.md": "systura/decisions/systura-cli/decisions/CLI-D1-use-one-operation-lock-and-atomic-file-replacement.md",
+    "systura/systura-cli/requirements/CLI-R1-operate-systura-models-reliably-from-the-command-line.md": "systura/decisions/systura-cli/requirements/CLI-R1-operate-systura-models-reliably-from-the-command-line.md",
+    "systura/systura-cli/requirements/CLI-R10-validate-records-and-rebuild-derived-indexes.md": "systura/decisions/systura-cli/requirements/CLI-R10-validate-records-and-rebuild-derived-indexes.md",
+    "systura/systura-cli/requirements/CLI-R11-apply-explicit-changes-against-reviewed-inputs.md": "systura/decisions/systura-cli/requirements/CLI-R11-apply-explicit-changes-against-reviewed-inputs.md",
+    "systura/systura-cli/requirements/CLI-R12-maintain-navigation-without-changing-relationship-bases.md": "systura/decisions/systura-cli/requirements/CLI-R12-maintain-navigation-without-changing-relationship-bases.md",
+    "systura/systura-cli/requirements/CLI-R13-report-and-reconcile-direct-relationship-bases.md": "systura/decisions/systura-cli/requirements/CLI-R13-report-and-reconcile-direct-relationship-bases.md",
+    "systura/systura-cli/requirements/CLI-R14-document-and-distinguish-operation-results.md": "systura/decisions/systura-cli/requirements/CLI-R14-document-and-distinguish-operation-results.md",
+    "systura/systura-cli/requirements/CLI-R15-export-a-coherent-node-and-edge-dataset.md": "systura/decisions/systura-cli/requirements/CLI-R15-export-a-coherent-node-and-edge-dataset.md",
+    "systura/systura-cli/requirements/CLI-R16-maintain-prototype-maturity.md": "systura/decisions/systura-cli/requirements/CLI-R16-maintain-prototype-maturity.md",
+    "systura/systura-cli/requirements/CLI-R17-coordinate-local-repository-operations.md": "systura/decisions/systura-cli/requirements/CLI-R17-coordinate-local-repository-operations.md",
+    "systura/systura-cli/requirements/CLI-R2-make-relevant-model-information-accessible.md": "systura/decisions/systura-cli/requirements/CLI-R2-make-relevant-model-information-accessible.md",
+    "systura/systura-cli/requirements/CLI-R3-expose-structural-defects-without-damaging-the-model.md": "systura/decisions/systura-cli/requirements/CLI-R3-expose-structural-defects-without-damaging-the-model.md",
+    "systura/systura-cli/requirements/CLI-R4-make-authorized-model-maintenance-safe-and-low-effort.md": "systura/decisions/systura-cli/requirements/CLI-R4-make-authorized-model-maintenance-safe-and-low-effort.md",
+    "systura/systura-cli/requirements/CLI-R5-direct-review-attention-without-making-the-judgment.md": "systura/decisions/systura-cli/requirements/CLI-R5-direct-review-attention-without-making-the-judgment.md",
+    "systura/systura-cli/requirements/CLI-R6-provide-predictable-interfaces-for-people-and-automation.md": "systura/decisions/systura-cli/requirements/CLI-R6-provide-predictable-interfaces-for-people-and-automation.md",
+    "systura/systura-cli/requirements/CLI-R7-expose-the-proposition-graph-as-reusable-data.md": "systura/decisions/systura-cli/requirements/CLI-R7-expose-the-proposition-graph-as-reusable-data.md",
+    "systura/systura-cli/requirements/CLI-R8-retrieve-selected-propositions-and-their-neighbors.md": "systura/decisions/systura-cli/requirements/CLI-R8-retrieve-selected-propositions-and-their-neighbors.md",
+    "systura/systura-cli/requirements/CLI-R9-retrieve-revision-history-without-guessing-exact-content.md": "systura/decisions/systura-cli/requirements/CLI-R9-retrieve-revision-history-without-guessing-exact-content.md",
+    "systura/systura-cli/result-contract.md": "systura/decisions/systura-cli/result-contract.md",
+    "systura/systura-cli/result-contract/compatibility.md": "systura/decisions/systura-cli/result-contract/compatibility.md",
+    "systura/systura-cli/result-contract/envelope.md": "systura/decisions/systura-cli/result-contract/envelope.md",
+    "systura/systura-cli/result-contract/operations.md": "systura/decisions/systura-cli/result-contract/operations.md",
+    "systura/systura-cli/result-contract/records.md": "systura/decisions/systura-cli/result-contract/records.md",
+    "systura/systura-cli/tooling-observations.md": "systura/decisions/systura-cli/tooling-observations.md",
+    "systura/systura-viewer/INDEX.md": "systura/decisions/systura-viewer/INDEX.md",
+    "systura/systura-viewer/INDEX/integration-boundary.md": "systura/decisions/systura-viewer/INDEX/integration-boundary.md",
+    "systura/systura-viewer/INDEX/operating-context.md": "systura/decisions/systura-viewer/INDEX/operating-context.md",
+    "systura/systura-viewer/decisions/VIEW-D1-use-browser-based-local-delivery.md": "systura/decisions/systura-viewer/decisions/VIEW-D1-use-browser-based-local-delivery.md",
+    "systura/systura-viewer/decisions/VIEW-D10-restrict-service-resources-and-origins.md": "systura/decisions/systura-viewer/decisions/VIEW-D10-restrict-service-resources-and-origins.md",
+    "systura/systura-viewer/decisions/VIEW-D12-use-desktop-chromium-with-basic-accessibility-checks.md": "systura/decisions/systura-viewer/decisions/VIEW-D12-use-desktop-chromium-with-basic-accessibility-checks.md",
+    "systura/systura-viewer/decisions/VIEW-D13-compose-link-evidence-from-separate-public-reads-with-an-agreement-check.md": "systura/decisions/systura-viewer/decisions/VIEW-D13-compose-link-evidence-from-separate-public-reads-with-an-agreement-check.md",
+    "systura/systura-viewer/decisions/VIEW-D14-require-explicit-choice-among-same-revision-occurrences.md": "systura/decisions/systura-viewer/decisions/VIEW-D14-require-explicit-choice-among-same-revision-occurrences.md",
+    "systura/systura-viewer/decisions/VIEW-D15-compare-basis-and-current-target-as-labeled-literal-panes.md": "systura/decisions/systura-viewer/decisions/VIEW-D15-compare-basis-and-current-target-as-labeled-literal-panes.md",
+    "systura/systura-viewer/decisions/VIEW-D16-resolve-representation-by-override-region-default-then-fallback.md": "systura/decisions/systura-viewer/decisions/VIEW-D16-resolve-representation-by-override-region-default-then-fallback.md",
+    "systura/systura-viewer/decisions/VIEW-D17-keep-structural-and-freshness-findings-as-separate-streams.md": "systura/decisions/systura-viewer/decisions/VIEW-D17-keep-structural-and-freshness-findings-as-separate-streams.md",
+    "systura/systura-viewer/decisions/VIEW-D19-use-one-global-state-selector-for-model-reads.md": "systura/decisions/systura-viewer/decisions/VIEW-D19-use-one-global-state-selector-for-model-reads.md",
+    "systura/systura-viewer/decisions/VIEW-D2-check-material-revisions-and-pins-before-confirmation.md": "systura/decisions/systura-viewer/decisions/VIEW-D2-check-material-revisions-and-pins-before-confirmation.md",
+    "systura/systura-viewer/decisions/VIEW-D20-accept-known-conflict-files-only-at-startup.md": "systura/decisions/systura-viewer/decisions/VIEW-D20-accept-known-conflict-files-only-at-startup.md",
+    "systura/systura-viewer/decisions/VIEW-D21-limit-verification-of-prototype-viewer-tasks-to-a-test-budget.md": "systura/decisions/systura-viewer/decisions/VIEW-D21-limit-verification-of-prototype-viewer-tasks-to-a-test-budget.md",
+    "systura/systura-viewer/decisions/VIEW-D22-inject-nullable-read-infrastructure.md": "systura/decisions/systura-viewer/decisions/VIEW-D22-inject-nullable-read-infrastructure.md",
+    "systura/systura-viewer/decisions/VIEW-D23-use-a-graph-first-layout-with-a-visible-definition.md": "systura/decisions/systura-viewer/decisions/VIEW-D23-use-a-graph-first-layout-with-a-visible-definition.md",
+    "systura/systura-viewer/decisions/VIEW-D24-keep-model-summary-filters-and-make-neighborhood-nodes-selectable.md": "systura/decisions/systura-viewer/decisions/VIEW-D24-keep-model-summary-filters-and-make-neighborhood-nodes-selectable.md",
+    "systura/systura-viewer/decisions/VIEW-D25-annotate-relationship-titles-from-the-graph-observation.md": "systura/decisions/systura-viewer/decisions/VIEW-D25-annotate-relationship-titles-from-the-graph-observation.md",
+    "systura/systura-viewer/decisions/VIEW-D26-derive-link-attention-from-separate-freshness-observations.md": "systura/decisions/systura-viewer/decisions/VIEW-D26-derive-link-attention-from-separate-freshness-observations.md",
+    "systura/systura-viewer/decisions/VIEW-D27-provide-three-graph-modes-with-fixed-model-map-coordinates.md": "systura/decisions/systura-viewer/decisions/VIEW-D27-provide-three-graph-modes-with-fixed-model-map-coordinates.md",
+    "systura/systura-viewer/decisions/VIEW-D28-bundle-and-wrap-large-neighborhoods-without-hiding-attention.md": "systura/decisions/systura-viewer/decisions/VIEW-D28-bundle-and-wrap-large-neighborhoods-without-hiding-attention.md",
+    "systura/systura-viewer/decisions/VIEW-D29-use-multi-select-proposition-type-filters.md": "systura/decisions/systura-viewer/decisions/VIEW-D29-use-multi-select-proposition-type-filters.md",
+    "systura/systura-viewer/decisions/VIEW-D3-use-a-request-token-and-localhost-by-default.md": "systura/decisions/systura-viewer/decisions/VIEW-D3-use-a-request-token-and-localhost-by-default.md",
+    "systura/systura-viewer/decisions/VIEW-D30-use-the-systura-2-same-checkout-cli-contract.md": "systura/decisions/systura-viewer/decisions/VIEW-D30-use-the-systura-2-same-checkout-cli-contract.md",
+    "systura/systura-viewer/decisions/VIEW-D4-use-a-dependency-light-python-and-browser-stack.md": "systura/decisions/systura-viewer/decisions/VIEW-D4-use-a-dependency-light-python-and-browser-stack.md",
+    "systura/systura-viewer/decisions/VIEW-D5-use-same-origin-http-and-json.md": "systura/decisions/systura-viewer/decisions/VIEW-D5-use-same-origin-http-and-json.md",
+    "systura/systura-viewer/decisions/VIEW-D6-bind-one-foreground-service-to-one-worktree.md": "systura/decisions/systura-viewer/decisions/VIEW-D6-bind-one-foreground-service-to-one-worktree.md",
+    "systura/systura-viewer/decisions/VIEW-D8-use-direct-semantic-inputs-before-a-context-framework.md": "systura/decisions/systura-viewer/decisions/VIEW-D8-use-direct-semantic-inputs-before-a-context-framework.md",
+    "systura/systura-viewer/decisions/VIEW-D9-display-definition-content-as-literal-text.md": "systura/decisions/systura-viewer/decisions/VIEW-D9-display-definition-content-as-literal-text.md",
+    "systura/systura-viewer/decisions/archived/VIEW-D11-start-with-desktop-chromium-support.md": "systura/decisions/systura-viewer/decisions/archived/VIEW-D11-start-with-desktop-chromium-support.md",
+    "systura/systura-viewer/decisions/archived/VIEW-D18-provide-a-model-summary-and-a-neighborhood-diagram-as-the-overview.md": "systura/decisions/systura-viewer/decisions/archived/VIEW-D18-provide-a-model-summary-and-a-neighborhood-diagram-as-the-overview.md",
+    "systura/systura-viewer/decisions/archived/VIEW-D7-invoke-a-same-checkout-cli-through-bounded-subprocesses.md": "systura/decisions/systura-viewer/decisions/archived/VIEW-D7-invoke-a-same-checkout-cli-through-bounded-subprocesses.md",
+    "systura/systura-viewer/requirements/VIEW-R1-explore-and-review-systura-models.md": "systura/decisions/systura-viewer/requirements/VIEW-R1-explore-and-review-systura-models.md",
+    "systura/systura-viewer/requirements/VIEW-R10-prioritize-findings-without-hiding-their-meaning.md": "systura/decisions/systura-viewer/requirements/VIEW-R10-prioritize-findings-without-hiding-their-meaning.md",
+    "systura/systura-viewer/requirements/VIEW-R11-support-accessible-exploration-and-review.md": "systura/decisions/systura-viewer/requirements/VIEW-R11-support-accessible-exploration-and-review.md",
+    "systura/systura-viewer/requirements/VIEW-R12-make-loading-and-failure-states-explicit.md": "systura/decisions/systura-viewer/requirements/VIEW-R12-make-loading-and-failure-states-explicit.md",
+    "systura/systura-viewer/requirements/VIEW-R13-keep-local-repository-operations-safe.md": "systura/decisions/systura-viewer/requirements/VIEW-R13-keep-local-repository-operations-safe.md",
+    "systura/systura-viewer/requirements/VIEW-R14-maintain-prototype-maturity.md": "systura/decisions/systura-viewer/requirements/VIEW-R14-maintain-prototype-maturity.md",
+    "systura/systura-viewer/requirements/VIEW-R15-use-the-systura-cli-as-the-graph-provider.md": "systura/decisions/systura-viewer/requirements/VIEW-R15-use-the-systura-cli-as-the-graph-provider.md",
+    "systura/systura-viewer/requirements/VIEW-R16-use-the-systura-cli-for-model-operations.md": "systura/decisions/systura-viewer/requirements/VIEW-R16-use-the-systura-cli-for-model-operations.md",
+    "systura/systura-viewer/requirements/VIEW-R17-keep-the-repository-authoritative.md": "systura/decisions/systura-viewer/requirements/VIEW-R17-keep-the-repository-authoritative.md",
+    "systura/systura-viewer/requirements/VIEW-R18-coexist-with-editors-and-git-operations.md": "systura/decisions/systura-viewer/requirements/VIEW-R18-coexist-with-editors-and-git-operations.md",
+    "systura/systura-viewer/requirements/VIEW-R19-make-cli-compatibility-and-availability-explicit.md": "systura/decisions/systura-viewer/requirements/VIEW-R19-make-cli-compatibility-and-availability-explicit.md",
+    "systura/systura-viewer/requirements/VIEW-R2-explore-propositions-without-losing-context.md": "systura/decisions/systura-viewer/requirements/VIEW-R2-explore-propositions-without-losing-context.md",
+    "systura/systura-viewer/requirements/VIEW-R20-operate-locally-without-hosted-dependencies.md": "systura/decisions/systura-viewer/requirements/VIEW-R20-operate-locally-without-hosted-dependencies.md",
+    "systura/systura-viewer/requirements/VIEW-R3-inspect-directed-typed-relationships.md": "systura/decisions/systura-viewer/requirements/VIEW-R3-inspect-directed-typed-relationships.md",
+    "systura/systura-viewer/requirements/VIEW-R4-identify-model-state-and-evidence-scope.md": "systura/decisions/systura-viewer/requirements/VIEW-R4-identify-model-state-and-evidence-scope.md",
+    "systura/systura-viewer/requirements/VIEW-R5-distinguish-consistency-findings-from-review-judgments.md": "systura/decisions/systura-viewer/requirements/VIEW-R5-distinguish-consistency-findings-from-review-judgments.md",
+    "systura/systura-viewer/requirements/VIEW-R6-inspect-the-evidence-for-a-local-link-review.md": "systura/decisions/systura-viewer/requirements/VIEW-R6-inspect-the-evidence-for-a-local-link-review.md",
+    "systura/systura-viewer/requirements/VIEW-R7-confirm-no-source-change-for-one-outdated-link.md": "systura/decisions/systura-viewer/requirements/VIEW-R7-confirm-no-source-change-for-one-outdated-link.md",
+    "systura/systura-viewer/requirements/VIEW-R8-apply-review-updates-to-the-working-repository.md": "systura/decisions/systura-viewer/requirements/VIEW-R8-apply-review-updates-to-the-working-repository.md",
+    "systura/systura-viewer/requirements/VIEW-R9-adapt-representation-to-semantic-context.md": "systura/decisions/systura-viewer/requirements/VIEW-R9-adapt-representation-to-semantic-context.md",
+    "systura/systura/attachments.md": "systura/decisions/systura-decisions-protocol/attachments.md",
+    "systura/systura/decisions/D1-use-TSV-for-index-files.md": "systura/decisions/systura-decisions-protocol/decisions/D1-use-TSV-for-index-files.md",
+    "systura/systura/decisions/D10-maintain-document-authority.md": "systura/decisions/systura-decisions-protocol/decisions/D10-maintain-document-authority.md",
+    "systura/systura/decisions/D14-automate-navigation-and-index-maintenance.md": "systura/decisions/systura-decisions-protocol/decisions/D14-automate-navigation-and-index-maintenance.md",
+    "systura/systura/decisions/D15-treat-attachments-as-unversioned-supporting-evidence.md": "systura/decisions/systura-decisions-protocol/decisions/D15-treat-attachments-as-unversioned-supporting-evidence.md",
+    "systura/systura/decisions/D2-use-separate-file-for-each-item.md": "systura/decisions/systura-decisions-protocol/decisions/D2-use-separate-file-for-each-item.md",
+    "systura/systura/decisions/D21-use-per-proposition-revision-numbers.md": "systura/decisions/systura-decisions-protocol/decisions/D21-use-per-proposition-revision-numbers.md",
+    "systura/systura/decisions/D22-use-revision-pinned-links-for-local-review.md": "systura/decisions/systura-decisions-protocol/decisions/D22-use-revision-pinned-links-for-local-review.md",
+    "systura/systura/decisions/D23-require-proposition-fields-and-revision-metadata.md": "systura/decisions/systura-decisions-protocol/decisions/D23-require-proposition-fields-and-revision-metadata.md",
+    "systura/systura/decisions/D24-pin-reviewable-relationship-target-revisions.md": "systura/decisions/systura-decisions-protocol/decisions/D24-pin-reviewable-relationship-target-revisions.md",
+    "systura/systura/decisions/D3-use-markdown-for-proposition-definitions.md": "systura/decisions/systura-decisions-protocol/decisions/D3-use-markdown-for-proposition-definitions.md",
+    "systura/systura/decisions/D31-express-requirement-refinement-explicitly.md": "systura/decisions/systura-decisions-protocol/decisions/D31-express-requirement-refinement-explicitly.md",
+    "systura/systura/decisions/D33-leave-concurrency-policy-to-implementations.md": "systura/decisions/systura-decisions-protocol/decisions/D33-leave-concurrency-policy-to-implementations.md",
+    "systura/systura/decisions/D34-name-the-family-systura-with-decisions-and-entities-protocols.md": "systura/decisions/systura-decisions-protocol/decisions/D34-name-the-family-systura-with-decisions-and-entities-protocols.md",
+    "systura/systura/decisions/D35-call-the-decisions-grouping-scope-a-model.md": "systura/decisions/systura-decisions-protocol/decisions/D35-call-the-decisions-grouping-scope-a-model.md",
+    "systura/systura/decisions/D5-generate-relationship-index-from-definitions.md": "systura/decisions/systura-decisions-protocol/decisions/D5-generate-relationship-index-from-definitions.md",
+    "systura/systura/decisions/D6-preserve-repository-wide-proposition-identity.md": "systura/decisions/systura-decisions-protocol/decisions/D6-preserve-repository-wide-proposition-identity.md",
+    "systura/systura/decisions/D9-keep-protocol-and-development-description-independent.md": "systura/decisions/systura-decisions-protocol/decisions/D9-keep-protocol-and-development-description-independent.md",
+    "systura/systura/decisions/archived/D11-version-requirement-changes-and-unknown-resolution.md": "systura/decisions/systura-decisions-protocol/decisions/archived/D11-version-requirement-changes-and-unknown-resolution.md",
+    "systura/systura/decisions/archived/D12-use-compact-git-version-references.md": "systura/decisions/systura-decisions-protocol/decisions/archived/D12-use-compact-git-version-references.md",
+    "systura/systura/decisions/archived/D13-provide-git-backed-assessment-tooling.md": "systura/decisions/systura-decisions-protocol/decisions/archived/D13-provide-git-backed-assessment-tooling.md",
+    "systura/systura/decisions/archived/D16-provide-relation-aware-review-tooling.md": "systura/decisions/systura-decisions-protocol/decisions/archived/D16-provide-relation-aware-review-tooling.md",
+    "systura/systura/decisions/archived/D4-author-typed-relationships-in-definitions.md": "systura/decisions/systura-decisions-protocol/decisions/archived/D4-author-typed-relationships-in-definitions.md",
+    "systura/systura/decisions/archived/D7-retain-retired-propositions-and-replace-material-changes.md": "systura/decisions/systura-decisions-protocol/decisions/archived/D7-retain-retired-propositions-and-replace-material-changes.md",
+    "systura/systura/decisions/archived/D8-require-minimum-proposition-fields.md": "systura/decisions/systura-decisions-protocol/decisions/archived/D8-require-minimum-proposition-fields.md",
+    "systura/systura/evolution-evaluation.md": "systura/decisions/systura-decisions-protocol/evolution-evaluation.md",
+    "systura/systura/glossary.md": "systura/decisions/systura-decisions-protocol/glossary.md",
+    "systura/systura/navigation-maintenance.md": "systura/decisions/systura-decisions-protocol/navigation-maintenance.md",
+    "systura/systura/protocol-prototype-background.md": "systura/decisions/systura-decisions-protocol/protocol-prototype-background.md",
+    "systura/systura/qualities/Q1-llm-context-usage.md": "systura/decisions/systura-decisions-protocol/qualities/Q1-llm-context-usage.md",
+    "systura/systura/qualities/Q2-maintenance-cost.md": "systura/decisions/systura-decisions-protocol/qualities/Q2-maintenance-cost.md",
+    "systura/systura/requirements/R0-record-system-develepmont-as-first-class-entities.md": "systura/decisions/systura-decisions-protocol/requirements/R0-record-system-develepmont-as-first-class-entities.md",
+    "systura/systura/requirements/R1-relevant-propositions-are-discoverable.md": "systura/decisions/systura-decisions-protocol/requirements/R1-relevant-propositions-are-discoverable.md",
+    "systura/systura/requirements/R10-identify-decisions-needing-reconsideration.md": "systura/decisions/systura-decisions-protocol/requirements/R10-identify-decisions-needing-reconsideration.md",
+    "systura/systura/requirements/R17-make-protocol-standalone-and-mechanistic.md": "systura/decisions/systura-decisions-protocol/requirements/R17-make-protocol-standalone-and-mechanistic.md",
+    "systura/systura/requirements/R18-preserve-revision-identity-across-history-rewrites.md": "systura/decisions/systura-decisions-protocol/requirements/R18-preserve-revision-identity-across-history-rewrites.md",
+    "systura/systura/requirements/R2-sip-proposition-details.md": "systura/decisions/systura-decisions-protocol/requirements/R2-sip-proposition-details.md",
+    "systura/systura/requirements/R28-scope-the-protocol-to-single-developer-use.md": "systura/decisions/systura-decisions-protocol/requirements/R28-scope-the-protocol-to-single-developer-use.md",
+    "systura/systura/requirements/R3-discover-incoming-and-outgoing-relationships.md": "systura/decisions/systura-decisions-protocol/requirements/R3-discover-incoming-and-outgoing-relationships.md",
+    "systura/systura/requirements/R4-preserve-relationship-integrity.md": "systura/decisions/systura-decisions-protocol/requirements/R4-preserve-relationship-integrity.md",
+    "systura/systura/requirements/R5-preserve-independent-completeness.md": "systura/decisions/systura-decisions-protocol/requirements/R5-preserve-independent-completeness.md",
+    "systura/systura/requirements/R6-detect-outdated-information.md": "systura/decisions/systura-decisions-protocol/requirements/R6-detect-outdated-information.md",
+    "systura/systura/requirements/R7-minimize-mechanical-maintenance.md": "systura/decisions/systura-decisions-protocol/requirements/R7-minimize-mechanical-maintenance.md",
+    "systura/systura/requirements/R8-keep-references-compact.md": "systura/decisions/systura-decisions-protocol/requirements/R8-keep-references-compact.md",
+    "systura/systura/requirements/R9-separate-supporting-evidence-from-proposition-meaning.md": "systura/decisions/systura-decisions-protocol/requirements/R9-separate-supporting-evidence-from-proposition-meaning.md",
+    "systura/systura/requirements/archived/R29-keep-the-entity-model-language-independent-and-bounded.md": "systura/decisions/systura-decisions-protocol/requirements/archived/R29-keep-the-entity-model-language-independent-and-bounded.md",
+    "systura/systura/revision-prototype.md": "systura/decisions/systura-decisions-protocol/revision-prototype.md",
+    "systura/systura/revision-tooling.md": "systura/decisions/systura-decisions-protocol/revision-tooling.md",
+    "systura/systura/working-with-versions.md": "systura/decisions/systura-decisions-protocol/working-with-versions.md",
+    "systura/task-010-relation-aware-reviews/decisions/D17-normalize-typed-streams-without-migrating-events.md": "systura/decisions/task-010-relation-aware-reviews/decisions/D17-normalize-typed-streams-without-migrating-events.md",
+    "systura/task-010-relation-aware-reviews/decisions/D18-extend-assess-with-explicit-relation-selection.md": "systura/decisions/task-010-relation-aware-reviews/decisions/D18-extend-assess-with-explicit-relation-selection.md",
+    "systura/task-010-relation-aware-reviews/decisions/D19-separate-review-report-from-dependency-check.md": "systura/decisions/task-010-relation-aware-reviews/decisions/D19-separate-review-report-from-dependency-check.md",
+    "systura/task-010-relation-aware-reviews/decisions/D20-verify-with-real-git-acceptance-fixtures.md": "systura/decisions/task-010-relation-aware-reviews/decisions/D20-verify-with-real-git-acceptance-fixtures.md",
+    "systura/task-010-relation-aware-reviews/requirements/R11-preserve-typed-review-identity.md": "systura/decisions/task-010-relation-aware-reviews/requirements/R11-preserve-typed-review-identity.md",
+    "systura/task-010-relation-aware-reviews/requirements/R12-preserve-immutable-review-history.md": "systura/decisions/task-010-relation-aware-reviews/requirements/R12-preserve-immutable-review-history.md",
+    "systura/task-010-relation-aware-reviews/requirements/R13-detect-relation-specific-review-needs.md": "systura/decisions/task-010-relation-aware-reviews/requirements/R13-detect-relation-specific-review-needs.md",
+    "systura/task-010-relation-aware-reviews/requirements/R14-report-without-implied-governance-approval.md": "systura/decisions/task-010-relation-aware-reviews/requirements/R14-report-without-implied-governance-approval.md",
+    "systura/task-010-relation-aware-reviews/requirements/R15-preserve-existing-tooling-contracts.md": "systura/decisions/task-010-relation-aware-reviews/requirements/R15-preserve-existing-tooling-contracts.md",
+    "systura/task-010-relation-aware-reviews/requirements/R16-demonstrate-review-behavior-and-document-limits.md": "systura/decisions/task-010-relation-aware-reviews/requirements/R16-demonstrate-review-behavior-and-document-limits.md",
+    "systura/task-012-material-revision-tooling/decisions/D25-share-one-numbered-catalog-and-typed-link-model.md": "systura/decisions/task-012-material-revision-tooling/decisions/D25-share-one-numbered-catalog-and-typed-link-model.md",
+    "systura/task-012-material-revision-tooling/decisions/D26-index-retained-numbered-occurrences-per-invocation.md": "systura/decisions/task-012-material-revision-tooling/decisions/D26-index-retained-numbered-occurrences-per-invocation.md",
+    "systura/task-012-material-revision-tooling/decisions/D27-expose-freshness-queries-and-explicit-authoring-commands.md": "systura/decisions/task-012-material-revision-tooling/decisions/D27-expose-freshness-queries-and-explicit-authoring-commands.md",
+    "systura/task-012-material-revision-tooling/decisions/D28-share-guarded-publication-across-all-record-writers.md": "systura/decisions/task-012-material-revision-tooling/decisions/D28-share-guarded-publication-across-all-record-writers.md",
+    "systura/task-012-material-revision-tooling/decisions/D29-keep-semantic-review-separate-from-mechanical-freshness.md": "systura/decisions/task-012-material-revision-tooling/decisions/D29-keep-semantic-review-separate-from-mechanical-freshness.md",
+    "systura/task-012-material-revision-tooling/decisions/D30-verify-with-real-git-and-fault-oriented-acceptance-cases.md": "systura/decisions/task-012-material-revision-tooling/decisions/D30-verify-with-real-git-and-fault-oriented-acceptance-cases.md",
+    "systura/task-012-material-revision-tooling/decisions/D32-project-discovery-and-graph-data-from-captured-catalogs.md": "systura/decisions/task-012-material-revision-tooling/decisions/D32-project-discovery-and-graph-data-from-captured-catalogs.md",
+    "systura/task-012-material-revision-tooling/requirements/R19-parse-numbered-definitions-and-pinned-relationships.md": "systura/decisions/task-012-material-revision-tooling/requirements/R19-parse-numbered-definitions-and-pinned-relationships.md",
+    "systura/task-012-material-revision-tooling/requirements/R20-retrieve-material-revisions-and-exact-historical-occurrences.md": "systura/decisions/task-012-material-revision-tooling/requirements/R20-retrieve-material-revisions-and-exact-historical-occurrences.md",
+    "systura/task-012-material-revision-tooling/requirements/R21-report-direct-pin-freshness-without-approval.md": "systura/decisions/task-012-material-revision-tooling/requirements/R21-report-direct-pin-freshness-without-approval.md",
+    "systura/task-012-material-revision-tooling/requirements/R22-record-explicit-revision-and-pin-judgments-safely.md": "systura/decisions/task-012-material-revision-tooling/requirements/R22-record-explicit-revision-and-pin-judgments-safely.md",
+    "systura/task-012-material-revision-tooling/requirements/R23-preserve-pins-through-navigation-and-lifecycle-maintenance.md": "systura/decisions/task-012-material-revision-tooling/requirements/R23-preserve-pins-through-navigation-and-lifecycle-maintenance.md",
+    "systura/task-012-material-revision-tooling/requirements/R24-replace-sha-and-event-interfaces-without-compatibility-layers.md": "systura/decisions/task-012-material-revision-tooling/requirements/R24-replace-sha-and-event-interfaces-without-compatibility-layers.md",
+    "systura/task-012-material-revision-tooling/requirements/R25-demonstrate-protocol-conformance-with-real-git-fixtures.md": "systura/decisions/task-012-material-revision-tooling/requirements/R25-demonstrate-protocol-conformance-with-real-git-fixtures.md",
+    "systura/task-012-material-revision-tooling/requirements/R26-provide-targeted-catalog-discovery.md": "systura/decisions/task-012-material-revision-tooling/requirements/R26-provide-targeted-catalog-discovery.md",
+    "systura/task-012-material-revision-tooling/requirements/R27-export-the-complete-proposition-graph-as-data.md": "systura/decisions/task-012-material-revision-tooling/requirements/R27-export-the-complete-proposition-graph-as-data.md"
+  }
+}

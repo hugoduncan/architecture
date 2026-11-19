@@ -68,7 +68,7 @@ class PropagationTests(Fixture):
         error = self.error("--all")
         self.assertEqual("revision-unavailable", error["code"])
         self.assertEqual({"source": "B", "kind": "depends-on", "target": "A", "line": 9,
-                          "location": "systura/ex/requirements/B-record.md"},
+                          "location": "systura/decisions/ex/requirements/B-record.md"},
                          {k: error["detail"][k] for k in ("source", "kind", "target", "line", "location")})
 
     def test_error_precedes_pending(self):
@@ -184,11 +184,11 @@ class BoundaryTests(Fixture):
 
         states = (("--all", "--state", "head"), ("--all", "--state", "working"))
         expected = [without_head(*args) for args in states]
-        event = self.repo.root / "systura" / "assessments" / "old.json"
+        event = self.repo.root / "systura/decisions" / "assessments" / "old.json"
         event.parent.mkdir(parents=True)
         content = b'{"assessment": "fresh", "source": "B", "target": [unterminated\n'
         event.write_bytes(content)
-        self.repo.git("add", "systura/assessments/old.json")
+        self.repo.git("add", "systura/decisions/assessments/old.json")
         self.repo.git("commit", "-q", "-m", "malformed historical event")
         before = tree_state(self.repo.root)
         self.assertEqual(expected, [without_head(*args) for args in states])

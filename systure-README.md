@@ -1,7 +1,7 @@
-# Systura
+# Systura Decisions
 
-Systura stores development requirements, decisions, and qualities as individually
-retrievable Markdown records. Indexes support selective reading; Git identifies
+Systura Decisions stores requirements, decisions, and qualities as individual
+Markdown records within the Systura protocol family. Indexes support selective reading; Git identifies
 exact historical states. Human-readable revision numbers identify material changes;
 pinned relationships expose stale bases for local review. Only material source
 changes propagate review needs further. It is intended for projects where people and AI agents need to
@@ -19,10 +19,10 @@ No locking, serialization, or shared-session mechanism is mandated here.
 
 - **This README:** adoption instructions, orientation, maturity, and usage guidance.
   It is not part of the protocol and need not be loaded during routine work.
-- **[systura.md](systura.md) and `systura-protocol/`:** rules used inside an adopting
+- **[systura-decisions-protocol.md](systura-decisions-protocol.md) and `systura-decisions-protocol/`:** rules used inside an adopting
   repository. Start with the short entry point; load only the detail needed for the
   operation. Required behavior must not depend on this README or originating scripts.
-- **[Development description](systura/INDEX.md):** Systura's requirements, choices,
+- **[Development description](systura/decisions/INDEX.md):** Systura's requirements, choices,
   rationale, alternatives, evidence, and history. These are not an adopter's records.
 
 Protocol prose excludes adoption instructions, project descriptions, implementation
@@ -36,13 +36,13 @@ rationale fields remain required.
 
 1. Choose a Git repository for your project's records. Version and review operations
    need an initialized worktree, a HEAD commit, and complete relevant history.
-2. Copy `systura.md` and the entire `systura-protocol/` directory together to its root.
+2. Copy `systura-decisions-protocol.md` and the entire `systura-decisions-protocol/` directory together to its root.
    Preserve their relative layout. Do **not** copy this repository's `systura/`
    records, assessments, tasks, or working memory as your own development history.
-3. Add an instruction to your agent entry point to read `systura.md` when discovering,
+3. Add an instruction to your agent entry point to read `systura-decisions-protocol.md` when discovering,
    authoring, changing, or reviewing development propositions. Do not eagerly include
    every protocol detail document in every prompt.
-4. Create your own `systura/<model>/<type>/` definitions and matching type indexes,
+4. Create your own `systura/decisions/<model>/<type>/` definitions and matching type indexes,
    following the record rules. Start with the types you need; use repository-wide
    unique IDs. Do not overwrite or reuse an existing proposition's identity.
 5. Validate and commit the initial coherent records with repository authorization.
@@ -50,9 +50,6 @@ rationale fields remain required.
 6. Supply tools implementing the protocol's operations. The bundled Python tools
    implement the numbered/pinned format (acceptance pending); see their boundary below.
    The protocol specifies behavior, not a required executable distribution.
-
-The README and Systura's development description are optional reference material;
-neither is needed in the adopting repository's routine LLM context.
 
 ## Bundled Python tools — acceptance pending
 
@@ -62,22 +59,24 @@ kinds including acyclic Refines, retained numbered history, and direct freshness
 (`pending`/`unassessed`/`stale`/`fresh`; never approval). Every write is an explicit
 preview then token-bound apply through one lock and recovery journal. Implementation
 review and human acceptance are pending. See the
-[command documentation](systura/systura/revision-tooling.md) and the
-[adoption status](systura/baseline-adoption/INDEX.md).
+[command documentation](systura/decisions/systura-decisions-protocol/revision-tooling.md) and the
+[adoption status](systura/decisions/baseline-adoption/INDEX.md).
 
 The former SHA-version and assessment-event commands are removed, not adapted:
 `assess`, event `check`, `report`, argument-less `history` and SHA references are
-usage errors. Historical `systura/assessments/*.json` bytes are preserved as legacy
-evidence and never read or written. There is no SHA-reference fallback, event-schema
-adapter or general migration path; no external adopters require backward compatibility.
+usage errors. Historical evidence from `systura/assessments/*.json` is now stored
+under `systura/decisions/assessments/`, with its bytes unchanged. The current CLI does
+not read or write these legacy events. There is no SHA-reference fallback,
+event-schema adapter, or general migration command. This does not remove support
+for retained numbered catalogs at their original paths.
 
-Proposition bodies [R10](systura/systura/requirements/R10-identify-decisions-needing-reconsideration.md),
-[D10](systura/systura/decisions/D10-maintain-document-authority.md),
-[D15](systura/systura/decisions/D15-treat-attachments-as-unversioned-supporting-evidence.md),
-[D21](systura/systura/decisions/D21-use-per-proposition-revision-numbers.md),
-[D22](systura/systura/decisions/D22-use-revision-pinned-links-for-local-review.md),
-[D23](systura/systura/decisions/D23-require-proposition-fields-and-revision-metadata.md)
-and [D24](systura/systura/decisions/D24-pin-reviewable-relationship-target-revisions.md)
+Proposition bodies [R10](systura/decisions/systura-decisions-protocol/requirements/R10-identify-decisions-needing-reconsideration.md),
+[D10](systura/decisions/systura-decisions-protocol/decisions/D10-maintain-document-authority.md),
+[D15](systura/decisions/systura-decisions-protocol/decisions/D15-treat-attachments-as-unversioned-supporting-evidence.md),
+[D21](systura/decisions/systura-decisions-protocol/decisions/D21-use-per-proposition-revision-numbers.md),
+[D22](systura/decisions/systura-decisions-protocol/decisions/D22-use-revision-pinned-links-for-local-review.md),
+[D23](systura/decisions/systura-decisions-protocol/decisions/D23-require-proposition-fields-and-revision-metadata.md)
+and [D24](systura/decisions/systura-decisions-protocol/decisions/D24-pin-reviewable-relationship-target-revisions.md)
 still describe the earlier SHA-based tool status. Updating them is a proposition change
 that needs an explicit revision judgment; until then this boundary supersedes that
 status prose only, not their requirements or choices.
@@ -85,11 +84,25 @@ status prose only, not their requirements or choices.
 ## CLI result migration
 
 All non-help CLI results now use `systura/2`; grouping metadata uses only
-`model`. Bundled consumers reject old results. This is a breaking output change,
-not a stored-data migration: optional legacy Entity source declarations remain
-supported, stored paths and index values are unchanged, and publication requests
-remain version 1. See the [current result contract](systura/systura-cli/result-contract.md)
+`model`. Bundled consumers reject old results. Task 019 changed the result format,
+not stored paths or index values. Optional legacy Entity source declarations remain
+supported, and publication requests remain version 1. The separate storage migration
+uses `systura/decisions/` and names the protocol model `systura-decisions-protocol`.
+Command names and the `systura/2` marker are unchanged. See the [current result contract](systura/decisions/systura-cli/result-contract.md)
 for compatibility and input boundaries.
+
+## Decisions storage and retained reads
+
+Use `systura/decisions/` for current definitions, indexes, and supporting material.
+The [family index](systura/INDEX.md) separates this from Systura Entities:
+`systura/entities/` is proposed only, not a selected or implemented store.
+Decisions records about Entities remain in the Decisions branch.
+
+Reads preserve original paths, model names, and bytes in legacy HEAD/index and
+retained commits. Old HEAD/index can coexist with migrated working files; location
+and model changes remain pending. Writes use only the new root. Two populated
+layouts in one state are invalid. Readers exclude Entities data. This support does
+not restore retired commands or result formats.
 
 ## Routine use
 
@@ -114,15 +127,7 @@ AI assists development and documentation. Human review remains necessary for des
 choices, evidence, and approval. Neither generated text nor a mechanically current
 review establishes truth, completeness, or requirement satisfaction.
 
-## Evaluating changes to Systura
+## Evaluating changes
 
-Check the protocol alone for complete operational rules, resolving internal links,
-and absence of README/development dependencies. Compare the independent development
-description for semantic agreement; neither silently supplies omissions in the other.
-
-For context comparisons, measure tool-response tokens under equal retrieval tasks
-and answer adequacy; document word counts alone are not LLM token measurements.
-For maintenance comparisons, use equal workloads and correctness conditions; record
-elapsed time, authored edits, generated changes, validation failures, and repair
-iterations. Treat incomplete/incorrect runs as failures, not low-cost successes.
-No measured context or maintenance improvement is claimed without such evidence.
+See the [evaluation guide](systura/decisions/systura-decisions-protocol/evaluating-changes.md)
+for independent protocol/model checks and evidence needed to claim improvements.

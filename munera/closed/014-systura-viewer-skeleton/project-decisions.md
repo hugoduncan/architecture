@@ -19,7 +19,7 @@ implementation.md. Expected benefits below are not measured results.
   requires an explicit decision change, not a claim of production readiness.
 - **Candidate links:** Addresses VIEW-R14/R20; Related to VIEW-D1.
 
-Handoff: [VIEW-D4 — Use a Dependency-light Python and Browser Stack](../../../systura/systura-viewer/decisions/VIEW-D4-use-a-dependency-light-python-and-browser-stack.md).
+Handoff: [VIEW-D4 — Use a Dependency-light Python and Browser Stack](../../../systura/decisions/systura-viewer/decisions/VIEW-D4-use-a-dependency-light-python-and-browser-stack.md).
 The launcher, standard-library HTTP service, and packaged browser modules implement
 this choice. VIEW-D1 records delivery, not this stack choice. Addresses links remain
 unassessed and unpinned; no satisfaction or acceptance is inferred.
@@ -36,7 +36,7 @@ unassessed and unpinned; no satisfaction or acceptance is inferred.
   transport does not provide review consistency or write authorization.
 - **Candidate links:** Addresses VIEW-R12/R20; Related to VIEW-D1/D3.
 
-Handoff: [VIEW-D5 — Use Same-origin HTTP and JSON](../../../systura/systura-viewer/decisions/VIEW-D5-use-same-origin-http-and-json.md).
+Handoff: [VIEW-D5 — Use Same-origin HTTP and JSON](../../../systura/decisions/systura-viewer/decisions/VIEW-D5-use-same-origin-http-and-json.md).
 The fixed HTTP asset/API routes and relative browser JSON reads implement this
 choice. It selects transport without replacing VIEW-D1's delivery choice or
 VIEW-D3's write protection. Addresses links remain unassessed and unpinned.
@@ -54,7 +54,7 @@ VIEW-D3's write protection. Addresses links remain unassessed and unpinned.
   cannot choose an execution root. This makes VIEW-D3's binding restriction concrete.
 - **Candidate links:** Addresses VIEW-R13/R18; Related to VIEW-D1/D3.
 
-Handoff: [VIEW-D6 — Bind One Foreground Service to One Worktree](../../../systura/systura-viewer/decisions/VIEW-D6-bind-one-foreground-service-to-one-worktree.md).
+Handoff: [VIEW-D6 — Bind One Foreground Service to One Worktree](../../../systura/decisions/systura-viewer/decisions/VIEW-D6-bind-one-foreground-service-to-one-worktree.md).
 The foreground launcher and canonical-root adapter implement this choice, including
 active-child shutdown. It selects lifecycle separately from VIEW-D1 delivery and
 VIEW-D3 write protection. Addresses links remain unassessed and unpinned.
@@ -91,7 +91,7 @@ or the CLI-provider requirements. Addresses links remain unassessed and unpinned
   identity, relationship meaning, or action eligibility.
 - **Candidate links:** Addresses VIEW-R2/R9/R11.
 
-Handoff: [VIEW-D8 — Use Direct Semantic Inputs Before a Context Framework](../../../systura/systura-viewer/decisions/VIEW-D8-use-direct-semantic-inputs-before-a-context-framework.md).
+Handoff: [VIEW-D8 — Use Direct Semantic Inputs Before a Context Framework](../../../systura/decisions/systura-viewer/decisions/VIEW-D8-use-direct-semantic-inputs-before-a-context-framework.md).
 The list-item/detail presentation inputs and ID-based navigation implement this
 choice. This selects the direct-input approach permitted by VIEW-R9, not removal
 of its future context/fallback obligations. Addresses links remain unassessed and
@@ -107,7 +107,7 @@ unpinned; current representations do not establish full accessibility support.
   structured CLI data; authored content cannot trigger scripts or external loads.
 - **Candidate links:** Addresses VIEW-R2/R13/R20.
 
-Handoff: [VIEW-D9 — Display Definition Content as Literal Text](../../../systura/systura-viewer/decisions/VIEW-D9-display-definition-content-as-literal-text.md).
+Handoff: [VIEW-D9 — Display Definition Content as Literal Text](../../../systura/decisions/systura-viewer/decisions/VIEW-D9-display-definition-content-as-literal-text.md).
 The literal DOM renderer and structured relationship controls implement this choice.
 It selects rendering, not a replacement for service safety or offline verification.
 Addresses links remain unassessed and unpinned.
@@ -130,7 +130,7 @@ Addresses links remain unassessed and unpinned.
   that can supply these headers are not authenticated by this policy.
 - **Candidate links:** Addresses VIEW-R13; Related to VIEW-D3.
 
-Handoff: [VIEW-D10 — Restrict Service Resources and Origins](../../../systura/systura-viewer/decisions/VIEW-D10-restrict-service-resources-and-origins.md).
+Handoff: [VIEW-D10 — Restrict Service Resources and Origins](../../../systura/decisions/systura-viewer/decisions/VIEW-D10-restrict-service-resources-and-origins.md).
 The fixed asset/routes and HTTP admission policy implement this choice. This adds
 a browser request boundary without replacing VIEW-D3 write protection or resolving
 its token lifecycle. The Addresses link remains unassessed and unpinned.
@@ -147,13 +147,13 @@ its token lifecycle. The Addresses link remains unassessed and unpinned.
 - **Consequences:** Other engines remain unverified, not inherently incompatible.
 - **Candidate links:** Addresses VIEW-R11/R14.
 
-Original handoff (now retired): [VIEW-D11 — Start with Desktop Chromium Support](../../../systura/systura-viewer/decisions/archived/VIEW-D11-start-with-desktop-chromium-support.md).
+Original handoff (now retired): [VIEW-D11 — Start with Desktop Chromium Support](../../../systura/decisions/systura-viewer/decisions/archived/VIEW-D11-start-with-desktop-chromium-support.md).
 Real Chromium checks implement this baseline; the recorded acceptance browser is
 Google Chrome 157.0.8103.51. Keyboard, layout, and accessibility-tree evidence do
 not establish spoken screen-reader announcements. Addresses links remain unassessed
 and unpinned. Other browser engines remain unverified.
 
-Current decision: [VIEW-D12 — Use Desktop Chromium with Basic Accessibility Checks](../../../systura/systura-viewer/decisions/VIEW-D12-use-desktop-chromium-with-basic-accessibility-checks.md).
+Current decision: [VIEW-D12 — Use Desktop Chromium with Basic Accessibility Checks](../../../systura/decisions/systura-viewer/decisions/VIEW-D12-use-desktop-chromium-with-basic-accessibility-checks.md).
 It replaces VIEW-D11 after the user narrowed VIEW-R11 to basic accessibility.
 Screen-reader acceptance is no longer a product obligation.
 

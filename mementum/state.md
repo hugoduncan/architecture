@@ -2,8 +2,12 @@
 
 ## Start here
 
-- [Systura Decisions rules](../systura.md): required for system development.
-- [Development model](../systura/INDEX.md): requirements, decisions, and qualities.
+- [Systura Decisions rules](../systura-decisions-protocol.md): required for system development.
+- [Systura family](../systura/INDEX.md): protocol boundaries; Entities storage is not selected.
+- [Decisions models](../systura/decisions/INDEX.md): requirements, decisions, and qualities.
+  Current storage is `systura/decisions/`; the protocol model is
+  `systura-decisions-protocol`. Retained states keep original paths, model metadata,
+  and exact content; current writes use only the new root.
 - [Munera plan](../munera/plan.md): task status and next work.
 - [Ramora index](../ramora/INDEX.md): subject documentation; the architecture model
   is under `ramora/system-design/`.
@@ -16,13 +20,20 @@ Systura Entities, independent of Systura Decisions within the Systura family. Se
 coexist for one subject and evolve independently of decision models. Selected:
 short semantic model IDs and full prefixed entity IDs (e.g. SYSFCA-publication),
 model-local links/vocabulary, and explicit membership.
-The [development description](../systura/entity-model-protocol/INDEX.md) records
+The [development description](../systura/decisions/entity-model-protocol/INDEX.md) records
 EM-R1–R3 and EM-D1/EM-D3; R29 and the UUID choice EM-D2 are retired. Version/storage/lifecycle mechanics remain
 open. No protocol or tooling implementation is claimed. Task 017 closed as superseded.
 
 ## Systura Decisions
 
-[D35](../systura/systura/decisions/D35-call-the-decisions-grouping-scope-a-model.md)
+[D38](../systura/decisions/systura-decisions-protocol/decisions/D38-separate-protocol-paths-within-the-systura-family.md)
+records the family-path migration in [task 020](../munera/open/020-decisions-family-storage-layout/design.md).
+D36/D37 replace D1/D2 storage choices; D1/D2 are retired. Incoming D2 pins are
+unchanged and need review. Full regression and migration checks pass; see the
+task verification record for evidence. Task 020 remains open; relationship review
+is separate from implementation publication.
+
+[D35](../systura/decisions/systura-decisions-protocol/decisions/D35-call-the-decisions-grouping-scope-a-model.md)
 selects model rather than entity for the Decisions grouping scope. CLI results now
 use `systura/2` and `model`; bundled viewer consumers and filters agree. [Task 019](../munera/closed/019-decisions-model-scope-terminology/design.md)
 has implemented optional legacy/preferred declarations, the coordinated result
@@ -35,7 +46,7 @@ workflow records evidenced project choices from Munera tasks in Systura. It chec
 for duplicates and conflicts, leaves model edits pending and uncommitted, and does
 not change `task-lifecycle` or imply approval.
 
-[R28](../systura/systura/requirements/R28-scope-the-protocol-to-single-developer-use.md)
+[R28](../systura/decisions/systura-decisions-protocol/requirements/R28-scope-the-protocol-to-single-developer-use.md)
 adds the protocol model's operating context: one developer on a non-shared computer,
 with no expected multi-user writes. Local editors, Git, and automation may still
 act on the repository. D33 leaves concurrency behavior to implementations; the
@@ -43,14 +54,14 @@ standalone protocol does not mandate locks, serialization, exact-input race chec
 or journals. It does specify identity, review judgments, pending state, and
 valid-result rules.
 
-The [Python CLI](../systura/systura/revision-tooling.md) implements material
+The [Python CLI](../systura/decisions/systura-decisions-protocol/revision-tooling.md) implements material
 revisions, pinned local review, unpinned Refines links, relationship discovery,
 maintenance, and read-only graph export. Its
-[product model](../systura/systura-cli/INDEX.md) requires prototype maturity.
+[product model](../systura/decisions/systura-cli/INDEX.md) requires prototype maturity.
 Structural validity and pin freshness do not establish approval; graph export
 alone does not provide review evidence.
 
-The [Systura viewer](../systura/systura-viewer/INDEX.md) has an implemented
+The [Systura viewer](../systura/decisions/systura-viewer/INDEX.md) has an implemented
 [read-only prototype](../viewer/README.md): local Python service, packaged browser
 assets, Working/HEAD selection, facets, summary/neighborhood views, findings,
 literal detail, retained history, link evidence, and manual refresh through six
@@ -68,11 +79,11 @@ links remain unassessed. VIEW-R11 requires basic accessibility only; spoken
 screen-reader checks are not required. Offline operation is verified as: no external
 networking needed, packaged assets, local CLI reads, and repository preservation.
 Browser background requests are not covered. No full viewer conformance is claimed.
-[VIEW-D22](../systura/systura-viewer/decisions/VIEW-D22-inject-nullable-read-infrastructure.md)
+[VIEW-D22](../systura/decisions/systura-viewer/decisions/VIEW-D22-inject-nullable-read-infrastructure.md)
 records injectable read transport and clock dependencies with explicit disabled
 states; narrow driver checks supplement real transport and entry-barrier tests.
 For viewer tasks after task 015,
-[VIEW-D21](../systura/systura-viewer/decisions/VIEW-D21-limit-verification-of-prototype-viewer-tasks-to-a-test-budget.md)
+[VIEW-D21](../systura/decisions/systura-viewer/decisions/VIEW-D21-limit-verification-of-prototype-viewer-tasks-to-a-test-budget.md)
 sets a prototype test budget. Use pure logic tests, contract and HTTP-policy tests,
 and a small browser smoke set. Keep direct evidence for preservation and write
 safety. Do not write one browser test for each acceptance clause.
@@ -84,7 +95,7 @@ VIEW-D3 selects a secret write-request token and localhost by default; token del
 and lifetime remain open. Git tools retain diff, staging, and commit work.
 
 The CLI implements
-[CLI-D1](../systura/systura-cli/decisions/CLI-D1-use-one-operation-lock-and-atomic-file-replacement.md):
+[CLI-D1](../systura/decisions/systura-cli/decisions/CLI-D1-use-one-operation-lock-and-atomic-file-replacement.md):
 all repository CLI operations share one stable worktree lock, including reads and
 previews. Busy operations return `writer-busy`; unfinished journals block all
 operations except recovery. Writes use atomic replacement and multi-file recovery.
@@ -102,10 +113,10 @@ and [data format](../skills/event-storming/viewer/data-format.md).
 
 ## KAOS
 
-The [Systura KAOS model](../systura/kaos-skill/INDEX.md) is authoritative; the
+The [Systura KAOS model](../systura/decisions/kaos-skill/INDEX.md) is authoritative; the
 [KAOS analysis view](../ramora/kaos-skill-kaos-analysis/INDEX.md) is an independent
 draft. Findings require a separately requested reconciliation pass before model
 updates. See the [output boundary](../skills/kaos/output-boundary.md) and
-[reconciliation status](../systura/kaos-skill/reconciliation-status.md) for the
+[reconciliation status](../systura/decisions/kaos-skill/reconciliation-status.md) for the
 unresolved KAOS-D3 conflict. The skill's
 [five-case evaluation](../skills/kaos/evaluation.md) remains unexecuted.

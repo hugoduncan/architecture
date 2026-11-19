@@ -9,15 +9,15 @@ interface implementing D16 and demonstrating the task requirements below.
 
 ## Governing context and ownership
 
-[D16](../../../systura/systura/decisions/archived/D16-provide-relation-aware-review-tooling.md)
+[D16](../../../systura/decisions/systura-decisions-protocol/decisions/archived/D16-provide-relation-aware-review-tooling.md)
 (`D16@d493bf3`) selects typed streams, schema-2 events, and separate judgments;
-[R10](../../../systura/systura/requirements/R10-identify-decisions-needing-reconsideration.md)
+[R10](../../../systura/decisions/systura-decisions-protocol/requirements/R10-identify-decisions-needing-reconsideration.md)
 requires reconsideration for every Addresses edge. D12's Git version policy and
 D10's document authority remain unchanged. D13 is historical, not the governing
 choice for this implementation.
 
 The pre-task commands resolved versions, retained schema-1 events, and reported
-Depends on currency only. Implemented commands and limits are documented in [usage](../../../systura/systura/revision-tooling.md).
+Depends on currency only. Implemented commands and limits are documented in [usage](../../../systura/decisions/systura-decisions-protocol/revision-tooling.md).
 Production boundaries are catalog/version resolution, authored relationship parsing,
 immutable event persistence, review derivation, and the JSON command interface.
 
@@ -28,19 +28,19 @@ allow independent retrieval and review. Task closure does not itself retire them
 
 ## Task requirements
 
-- [R11 — Preserve Typed Review Identity](../../../systura/task-010-relation-aware-reviews/requirements/R11-preserve-typed-review-identity.md)
-- [R12 — Preserve Immutable Review History](../../../systura/task-010-relation-aware-reviews/requirements/R12-preserve-immutable-review-history.md)
-- [R13 — Detect Relation-specific Review Needs](../../../systura/task-010-relation-aware-reviews/requirements/R13-detect-relation-specific-review-needs.md)
-- [R14 — Report Without Implied Governance Approval](../../../systura/task-010-relation-aware-reviews/requirements/R14-report-without-implied-governance-approval.md)
-- [R15 — Preserve Existing Tooling Contracts](../../../systura/task-010-relation-aware-reviews/requirements/R15-preserve-existing-tooling-contracts.md)
-- [R16 — Demonstrate Review Behavior and Document Limits](../../../systura/task-010-relation-aware-reviews/requirements/R16-demonstrate-review-behavior-and-document-limits.md)
+- [R11 — Preserve Typed Review Identity](../../../systura/decisions/task-010-relation-aware-reviews/requirements/R11-preserve-typed-review-identity.md)
+- [R12 — Preserve Immutable Review History](../../../systura/decisions/task-010-relation-aware-reviews/requirements/R12-preserve-immutable-review-history.md)
+- [R13 — Detect Relation-specific Review Needs](../../../systura/decisions/task-010-relation-aware-reviews/requirements/R13-detect-relation-specific-review-needs.md)
+- [R14 — Report Without Implied Governance Approval](../../../systura/decisions/task-010-relation-aware-reviews/requirements/R14-report-without-implied-governance-approval.md)
+- [R15 — Preserve Existing Tooling Contracts](../../../systura/decisions/task-010-relation-aware-reviews/requirements/R15-preserve-existing-tooling-contracts.md)
+- [R16 — Demonstrate Review Behavior and Document Limits](../../../systura/decisions/task-010-relation-aware-reviews/requirements/R16-demonstrate-review-behavior-and-document-limits.md)
 
 ## Implementation decisions
 
-- [D17 — Normalize Typed Streams Without Migrating Events](../../../systura/task-010-relation-aware-reviews/decisions/D17-normalize-typed-streams-without-migrating-events.md)
-- [D18 — Extend Assess With Explicit Relation Selection](../../../systura/task-010-relation-aware-reviews/decisions/D18-extend-assess-with-explicit-relation-selection.md)
-- [D19 — Separate Review Report From Dependency Check](../../../systura/task-010-relation-aware-reviews/decisions/D19-separate-review-report-from-dependency-check.md)
-- [D20 — Verify With Real Git Acceptance Fixtures](../../../systura/task-010-relation-aware-reviews/decisions/D20-verify-with-real-git-acceptance-fixtures.md)
+- [D17 — Normalize Typed Streams Without Migrating Events](../../../systura/decisions/task-010-relation-aware-reviews/decisions/D17-normalize-typed-streams-without-migrating-events.md)
+- [D18 — Extend Assess With Explicit Relation Selection](../../../systura/decisions/task-010-relation-aware-reviews/decisions/D18-extend-assess-with-explicit-relation-selection.md)
+- [D19 — Separate Review Report From Dependency Check](../../../systura/decisions/task-010-relation-aware-reviews/decisions/D19-separate-review-report-from-dependency-check.md)
+- [D20 — Verify With Real Git Acceptance Fixtures](../../../systura/decisions/task-010-relation-aware-reviews/decisions/D20-verify-with-real-git-acceptance-fixtures.md)
 
 These decisions select a typed shared review model, backward-compatible assess
 extension, a separate non-governance report, and real-Git verification. They refine

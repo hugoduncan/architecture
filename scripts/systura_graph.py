@@ -15,7 +15,7 @@ REVIEWABLE_KINDS = sorted(catalog.REVIEWABLE)
 
 
 def node(record, catalogs, pending_ids):
-    """Node schema (systura/systura-cli/result-contract.md): selected record plus HEAD-only committed fields."""
+    """Node schema (systura/decisions/systura-cli/result-contract.md): selected record plus HEAD-only committed fields."""
     committed = catalogs["head"].records.get(record.id)
     key = lambda r: r and r.key()
     states = [s for s in ("index", "working")

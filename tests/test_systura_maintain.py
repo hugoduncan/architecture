@@ -101,12 +101,12 @@ class ChangeLifecycleTests(MaintenanceFixture):
                     self.path('A'): b'# A New obligation title\n\nRevision: 1\n\nUnknown: obligation.\n',
                     self.path('B'): ('# B B\n\nRevision: 1\n\nReader.\n\n## Relationships\n\n'
                                      '- Depends on: [A \u2014 New obligation title](../A-record.md)\n').encode(),
-                    'systura/requirements-index.tsv':
-                        b'A\texample\tNew obligation title\tsystura/example/requirements/A-record.md\n'
-                        b'C\texample\tC\tsystura/example/requirements/C-record.md\n'
-                        b'U\texample\tU\tsystura/example/requirements/U-record.md\n',
+                    'systura/decisions/requirements-index.tsv':
+                        b'A\texample\tNew obligation title\tsystura/decisions/example/requirements/A-record.md\n'
+                        b'C\texample\tC\tsystura/decisions/example/requirements/C-record.md\n'
+                        b'U\texample\tU\tsystura/decisions/example/requirements/U-record.md\n',
                     # The fixture has no relationships index; apply publishes the built one.
-                    'systura/relationships-index.tsv': b'B\tdepends-on\tA\nC\tdepends-on\tB\n'}
+                    'systura/decisions/relationships-index.tsv': b'B\tdepends-on\tA\nC\tdepends-on\tB\n'}
         result = self.apply_cli('change', 'A', '--title', 'New obligation title', '--non-material')
         self.assertEqual(0, result.returncode, result.stdout)
         self.assertEqual((expected, index), tree_state(self.root))
@@ -116,11 +116,11 @@ class ChangeLifecycleTests(MaintenanceFixture):
         self.records['A']['depends'] = ['U']
         self.write_records()
         external = self.root / 'notes.md'
-        external.write_text('[A](systura/example/requirements/A-record.md#subject)\n'
+        external.write_text('[A](systura/decisions/example/requirements/A-record.md#subject)\n'
                             'Historical `A@abcdef` stays.\n')
         self.commit_records()
-        active = self.root / 'systura/example/requirements/A-record.md'
-        archived = self.root / 'systura/example/requirements/archived/A-record.md'
+        active = self.root / 'systura/decisions/example/requirements/A-record.md'
+        archived = self.root / 'systura/decisions/example/requirements/archived/A-record.md'
         b = self.root / self.path('B')
         result = self.apply_cli('retire', 'A')
         self.assertEqual(0, result.returncode, result.stdout)
@@ -128,7 +128,7 @@ class ChangeLifecycleTests(MaintenanceFixture):
         self.assertEqual(('# A A\n\nRevision: 2\n\nUnknown: obligation.\n\n## Relationships\n\n'
                           '- Depends on: [U \u2014 U](../U-record.md)\n'), archived.read_text())
         self.assertIn('- Depends on: [A \u2014 A](archived/A-record.md)\n', b.read_text())
-        self.assertEqual('[A](systura/example/requirements/archived/A-record.md#subject)\n'
+        self.assertEqual('[A](systura/decisions/example/requirements/archived/A-record.md#subject)\n'
                          'Historical `A@abcdef` stays.\n', external.read_text())
         self.commit_records()
         result = self.apply_cli('restore', 'A')
@@ -137,7 +137,7 @@ class ChangeLifecycleTests(MaintenanceFixture):
         self.assertEqual(('# A A\n\nRevision: 3\n\nUnknown: obligation.\n\n## Relationships\n\n'
                           '- Depends on: [U \u2014 U](U-record.md)\n'), active.read_text())
         self.assertIn('- Depends on: [A \u2014 A](A-record.md)\n', b.read_text())
-        self.assertEqual('[A](systura/example/requirements/A-record.md#subject)\n'
+        self.assertEqual('[A](systura/decisions/example/requirements/A-record.md#subject)\n'
                          'Historical `A@abcdef` stays.\n', external.read_text())
 
 
@@ -145,20 +145,20 @@ class ChangeLifecycleTests(MaintenanceFixture):
         p = self.root / self.path('A')
         p.write_text(p.read_text() + '\n[Self](A-record.md#subject)\n')
         notes = self.root / 'notes.md'
-        notes.write_text('[Custom label](systura/example/requirements/A-record.md)\n')
-        result = self.apply_cli('change', 'A', '--path', 'systura/example/requirements/A-renamed.md',
+        notes.write_text('[Custom label](systura/decisions/example/requirements/A-record.md)\n')
+        result = self.apply_cli('change', 'A', '--path', 'systura/decisions/example/requirements/A-renamed.md',
                                 '--non-material')
         self.assertEqual(0, result.returncode, result.stdout)
         self.assertFalse(p.exists())
-        moved = (self.root / 'systura/example/requirements/A-renamed.md').read_text()
+        moved = (self.root / 'systura/decisions/example/requirements/A-renamed.md').read_text()
         self.assertIn('[Self](A-renamed.md#subject)\n', moved)
         self.assertIn('Revision: 1\n', moved)
-        self.assertEqual('[Custom label](systura/example/requirements/A-renamed.md)\n', notes.read_text())
+        self.assertEqual('[Custom label](systura/decisions/example/requirements/A-renamed.md)\n', notes.read_text())
 
 
     def test_embedded_links_in_unsupported_containers_are_rejected(self):
         args = ('change', 'A', '--path',
-                'systura/example/requirements/A-renamed.md', '--non-material')
+                'systura/decisions/example/requirements/A-renamed.md', '--non-material')
         containers = {
             'html-attribute': '<a title="[A]({path})">example</a>',
             'image-label': '![alt [A]({path})](image.png)',
@@ -189,7 +189,7 @@ class ChangeLifecycleTests(MaintenanceFixture):
 
 
     def test_equivalent_unsupported_paths_reject_preview_and_apply(self):
-        renamed = 'systura/example/requirements/A-renamed.md'
+        renamed = 'systura/decisions/example/requirements/A-renamed.md'
         operations = {
             'change': ('change', 'A', '--path', renamed, '--non-material'),
             'retire': ('retire', 'A'),
@@ -210,7 +210,7 @@ class ChangeLifecycleTests(MaintenanceFixture):
                     notes = self.root / 'notes.md'
                     notes.write_text('Navigation notes.\n')
                     self.commit_records()
-                    directory = 'systura/example/requirements'
+                    directory = 'systura/decisions/example/requirements'
                     if operation == 'restore':
                         result = self.apply_cli('retire', 'A')
                         self.assertEqual(0, result.returncode, result.stdout)
@@ -232,7 +232,7 @@ class ChangeLifecycleTests(MaintenanceFixture):
 
 
     def test_container_references_reject_preview_and_apply(self):
-        renamed = 'systura/example/requirements/A-renamed.md'
+        renamed = 'systura/decisions/example/requirements/A-renamed.md'
         operations = {
             'change': ('change', 'A', '--path', renamed, '--non-material'),
             'retire': ('retire', 'A'),
@@ -250,7 +250,7 @@ class ChangeLifecycleTests(MaintenanceFixture):
                     with self.subTest(operation=operation, syntax=syntax, location=location):
                         self.git('reset', '--hard', baseline)
                         (self.root / renamed).unlink(missing_ok=True)
-                        (self.root / 'systura/example/requirements/archived/A-record.md').unlink(missing_ok=True)
+                        (self.root / 'systura/decisions/example/requirements/archived/A-record.md').unlink(missing_ok=True)
                         notes = self.root / 'notes.md'
                         notes.write_text('Navigation notes. Is this ready?\n')
                         self.commit_records()
@@ -259,7 +259,7 @@ class ChangeLifecycleTests(MaintenanceFixture):
                             result = self.apply_cli('retire', 'A')
                             self.assertEqual(0, result.returncode, result.stdout)
                             self.commit_records()
-                            source = 'systura/example/requirements/archived/A-record.md'
+                            source = 'systura/decisions/example/requirements/archived/A-record.md'
                         document = notes if location == 'incoming' else self.root / source
                         target = source if location == 'incoming' else (
                             '../U-record.md' if operation == 'restore' else 'U-record.md')
@@ -289,7 +289,7 @@ class ChangeLifecycleTests(MaintenanceFixture):
                         self.assertEqual(0, result.returncode, result.stdout)
                         final = notes if location == 'incoming' else self.root / {
                             'change': renamed, 'reindex': renamed,
-                            'retire': 'systura/example/requirements/archived/A-record.md',
+                            'retire': 'systura/decisions/example/requirements/archived/A-record.md',
                             'restore': self.path('A'),
                         }[operation]
                         self.assertIn(examples.encode(), final.read_bytes())
@@ -297,7 +297,7 @@ class ChangeLifecycleTests(MaintenanceFixture):
 
 
     def test_encoded_query_destinations_reject_preview_and_apply(self):
-        renamed = 'systura/example/requirements/A-renamed.md'
+        renamed = 'systura/decisions/example/requirements/A-renamed.md'
         operations = {
             'change': ('change', 'A', '--path', renamed, '--non-material'),
             'retire': ('retire', 'A'),
@@ -321,7 +321,7 @@ class ChangeLifecycleTests(MaintenanceFixture):
                     notes = self.root / 'notes.md'
                     notes.write_text('Navigation notes.\n')
                     self.commit_records()
-                    directory = 'systura/example/requirements'
+                    directory = 'systura/decisions/example/requirements'
                     if operation == 'restore':
                         result = self.apply_cli('retire', 'A')
                         self.assertEqual(0, result.returncode, result.stdout)
@@ -342,8 +342,8 @@ class ChangeLifecycleTests(MaintenanceFixture):
     def test_prose_punctuation_survives_navigation_preview_and_apply(self):
         prose = b'Is this ready?\r\nCoverage is 100%.\r\nUse \\* for a literal asterisk.\r\n'
         old = self.path('A')
-        renamed = 'systura/example/requirements/A-renamed.md'
-        archived = 'systura/example/requirements/archived/A-record.md'
+        renamed = 'systura/decisions/example/requirements/A-renamed.md'
+        archived = 'systura/decisions/example/requirements/archived/A-record.md'
         operations = {
             'title': (('change', 'A', '--title', 'New', '--non-material'), old, 'New', 1),
             'move': (('change', 'A', '--title', 'New', '--path', renamed,
@@ -400,13 +400,13 @@ class ChangeLifecycleTests(MaintenanceFixture):
         prose = ''.join(
             '\\' * count + example + '\r\n'
             for count in (1, 3)
-            for example in ('[A](systura/example/requirements/A-record.md)',
+            for example in ('[A](systura/decisions/example/requirements/A-record.md)',
                             '[A](%41.md?view=1)', '[a]: %41.md?view=1',
                             '<img src="%41.md?view=1">')
         ).encode()
         old = self.path('A')
-        renamed = 'systura/example/requirements/A-renamed.md'
-        archived = 'systura/example/requirements/archived/A-record.md'
+        renamed = 'systura/decisions/example/requirements/A-renamed.md'
+        archived = 'systura/decisions/example/requirements/archived/A-record.md'
         operations = {
             'title': (('change', 'A', '--title', 'New', '--non-material'), old, 'New', 1),
             'move': (('change', 'A', '--title', 'New', '--path', renamed,
@@ -476,8 +476,8 @@ class ChangeLifecycleTests(MaintenanceFixture):
             return ''.join('\\' * count + f'`[{label}]({path})\\`\n\n'
                            for count in (1, 3)).encode()
         old = self.path('A')
-        renamed = 'systura/example/requirements/A-renamed.md'
-        archived = 'systura/example/requirements/archived/A-record.md'
+        renamed = 'systura/decisions/example/requirements/A-renamed.md'
+        archived = 'systura/decisions/example/requirements/archived/A-record.md'
         operations = {
             'title': (('change', 'A', '--title', 'New', '--non-material'), old, 'New', 1),
             'move': (('change', 'A', '--title', 'New', '--path', renamed,
@@ -536,13 +536,13 @@ class ChangeLifecycleTests(MaintenanceFixture):
 
 
     def test_reference_style_affected_links_fail(self):
-        (self.root / 'notes.md').write_text('[named]: systura/example/requirements/A-record.md\n')
+        (self.root / 'notes.md').write_text('[named]: systura/decisions/example/requirements/A-record.md\n')
         self.commit_records()
         self.assert_rejected(('retire', 'A'), 'invalid-maintenance', 'outside supported')
 
 
     def test_assessment_json_and_generated_links_do_not_redirect_replacements(self):
-        directory = self.root / 'systura' / 'assessments'
+        directory = self.root / 'systura/decisions' / 'assessments'
         directory.mkdir()
         event = directory / 'fixture.json'
         event.write_text('{"source":"A@abcdef","path":"A-record.md"}')
@@ -550,11 +550,11 @@ class ChangeLifecycleTests(MaintenanceFixture):
         result = self.apply_cli('retire', 'A')
         self.assertEqual(0, result.returncode, result.stdout)
         self.assertEqual(original, event.read_bytes())
-        self.assertIn(b'B\tdepends-on\tA\n', (self.root / 'systura/relationships-index.tsv').read_bytes())
+        self.assertIn(b'B\tdepends-on\tA\n', (self.root / 'systura/decisions/relationships-index.tsv').read_bytes())
 
 
     def test_destination_created_after_preview_is_rejected_as_unindexed_definition(self):
-        name = 'systura/example/requirements/A-new.md'
+        name = 'systura/decisions/example/requirements/A-new.md'
         response, saved = self.preview('change', 'A', '--path', name, '--non-material')
         (self.root / name).write_text('User content')
         result = self.run_cli('change', 'A', '--path', name, '--non-material',
@@ -629,7 +629,7 @@ class ChangeLifecycleTests(MaintenanceFixture):
 
     def test_retire_and_restore_allocate_lifecycle_revisions_through_commits(self):
         self.commit_records()
-        archived = 'systura/example/requirements/archived/A-record.md'
+        archived = 'systura/decisions/example/requirements/archived/A-record.md'
         response, _ = self.preview('retire', 'A')
         self.assertEqual([{'id': 'A', 'retained': [1], 'index': [1], 'working': [1]}],
                          response['request']['capture']['allocations'])
@@ -667,7 +667,7 @@ class ChangeLifecycleTests(MaintenanceFixture):
                 self.assertEqual(operation, json.loads(result.stdout)['scope'])
                 self.assertEqual(0, result.returncode, result.stdout)
                 retired = operation == 'retire'
-                a = self.root / f"systura/example/requirements/{'archived/' if retired else ''}A-record.md"
+                a = self.root / f"systura/decisions/example/requirements/{'archived/' if retired else ''}A-record.md"
                 self.assertIn(f'\nRevision: {revision}\n'.encode(), a.read_bytes())
                 self.assertIn(f'- Depends on: [A@1 \u2014 A]({b_link})\n', b.read_text())
                 self.assertIn(f'- Depends on: [A@1 \u2014 A]({c_link})\n', c.read_text())
@@ -682,7 +682,7 @@ class ChangeLifecycleTests(MaintenanceFixture):
             p = self.root / self.path(ident)
             p.write_text(p.read_text().replace('[A \u2014 A]', '[A@1 \u2014 A]'))
         self.commit_records()
-        renamed = 'systura/example/requirements/A-renamed.md'
+        renamed = 'systura/decisions/example/requirements/A-renamed.md'
         result = self.apply_cli('change', 'A', '--title', 'New', '--path', renamed, '--non-material')
         self.assertEqual(0, result.returncode, result.stdout)
         self.assertFalse((self.root / self.path('A')).exists())
@@ -713,16 +713,16 @@ class ChangeLifecycleTests(MaintenanceFixture):
         result = self.apply_cli('reindex', '--non-material')
         self.assertEqual(0, result.returncode, result.stdout)
         self.assertIn('(B-moved.md)', (self.root / self.path('C')).read_text())
-        self.assertIn('B-moved.md', (self.root / 'systura/requirements-index.tsv').read_text())
+        self.assertIn('B-moved.md', (self.root / 'systura/decisions/requirements-index.tsv').read_text())
         repeat, _ = self.preview('reindex', '--non-material')
         self.assertEqual([], repeat['changed'])
 
 
     def test_cli_change_rejects_collisions_and_invalid_destinations(self):
         for path in (self.path('B'), '../escape.md',
-                     'systura/example/decisions/A-record.md',
-                     'systura/other/requirements/A-record.md',
-                     'systura/example/requirements/archived/A-record.md'):
+                     'systura/decisions/example/decisions/A-record.md',
+                     'systura/decisions/other/requirements/A-record.md',
+                     'systura/decisions/example/requirements/archived/A-record.md'):
             with self.subTest(path=path):
                 self.assert_rejected(('change', 'A', '--path', path, '--non-material'),
                                      'invalid-maintenance')
@@ -732,9 +732,9 @@ class ChangeLifecycleTests(MaintenanceFixture):
                                      'invalid-maintenance')
         # A destination file already owned by another (unindexed) ID fails catalog validation
         # before any destination check.
-        other = self.root / 'systura/example/requirements/A-other.md'
+        other = self.root / 'systura/decisions/example/requirements/A-other.md'
         other.write_text('# Z Another\n')
-        self.assert_rejected(('change', 'A', '--path', 'systura/example/requirements/A-other.md',
+        self.assert_rejected(('change', 'A', '--path', 'systura/decisions/example/requirements/A-other.md',
                               '--non-material'), 'invalid-catalog')
 
 
@@ -781,16 +781,16 @@ class ReindexTests(MaintenanceFixture):
         self.assertEqual('usage', raised.exception.code)
 
     def test_ignored_canonical_definitions_are_not_silently_omitted(self):
-        (self.root / '.gitignore').write_text('systura/example/requirements/N-new.md\n')
-        (self.root / 'systura/example/requirements/N-new.md').write_text('# N New\n\nRevision: 1\n')
-        index = self.root / 'systura/requirements-index.tsv'
+        (self.root / '.gitignore').write_text('systura/decisions/example/requirements/N-new.md\n')
+        (self.root / 'systura/decisions/example/requirements/N-new.md').write_text('# N New\n\nRevision: 1\n')
+        index = self.root / 'systura/decisions/requirements-index.tsv'
         response, _ = self.preview('reindex', '--non-material')
-        self.assertIn('systura/requirements-index.tsv', response['changed'])
-        self.assertIn('+N\texample\tNew\tsystura/example/requirements/N-new.md',
-                      response['diffs']['systura/requirements-index.tsv'])
+        self.assertIn('systura/decisions/requirements-index.tsv', response['changed'])
+        self.assertIn('+N\texample\tNew\tsystura/decisions/example/requirements/N-new.md',
+                      response['diffs']['systura/decisions/requirements-index.tsv'])
         result = self.apply_cli('reindex', '--non-material')
         self.assertEqual(0, result.returncode, result.stdout)
-        self.assertIn(b'N\texample\tNew\tsystura/example/requirements/N-new.md\n', index.read_bytes())
+        self.assertIn(b'N\texample\tNew\tsystura/decisions/example/requirements/N-new.md\n', index.read_bytes())
 
 
     def test_cli_preview_apply_and_idempotent_reindex(self):
@@ -821,7 +821,7 @@ class ReindexTests(MaintenanceFixture):
 
 
     def test_reindex_numbered_unindexed_addition(self):
-        new = self.root / 'systura/example/requirements/N-new.md'
+        new = self.root / 'systura/decisions/example/requirements/N-new.md'
         new.write_text('# N New\n\nRevision: 1\n\nNew obligation.\n')
         response, _ = self.preview('reindex', '--non-material')
         self.assertEqual(['N'], response['pending'])
@@ -830,19 +830,19 @@ class ReindexTests(MaintenanceFixture):
         new.write_text('# N New\n\nRevision: 1\n\nNew obligation.\n')
         result = self.apply_cli('reindex', '--non-material')
         self.assertEqual(0, result.returncode, result.stdout)
-        self.assertIn('N\texample\tNew\tsystura/example/requirements/N-new.md\n',
-                      (self.root / 'systura/requirements-index.tsv').read_text())
+        self.assertIn('N\texample\tNew\tsystura/decisions/example/requirements/N-new.md\n',
+                      (self.root / 'systura/decisions/requirements-index.tsv').read_text())
         self.assertEqual('# N New\n\nRevision: 1\n\nNew obligation.\n', new.read_text())
 
 
     def test_reindex_rejects_unnumbered_new_definition(self):
-        (self.root / 'systura/example/requirements/N-new.md').write_text('# N New\n\nDraft.\n')
+        (self.root / 'systura/decisions/example/requirements/N-new.md').write_text('# N New\n\nDraft.\n')
         self.assert_reindex_rejected('working', 'missing revision marker')
 
 
     def test_reindex_rejects_retained_id_reuse(self):
         self.git('rm', '-q', self.path('U'))
-        rows = self.root / 'systura/requirements-index.tsv'
+        rows = self.root / 'systura/decisions/requirements-index.tsv'
         rows.write_text(''.join(l for l in rows.read_text().splitlines(keepends=True) if not l.startswith('U\t')))
         self.commit_records()
         (self.root / self.path('U')).write_text('# U Reused\n\nRevision: 1\n\nOther.\n')
@@ -864,10 +864,10 @@ class ReindexTests(MaintenanceFixture):
 
 
     def test_reindex_indexed_new_id_requires_revision_one(self):
-        path = 'systura/example/requirements/N-new.md'
+        path = 'systura/decisions/example/requirements/N-new.md'
         new = self.root / path
         new.write_text('# N New\n\nRevision: 1\n\nNew obligation.\n')
-        rows = self.root / 'systura/requirements-index.tsv'
+        rows = self.root / 'systura/decisions/requirements-index.tsv'
         rows.write_text(rows.read_text() + f'N\texample\tNew\t{path}\n')
         response, saved = self.preview('reindex', '--non-material')
         new.write_text(new.read_text().replace('Revision: 1', 'Revision: 5'))
@@ -878,7 +878,7 @@ class ReindexTests(MaintenanceFixture):
     def test_reindex_indexed_retained_id_cannot_be_reused(self):
         path = self.path('U')
         self.git('rm', '-q', path)
-        rows = self.root / 'systura/requirements-index.tsv'
+        rows = self.root / 'systura/decisions/requirements-index.tsv'
         rows.write_text(''.join(line for line in rows.read_text().splitlines(keepends=True)
                                 if not line.startswith('U\t')))
         self.commit_records()
@@ -889,10 +889,10 @@ class ReindexTests(MaintenanceFixture):
 
 
     def test_reindex_preserves_indexed_new_and_existing_prepared_revisions(self):
-        path = 'systura/example/requirements/N-new.md'
+        path = 'systura/decisions/example/requirements/N-new.md'
         new = self.root / path
         new.write_text('# N New\n\nRevision: 1\n\nNew obligation.\n')
-        rows = self.root / 'systura/requirements-index.tsv'
+        rows = self.root / 'systura/decisions/requirements-index.tsv'
         rows.write_text(rows.read_text() + f'N\texample\tNew\t{path}\n')
         self.edit('A', 'Revision: 1', 'Revision: 5')
         expected = {p: (self.root / p).read_bytes() for p in (path, self.path('A'))}
@@ -933,7 +933,7 @@ class ReindexTests(MaintenanceFixture):
 
 
     def test_reindex_prior_ownership_rejected(self):
-        rows = self.root / 'systura/requirements-index.tsv'
+        rows = self.root / 'systura/decisions/requirements-index.tsv'
         original = rows.read_text()
         cases = (
             (original + 'X\tbad\n', 'malformed index row'),
@@ -947,21 +947,21 @@ class ReindexTests(MaintenanceFixture):
                 rows.write_text(content)
                 self.assert_reindex_rejected('working', pattern)
         rows.write_text(original)
-        archived = self.root / 'systura/example/requirements/archived'
+        archived = self.root / 'systura/decisions/example/requirements/archived'
         archived.mkdir()
         (self.root / self.path('U')).rename(archived / 'U-record.md')
         self.assert_reindex_rejected('working', 'use retire/restore')
         (archived / 'U-record.md').rename(self.root / self.path('U'))
-        moved = self.root / 'systura/example/decisions/A-record.md'
+        moved = self.root / 'systura/decisions/example/decisions/A-record.md'
         moved.parent.mkdir(parents=True)
         (self.root / self.path('A')).rename(moved)
         self.assert_reindex_rejected('working', 'model/type')
 
 
     def test_reindex_pending_projection(self):
-        rows = self.root / 'systura/requirements-index.tsv'
+        rows = self.root / 'systura/decisions/requirements-index.tsv'
         rows.write_text(rows.read_text().replace('U\texample\tU\t', 'U\texample\tStale\t'))
-        (self.root / 'systura/relationships-index.tsv').write_text('')
+        (self.root / 'systura/decisions/relationships-index.tsv').write_text('')
         response, _ = self.preview('reindex', '--non-material')
         self.assertEqual(['U'], response['pending'], 'stale row only; TSV drift adds no IDs')
         result = self.apply_cli('reindex', '--non-material')
@@ -982,7 +982,7 @@ class ReindexTests(MaintenanceFixture):
         self.assertIn('(A-renamed.md)', (self.root / self.path('B')).read_text())
         self.assertIn('(../A-renamed.md)', (self.root / self.path('C')).read_text(),
                       'archived incoming source repaired')
-        self.assertIn('A-renamed.md', (self.root / 'systura/requirements-index.tsv').read_text())
+        self.assertIn('A-renamed.md', (self.root / 'systura/decisions/requirements-index.tsv').read_text())
         self.assertEqual([], json.loads(self.run_cli('reindex', '--non-material').stdout)['changed'])
 
 
@@ -1007,7 +1007,7 @@ class ReindexTests(MaintenanceFixture):
                 self.assert_reindex_rejected('working', pattern)
                 (self.root / self.path(ident)).write_bytes(original)
                 self.edit('A', '\n## Relationships\n\n- Refines: [B — B](B-record.md)\n', '')
-        notes.write_text('[named]: systura/example/requirements/A-record.md\n')
+        notes.write_text('[named]: systura/decisions/example/requirements/A-record.md\n')
         old = self.root / self.path('A')
         old.rename(old.with_name('A-renamed.md'))
         before = tree_state(self.root)
@@ -1019,7 +1019,7 @@ class ReindexTests(MaintenanceFixture):
 
     def test_reindex_capture_and_idempotence(self):
         baseline = self.git('rev-parse', 'HEAD').strip()
-        rows = self.root / 'systura/requirements-index.tsv'
+        rows = self.root / 'systura/decisions/requirements-index.tsv'
         mutations = (
             ('index-row', lambda: rows.write_text(rows.read_text().replace('U\texample\tU\t', 'U\texample\tX\t'))),
             ('working-edit', lambda: self.edit('U', 'Unrelated.', 'Unrelated, again.')),

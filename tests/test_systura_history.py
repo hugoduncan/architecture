@@ -40,13 +40,13 @@ class NumberedResolutionTests(Fixture):
         self.assertEqual(sorted(o["commits"][0] for o in occurrences), [o["commits"][0] for o in occurrences])
         self.assertNotIn("content", occurrences[0])
         self.assertEqual({"model": "ex", "type": "decisions", "title": "D1", "lifecycle": "active",
-                          "location": "systura/ex/decisions/D1-record.md"}, by_pin[None]["metadata"])
+                          "location": "systura/decisions/ex/decisions/D1-record.md"}, by_pin[None]["metadata"])
         exact = self.repo.cli("resolve", "D1@1", "--commit", second, "--content")["occurrences"]
         self.assertEqual([[second]], [o["commits"] for o in exact])
         self.assertIn("Addresses: [R1@1", exact[0]["content"])
 
     def test_grouping_declarations_retain_bytes_and_attribute_failures(self):
-        path = "systura/ex/requirements/R1-record.md"
+        path = "systura/decisions/ex/requirements/R1-record.md"
         self.repo.git("config", "core.autocrlf", "false")
         blobs = {}
         for label in ("Entity", "Model"):
@@ -220,7 +220,7 @@ class AdoptionTests(Fixture):
 
     def test_incomplete_index_is_not_prehistory(self):
         self.repo.commit("pre", self.unnumbered())
-        (self.repo.root / "systura/ex/requirements/R2-record.md").unlink()
+        (self.repo.root / "systura/decisions/ex/requirements/R2-record.md").unlink()
         broken = self.repo.commit("missing definition")
         self.repo.commit("adopt", numbered(R1=1, R2=1))
         self.assertEqual(broken, self.error("history", "R1")["detail"]["commit"])
@@ -251,8 +251,8 @@ class AdoptionTests(Fixture):
         before = self.repo.commit("one", {"R1": {"revision": 1, "body": "Before move."}})
         after = self.repo.commit("move", {"R1": {"revision": 1, "model": "moved", "body": "After move."}})
         for commit, location, body in (
-                (before, "systura/ex/requirements/R1-record.md", "Before move."),
-                (after, "systura/moved/requirements/R1-record.md", "After move.")):
+                (before, "systura/decisions/ex/requirements/R1-record.md", "Before move."),
+                (after, "systura/decisions/moved/requirements/R1-record.md", "After move.")):
             occurrences = self.repo.cli("resolve", "R1@1", "--commit", commit, "--content")["occurrences"]
             self.assertEqual([[commit]], [o["commits"] for o in occurrences])
             self.assertEqual(location, occurrences[0]["metadata"]["location"])
@@ -263,8 +263,8 @@ class AdoptionTests(Fixture):
         active = self.repo.commit("active", numbered(R1=1))
         retired = self.repo.commit("retire", {"R1": {"revision": 2, "archived": True}})
         occurrences = self.repo.cli("history", "R1", "--content")["occurrences"]
-        self.assertEqual([("active", "systura/ex/requirements/R1-record.md", [active]),
-                          ("retired", "systura/ex/requirements/archived/R1-record.md", [retired])],
+        self.assertEqual([("active", "systura/decisions/ex/requirements/R1-record.md", [active]),
+                          ("retired", "systura/decisions/ex/requirements/archived/R1-record.md", [retired])],
                          [(o["metadata"]["lifecycle"], o["metadata"]["location"], o["commits"])
                           for o in occurrences])
         self.assertTrue(occurrences[1]["content"].startswith("# R1 R1\n\nRevision: 2\n"))
@@ -315,7 +315,7 @@ class ProvenanceTests(Fixture):
     def test_missing_retained_object_is_history_unavailable(self):
         self.repo.commit("one", {"R1": {"revision": 1, "body": "Unique old body."}})
         self.repo.commit("two", numbered(R1=2))
-        blob = self.repo.git("rev-parse", "HEAD~1:systura/ex/requirements/R1-record.md")
+        blob = self.repo.git("rev-parse", "HEAD~1:systura/decisions/ex/requirements/R1-record.md")
         (self.repo.root / ".git/objects" / blob[:2] / blob[2:]).unlink()
         self.assertEqual("history-unavailable", self.error("history", "R1")["code"])
 
@@ -359,7 +359,7 @@ class CurrentContextTests(Fixture):
         self.assertEqual("unknown-id", self.error("current", "R9")["code"])
 
     def test_invalid_current_context_fails_retained_reads(self):
-        self.repo.put("systura/ex/requirements/R2-record.md", "# R2 R2\n\nRevision: 01\n")
+        self.repo.put("systura/decisions/ex/requirements/R2-record.md", "# R2 R2\n\nRevision: 01\n")
         for args in (("history", "R1"), ("resolve", "R1@1"), ("resolve", "R1@1", "--commit", self.first)):
             error = self.error(*args)
             self.assertEqual(("invalid-catalog", "working"), (error["code"], error["detail"]["input_state"]))

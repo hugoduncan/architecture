@@ -26,7 +26,7 @@ apparent fact, and it must not convert mechanical findings into a verdict.
 ## Context
 
 Enclosing purposes and qualities from the
-[viewer model](../../../systura/systura-viewer/INDEX.md):
+[viewer model](../../../systura/decisions/systura-viewer/INDEX.md):
 
 1. VIEW-R1: explore a model, its links, and its consistency findings.
 2. VIEW-R2/R3: facet filters, counts, overview, relationship semantics.
@@ -42,7 +42,7 @@ Enclosing purposes and qualities from the
    direct semantic inputs, literal text, HTTP boundary, browser baseline.
 
 Coverage is partial. VIEW-R7/R8 and the write parts of VIEW-R1/R12/R13/R18 are
-not addressed. The [CLI contract](../../../systura/systura/revision-tooling.md)
+not addressed. The [CLI contract](../../../systura/decisions/systura-decisions-protocol/revision-tooling.md)
 supplies all reads.
 
 **Base:** task 014 is closed. This task extends the task-014 code and tests in

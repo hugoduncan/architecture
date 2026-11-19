@@ -12,7 +12,7 @@ CLI = Path(__file__).resolve().parents[1] / 'scripts' / 'systura_review.py'
 
 class ObsoleteCommandTests(RecordsFixture):
     def test_former_event_commands_are_usage_errors_and_leave_historical_json_untouched(self):
-        events = self.root / 'systura' / 'assessments'
+        events = self.root / 'systura/decisions' / 'assessments'
         events.mkdir()
         old = events / 'old.json'
         old.write_bytes(b'{"malformed": historical\n')

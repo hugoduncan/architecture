@@ -74,7 +74,7 @@ class RoundTripTests(Repository):
         result, saved = self.preview(*CLEAN)
         added = model()
         path = added.add("R9", "requirements", "Late arrival")
-        for name in (path, "systura/requirements-index.tsv"):
+        for name in (path, "systura/decisions/requirements-index.tsv"):
             self.write(name, added.files[name])
         error = self.apply(saved, result["token"], code=2)["error"]
         self.assertEqual(("stale-preview", "inputs"), (error["code"], error["detail"]["reason"]))
@@ -156,16 +156,16 @@ class PreconditionTests(Repository):
     def test_new_classification_requires_uncommitted_revision_one_source(self):
         self.assertReason(("D1", "depends-on", "D2", "--revision", "1", "--affirm-reconciled",
                            "--source-classification", "new"), "invalid-pin", "classification")
-        self.write("systura/example/decisions/D3-record.md",
+        self.write("systura/decisions/example/decisions/D3-record.md",
                    "# D3 New\n\nRevision: 1\n\n## Relationships\n\n"
                    + link("Depends on", "D2", "Store", "decisions", "D2", up=None))
-        self.write("systura/decisions-index.tsv", self.read("systura/decisions-index.tsv")
-                   + "D3\texample\tNew\tsystura/example/decisions/D3-record.md\n")
+        self.write("systura/decisions/decisions-index.tsv", self.read("systura/decisions/decisions-index.tsv")
+                   + "D3\texample\tNew\tsystura/decisions/example/decisions/D3-record.md\n")
         new = ("D3", "depends-on", "D2", "--revision", "1", "--affirm-reconciled", "--source-classification")
         self.assertReason((*new, "non-material"), "invalid-pin", "classification")
         result, saved = self.preview(*new, "new")
         self.apply(saved, result["token"])
-        self.assertIn("[D2@1 — Store]", self.read("systura/example/decisions/D3-record.md"))
+        self.assertIn("[D2@1 — Store]", self.read("systura/decisions/example/decisions/D3-record.md"))
 
 
 class ConflictTests(Repository):

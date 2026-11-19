@@ -25,15 +25,15 @@ EMPTY_CONFLICTS = '{"format": "systura-conflicts/1", "conflicts": []}'
 RACES = {
     "head-moves": "git commit -q --allow-empty -m moved",
     "staged-index-only": "echo x > notes.txt && git add notes.txt",
-    "ignored-unindexed-addition": "echo '# R7 New' > systura/ex/requirements/R7-record.md",
-    "deletion": "rm systura/ex/requirements/R9-record.md",
-    "inode-replacement": ("cp systura/ex/requirements/R9-record.md r9.tmp && "
-                          "mv r9.tmp systura/ex/requirements/R9-record.md"),
+    "ignored-unindexed-addition": "echo '# R7 New' > systura/decisions/ex/requirements/R7-record.md",
+    "deletion": "rm systura/decisions/ex/requirements/R9-record.md",
+    "inode-replacement": ("cp systura/decisions/ex/requirements/R9-record.md r9.tmp && "
+                          "mv r9.tmp systura/decisions/ex/requirements/R9-record.md"),
     "same-size-restored-mtime": (
-        "python3 -c \"import os; p='systura/ex/requirements/R9-record.md'; s=os.stat(p); "
+        "python3 -c \"import os; p='systura/decisions/ex/requirements/R9-record.md'; s=os.stat(p); "
         "b=open(p,'rb').read(); open(p,'wb').write(b.replace(b'Text.', b'Txet.')); "
         "os.utime(p, ns=(s.st_atime_ns, s.st_mtime_ns))\""),
-    "working-byte-edit": "echo more >> systura/ex/requirements/R1-record.md",
+    "working-byte-edit": "echo more >> systura/decisions/ex/requirements/R1-record.md",
     "retained-ref-created": "git branch side",
     "symbolic-head-target": "git branch other && git symbolic-ref HEAD refs/heads/other",
     "grafts-configured": "git rev-parse HEAD > .git/info/grafts",
@@ -74,7 +74,7 @@ class CaptureRaceTests(RepoFixture):
                     repo.git("tag", "-a", "kept", "-m", "first")
                 else:
                     first = repo.git("rev-parse", "HEAD:" + (
-                        "systura/ex/requirements/R1-record.md" if kind == "blob" else "systura"))
+                        "systura/decisions/ex/requirements/R1-record.md" if kind == "blob" else "systura"))
                     repo.git("update-ref", "refs/tags/kept", first)
                 root, before = self.capture()
                 state = tree_state(root)
@@ -82,7 +82,7 @@ class CaptureRaceTests(RepoFixture):
                     repo.git("tag", "-f", "-a", "kept", "-m", "second")
                 else:
                     second = repo.git("rev-parse", "HEAD:" + (
-                        "systura/ex/requirements/R9-record.md" if kind == "blob" else "systura/ex"))
+                        "systura/decisions/ex/requirements/R9-record.md" if kind == "blob" else "systura/decisions/ex"))
                     repo.git("update-ref", "refs/tags/kept", second)
                 with self.assertRaises(catalog.CatalogError) as raised:
                     capture.recheck(root, before)

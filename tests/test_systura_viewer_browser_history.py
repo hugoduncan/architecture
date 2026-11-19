@@ -210,7 +210,7 @@ try {
   const unavailable = {
     id: 'LOST', revision: '9007199254740993', exact_available: false,
     metadata: {model: 'example', type: 'requirements', title: 'Unavailable text',
-      lifecycle: 'retired', location: 'systura/example/requirements/archived/LOST.md'},
+      lifecycle: 'retired', location: 'systura/decisions/example/requirements/archived/LOST.md'},
     outgoing: [], commits: ['a'.repeat(40)],
     content: '<script>must not appear<' + '/script>',
   };

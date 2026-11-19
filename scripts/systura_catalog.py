@@ -15,9 +15,19 @@ import subprocess
 
 
 KINDS = ("requirements", "qualities", "decisions")
-INDEXES = tuple(f"systura/{archive}{kind}-index.tsv"
-                for archive in ("", "archived/") for kind in KINDS)
-RELATIONSHIP_INDEX = "systura/relationships-index.tsv"
+DECISIONS_ROOT = "systura/decisions"
+LEGACY_ROOT = "systura"
+
+
+def indexes_at(root):
+    return tuple(f"{root}/{archive}{kind}-index.tsv"
+                 for archive in ("", "archived/") for kind in KINDS)
+
+
+INDEXES = indexes_at(DECISIONS_ROOT)
+ALL_INDEXES = INDEXES + indexes_at(LEGACY_ROOT)
+RELATIONSHIP_INDEX = f"{DECISIONS_ROOT}/relationships-index.tsv"
+RELATIONSHIP_INDEXES = (RELATIONSHIP_INDEX, f"{LEGACY_ROOT}/relationships-index.tsv")
 LABELS = {
     "Addresses": "addresses",
     "Affects": "affects",
@@ -109,7 +119,7 @@ class Edge:
         return self.kind in REVIEWABLE
 
     def as_json(self):
-        """Typed-edge result object (systura/systura-cli/result-contract.md)."""
+        """Typed-edge result object (systura/decisions/systura-cli/result-contract.md)."""
         return {"source": self.source, "target": self.target, "kind": self.kind,
                 "pin": self.pin, "reviewable": self.reviewable}
 
@@ -129,25 +139,84 @@ class Catalog:
 
 # ---------------------------------------------------------------- parsing
 
-def definition_location(path):
-    """Return (model, type, archived) for a canonical definition path, else None."""
-    parts = path.split("/")
-    if (len(parts) in (4, 5) and parts[0] == "systura" and parts[2] in KINDS
-            and parts[-1].endswith(".md") and (len(parts) == 4 or parts[3] == "archived")):
-        return parts[1], parts[2], len(parts) == 5
+def definition_location(path, root=None):
+    """Return (model, type, archived) for a Decisions definition in either layout.
+
+    ROOT restricts admission to one captured layout. Legacy entities paths need
+    explicit legacy index ownership; general discovery excludes that branch.
+    """
+    roots = (root,) if root else (DECISIONS_ROOT, LEGACY_ROOT)
+    for base in roots:
+        if not path.startswith(base + "/"):
+            continue
+        parts = path[len(base) + 1:].split("/")
+        if base == LEGACY_ROOT and parts[0] == "entities" and root != LEGACY_ROOT:
+            continue
+        if (len(parts) in (3, 4) and parts[1] in KINDS
+                and parts[-1].endswith(".md")
+                and (len(parts) == 3 or parts[2] == "archived")):
+            return parts[0], parts[1], len(parts) == 4
     return None
 
 
-def canonical_path(path, ident):
-    """(model, type, archived) when PATH is a safe canonical definition location
-    whose file name is owned by IDENT, else None. The single ownership predicate
-    shared by index validation, reindex preparation and maintenance destinations."""
-    location = definition_location(path)
+def canonical_path(path, ident, root=DECISIONS_ROOT):
+    """Safe owned definition location; destinations default to the new layout."""
+    location = definition_location(path, root)
     if (location is None or location[0] in (".", "..") or UNSAFE_PATH & set(path)
             or not path.rsplit("/", 1)[-1].startswith(ident + "-")
             or posixpath.normpath(path) != path):
         return None
     return location
+
+
+def layout_root(snapshot):
+    """Select one catalog root; indexed roots disambiguate overlapping model guides."""
+    paths = snapshot.files.keys() | snapshot.symlinks
+    indexed = {root for root in (DECISIONS_ROOT, LEGACY_ROOT)
+               if any(p in indexes_at(root) or p == f"{root}/relationships-index.tsv" for p in paths)}
+    roots = set(indexed)
+    for path in paths:
+        if definition_location(path, DECISIONS_ROOT):
+            roots.add(DECISIONS_ROOT)
+        if (definition_location(path, LEGACY_ROOT)
+                and not path.startswith("systura/entities/")
+                and not (DECISIONS_ROOT in indexed and path.startswith(DECISIONS_ROOT + "/"))):
+            roots.add(LEGACY_ROOT)
+    if len(roots) > 1:
+        raise CatalogError("invalid-catalog", "mixed old/new Decisions catalog roots",
+                           location=DECISIONS_ROOT, input_state=snapshot.state)
+    return next(iter(roots), DECISIONS_ROOT)
+
+
+def definition_paths(snapshot, root):
+    """Definitions in the selected layout, including an owned legacy entities model."""
+    entities_owned = bool(indexed_legacy_entities(snapshot.files))
+    return sorted(p for p in snapshot.files
+                  if definition_location(p, root)
+                  and (not p.startswith("systura/entities/") or entities_owned))
+
+
+def indexed_legacy_entities(files):
+    """Safe paths explicitly owned by legacy Decisions indexes, not Entities data."""
+    owned = set()
+    for index in indexes_at(LEGACY_ROOT):
+        if index not in files:
+            continue
+        kind = index.rsplit("/", 1)[1].removesuffix("-index.tsv")
+        archived = index.startswith(f"{LEGACY_ROOT}/archived/")
+        for line in files[index].decode("utf-8", "replace").splitlines():
+            fields = line.split("\t")
+            if (len(fields) == 4 and fields[1] == "entities"
+                    and canonical_path(fields[3], fields[0], LEGACY_ROOT) == ("entities", kind, archived)):
+                owned.add(fields[3])
+    return owned
+
+
+def require_write_layout(snapshot):
+    """Historical inputs are readable, but all current writes use Decisions storage."""
+    if layout_root(snapshot) != DECISIONS_ROOT:
+        raise CatalogError("invalid-catalog", "writes require systura/decisions storage",
+                           location=LEGACY_ROOT, input_state=snapshot.state)
 
 
 def text(snapshot, path):
@@ -285,8 +354,9 @@ def section_assertions(lines, path):
 
 def reject_model_symlinks(snapshot):
     """Reject unsafe model paths before absence or adoption classification."""
+    owned_entities = bool(indexed_legacy_entities(snapshot.files))
     for path in sorted(snapshot.symlinks):
-        if path in INDEXES or path == RELATIONSHIP_INDEX or definition_location(path):
+        if relevant(path) or (owned_entities and definition_location(path, LEGACY_ROOT)):
             raise CatalogError("invalid-catalog", f"{path}: symlink model path", location=path)
 
 
@@ -297,14 +367,15 @@ def load_records(snapshot, draft=None, require_markers=True):
     markers on every definition; malformed/duplicate/misplaced ones still fail.
     """
     reject_model_symlinks(snapshot)
+    root = layout_root(snapshot)
     records, paths = {}, set()
-    present = [index for index in INDEXES if index in snapshot.files]
-    discovered = sorted(p for p in snapshot.files if definition_location(p))
+    present = [index for index in indexes_at(root) if index in snapshot.files]
+    discovered = definition_paths(snapshot, root)
     if not present and not discovered:
         raise CatalogError("missing-model", "no Systura indexes or definitions")
     for index in present:
         kind = index.rsplit("/", 1)[1].removesuffix("-index.tsv")
-        archived = index.startswith("systura/archived/")
+        archived = index.startswith(f"{root}/archived/")
         lines = text(snapshot, index).split("\n")
         for number, line in enumerate(lines, 1):
             if line == "" and number == len(lines):
@@ -320,7 +391,7 @@ def load_records(snapshot, draft=None, require_markers=True):
             if ident in records:
                 raise CatalogError("invalid-catalog", f"{index}:{number}: duplicate ID {ident}",
                                    id=ident, **where)
-            if canonical_path(path, ident) != (model, kind, archived):
+            if canonical_path(path, ident, root) != (model, kind, archived):
                 raise CatalogError("invalid-catalog",
                                    f"{index}:{number}: definition path does not match model/type/archive",
                                    id=ident, **where)
@@ -465,7 +536,8 @@ def prepare_init(snapshot, ident, path):
 
     Returns the complete proposed working snapshot; the caller publishes it.
     """
-    location = definition_location(path)
+    require_write_layout(snapshot)
+    location = canonical_path(path, ident)
     if location is None or location[2] or path not in snapshot.files:
         raise CatalogError("invalid-catalog", f"{path}: not an active canonical draft", id=ident, location=path)
     lines = text(snapshot, path).splitlines(keepends=True)
@@ -476,7 +548,7 @@ def prepare_init(snapshot, ident, path):
     title = heading[len(f"# {ident} "):]
     if revision_marker([line_parts(line)[0] for line in lines], path, ident, required=False) is not None:
         raise CatalogError("invalid-catalog", f"{path}: draft already has a revision marker", id=ident, location=path)
-    index = f"systura/{kind}-index.tsv"
+    index = f"{DECISIONS_ROOT}/{kind}-index.tsv"
     row = f"{ident}\t{model}\t{title}\t{path}\n"
     rows = text(snapshot, index).splitlines(keepends=True) if index in snapshot.files else []
     if row not in rows:
@@ -516,6 +588,7 @@ def row_key(record):
 def prepare_reindex(snapshot):
     """Parse working definitions and prior index rows independently of equality."""
     try:
+        require_write_layout(snapshot)
         return Preparation(reindex_definitions(snapshot), reindex_rows(snapshot))
     except CatalogError as error:
         error.detail.setdefault("input_state", snapshot.state)
@@ -523,11 +596,12 @@ def prepare_reindex(snapshot):
 
 
 def reindex_definitions(snapshot):
+    require_write_layout(snapshot)
     for path in sorted(snapshot.symlinks):
         if definition_location(path):
             raise CatalogError("invalid-catalog", f"{path}: symlink definition", location=path)
     records = {}
-    for path in sorted(p for p in snapshot.files if definition_location(p)):
+    for path in definition_paths(snapshot, DECISIONS_ROOT):
         model, kind, archived = definition_location(path)
         lines = text(snapshot, path).splitlines()
         match = re.fullmatch(r"# ([^\s\[\]]+) (.+)", lines[0]) if lines else None
@@ -545,12 +619,13 @@ def reindex_definitions(snapshot):
 
 
 def reindex_rows(snapshot):
+    root = layout_root(snapshot)
     rows, paths = {}, set()
     for index in INDEXES:
         if index not in snapshot.files:
             continue
         kind = index.rsplit("/", 1)[1].removesuffix("-index.tsv")
-        archived = index.startswith("systura/archived/")
+        archived = index.startswith(f"{root}/archived/")
         for number, line in enumerate(text(snapshot, index).splitlines(), 1):
             where = dict(location=index, line=number)
             fields = line.split("\t")
@@ -560,7 +635,7 @@ def reindex_rows(snapshot):
             if ident in rows or path in paths:
                 raise CatalogError("invalid-catalog", f"{index}:{number}: duplicate index ID or path",
                                    id=ident, **where)
-            if canonical_path(path, ident) != (model, kind, archived):
+            if canonical_path(path, ident, root) != (model, kind, archived):
                 raise CatalogError("invalid-catalog", f"{index}:{number}: invalid old path ownership",
                                    id=ident, **where)
             if path in snapshot.symlinks:
@@ -610,32 +685,58 @@ def git(root, *args, data=None):
 
 
 def relevant(path):
-    return path in INDEXES or path == RELATIONSHIP_INDEX or definition_location(path) is not None
+    return path in ALL_INDEXES or path in RELATIONSHIP_INDEXES or definition_location(path) is not None
 
 
-def validate_directory_entry(path, mode, input_state):
+def validate_directory_entry(path, mode, input_state, legacy_entities=False, legacy_decisions=False):
     """Validate scan ancestors before leaf filtering; root documents stay allowed."""
-    parts = path.split("/")
-    if parts[0] != "systura":
+    if path == LEGACY_ROOT:
+        directory, unsafe_child = True, False
+    elif not legacy_entities and (path.startswith("systura/entities/") or path == "systura/entities"):
         return
-    directory = (len(parts) == 1 or path == "systura/archived"
-                 or (len(parts) in (3, 4) and parts[2] in KINDS
-                     and (len(parts) == 3 or parts[3] == "archived")))
-    # Immediate children can be documents or model directories. Links and
-    # gitlinks are neither, even when no indexed definition descends from them.
-    unsafe_child = len(parts) == 2 and mode not in ("040000", "100644", "100755")
+    else:
+        root = DECISIONS_ROOT if path.startswith(DECISIONS_ROOT + "/") else LEGACY_ROOT
+        if not path.startswith(root + "/"):
+            return
+        parts = path[len(root) + 1:].split("/")
+        directory = (path == DECISIONS_ROOT or parts == ["archived"]
+                     or (len(parts) in (2, 3) and parts[1] in KINDS
+                         and (len(parts) == 2 or parts[2] == "archived")))
+        # A legacy model could itself be named decisions. Its type directories
+        # still need mode checks when they overlap the new catalog root.
+        legacy = path.split("/")
+        directory = directory or (legacy_decisions and len(legacy) in (3, 4) and legacy[2] in KINDS
+                                  and (len(legacy) == 3 or legacy[3] == "archived"))
+        # Root documents are allowed; model symlinks/gitlinks are not.
+        unsafe_child = len(parts) == 1 and mode not in ("040000", "100644", "100755")
     if (directory and mode != "040000") or unsafe_child:
         raise CatalogError("invalid-catalog", f"{path}: unsafe directory mode {mode}",
                            location=path, input_state=input_state)
 
 
 def read_blobs(root, entries, input_state="retained"):
-    """entries: [(path, mode, oid)] -> Snapshot fields via one cat-file batch."""
+    """Capture Decisions blobs, then explicitly indexed legacy Entities-name paths."""
+    files, symlinks = _read_blobs(root, entries, input_state)
+    owned = indexed_legacy_entities(files)
+    if owned:
+        selected = [(path, mode, oid) for path, mode, oid in entries
+                    if path.startswith("systura/entities/") or path == "systura/entities"]
+        legacy_files, legacy_links = _read_blobs(root, selected, input_state, owned)
+        files.update(legacy_files)
+        symlinks |= legacy_links
+    return files, symlinks
+
+
+def _read_blobs(root, entries, input_state, owned=()):
+    """Read one batch; explicit legacy ownership also validates its ancestors."""
     files, symlinks = {}, set()
     wanted = []
+    legacy_decisions = any(p in indexes_at(LEGACY_ROOT) for p, _, _ in entries)
     for path, mode, oid in entries:
-        validate_directory_entry(path, mode, input_state)
-        if not relevant(path):
+        validate_directory_entry(path, mode, input_state, legacy_entities=bool(owned),
+                                 legacy_decisions=legacy_decisions)
+        legacy_definition = owned and definition_location(path, LEGACY_ROOT)
+        if not relevant(path) and not legacy_definition:
             continue
         if mode == "120000":
             symlinks.add(path)
@@ -818,26 +919,34 @@ def working_snapshot(root):
         inventory.append(("dir", directory, info.st_dev, info.st_ino, tuple(names)))
         return names
 
-    for path in (*INDEXES, RELATIONSHIP_INDEX):
+    for path in (*ALL_INDEXES, *RELATIONSHIP_INDEXES):
         capture(path)
-    for model in listing("systura") or ():
-        if os.path.islink(root / "systura" / model):
-            raise CatalogError("invalid-catalog", f"systura/{model}: symlinked directory",
-                               location=f"systura/{model}", input_state="working")
-        if not (root / "systura" / model).is_dir():
-            continue
-        for kind in KINDS:
-            for suffix in ("", "/archived"):
-                directory = f"systura/{model}/{kind}{suffix}"
-                for name in listing(directory, lambda n: n.endswith(".md")) or ():
-                    capture(f"{directory}/{name}")
-    for index in INDEXES:
+    new_indexed = any(p in files for p in INDEXES)
+    entities_owned = bool(indexed_legacy_entities(files))
+    for base in (LEGACY_ROOT, DECISIONS_ROOT):
+        for model in listing(base) or ():
+            if base == LEGACY_ROOT and ((model == "entities" and not entities_owned)
+                                        or (model == "decisions" and new_indexed)):
+                continue
+            model_path = f"{base}/{model}"
+            if os.path.islink(root / model_path):
+                raise CatalogError("invalid-catalog", f"{model_path}: symlinked directory",
+                                   location=model_path, input_state="working")
+            if not (root / model_path).is_dir():
+                continue
+            for kind in KINDS:
+                for suffix in ("", "/archived"):
+                    directory = f"{model_path}/{kind}{suffix}"
+                    for name in listing(directory, lambda n: n.endswith(".md")) or ():
+                        capture(f"{directory}/{name}")
+    for index in ALL_INDEXES:
         if index in files:
             for line in files[index].decode("utf-8", "replace").splitlines():
                 fields = line.split("\t")
-                # Only owned canonical locations are read; other rows still
-                # fail in `load_records`, never reading outside the worktree.
-                if len(fields) == 4 and fields[3] not in files and canonical_path(fields[3], fields[0]):
+                # Read only owned locations in either layout, never arbitrary rows.
+                if (len(fields) == 4 and fields[3] not in files
+                        and canonical_path(fields[3], fields[0],
+                                           DECISIONS_ROOT if index in INDEXES else LEGACY_ROOT)):
                     capture(fields[3])
     return Snapshot("working", files, frozenset(symlinks), inventory=tuple(inventory))
 
@@ -845,7 +954,8 @@ def working_snapshot(root):
 def markdown_paths(root):
     """Sorted tracked and untracked-unignored `.md` paths (maintenance navigation set)."""
     output = git(root, "ls-files", "-z", "--cached", "--others", "--exclude-standard")
-    return sorted({p for p in output.decode("utf-8").split("\0") if p.endswith(".md")})
+    return sorted({p for p in output.decode("utf-8").split("\0")
+                   if p.endswith(".md") and not p.startswith("systura/entities/")})
 
 
 def current_catalogs(root, head, working=None):

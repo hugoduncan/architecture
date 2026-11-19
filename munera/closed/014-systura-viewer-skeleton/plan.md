@@ -47,7 +47,7 @@ wait without a deadline for inherited pipes. Report the failed read.
 Validate success and error envelopes (including null scope on CLI errors), required
 fields, types, operation scope, and
 selected identity against the documented `systura/1` subset. Use the
-[CLI contract](../../../systura/systura/revision-tooling.md) and
+[CLI contract](../../../systura/decisions/systura-decisions-protocol/revision-tooling.md) and
 [result schemas](../012-systura-material-revision-tooling/plan/results.md) as contract
 references; verify them through public process tests. Never treat diagnostics as
 approval or turn malformed output into empty data.

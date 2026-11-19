@@ -1,7 +1,7 @@
 """Shared JSON envelope and exit-code handling for Systura entry points (Python 3.10+).
 
 Every non-help invocation prints exactly one JSON object on stdout; success
-exits 0 and every tool-produced error exits 2 (systura/systura-cli/result-contract.md).
+exits 0 and every tool-produced error exits 2 (systura/decisions/systura-cli/result-contract.md).
 """
 
 import argparse

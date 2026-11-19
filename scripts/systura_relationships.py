@@ -67,12 +67,14 @@ def run(args, context):
         known = conflicts.load(paths)
         before, snapshots, catalogs, pending = capture.read_capture(root, head, known.entries)
         selected = catalogs[args.state]
-        actual = snapshots[args.state].files.get(catalog.RELATIONSHIP_INDEX)
+        snapshot = snapshots[args.state]
+        index = f"{catalog.layout_root(snapshot)}/relationships-index.tsv"
+        actual = snapshot.files.get(index)
         if actual != selected.tsv():
             raise catalog.CatalogError(
-                "index-drift", f"{catalog.RELATIONSHIP_INDEX}: "
+                "index-drift", f"{index}: "
                 + ("missing" if actual is None else "stale") + " relationship index; run build",
-                location=catalog.RELATIONSHIP_INDEX, input_state=args.state)
+                location=index, input_state=args.state)
         result = cli.envelope(root, head, args.state, "relationship-index", "read", pending, selected.diagnostics)
         result.update(graph.validate(selected), index_matches=True)
         capture.recheck(root, before)

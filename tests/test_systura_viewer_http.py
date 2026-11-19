@@ -260,7 +260,7 @@ class HttpTests(RepoFixture):
                                                    raw=True)[0])
                 self.assertEqual(405, self.request(path, method='POST')[0])
         for path in ('/index.html', '/tests/example.html', '/viewer.css?root=/',
-                     '/%76iewer.css', '/../viewer/index.html', '/systura/requirements-index.tsv'):
+                     '/%76iewer.css', '/../viewer/index.html', '/systura/decisions/requirements-index.tsv'):
             with self.subTest(path=path):
                 self.assertEqual(404, self.request(path)[0])
         self.assertEqual(403, self.request('/api/graph', navigation)[0])

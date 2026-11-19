@@ -11,7 +11,7 @@ This is a prototype foundation, not the complete viewer.
 ## Context and constraints
 
 Enclosing purposes and qualities from the
-[viewer model](../../../systura/systura-viewer/INDEX.md):
+[viewer model](../../../systura/decisions/systura-viewer/INDEX.md):
 
 1. VIEW-R1–R3: proposition and relationship exploration.
 2. VIEW-R4/R5/R12: provenance and honest observation/error reporting.
@@ -21,7 +21,7 @@ Enclosing purposes and qualities from the
 6. VIEW-D1: browser/local-service delivery. VIEW-D2/D3 constrain deferred writes.
 
 Coverage is partial, not complete satisfaction.
-The [CLI contract](../../../systura/systura/revision-tooling.md) supplies reads;
+The [CLI contract](../../../systura/decisions/systura-decisions-protocol/revision-tooling.md) supplies reads;
 tasks 012/013 await human acceptance. EventStorming is a separate product.
 
 ## Selected scope and design

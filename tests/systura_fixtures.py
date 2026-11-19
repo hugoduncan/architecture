@@ -69,13 +69,13 @@ class Model:
     def add(self, ident, kind, title, relations="", revision="Revision: 1", archived=False,
             model="example", body=None):
         sub = "/archived" if archived else ""
-        path = f"systura/{model}/{kind}{sub}/{ident}-record.md"
+        path = f"systura/decisions/{model}/{kind}{sub}/{ident}-record.md"
         marker = f"\n{revision}\n" if revision is not None else ""
         text = body if body is not None else f"# {ident} {title}\n{marker}\n## Subject\n\nText.\n"
         if relations:
             text += "\n## Relationships\n\n" + relations
         self.files[path] = text
-        index = f"systura/{'archived/' if archived else ''}{kind}-index.tsv"
+        index = f"systura/decisions/{'archived/' if archived else ''}{kind}-index.tsv"
         self.files[index] = self.files.get(index, "") + f"{ident}\t{model}\t{title}\t{path}\n"
         return path
 
@@ -134,7 +134,7 @@ class Repo:
             kind = spec.get("kind", "requirements")
             archived = spec.get("archived", False)
             model = spec.get("model", "ex")
-            path = f"systura/{model}/{kind}/{'archived/' if archived else ''}{ident}-record.md"
+            path = f"systura/decisions/{model}/{kind}/{'archived/' if archived else ''}{ident}-record.md"
             marker = spec.get("revision", 1)
             text = f"# {ident} {spec.get('title', ident)}\n\n"
             if marker is not None:
@@ -144,17 +144,17 @@ class Repo:
                 text += "\n## Relationships\n\n"
             for label, token, target in spec.get("links", ()):
                 other = records[target]
-                to = (f"systura/{other.get('model', 'ex')}/{other.get('kind', 'requirements')}/"
+                to = (f"systura/decisions/{other.get('model', 'ex')}/{other.get('kind', 'requirements')}/"
                       f"{'archived/' if other.get('archived') else ''}{target}-record.md")
                 rel = os.path.relpath(to, os.path.dirname(path))
                 text += f"- {label}: [{token} — {other.get('title', target)}]({rel})\n"
             self.put(path, text)
-            index = f"systura/{'archived/' if archived else ''}{kind}-index.tsv"
+            index = f"systura/decisions/{'archived/' if archived else ''}{kind}-index.tsv"
             rows.setdefault(index, []).append(f"{ident}\t{model}\t{spec.get('title', ident)}\t{path}\n")
         for index, lines in rows.items():
             self.put(index, "".join(sorted(lines)))
         if not rows:
-            self.put("systura/requirements-index.tsv", "")
+            self.put("systura/decisions/requirements-index.tsv", "")
 
     def put(self, path, text):
         target = self.root / path
@@ -241,9 +241,9 @@ class BuildRepository(unittest.TestCase):
 # ---------------------------------------------------------------------------
 # Authoring repository: R1, D2 and D1 (Addresses R1, Depends on D2), all unpinned
 
-D1 = "systura/example/decisions/D1-record.md"
-D2 = "systura/example/decisions/D2-record.md"
-R1 = "systura/example/requirements/R1-record.md"
+D1 = "systura/decisions/example/decisions/D1-record.md"
+D2 = "systura/decisions/example/decisions/D2-record.md"
+R1 = "systura/decisions/example/requirements/R1-record.md"
 CLEAN = ("D1", "depends-on", "D2", "--revision", "1", "--affirm-reconciled",
          "--source-classification", "non-material")
 
@@ -269,7 +269,7 @@ class PinRepository(unittest.TestCase):
         built = pin_model()
         for path, content in built.files.items():
             self.write(path, content)
-        self.write("systura/relationships-index.tsv", built.parse().tsv().decode())
+        self.write("systura/decisions/relationships-index.tsv", built.parse().tsv().decode())
         self.commit()
 
     def git(self, *args):
@@ -337,10 +337,10 @@ class RecordsFixture(unittest.TestCase):
 
     def path(self, ident):
         archive = 'archived/' if self.records[ident]['retired'] else ''
-        return f'systura/example/requirements/{archive}{ident}-record.md'
+        return f'systura/decisions/example/requirements/{archive}{ident}-record.md'
 
     def write_records(self):
-        base_dir = self.root / 'systura'
+        base_dir = self.root / 'systura/decisions'
         for path in base_dir.glob('example/requirements/**/*.md'):
             path.unlink()
         active, retired = [], []

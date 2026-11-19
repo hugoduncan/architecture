@@ -78,11 +78,11 @@ class GraphExportTests(Fixture):
         nodes = {n["id"]: n for n in result["nodes"]}
         self.assertEqual(sorted(nodes), [n["id"] for n in result["nodes"]])
         self.assertEqual({"R1", "R2", "R3", "R8", "R9", "Q1", "D0", "D1"}, set(nodes))
-        self.assertEqual(("other", "systura/other/requirements/R3-record.md", "ex"),
+        self.assertEqual(("other", "systura/decisions/other/requirements/R3-record.md", "ex"),
                          (nodes["R3"]["model"], nodes["R3"]["location"], nodes["R1"]["model"]))
         self.assertEqual({"id": "R8", "model": "ex", "type": "requirements", "title": "Old need",
                           "revision": 1, "lifecycle": "retired",
-                          "location": "systura/ex/requirements/archived/R8-record.md",
+                          "location": "systura/decisions/ex/requirements/archived/R8-record.md",
                           "committed_revision": 1, "committed_reference": "R8@1",
                           "pending": False, "pending_states": []}, nodes["R8"])
         self.assertEqual((2, "D1@2", "decisions"), (nodes["D1"]["revision"], nodes["D1"]["committed_reference"],
@@ -137,7 +137,7 @@ class GraphExportTests(Fixture):
         self.assertEqual("invalid-catalog", self.error("graph")["code"])
         self.assertIn("Refines cycle", self.error("validate")["message"])
         self.repo.commit("model", model())
-        path = "systura/ex/decisions/D1-record.md"
+        path = "systura/decisions/ex/decisions/D1-record.md"
         text = (self.repo.root / path).read_text()
         self.repo.put(path, text + "- Depends on: [R7@1 — Ghost](../requirements/R7-record.md)\n")
         self.repo.commit("unknown endpoint")
@@ -163,7 +163,7 @@ class GraphExportTests(Fixture):
                 self.assertEqual("invalid-catalog", error["code"])
                 self.assertEqual("Refines cycle: R1 -> R2 -> R1", error["message"])
                 expected = {"id": "R2", "source": "R2", "kind": "refines", "target": "R1",
-                            "location": "systura/ex/requirements/R2-record.md", "line": 9}
+                            "location": "systura/decisions/ex/requirements/R2-record.md", "line": 9}
                 self.assertEqual("head", error["detail"]["input_state"])
                 self.assertEqual(1, len(result["diagnostics"]))
                 for key, value in expected.items():
@@ -197,7 +197,7 @@ class GraphExportTests(Fixture):
                 self.assertEqual("Refines cycle: " + " -> ".join(ids + [ids[0]]), error["message"])
                 detail = error["detail"]
                 self.assertEqual(("head", "R1100", "refines", "R0000",
-                                  "systura/ex/requirements/R1100-record.md", 9),
+                                  "systura/decisions/ex/requirements/R1100-record.md", 9),
                                  tuple(detail[key] for key in
                                        ("input_state", "source", "kind", "target", "location", "line")))
                 self.assertEqual(before, tree_state(self.repo.root))
@@ -209,7 +209,7 @@ class GraphExportTests(Fixture):
         changed["R7"] = {"title": "Brand new"}
         self.repo.write(changed)
         self.repo.git("add", "--all")
-        self.repo.put("systura/ex/qualities/Q1-record.md", "# Q1 Speed\n\nRevision: 1\n\nWorking edit.\n")
+        self.repo.put("systura/decisions/ex/qualities/Q1-record.md", "# Q1 Speed\n\nRevision: 1\n\nWorking edit.\n")
         head = self.read("graph", scope="complete")
         self.assertEqual(["Q1", "R7", "R9"], head["pending"])
         head_nodes = {n["id"]: n for n in head["nodes"]}

@@ -1,6 +1,6 @@
 # Systura viewer
 
-[Current CLI result contract](../systura/systura-cli/result-contract.md) documents the versioned envelope and operation payloads.
+[Current CLI result contract](../systura/decisions/systura-cli/result-contract.md) documents the versioned envelope and operation payloads.
 
 Inspect Systura propositions and relationships in a local browser. This read-only
 prototype uses the public CLI for model reads. It does not parse repository files
@@ -39,11 +39,22 @@ Repeat the option for multiple files. Relative paths use the startup directory,
 not `--root`; every read receives them in the supplied order. Restart to change
 these paths. Startup does not check file contents or existence: missing or invalid
 files cause CLI reads to report `invalid-conflict`. See the
-[CLI documentation](../systura/systura/revision-tooling.md) for the input format.
+[CLI documentation](../systura/decisions/systura-decisions-protocol/revision-tooling.md) for the input format.
 
 Keep the terminal open. Press Ctrl-C there to stop the service and its active CLI
 child. To change repositories, stop and restart with another `--root`. The browser
 cannot change the root. Browser state is disposable and is not saved across reloads.
+
+## Decisions storage
+
+The target is still the Git worktree root, not `systura/decisions/`. The CLI reads
+current Decisions data under that directory; the protocol model is
+`systura-decisions-protocol`. Working and HEAD can show different paths and model
+names during migration. Retained detail keeps the original indexed path, model,
+and exact text, including the old `systura` protocol model. The viewer does not
+rewrite these occurrences or read an Entities store. These storage rules do not
+change CLI names or the `systura/2` result marker. Earlier verification results
+below retain their original scope; they are not evidence for this storage migration.
 
 ## Explore
 

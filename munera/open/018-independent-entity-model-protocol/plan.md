@@ -1,7 +1,9 @@
 # Approach
 
 Public protocol name: Systura Entities; Systura Decisions is its independent
-sibling in the Systura family. Keep technical paths and commands unchanged.
+sibling in the Systura family. Task 020 handles the Decisions path migration;
+commands remain unchanged. Evaluate the proposed `systura/entities/` location
+when selecting Entities storage. No internal layout is selected yet.
 
 
 1. Close the obsolete Systura-extension task and explicitly replace its requirement.

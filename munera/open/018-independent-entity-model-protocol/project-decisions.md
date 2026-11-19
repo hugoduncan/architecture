@@ -53,5 +53,7 @@ Further retained entity/link choices are reviewed in carry-forward-review.md.
 - **Rationale:** The user accepted Entities rather than Models to distinguish subject
   matter; both protocols otherwise describe models in the general sense.
 - **Consequences:** Shared naming joins no lifecycle or authority. Keep technical
-  paths, IDs, commands, and tool names unchanged. No Entities implementation or
-  cross-protocol integration is implied.
+  paths, IDs, commands, and tool names unchanged within that naming decision.
+  Task 020 separately selects the Decisions path migration; it proposes
+  `systura/entities/` for later storage design, not an implemented Entities store.
+  No Entities implementation or cross-protocol integration is implied.

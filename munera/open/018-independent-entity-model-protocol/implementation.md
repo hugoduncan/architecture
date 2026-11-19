@@ -51,3 +51,10 @@ Non-material terminology edits to EM-D1, EM-R1, and EM-R3 retain their revisions
 independence and obligations are unchanged; “Systura” now explicitly means Decisions
 where required. Historical/retired records are not rewritten. No IDs, paths,
 commands, tool names, pin bases, or entity-model lifecycle choices changed.
+
+## 2026-11-19 — Family-directory proposal
+
+- Task 020 migrates Decisions storage to `systura/decisions/`, including Decisions
+  records about Entities. Updated current links and task context for that move.
+- Recorded `systura/entities/` as a location candidate for the unfinished storage
+  design. No Entities layout, format, or implementation is selected by this note.

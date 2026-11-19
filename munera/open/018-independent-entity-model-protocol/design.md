@@ -9,12 +9,14 @@ structure can refer to multiple models without owning their definitions or lifec
 
 This task replaces the scope of closed [task 017](../../closed/017-systura-entity-definitions-and-links/design.md),
 not its contents. That task's artifacts remain historical design inputs. Systura is the family; the existing protocol is Systura Decisions.
-The stable subject/path remains `entity-model-protocol`; no technical rename is implied.
+The subject remains `entity-model-protocol`. Task 020 moves its Decisions
+development records to `systura/decisions/entity-model-protocol/`; this does not
+select or implement Entities storage.
 
 ## Requirements and authority
 
 The independent development description is under
-[systura/entity-model-protocol](../../../systura/entity-model-protocol/INDEX.md):
+[systura/decisions/entity-model-protocol](../../../systura/decisions/entity-model-protocol/INDEX.md):
 
 - EM-R1: language-independent, cohesive abstractions with bounded code granularity.
 - EM-R2: multiple independently bounded models, including competing interpretations.
@@ -121,3 +123,11 @@ Model version and retirement semantics; version-reference syntax; storage/index/
 layout; record grammar; independent replica/conflict behavior; relationship extensions;
 validation operations; and future cross-protocol reference integration. These do
 not reopen the selected model boundary or prefixed identity scheme.
+
+## Proposed storage location
+
+The family-directory discussion proposes `systura/entities/` alongside
+`systura/decisions/`. This is a location candidate only. Select it with the storage
+and record-format design; no Entities directory, format, index, or runtime support
+is implemented by task 020. The protocols retain independent identity, authority,
+and lifecycle. Decisions records about Entities stay in the Decisions branch.

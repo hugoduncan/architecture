@@ -55,7 +55,7 @@ def index_files(files, definitions):
     rows = {name: [] for name in INDEXES}
     for ident, record in sorted(definitions.items()):
         archive = 'archived/' if record.lifecycle == 'retired' else ''
-        index = f'systura/{archive}{record.type}-index.tsv'
+        index = f'{catalog.DECISIONS_ROOT}/{archive}{record.type}-index.tsv'
         rows[index].append('\t'.join((ident, record.model, record.title, record.path)) + '\n')
     result = dict(files)
     for index, values in rows.items():

@@ -12,10 +12,12 @@ class DirectoryModes(PinRepository):
         material = ("R1", "--material", "--reason", "continuing-requirement")
         blob = git_in(self.root, "hash-object", "-w", "--stdin", input="requirements").strip()
         cases = [(path, "120000") for path in (
-            "systura", "systura/archived", "systura/ex",
-            "systura/ex/requirements", "systura/ex/qualities",
-            "systura/ex/decisions", "systura/ex/qualities/archived")]
-        cases += [("systura/ex/qualities", mode) for mode in ("100644", "100755", "160000")]
+            "systura", "systura/decisions", "systura/decisions/archived", "systura/decisions/ex",
+            "systura/archived", "systura/legacy", "systura/legacy/requirements",
+            "systura/decisions/ex/requirements", "systura/decisions/ex/qualities",
+            "systura/decisions/ex/decisions", "systura/decisions/ex/qualities/archived")]
+        cases += [(path, mode) for path in ("systura/decisions", "systura/decisions/ex/qualities")
+                  for mode in ("100644", "100755", "160000")]
         for state in ("index", "head", "retained", "retained-only"):
             for path, mode in cases:
                 with self.subTest(state=state, path=path, mode=mode):

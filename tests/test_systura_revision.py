@@ -234,9 +234,9 @@ class JudgmentTests(Revision):
         self.assertEqual([D1], result["changed"])
 
     def test_uncommitted_and_unknown_ids(self):
-        self.write("systura/example/decisions/D3-record.md", "# D3 New\n\nRevision: 1\n\nText.\n")
-        index = self.root / "systura/decisions-index.tsv"
-        index.write_text(index.read_text() + "D3\texample\tNew\tsystura/example/decisions/D3-record.md\n")
+        self.write("systura/decisions/example/decisions/D3-record.md", "# D3 New\n\nRevision: 1\n\nText.\n")
+        index = self.root / "systura/decisions/decisions-index.tsv"
+        index.write_text(index.read_text() + "D3\texample\tNew\tsystura/decisions/example/decisions/D3-record.md\n")
         self.assertError(("D3", "--non-material"), "invalid-revision", "uncommitted")
         self.assertEqual("unknown-id", self.run_cli("preview-revision", "D9", "--non-material",
                                                     code=2)["error"]["code"])

@@ -34,8 +34,8 @@ For the subsequent README/context pass, the state recorded:
   assessment changes. This is not a current report. No runtime or assessment changes
   accompanied that pass; user authorization to commit did not approve review streams.
 
-Current meaning remains in [R17](../../../systura/systura/requirements/R17-make-protocol-standalone-and-mechanistic.md),
-[D9](../../../systura/systura/decisions/D9-keep-protocol-and-development-description-independent.md),
+Current meaning remains in [R17](../../../systura/decisions/systura-decisions-protocol/requirements/R17-make-protocol-standalone-and-mechanistic.md),
+[D9](../../../systura/decisions/systura-decisions-protocol/decisions/D9-keep-protocol-and-development-description-independent.md),
 and the [README](../../../systure-README.md), not in these historical observations.
 
 ### Earlier inter-task documentation observations
