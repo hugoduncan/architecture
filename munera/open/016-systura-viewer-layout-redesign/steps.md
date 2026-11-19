@@ -1566,3 +1566,27 @@ Record results and limits in `implementation.md`, with evidence or commit refere
   disclosures without identity, the identity rule with closed default, and the
   graph-identity focus rule. Run the renderer check and the neighborhood
   check.
+
+## Code-shaper review 22 follow-up — 2026-11-18
+
+- [ ] Use one encoder for the evidence edge key. Follow-up 56 added
+  `edgeIdentity`, but three modules still write the encoding
+  `JSON.stringify(edgeIdentity(edge))` themselves: `inspectControl`
+  (`viewer/render.mjs`, `data-edge-key`), the Close handler
+  (`viewer/app.mjs`, which must produce the same text to find the control),
+  and `evidenceReads` (`viewer/changes.mjs`). The graph and disclosure
+  identities each have one encoder (`setGraphIdentity`,
+  `setDisclosureIdentity`); the edge key does not, so the writer in
+  `render.mjs` and the reader in `app.mjs` agree only by copy. Add one
+  `edgeKey(edge)` beside `edgeIdentity` in `viewer/basis.mjs` and use it in
+  the three places. In `inspectControl`, the local `key` is the edge value
+  given to `inspect`, not the key; rename it (for example, `value`). Run the
+  Node tests, the evidence app check, and the evidence ordering check.
+
+- [ ] Use different names for the two data shapes in `restoreDisclosures`
+  (`viewer/render.mjs`). `partition` declares `indexed` and `keyed` as arrays
+  of `details` elements, and the enclosing function declares `indexed` (array
+  of open states) and `keyed` (Map from identity to open state) with the same
+  names. The inner names shadow the outer names, so a reader must track scope
+  to know the shape. Rename the outer values (for example, `indexedOpen` and
+  `keyedOpen`). Run the renderer check.
