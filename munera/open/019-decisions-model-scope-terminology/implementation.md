@@ -37,3 +37,13 @@ pin, or viewer behavior was changed. D35 adds no relationship assertions.
 - Inconsistency review added 1 new design step and project decision 5. Removed
   the index-preservation acceptance exception that contradicted D35 and the frozen
   invariants. Scope and invariants unchanged; task plan and steps not reviewed.
+
+## 2026-11-19 — Design-follow-up handoff
+
+- Check `Record.key()` in `scripts/systura_catalog.py` when defining preservation
+  evidence: it includes exact source bytes and indexed metadata, and also drives
+  occurrence grouping in `History.occurrences()` in `scripts/systura_history.py`.
+  Preserve that distinction between exact states, not just revision numbers.
+  Historical metadata and literal content are emitted separately there;
+  `scripts/systura_graph.py` has the current node projection. Check both projection
+  paths rather than assuming one field change covers current and retained reads.
