@@ -46,15 +46,32 @@ class NumberedResolutionTests(Fixture):
         self.assertIn("Addresses: [R1@1", exact[0]["content"])
 
     def test_grouping_declarations_retain_bytes_and_attribute_failures(self):
-        old = self.repo.commit("legacy", {"R1": {"body": "Entity: ex"}})
-        new = self.repo.commit("preferred", {"R1": {"body": "Model: ex"}})
-        occurrences = self.repo.cli("resolve", "R1@1", "--content")["occurrences"]
-        self.assertEqual({old, new}, {o["commits"][0] for o in occurrences})
-        for occurrence in occurrences:
-            commit = occurrence["commits"][0]
-            path = occurrence["metadata"]["location"]
-            self.assertEqual(self.repo.git("show", f"{commit}:{path}"),
-                             occurrence["content"].strip())
+        path = "systura/ex/requirements/R1-record.md"
+        self.repo.git("config", "core.autocrlf", "false")
+        blobs = {}
+        for label in ("Entity", "Model"):
+            self.repo.write({"R1": {"body": f"{label}: ex"}})
+            source = (f"# R1 R1\r\n\r\nRevision: 1\r\n\r\n{label}: ex\r\n"
+                      "\r\n## Subject\r\n\r\nCafé with hard break.  \r\n"
+                      "Trailing tab.\t\r\n\r\n  \t").encode("utf-8")
+            (self.repo.root / path).write_bytes(source)
+            commit = self.repo.commit(label)
+            blob = subprocess.run(
+                ["git", "-C", str(self.repo.root), "show", f"{commit}:{path}"],
+                capture_output=True, check=True).stdout
+            self.assertEqual(source, blob)
+            blobs[commit] = blob
+        for args in (("history", "R1"), ("resolve", "R1@1")):
+            occurrences = self.repo.cli(*args, "--content")["occurrences"]
+            self.assertEqual(2, len(occurrences))
+            self.assertEqual(set(blobs), {o["commits"][0] for o in occurrences})
+            for occurrence in occurrences:
+                commit = occurrence["commits"][0]
+                self.assertEqual(blobs[commit], occurrence["content"].encode("utf-8"))
+                self.assertEqual("ex", occurrence["metadata"]["model"])
+                exact = self.repo.cli("resolve", "R1@1", "--commit", commit,
+                                      "--content")["occurrences"]
+                self.assertEqual([occurrence], exact)
         self.repo.write({"R1": {"body": "Model: wrong"}})
         error = self.error("history", "R1")
         self.assertEqual(("invalid-catalog", "working"),
