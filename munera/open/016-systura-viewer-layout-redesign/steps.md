@@ -1590,3 +1590,41 @@ Record results and limits in `implementation.md`, with evidence or commit refere
   names. The inner names shadow the outer names, so a reader must track scope
   to know the shape. Rename the outer values (for example, `indexedOpen` and
   `keyedOpen`). Run the renderer check.
+
+## Code-shaper review 23 follow-up — 2026-11-18
+
+- [ ] Move the opt-in offline acceptance flow
+  (`viewer/tests/repository-offline.mjs`, run by
+  `viewer/tests/repository_offline.py`) to the B2 regions. Slice 2e moved the
+  relationship and Inspect controls from `#detail` to `#relationships`, and
+  slices 2f–2h updated the other browser selectors. This script still waits
+  for `#detail button` (line 67), takes the endpoint from `#detail button`
+  and clicks it (lines 73, 75), and clicks
+  `#detail [data-inspect-location]` (line 93). `#detail` now has only the
+  definition, so the wait times out and the flow cannot reach the history,
+  evidence, refresh, and committed-state stages. The `viewer/README.md`
+  offline-check statement depends on this flow. Use `#relationships` for
+  these selectors (the endpoint text stays `Open <ID>`). Run
+  `PYTHONPATH=. python3 -B viewer/tests/repository_offline.py`, or record
+  in implementation.md that it was not run.
+
+- [ ] Use one lookup for the classified item of a graph edge in the outgoing
+  value (`viewer/presentation.mjs`). `scopeAttention` in `topLevelScopes` and
+  `classifiedLink` in `modelMap` both write
+  `attention[edge.source].items.find(item => sameEdge(item.edge, edge))`,
+  each with its own comment on why it matches with `sameEdge`. The two
+  copies state one rule (per-source items are deduplicated; match by edge
+  identity). Add one function beside `outgoingAttention` (for example,
+  `classifiedItem(outgoing, edge)`) and use it in both places. Keep the
+  `Set` in `scopeAttention` and the `edge` removal in `classifiedLink`. Run
+  the Node tests.
+
+- [ ] Use one name for each Inspect location. `inspectControl` callers in
+  `viewer/render.mjs` pass `'detail'` and `'freshness'`. Since slice 2e the
+  `'detail'` controls are in `#relationships`, not `#detail`. The Close
+  handler in `viewer/app.mjs` translates the names again
+  (`location === 'detail' ? 'relationships' : 'freshness-content'`), so the
+  location names and the fallback containers agree only by copy across two
+  modules. Use the container IDs as the locations (`'relationships'`,
+  `'freshness-content'`) and let Close use `byId(location)` as the
+  fallback. Run the evidence app check and the keyboard flows.
