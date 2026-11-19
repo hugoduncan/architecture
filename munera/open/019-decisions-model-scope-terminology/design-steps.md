@@ -1,10 +1,11 @@
 # Design follow-ups
 
-- [ ] Verify the public compatibility decision against the complete producer/consumer
+- [x] Verify the public compatibility decision against the complete producer/consumer
   inventory (project decision 2). List affected result fields and consumers, any
   grouping inputs, and the required rejection cases for old/unsupported markers,
   missing `model`, legacy `entity`, and dual keys. Confirm that unchanged input
   formats do not receive incidental version changes.
+  Evidence: [interface inventory](design/interfaces.md).
 - [ ] Specify retained-read and optional grouping-declaration cases (project
   decision 3). Identify the recognized headings/labelled-field forms; distinguish
   these from ordinary entity prose. Cover path matching, both labels, mismatches,

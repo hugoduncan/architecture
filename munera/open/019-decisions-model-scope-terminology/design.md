@@ -20,12 +20,12 @@ The column has no stored header; its values are grouping identifiers. Code expos
 filters, and presentation groups. Viewer labels say Entity. These uses identify
 model scope, not an entity in the new protocol.
 
-Initial inspected surfaces: [catalog](../../../scripts/systura_catalog.py),
+Initially inspected surfaces: [catalog](../../../scripts/systura_catalog.py),
 [graph projections](../../../scripts/systura_graph.py),
 [presentation](../../../viewer/presentation.mjs), and
-[viewer controls](../../../viewer/index.html). This is not an exhaustive inventory.
-Search all producers, consumers, fixtures, documentation, and public examples before
-planning edits. Do not globally replace the word entity.
+[viewer controls](../../../viewer/index.html). The completed [interface inventory](design/interfaces.md) identifies result fields,
+consumers, grouping inputs, and compatibility checks. Do not globally replace the
+word entity.
 
 ## Target meaning and scope
 
@@ -66,9 +66,10 @@ See [project decisions 2–4](project-decisions.md) and
 [task decision 3](task-decisions.md) for alternatives and rationale.
 
 1. Use one coordinated breaking result contract: `systura/2`, with only `model`
-   at grouping-field locations. Bundled consumers reject other result versions
+   at grouping-field locations. Bundled result consumers reject other result versions
    and reject legacy `entity` keys at those locations, including dual keys.
-   Unchanged input schemas keep their versions and validation rules.
+   Unchanged input schemas keep their versions and validation rules, including
+   saved-preview request/token extraction; see the interface inventory.
 2. Read retained source catalogs without rewriting them. Preserve source content
    and provenance; project historical grouping values as `model` in current
    structured results. Legacy Entity declarations remain readable; Model is the
