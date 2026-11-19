@@ -9,7 +9,7 @@
   Inventory affected surfaces and settle compatibility before execution.
 - **Rationale:** The user requested the terminology choice and a migration task,
   not an unreviewed interface change.
-- **Consequences:** Current tools still use entity. No current protocol grammar,
+- **Consequences:** At task creation, tools still used entity. No protocol grammar,
   API field, viewer label, or on-disk grouping value is changed during task creation.
 
 ## 2. Preserve meaning rather than globally replace words

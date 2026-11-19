@@ -49,12 +49,9 @@ source bytes, and file inventory for the later manifest comparison.
 
 Exit: repeatable case-A/C baselines and an explicit allowed-edit boundary.
 Captured in [baseline](baseline/README.md) and the
-[documentation edit manifest](documentation-edit-manifest.md). Slices 2 and 3 are now complete. Slice 4 has updated the root protocol and
-standalone copy, plus the independent index, glossary, navigation, attachment, and
-relationship guidance. Grouping terminology in 19 active definitions is now updated. VIEW-D30 now replaces VIEW-D7’s explicit result-version choice; VIEW-D7 is retired
-at revision 2. Case A now passes through the repeatable public-CLI replay. Case-C fixture maintenance now passes. The real-repository comparison now passes through `verify-repository.py`, including exact index bytes and pre-existing archive hashes. Browser smoke and regression now pass (124 pure viewer tests and 426 Python tests). Next: final audit. Case B now passes with real Git staging, pending-edge, title/index, and exact-state retrieval checks. The result reference is written and linked. Maintained
-usage examples and extraction-workflow terminology are updated; contract links
-and producer schema pointers now use the maintained reference.
+[documentation edit manifest](documentation-edit-manifest.md). All six slices are
+complete. See [audit](audit.md) for the final checks, classified exceptions, and
+acceptance evidence. Task closure and relationship approval remain separate.
 
 ### 2. Enforce optional source declarations
 

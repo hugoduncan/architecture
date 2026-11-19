@@ -11,7 +11,7 @@
   in Systura Entities, and accepted the proposed terminology correction.
 - **Consequences:** Coordinated schema/tool/documentation migration is needed.
   Preserve existing grouping values, paths, proposition identities, links, pins,
-  revisions, and lifecycle behavior. D35 is recorded; migration is not implemented.
+  revisions, and lifecycle behavior. D35 is recorded; migration is implemented as specified below.
 
 ## 2. Make one coordinated result-contract change
 

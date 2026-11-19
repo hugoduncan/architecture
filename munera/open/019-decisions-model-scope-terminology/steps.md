@@ -60,7 +60,7 @@ completes. Do not treat unchecked items as unresolved design choices.
 
 ## 6. Audit and handoff
 
-- [ ] Audit entity/entities and `systura/1`, including `.psi/workflows`; fix stale active grouping references and record classified exceptions.
-- [ ] Check documentation links, protocol-copy agreement, model validation, and derived-index consistency without modifying historical sources or relationship pins to hide findings.
-- [ ] Update current orientation in `mementum/state.md` and `munera/plan.md` only with verified implementation status.
-- [ ] Record acceptance-criterion evidence, remaining blockers, and preservation limits in `implementation.md`; reconcile decision artifacts with actual choices and leave task closure for review.
+- [x] Audit entity/entities and `systura/1`, including `.psi/workflows`; fix stale active grouping references and record classified exceptions.
+- [x] Check documentation links, protocol-copy agreement, model validation, and derived-index consistency without modifying historical sources or relationship pins to hide findings.
+- [x] Update current orientation in `mementum/state.md` and `munera/plan.md` only with verified implementation status.
+- [x] Record acceptance-criterion evidence, remaining blockers, and preservation limits in `implementation.md`; reconcile decision artifacts with actual choices and leave task closure for review.

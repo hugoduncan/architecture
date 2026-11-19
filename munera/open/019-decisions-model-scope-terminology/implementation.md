@@ -366,3 +366,21 @@ pin, or viewer behavior was changed. D35 adds no relationship assertions.
 - Next: final terminology/link audit, protocol-copy and model/index checks, then
   acceptance handoff and orientation updates. Preservation evidence is recorded
   in slices 5a–5d; regression success does not imply relationship approval.
+
+## 2026-11-19 — Slice 6: final audit and handoff
+
+- Final classifications and acceptance evidence are in `audit.md`. No stale active
+  grouping term was found; compatibility, historical, and actual-entity uses remain.
+  Task summaries and orientation now state implementation complete, ready for review.
+  No new component, dependency, schema, policy, or test was needed.
+- Verification: catalog tests passed (32), migration tests passed (4), repository
+  preservation checks passed (3). Public HEAD validation and working relationship
+  check passed: 159 nodes, 399 edges, matching index, 124 incomplete links retained.
+  Protocol copies match; symlinks are unchanged. Relative documentation paths pass
+  after excluding ten fenced examples; anchors/external URLs were not checked.
+- No mocks or Clojure changes. Full regression/browser evidence remains slice 5e;
+  it was not rerun for this documentation-only audit. `git diff --check` passed.
+  No separate actor-step worktree or PR metadata was supplied. No blocker remains.
+- Review should preserve the explicit VIEW-D7/VIEW-D30 lifecycle exception and
+  unresolved VIEW-D13 applicability. Implementation completion does not establish
+  relationship approval. Task remains open for review; no further slice is identified.
