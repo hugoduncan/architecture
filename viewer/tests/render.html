@@ -321,6 +321,23 @@ try {
       outgoing: neighborhoodRows.slice(1)}), select, () => {});
   });
   assert(document.activeElement === target, 'removed endpoint falls back to graph region');
+  // An open row disclosure follows its endpoint when rows before it change.
+  const openEndpoints = () => [...target.querySelectorAll('.neighborhood-side article')]
+    .filter(row => row.querySelector('details')?.open).map(row => selects(row.querySelector('a')));
+  renderNeighborhoodLayout(target, layoutInput(interactiveInput), select, () => {});
+  const n1Row = [...target.querySelectorAll('.neighborhood-side article')]
+    .find(row => selects(row.querySelector('a')) === 'N1');
+  n1Row.querySelector('details').open = true;
+  for (const outgoing of [neighborhoodRows.slice(1), neighborhoodRows]) {
+    preserveRenderInteraction(target, () => renderNeighborhoodLayout(target,
+      layoutInput({...interactiveInput, outgoing}), select, () => {}));
+    assert(JSON.stringify(openEndpoints()) === '["N1"]',
+      `open disclosure stays with its endpoint when ${outgoing.length} rows render`);
+  }
+  preserveRenderInteraction(target, () => renderNeighborhoodLayout(target,
+    layoutInput({...interactiveInput, outgoing: neighborhoodRows.filter(row => row.endpoint !== 'N1')}),
+    select, () => {}));
+  assert(openEndpoints().length === 0, 'a removed endpoint does not pass its open disclosure to another row');
   let expansion;
   const bundledInput = {...interactiveInput, outgoing: neighborhoodRows.map(row =>
     ({...row, kind: 'refines', reviewable: false}))};

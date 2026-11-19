@@ -1,8 +1,14 @@
 import {representation, priority, regionIntents, nestedIntents, listMembership, detailFreshness, endpointAnnotation, orderByAttention, freshnessFacts, graphFacts, attentionCounts} from './presentation.mjs';
 
 // Keep local interaction state across replacement, without relying on graph labels.
+// Graph-row disclosures carry an identity, so a row change cannot move an open state
+// to a different link or card; other disclosures restore by index.
 export function preserveRenderInteraction(container, render) {
-  const disclosures = [...container.querySelectorAll('details')].map(item => item.open);
+  const keyed = item => item.dataset.disclosure !== undefined;
+  const allDisclosures = () => [...container.querySelectorAll('details')];
+  const disclosures = allDisclosures().filter(item => !keyed(item)).map(item => item.open);
+  const openIdentities = new Map(allDisclosures().filter(keyed)
+    .map(item => [item.dataset.disclosure, item.open]));
   const active = container.contains(container.ownerDocument.activeElement)
     ? container.ownerDocument.activeElement : null;
   const selector = 'button, summary, a';
@@ -11,9 +17,13 @@ export function preserveRenderInteraction(container, render) {
   const label = active?.textContent;
   const graphIdentity = active?.dataset.graphControl;
   render();
-  [...container.querySelectorAll('details')].forEach((item, index) => {
+  allDisclosures().filter(item => !keyed(item)).forEach((item, index) => {
     if (disclosures[index] !== undefined) item.open = disclosures[index];
   });
+  // A disclosure whose identity was not present keeps its rendered (closed) state.
+  for (const item of allDisclosures().filter(keyed)) {
+    if (openIdentities.has(item.dataset.disclosure)) item.open = openIdentities.get(item.dataset.disclosure);
+  }
   if (active && !active.isConnected) {
     const replacements = [...container.querySelectorAll(selector)];
     // A removed graph control must not transfer focus to a different endpoint.
@@ -57,6 +67,12 @@ function button(document, label, id, select) {
 // preserveRenderInteraction matches across replacement.
 function setGraphIdentity(control, identity) {
   control.dataset.graphControl = JSON.stringify(identity);
+}
+
+// The one encoding of a graph-row disclosure identity, which
+// preserveRenderInteraction matches across replacement.
+function setDisclosureIdentity(disclosure, identity) {
+  disclosure.dataset.disclosure = JSON.stringify(identity);
 }
 
 // Graph controls are native links to a constant local fragment; authored IDs never
@@ -420,6 +436,7 @@ export function renderNeighborhoodLayout(container, input, select, expand) {
         row.append(control, title, element(document, 'p',
           `${edge.source} → ${edge.target}; ${edge.kind}; ${attention.message}`));
         const metadata = element(document, 'details');
+        setDisclosureIdentity(metadata, [direction, edge.source, edge.kind, edge.target]);
         metadata.append(element(document, 'summary', 'Separate annotations'),
           fields(document, {graph: graphFacts(annotation), freshness: freshnessFacts(attention)}));
         row.append(element(document, 'p', annotation.message), metadata);
@@ -783,6 +800,7 @@ export function renderTopLevelCards(container, input, select) {
       element(document, 'p',
         `Incoming scope links: ${attentionCounts(card.attention)}. Freshness is separate; no approval is implied.`));
       const facts = element(document, 'details');
+      setDisclosureIdentity(facts, ['top-level', card.node.id]);
       facts.append(element(document, 'summary', `Freshness annotations for ${card.node.id}`));
       for (const item of card.attention.items) {
         facts.append(element(document, 'p',
@@ -832,6 +850,7 @@ export function renderModelMap(container, input, select) {
     path.dataset.attention = attention.group;
     svg.append(path);
     const row = element(document, 'details');
+    setDisclosureIdentity(row, ['model-map', edge.source, edge.kind, edge.target]);
     row.dataset.selected = String(item.selected);
     row.append(element(document, 'summary',
       `${item.selected ? 'Selected link: ' : ''}${edge.source} → ${edge.target}; ${edge.kind}; ${attention.message}`),
