@@ -17,10 +17,11 @@
   reference, or actual entity usage. Identify current contract references that
   need maintained replacements while preserving historical originals.
   Evidence: [document inventory](design/documents.md).
-- [ ] Define separate acceptance evidence for projection-only catalog preservation
+- [x] Define separate acceptance evidence for projection-only catalog preservation
   and edited-definition pending state (project decision 4). Confirm that reviewed
   non-material edits can retain revisions but remain pending until committed;
   no special terminology exemption may suppress normal pending detection.
+  Evidence: [preservation cases A and B](design/preservation.md).
 
 - [ ] Check the migration inventory and acceptance evidence against project
   decision 5: the `systura/2` result contract must not change the four-column

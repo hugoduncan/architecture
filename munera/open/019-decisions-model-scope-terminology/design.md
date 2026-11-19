@@ -84,6 +84,8 @@ See [project decisions 2–4](project-decisions.md) and
 4. A projection-only field rename must not create pending state. Actual definition
    or indexed-metadata edits remain pending under existing rules, even if reviewed
    as non-material. Materiality review and pending detection are not interchangeable.
+   Use the separate [preservation and pending-state evidence](design/preservation.md)
+   cases; do not compare edited definitions as if only their projection changed.
 
 Before execution, complete the producer/consumer inventory, document classifications,
 and source-field recognition rules. Record the checks in
