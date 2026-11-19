@@ -1339,7 +1339,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
 
 ## Implementation review 10 follow-up — 2026-11-18
 
-- [ ] Do not move open disclosures to other links when a graph render changes
+- [x] Do not move open disclosures to other links when a graph render changes
   its rows. `preserveRenderInteraction` (`viewer/render.mjs`) restores the
   `open` state of `details` by index. The graph renders of this task add one
   disclosure for each row: "Separate annotations" in
@@ -1359,7 +1359,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
   assert that the same endpoint's disclosure is open and no other is. Run the
   renderer check and the neighborhood check.
 
-- [ ] Run the full viewer suite in the foreground after code-shaper review
+- [x] Run the full viewer suite in the foreground after code-shaper review
   follow-ups 34–47, and update the verification evidence. These follow-ups
   changed `viewer/app.mjs`, `viewer/presentation.mjs`, `viewer/render.mjs`,
   and the graph branch of `scripts/systura_viewer_contract.py` (edge-source

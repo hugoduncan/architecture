@@ -2065,3 +2065,15 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
 ## 2026-11-18 — implementation review 10
 
 - Added 2 steps to be addressed. The design-status step is still open.
+
+## 2026-11-18 — review follow-up 48: implementation review 10
+
+- Addressed 2 review steps. `preserveRenderInteraction` restores graph-row
+  disclosures by identity (`setDisclosureIdentity`: neighborhood rows, map
+  links, top-level cards); a missing identity stays closed; other disclosures
+  restore by index. New renderer check (fails without the fix).
+- Full viewer suite in the foreground: 146 Python tests pass (including the 4
+  launcher tests) in 23 min 47 s. 124 Node tests pass. Counts and run scope
+  updated in `viewer/README.md`, `ramora/systura-viewer.md`, `munera/plan.md`.
+- Design-status step still blocked: it requires a `design.md` edit; this pass
+  has `design.md` as read-only context.
