@@ -7,6 +7,7 @@
 - [x] Settle model boundary, semantic model IDs and fully prefixed entity IDs.
 - [x] Review model examples against identity and scope rules; readable model prefixes
   keep repeated local suffixes separate. This is design review, not tool conformance.
+- [x] Adopt Systura family naming: Decisions and Entities, without technical migration.
 - [ ] Specify model versions, retention, retirement, and replica/conflict behavior.
 - [ ] Select reference syntax, storage, indexes, glossaries, and record grammar.
 - [ ] Specify discovery, maintenance, and structural/semantic validation operations.

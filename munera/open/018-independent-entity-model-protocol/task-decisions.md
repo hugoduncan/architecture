@@ -35,5 +35,5 @@
   FCA/KAOS cases without running generators or claiming method completeness.
 - **Rationale:** A version belongs to a model whose identity and scope must be clear.
 - **Consequences:** No automatic extraction, CLI/viewer changes, or implemented
-  cross-protocol reference system is implied. The working subject name is not a
-  selected public protocol name.
+  cross-protocol reference system is implied. The public name is now Systura Entities; its stable development subject/path
+  remains entity-model-protocol. No technical migration is selected.

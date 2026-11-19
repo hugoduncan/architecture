@@ -1,4 +1,13 @@
-# Systura
+# Systura Decisions
+
+Systura is the protocol family. Systura Decisions records requirements, decisions,
+qualities, and reasoning relationships. Systura Entities describes entities and
+relationships in independently maintained models. Each protocol has independent
+authority and lifecycle; the family is not a third governing protocol.
+
+This file remains the existing Decisions protocol entry point. Paths, record IDs,
+and commands are unchanged. Systura Entities is being designed separately; this
+file does not specify its storage or imply support in current tools.
 
 Data paths are relative to this Git repository's root. Definitions are authoritative;
 indexes and navigation are derived. Do not infer satisfaction or approval from record

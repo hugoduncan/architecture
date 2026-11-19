@@ -40,3 +40,14 @@ EM-D2's UUID choice is retired at revision 2 and replaced by EM-D3 at revision 1
 EM-R2 advances to revision 2 for explicit readable globally distinguished references.
 The initial pending history above is retained, not current guidance. No protocol,
 tool implementation, or commit is implied.
+
+
+## 2026-11-18 — Adopt and commit protocol-family naming
+
+The user selected Systura as the family name, Systura Decisions for the existing
+protocol, and Systura Entities for the new one. D34 records this choice. Updated
+entry points, skill copy, development orientation, task records, and working state.
+Non-material terminology edits to EM-D1, EM-R1, and EM-R3 retain their revisions:
+independence and obligations are unchanged; “Systura” now explicitly means Decisions
+where required. Historical/retired records are not rewritten. No IDs, paths,
+commands, tool names, pin bases, or entity-model lifecycle choices changed.

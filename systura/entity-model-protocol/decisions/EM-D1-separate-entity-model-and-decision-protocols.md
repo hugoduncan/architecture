@@ -8,14 +8,15 @@ Authority and lifecycle boundary of the entity-model protocol.
 
 ## Alternatives
 
-Extend Systura; subordinate model lifecycle to decisions; define a standalone protocol.
+Extend Systura Decisions; subordinate model lifecycle to decisions; define a standalone protocol.
 
 ## Chosen alternative
 
-Use a standalone entity-model protocol with independent definitions and lifecycle.
+Use Systura Entities as a standalone entity-model protocol with independent
+definitions and lifecycle.
 Allow several models to be referenced by one decision structure without merging
-or selecting them implicitly. Systura may describe the protocol's development,
-but protocol use must not depend on Systura. Defer cross-protocol link integration.
+or selecting them implicitly. Systura Decisions may describe the protocol's development,
+but protocol use must not depend on Systura Decisions. Defer cross-protocol link integration.
 
 ## Rationale
 

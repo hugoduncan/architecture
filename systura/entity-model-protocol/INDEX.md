@@ -1,9 +1,10 @@
-# Entity-model protocol development description
+# Systura Entities development description
 
-Working subject name: entity-model-protocol. No public protocol name is selected.
+Public name: Systura Entities, alongside Systura Decisions in the Systura family.
+The stable development subject/path remains entity-model-protocol.
 This directory records development requirements and choices for a standalone
 protocol; it is not the protocol itself and does not implement entity models.
-Using Systura for these records does not couple model lifecycle to decisions.
+Using Systura Decisions for these records does not couple model lifecycle to decisions.
 
 ## Requirements
 
@@ -27,3 +28,6 @@ Addresses links are unassessed; structural validity is not approval. Model versi
 storage, lifecycle, and cross-protocol integration rules remain incomplete.
 [Task 018](../../munera/open/018-independent-entity-model-protocol/design.md) tracks
 that work and reviews the prior task's entity/link choices for the new scope.
+
+[D34](../systura/decisions/D34-name-the-family-systura-with-decisions-and-entities-protocols.md)
+records family naming without path, identifier, command, or lifecycle migration.

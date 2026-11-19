@@ -2,17 +2,17 @@
 
 ## Start here
 
-- [Systura rules](../systura.md): required for system development.
+- [Systura Decisions rules](../systura.md): required for system development.
 - [Development model](../systura/INDEX.md): requirements, decisions, and qualities.
 - [Munera plan](../munera/plan.md): task status and next work.
 - [Ramora index](../ramora/INDEX.md): subject documentation; the architecture model
   is under `ramora/system-design/`.
 - [Skill vocabulary](../skills/terminology.md): shared terminology and method mappings.
 
-## Entity-model protocol
+## Systura Entities
 
 [Task 018](../munera/open/018-independent-entity-model-protocol/design.md) designs a
-standalone protocol, not a Systura extension. Several purpose-bounded models can
+Systura Entities, independent of Systura Decisions within the Systura family. Several purpose-bounded models can
 coexist for one subject and evolve independently of decision models. Selected:
 short semantic model IDs and full prefixed entity IDs (e.g. SYSFCA-publication),
 model-local links/vocabulary, and explicit membership.
@@ -20,7 +20,7 @@ The [development description](../systura/entity-model-protocol/INDEX.md) records
 EM-R1–R3 and EM-D1/EM-D3; R29 and the UUID choice EM-D2 are retired. Version/storage/lifecycle mechanics remain
 open. No protocol or tooling implementation is claimed. Task 017 closed as superseded.
 
-## Systura
+## Systura Decisions
 
 The standalone [`extract-task-decisions`](../.psi/workflows/extract-task-decisions.md)
 workflow records evidenced project choices from Munera tasks in Systura. It checks

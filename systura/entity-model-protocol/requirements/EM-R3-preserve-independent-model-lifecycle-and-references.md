@@ -10,14 +10,14 @@ Entity-model evolution and references from independent consumers.
 
 Specify model lifecycle independently of decision-model lifecycle. One decision
 structure may refer to several entity models. Revising, retiring, or retaining a
-model must not force a corresponding decision transition, require Systura to operate,
+model must not force a corresponding decision transition, require Systura Decisions to operate,
 or silently change what a retained reference designates.
 
 Distinguish logical model identity from exact historical content. Preserve the
 meaning of retained citations through rename, move, replacement, and retirement.
 Report unavailable content or ambiguity explicitly; never substitute another model
 or latest state for an unavailable historical target. Define version and retention
-rules in the entity-model protocol rather than inherit Systura pins/revisions.
+rules in the entity-model protocol rather than inherit Systura Decisions pins/revisions.
 
 ## Rationale/source
 

@@ -1,8 +1,12 @@
-# Systura development description
+# Systura family development description
+
+Systura Decisions records requirements, decisions, and qualities; Systura Entities
+records independent entity models. [D34](systura/decisions/D34-name-the-family-systura-with-decisions-and-entities-protocols.md)
+selects these names without changing paths, IDs, or protocol lifecycles.
 
 ## Modeled subjects
 
-- [Entity-model protocol](entity-model-protocol/INDEX.md) — standalone protocol
+- [Systura Entities](entity-model-protocol/INDEX.md) — standalone protocol
   design for multiple independently evolving models. R29 is retired; EM-R1 replaces
   its bounded-model obligation for this subject. Model boundary and semantic model-prefixed
   entity identity are selected; versions, storage, and lifecycle mechanics remain open.
@@ -17,13 +21,13 @@
 
 - [KAOS skill](kaos-skill/INDEX.md) — authoritative development model of the KAOS-assisted
   modeling process. Its independent KAOS view is separate; findings need reconciliation.
-- Systura itself — the development description below.
+- Systura Decisions — the development description below.
 
 The shared type and relationship indexes include all entities. Filter by entity
-when reading one subject. The independence rules below concern Systura's own
+when reading one subject. The independence rules below concern Systura Decisions'
 protocol and development description, not the KAOS skill model.
 
-## Systura itself
+## Systura Decisions
 
 [R28 — Scope the Protocol to Single-developer Use](systura/requirements/R28-scope-the-protocol-to-single-developer-use.md)
 sets the operating context: one developer on a non-shared computer, with no expected
@@ -33,7 +37,7 @@ concurrency policy to implementations. The standalone protocol now states this
 boundary; the [CLI choice](systura-cli/decisions/CLI-D1-use-one-operation-lock-and-atomic-file-replacement.md)
 uses one operation lock and atomic replacement with multi-file recovery.
 
-This directory describes Systura's own development: its requirements, decisions,
+This section describes Systura Decisions development: its requirements, decisions,
 qualities, and their relationships. Start with the [requirements index](requirements-index.tsv),
 [decisions index](decisions-index.tsv), or [qualities index](qualities-index.tsv),
 then read selected definitions. The `task-010-relation-aware-reviews` entity contains

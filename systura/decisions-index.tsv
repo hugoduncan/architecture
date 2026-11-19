@@ -22,6 +22,7 @@ D30	task-012-material-revision-tooling	Verify With Real Git and Fault-oriented A
 D31	systura	Express Requirement Refinement Explicitly	systura/systura/decisions/D31-express-requirement-refinement-explicitly.md
 D32	task-012-material-revision-tooling	Project Discovery and Graph Data from Captured Catalogs	systura/task-012-material-revision-tooling/decisions/D32-project-discovery-and-graph-data-from-captured-catalogs.md
 D33	systura	Leave Concurrency Policy to Implementations	systura/systura/decisions/D33-leave-concurrency-policy-to-implementations.md
+D34	systura	Name the Family Systura with Decisions and Entities Protocols	systura/systura/decisions/D34-name-the-family-systura-with-decisions-and-entities-protocols.md
 D5	systura	Generate Relationship Index from Definitions	systura/systura/decisions/D5-generate-relationship-index-from-definitions.md
 D6	systura	Preserve Repository-wide Proposition Identity	systura/systura/decisions/D6-preserve-repository-wide-proposition-identity.md
 D9	systura	Keep Protocol and Development Description Independent	systura/systura/decisions/D9-keep-protocol-and-development-description-independent.md

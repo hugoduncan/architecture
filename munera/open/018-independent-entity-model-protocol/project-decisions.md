@@ -1,20 +1,20 @@
 # Project decisions
 
-These choices govern the independent protocol. EM-D1 and EM-D3 record them in its
+These choices govern the independent protocol. EM-D1, EM-D3, and D34 record them in its
 Systura development description; recording them does not implement the protocol.
 Further retained entity/link choices are reviewed in carry-forward-review.md.
 
 ## 1. Separate entity-model and decision-model protocols (EM-D1)
 
 - **Subject:** Protocol boundary.
-- **Alternatives:** Extend Systura records; make models subordinate to decisions;
+- **Alternatives:** Extend Systura Decisions records; make models subordinate to decisions;
   define a standalone entity-model protocol.
 - **Chosen alternative:** Standalone entity-model protocol with multiple models and
-  lifecycle independent of Systura. Cross-protocol reference integration is deferred.
+  lifecycle independent of Systura Decisions. Cross-protocol reference integration is deferred.
 - **Rationale:** The user identified multiple method-derived models for one decision
   structure and different lifecycle needs.
-- **Consequences:** No Systura dependency for using the protocol. Development can
-  still be documented in Systura. Existing requirements need explicit reconciliation.
+- **Consequences:** No Systura Decisions dependency for using the protocol. Development can
+  still be documented in Systura Decisions. Existing requirements need explicit reconciliation.
 
 ## 2. Bound models by purpose and give them stable independent identities (EM-D3)
 
@@ -41,3 +41,17 @@ Further retained entity/link choices are reviewed in carry-forward-review.md.
   Local suffix grammar, version references, retention, and replica reconciliation remain
   open. Distinct model names or matching code locators imply neither identity nor
   correspondence. Entity kind labels do not define membership.
+
+
+## 3. Name the family and protocols explicitly (D34)
+
+- **Subject:** Public naming.
+- **Alternatives:** Unrelated names; Systura Decisions/Models; Systura Decisions/Entities.
+- **Chosen alternative:** Systura is the family, Systura Decisions the existing
+  requirements/decisions/qualities protocol, and Systura Entities the independent
+  entity-model protocol. Use “a Systura Entities model” for clarity.
+- **Rationale:** The user accepted Entities rather than Models to distinguish subject
+  matter; both protocols otherwise describe models in the general sense.
+- **Consequences:** Shared naming joins no lifecycle or authority. Keep technical
+  paths, IDs, commands, and tool names unchanged. No Entities implementation or
+  cross-protocol integration is implied.

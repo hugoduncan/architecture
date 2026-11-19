@@ -4,7 +4,7 @@ Revision: 1
 
 ## Subject
 
-The standalone entity-model protocol and its entity/link definitions.
+Systura Entities, the standalone entity-model protocol, and its entity/link definitions.
 
 ## Required outcome or constraint
 
@@ -25,8 +25,8 @@ Types, instances, and representations remain distinct; no runtime inventory is r
 ## Rationale/source
 
 The user selected bounded language independence in task 017, then required an
-independent protocol. This replaces R29's Systura-extension subject explicitly,
-retaining the abstraction limits without making the new protocol part of Systura.
+independent protocol. This replaces R29's Systura Decisions extension subject explicitly,
+retaining the abstraction limits without making the new protocol part of Systura Decisions.
 
 ## Satisfaction criterion
 
@@ -34,7 +34,7 @@ retaining the abstraction limits without making the new protocol part of Systura
 - Include a class/method, record/protocol, and map/functions abstraction without a
   forced data/behavior split, plus an unrealised entity and a justified shared contract.
 - Define calls and input/output contracts without below-function or runtime nodes.
-- Protocol use requires neither Systura nor automatic code extraction.
+- Protocol use requires neither Systura Decisions nor automatic code extraction.
 
 These are semantic acceptance checks, not implementation or satisfaction claims.
 

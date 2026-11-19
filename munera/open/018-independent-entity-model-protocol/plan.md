@@ -1,5 +1,9 @@
 # Approach
 
+Public protocol name: Systura Entities; Systura Decisions is its independent
+sibling in the Systura family. Keep technical paths and commands unchanged.
+
+
 1. Close the obsolete Systura-extension task and explicitly replace its requirement.
 2. Define the standalone subject and requirements; review the prior choices rather
    than silently inheriting Systura scope or copying task contents.

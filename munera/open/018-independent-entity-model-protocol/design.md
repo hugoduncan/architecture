@@ -1,15 +1,15 @@
-# Independent entity-model protocol
+# Systura Entities protocol
 
 ## Intent
 
-Define a standalone protocol for bounded, language-independent entity models.
+Define Systura Entities for bounded, language-independent entity models.
 Several models can describe the same system from different purposes or methods,
-such as FCA-derived grouping and KAOS-derived analysis. One Systura decision
+such as FCA-derived grouping and KAOS-derived analysis. One Systura Decisions
 structure can refer to multiple models without owning their definitions or lifecycle.
 
 This task replaces the scope of closed [task 017](../../closed/017-systura-entity-definitions-and-links/design.md),
-not its contents. That task's artifacts remain historical design inputs. No protocol
-name or acronym is selected; `entity-model-protocol` is the working subject identifier.
+not its contents. That task's artifacts remain historical design inputs. Systura is the family; the existing protocol is Systura Decisions.
+The stable subject/path remains `entity-model-protocol`; no technical rename is implied.
 
 ## Requirements and authority
 
@@ -21,8 +21,8 @@ The independent development description is under
 - EM-R3: lifecycle independent of decision models, with retained references that
   cannot silently change their meaning.
 
-Storing development requirements in Systura does not make the new protocol a
-Systura extension. The published protocol must be usable without Systura or task
+Storing requirements in Systura Decisions does not make Entities its extension.
+The published protocol must be usable without Systura Decisions or task
 artifacts. Keep development rationale separate and review agreement with protocol
 rules. Selective retrieval and maintenance cost remain design concerns, not
 measured benefits.
@@ -94,14 +94,14 @@ the settled logical content. Do not invent automatic equivalence across models.
 - Entity-to-decision links, cross-model correspondence and automatic reconciliation.
 - FCA/KAOS generators, method completeness, syntax/runtime metamodels, or extraction tools.
 - Viewer/CLI implementation, broad migration, realisation tracking, and assertion-status systems.
-- Naming the new protocol through implication from an existing task or product.
+- Directory, identifier, command, or tool renames from the public naming change.
 
 Cross-protocol citation safety is required, but its concrete mechanism is deferred
 until model versioning is specified. No existing tools claim support.
 
 ## Acceptance
 
-- Specify the standalone protocol without requiring Systura implementation details.
+- Specify the standalone protocol without requiring Systura Decisions implementation details.
 - Describe FCA-derived and KAOS-derived alternatives for one subject with distinct
   semantic model IDs and shared local suffixes, with distinct full entity IDs
   visible in side-by-side comparisons and authored link targets.
