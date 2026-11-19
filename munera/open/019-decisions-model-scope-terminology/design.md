@@ -62,7 +62,7 @@ proposition subjects, domain descriptions, or historical task artifacts.
 
 ## Selected migration policies
 
-See [project decisions 2–4](project-decisions.md) and
+See [project decisions 2–5](project-decisions.md) and
 [task decision 3](task-decisions.md) for alternatives and rationale.
 
 1. Use one coordinated breaking result contract: `systura/2`, with only `model`
@@ -87,9 +87,10 @@ See [project decisions 2–4](project-decisions.md) and
    Use the separate [preservation and pending-state evidence](design/preservation.md)
    cases; do not compare edited definitions as if only their projection changed.
 
-Before execution, complete the producer/consumer inventory, document classifications,
-and source-field recognition rules. Record the checks in
-[design follow-ups](design-steps.md). These choices do not claim implementation.
+The linked design sections define the interface inventory, document classifications,
+source-field rules, and preservation evidence. [Design follow-ups](design-steps.md)
+record their completion. Confirm the implementation plan against these rules before
+execution; completing the design does not claim implementation.
 
 ## Acceptance criteria
 
@@ -99,7 +100,8 @@ and source-field recognition rules. Record the checks in
   filters/grouping, and maintained examples agree on meaning and field names.
 - Existing four-column headerless indexes retain their layout, grouping values,
   and paths. Result-contract compatibility choices do not authorize changes to
-  those stored values or paths.
+  those stored values or paths. Apply [preservation case C](design/preservation.md#c-stored-index-and-path-boundary)
+  separately from result-field compatibility checks.
 - Positive and negative checks cover selected compatibility boundaries, retained
   reads, unknown/conflicting fields where applicable, and unsupported versions.
 - Compare before/after logical catalogs: IDs, grouping values, targets, pins,

@@ -47,3 +47,15 @@ pin, or viewer behavior was changed. D35 adds no relationship assertions.
   Historical metadata and literal content are emitted separately there;
   `scripts/systura_graph.py` has the current node projection. Check both projection
   paths rather than assuming one field change covers current and retained reads.
+
+## 2026-11-19 — Design follow-ups completed
+
+- All five actionable follow-ups are specified; no `SCOPE_QUESTION:` items were
+  present. No runtime or protocol migration was performed.
+- Before implementation, reconcile `plan.md` and `steps.md`: they still describe
+  compatibility selection as open and task creation as the current phase. The
+  selected policies and completed design evidence now supersede those assumptions.
+- Read frozen task-012 plans with current code, not as unchanged implementation
+  truth: `plan/snapshots.md` says previews create no lock, but CLI-D1 and the current
+  shared entry boundary lock reads and previews. Do not copy that old assertion
+  into the maintained result reference.

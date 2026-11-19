@@ -62,3 +62,34 @@ checks for the affected exploration flow. Reuse existing tests; do not create on
 browser test per acceptance clause. Follow VIEW-D21's prototype budget while
 retaining direct preservation and revision-identity evidence. Record which checks
 ran and which claims have only manual or pure-test evidence.
+
+## C. Stored-index and path boundary
+
+The migration inventory changes field names, not storage identity:
+
+| Surface | Change allowed | Must remain unchanged |
+|---|---|---|
+| Active/archived `systura/*-index.tsv` and `systura/archived/*-index.tsv` type indexes | Documentation calls column 2 model | Four headerless columns: ID, model value, title, root-relative path; existing grouping values and paths |
+| Definition/attachment directories and maintenance path arguments | `<model>` notation and diagnostics | Actual directory names, paths, safe-path constraints, and same-model maintenance restriction |
+| `Record`, node results, occurrence metadata, viewer groups/filters | Attribute/key/label `model` | Group membership and ordering by the same values |
+| Result envelope | `systura/2` | No new on-disk version or compatibility-driven index rewrite |
+
+For the projection-only fixture in A, compare all active/archived type-index bytes
+before/after, not just parsed row counts. Verify four columns with no header and
+exact preservation of each ID's second and fourth fields. Compare definition paths
+and the file inventory as well. The result marker must never appear as a new index
+header, version column, directory, or model value.
+
+Exercise relationship build and type reindex preview/apply on an already coherent
+fixture: retain type-index bytes, grouping values, and definition locations. Use a
+canonical fixture ordering so this check is not confused with existing reindex
+sorting. A separate controlled stale-index fixture must repair its derived rows
+from unchanged definition paths without relocating records or changing models.
+Confirm that a maintenance path request into another model still fails.
+
+For reviewed documentation edits in B and the real repository, retain an explicit
+edit manifest. A reviewed title edit may change the definition heading and matching
+index title under normal rules; it does not authorize changes to ID, model value,
+path, or index layout. Compare those preserved fields independently of allowed
+content/title diffs. Retained indexes and archived historical definitions stay
+unchanged. No result-compatibility exception overrides these checks.

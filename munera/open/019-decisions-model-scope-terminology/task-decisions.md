@@ -46,3 +46,18 @@
   account. Review materiality for governing definitions rather than assuming all
   terminology edits are non-material. This applies the frozen boundary; it does
   not add unrelated documentation work.
+
+## 4. Use explicit optional-field recognition and separate evidence cases
+
+- **Subject:** Execution of the selected source-compatibility and preservation policies.
+- **Alternatives:** Infer grouping from prose and compare one combined migration;
+  recognize bounded field forms and separate projection, source-edit, and storage checks.
+- **Chosen alternative:** Use the forms in [source rules](design/retained-reads.md)
+  and cases A–C in [preservation evidence](design/preservation.md). Use the
+  [document inventory](design/documents.md) to maintain a current contract reference
+  without rewriting frozen task evidence.
+- **Rationale:** Explicit forms prevent actual entity prose from becoming grouping
+  metadata. Separate checks expose false pending changes and hidden source edits.
+- **Consequences:** No required grouping field, new historical fallback, changed
+  input version, or stored grouping migration is selected. Implementation remains
+  subject to the existing materiality and pending-state rules.

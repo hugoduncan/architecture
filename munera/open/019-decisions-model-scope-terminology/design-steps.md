@@ -23,7 +23,8 @@
   no special terminology exemption may suppress normal pending detection.
   Evidence: [preservation cases A and B](design/preservation.md).
 
-- [ ] Check the migration inventory and acceptance evidence against project
+- [x] Check the migration inventory and acceptance evidence against project
   decision 5: the `systura/2` result contract must not change the four-column
   headerless index layout, grouping values, or paths. The former acceptance
   exception is removed; compatibility is not an override for preservation.
+  Evidence: [stored-index and path checks](design/preservation.md#c-stored-index-and-path-boundary).
