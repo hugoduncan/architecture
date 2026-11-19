@@ -2354,3 +2354,14 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
 ## 2026-11-18 — code-shaper review 29
 
 - Added 1 step to be addressed. The design-status step is still open.
+
+## 2026-11-18 — review follow-up 64: code-shaper review 29
+
+- Addressed 1 review step. `flaggedGroups` beside `attentionGroupOrder`
+  (`presentation.mjs`) states the flagged groups; `bundleEligible`, the
+  drawer groups of `findingsAttention`, `tally`, and `needsAttention` derive
+  from it.
+- Node tests (123), the renderer check, and the findings-freshness check
+  pass. Doc counts unchanged.
+- Design-status step still blocked: it requires a `design.md` edit; this pass
+  has `design.md` as read-only context.

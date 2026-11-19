@@ -299,9 +299,13 @@ export function regionAvailability(region, name) {
 // group and a rank inside that group (0 first).
 export const attentionGroupOrder = ['attention', 'unknown', 'other'];
 
-// One rule: only `other` links bundle; attention and unknown links stay individual.
+// The flagged groups: the drawer shows them, summaries count them, and their
+// links never bundle. Every other group is unflagged.
+export const flaggedGroups = ['attention', 'unknown'];
+
+// One rule: flagged links stay individual; only unflagged links bundle.
 function bundleEligible(attention) {
-  return attention.group === 'other';
+  return !flaggedGroups.includes(attention.group);
 }
 
 // Attention is a status-all annotation, not a structural or approval verdict.
@@ -354,12 +358,12 @@ function attentionComparator(attentionOf, tie) {
 
 function tally(items) {
   const count = group => items.filter(item => item.group === group).length;
-  return {items, attention: count('attention'), unknown: count('unknown')};
+  return {items, ...Object.fromEntries(flaggedGroups.map(group => [group, count(group)]))};
 }
 
-// One rule: a summary needs attention when it has an attention or unknown link.
+// One rule: a summary needs attention when it has a link in a flagged group.
 export function needsAttention(summary) {
-  return summary.attention > 0 || summary.unknown > 0;
+  return flaggedGroups.some(group => summary[group] > 0);
 }
 
 function attentionSummary(edges, region) {
@@ -386,7 +390,7 @@ export function findingsAttention(region) {
   const retained = !available && result ? tally(summary.items.map(item => ({
     edge: item.edge, entry: item.entry, observation: item.observation, ...item.retained}))) : null;
   // Keep unavailable current groups distinct from valid empty groups.
-  const groups = value => value ? attentionGroupOrder.filter(group => group !== 'other').map(group => ({
+  const groups = value => value ? flaggedGroups.map(group => ({
     group, items: value.items.filter(item => item.group === group).sort(findingsOrder)
   })) : null;
   return {observation: region?.good?.observation ?? null,

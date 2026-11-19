@@ -1778,7 +1778,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
 
 ## Code-shaper review 29 follow-up — 2026-11-18
 
-- [ ] State the flagged attention groups once (`viewer/presentation.mjs`).
+- [x] State the flagged attention groups once (`viewer/presentation.mjs`).
   The split between flagged groups (attention, unknown) and `other` is still
   written three times: `bundleEligible` (`group === 'other'`),
   `findingsAttention` (`attentionGroupOrder.filter(group => group !== 'other')`),
