@@ -250,8 +250,8 @@ viewer run after implementation review 10 covers all earlier test-review,
 code-shaper, and implementation-review follow-ups. The full
 Systura Python regression (408 tests) was last run in slice 5a. No manual visual inspection, spoken
 screen-reader check, large-model performance claim, or full layout conformance is
-implied. See the [task-016 checklist](../munera/open/016-systura-viewer-layout-redesign/steps.md)
-and [implementation evidence](../munera/open/016-systura-viewer-layout-redesign/implementation.md)
+implied. See the [task-016 checklist](../munera/closed/016-systura-viewer-layout-redesign/steps.md)
+and [implementation evidence](../munera/closed/016-systura-viewer-layout-redesign/implementation.md)
 for completed work and verification limits.
 
 See the [task-015 checklist](../munera/closed/015-systura-viewer-read-only-inspection/steps.md)

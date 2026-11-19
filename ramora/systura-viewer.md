@@ -55,7 +55,7 @@ rendered-visibility helper changes) have Node, renderer, and selected browser
 checks only. The full Systura Python
 regression (408 tests) was last run in slice 5a. No manual visual,
 spoken screen-reader, large-model performance, or full conformance claim is made.
-See the [task evidence](../munera/open/016-systura-viewer-layout-redesign/implementation.md).
+See the [task evidence](../munera/closed/016-systura-viewer-layout-redesign/implementation.md).
 Git diffs, staging, and commits remain in separate Git tools.
 
 ### Read infrastructure

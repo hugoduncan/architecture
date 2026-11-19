@@ -42,7 +42,7 @@ apply all list filters; the neighborhood applies only the type toggles.
 
 ## Evidence and review limits
 
-Implemented in task 016. See the [acceptance evidence](../../../munera/open/016-systura-viewer-layout-redesign/implementation.md). Expected benefits are not approval or
+Implemented in task 016. See the [acceptance evidence](../../../munera/closed/016-systura-viewer-layout-redesign/implementation.md). Expected benefits are not approval or
 satisfaction. Reviewable links below are unassessed and unpinned; structural validation
 does not reconcile them.
 
