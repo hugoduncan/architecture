@@ -430,3 +430,7 @@ pin, or viewer behavior was changed. D35 adds no relationship assertions.
   separated task-016 evidence, task-019 full regression, and later focused checks.
   Verified counts against this record, checked relative links, and passed
   `git diff --check`. No tests run; documentation only. No blockers remain.
+
+## 2026-11-19 — Documentation-review recheck
+
+- Added 1 step to be addressed.
