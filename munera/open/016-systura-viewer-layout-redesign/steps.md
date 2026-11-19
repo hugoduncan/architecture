@@ -1391,3 +1391,25 @@ Record results and limits in `implementation.md`, with evidence or commit refere
   assert that the same row's disclosure is open and no other is; remove
   that row and assert that no disclosure is open. Run the renderer check,
   the facets browser test, and the findings-freshness browser test.
+
+## Test review 22 follow-up — 2026-11-18
+
+- [ ] Remove the test "links order rejects a link that is not in the
+  classified detail input" from `viewer/tests/attention.test.mjs`. It asserts
+  a product guard of `orderByAttention` with `assert.throws` and its error
+  text. The guard is a programming-error check, not observable behaviour of
+  the design, and test review 16 removed the same kind of guard checks
+  ("the product guards stay"). Keep the guard. Run the Node tests and update
+  the doc counts if the count changes.
+
+- [ ] Do not tie the map anchor checks to the path encoding.
+  `pathEnds` in `viewer/tests/model-map.test.mjs` takes the 1st/2nd and
+  7th/8th numbers of the first subpath, so it requires one cubic `C` segment
+  directly after `M`. A change to a quadratic curve, a polyline, or a
+  two-segment self-loop fails both anchor tests while the anchors stay on
+  the node boundaries. Read the anchors without a fixed command layout (for
+  example, interpret the absolute `M`/`L`/`C`/`Q` commands of the link
+  subpath and take its first and last points, or check the rendered path in
+  `render.html` with `getPointAtLength(0)` and `getPointAtLength(total)` of a
+  link-only path). Keep the boundary check and the distinct-path check. Run
+  the Node tests and, if changed, the renderer check.
