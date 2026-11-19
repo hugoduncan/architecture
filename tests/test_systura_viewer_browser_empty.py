@@ -10,6 +10,7 @@ import threading
 from scripts.systura_viewer_http import ViewerHandler, ViewerServer
 from scripts.systura_viewer_process import ReadAdapter
 from tests.systura_fixtures import RepoFixture, tree_state
+from tests.systura_viewer_fixtures import with_rendered_visibility
 
 
 class BrowserEmptyTests(RepoFixture):
@@ -25,15 +26,13 @@ class BrowserEmptyTests(RepoFixture):
         release = threading.Event()
         completed = threading.Event()
         outcomes = []
-        page = rb'''<!doctype html><iframe src="/" id="app"></iframe>
+        page = with_rendered_visibility(rb'''<!doctype html><iframe src="/" id="app"></iframe>
 <script type="module">
 const assert = (value, message) => { if (!value) throw Error(message); };
 const frame = document.querySelector('#app');
 await new Promise(resolve => frame.addEventListener('load', resolve));
 const doc = frame.contentDocument;
-// Visibility is the rendered result (test review 13), not the `hidden` property.
-const shown = item => item.checkVisibility({visibilityProperty: true, opacityProperty: true}) &&
-  [...item.getClientRects()].some(box => box.width > 0 && box.height > 0);
+/* rendered visibility */
 function until(predicate) {
   if (predicate()) return Promise.resolve();
   return new Promise(resolve => {
@@ -108,7 +107,7 @@ try {
   outcome = 'PASS: browser reads';
 } catch (error) { outcome = 'FAIL: ' + error.message; }
 await fetch('/test-result', {method: 'POST', body: outcome});
-</script>''' 
+</script>''')
 
         class TestPageHandler(ViewerHandler):
             def send_bytes(self, status, body, content_type):

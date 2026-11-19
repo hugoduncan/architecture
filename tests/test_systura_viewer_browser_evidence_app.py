@@ -128,8 +128,11 @@ try {
   byId('close-evidence').click();
   assert(byId('evidence').hidden, 'Close hides evidence');
   // Attention grouping can put C's unpinned link before B's pinned link.
-  const replacement = [...document.querySelectorAll('#relationships [data-inspect-location]')]
-    .find(control => control.dataset.edgeKey === JSON.stringify({source: 'B', kind: 'depends-on', target: 'A'}));
+  // Find B's row from its displayed direction, kind, and endpoint.
+  const named = (root, name) => [...root.querySelectorAll('button')].find(b => b.textContent === name);
+  const replacement = [...document.querySelectorAll('#relationships article')]
+    .filter(row => row.textContent.includes('incoming · depends-on') && named(row, 'Open B'))
+    .map(row => named(row, 'Inspect evidence'))[0];
   assert(replacement && document.activeElement === replacement, 'Close finds replacement incoming control');
   replacement.click();
   await wait(() => byId('evidence-comparison').querySelector('[data-role="retained-basis"] pre'));

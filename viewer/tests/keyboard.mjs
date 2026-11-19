@@ -1,11 +1,10 @@
 // Real browser keyboard input through the Chrome DevTools pipe. No DOM clicks.
 import {keyboardSession} from './keyboard-harness.mjs';
+import {shown as isShown} from './rendered-visibility.mjs';
 import assert from 'node:assert/strict';
 
 const [browser, profile, url] = process.argv.slice(2);
-// Visibility is the rendered result (test review 13), not the `hidden` property.
-const shown = selector => `((item) => item.checkVisibility({visibilityProperty: true, opacityProperty: true}) &&
-  [...item.getClientRects()].some(box => box.width > 0 && box.height > 0))(document.querySelector('${selector}'))`;
+const shown = selector => `(${isShown.toString()})(document.querySelector('${selector}'))`;
 let onPaused;
 const {send, evaluate, until, key, tab, enter, focus, close} = await keyboardSession(browser, profile, {
   onMessage: message => { if (message.method === 'Fetch.requestPaused') onPaused?.(message.params); },
@@ -147,7 +146,7 @@ try {
   }
   await focus('#close-evidence');
   await enter();
-  assert.equal(await evaluate(`document.querySelector('#evidence').hidden && document.activeElement.matches('#relationships [data-inspect-location]')`), true);
+  assert.equal(await evaluate(`!${shown('#evidence')} && document.activeElement.matches('#relationships [data-inspect-location]')`), true);
   // Selecting the target replaces detail controls; Close must find the same edge.
   await enter();
   await until(`document.querySelector('[data-role="retained-basis"] pre')`);
@@ -156,7 +155,7 @@ try {
   await until(`document.querySelector('#detail h2')?.textContent === 'R2' && document.querySelector('#detail-status-observation [data-state="ready"]')`);
   await focus('#close-evidence');
   await enter();
-  assert.equal(await evaluate(`document.querySelector('#evidence').hidden && document.activeElement.matches('#relationships [data-inspect-location]')`), true);
+  assert.equal(await evaluate(`!${shown('#evidence')} && document.activeElement.matches('#relationships [data-inspect-location]')`), true);
   await enter();
   await until(`document.querySelector('[data-role="retained-basis"] pre')`);
   // Source navigation must also work by keyboard, not just expose a named button.
@@ -170,10 +169,10 @@ try {
   await until(`document.querySelector('#detail h2')?.textContent === 'R1' && document.querySelector('#detail-status-observation [data-state="ready"]')`);
   assert.notEqual(await evaluate(`document.querySelector('#detail-node-observation').textContent`), targetDetailTime);
   assert.equal(await evaluate(`document.querySelector('#graph-observation details').open && document.querySelector('[data-role="basis-pane"] details').open`), true, 'unrelated reads preserve graph and evidence disclosures');
-  assert.equal(await evaluate(`!document.querySelector('#evidence').hidden && Boolean(document.querySelector('[data-role="retained-basis"] pre'))`), true);
+  assert.equal(await evaluate(`${shown('#evidence')} && Boolean(document.querySelector('[data-role="retained-basis"] pre'))`), true);
   await focus('#close-evidence');
   await enter();
-  assert.equal(await evaluate(`document.querySelector('#evidence').hidden && document.activeElement.matches('#relationships [data-inspect-location]')`), true);
+  assert.equal(await evaluate(`!${shown('#evidence')} && document.activeElement.matches('#relationships [data-inspect-location]')`), true);
   console.log('PASS: keyboard evidence source navigation');
   await focus('#back');
   await enter();
@@ -188,7 +187,7 @@ try {
   await focus('#attention-tab');
   await send('Input.dispatchKeyEvent', {type: 'keyDown', key: 'End', code: 'End'});
   await send('Input.dispatchKeyEvent', {type: 'keyUp', key: 'End', code: 'End'});
-  assert.equal(await evaluate(`document.activeElement.id === 'freshness-tab' && !document.querySelector('#freshness-panel').hidden`), true);
+  assert.equal(await evaluate(`document.activeElement.id === 'freshness-tab' && ${shown('#freshness-panel')}`), true);
   await focus('#freshness-content [data-inspect-location]');
   await enter();
   await until(`document.querySelector('[data-role="retained-basis"] pre')`);
@@ -201,7 +200,7 @@ try {
   await focus('#close-evidence');
   await enter();
   assert.equal(await evaluate(`document.querySelector('#findings-drawer').open`), true, 'Close reveals the findings opener');
-  assert.equal(await evaluate(`document.querySelector('#evidence').hidden && document.activeElement.matches('#freshness-content [data-inspect-location]')`), true);
+  assert.equal(await evaluate(`!${shown('#evidence')} && document.activeElement.matches('#freshness-content [data-inspect-location]')`), true);
   await enter();
   await until(`document.querySelector('[data-role="retained-basis"] pre')`);
   const staleIndex = await evaluate(`[...document.querySelectorAll('#freshness-content fieldset button')].findIndex(button => button.textContent.startsWith('stale:')) + 1`);
@@ -209,7 +208,7 @@ try {
   await focus(`#freshness-content fieldset button:nth-of-type(${staleIndex})`);
   await enter();
   assert.equal(await evaluate(`document.activeElement.matches('#freshness-content fieldset button[aria-pressed="true"]')`), true, 'category activation retains keyboard focus');
-  assert.equal(await evaluate(`!document.querySelector('#freshness-content [data-inspect-location]') && !document.querySelector('#evidence').hidden && Boolean(document.querySelector('[data-role="retained-basis"] pre'))`), true);
+  assert.equal(await evaluate(`!document.querySelector('#freshness-content [data-inspect-location]') && ${shown('#evidence')} && Boolean(document.querySelector('[data-role="retained-basis"] pre'))`), true);
   await focus('[role=tab][aria-selected="true"]');
   await send('Input.dispatchKeyEvent', {type: 'keyDown', key: 'Home', code: 'Home'});
   await send('Input.dispatchKeyEvent', {type: 'keyUp', key: 'Home', code: 'Home'});
@@ -219,7 +218,7 @@ try {
   assert.equal(await evaluate(`document.querySelector('#freshness-content fieldset button[aria-pressed="true"]').textContent.startsWith('stale:')`), true, 'category survives tab changes');
   await focus('#close-evidence');
   await enter();
-  assert.equal(await evaluate(`document.querySelector('#evidence').hidden && document.activeElement.id === 'freshness-content' && !document.querySelector('#evidence-agreement').textContent`), true);
+  assert.equal(await evaluate(`!${shown('#evidence')} && document.activeElement.id === 'freshness-content' && !document.querySelector('#evidence-agreement').textContent`), true);
   await focus('#freshness-content fieldset button:last-child');
   await enter();
   assert.equal(await evaluate(`Boolean(document.querySelector('#freshness-content [data-inspect-location]'))`), true);

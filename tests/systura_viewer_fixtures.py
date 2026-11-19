@@ -1,6 +1,18 @@
 """Reusable real-repository scenarios for read-only viewer acceptance."""
 
 import json
+from pathlib import Path
+
+RENDERED_VISIBILITY = '/* rendered visibility */'
+
+
+def with_rendered_visibility(page):
+    """Put the one rendered-visibility rule in a test page in place of its marker."""
+    source = (Path(__file__).parent.parent / 'viewer/tests/rendered-visibility.mjs').read_text()
+    script = source.replace('export function', 'function')
+    if isinstance(page, bytes):
+        return page.replace(RENDERED_VISIBILITY.encode(), script.encode())
+    return page.replace(RENDERED_VISIBILITY, script)
 
 
 def exploration_model():

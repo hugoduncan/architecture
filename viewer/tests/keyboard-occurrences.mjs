@@ -1,12 +1,11 @@
 // Real browser keyboard input through the Chrome DevTools pipe. No DOM clicks.
 import {keyboardSession} from './keyboard-harness.mjs';
+import {shown as isShown} from './rendered-visibility.mjs';
 import assert from 'node:assert/strict';
 
 const [browser, profile, url] = process.argv.slice(2);
 const {send, evaluate, until, key, enter, focus, close} = await keyboardSession(browser, profile);
-// Visibility is the rendered result (test review 13), not the `hidden` property.
-const shown = selector => `((item) => item.checkVisibility({visibilityProperty: true, opacityProperty: true}) &&
-  [...item.getClientRects()].some(box => box.width > 0 && box.height > 0))(document.querySelector('${selector}'))`;
+const shown = selector => `(${isShown.toString()})(document.querySelector('${selector}'))`;
 try {
   await send('Emulation.setDeviceMetricsOverride', {
     width: 320, height: 800, deviceScaleFactor: 1, mobile: false,
@@ -58,7 +57,7 @@ try {
   assert.ok(texts.some(text => text.includes('Second keyboard basis.')));
   await focus('#close-evidence');
   await enter();
-  assert.equal(await evaluate(`document.querySelector('#evidence').hidden && document.activeElement.matches('#relationships [data-inspect-location]')`), true);
+  assert.equal(await evaluate(`!${shown('#evidence')} && document.activeElement.matches('#relationships [data-inspect-location]')`), true);
   assert.equal(await evaluate(shown('#detail')), true);
   console.log('PASS: keyboard occurrence choice');
 } finally {

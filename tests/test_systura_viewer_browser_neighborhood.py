@@ -10,7 +10,7 @@ import threading
 from scripts.systura_viewer_http import ViewerHandler, ViewerServer
 from scripts.systura_viewer_process import ReadAdapter
 from tests.systura_fixtures import RepoFixture, tree_state
-from tests.systura_viewer_fixtures import exploration_model
+from tests.systura_viewer_fixtures import with_rendered_visibility, exploration_model
 
 
 class BrowserNeighborhoodTests(RepoFixture):
@@ -25,7 +25,7 @@ class BrowserNeighborhoodTests(RepoFixture):
         completed = threading.Event()
         outcomes = []
         reads = []
-        page = r'''<!doctype html><html><body>
+        page = with_rendered_visibility(r'''<!doctype html><html><body>
 <iframe title="Viewer under test" src="/" style="width:1000px;height:900px"></iframe>
 <script type="module">
 const assert = (value, message) => { if (!value) throw Error(message); };
@@ -45,8 +45,7 @@ const select = async id => {
   await wait(() => ready('detail-status'));
 };
 const diagram = () => doc.querySelector('.interactive-neighborhood');
-const shown = item => item.checkVisibility({visibilityProperty: true, opacityProperty: true}) &&
-  [...item.getClientRects()].some(box => box.width > 0 && box.height > 0);
+/* rendered visibility */
 const rows = () => [...diagram().querySelectorAll('article')];
 // Read observable output only: the side region name and the visible row text
 // "source → target; kind; ...". The focus-restoration key is not inspected.
@@ -173,7 +172,7 @@ try {
   outcome = 'PASS: neighborhood';
 } catch (error) { outcome = 'FAIL: ' + error.message; }
 await fetch('/test-result', {method:'POST', body:outcome});
-</script></body></html>'''.encode()
+</script></body></html>'''.encode())
 
         class TestPageHandler(ViewerHandler):
             def do_POST(self):

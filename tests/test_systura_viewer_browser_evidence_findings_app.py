@@ -10,6 +10,7 @@ import threading
 from scripts.systura_viewer_http import ViewerHandler, ViewerServer
 from scripts.systura_viewer_process import ReadAdapter
 from tests.systura_fixtures import RepoFixture, tree_state
+from tests.systura_viewer_fixtures import with_rendered_visibility
 
 
 class BrowserEvidenceFindingsAppTests(RepoFixture):
@@ -25,10 +26,11 @@ class BrowserEvidenceFindingsAppTests(RepoFixture):
         completed = threading.Event()
         outcomes = []
         reads = []
-        page = Path('viewer/index.html').read_text().replace('</body>', r"""
+        page = with_rendered_visibility(Path('viewer/index.html').read_text().replace('</body>', r"""
 <script type="module">
 const assert = (value, message) => { if (!value) throw Error(message); };
 const byId = id => document.getElementById(id);
+/* rendered visibility */
 const wait = predicate => new Promise(resolve => {
   if (predicate()) return resolve();
   const observer = new MutationObserver(() => {
@@ -47,7 +49,7 @@ try {
     .querySelector('[data-role="basis-pane"] [data-state="ready"]');
   byId('findings-drawer').open = true;
   byId('freshness-tab').click();
-  assert(!byId('freshness-panel').hidden, 'findings Inspect is in the visible tab');
+  assert(shown(byId('freshness-panel')), 'findings Inspect is in the visible tab');
   assert(inspect(), 'findings provide Inspect without a detail selection');
   inspect().click();
   await wait(basisReady);
@@ -57,15 +59,15 @@ try {
     'findings evidence uses real matching reads');
   byId('close-evidence').click();
   assert(document.activeElement === inspect(), 'Close finds the replacement findings control');
-  assert(byId('evidence').hidden, 'Close hides evidence');
+  assert(!shown(byId('evidence')), 'Close hides evidence');
   inspect().click();
   await wait(basisReady);
   category('stale').click();
   assert(!inspect(), 'category removes the opening edge control');
-  assert(!byId('evidence').hidden && basisReady(), 'filter leaves evidence intact');
+  assert(shown(byId('evidence')) && basisReady(), 'filter leaves evidence intact');
   byId('close-evidence').click();
   assert(document.activeElement === byId('freshness-content'), 'Close falls back to findings');
-  assert(byId('evidence').hidden, 'filtered Close hides evidence');
+  assert(!shown(byId('evidence')), 'filtered Close hides evidence');
   assert(!byId('evidence-agreement').textContent, 'Close clears agreement');
   [...byId('freshness-content').querySelectorAll('button')]
     .find(button => button.textContent === 'Show all findings').click();
@@ -73,7 +75,7 @@ try {
   outcome = 'PASS: findings evidence focus';
 } catch (error) { outcome = 'FAIL: ' + error.message; }
 await fetch('/test-result', {method: 'POST', body: outcome});
-</script></body>""").encode()
+</script></body>""")).encode()
 
         class TestPageHandler(ViewerHandler):
             def do_POST(self):

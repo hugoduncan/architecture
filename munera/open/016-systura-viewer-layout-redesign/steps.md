@@ -1459,7 +1459,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
 
 ## Test review 25 follow-up — 2026-11-18
 
-- [ ] Use one rendered-visibility rule in the task's browser checks. Follow-up
+- [x] Use one rendered-visibility rule in the task's browser checks. Follow-up
   52 added a fifth and sixth copy of `shown` (`checkVisibility` with
   visibility and opacity, and a non-empty client rect). The copies are in
   `viewer/tests/render.html`, `keyboard.mjs`, `keyboard-occurrences.mjs`,
@@ -1473,7 +1473,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
   `fits` loop. Do not change the assertions. Run the renderer, layout,
   neighborhood, empty, and four keyboard browser checks.
 
-- [ ] Check the remaining visibility facts of this task's behaviour from the
+- [x] Check the remaining visibility facts of this task's behaviour from the
   rendered result, not from the `hidden` property. Follow-up 52 kept these
   reads because they were outside that step's scope. This task added or
   changed the behaviour that they check: evidence replaces the definition and
@@ -1487,7 +1487,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
   shared `shown` rule. Run the renderer, the evidence-findings app check, and
   the keyboard flows.
 
-- [ ] Find the replacement Inspect control in
+- [x] Find the replacement Inspect control in
   `tests/test_systura_viewer_browser_evidence_app.py` from its visible or
   accessible text, not from `dataset.edgeKey`. This task added the lookup
   `control.dataset.edgeKey === JSON.stringify({source: 'B', kind:

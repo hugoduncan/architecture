@@ -2150,3 +2150,21 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
 ## 2026-11-18 — test review 25
 
 - Added 3 steps to be addressed. The design-status step is still open.
+
+## 2026-11-18 — review follow-up 53: test review 25
+
+- Addressed 3 review steps. One `shown` rule in
+  `viewer/tests/rendered-visibility.mjs`: `render.html` imports it, the
+  keyboard flows evaluate its source, and the Python pages get its source
+  through `with_rendered_visibility` (`tests/systura_viewer_fixtures.py`). The
+  layout `fits` loop uses it. `#evidence`, `#freshness-panel`, and the
+  attention-group reads use `shown`; `keyboard.mjs` had 7 `#evidence` reads,
+  not 5. The `#evidence` reads in the evidence-findings app check also use
+  `shown`. The evidence app check finds B's Inspect control from the row text
+  (`incoming · depends-on`, `Open B`, `Inspect evidence`); its `#evidence`
+  `.hidden` reads are not in the step scope and stay.
+- 123 Node tests pass. Renderer, layout, neighborhood, empty,
+  evidence-findings app, evidence app, and four keyboard browser tests pass
+  (10 tests, 131 s). Doc counts unchanged.
+- Design-status step still blocked: it requires a `design.md` edit; this pass
+  has `design.md` as read-only context.

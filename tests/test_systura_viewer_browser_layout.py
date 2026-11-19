@@ -10,6 +10,7 @@ import threading
 from scripts.systura_viewer_http import ViewerHandler, ViewerServer
 from scripts.systura_viewer_process import ReadAdapter
 from tests.systura_fixtures import RepoFixture, tree_state
+from tests.systura_viewer_fixtures import with_rendered_visibility
 
 
 class BrowserLayoutTests(RepoFixture):
@@ -28,15 +29,13 @@ class BrowserLayoutTests(RepoFixture):
         head = self.repo.git('rev-parse', 'HEAD')
         completed = threading.Event()
         outcomes = []
-        page = b'''<!doctype html><iframe src="/" id="app" style="width:320px;height:800px;border:0"></iframe>
+        page = with_rendered_visibility(b'''<!doctype html><iframe src="/" id="app" style="width:320px;height:800px;border:0"></iframe>
 <script type="module">
 const assert = (value, message) => { if (!value) throw Error(message); };
 const frame = document.querySelector('#app');
 await new Promise(resolve => frame.addEventListener('load', resolve));
 const doc = frame.contentDocument;
-// Visibility is the rendered result (test review 13), not the `hidden` property.
-const shown = item => item.checkVisibility({visibilityProperty: true, opacityProperty: true}) &&
-  [...item.getClientRects()].some(box => box.width > 0 && box.height > 0);
+/* rendered visibility */
 function until(predicate) {
   if (predicate()) return Promise.resolve();
   return new Promise(resolve => {
@@ -85,7 +84,7 @@ try {
         const pane = graph.getBoundingClientRect();
         assert(pane.left >= 0 && pane.right <= 320, label + ': graph region inside viewport');
         // Controls inside a closed disclosure are not rendered until it opens.
-        if (!control.checkVisibility()) continue;
+        if (!shown(control)) continue;
         // Scroll the control into view, then require it inside its graph region and the viewport.
         const scrollers = [];
         for (let node = control.parentElement; node; node = node.parentElement) {
@@ -289,7 +288,7 @@ try {
   outcome = 'PASS: narrow layout';
 } catch (error) { outcome = 'FAIL: ' + error.message; }
 await fetch('/test-result', {method: 'POST', body: outcome});
-</script>''' 
+</script>''')
 
         class TestPageHandler(ViewerHandler):
             def do_POST(self):

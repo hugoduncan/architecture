@@ -4,6 +4,7 @@
 <script type="module">
 import { modelMap, modelMapLayout, topLevelCards, topLevelScopes, neighborhoodLayout, linkAttention, findingsAttention, listItems, outgoingAttention, detail, initialFilters, graphViewState } from '../presentation.mjs';
 import { focusIndicator } from './focus-indicator.mjs';
+import { shown } from './rendered-visibility.mjs';
 import { renderModelMap, renderTopLevelCards, preserveRenderInteraction, renderNeighborhoodLayout, renderFindingsAttention, renderRelationshipAttention, renderRelationshipTitles, renderList, renderDetail, renderDetailFreshness, renderRegionObservation, renderEvidenceAgreement } from '../render.mjs';
 const assert = (value, message) => { if (!value) throw Error(message); };
 // The app passes complete filters, an explicit freshness region, types, and graph state.
@@ -21,9 +22,6 @@ try {
   const target = document.querySelector('#detail');
   let selected;
   const select = id => { selected = id; };
-  // Observable rendering, not the CSS mechanism, decides visibility and focus.
-  const shown = item => item.checkVisibility({visibilityProperty: true, opacityProperty: true}) &&
-    [...item.getClientRects()].some(box => box.width > 0 && box.height > 0);
   renderList(list, listInput({nodes: [node], edges: []}), select);
   assert(list.textContent.includes(hostile), 'literal title');
   assert(list.textContent.includes('Showing 1 of 1'), 'counts');
@@ -175,12 +173,12 @@ try {
     'group moves preserve focus and disclosures');
   for (const state of [{stale: true}, {phase: 'loading'}, {failure: {code: 'failed'}}]) {
     renderRelationshipAttention(links, linkAttention(linksInput, {...freshness, ...state}));
-    assert(links.querySelector('[data-attention-group="attention"]').hidden &&
+    assert(!shown(links.querySelector('[data-attention-group="attention"]')) &&
       links.querySelectorAll('[data-attention-group="unknown"] article').length === 2,
       'retained status cannot provide current attention');
   }
   renderRelationshipAttention(links, linkAttention(linksInput, freshness));
-  assert(!links.querySelector('[data-attention-group="attention"]').hidden &&
+  assert(shown(links.querySelector('[data-attention-group="attention"]')) &&
     links.querySelector('[data-link-freshness-provenance]').textContent.includes('working'),
     'same-result recovery restores current groups with provenance');
   assert(links.querySelectorAll('article').length === 3, 'all node-owned edges retained');
