@@ -18,3 +18,8 @@
   and edited-definition pending state (project decision 4). Confirm that reviewed
   non-material edits can retain revisions but remain pending until committed;
   no special terminology exemption may suppress normal pending detection.
+
+- [ ] Check the migration inventory and acceptance evidence against project
+  decision 5: the `systura/2` result contract must not change the four-column
+  headerless index layout, grouping values, or paths. The former acceptance
+  exception is removed; compatibility is not an override for preservation.

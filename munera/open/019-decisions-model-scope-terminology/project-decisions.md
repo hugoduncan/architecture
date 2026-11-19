@@ -71,3 +71,19 @@
 - **Consequences:** Compare unchanged catalogs before and after the tool change
   separately from reviewed documentation edits. Do not suppress pending state,
   invent review evidence, or bump revisions merely to clear terminology changes.
+
+## 5. Keep result compatibility separate from stored grouping identity
+
+- **Subject:** The acceptance criterion's compatibility exception for index values
+  and paths.
+- **Alternatives:** Allow a compatibility choice to override preservation; apply
+  D35 and the frozen invariants without that exception.
+- **Chosen alternative:** Preserve the four-column headerless index layout, grouping
+  values, and paths. The result-contract version change does not authorize stored
+  grouping or path changes. Remove the acceptance exception; retain the scope
+  boundary and invariants unchanged.
+- **Rationale:** The exception contradicted D35 and the design's explicit
+  preservation rules. Renaming a field does not require changing its value.
+- **Consequences:** Inventory and acceptance evidence must distinguish field names
+  and result-format markers from stored values and paths. Any proposed departure
+  cannot be justified by this task's compatibility decision.

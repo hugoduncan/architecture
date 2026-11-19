@@ -31,3 +31,9 @@ pin, or viewer behavior was changed. D35 adds no relationship assertions.
   from paths/indexes; do not assume that it enforces authored declarations. The
   source-field design follow-up must address this distinction, not add a required
   field or use a global prose search as a parser.
+
+## 2026-11-19 — Inconsistency review
+
+- Inconsistency review added 1 new design step and project decision 5. Removed
+  the index-preservation acceptance exception that contradicted D35 and the frozen
+  invariants. Scope and invariants unchanged; task plan and steps not reviewed.

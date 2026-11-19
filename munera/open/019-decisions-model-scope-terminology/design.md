@@ -91,8 +91,9 @@ and source-field recognition rules. Record the checks in
   and UI without treating it as a Systura Entities entity.
 - Protocol/development description, supported CLI reads, service validation, browser
   filters/grouping, and maintained examples agree on meaning and field names.
-- Existing four-column headerless indexes retain grouping values and paths unless
-  a separately justified compatibility change is selected; no incidental migrations.
+- Existing four-column headerless indexes retain their layout, grouping values,
+  and paths. Result-contract compatibility choices do not authorize changes to
+  those stored values or paths.
 - Positive and negative checks cover selected compatibility boundaries, retained
   reads, unknown/conflicting fields where applicable, and unsupported versions.
 - Compare before/after logical catalogs: IDs, grouping values, targets, pins,
