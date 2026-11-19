@@ -1725,3 +1725,29 @@ Record results and limits in `implementation.md`, with evidence or commit refere
   summary text in the same render function. Keep the summary update on each
   freshness-region change. Run the renderer check and the findings-freshness
   check.
+
+## Code-shaper review 27 follow-up — 2026-11-18
+
+- [ ] State the attention group order once (`viewer/presentation.mjs`,
+  `viewer/render.mjs`). Each classification literal in `attentionValue`,
+  `unknownAttention`, and `edgeAttention` sets `group` and `rank` as two
+  independent values (attention 1–2, unknown 3, other 4–6). The group order
+  is also written as the row order of `attentionGroups` (`render.mjs`) and as
+  `['attention', 'unknown']` in `findingsAttention`. The neighborhood sorts
+  by `rank` only, but the links pane groups by `group` and then sorts by
+  `rank`. The two orders agree only while every rank falls in its group's
+  range; no code enforces this. Export one group order (for example,
+  `attentionGroupOrder`), make the comparator sort by group position and
+  then by an in-group rank, and use the list in `findingsAttention` and as
+  the key order of the `attentionGroups` table (check or derive it). Keep the
+  current order and the labels. Run the Node tests and the renderer check.
+
+- [ ] Use one text form for an unavailable endpoint title. `endpointAnnotation`
+  (`viewer/presentation.mjs`) returns `message`:
+  `Title unavailable; ${cause}. Type unavailable; …`, which the neighborhood
+  row shows. `renderRelationshipTitles` (`viewer/render.mjs`) writes its own
+  `Title unavailable; ${annotation.cause}` for the same fact. A change to
+  one text does not change the other. Make the title text in one place (for
+  example, a `render.mjs` function from the annotation, used by both
+  renderers, with `endpointAnnotation` keeping only the facts) and keep the
+  displayed texts. Run the Node tests and the renderer check.
