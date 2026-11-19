@@ -392,3 +392,7 @@ pin, or viewer behavior was changed. D35 adds no relationship assertions.
 ## 2026-11-19 — Test review
 
 - Added 2 steps to be addressed.
+
+## 2026-11-19 — Test-review follow-ups
+
+- Addressed review step 1: moved saved-preview coverage to ReindexTests; discovery confirms one instance. Maintenance suite passed (52 tests).

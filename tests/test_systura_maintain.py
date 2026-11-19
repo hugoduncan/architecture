@@ -42,20 +42,6 @@ class MaintenanceFixture(RecordsFixture):
         return json.loads(result.stdout)['error']['code']
 
 
-    def test_saved_preview_wrapper_does_not_version_requests(self):
-        from scripts.systura_publish import load_preview
-        from scripts.systura_catalog import CatalogError
-        self.commit_records()
-        response, saved = self.preview('reindex', '--non-material')
-        for marker in (None, 'systura/1', 'systura/2', 'future-wrapper'):
-            saved.write_text(json.dumps({**response, 'format': marker}))
-            self.assertEqual(response['request'], load_preview(saved, response['token']))
-        with self.assertRaises(CatalogError):
-            load_preview(saved, 'wrong-token')
-        saved.write_text(json.dumps({**response, 'request': {'version': 2}}))
-        with self.assertRaises(CatalogError):
-            load_preview(saved, response['token'])
-
     def commit_records(self):
         self.git('add', '-A')
         self.git('commit', '-q', '--allow-empty', '-m', 'Numbered records')
@@ -778,6 +764,20 @@ class ChangeLifecycleTests(MaintenanceFixture):
 
 
 class ReindexTests(MaintenanceFixture):
+    def test_saved_preview_wrapper_does_not_version_requests(self):
+        from scripts.systura_publish import load_preview
+        from scripts.systura_catalog import CatalogError
+        self.commit_records()
+        response, saved = self.preview('reindex', '--non-material')
+        for marker in (None, 'systura/1', 'systura/2', 'future-wrapper'):
+            saved.write_text(json.dumps({**response, 'format': marker}))
+            self.assertEqual(response['request'], load_preview(saved, response['token']))
+        with self.assertRaises(CatalogError):
+            load_preview(saved, 'wrong-token')
+        saved.write_text(json.dumps({**response, 'request': {'version': 2}}))
+        with self.assertRaises(CatalogError):
+            load_preview(saved, response['token'])
+
     def test_ignored_canonical_definitions_are_not_silently_omitted(self):
         (self.root / '.gitignore').write_text('systura/example/requirements/N-new.md\n')
         (self.root / 'systura/example/requirements/N-new.md').write_text('# N New\n\nRevision: 1\n')
