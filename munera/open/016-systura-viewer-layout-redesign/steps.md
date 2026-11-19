@@ -1456,3 +1456,44 @@ Record results and limits in `implementation.md`, with evidence or commit refere
   `checkVisibility()` and non-empty rendered box rule of test review 13 (as
   `shown` in the neighborhood check). Run the layout, neighborhood, empty, and
   four keyboard browser checks.
+
+## Test review 25 follow-up — 2026-11-18
+
+- [ ] Use one rendered-visibility rule in the task's browser checks. Follow-up
+  52 added a fifth and sixth copy of `shown` (`checkVisibility` with
+  visibility and opacity, and a non-empty client rect). The copies are in
+  `viewer/tests/render.html`, `keyboard.mjs`, `keyboard-occurrences.mjs`,
+  `tests/test_systura_viewer_browser_layout.py`, `_neighborhood.py`, and
+  `_empty.py`. The `fits` loop of the layout check also uses a different rule
+  (bare `control.checkVisibility()`, without the box check). When the rule
+  changes, the copies can diverge. Test review 13 fixed the same issue for the
+  focus check with `viewer/tests/focus-indicator.mjs`. Put `shown` in one
+  self-contained module (as `focusIndicator`, so that the keyboard flows can
+  evaluate its source in the page), and use it in all copies and in the
+  `fits` loop. Do not change the assertions. Run the renderer, layout,
+  neighborhood, empty, and four keyboard browser checks.
+
+- [ ] Check the remaining visibility facts of this task's behaviour from the
+  rendered result, not from the `hidden` property. Follow-up 52 kept these
+  reads because they were outside that step's scope. This task added or
+  changed the behaviour that they check: evidence replaces the definition and
+  Close restores it, the findings tabs, and the attention-first link groups.
+  The reads are `#evidence` (`viewer/tests/keyboard.mjs`, five reads;
+  `keyboard-occurrences.mjs`, one read), `#freshness-panel`
+  (`keyboard.mjs`; `tests/test_systura_viewer_browser_evidence_findings_app.py`),
+  and `[data-attention-group="attention"]` (`viewer/tests/render.html`, the
+  retained-status and recovery checks). If one of these regions is hidden
+  with CSS, these checks fail, but the user sees the same result. Use the
+  shared `shown` rule. Run the renderer, the evidence-findings app check, and
+  the keyboard flows.
+
+- [ ] Find the replacement Inspect control in
+  `tests/test_systura_viewer_browser_evidence_app.py` from its visible or
+  accessible text, not from `dataset.edgeKey`. This task added the lookup
+  `control.dataset.edgeKey === JSON.stringify({source: 'B', kind:
+  'depends-on', target: 'A'})`. It reads the internal focus-restoration key
+  and its JSON encoding. Test review 18 removed the same kind of read
+  (`dataset.graphControl`) from `render.html`. If the key encoding changes,
+  this check fails, but the user sees the same focus. Identify the row by its
+  displayed source, kind, and target (or the accessible name of the control).
+  Keep the focus assertion. Run the evidence app check.
