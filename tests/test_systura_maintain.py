@@ -774,9 +774,11 @@ class ReindexTests(MaintenanceFixture):
             self.assertEqual(response['request'], load_preview(saved, response['token']))
         with self.assertRaises(CatalogError):
             load_preview(saved, 'wrong-token')
-        saved.write_text(json.dumps({**response, 'request': {'version': 2}}))
-        with self.assertRaises(CatalogError):
+        unsupported_request = {**response['request'], 'version': 2}
+        saved.write_text(json.dumps({**response, 'request': unsupported_request}))
+        with self.assertRaises(CatalogError) as raised:
             load_preview(saved, response['token'])
+        self.assertEqual('usage', raised.exception.code)
 
     def test_ignored_canonical_definitions_are_not_silently_omitted(self):
         (self.root / '.gitignore').write_text('systura/example/requirements/N-new.md\n')
