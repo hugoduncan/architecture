@@ -51,7 +51,8 @@ Exit: repeatable case-A/C baselines and an explicit allowed-edit boundary.
 Captured in [baseline](baseline/README.md) and the
 [documentation edit manifest](documentation-edit-manifest.md). Slices 2 and 3 are now complete. Slice 4 has updated the root protocol and
 standalone copy, plus the independent index, glossary, navigation, attachment, and
-relationship guidance. Next: active definitions and the result reference.
+relationship guidance. Grouping terminology in 19 active definitions is now updated. Next: reconcile
+VIEW-D7’s explicit result-version choice and write the result reference.
 
 ### 2. Enforce optional source declarations
 

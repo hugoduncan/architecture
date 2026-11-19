@@ -14,7 +14,7 @@ deterministic cluster layout; add both.
 ## Chosen alternative
 
 All three modes behind one mode switch. Top level: one card for each active requirement
-that refines nothing, grouped by entity. Model map: entity clusters; rows by refinement
+that refines nothing, grouped by model. Model map: model clusters; rows by refinement
 level, then decisions, then qualities; ID order; all links faint and the selection's
 links in status styles. A Widen graph control collapses the list and links panes to
 rails.
@@ -23,7 +23,7 @@ Compute root scopes before filtering, counting unique transitive refining requir
 and unique incoming addresses/depends-on sources. Overview membership uses all list
 filters, including attention. Coordinates use the full graph, independent of filters,
 selection, freshness, and width. Collapse cycles only for level calculation; use
-maximum-parent levels, entity size/name order, and fixed wrapped slots. Keep original
+maximum-parent levels, model size/name order, and fixed wrapped slots. Keep original
 nodes and edges; draw only edges with visible endpoints. Cards switch to neighborhood;
 map selection stays in map. Either restore rail restores both side panes.
 

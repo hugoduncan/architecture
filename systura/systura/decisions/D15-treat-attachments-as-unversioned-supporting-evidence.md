@@ -21,7 +21,7 @@ owning proposition's version. Attachment-only changes leave that version unchang
 
 An attachment is a separate report, measurement, example, image, or other evidence
 artifact. Store it outside canonical proposition-definition locations, for example
-`systura/<entity>/attachments/`. Reference it with an ordinary link outside the typed
+`systura/<model>/attachments/`. Reference it with an ordinary link outside the typed
 Relationships section. No mandatory attachment manifest or special syntax is added.
 Git may retain file history; this decision does not disable Git or erase evidence.
 Optional citations to exact evidence sources remain permitted when a review needs them.

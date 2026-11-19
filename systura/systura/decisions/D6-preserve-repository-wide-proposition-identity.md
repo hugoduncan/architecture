@@ -4,11 +4,11 @@ Revision: 1
 
 ## Subject
 
-Identity of propositions across entities, types, and retirement/restoration.
+Identity of propositions across models, types, and retirement/restoration.
 
 ## Alternatives
 
-- IDs local to an entity or type, resolved with additional qualifiers.
+- IDs local to a model or type, resolved with additional qualifiers.
 - Repository-wide unique IDs that are never reassigned.
 
 ## Chosen alternative
@@ -18,8 +18,8 @@ only the same proposition under its original ID; replacements get new IDs.
 
 ## Rationale
 
-A single ID can identify a relationship endpoint or search result without an
-entity/type qualifier. Non-reuse prevents a historical reference from silently
+A single ID can identify a relationship endpoint or search result without a
+model/type qualifier. Non-reuse prevents a historical reference from silently
 identifying a different proposition.
 
 ## Consequences

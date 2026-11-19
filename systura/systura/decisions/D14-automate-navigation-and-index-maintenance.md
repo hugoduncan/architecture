@@ -35,7 +35,7 @@ are outside the automatic transformation guarantee. Require stable worktree revi
 of preview/diffs; do not claim all repository references are automatically repaired.
 
 Reindex may reconcile manually changed headings/paths and add new definitions, but
-must not silently delete known IDs or change entity/type. Retirement/restoration
+must not silently delete known IDs or change model/type. Retirement/restoration
 preserves logical identity; replacement selection is always separate semantic work.
 Index rows are deterministically sorted; empty existing indexes remain empty files.
 

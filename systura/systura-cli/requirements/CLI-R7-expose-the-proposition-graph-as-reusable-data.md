@@ -14,7 +14,7 @@ consume it without parsing Markdown, scraping display output, importing CLI inte
 or independently reconstructing relationships from repository files.
 
 Represent propositions as identifiable nodes and authored relationships as directed,
-typed edges. Include node identity, entity, proposition type, title, material revision,
+typed edges. Include node identity, model, proposition type, title, material revision,
 lifecycle, and definition location; include each edge's source, target, relation kind,
 and target revision pin when present. Preserve the distinction between a missing
 review basis and an unreviewable relationship. Include isolated propositions and
@@ -44,7 +44,7 @@ record or status queries.
 
 ## Satisfaction criterion
 
-- Given a fixture containing multiple entities and proposition types, active/retired
+- Given a fixture containing multiple models and proposition types, active/retired
   and isolated records, and each authored relation kind, an independent consumer can
   enumerate and label nodes and construct directed typed edges from the documented
   output alone, without reading source definitions or importing implementation code.

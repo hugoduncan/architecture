@@ -18,7 +18,7 @@ Add `Refines` with index value `refines`. Its source is the more specific child
 requirement; its target is the broader parent requirement. Both endpoints must be
 requirements. Use the ordinary unpinned `ID — Title` Markdown label and indexed
 path. Reject self-refinement and cycles composed of Refines edges, including across
-entities and archived records. Multiple parents are permitted when each relationship
+models and archived records. Multiple parents are permitted when each relationship
 is explicitly justified by the child obligation.
 
 The child states a more concrete obligation contributing to the parent's outcome.

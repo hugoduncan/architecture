@@ -12,12 +12,12 @@ TSV, CSV, EDN, JSON, YAML.
 
 ## Chosen alternative
 
-Use headerless TSV with literal tabs separating four columns in order: ID, entity
-of interest, title, and repository-root-relative definition path. Fields contain
+Use headerless TSV with literal tabs separating four columns in order: ID, model,
+title, and repository-root-relative definition path. Fields contain
 no tabs or newlines. Maintain `systura/<type>-index.tsv` for each of `requirements`,
 `decisions`, and `qualities`; archived indexes live under `systura/archived/`.
 Each proposition has exactly one entry, active or archived, matching its
-definition's ID, entity, title, and path.
+definition's ID, model, title, and path.
 
 ## Rationale
 

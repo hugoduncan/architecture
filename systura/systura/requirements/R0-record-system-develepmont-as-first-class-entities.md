@@ -20,7 +20,7 @@ this protocol.
 ## Satisfaction criterion
 
 - Given a recorded requirement, quality, or decision, its definition identifies
-  its ID, entity of interest, and title and contains the mandatory fields for
+  its ID, grouping model, and title and contains the mandatory fields for
   its type. Unresolved values explicitly identify the open question.
 - Given a fresh session with access to the repository but no previous conversation,
   the reader can retrieve the recorded proposition through its index and read

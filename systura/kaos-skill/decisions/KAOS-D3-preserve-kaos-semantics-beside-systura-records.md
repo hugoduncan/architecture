@@ -16,7 +16,7 @@ Use only a standalone KAOS report; force all KAOS constructs into Systura relati
 
 ## Chosen alternative
 
-For this requested model, use Systura definitions and indexes under entity kaos-skill. Keep refinement groups, agents, operations, obstacles, and conflicts in supporting model documents. Use Related to only for discovery, not as refinement or obstruction semantics.
+For this requested model, use Systura definitions and indexes under model kaos-skill. Keep refinement groups, agents, operations, obstacles, and conflicts in supporting model documents. Use Related to only for discovery, not as refinement or obstruction semantics.
 
 ## Rationale
 

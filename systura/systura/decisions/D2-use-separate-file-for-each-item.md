@@ -14,7 +14,7 @@ The retrieval unit for Systura proposition definitions.
 ## Chosen alternative
 
 Use one Markdown definition per proposition at
-`systura/<entity>/<type>/<ID>-<title-slug>.md`, where type is `requirements`,
+`systura/<model>/<type>/<ID>-<title-slug>.md`, where type is `requirements`,
 `decisions`, or `qualities`. Retired definitions live in an `archived/` directory
 within that type directory. The slug is a readable label, not identity; no exact
 title-to-slug conversion is required. Paths contain no spaces, parentheses, query

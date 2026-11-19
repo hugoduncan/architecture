@@ -9,12 +9,12 @@ Finding and navigating propositions in a loaded model.
 ## Required outcome or constraint
 
 Provide a graph overview, a searchable list, and a proposition detail view.
-Search by ID and title; filter by entity, proposition type, and lifecycle.
+Search by ID and title; filter by model, proposition type, and lifecycle.
 Include isolated and retired propositions in the available model. Show active
 filters, visible and total counts, and a way to restore the full scope.
 
 Preserve selected logical identity across views and support return to the prior
-selection. Detail exposes ID, title, entity, type, revision, lifecycle, location,
+selection. Detail exposes ID, title, model, type, revision, lifecycle, location,
 and the selected definition content. Do not treat retired as deleted or approved.
 
 ## Rationale/source

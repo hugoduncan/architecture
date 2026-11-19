@@ -13,7 +13,8 @@ Preservation baselines and optional source-declaration validation are implemente
 The coordinated result-contract and viewer migration is implemented. Maintained
 documentation is partly updated: root protocol and standalone copy now use model
 scope and document legacy source labels. The independent development index, glossary, navigation, attachment, and relationship
-guidance now use model scope. Active definitions, the result reference, remaining
+guidance now use model scope. Grouping terminology in 19 active definitions is updated. VIEW-D7’s explicit
+result-version choice, the result reference, remaining
 usage documentation, preservation comparisons, and full integration verification remain.
 
 ## Current problem and evidence

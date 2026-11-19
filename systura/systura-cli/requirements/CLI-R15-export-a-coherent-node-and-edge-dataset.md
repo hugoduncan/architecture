@@ -10,7 +10,7 @@ The content and integrity of consumable proposition-graph data.
 
 Produce a documented machine-readable graph with one node per included proposition
 and directed typed edges for authored relationships, including Refines. Nodes expose
-ID, entity, type, title, material revision, lifecycle, and definition location. Edges
+ID, model, type, title, material revision, lifecycle, and definition location. Edges
 expose source/target IDs, kind, and optional target revision, distinguishing absent
 review basis from a relation that takes no pin.
 

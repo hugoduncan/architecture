@@ -117,3 +117,18 @@ relationship rules, and Subject meaning are unchanged. The dated task-012 alloca
 account retains “entity”; actual Systura Entities meanings remain unchanged.
 No numbered definition, title, revision, pin, index, archive, or retained source
 was edited. Active-definition review remains open.
+
+### 2026-11-19 — Active grouping definitions
+
+Reviewed D1, D2, D6, D14, D15, D23, D31, R0, R2, CLI-R7, CLI-R8,
+CLI-R15, R19, R26, R27, VIEW-D24, VIEW-D27, VIEW-R2, and KAOS-D3.
+Each edit is non-material: the same directory/index grouping, exported metadata,
+filter, or cross-group rule now uses model. D23 distinguishes grouping membership
+from Subject; it does not place the subject inside a model. R0 retains its title
+and first-class-entity meaning. KAOS-D3 changes only its storage grouping term.
+No title/index edits are needed. Revisions, paths, IDs, outgoing relationship
+sections, and pins remain unchanged. This wording review does not reconcile or
+approve those relationships. Existing dated implementation statements are retained.
+
+VIEW-D7 remains unchanged: its explicit `systura/1` choice needs separate treatment
+with the current result reference, rather than classification as a word-only edit.

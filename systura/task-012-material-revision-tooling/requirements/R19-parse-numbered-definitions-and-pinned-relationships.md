@@ -18,7 +18,7 @@ Keep the sorted three-column relationship TSV a logical-edge projection with no 
 Structural build/check must emit incomplete-link diagnostics and never author pins.
 Support unpinned Refines from child requirement to parent requirement. Reject non-
 requirement endpoints, pins, self-links, and cycles in the Refines subgraph, including
-archived/cross-entity records; allow justified multiple parents without inferring
+archived/cross-model records; allow justified multiple parents without inferring
 transitive edges, completeness, satisfaction, or freshness streams.
 
 ## Rationale/source
@@ -38,7 +38,7 @@ pending until committed; product traceability does not imply parent satisfaction
 - Reject zero, negative, leading-zero, nondecimal, duplicate markers and malformed pins;
   reject wrong endpoint kinds, duplicate triples, and fenced pseudo-assertions as live edges.
 - Accept requirement-to-requirement refinement and multiple parents. Reject pinned,
-  wrong-kind, self, and cyclic Refines links, including cross-entity/archive cycles;
+  wrong-kind, self, and cyclic Refines links, including cross-model/archive cycles;
   ordinary dependency cycles must not be mistaken for refinement cycles.
 - Preserve prior index bytes on failed build; check is non-writing and detects drift.
 - Read the adopted repository without changing its 90 existing pins or 22 outstanding bases;

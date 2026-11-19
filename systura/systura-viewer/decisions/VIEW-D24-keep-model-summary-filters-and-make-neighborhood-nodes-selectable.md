@@ -14,7 +14,7 @@ that opens the endpoint, with the lists kept as the non-spatial route.
 ## Chosen alternative
 
 Selectable, keyboard-focusable nodes with accessible names. The links pane stays a
-complete non-spatial route. Keep the model summary of entity, type, and lifecycle counts
+complete non-spatial route. Keep the model summary of model, type, and lifecycle counts
 as filter controls. Replace the non-interactive SVG and list-only navigation choice in
 VIEW-D18. Nodes are native links; complete relationship lists remain a non-spatial
 route. VIEW-D27 separately selects the whole-model layout. The old fixed three-column

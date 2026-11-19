@@ -9,9 +9,9 @@ Read-only, consumable graph output for viewers and other independent tooling.
 ## Required outcome or constraint
 
 Export a coherent complete graph from a validated selected catalog, with every
-proposition as a node, including isolated, retired and cross-entity records, and every
+proposition as a node, including isolated, retired and cross-model records, and every
 authored relationship as a directed typed edge including Refines. Nodes expose ID,
-entity, type, title, material revision, lifecycle, and root-relative definition location.
+model, type, title, material revision, lifecycle, and root-relative definition location.
 Edges expose source/target IDs, relation kind, and target pin or explicit absence;
 identify which kinds are reviewable so missing basis is not conflated with an unpinned
 relation. Keep multiple relation kinds between the same endpoints distinct.

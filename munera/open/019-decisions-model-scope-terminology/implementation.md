@@ -187,3 +187,19 @@ pin, or viewer behavior was changed. D35 adds no relationship assertions.
 - Next: active-definition materiality review and the maintained result reference
   remain in slice 4. No new tests are needed for this terminology-only slice;
   cases A–C and full integration remain open.
+
+## 2026-11-19 — Slice 4c: active grouping definitions
+
+- Updated 19 active definitions; the manifest records non-materiality and preserved
+  meaning. No title, index, revision, relationship, pin, component, or dependency
+  changed. No new tests are needed for these wording-only changes.
+- Verification: catalog suite ran 32 tests (one skipped); relationship check passed
+  with 158 nodes, 394 edges, matching index, and 121 existing incomplete links.
+  No relationship approval is claimed. `git diff --check` passed. No mocks or
+  Clojure changes. An initial replacement also touched the substring in identity;
+  the failed catalog check exposed it, and diff review corrected all such edits
+  before the successful check.
+- Next: VIEW-D7 explicitly selects the old version, unlike the grouping-only
+  definitions. Reconcile that choice under revision/replacement rules while writing
+  the maintained result reference. Remaining usage edits and preservation cases
+  A–C are still open. No full-regression or browser claim for this slice.

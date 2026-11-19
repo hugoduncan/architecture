@@ -19,7 +19,7 @@ goals but does not establish optimal token usage or search precision.
 
 ## Satisfaction criterion
 
-- Given an indexed decision or requirement, the reader can obtain its ID, entity,
+- Given an indexed decision or requirement, the reader can obtain its ID, model,
   title, and path from the index without loading its definition.
 - Given a selected entry, reading its path retrieves that proposition's definition
   without loading another proposition's definition.

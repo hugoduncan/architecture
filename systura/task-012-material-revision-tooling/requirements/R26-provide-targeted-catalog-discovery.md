@@ -9,7 +9,7 @@ Read-only selection of propositions, definitions, and explicit incoming/outgoing
 ## Required outcome or constraint
 
 Provide exact-ID lookup and case-insensitive literal title-substring search over the
-validated selected catalog. Return ID, entity, type, title, revision, lifecycle, and
+validated selected catalog. Return ID, model, type, title, revision, lifecycle, and
 root-relative definition location. Retrieve selected content and declared incoming/
 outgoing edges with relation kind and target pin when applicable. Include isolated
 and retired records; preserve edge direction and distinct kinds. No semantic search,

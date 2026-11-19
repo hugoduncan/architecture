@@ -15,10 +15,10 @@ The minimum content and identity convention of proposition definitions.
 
 ## Chosen alternative
 
-Require known identity fields: ID, entity of interest, and informative searchable
+Require known identity fields: ID, grouping model, and informative searchable
 title. The first line is exactly `# <ID> <Title>`, matching the index. IDs contain
-no whitespace or square brackets. Derive entity from the directory; any entity
-stated in the content must agree.
+no whitespace or square brackets. Derive model membership from the directory;
+any explicit grouping declaration stated in the content must agree. Model membership is distinct from Subject.
 
 Add a tool-managed `Revision: N` line immediately below the heading, separated by
 blank lines. N is the positive decimal per-proposition revision number selected by
@@ -30,7 +30,7 @@ allocate revisions. The exact record-revision operation remains open under D21.
 
 Use identifiable Markdown headings or labelled fields for these required values:
 
-- **Requirement:** subject (what must satisfy it within the entity), required
+- **Requirement:** subject (what must satisfy the requirement), required
   outcome or constraint (the obligation), rationale/source (why and, when known,
   where it comes from), and satisfaction criterion (an observable condition or
   check). Assumptions and related propositions are optional.
