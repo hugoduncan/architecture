@@ -441,3 +441,9 @@ pin, or viewer behavior was changed. D35 adds no relationship assertions.
   task-015 evidence separate and review judgments and writes deferred. All 8
   model-map tests pass; link target exists and `git diff --check` passes.
   Browser and full regression tests were not rerun. No blockers.
+
+## 2026-11-19 — Documentation-review final recheck
+
+- No new findings. Passed 5 source-declaration checks and 8 Model map checks;
+  maintained result-reference links resolve. Full regression and browser checks
+  were not rerun.
