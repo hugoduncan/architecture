@@ -7,6 +7,17 @@ const facetNames = ['entity', 'type', 'lifecycle'];
 const selectFacets = ['entity', 'lifecycle'];
 const nodeTypes = ['requirements', 'decisions', 'qualities'];
 
+// Group items into a Map by key(item). Groups and members keep first-seen order.
+function groupBy(items, key) {
+  const groups = new Map();
+  for (const item of items) {
+    const k = key(item);
+    if (groups.has(k)) groups.get(k).push(item);
+    else groups.set(k, [item]);
+  }
+  return groups;
+}
+
 // The cleared list filters: every type selected, no facet value, no attention filter.
 export function initialFilters() {
   return {entity: '', type: [...nodeTypes], lifecycle: '', attention: false};
@@ -519,11 +530,8 @@ export function orderByAttention(items, links) {
 // Replace each unexpanded large group of bundle-eligible rows of one kind with a
 // bundle at the position of its first row. Other rows stay endpoints, in order.
 function bundleRows(rows, direction, view) {
-  const eligible = new Map();
-  for (const row of rows) {
-    if (!row.attention.bundleEligible) continue;
-    eligible.set(row.edge.kind, [...eligible.get(row.edge.kind) ?? [], row]);
-  }
+  const eligible = groupBy(rows.filter(row => row.attention.bundleEligible),
+    row => row.edge.kind);
   const bundled = kind => eligible.get(kind)?.length > bundleThreshold
     && !graphBundleExpanded(view, direction, kind);
   const emitted = new Set();
@@ -607,15 +615,9 @@ export function topLevelCards(scoped, listed) {
   const {graph} = scoped.outgoing;
   const scopes = scoped.items;
   const visibleIds = new Set(listed.items.map(item => item.id));
-  const groups = new Map();
-  let visible = 0;
-  for (const card of scopes) {
-    if (!visibleIds.has(card.node.id)) continue;
-    const cards = groups.get(card.node.entity) ?? [];
-    cards.push(card);
-    groups.set(card.node.entity, cards);
-    visible += 1;
-  }
+  const shown = scopes.filter(card => visibleIds.has(card.node.id));
+  const groups = groupBy(shown, card => card.node.entity);
+  const visible = shown.length;
   return {groups: [...groups].map(([entity, cards]) => ({entity, cards})),
     total: scopes.length, visible, hidden: scopes.length - visible,
     status: graph.nodes.length === 0 ? 'empty-model'
@@ -710,24 +712,13 @@ function mapLinkPath(start, end, parallelIndex, selfLoop) {
 // the returned nodes without packing gaps.
 export function modelMapLayout(graph) {
   const levels = refinementLevels(graph);
-  const entities = new Map();
-  for (const node of graph.nodes) {
-    const nodes = entities.get(node.entity) ?? [];
-    nodes.push(node);
-    entities.set(node.entity, nodes);
-  }
+  const entities = groupBy(graph.nodes, node => node.entity);
   let height = 0;
   const clusters = [...entities].sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]))
     .map(([entity, nodes], index) => {
       const lastLevel = Math.max(-1, ...nodes.filter(node => levels.has(node.id)).map(node => levels.get(node.id)));
       const rowOf = node => levels.get(node.id) ?? (lastLevel + (node.type === 'decisions' ? 1 : 2));
-      const rows = new Map();
-      for (const node of nodes) {
-        const row = rowOf(node);
-        const items = rows.get(row) ?? [];
-        items.push(node);
-        rows.set(row, items);
-      }
+      const rows = groupBy(nodes, rowOf);
       let y = mapTop;
       const positioned = [];
       for (const [, items] of [...rows].sort((a, b) => a[0] - b[0])) {
