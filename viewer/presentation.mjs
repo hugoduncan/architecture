@@ -299,9 +299,11 @@ export function regionAvailability(region, name) {
 // group and a rank inside that group (0 first).
 export const attentionGroupOrder = ['attention', 'unknown', 'other'];
 
-// The flagged groups: the drawer shows them, summaries count them, and their
-// links never bundle. Every other group is unflagged.
-export const flaggedGroups = ['attention', 'unknown'];
+// The flagged groups and the count noun of each, in display order: the drawer
+// shows them, summaries count them, and their links never bundle. Every other
+// group is unflagged.
+const flaggedNouns = {attention: 'need attention', unknown: 'unknown'};
+const flaggedGroups = Object.keys(flaggedNouns);
 
 // One rule: flagged links stay individual; only unflagged links bundle.
 function bundleEligible(attention) {
@@ -400,11 +402,13 @@ export function findingsAttention(region) {
       ? ` Retained stale counts: ${attentionCounts(retained)}.` : '')};
 }
 
-// One count text for every attention summary. The subject names the counted
-// links (for example "outgoing links"); callers add their own prefix.
+// One count text for every attention summary: one part for each flagged group.
+// The subject names the counted links (for example "outgoing links") in the
+// first part; callers add their own prefix.
 export function attentionCounts(summary, subject = '') {
   const noun = subject ? `${subject} ` : '';
-  return `${summary.attention} ${noun}need attention; ${summary.unknown} unknown`;
+  return flaggedGroups.map((group, index) =>
+    `${summary[group]} ${index === 0 ? noun : ''}${flaggedNouns[group]}`).join('; ');
 }
 
 // Per-source attention for one graph and freshness read. It does not depend on

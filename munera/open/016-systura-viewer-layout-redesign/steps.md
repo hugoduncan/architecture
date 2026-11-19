@@ -1794,7 +1794,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
 
 ## Code-shaper review 30 follow-up — 2026-11-18
 
-- [ ] Derive the attention count text from `flaggedGroups`
+- [x] Derive the attention count text from `flaggedGroups`
   (`viewer/presentation.mjs`). Follow-up 64 made `tally`, `needsAttention`,
   `bundleEligible`, and the drawer groups use `flaggedGroups`, but
   `attentionCounts` still reads `summary.attention` and `summary.unknown` by

@@ -2369,3 +2369,14 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
 ## 2026-11-18 — code-shaper review 30
 
 - Added 1 step to be addressed. The design-status step is still open.
+
+## 2026-11-18 — review follow-up 65: code-shaper review 30
+
+- Addressed 1 review step. `flaggedNouns` (`presentation.mjs`) maps each
+  flagged group to its count noun; `flaggedGroups` derives from its keys and
+  is no longer exported. `attentionCounts` joins one part for each flagged
+  group; the subject goes in the first part. Texts unchanged.
+- Node tests (123), the renderer check, and the findings-freshness check
+  pass. Doc counts unchanged.
+- Design-status step still blocked: it requires a `design.md` edit; this pass
+  has `design.md` as read-only context.
