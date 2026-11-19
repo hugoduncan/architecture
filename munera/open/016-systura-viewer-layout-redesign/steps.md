@@ -1775,3 +1775,19 @@ Record results and limits in `implementation.md`, with evidence or commit refere
   removed `annotation.message` (`''` with no cause). Append the paragraph only
   when `annotation.cause` is set. Keep the text. Run the renderer check and the
   neighborhood check.
+
+## Code-shaper review 29 follow-up — 2026-11-18
+
+- [ ] State the flagged attention groups once (`viewer/presentation.mjs`).
+  The split between flagged groups (attention, unknown) and `other` is still
+  written three times: `bundleEligible` (`group === 'other'`),
+  `findingsAttention` (`attentionGroupOrder.filter(group => group !== 'other')`),
+  and `tally` (counts `'attention'` and `'unknown'` by name, which
+  `needsAttention` and `attentionCounts` read). Review 28 named the last two;
+  follow-up 63 changed only `bundleRows`. A new group in
+  `attentionGroupOrder` changes one expression and not the others. Export one
+  list beside `attentionGroupOrder` (for example, `flaggedGroups`), derive
+  `bundleEligible` from it, use it for the drawer groups, and make `tally`
+  count each group of the list. Keep the summary fields, the counts, the
+  drawer groups, and which rows bundle. Run the Node tests, the renderer
+  check, and the findings-freshness check.
