@@ -59,3 +59,10 @@ pin, or viewer behavior was changed. D35 adds no relationship assertions.
   truth: `plan/snapshots.md` says previews create no lock, but CLI-D1 and the current
   shared entry boundary lock reads and previews. Do not copy that old assertion
   into the maintained result reference.
+
+## 2026-11-19 — Architecture review after design follow-ups
+
+- No new architectural review feedback on the completed interface, document,
+  retained-read, and preservation sections. The versioned result change preserves
+  storage authority and the public CLI/viewer boundary. No new design steps;
+  frozen scope unchanged. Task plan and steps not reviewed.
