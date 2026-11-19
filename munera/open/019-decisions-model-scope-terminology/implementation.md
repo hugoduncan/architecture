@@ -85,3 +85,9 @@ pin, or viewer behavior was changed. D35 adds no relationship assertions.
 - No new actionable ambiguity review feedback on `plan.md` and `steps.md`, checked
   against the design sections, decisions, and referenced code/tests/docs. No new
   design steps; `steps.md` unchanged. Plan inconsistency review remains separate.
+
+## 2026-11-19 — Plan inconsistency review
+
+- No new actionable inconsistency review feedback across the plan, steps, design
+  sections, and decisions. The current plan resolves the earlier plan-reconciliation
+  note. No new design steps; `steps.md` unchanged.
