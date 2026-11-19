@@ -9,8 +9,8 @@ with an entity defined in a Systura Entities model.
 
 This task is separate from [task 018](../018-independent-entity-model-protocol/design.md).
 It does not implement Systura Entities. Design choices and inventories are complete.
-Implementation has started with preservation baselines; runtime migration is not
-yet implemented.
+Preservation baselines and optional source-declaration validation are implemented.
+The result-contract and viewer migration is not yet implemented.
 
 ## Current problem and evidence
 

@@ -49,7 +49,7 @@ source bytes, and file inventory for the later manifest comparison.
 
 Exit: repeatable case-A/C baselines and an explicit allowed-edit boundary.
 Captured in [baseline](baseline/README.md) and the
-[documentation edit manifest](documentation-edit-manifest.md). Next: slice 2.
+[documentation edit manifest](documentation-edit-manifest.md). Slice 2 is now complete; next: slice 3.
 
 ### 2. Enforce optional source declarations
 
@@ -60,7 +60,8 @@ retain existing history/adoption/capture failure behavior. This slice need not
 rename result fields or change the envelope.
 
 Exit: valid legacy and preferred source forms work; invalid declarations fail
-without rewriting source or adding a required field.
+without rewriting source or adding a required field. Completed in slice 2;
+see implementation notes for verification.
 
 ### 3. Migrate the complete result and viewer boundary
 

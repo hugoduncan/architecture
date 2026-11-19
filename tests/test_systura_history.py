@@ -45,6 +45,31 @@ class NumberedResolutionTests(Fixture):
         self.assertEqual([[second]], [o["commits"] for o in exact])
         self.assertIn("Addresses: [R1@1", exact[0]["content"])
 
+    def test_grouping_declarations_retain_bytes_and_attribute_failures(self):
+        old = self.repo.commit("legacy", {"R1": {"body": "Entity: ex"}})
+        new = self.repo.commit("preferred", {"R1": {"body": "Model: ex"}})
+        occurrences = self.repo.cli("resolve", "R1@1", "--content")["occurrences"]
+        self.assertEqual({old, new}, {o["commits"][0] for o in occurrences})
+        for occurrence in occurrences:
+            commit = occurrence["commits"][0]
+            path = occurrence["metadata"]["location"]
+            self.assertEqual(self.repo.git("show", f"{commit}:{path}"),
+                             occurrence["content"].strip())
+        self.repo.write({"R1": {"body": "Model: wrong"}})
+        error = self.error("history", "R1")
+        self.assertEqual(("invalid-catalog", "working"),
+                         (error["code"], error["detail"]["input_state"]))
+        self.repo.git("add", "--all")
+        error = self.error("history", "R1")
+        self.assertEqual("index", error["detail"]["input_state"])
+        self.repo.commit("invalid", {"R1": {"body": "Model: wrong"}})
+        invalid = self.repo.git("rev-parse", "HEAD")
+        self.repo.commit("valid again", {"R1": {"body": "Model: ex"}})
+        error = self.error("history", "R1")
+        self.assertEqual(("invalid-catalog", "retained", invalid),
+                         (error["code"], error["detail"]["input_state"],
+                          error["detail"]["commit"]))
+
     def test_error_codes_remain_distinct(self):
         first = self.repo.commit("one", self.pinned("R1"))
         self.repo.commit("revise", {**self.pinned("R1"), "R1": {"title": "Target", "revision": 2}})

@@ -17,6 +17,88 @@ from tests.systura_fixtures import REVIEW, Model, base, git_in, link, snapshot, 
 SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "systura_relationships.py"
 
 
+class GroupingDeclarationTests(unittest.TestCase):
+    def model(self, declaration, archived=False):
+        model = Model()
+        path = model.add("R1", "requirements", "Find", archived=archived,
+                         body="# R1 Find\n\nRevision: 1\n\n" + declaration)
+        return model, path
+
+    def test_supported_forms_preserve_source(self):
+        forms = ["{label}: {value}", "**{label}:** {value}",
+                 "**{label}**: {value}"]
+        forms += ["- " + form for form in forms]
+        forms += ["#" * level + " {label}  \n\n{value}\n\n# Next\nText."
+                  for level in range(2, 7)]
+        declarations = ["", "Entity: example\nModel: example\nEntity: example"]
+        declarations += [form.format(label=label, value=value)
+                         for label in ("Entity", "Model") for form in forms
+                         for value in ("example", "  `example`\t")]
+        for declaration in declarations:
+            for archived in (False, True):
+                with self.subTest(declaration=declaration, archived=archived):
+                    model, path = self.model(declaration, archived)
+                    self.assertEqual(model.files[path].encode(), model.parse().records["R1"].body)
+
+    def test_invalid_declarations_have_source_context(self):
+        for label in ("Entity", "Model"):
+            for value in ("", "Unknown", "Example", "other", "example other",
+                          "[example](example)", "``example``", "example # comment"):
+                for declaration in (f"{label}: {value}", f"## {label}\n{value}"):
+                    with self.subTest(declaration=declaration):
+                        model, path = self.model(declaration)
+                        with self.assertRaises(catalog.CatalogError) as caught:
+                            model.parse()
+                        error = caught.exception
+                        self.assertEqual("invalid-catalog", error.code)
+                        self.assertEqual((path, 5, "working"),
+                                         (error.detail["location"], error.detail["line"],
+                                          error.detail["input_state"]))
+        for declaration in ("## Model\nexample\nextra", "Entity: example\nModel: other",
+                            "Entity: other\nModel: other"):
+            with self.subTest(declaration=declaration):
+                with self.assertRaises(catalog.CatalogError):
+                    self.model(declaration)[0].parse()
+
+    def test_prose_and_code_are_not_declarations(self):
+        for declaration in ("## Subject\nAn Entity: other is discussed.",
+                            "## Entity behavior\nother", "Inline Model: other",
+                            "```markdown\nModel: other\n## Entity\nother\n```",
+                            "~~~\nEntity: other\n~~~", "    Model: other",
+                            "\tEntity: other", "> Model: other\n> ## Entity\n> other"):
+            with self.subTest(declaration=declaration):
+                self.model(declaration)[0].parse()
+
+    def test_index_path_agreement_is_independent(self):
+        model, _ = self.model("Model: example")
+        index = "systura/requirements-index.tsv"
+        model.files[index] = model.files[index].replace("\texample\t", "\tother\t")
+        with self.assertRaises(catalog.CatalogError) as caught:
+            model.parse()
+        self.assertEqual(index, caught.exception.detail["location"])
+
+    def test_preparation_and_retained_loaders_enforce_declarations(self):
+        from scripts.systura_history import classify
+
+        for value in ("example", "other"):
+            for archived in (False, True):
+                model, path = self.model(f"Model: {value}", archived)
+                source = snapshot(model.files)
+                operations = [lambda: catalog.prepare_reindex(source), lambda: classify(source)]
+                if not archived:
+                    draft = snapshot({path: model.files[path].replace("Revision: 1\n", "")})
+                    operations.append(lambda: catalog.prepare_init(draft, "R1", path))
+                for operation in operations:
+                    with self.subTest(value=value, archived=archived, operation=operation):
+                        if value == "example":
+                            operation()
+                        else:
+                            with self.assertRaises(catalog.CatalogError) as caught:
+                                operation()
+                            self.assertEqual(path, caught.exception.detail["location"])
+                self.assertEqual(model.files[path].encode(), source.files[path])
+
+
 class GrammarTests(unittest.TestCase):
     def assertInvalid(self, model, fragment, **kw):
         with self.assertRaises(catalog.CatalogError) as caught:

@@ -113,3 +113,26 @@ pin, or viewer behavior was changed. D35 adds no relationship assertions.
   relationship index; establish coherent derived relationships before slice-5
   maintenance checks. Baseline reads cover working selection plus retained/exact
   resolution; broader migration contract and pending-state cases remain unchecked.
+
+## 2026-11-19 — Slice 2: optional source declarations
+
+- Added bounded Entity/Model validation to the existing catalog parser and
+  reindex definition preparation. Init and retained classification use the same
+  check. No new component, dependency, required field, or result-schema change.
+  Existing task decision 4 governs this implementation.
+- Heading values end at the next ATX heading of any level. All nonblank source
+  lines in that section count toward its single-line limit; fenced examples do
+  not become separate declarations. Errors identify the declaration line/path.
+- Pure table-driven tests cover syntax, exclusions, index/path independence,
+  archived records, and preparation. Real Git tests retain both label forms at
+  one revision and check original content plus retained/current error attribution.
+  Source snapshots remain unchanged. No mocks or Clojure changes were needed.
+- Verification: `python3 -m unittest discover -s tests -p '<file>'` passed for
+  `test_systura_catalog.py` (32), `test_systura_history.py` (25),
+  `test_systura_author*.py` (21), `test_systura_maintain.py` (51),
+  `test_systura_init.py` (11), and `test_systura_capture.py` (4).
+  Existing adoption/history/capture regressions pass; their support limits are
+  unchanged. `git diff --check` passed. Full regression and browser checks remain
+  in slice 5; this slice changes no viewer behavior.
+- Next: slice 3 must migrate all result producers and bundled consumers together.
+  Internal `entity` attributes and `systura/1` remain intentionally unchanged here.

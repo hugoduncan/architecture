@@ -211,6 +211,47 @@ def fence_state(fence, line):
     return (match[1], True) if match else (None, False)
 
 
+def validate_grouping_declarations(lines, path, ident, model):
+    """Check optional legacy/preferred fields without changing source bytes."""
+    heading = re.compile(r"#{2,6} (Entity|Model)[ \t]*")
+    boundary = re.compile(r" {0,3}#{1,6}(?:[ \t]|$)")
+    labelled = re.compile(
+        r"(?:- )?(?:Entity:|Model:|\*\*(?:Entity|Model):\*\*|"
+        r"\*\*(?:Entity|Model)\*\*:)[ \t]*(.*)")
+
+    def check(values, number):
+        value = values[0].strip(" \t") if len(values) == 1 else ""
+        if value.startswith("`") and value.endswith("`"):
+            value = value[1:-1]
+        if not value or value == "Unknown" or value != model:
+            raise CatalogError(
+                "invalid-catalog", f"{path}:{number}: grouping declaration must match {model!r}",
+                id=ident, location=path, line=number)
+
+    fence = None
+    section = None
+    values = []
+    for number, line in enumerate(lines, 1):
+        fence, inert = fence_state(fence, line)
+        is_heading = not inert and boundary.match(line)
+        if section is not None:
+            if is_heading:
+                check(values, section)
+                section, values = None, []
+            elif line.strip():
+                values.append(line)
+        if inert or line.startswith((" ", "\t", ">")):
+            continue
+        if heading.fullmatch(line):
+            section, values = number, []
+        else:
+            match = labelled.fullmatch(line)
+            if match:
+                check([match[1]], number)
+    if section is not None:
+        check(values, section)
+
+
 def section_assertions(lines, path):
     """Yield (line, label, token, title, link) from the single Relationships section."""
     active = seen = False
@@ -297,6 +338,7 @@ def load_records(snapshot, draft=None, require_markers=True):
                 raise CatalogError("invalid-catalog", f"{path}:1: heading does not match ID/title",
                                    id=ident, location=path, line=1)
             numbered = require_markers and not (draft and draft == (ident, path))
+            validate_grouping_declarations(body, path, ident, entity)
             revision = revision_marker(body, path, ident, required=numbered)
             records[ident] = Record(ident, entity, kind, title, revision,
                                     "retired" if archived else "active", path, snapshot.files[path])
@@ -495,6 +537,7 @@ def reindex_definitions(snapshot):
         ident, title = match.groups()
         if ident in records:
             raise CatalogError("invalid-catalog", f"duplicate definition ID {ident}", id=ident, location=path)
+        validate_grouping_declarations(lines, path, ident, entity)
         revision = revision_marker(lines, path, ident)
         records[ident] = Record(ident, entity, kind, title, revision,
                                 "retired" if archived else "active", path, snapshot.files[path])

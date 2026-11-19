@@ -15,11 +15,11 @@ completes. Do not treat unchecked items as unresolved design choices.
 
 ## 2. Optional source declarations
 
-- [ ] Implement the exact Entity/Model field recognition in `design/retained-reads.md` within the existing catalog parser, with path matching and `invalid-catalog` line/location diagnostics.
-- [ ] Add table-driven checks for every accepted heading/labelled form, backticks, absent/repeated/dual declarations, mismatches, empty/multiline values, and independent index/path mismatch.
-- [ ] Add exclusion checks for Subject prose, longer headings, inline mentions, fenced/indented code, and block quotations.
-- [ ] Verify declaration enforcement in current, archived, retained, reindex, and init preparation paths without adding mandatory fields or changing source bytes.
-- [ ] Run focused catalog/init/history tests; record retained-commit versus current-state failure attribution and unchanged adoption/capture support limits.
+- [x] Implement the exact Entity/Model field recognition in `design/retained-reads.md` within the existing catalog parser, with path matching and `invalid-catalog` line/location diagnostics.
+- [x] Add table-driven checks for every accepted heading/labelled form, backticks, absent/repeated/dual declarations, mismatches, empty/multiline values, and independent index/path mismatch.
+- [x] Add exclusion checks for Subject prose, longer headings, inline mentions, fenced/indented code, and block quotations.
+- [x] Verify declaration enforcement in current, archived, retained, reindex, and init preparation paths without adding mandatory fields or changing source bytes.
+- [x] Run focused catalog/init/history tests; record retained-commit versus current-state failure attribution and unchanged adoption/capture support limits.
 
 ## 3. Coordinated CLI and viewer migration
 
