@@ -114,7 +114,8 @@ function graphLink(document, text, identity, id, label, select) {
   return control;
 }
 
-// Store only identity and location so Close can find a replacement control.
+// Store only identity and location so Close can find a replacement control. The
+// location is the ID of the container that holds the control.
 function inspectControl(row, edge, location, inspect) {
   if (!inspect || !['depends-on', 'addresses'].includes(edge.kind)) return;
   const value = {source: edge.source, kind: edge.kind, target: edge.target};
@@ -267,7 +268,7 @@ function renderRelationships(container, input, select, inspect) {
       const attention = element(document, 'span');
       attention.dataset.linkAttention = '';
       line.append(title, attention);
-      inspectControl(line, edge, 'detail', inspect);
+      inspectControl(line, edge, 'relationships', inspect);
       const disclosure = element(document, 'details');
       disclosure.append(element(document, 'summary', `Link facts: ${edge.endpoint}`),
         fields(document, {source: edge.source, target: edge.target,
@@ -585,7 +586,7 @@ export function renderFreshnessFindings(container, input, select, {failed = fals
     for (const endpoint of ['source', 'target']) {
       row.append(button(document, `Open ${endpoint} ${item[endpoint]}`, item[endpoint], select));
     }
-    inspectControl(row, item, 'freshness', inspect);
+    inspectControl(row, item, 'freshness-content', inspect);
     container.append(row);
   }
   const diagnostics = element(document, 'section');

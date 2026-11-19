@@ -1593,7 +1593,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
 
 ## Code-shaper review 23 follow-up — 2026-11-18
 
-- [ ] Move the opt-in offline acceptance flow
+- [x] Move the opt-in offline acceptance flow
   (`viewer/tests/repository-offline.mjs`, run by
   `viewer/tests/repository_offline.py`) to the B2 regions. Slice 2e moved the
   relationship and Inspect controls from `#detail` to `#relationships`, and
@@ -1608,7 +1608,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
   `PYTHONPATH=. python3 -B viewer/tests/repository_offline.py`, or record
   in implementation.md that it was not run.
 
-- [ ] Use one lookup for the classified item of a graph edge in the outgoing
+- [x] Use one lookup for the classified item of a graph edge in the outgoing
   value (`viewer/presentation.mjs`). `scopeAttention` in `topLevelScopes` and
   `classifiedLink` in `modelMap` both write
   `attention[edge.source].items.find(item => sameEdge(item.edge, edge))`,
@@ -1619,7 +1619,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
   `Set` in `scopeAttention` and the `edge` removal in `classifiedLink`. Run
   the Node tests.
 
-- [ ] Use one name for each Inspect location. `inspectControl` callers in
+- [x] Use one name for each Inspect location. `inspectControl` callers in
   `viewer/render.mjs` pass `'detail'` and `'freshness'`. Since slice 2e the
   `'detail'` controls are in `#relationships`, not `#detail`. The Close
   handler in `viewer/app.mjs` translates the names again

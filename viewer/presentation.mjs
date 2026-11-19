@@ -384,6 +384,12 @@ export function outgoingAttention(graph, region) {
     [node.id, attentionSummary(bySource.get(node.id), region)]))};
 }
 
+// The classified item of one graph edge in the outgoing value. attentionSummary
+// removes duplicate links from each source, so the item is matched by sameEdge.
+function classifiedItem(outgoing, edge) {
+  return outgoing.attention[edge.source].items.find(item => sameEdge(item.edge, edge));
+}
+
 // A short reference to the read; the region observation block shows the full
 // provenance and diagnostics once.
 function observationReference(value) {
@@ -566,12 +572,11 @@ export function neighborhoodLayout(links, graphRegion, types, view) {
 // list, the map, and the cards share one classification. Freshness remains a
 // separate annotation; a partial known attention count must retain its unknown count.
 export function topLevelScopes(outgoing) {
-  const {graph, attention} = outgoing;
+  const {graph} = outgoing;
   // Per-source items are already deduplicated; a Set keeps each item once when the
   // graph repeats a link.
   const scopeAttention = links => {
-    const items = new Set(links.map(edge =>
-      attention[edge.source].items.find(item => sameEdge(item.edge, edge))));
+    const items = new Set(links.map(edge => classifiedItem(outgoing, edge)));
     return tally([...items]);
   };
   const requirements = new Map(graph.nodes.filter(node => node.type === 'requirements')
@@ -753,9 +758,8 @@ export function modelMap(layout, listed, selectedId) {
   const {graph, ...geometry} = layout;
   if (graph !== listed.outgoing.graph) throw new Error('Map layout and list use different graphs.');
   const {attention} = listed.outgoing;
-  // attentionSummary removes duplicate links, so match the classified item by sameEdge.
   const classifiedLink = edge => {
-    const {edge: _, ...value} = attention[edge.source].items.find(item => sameEdge(item.edge, edge));
+    const {edge: _, ...value} = classifiedItem(listed.outgoing, edge);
     return value;
   };
   const visibleIds = new Set(listed.items.map(item => item.id));

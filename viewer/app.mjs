@@ -394,7 +394,7 @@ byId('close-evidence').addEventListener('click', () => {
   driver.change('close');
   const control = [...document.querySelectorAll('[data-inspect-location]')].find(item =>
     item.dataset.inspectLocation === location && item.dataset.edgeKey === key);
-  const destination = control || byId(location === 'detail' ? 'relationships' : 'freshness-content');
+  const destination = control || byId(location);
   if (destination.closest('.links-pane')) setGraphWidth(false);
   const panel = destination.closest('[role="tabpanel"]');
   if (panel) selectFindingTab(panel.id.replace('-panel', ''));

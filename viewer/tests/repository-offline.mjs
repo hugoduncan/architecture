@@ -64,15 +64,15 @@ try {
   markStage('select VIEW-R1');
   await evaluate(`document.querySelector('#list button').click()`);
   await until(`document.querySelector('#detail h2')?.textContent === 'VIEW-R1'`);
-  await until(`document.querySelector('#detail button')`);
+  await until(`document.querySelector('#relationships button')`);
   const definition = await evaluate(`document.querySelector('#detail pre')?.textContent`);
   assert(definition?.startsWith('# VIEW-R1 Explore and Review Systura Models'),
     'Selected definition heading must be visible as literal text');
   assert(definition.includes('Keep exploration read-only until the developer explicitly confirms'),
     'Selected definition body must be visible');
-  const endpoint = await evaluate(`document.querySelector('#detail button').textContent.slice(5)`);
+  const endpoint = await evaluate(`document.querySelector('#relationships button').textContent.slice(5)`);
   markStage('traverse endpoint');
-  await evaluate(`document.querySelector('#detail button').click()`);
+  await evaluate(`document.querySelector('#relationships button').click()`);
   await until(`document.querySelector('#detail h2')?.textContent === ${JSON.stringify(endpoint)}`);
   markStage('Back');
   await evaluate(`document.querySelector('#back').click()`);
@@ -90,7 +90,7 @@ try {
   await evaluate(`[...document.querySelectorAll('#list button')].find(b => b.textContent.startsWith('KAOS-D2:')).click()`);
   await until(`${ready('detail-status')} && document.querySelector('#detail h2')?.textContent === 'KAOS-D2'`);
   markStage('Inspect KAOS-D2');
-  await evaluate(`document.querySelector('#detail [data-inspect-location]').click()`);
+  await evaluate(`document.querySelector('#relationships [data-inspect-location]').click()`);
   await until(`document.querySelector('[data-role="retained-basis"] pre')`);
   assert(await evaluate(`Boolean(document.querySelector('#evidence-source-content pre')?.textContent)`));
   const previous = await evaluate(`document.querySelector('#graph-observation').textContent`);

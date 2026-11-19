@@ -2248,3 +2248,19 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
 ## 2026-11-18 — code-shaper review 23
 
 - Added 3 steps to be addressed. The design-status step is still open.
+
+## 2026-11-18 — review follow-up 58: code-shaper review 23
+
+- Addressed 3 review steps. `repository-offline.mjs` uses `#relationships` for
+  the endpoint and Inspect selectors. `classifiedItem(outgoing, edge)` (module
+  local, beside `outgoingAttention`) is the one lookup; `topLevelScopes` and
+  `modelMap` use it. Inspect locations are now the container IDs
+  (`relationships`, `freshness-content`); Close uses `byId(location)`.
+- Node tests (123), the four keyboard flows, and the evidence app and
+  evidence-findings app checks pass. Doc counts unchanged.
+- Offline flow: the browser script exited 0 (all stages through committed
+  state). The final working-tree check failed because a concurrent session
+  wrote untracked files under `munera/open/017-…` and `.psi/metrics.edn`
+  during the run; it does not show a viewer write.
+- Design-status step still blocked: it requires a `design.md` edit; this pass
+  has `design.md` as read-only context.
