@@ -1416,7 +1416,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
 
 ## Test review 23 follow-up — 2026-11-18
 
-- [ ] Replace the reference-identity checks on edges, CLI entries, and the
+- [x] Replace the reference-identity checks on edges, CLI entries, and the
   center node in the task's Node tests with value checks. `assert.equal`
   (`Object.is`) in `classify` of `viewer/tests/attention.test.mjs`
   (`item.edge` vs. the displayed edge), the "pending attention preserves CLI

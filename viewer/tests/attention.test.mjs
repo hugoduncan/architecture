@@ -16,7 +16,7 @@ const listed = (edges, region, attention = false) => {
 const classify = (value, region) => {
   const graph = {nodes: [{id: value.source}], edges: [value]};
   const [item] = outgoingAttention(graph, region).attention[value.source].items;
-  assert.equal(item.edge, value);
+  assert.deepEqual(item.edge, value);
   return item;
 };
 const regionFor = entries => ({phase: 'idle', stale: false, failure: null,
@@ -35,7 +35,7 @@ test('pending attention preserves CLI categories', () => {
     const region = regionFor([entry]);
     const annotation = classify(displayed, region);
     assert.equal(annotation.group, group);
-    assert.equal(annotation.entry, entry);
+    assert.deepEqual(annotation.entry, entry);
     assert.equal(annotation.entry.status, 'pending');
     const summary = listed([displayed, displayed], region).outgoing.attention.D1;
     assert.equal(summary.attention, Number(group === 'attention'));
@@ -190,7 +190,7 @@ test('drawer groups separate attention and unknown while preserving exact freshn
   assert.deepEqual(input.groups.map(({group, items}) => [group, items.map(item => item.edge.source)]),
     [['attention', ['mismatch', 'no-pin']], ['unknown', ['unknown']]]);
   for (const {items} of input.groups) for (const item of items) {
-    assert.equal(item.entry, entries.find(entry => entry.source === item.edge.source));
+    assert.deepEqual(item.entry, entries.find(entry => entry.source === item.edge.source));
     assert.equal(item.observation, region.good.observation);
     assert.equal(item.entry.status, 'pending');
   }

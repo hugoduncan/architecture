@@ -23,7 +23,7 @@ test('six rows stay individual; seven bundle with unknown types and exact rows',
   assert.equal(layout(input(edges(6)), null, null, nodeTypes, selected).outgoing.nodes.length, 6);
   const rows = edges(7);
   const view = layout(input(rows), null, null, [], selected);
-  assert.equal(view.center, center);
+  assert.deepEqual(view.center, center);
   assert.equal(view.outgoing.hidden, 0);
   assert.equal(view.outgoing.unknown, 7);
   const bundle = view.outgoing.nodes[0];
@@ -81,7 +81,7 @@ test('type filtering precedes bundles and preserves parallel edges, cycles, and 
   const graph = {phase: 'idle', good: {result: {nodes: [center,
     ...edges(7).map(edge => ({id: edge.endpoint, type: 'decisions'}))]}}};
   const view = layout(input(rows), graph, null, ['decisions'], selected);
-  assert.equal(view.center, center);
+  assert.deepEqual(view.center, center);
   assert.equal(view.outgoing.total, 9);
   assert.equal(view.outgoing.hidden, 1);
   assert.equal(view.outgoing.nodes.length, 2);
