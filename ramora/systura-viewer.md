@@ -49,7 +49,10 @@ review follow-ups then removed test-only product code and changed many tests.
 Code-shaper review follow-ups then simplified product code and added tests.
 Now 123 Node tests pass. The last full viewer run followed implementation
 review 10 and ran in the foreground: all 146 viewer Python tests passed,
-including the 4 launcher tests; it covers all earlier follow-ups. The full Systura Python
+including the 4 launcher tests; it covers all earlier follow-ups. Review
+follow-ups 49–54 (row-identity disclosures in `viewer/render.mjs`, and test and
+rendered-visibility helper changes) have Node, renderer, and selected browser
+checks only. The full Systura Python
 regression (408 tests) was last run in slice 5a. No manual visual,
 spoken screen-reader, large-model performance, or full conformance claim is made.
 See the [task evidence](../munera/open/016-systura-viewer-layout-redesign/implementation.md).

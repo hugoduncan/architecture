@@ -206,7 +206,11 @@ viewer/tests/*.test.mjs` now runs 123 tests, and all pass. The last full viewer
 run followed implementation review 10 (after code-shaper reviews 11–20) and ran
 in the foreground (about 24 min): all 146 viewer Python tests passed, including
 the 4 launcher tests. That run
-did not repeat the other Systura Python tests. Tests use real repositories, child processes, HTTP, and
+did not repeat the other Systura Python tests. Review follow-ups 49–54 came
+later and have focused checks only: follow-up 49 changed product code (list and
+findings row disclosures keyed on row identity in `viewer/render.mjs`), and
+follow-ups 50–54 changed tests and the shared rendered-visibility helper. They
+ran the Node tests, the renderer check, and selected browser checks. Tests use real repositories, child processes, HTTP, and
 Chromium, without mocks. Node is a test tool, not a service runtime dependency.
 
 From the checkout root:

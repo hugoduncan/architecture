@@ -2195,3 +2195,12 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
 ## 2026-11-18 — documentation review 6
 
 - Added 1 step to be addressed. The design-status step is still open.
+
+## 2026-11-18 — review follow-up 55: documentation review 6
+
+- Addressed 1 review step. `viewer/README.md`, `ramora/systura-viewer.md`,
+  and the `munera/plan.md` task entry state that review follow-ups 49–54 have
+  Node, renderer, and selected browser checks only (no full viewer run). No
+  local links changed.
+- Design-status step still blocked: it requires a `design.md` edit; this pass
+  has `design.md` as read-only context.

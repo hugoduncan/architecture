@@ -1517,7 +1517,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
 
 ## Documentation review 6 follow-up — 2026-11-18
 
-- [ ] State the verification scope of review follow-ups 49–54 in
+- [x] State the verification scope of review follow-ups 49–54 in
   `viewer/README.md` (Verification evidence) and `ramora/systura-viewer.md`
   (Product scope). Both say that the last full viewer run (146 Python tests)
   followed implementation review 10 and covers all earlier follow-ups. They

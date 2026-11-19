@@ -8,7 +8,8 @@
    bounded long-ID map labels, removal of test-only product code, and
    behavior-based tests. Code-shaper review follow-ups are addressed. 123 Node
    tests pass; all 146 viewer Python tests passed in the foreground run after
-   implementation review 10. Open: the design-status step (prune the progress log in `design.md`),
+   implementation review 10. Review follow-ups 49–54 have Node, renderer, and
+   selected browser checks only. Open: the design-status step (prune the progress log in `design.md`),
    which needs a pass that can edit `design.md`. Next: that step, then decide
    task closure. No conformance or approval claim.
 
