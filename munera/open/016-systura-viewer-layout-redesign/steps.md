@@ -1315,3 +1315,24 @@ Record results and limits in `implementation.md`, with evidence or commit refere
   shadows the export in that function, and one name now has two meanings in
   one module. Rename the closure (for example `classifiedLink`). Run the Node
   tests.
+
+## Code-shaper review 20 follow-up — 2026-11-18
+
+- [ ] Use one name for the `linkAttention` value in `viewer/app.mjs`, and key
+  `showLinks` on it. Follow-up 46 renamed this value to `links` in
+  `neighborhoodLayout`, `orderByAttention`, `renderRelationshipAttention`, and
+  `showNeighborhood`. `showLinks` still calls it `attention` and uses `links`
+  for the `relationships` container, so one name has two meanings in
+  neighboring functions. The accessor `currentLinkAttention` also breaks the
+  memo naming of the module (`outgoingInput`/`currentOutgoing`,
+  `detailInput`/`currentDetail`, `listInput`/`currentList`); its memo is
+  `linksInput`. The `showLinks` key `[node, graphRegion, attention, listed]`
+  repeats `node`: the value carries `input`, which comes from the same node
+  read, so a node change always gives a new value. Rename the accessor to
+  `currentLinks`, rename the container to `container` and the value to
+  `links` in `showLinks`, and remove `node` from the key. In
+  `viewer/tests/render.html`, the comment "The app classifies the detail
+  links once for each freshness read." stayed above `layoutInput` after
+  `linksOf` was removed; remove it or move it to a statement that it
+  describes. Run the Node tests, the renderer check, and the observation
+  browser test.
