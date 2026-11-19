@@ -13,4 +13,12 @@
    which needs a pass that can edit `design.md`. Next: that step, then decide
    task closure. No conformance or approval claim.
 
+2. [017-systura-entity-definitions-and-links](open/017-systura-entity-definitions-and-links/design.md)
+   — design work: extend the protocol with entity definitions, relationship-type
+   descriptions, and entity-to-entity links. Entities need not be realised;
+   intended/observed status is orthogonal. Decision connections are excluded.
+   Selected: one common record and optional overlapping kind labels.
+   Next: label governance, unresolved-content rules, and relationship validation,
+   then storage and lifecycle mechanics before protocol edits. CLI/viewer support is outside this task.
+
 Closed tasks are in [closed/](closed/).
