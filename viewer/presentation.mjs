@@ -295,33 +295,37 @@ export function regionAvailability(region, name) {
     : state === 'not loaded' ? `${name} not loaded` : `${name} read ${state}`};
 }
 
+// The attention groups in display and sort order. Each classification has a
+// group and a rank inside that group (0 first).
+export const attentionGroupOrder = ['attention', 'unknown', 'other'];
+
 // Attention is a status-all annotation, not a structural or approval verdict.
 function attentionValue(entry) {
-  if (entry.pin === null) return {group: 'attention', rank: 2,
+  if (entry.pin === null) return {group: 'attention', rank: 1,
     message: 'No reviewed pin', bundleEligible: false};
   if (entry.status === 'stale' || (entry.status === 'pending' && entry.comparison === 'mismatch')) {
-    return {group: 'attention', rank: 1, message: entry.status === 'pending'
+    return {group: 'attention', rank: 0, message: entry.status === 'pending'
       ? 'Pending; committed-target mismatch' : 'Stale', bundleEligible: false};
   }
   if (entry.status === 'pending' && entry.comparison === 'no-committed-target') {
     return unknownAttention('No committed target');
   }
   if (entry.status === 'pending' && entry.comparison === 'match') {
-    return {group: 'other', rank: 4, message: 'Pending; committed target matches', bundleEligible: true};
+    return {group: 'other', rank: 0, message: 'Pending; committed target matches', bundleEligible: true};
   }
-  if (entry.status === 'fresh') return {group: 'other', rank: 5,
+  if (entry.status === 'fresh') return {group: 'other', rank: 1,
     message: 'Fresh; not approval', bundleEligible: true};
   return unknownAttention('Unclassified freshness entry');
 }
 
 function unknownAttention(message) {
-  return {group: 'unknown', rank: 3, message, bundleEligible: false};
+  return {group: 'unknown', rank: 0, message, bundleEligible: false};
 }
 
 // One result shape for every edge. `status` is the count key: the CLI status of
 // the matched entry, `not-reviewable`, or `unavailable` with no unique entry.
 function edgeAttention(edge, region) {
-  if (!edge.reviewable) return {group: 'other', rank: 6, message: 'Not reviewable',
+  if (!edge.reviewable) return {group: 'other', rank: 2, message: 'Not reviewable',
     bundleEligible: true, entry: null, observation: null, status: 'not-reviewable', retained: null};
   const observation = region?.good?.observation ?? null;
   const entries = statusEntries(edge, region?.good?.result);
@@ -334,10 +338,13 @@ function edgeAttention(edge, region) {
     status: entry?.status ?? 'unavailable', retained: unavailable && region?.good ? {...matched, stale: true} : null};
 }
 
-// Attention order: rank, then kind, then a caller-supplied tie comparison. The
-// links pane, the neighborhood, and the findings drawer share it.
-function attentionComparator(rankOf, tie) {
-  return (a, b) => rankOf(a) - rankOf(b) || a.edge.kind.localeCompare(b.edge.kind) || tie(a, b);
+// Attention order: group position, then rank in the group, then kind, then a
+// caller-supplied tie comparison. The links pane, the neighborhood, and the
+// findings drawer share it.
+function attentionComparator(attentionOf, tie) {
+  const position = item => attentionGroupOrder.indexOf(attentionOf(item).group);
+  return (a, b) => position(a) - position(b) || attentionOf(a).rank - attentionOf(b).rank
+    || a.edge.kind.localeCompare(b.edge.kind) || tie(a, b);
 }
 
 function tally(items) {
@@ -358,7 +365,7 @@ function attentionSummary(edges, region) {
   return tally(unique.map(edge => ({edge, ...edgeAttention(edge, region)})));
 }
 
-const findingsOrder = attentionComparator(item => item.rank, (a, b) =>
+const findingsOrder = attentionComparator(item => item, (a, b) =>
   a.edge.source.localeCompare(b.edge.source) || a.edge.target.localeCompare(b.edge.target));
 
 // Drawer totals use status-all itself, never graph membership or structural counts.
@@ -374,7 +381,7 @@ export function findingsAttention(region) {
   const retained = !available && result ? tally(summary.items.map(item => ({
     edge: item.edge, entry: item.entry, observation: item.observation, ...item.retained}))) : null;
   // Keep unavailable current groups distinct from valid empty groups.
-  const groups = value => value ? ['attention', 'unknown'].map(group => ({
+  const groups = value => value ? attentionGroupOrder.filter(group => group !== 'other').map(group => ({
     group, items: value.items.filter(item => item.group === group).sort(findingsOrder)
   })) : null;
   return {observation: region?.good?.observation ?? null,
@@ -438,7 +445,7 @@ export function endpointAnnotation(id, region) {
   const node = !unavailable ? region.good.result.nodes.find(item => item.id === id) : null;
   const cause = unavailable || (!node ? 'Endpoint absent from graph' : '');
   return {id, title: node?.title ?? null, type: node?.type ?? null,
-    observation: region?.good?.observation ?? null, cause, message: cause ? `Title unavailable; ${cause}. Type unavailable; retained despite type filters.` : ''};
+    observation: region?.good?.observation ?? null, cause};
 }
 
 // Keep complete node-owned rows separate from the filtered graph inputs. Count
@@ -512,9 +519,9 @@ const bundleThreshold = 6;
 // A side wraps into two slot columns when it shows more than this many nodes.
 const wrapThreshold = 8;
 
-// Links-pane and neighborhood order: attention rank, then kind, then endpoint.
+// Links-pane and neighborhood order: attention order, then endpoint.
 // Items keep their other fields, so a renderer can carry its rows through.
-const linksOrder = attentionComparator(item => item.attention.rank,
+const linksOrder = attentionComparator(item => item.attention,
   (a, b) => a.edge.endpoint.localeCompare(b.edge.endpoint));
 
 // The classification of each link of one detail input for one freshness read.

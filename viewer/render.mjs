@@ -1,5 +1,5 @@
 import {edgeIdentity, edgeKey} from './basis.mjs';
-import {representation, priority, regionIntents, nestedIntents, listMembership, detailFreshness, endpointAnnotation, orderByAttention, freshnessFacts, graphFacts, attentionCounts, needsAttention} from './presentation.mjs';
+import {attentionGroupOrder, representation, priority, regionIntents, nestedIntents, listMembership, detailFreshness, endpointAnnotation, orderByAttention, freshnessFacts, graphFacts, attentionCounts, needsAttention} from './presentation.mjs';
 
 // Keep local interaction state across replacement, without relying on graph labels.
 export function preserveRenderInteraction(container, render) {
@@ -98,6 +98,11 @@ function setGraphIdentity(control, identity) {
 // preserveRenderInteraction matches across replacement.
 function setDisclosureIdentity(disclosure, identity) {
   disclosure.dataset.disclosure = JSON.stringify(identity);
+}
+
+// One text form for an endpoint title that the graph read cannot supply.
+function unavailableTitle(annotation) {
+  return `Title unavailable; ${annotation.cause}`;
 }
 
 // One text form for a link row in the neighborhood, map, cards, and drawer.
@@ -354,8 +359,7 @@ export function renderMembership(container, graph, listed) {
 export function renderRelationshipTitles(container, graphRegion) {
   for (const label of container.querySelectorAll('[data-graph-endpoint]')) {
     const annotation = endpointAnnotation(label.dataset.graphEndpoint, graphRegion);
-    label.textContent = annotation.title === null
-      ? `Title unavailable; ${annotation.cause}` : annotation.title;
+    label.textContent = annotation.title === null ? unavailableTitle(annotation) : annotation.title;
     const provenance = label.closest('article').querySelector('[data-graph-title-provenance]');
     provenance.textContent = `Graph annotation: ${factText(graphFacts(annotation))}`;
   }
@@ -363,11 +367,13 @@ export function renderRelationshipTitles(container, graphRegion) {
 
 // One table for the attention groups: headings, graph line styles, and legend
 // meanings. The `data-attention` values select the line styles in viewer.css.
-const attentionGroups = [
-  ['attention', 'Needs attention', 'Dashed', 'stale, committed-target mismatch, or no reviewed pin.'],
-  ['unknown', 'Unknown', 'Dotted', 'missing, conflicting, or unavailable freshness.'],
-  ['other', 'Other', 'Solid', 'fresh, pending with a matching committed target, or not reviewable.'],
-];
+// The rows follow attentionGroupOrder.
+const attentionGroupText = {
+  attention: ['Needs attention', 'Dashed', 'stale, committed-target mismatch, or no reviewed pin.'],
+  unknown: ['Unknown', 'Dotted', 'missing, conflicting, or unavailable freshness.'],
+  other: ['Other', 'Solid', 'fresh, pending with a matching committed target, or not reviewable.'],
+};
+const attentionGroups = attentionGroupOrder.map(group => [group, ...attentionGroupText[group]]);
 const attentionGroupLabel = Object.fromEntries(attentionGroups.map(([group, label]) => [group, label]));
 
 // Move existing rows rather than rebuilding controls or losing open disclosures.
@@ -473,7 +479,8 @@ export function renderNeighborhoodLayout(container, input, select, expand) {
         setDisclosureIdentity(metadata, identity);
         metadata.append(element(document, 'summary', 'Separate annotations'),
           fields(document, {graph: graphFacts(annotation), freshness: freshnessFacts(attention)}));
-        row.append(element(document, 'p', annotation.message), metadata);
+        row.append(element(document, 'p', annotation.cause
+          ? `${unavailableTitle(annotation)}. Type unavailable; retained despite type filters.` : ''), metadata);
       }
       slots.append(row);
     }

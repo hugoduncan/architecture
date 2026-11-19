@@ -57,7 +57,6 @@ test('unavailable graph observations never supply retained titles or types, even
     assert.equal(annotation.cause, cause);
     assert.equal(annotation.title, null);
     assert.equal(annotation.type, null);
-    assert.match(annotation.message, /retained despite type filters/);
     const view = layout(nodeDetail(), region, []);
     assert.equal(view.outgoing.hidden, 0);
     assert.equal(view.outgoing.unknown, 3);

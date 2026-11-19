@@ -2320,3 +2320,17 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
 ## 2026-11-18 — code-shaper review 27
 
 - Added 2 steps to be addressed. The design-status step is still open.
+
+## 2026-11-18 — review follow-up 62: code-shaper review 27
+
+- Addressed 2 review steps. `attentionGroupOrder` (`presentation.mjs`) states
+  the group order; each classification has an in-group `rank` (from 0), and
+  `attentionComparator` sorts by group position, then rank, then kind.
+  `findingsAttention` and the `attentionGroups` table in `render.mjs` derive
+  from the list. `endpointAnnotation` keeps only the facts; `unavailableTitle`
+  in `render.mjs` makes the title text for the links pane and the
+  neighborhood row. The renderer check now asserts the neighborhood text; the
+  Node test no longer asserts the removed `message`.
+- Node tests (123) and the renderer check pass. Doc counts unchanged.
+- Design-status step still blocked: it requires a `design.md` edit; this pass
+  has `design.md` as read-only context.

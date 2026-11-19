@@ -1728,7 +1728,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
 
 ## Code-shaper review 27 follow-up — 2026-11-18
 
-- [ ] State the attention group order once (`viewer/presentation.mjs`,
+- [x] State the attention group order once (`viewer/presentation.mjs`,
   `viewer/render.mjs`). Each classification literal in `attentionValue`,
   `unknownAttention`, and `edgeAttention` sets `group` and `rank` as two
   independent values (attention 1–2, unknown 3, other 4–6). The group order
@@ -1742,7 +1742,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
   the key order of the `attentionGroups` table (check or derive it). Keep the
   current order and the labels. Run the Node tests and the renderer check.
 
-- [ ] Use one text form for an unavailable endpoint title. `endpointAnnotation`
+- [x] Use one text form for an unavailable endpoint title. `endpointAnnotation`
   (`viewer/presentation.mjs`) returns `message`:
   `Title unavailable; ${cause}. Type unavailable; …`, which the neighborhood
   row shows. `renderRelationshipTitles` (`viewer/render.mjs`) writes its own

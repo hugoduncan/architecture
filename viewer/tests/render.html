@@ -292,7 +292,8 @@ try {
   assert(location.hash === '', 'selection does not change browser fragment');
   assert(selected === 'N0', 'neighborhood endpoint navigation');
   assert(target.textContent.includes('9 retained with unknown type') &&
-    target.textContent.includes('Graph not loaded'), 'unknown types and causes visible');
+    target.textContent.includes('Title unavailable; Graph not loaded. Type unavailable; retained despite type filters.'),
+    'unknown types and causes visible');
   // Slot positions, not the CSS mechanism, show the 8/9 column boundary.
   const columnInput = {node, outgoing: neighborhoodRows, incoming: neighborhoodRows.slice(0, 8)
     .map(row => ({...row, source: row.endpoint, target: 'R1'}))};
