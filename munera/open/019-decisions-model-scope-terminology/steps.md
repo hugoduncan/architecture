@@ -64,3 +64,8 @@ completes. Do not treat unchecked items as unresolved design choices.
 - [x] Check documentation links, protocol-copy agreement, model validation, and derived-index consistency without modifying historical sources or relationship pins to hide findings.
 - [x] Update current orientation in `mementum/state.md` and `munera/plan.md` only with verified implementation status.
 - [x] Record acceptance-criterion evidence, remaining blockers, and preservation limits in `implementation.md`; reconcile decision artifacts with actual choices and leave task closure for review.
+
+## 7. Test-review follow-up
+
+- [ ] Move `test_saved_preview_wrapper_does_not_version_requests` out of `MaintenanceFixture` into one concrete test class in `tests/test_systura_maintain.py`. Discovery currently runs the same new real-Git test five times: on the fixture and on ChangeLifecycleTests, ConflictTests, RecoveryTests, and ReindexTests. Keep its contract assertions, but run this case once.
+- [ ] Add a byte-exact retained-content case for the new Entity/Model compatibility boundary. The new history test compares stripped text; the migration test uses `Repo.git`, which enables universal-newline conversion and strips output before adding a newline. Use raw Git blob bytes and a source with CRLF and significant trailing whitespace to check `history` and `resolve` content encoded as UTF-8, including exact-commit selection. Do not normalize either side. Keep this within the existing retained-read test budget; it must detect newline or whitespace normalization prohibited by `design/retained-reads.md`.
