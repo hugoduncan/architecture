@@ -1255,3 +1255,32 @@ Record results and limits in `implementation.md`, with evidence or commit refere
   with `renderObservation` and remove the fallback. Keep the current/retained
   summary text. Run the renderer check and the findings-freshness browser
   check.
+
+## Code-shaper review 18 follow-up — 2026-11-18
+
+- [ ] State one rule for graph edge sources. `outgoingAttention`
+  (`viewer/presentation.mjs`) drops an edge whose source is not a graph node
+  (`bySource.get(edge.source)?.push(edge)`). `topLevelScopes` reads
+  `attention[edge.source].items` for every scope link, and it throws a
+  `TypeError` for the same edge. `modelMap` avoids the problem only because it
+  filters edges to visible endpoints. The graph branch of
+  `scripts/systura_viewer_contract.py` checks each edge alone, so it does not
+  state this rule. `systura_graph.graph` takes all edges from the records of
+  the selected catalog, so each source is a node. Add this check to the graph
+  branch of the contract (each `edge.source` is a node ID), with a contract
+  test that rejects a graph with a dangling source. Then remove the `?.` in
+  `outgoingAttention`. Run the contract tests and the Node tests.
+
+- [ ] Classify the node-read links once for each detail and freshness read.
+  `orderByAttention` calls `edgeAttention` for each item. `showLinks` (through
+  `renderRelationshipAttention`) and `showNeighborhood` (through
+  `neighborhoodLayout`) call it for the same edges of `currentDetail()` with
+  the same freshness region. The neighborhood also classifies the edges again
+  when a bundle expands or the type filter changes, but the freshness read
+  does not change. Follow-ups 42 and 43 made the map and the top-level cards
+  use one classification for each read. Use the same rule here. Add one memo
+  in `viewer/app.mjs`, keyed on the detail input and the freshness region,
+  that classifies the incoming and outgoing edges. Give its value to the links
+  pane and to `neighborhoodLayout`, and order the rows from it. Do not change
+  the order, the groups, or the messages. Run the Node tests, the renderer
+  check, the neighborhood check, and the observation browser test.
