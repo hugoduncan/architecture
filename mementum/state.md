@@ -11,7 +11,7 @@
 
 ## Systura Entities
 
-[Task 018](../munera/open/018-independent-entity-model-protocol/design.md) designs a
+[Task 018](../munera/open/018-independent-entity-model-protocol/design.md) designs
 Systura Entities, independent of Systura Decisions within the Systura family. Several purpose-bounded models can
 coexist for one subject and evolve independently of decision models. Selected:
 short semantic model IDs and full prefixed entity IDs (e.g. SYSFCA-publication),
@@ -21,6 +21,12 @@ EM-R1–R3 and EM-D1/EM-D3; R29 and the UUID choice EM-D2 are retired. Version/s
 open. No protocol or tooling implementation is claimed. Task 017 closed as superseded.
 
 ## Systura Decisions
+
+[D35](../systura/systura/decisions/D35-call-the-decisions-grouping-scope-a-model.md)
+selects model rather than entity for the Decisions grouping scope. Current grammar,
+CLI fields, and viewer filters are unchanged. [Task 019](../munera/open/019-decisions-model-scope-terminology/design.md)
+tracks compatibility/history choices and coordinated migration. Same-named scopes
+in Decisions and Entities are not implicitly linked.
 
 The standalone [`extract-task-decisions`](../.psi/workflows/extract-task-decisions.md)
 workflow records evidenced project choices from Munera tasks in Systura. It checks

@@ -9,4 +9,9 @@
    not as implemented. Family naming is selected; tool implementation remains
    outside the completed design work.
 
+2. [019-decisions-model-scope-terminology](open/019-decisions-model-scope-terminology/design.md)
+   — D35 selects model rather than entity for the Decisions grouping scope.
+   Current schemas and tools are unchanged. Next: inventory producers/consumers and
+   select compatibility and historical-read policies before migration.
+
 Closed tasks are in [closed/](closed/).

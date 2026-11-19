@@ -1,5 +1,15 @@
 # Glossary
 
+Systura Decisions model
+: The grouping scope for requirements, decisions, qualities, and their relationships.
+  D35 selects model in place of entity for this scope. Current grammar, indexes,
+  CLI fields, and viewer labels still use entity pending task 019. This scope is
+  not an entity in Systura Entities. A proposition's Subject remains what it concerns.
+
+Systura Entities model
+: An independently maintained entity model under the separate protocol. Matching
+  names across protocols imply no identity, linkage, containment, or lifecycle coupling.
+
 proposition
 : An individually identified requirement, decision, or quality.
 

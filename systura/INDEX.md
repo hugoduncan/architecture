@@ -4,6 +4,10 @@ Systura Decisions records requirements, decisions, and qualities; Systura Entiti
 records independent entity models. [D34](systura/decisions/D34-name-the-family-systura-with-decisions-and-entities-protocols.md)
 selects these names without changing paths, IDs, or protocol lifecycles.
 
+[D35](systura/decisions/D35-call-the-decisions-grouping-scope-a-model.md) selects
+model for the Decisions grouping scope. Current schemas still use entity;
+[task 019](../munera/open/019-decisions-model-scope-terminology/design.md) tracks migration.
+
 ## Modeled subjects
 
 - [Systura Entities](entity-model-protocol/INDEX.md) — standalone protocol
