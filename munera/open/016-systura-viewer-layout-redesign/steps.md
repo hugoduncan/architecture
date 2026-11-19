@@ -1514,3 +1514,20 @@ Record results and limits in `implementation.md`, with evidence or commit refere
   `with_rendered_visibility` in the Python page, or the same source in the
   scenarios script). Do not change the other assertions. Run the browser
   failures check and the findings-freshness check.
+
+## Documentation review 6 follow-up — 2026-11-18
+
+- [ ] State the verification scope of review follow-ups 49–54 in
+  `viewer/README.md` (Verification evidence) and `ramora/systura-viewer.md`
+  (Product scope). Both say that the last full viewer run (146 Python tests)
+  followed implementation review 10 and covers all earlier follow-ups. They
+  do not say that later follow-ups have only focused checks. Follow-up 49
+  (c4640a6) changed product code (`viewer/render.mjs`: list and findings row
+  disclosures keyed on row identity), and follow-ups 50–54 changed the shared
+  test harness (`viewer/tests/rendered-visibility.mjs`,
+  `with_rendered_visibility` in `tests/systura_viewer_fixtures.py`) and many
+  browser checks. These follow-ups ran Node, renderer, and selected browser
+  checks only. Documentation review 4 required the same statement for test
+  review 15–19 follow-ups. Add one sentence to each document (and to the
+  `munera/plan.md` task entry) that names follow-ups 49–54 and their focused
+  checks, or run the full viewer suite in the foreground and record that run.
