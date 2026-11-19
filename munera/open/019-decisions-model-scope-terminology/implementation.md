@@ -250,8 +250,7 @@ pin, or viewer behavior was changed. D35 adds no relationship assertions.
 - Maintenance retire preview failed before writes because the repository contains
   `.psi/skills/terminology.md`, a symlink rejected by its navigation scan. Applied
   the bounded definition/index/navigation edits directly under the protocol rules;
-  did not change symlinks or broaden maintenance tooling. Relationship build/check
-  passed. Existing maintenance behavior needs no task-scope code change.
+  did not change symlinks or broaden maintenance tooling. Relationship build preview, explicit apply, and check passed. Existing maintenance behavior needs no task-scope code change.
 - Verification: real service-contract tests passed (19); catalog tests passed (32),
   using `python3 -m unittest discover -s tests -p 'test_systura_viewer_contract.py'`
   and `test_systura_catalog.py`. `git diff --check` passed. No new tests needed for
@@ -259,3 +258,7 @@ pin, or viewer behavior was changed. D35 adds no relationship assertions.
   worktree or PR metadata was supplied. Full integration remains unchecked.
 - Next: cases A–C must distinguish the deliberate VIEW-D7 lifecycle change from
   projection-only preservation. All slice-5 and final-audit items remain open.
+
+- Verification correction: the first build only previewed index changes, so its
+  following check reported index drift. Applied a fresh saved preview and reran
+  check successfully before handoff; the derived index is now coherent.

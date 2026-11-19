@@ -351,6 +351,11 @@ VIEW-D29	addresses	VIEW-R2
 VIEW-D29	related-to	VIEW-D16
 VIEW-D3	addresses	VIEW-R13
 VIEW-D3	related-to	VIEW-D1
+VIEW-D30	addresses	VIEW-R15
+VIEW-D30	addresses	VIEW-R16
+VIEW-D30	addresses	VIEW-R19
+VIEW-D30	related-to	VIEW-D1
+VIEW-D30	replaces	VIEW-D7
 VIEW-D4	addresses	VIEW-R14
 VIEW-D4	addresses	VIEW-R20
 VIEW-D4	related-to	VIEW-D1
