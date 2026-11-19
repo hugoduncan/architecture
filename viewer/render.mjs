@@ -323,14 +323,15 @@ const attentionGroups = [
 const attentionGroupLabel = Object.fromEntries(attentionGroups.map(([group, label]) => [group, label]));
 
 // Move existing rows rather than rebuilding controls or losing open disclosures.
-export function renderRelationshipAttention(container, freshnessRegion) {
+// attention is the linkAttention value of the detail edges.
+export function renderRelationshipAttention(container, attention) {
   const document = container.ownerDocument;
   const focused = document.activeElement;
   for (const section of container.querySelectorAll('[data-relationship-direction]')) {
     const rows = [...section.querySelectorAll('article')];
     if (!rows.length) continue;
     const annotated = orderByAttention(rows.map(row => ({row, edge: row.relationshipEdge})),
-      freshnessRegion);
+      attention);
     for (const [group, label] of attentionGroups) {
       let holder = section.querySelector(`[data-attention-group="${group}"]`);
       if (!holder) {

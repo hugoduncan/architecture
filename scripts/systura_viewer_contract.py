@@ -173,6 +173,9 @@ def validate(payload, operation, repository, ident=None, returncode=0,
         fields(payload, "nodes edges reviewable_kinds", "graph")
         array(payload["nodes"], node, "nodes")
         array(payload["edges"], edge, "edges")
+        # Each edge comes from the record of one catalog node, so its source is a node.
+        ids = {n["id"] for n in payload["nodes"]}
+        require(all(e["source"] in ids for e in payload["edges"]), "edge source")
         require(payload["reviewable_kinds"] == ["addresses", "depends-on"], "reviewable_kinds")
     elif operation in ("history", "resolve"):
         fields(payload, "id occurrences", "retained result")

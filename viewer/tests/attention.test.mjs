@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {attentionCounts, freshnessFacts, graphFacts, orderByAttention, freshnessFindings, findingsAttention, listItems, outgoingAttention, initialFilters,
-  neighborhoodLayout, graphViewState, graphViewTransition} from '../presentation.mjs';
+  neighborhoodLayout, linkAttention, graphViewState, graphViewTransition} from '../presentation.mjs';
 
 const edge = {source: 'D1', target: 'R1', kind: 'addresses', pin: 2, reviewable: true};
 // Per-source summaries are observed through listItems, as the list renders them,
@@ -71,7 +71,8 @@ test('links order: stale or mismatch, no pin, unknown, pending match, fresh, not
   // Endpoints Z..T: the stale row is first, but its endpoint sorts last.
   const rows = order.map((name, index) => caseRow(name, String.fromCharCode(90 - index)));
   const region = caseRegion(rows);
-  const ordered = orderByAttention([...rows].reverse().map(({row}) => ({edge: row})), region);
+  const ordered = orderByAttention([...rows].reverse().map(({row}) => ({edge: row})),
+    linkAttention(rows.map(({row}) => row), region));
   const rankOrder = ordered.map(item => item.edge.endpoint);
   // Stale and pending mismatch share one category; the endpoint orders them.
   assert.deepEqual(rankOrder.slice(0, 2).sort(), ['Y', 'Z']);
@@ -82,8 +83,9 @@ test('pending match, fresh, and not-reviewable rows bundle; no-pin, mismatch, an
   const selected = graphViewTransition(graphViewState(), {type: 'select', id: center.id});
   for (const name of Object.keys(cases)) {
     const rows = Array.from({length: 7}, (_, index) => caseRow(name, `N${index}`));
-    const view = neighborhoodLayout({node: center, incoming: [], outgoing: rows.map(item => item.row)},
-      null, caseRegion(rows), initialFilters().type, selected);
+    const outgoing = rows.map(item => item.row);
+    const view = neighborhoodLayout({node: center, incoming: [], outgoing},
+      null, linkAttention(outgoing, caseRegion(rows)), initialFilters().type, selected);
     const bundles = view.outgoing.nodes.filter(node => node.type === 'bundle');
     if (['match', 'fresh', 'notReviewable'].includes(name)) {
       assert.equal(bundles.length, 1, name);
@@ -231,7 +233,7 @@ test('links-pane order: attention rank, then kind, then endpoint; other item fie
   region.good.result.dependencies = [{...stale, status: 'stale'}];
   const rows = [link('Z', 'refines', false), link('B', 'refines', false), link('A', 'addresses', false),
     link('M', 'addresses'), stale].map((value, index) => ({row: index, edge: value}));
-  const ordered = orderByAttention(rows, region);
+  const ordered = orderByAttention(rows, linkAttention(rows.map(item => item.edge), region));
   assert.deepEqual(ordered.map(item => item.edge.endpoint), ['D9', 'M', 'A', 'B', 'Z']);
   assert.deepEqual(ordered.map(item => item.attention.group), ['attention', 'unknown', 'other', 'other', 'other']);
   assert.deepEqual(ordered.map(item => item.row), [4, 3, 2, 1, 0]);

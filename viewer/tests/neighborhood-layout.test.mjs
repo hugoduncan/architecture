@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {neighborhoodLayout, graphViewState, graphViewTransition, initialFilters} from '../presentation.mjs';
+import {neighborhoodLayout as layoutOf, linkAttention, graphViewState, graphViewTransition, initialFilters} from '../presentation.mjs';
 
 const center = {id: 'CENTER', type: 'requirements'};
 const edges = (count, kind = 'refines', direction = 'outgoing') =>
@@ -14,6 +14,9 @@ const input = (outgoing, incoming = []) => ({node: center, incoming, outgoing});
 const freshness = rows => ({phase: 'idle', good: {observation: {state: 'working'},
   result: {dependencies: rows, addresses: []}}});
 const nodeTypes = initialFilters().type;
+// The app classifies the input links once for each freshness read.
+const neighborhoodLayout = (value, graph, region, types, view) =>
+  layoutOf(value, graph, linkAttention([...value.incoming, ...value.outgoing], region), types, view);
 const selected = graphViewTransition(graphViewState(), {type: 'select', id: center.id});
 
 test('six rows stay individual; seven bundle with unknown types and exact rows', () => {

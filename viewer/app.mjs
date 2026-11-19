@@ -1,6 +1,6 @@
 import {exactStatusEntry} from './basis.mjs';
 import {ReadDriver} from './driver.mjs';
-import {basisMessage, evidenceAgreement, evidenceDetails, basisSelection, listItems, outgoingAttention, topLevelScopes, modelMapLayout, modelSummary, detail, retainedHistory, historicalText, structuralFindings, freshnessFindings, findingsAttention, regionAvailability, graphViewState, graphViewTransition, neighborhoodLayout, topLevelCards, modelMap, initialFilters} from './presentation.mjs';
+import {basisMessage, evidenceAgreement, evidenceDetails, basisSelection, listItems, outgoingAttention, topLevelScopes, modelMapLayout, modelSummary, detail, retainedHistory, historicalText, structuralFindings, freshnessFindings, findingsAttention, regionAvailability, graphViewState, graphViewTransition, linkAttention, neighborhoodLayout, topLevelCards, modelMap, initialFilters} from './presentation.mjs';
 import {emptyRegion, regionDisplay} from './regions.mjs';
 import {preserveRenderInteraction, renderModelMap, renderTopLevelCards, renderNeighborhoodLayout, renderFindingsAttention, renderEvidenceComparison, renderEvidenceAgreement, renderEvidenceFacts, renderEvidenceEndpoint, renderBasis, renderHistory, renderHistoricalText, renderDetailFreshness, renderFreshnessFindings, renderStructuralFindings, renderMembership, renderRelationshipTitles, renderRelationshipAttention, renderSummary, renderFilters, renderList, renderRegionObservation, renderDetail} from './render.mjs';
 
@@ -82,6 +82,11 @@ const scopesInput = memo(outgoing => outgoing ? topLevelScopes(outgoing) : null)
 // the detail freshness use the same value.
 const detailInput = memo(node => node ? detail(node.result, node.observation.loadedAt) : null);
 const currentDetail = () => detailInput([region('detail-node').good]).value;
+// One classification of the detail links for each detail and freshness read: the
+// links pane and the neighborhood order their rows from it.
+const linksInput = memo((input, freshness) => input
+  ? linkAttention([...input.incoming, ...input.outgoing], freshness) : null);
+const currentLinkAttention = () => linksInput([currentDetail(), region('freshness')]).value;
 
 // The list input and the values it depends on. Every list, membership, and
 // overview render reads the same input; it is recomputed only when a value changes.
@@ -156,12 +161,13 @@ function showModelMap() {
 
 function showNeighborhood() {
   const input = currentDetail();
+  const attention = currentLinkAttention();
   const {selected, expanded} = graphState;
-  update(byId('neighborhood'), [input, region('graph'), region('freshness'),
+  update(byId('neighborhood'), [input, region('graph'), attention,
     filters.type, selected, expanded], () => {
     if (!input) return byId('neighborhood').replaceChildren();
     renderNeighborhoodLayout(byId('neighborhood'), neighborhoodLayout(
-      input, region('graph'), region('freshness'), filters.type, {selected, expanded}),
+      input, region('graph'), attention, filters.type, {selected, expanded}),
     select, (direction, kind) => {
       graphState = graphViewTransition(graphState, {type: 'expand', direction, kind});
       showNeighborhood();
@@ -176,11 +182,11 @@ function showLinks() {
   const node = region('detail-node').good;
   const listed = currentList().value;
   const graphRegion = region('graph');
-  const freshness = region('freshness');
-  if (!changed(links, [node, graphRegion, freshness, listed])) return;
+  const attention = currentLinkAttention();
+  if (!changed(links, [node, graphRegion, attention, listed])) return;
   renderMembership(links, graphRegion.good?.result, listed);
   renderRelationshipTitles(links, graphRegion);
-  renderRelationshipAttention(links, freshness);
+  renderRelationshipAttention(links, attention);
 }
 
 function inspect(edge, location) {

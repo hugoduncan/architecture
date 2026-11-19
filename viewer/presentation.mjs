@@ -375,10 +375,11 @@ export function attentionCounts(summary, subject = '') {
 // Per-source attention for one graph and freshness read. It does not depend on
 // search or filters, so callers compute it once for each read. Edges are grouped
 // by source in one pass. The result carries the graph it came from, so a list
-// cannot pair one graph with the attention of another.
+// cannot pair one graph with the attention of another. The viewer contract
+// requires each edge source to be a graph node.
 export function outgoingAttention(graph, region) {
   const bySource = new Map(graph.nodes.map(node => [node.id, []]));
-  for (const edge of graph.edges) bySource.get(edge.source)?.push(edge);
+  for (const edge of graph.edges) bySource.get(edge.source).push(edge);
   return {graph, attention: Object.fromEntries(graph.nodes.map(node =>
     [node.id, attentionSummary(bySource.get(node.id), region)]))};
 }
@@ -491,9 +492,15 @@ const wrapThreshold = 8;
 const linksOrder = attentionComparator(item => item.attention.rank,
   (a, b) => a.edge.endpoint.localeCompare(b.edge.endpoint));
 
-export function orderByAttention(items, freshnessRegion) {
-  return items.map(item => ({...item, attention: edgeAttention(item.edge, freshnessRegion)}))
-    .sort(linksOrder);
+// The classification of each node-read link for one freshness read, keyed by the
+// edge object. The links pane and the neighborhood order their rows from it, so a
+// bundle expansion or a type filter change does not classify the links again.
+export function linkAttention(edges, freshnessRegion) {
+  return new Map(edges.map(edge => [edge, edgeAttention(edge, freshnessRegion)]));
+}
+
+export function orderByAttention(items, attention) {
+  return items.map(item => ({...item, attention: attention.get(item.edge)})).sort(linksOrder);
 }
 
 // Replace each unexpanded large group of bundle-eligible rows of one kind with a
@@ -531,12 +538,13 @@ function bundleRows(rows, direction, view) {
 // Compose node-owned membership with independent freshness annotations. Bundles
 // keep their counts and status counts; expansion shows their rows. A bundle never
 // stands for a majority verdict. view holds only the graph-state values that the
-// layout reads: {selected, expanded}.
-export function neighborhoodLayout(input, graphRegion, freshnessRegion, types, view) {
+// layout reads: {selected, expanded}. attention is the linkAttention value of the
+// input edges.
+export function neighborhoodLayout(input, graphRegion, attention, types, view) {
   const membership = neighborhoodMembership(input, graphRegion, types);
   const side = direction => {
     const member = membership[direction];
-    const nodes = bundleRows(orderByAttention(member.items, freshnessRegion), direction, view);
+    const nodes = bundleRows(orderByAttention(member.items, attention), direction, view);
     const compact = nodes.length > wrapThreshold;
     return {total: member.total, hidden: member.hidden, unknown: member.unknown,
       nodes: nodes.map((node, index) => ({...node,

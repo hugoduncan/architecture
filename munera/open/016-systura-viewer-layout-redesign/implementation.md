@@ -2016,3 +2016,16 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
 ## 2026-11-18 — code-shaper review 18
 
 - Added 2 steps to be addressed. The design-status step is still open.
+
+## 2026-11-18 — review follow-up 45: code-shaper review 18
+
+- Addressed 2 review steps. The graph contract requires each edge source to be
+  a graph node (new contract test rejects a dangling source);
+  `outgoingAttention` drops the `?.`. New `linkAttention(edges, region)` gives
+  one classification map per detail and freshness read (memo in `app.mjs`);
+  `orderByAttention`, `neighborhoodLayout`, and `renderRelationshipAttention`
+  take that map in place of the freshness region.
+- 18 contract tests and 123 Node tests pass. Renderer, neighborhood, and
+  observation browser checks pass. Doc counts unchanged.
+- Design-status step still blocked: it requires a `design.md` edit; this pass
+  has `design.md` as read-only context.

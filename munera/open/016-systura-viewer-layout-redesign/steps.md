@@ -1258,7 +1258,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
 
 ## Code-shaper review 18 follow-up — 2026-11-18
 
-- [ ] State one rule for graph edge sources. `outgoingAttention`
+- [x] State one rule for graph edge sources. `outgoingAttention`
   (`viewer/presentation.mjs`) drops an edge whose source is not a graph node
   (`bySource.get(edge.source)?.push(edge)`). `topLevelScopes` reads
   `attention[edge.source].items` for every scope link, and it throws a
@@ -1271,7 +1271,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
   test that rejects a graph with a dangling source. Then remove the `?.` in
   `outgoingAttention`. Run the contract tests and the Node tests.
 
-- [ ] Classify the node-read links once for each detail and freshness read.
+- [x] Classify the node-read links once for each detail and freshness read.
   `orderByAttention` calls `edgeAttention` for each item. `showLinks` (through
   `renderRelationshipAttention`) and `showNeighborhood` (through
   `neighborhoodLayout`) call it for the same edges of `currentDetail()` with

@@ -140,6 +140,14 @@ class ViewerContractTests(RepoFixture):
         with self.assertRaises(IncompatibleOutput):
             self.check(valid, returncode=1)
 
+    def test_graph_edge_source_must_be_a_node(self):
+        valid = self.repo.cli("graph", "--state", "working")
+        self.check(valid)
+        changed = copy.deepcopy(valid)
+        changed["edges"][0]["source"] = "R404"
+        with self.assertRaises(IncompatibleOutput):
+            self.check(changed)
+
     def test_node_identity_and_relationship_ownership_are_checked(self):
         result = self.repo.cli("node", "R1", "--content", "--state", "working")
         with self.assertRaises(IncompatibleOutput):

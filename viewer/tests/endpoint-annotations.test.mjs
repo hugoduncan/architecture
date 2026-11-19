@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {detail, endpointAnnotation, neighborhoodLayout, initialFilters, graphViewState} from '../presentation.mjs';
+import {detail, endpointAnnotation, neighborhoodLayout, linkAttention, initialFilters, graphViewState} from '../presentation.mjs';
 import {emptyRegion, prepareRegion, startRegion, finishRegion, failRegion, staleRegion} from '../regions.mjs';
 
 const result = {nodes: [
@@ -14,7 +14,8 @@ function loadedGraph() {
 // Membership is observed through the layout that the app renders: endpoint nodes
 // are the displayed rows; total, hidden, and unknown are the per-side counts.
 const layout = (input, graph, types) =>
-  neighborhoodLayout(input, graph, null, types, graphViewState());
+  neighborhoodLayout(input, graph,
+    linkAttention([...input.incoming, ...input.outgoing], null), types, graphViewState());
 const endpoints = side => side.nodes.filter(node => node.type === 'endpoint');
 function nodeDetail() {
   const edge = {source: 'A', target: 'B', kind: 'addresses', pin: null, reviewable: true};
