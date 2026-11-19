@@ -238,3 +238,24 @@ pin, or viewer behavior was changed. D35 adds no relationship assertions.
   decision replacement rules if changing that choice; do not treat it as a word-only
   edit or infer relationship approval. Preservation cases A–C and integration/audit
   work remain unchecked. The result reference itself is now available for that review.
+
+## 2026-11-19 — Slice 4f: replace the explicit version choice
+
+- VIEW-D30 replaces VIEW-D7; retirement advances VIEW-D7 to revision 2. Retained
+  history has only the original revision 1 allocation. The manifest lists the
+  exact lifecycle exception for the later case-C comparison. No grouping value,
+  existing relationship target, pin, runtime, or dependency changed.
+- VIEW-D13 retains its unpinned dependency on retired VIEW-D7, with unresolved
+  applicability stated. New Addresses links are unassessed. No approval is claimed.
+- Maintenance retire preview failed before writes because the repository contains
+  `.psi/skills/terminology.md`, a symlink rejected by its navigation scan. Applied
+  the bounded definition/index/navigation edits directly under the protocol rules;
+  did not change symlinks or broaden maintenance tooling. Relationship build/check
+  passed. Existing maintenance behavior needs no task-scope code change.
+- Verification: real service-contract tests passed (19); catalog tests passed (32),
+  using `python3 -m unittest discover -s tests -p 'test_systura_viewer_contract.py'`
+  and `test_systura_catalog.py`. `git diff --check` passed. No new tests needed for
+  the modeled decision change; no mocks or Clojure changes. No separate actor-step
+  worktree or PR metadata was supplied. Full integration remains unchecked.
+- Next: cases A–C must distinguish the deliberate VIEW-D7 lifecycle change from
+  projection-only preservation. All slice-5 and final-audit items remain open.

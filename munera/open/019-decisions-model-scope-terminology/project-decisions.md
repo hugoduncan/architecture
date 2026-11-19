@@ -87,3 +87,15 @@
 - **Consequences:** Inventory and acceptance evidence must distinguish field names
   and result-format markers from stored values and paths. Any proposed departure
   cannot be justified by this task's compatibility decision.
+
+## 6. Replace the explicit viewer result-version decision
+
+- **Subject:** VIEW-D7's established systura/1 choice.
+- **Alternatives:** Treat the version as wording; change the same decision in place;
+  replace the decision under the material-change rules.
+- **Chosen alternative:** VIEW-D30 selects systura/2 and model-only result grouping.
+  Retire VIEW-D7 at revision 2; preserve its choice and retained revision 1 states.
+- **Rationale:** A breaking accepted-output change is material, not a terminology edit.
+- **Consequences:** The manifest permits this specific lifecycle/index change.
+  Existing incoming targets and missing pins remain unchanged. VIEW-D13 applicability
+  remains unresolved; no relationship approval is inferred. No new component.

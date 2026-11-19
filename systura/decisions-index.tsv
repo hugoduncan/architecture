@@ -53,9 +53,9 @@ VIEW-D27	systura-viewer	Provide three graph modes with fixed model-map coordinat
 VIEW-D28	systura-viewer	Bundle and wrap large neighborhoods without hiding attention	systura/systura-viewer/decisions/VIEW-D28-bundle-and-wrap-large-neighborhoods-without-hiding-attention.md
 VIEW-D29	systura-viewer	Use multi-select proposition type filters	systura/systura-viewer/decisions/VIEW-D29-use-multi-select-proposition-type-filters.md
 VIEW-D3	systura-viewer	Use a Request Token and Localhost by Default	systura/systura-viewer/decisions/VIEW-D3-use-a-request-token-and-localhost-by-default.md
+VIEW-D30	systura-viewer	Use the systura/2 Same-checkout CLI Contract	systura/systura-viewer/decisions/VIEW-D30-use-the-systura-2-same-checkout-cli-contract.md
 VIEW-D4	systura-viewer	Use a Dependency-light Python and Browser Stack	systura/systura-viewer/decisions/VIEW-D4-use-a-dependency-light-python-and-browser-stack.md
 VIEW-D5	systura-viewer	Use Same-origin HTTP and JSON	systura/systura-viewer/decisions/VIEW-D5-use-same-origin-http-and-json.md
 VIEW-D6	systura-viewer	Bind One Foreground Service to One Worktree	systura/systura-viewer/decisions/VIEW-D6-bind-one-foreground-service-to-one-worktree.md
-VIEW-D7	systura-viewer	Invoke a Same-checkout CLI Through Bounded Subprocesses	systura/systura-viewer/decisions/VIEW-D7-invoke-a-same-checkout-cli-through-bounded-subprocesses.md
 VIEW-D8	systura-viewer	Use Direct Semantic Inputs Before a Context Framework	systura/systura-viewer/decisions/VIEW-D8-use-direct-semantic-inputs-before-a-context-framework.md
 VIEW-D9	systura-viewer	Display Definition Content as Literal Text	systura/systura-viewer/decisions/VIEW-D9-display-definition-content-as-literal-text.md

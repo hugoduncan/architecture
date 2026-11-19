@@ -32,10 +32,16 @@ Implemented in task 015. See the [acceptance evidence](../../../munera/closed/01
 Expected benefits are not measured outcomes. Reviewable links remain unassessed
 and unpinned; implementation and tests do not establish approval or satisfaction.
 
+## Unresolved relationship review
+
+VIEW-D7 is retired and replaced by VIEW-D30 for the result-version change. The
+Depends on link below retains its original target and missing basis. Applicability
+under the replacement is not reconciled by task 019’s contract tests.
+
 ## Relationships
 
 - Addresses: [VIEW-R4 — Identify Model State and Evidence Scope](../requirements/VIEW-R4-identify-model-state-and-evidence-scope.md)
 - Addresses: [VIEW-R6 — Inspect the Evidence for a Local Link Review](../requirements/VIEW-R6-inspect-the-evidence-for-a-local-link-review.md)
 - Addresses: [VIEW-R16 — Use the Systura CLI for Model Operations](../requirements/VIEW-R16-use-the-systura-cli-for-model-operations.md)
 - Depends on: [VIEW-D2 — Check Material Revisions and Pins Before Confirmation](VIEW-D2-check-material-revisions-and-pins-before-confirmation.md)
-- Depends on: [VIEW-D7 — Invoke a Same-checkout CLI Through Bounded Subprocesses](VIEW-D7-invoke-a-same-checkout-cli-through-bounded-subprocesses.md)
+- Depends on: [VIEW-D7 — Invoke a Same-checkout CLI Through Bounded Subprocesses](archived/VIEW-D7-invoke-a-same-checkout-cli-through-bounded-subprocesses.md)

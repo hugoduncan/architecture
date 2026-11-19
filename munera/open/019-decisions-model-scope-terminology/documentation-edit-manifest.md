@@ -153,3 +153,20 @@ Current lock policy is explicitly CLI-D1, not the historical publication sequenc
 No numbered definition, revision, pin, stored index, or component changed.
 VIEW-D7 remains a separate materiality/replacement item, not silently reconciled
 by this descriptive reference.
+
+### 2026-11-19 — Material result-version choice
+
+VIEW-D30 replaces VIEW-D7 because accepting only systura/2 changes an established
+compatibility choice. VIEW-D30 starts at revision 1. VIEW-D7 is retired at revision
+2; its old choice remains unchanged, and outgoing relative paths are rebased.
+This is the explicit lifecycle exception to the baseline path/index freeze above,
+not a grouping-directory migration. Case-C comparison must allow only VIEW-D7’s
+active-to-archive row/path move, its lifecycle revision and navigation repair,
+VIEW-D30’s new row/file, and its derived relationship rows. All previously archived
+records and retained Git states remain unchanged. No model value or pin changes.
+
+The viewer index navigates to both decisions. VIEW-D13 keeps its original unpinned
+Depends on target, with its navigation repaired and unresolved applicability stated.
+Its revision stays 1: no governing choice or relationship target changes. VIEW-D30’s
+three Addresses assertions remain unpinned and unassessed, as in VIEW-D7. Structural
+checks and contract tests do not approve these relationships. No new component.

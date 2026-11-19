@@ -8,3 +8,4 @@ D8	systura	Require Minimum Proposition Fields	systura/systura/decisions/archived
 EM-D2	entity-model-protocol	Use Purpose-bounded Models and Qualified Identity	systura/entity-model-protocol/decisions/archived/EM-D2-use-purpose-bounded-models-and-qualified-identity.md
 VIEW-D11	systura-viewer	Start with Desktop Chromium Support	systura/systura-viewer/decisions/archived/VIEW-D11-start-with-desktop-chromium-support.md
 VIEW-D18	systura-viewer	Provide a model summary and a neighborhood diagram as the overview	systura/systura-viewer/decisions/archived/VIEW-D18-provide-a-model-summary-and-a-neighborhood-diagram-as-the-overview.md
+VIEW-D7	systura-viewer	Invoke a Same-checkout CLI Through Bounded Subprocesses	systura/systura-viewer/decisions/archived/VIEW-D7-invoke-a-same-checkout-cli-through-bounded-subprocesses.md

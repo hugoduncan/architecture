@@ -67,7 +67,7 @@ review evidence.
 
 - [VIEW-D5 — Use Same-origin HTTP and JSON](decisions/VIEW-D5-use-same-origin-http-and-json.md)
 - [VIEW-D6 — Bind One Foreground Service to One Worktree](decisions/VIEW-D6-bind-one-foreground-service-to-one-worktree.md)
-- [VIEW-D7 — Invoke a Same-checkout CLI Through Bounded Subprocesses](decisions/VIEW-D7-invoke-a-same-checkout-cli-through-bounded-subprocesses.md)
+- [VIEW-D7 — Invoke a Same-checkout CLI Through Bounded Subprocesses](decisions/archived/VIEW-D7-invoke-a-same-checkout-cli-through-bounded-subprocesses.md)
 - [VIEW-D8 — Use Direct Semantic Inputs Before a Context Framework](decisions/VIEW-D8-use-direct-semantic-inputs-before-a-context-framework.md)
 - [VIEW-D9 — Display Definition Content as Literal Text](decisions/VIEW-D9-display-definition-content-as-literal-text.md)
 - [VIEW-D10 — Restrict Service Resources and Origins](decisions/VIEW-D10-restrict-service-resources-and-origins.md)
@@ -208,3 +208,5 @@ CSS conventions, a component library, a graph layout engine, or a server framewo
 See [integration boundary and open design questions](INDEX/integration-boundary.md)
 for CLI/protocol boundaries, revision-and-pin checks, local delivery, supported versions,
 and remaining implementation choices. Partial implementation does not establish satisfaction.
+
+Current CLI compatibility: [VIEW-D30 — Use the systura/2 Same-checkout CLI Contract](decisions/VIEW-D30-use-the-systura-2-same-checkout-cli-contract.md). VIEW-D7 is retired.
