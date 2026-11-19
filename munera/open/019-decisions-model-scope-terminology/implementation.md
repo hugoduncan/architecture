@@ -174,3 +174,16 @@ pin, or viewer behavior was changed. D35 adds no relationship assertions.
   materiality review, then the maintained result reference and its consumers' links.
   The root optional-field rules now contain the source grammar; do not add a
   mandatory field or rewrite legacy source bytes. Cases A–C remain unverified.
+
+## 2026-11-19 — Slice 4b: independent development guidance
+
+- Updated the five independent guidance documents listed in the manifest. No
+  numbered definition, stored index, component, dependency, or runtime changed.
+  Kept the dated task-012 allocation account as historical evidence.
+- Verification: `python3 -m unittest discover -s tests -p
+  'test_systura_catalog.py'` passed (32 tests);
+  `python3 scripts/systura_relationships.py check` and `git diff --check` passed.
+  Tests use real catalog data, not mocks. No Clojure changes were needed.
+- Next: active-definition materiality review and the maintained result reference
+  remain in slice 4. No new tests are needed for this terminology-only slice;
+  cases A–C and full integration remain open.

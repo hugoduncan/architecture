@@ -106,3 +106,14 @@ edited. Numbered-definition materiality review remains for the next slice.
 The standalone protocol is byte-identical to the root; both skill symlinks remain
 unchanged. `skills/systura/SKILL.md` already distinguishes the protocols and needs
 no grouping correction.
+
+### 2026-11-19 — Independent development guidance
+
+Updated `systura/INDEX.md`, `systura/systura/glossary.md`,
+`systura/systura/navigation-maintenance.md`, `systura/systura/attachments.md`, and
+`systura/relationships.md`. Reviewed changes are non-material grouping terminology
+and implemented-contract status corrections. Storage, maintenance restrictions,
+relationship rules, and Subject meaning are unchanged. The dated task-012 allocation
+account retains “entity”; actual Systura Entities meanings remain unchanged.
+No numbered definition, title, revision, pin, index, archive, or retained source
+was edited. Active-definition review remains open.

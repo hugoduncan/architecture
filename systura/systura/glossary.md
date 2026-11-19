@@ -2,8 +2,10 @@
 
 Systura Decisions model
 : The grouping scope for requirements, decisions, qualities, and their relationships.
-  D35 selects model in place of entity for this scope. Current grammar, indexes,
-  CLI fields, and viewer labels still use entity pending task 019. This scope is
+  D35 selects model in place of entity for this scope. Current CLI results use
+  `model` under `systura/2`; viewer labels use Model. The headerless index column
+  retains its position and stored values. Optional legacy Entity source declarations
+  remain readable; Model is the preferred label. This scope is
   not an entity in Systura Entities. A proposition's Subject remains what it concerns.
 
 Systura Entities model

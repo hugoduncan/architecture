@@ -39,6 +39,7 @@ completes. Do not treat unchecked items as unresolved design choices.
 ## 4. Maintained documentation
 
 - [x] Update root protocol fields/path/index guidance and its standalone skill copy, preserving symlinks and the four-column headerless layout.
+- [x] Update independent development index, glossary, navigation, attachments, and relationship guidance; preserve dated task-012 allocation evidence.
 - [ ] Update independent development guidance and active definitions listed in the manifest; record materiality review and matching index-title edits where needed without inventing review evidence.
 - [ ] Write `systura/systura-cli/result-contract.md` with the complete envelope, operation payloads, pending/retained semantics, errors, source compatibility, and unchanged input boundaries; reconcile current locking behavior with CLI-D1.
 - [ ] Link that contract from the CLI index, revision-tooling guide, viewer integration boundary, and viewer README; update schema pointers in CLI/catalog/graph modules without deleting historical evidence links.

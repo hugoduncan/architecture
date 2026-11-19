@@ -14,7 +14,7 @@ artifact. It supplies supporting evidence only, not an obligation, choice,
 applicability condition, satisfaction criterion, assessment method, or dependency.
 
 Store attachments outside canonical definition locations, for example
-`systura/<entity>/attachments/`. Link to them with ordinary Markdown links outside
+`systura/<model>/attachments/`. Link to them with ordinary Markdown links outside
 `## Relationships`. No special manifest or link syntax is required. Attachments do
 not receive Systura proposition IDs, version counters, or assessment endpoints merely
 because they are attached.

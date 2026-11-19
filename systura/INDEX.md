@@ -5,8 +5,9 @@ records independent entity models. [D34](systura/decisions/D34-name-the-family-s
 selects these names without changing paths, IDs, or protocol lifecycles.
 
 [D35](systura/decisions/D35-call-the-decisions-grouping-scope-a-model.md) selects
-model for the Decisions grouping scope. Current schemas still use entity;
-[task 019](../munera/open/019-decisions-model-scope-terminology/design.md) tracks migration.
+model for the Decisions grouping scope. Current CLI results use `systura/2` and
+`model`;
+[task 019](../munera/open/019-decisions-model-scope-terminology/design.md) tracks the remaining documentation and preservation checks.
 
 ## Modeled subjects
 
@@ -27,7 +28,7 @@ model for the Decisions grouping scope. Current schemas still use entity;
   modeling process. Its independent KAOS view is separate; findings need reconciliation.
 - Systura Decisions — the development description below.
 
-The shared type and relationship indexes include all entities. Filter by entity
+The shared type and relationship indexes include all Decisions models. Filter by model
 when reading one subject. The independence rules below concern Systura Decisions'
 protocol and development description, not the KAOS skill model.
 
@@ -44,10 +45,10 @@ uses one operation lock and atomic replacement with multi-file recovery.
 This section describes Systura Decisions development: its requirements, decisions,
 qualities, and their relationships. Start with the [requirements index](requirements-index.tsv),
 [decisions index](decisions-index.tsv), or [qualities index](qualities-index.tsv),
-then read selected definitions. The `task-010-relation-aware-reviews` entity contains
+then read selected definitions. The `task-010-relation-aware-reviews` model contains
 implementation requirements R11–R16 and decisions D17–D20 for
 [task 010](../munera/closed/010-systura-relation-aware-review-tooling/design.md), separate
-from the general protocol design. Each index row contains ID, entity, title, and
+from the general protocol design. Each index row contains ID, model, title, and
 repository-root-relative path, separated by tabs with no header.
 
 The description is complete without consulting the separately maintained protocol

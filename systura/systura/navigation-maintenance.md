@@ -31,19 +31,19 @@ Exit 0 means valid preview/apply; exit 2 means a validation or operational error
 
 ## Authoritative input and scope
 
-Definitions remain authoritative. Title comes from `# ID Title`; entity, type, and
+Definitions remain authoritative. Title comes from `# ID Title`; model, type, and
 active/retired state come from canonical location. IDs are never inferred from prose
 or reassigned. Index output retains the four-column headerless TSV schema and sorts
 rows by ID. Existing empty indexes are preserved. Relationship output is regenerated
 from validated typed assertions, not independently edited.
 
-- `change` accepts title and/or path. Paths must retain ID/entity/type and lifecycle;
+- `change` accepts title and/or path. Paths must retain ID/model/type and lifecycle;
   use `retire`/`restore` for lifecycle changes. No exact title-to-slug conversion is
   required, so changing a title need not rename the file.
 - `retire`/`restore` move the definition and index row while preserving logical targets.
   Replacement choices and conflicting applicability still need explicit review.
 - `reindex` derives metadata from definitions, repairs links using old index locations,
-  and adds new definitions. It refuses missing formerly indexed IDs and entity/type
+  and adds new definitions. It refuses missing formerly indexed IDs and model/type
   reassignment. Do not discard the old index before repairing a manual move.
 
 Commands repair supported incoming navigation links, including from archived sources,

@@ -57,7 +57,7 @@ Addresses requires no Depends on assertion and is not a validity dependency.
 [D31](systura/decisions/D31-express-requirement-refinement-explicitly.md) adds Refines
 from child requirement to parent requirement, using an unpinned logical target.
 Both endpoints must be requirements. Reject self-links and cycles in the refinement
-subgraph, including archived and cross-entity records. Multiple parents are allowed
+subgraph, including archived and cross-model records. Multiple parents are allowed
 with explicit contribution rationale. The link does not imply complete coverage,
 individual/joint satisfaction, AND/OR grouping, inheritance, or approval. Do not infer
 inverse/transitive assertions. Review adequacy when meaning changes; Refines does
@@ -102,7 +102,7 @@ source-id\trelation\ttarget-id
 ```
 
 Rows are sorted lexicographically by the three columns. An empty edge set produces
-an empty file. Resolve endpoint titles, paths, entities, and status through the
+an empty file. Resolve endpoint titles, paths, models, and status through the
 proposition indexes rather than duplicating them here.
 
 Include edges from active and archived definitions. An edge from an archived
