@@ -66,7 +66,7 @@ try {
       reason: 'No pin'})), addresses: []}}});
   const openDrawerRows = () => [...target.querySelectorAll('article')]
     .filter(row => row.querySelector('details').open)
-    .map(row => row.querySelector('p').textContent.split(' · ')[0]);
+    .map(row => row.querySelector('p').textContent.split('; ')[0]);
   renderFindingsAttention(target, findingsAttention(drawerRead(['D1', 'D2', 'D3'])), select);
   [...target.querySelectorAll('article')].find(row => row.textContent.includes('R1 → D2'))
     .querySelector('details').open = true;

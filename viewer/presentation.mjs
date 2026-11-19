@@ -605,7 +605,7 @@ export function topLevelScopes(outgoing) {
         }
       }
       const links = graph.edges.filter(edge =>
-        ['addresses', 'depends-on'].includes(edge.kind) && scope.has(edge.target));
+        edge.reviewable && scope.has(edge.target));
       return {node, descendantCount: scope.size - 1,
         sourceCount: new Set(links.map(edge => edge.source)).size,
         attention: scopeAttention(links)};

@@ -2268,3 +2268,15 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
 ## 2026-11-18 — code-shaper review 24
 
 - Added 2 steps to be addressed. The design-status step is still open.
+
+## 2026-11-18 — review follow-up 59: code-shaper review 24
+
+- Addressed 2 review steps. `topLevelScopes` filters scope links on
+  `edge.reviewable`. `linkText(edge, message)` in `viewer/render.mjs` gives
+  one form (`source → target; kind; message`) for the neighborhood row, the
+  map link summary, the top-level card disclosure, and the findings drawer;
+  the `render.html` drawer check splits on `; `.
+- Node tests (123), the renderer check, and the findings-freshness check
+  pass. Doc counts unchanged.
+- Design-status step still blocked: it requires a `design.md` edit; this pass
+  has `design.md` as read-only context.

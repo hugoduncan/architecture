@@ -1631,7 +1631,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
 
 ## Code-shaper review 24 follow-up — 2026-11-18
 
-- [ ] Read the reviewable rule from the edge in `topLevelScopes`
+- [x] Read the reviewable rule from the edge in `topLevelScopes`
   (`viewer/presentation.mjs`). The scope links filter writes
   `['addresses', 'depends-on'].includes(edge.kind)`. The graph read already
   supplies this rule: the viewer contract
@@ -1642,7 +1642,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
   change of reviewable kinds must find it by search. Use `edge.reviewable`.
   Run the Node tests.
 
-- [ ] Use one text form for a link row. The task writes the source, target,
+- [x] Use one text form for a link row. The task writes the source, target,
   kind, and attention message of one link in four places with three
   separators: the neighborhood row and the model-map link summary use
   `source → target; kind; message`, the top-level card disclosure uses

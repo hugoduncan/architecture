@@ -100,6 +100,11 @@ function setDisclosureIdentity(disclosure, identity) {
   disclosure.dataset.disclosure = JSON.stringify(identity);
 }
 
+// One text form for a link row in the neighborhood, map, cards, and drawer.
+function linkText(edge, message) {
+  return `${edge.source} → ${edge.target}; ${edge.kind}; ${message}`;
+}
+
 // Graph controls are native links to a constant local fragment; authored IDs never
 // become URLs. The identity restores focus across render replacement.
 function graphLink(document, text, identity, id, label, select) {
@@ -457,13 +462,13 @@ export function renderNeighborhoodLayout(container, input, select, expand) {
         const identity = [direction, ...edgeIdentity(edge)];
         const control = graphLink(document, side.compact ? edge.endpoint : name,
           identity, edge.endpoint,
-          `Open ${name}; ${edge.source} → ${edge.target}; ${edge.kind}; ${attention.message}`, select);
+          `Open ${name}; ${linkText(edge, attention.message)}`, select);
         control.title = name;
         const title = element(document, 'span', name);
         title.className = 'neighborhood-focus-title';
         row.dataset.attention = attention.group;
         row.append(control, title, element(document, 'p',
-          `${edge.source} → ${edge.target}; ${edge.kind}; ${attention.message}`));
+          linkText(edge, attention.message)));
         const metadata = element(document, 'details');
         setDisclosureIdentity(metadata, identity);
         metadata.append(element(document, 'summary', 'Separate annotations'),
@@ -546,7 +551,7 @@ export function renderFindingsAttention(container, input, select) {
     for (const item of items) {
       const row = element(document, 'article');
       row.append(element(document, 'p',
-        `${item.edge.source} → ${item.edge.target} · ${item.edge.kind} · ${item.message}`));
+        linkText(item.edge, item.message)));
       const facts = element(document, 'details');
       setDisclosureIdentity(facts, [retained, group, ...edgeIdentity(item.edge)]);
       facts.append(element(document, 'summary', 'Exact freshness facts'));
@@ -834,7 +839,7 @@ export function renderTopLevelCards(container, input, select) {
       facts.append(element(document, 'summary', `Freshness annotations for ${card.node.id}`));
       for (const item of card.attention.items) {
         facts.append(element(document, 'p',
-          `${item.edge.source} → ${item.edge.target}; ${item.edge.kind}: ${item.message}`),
+          linkText(item.edge, item.message)),
         fields(document, freshnessFacts(item)));
       }
       row.append(facts);
@@ -883,7 +888,7 @@ export function renderModelMap(container, input, select) {
     setDisclosureIdentity(row, edgeIdentity(edge));
     row.dataset.selected = String(item.selected);
     row.append(element(document, 'summary',
-      `${item.selected ? 'Selected link: ' : ''}${edge.source} → ${edge.target}; ${edge.kind}; ${attention.message}`),
+      `${item.selected ? 'Selected link: ' : ''}${linkText(edge, attention.message)}`),
     fields(document, {graph: edge, freshness: freshnessFacts(attention)}));
     facts.append(row);
   });
