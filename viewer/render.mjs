@@ -1,5 +1,5 @@
 import {edgeIdentity, edgeKey} from './basis.mjs';
-import {representation, priority, regionIntents, nestedIntents, listMembership, detailFreshness, endpointAnnotation, orderByAttention, freshnessFacts, graphFacts, attentionCounts} from './presentation.mjs';
+import {representation, priority, regionIntents, nestedIntents, listMembership, detailFreshness, endpointAnnotation, orderByAttention, freshnessFacts, graphFacts, attentionCounts, needsAttention} from './presentation.mjs';
 
 // Keep local interaction state across replacement, without relying on graph labels.
 export function preserveRenderInteraction(container, render) {
@@ -202,7 +202,7 @@ export function renderList(container, input, select) {
     line.className = 'proposition-line';
     line.append(button(document, `${item.id}: ${item.title}`, item.id, select));
     const attention = input.outgoing.attention[item.id];
-    if (attention.attention || attention.unknown) {
+    if (needsAttention(attention)) {
       line.append(element(document, 'span',
         `Outgoing links: ${attentionCounts(attention)} (freshness observation).`));
     }

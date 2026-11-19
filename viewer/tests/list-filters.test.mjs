@@ -30,7 +30,8 @@ test('multi-type and attention filters combine with independent whole-graph excl
   assert.equal(view.total, 4);
   assert.equal(view.outgoing.attention.D1.attention, 1);
   assert.equal(view.outgoing.attention.D2.unknown, 1);
-  assert.equal(view.outgoing.attention.R1.retainSource, false); // Incoming attention does not retain a target.
+  // Incoming attention does not retain a target: the attention filter alone keeps only the sources.
+  assert.deepEqual(ids(list(graph, '', filtersWith({attention: true}), region)), ['D1', 'D2']);
   // Only the single-value filters are select facets; type has its own hidden count.
   assert.deepEqual(Object.keys(view.facets).sort(), ['entity', 'lifecycle']);
   assert.equal(modelSummary(graph).type[0].count, 2);

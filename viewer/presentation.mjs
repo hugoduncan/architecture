@@ -5,7 +5,11 @@ import {sameEdge, statusEntries, exactStatusEntry} from './basis.mjs';
 // select filters. The type filter is a multi-select array with its own match.
 const facetNames = ['entity', 'type', 'lifecycle'];
 const selectFacets = ['entity', 'lifecycle'];
-const nodeTypes = ['requirements', 'decisions', 'qualities'];
+// The one list of proposition types and graph modes. index.html labels them, and
+// app.mjs checks its controls against these lists at start.
+export const nodeTypes = ['requirements', 'decisions', 'qualities'];
+// Each graph mode names its panel ID.
+export const graphModes = ['neighborhood', 'top-level', 'model-map'];
 
 // Group items into a Map by key(item). Groups and members keep first-seen order.
 function groupBy(items, key) {
@@ -35,7 +39,7 @@ export function listItems(outgoing, search, filters) {
     type: node => filters.type.includes(node.type),
     ...Object.fromEntries(selectFacets.map(name => [name,
       node => !filters[name] || node[name] === filters[name]])),
-    attention: node => !filters.attention || attention[node.id].retainSource,
+    attention: node => !filters.attention || needsAttention(attention[node.id]),
   };
   const items = graph.nodes.filter(node =>
     Object.values(matches).every(match => match(node))
@@ -341,13 +345,17 @@ function tally(items) {
   return {items, attention: count('attention'), unknown: count('unknown')};
 }
 
+// One rule: a summary needs attention when it has an attention or unknown link.
+export function needsAttention(summary) {
+  return summary.attention > 0 || summary.unknown > 0;
+}
+
 function attentionSummary(edges, region) {
   // Duplicate rows in an observation do not inflate edge counts. Ambiguous status
   // entries still yield unknown, rather than an arbitrary classification.
   const unique = edges.filter((edge, index) =>
     edges.findIndex(candidate => sameEdge(candidate, edge)) === index);
-  const summary = tally(unique.map(edge => ({edge, ...edgeAttention(edge, region)})));
-  return {...summary, retainSource: summary.items.some(item => item.group !== 'other')};
+  return tally(unique.map(edge => ({edge, ...edgeAttention(edge, region)})));
 }
 
 const findingsOrder = attentionComparator(item => item.rank, (a, b) =>
@@ -466,7 +474,7 @@ function bundleKey(selected, direction, kind) {
 export function graphViewTransition(state, action) {
   switch (action.type) {
     case 'mode':
-      if (!['neighborhood', 'top-level', 'model-map'].includes(action.mode)) {
+      if (!graphModes.includes(action.mode)) {
         throw new RangeError(`Unknown graph mode: ${action.mode}`);
       }
       return action.mode === state.mode ? state : {...state, mode: action.mode};

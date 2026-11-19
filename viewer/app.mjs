@@ -1,10 +1,19 @@
 import {edgeKey, exactStatusEntry, sameEdge} from './basis.mjs';
 import {ReadDriver} from './driver.mjs';
-import {basisMessage, evidenceAgreement, evidenceDetails, basisSelection, listItems, outgoingAttention, topLevelScopes, modelMapLayout, modelSummary, detail, retainedHistory, historicalText, structuralFindings, freshnessFindings, findingsAttention, regionAvailability, graphViewState, graphViewTransition, linkAttention, neighborhoodLayout, topLevelCards, modelMap, initialFilters} from './presentation.mjs';
+import {basisMessage, evidenceAgreement, evidenceDetails, basisSelection, listItems, outgoingAttention, topLevelScopes, modelMapLayout, modelSummary, detail, retainedHistory, historicalText, structuralFindings, freshnessFindings, findingsAttention, regionAvailability, graphViewState, graphViewTransition, linkAttention, neighborhoodLayout, topLevelCards, modelMap, initialFilters, graphModes, nodeTypes} from './presentation.mjs';
 import {emptyRegion, regionDisplay} from './regions.mjs';
 import {preserveRenderInteraction, renderModelMap, renderTopLevelCards, renderNeighborhoodLayout, renderFindingsAttention, renderEvidenceComparison, renderEvidenceAgreement, renderEvidenceFacts, renderEvidenceEndpoint, renderBasis, renderHistory, renderHistoricalText, renderDetailFreshness, renderFreshnessFindings, renderStructuralFindings, renderMembership, renderRelationshipTitles, renderRelationshipAttention, renderSummary, renderFilters, renderList, renderRegionObservation, renderDetail} from './render.mjs';
 
 const byId = id => document.getElementById(id);
+// The mode and type controls must offer exactly the lists that the app uses.
+function checkControls(id, selector, values) {
+  const offered = [...byId(id).querySelectorAll(selector)].map(control => control.value);
+  if (JSON.stringify(offered) !== JSON.stringify(values)) {
+    throw new Error(`#${id} offers ${offered.join(', ')}; expected ${values.join(', ')}`);
+  }
+}
+checkControls('graph-mode', 'option', graphModes);
+checkControls('filter-type', 'input', nodeTypes);
 const driver = new ReadDriver();
 // graphState owns the selection; only select and Back change it.
 let graphState = graphViewState();
@@ -121,9 +130,7 @@ function showListPane() {
 function showGraph() {
   const {mode} = graphState;
   byId('graph-mode').value = mode;
-  byId('neighborhood').hidden = mode !== 'neighborhood';
-  byId('top-level').hidden = mode !== 'top-level';
-  byId('model-map').hidden = mode !== 'model-map';
+  for (const name of graphModes) byId(name).hidden = mode !== name;
   byId('overview-observation').hidden = mode === 'neighborhood';
   if (mode !== 'neighborhood') showObservation(byId('overview-observation'), region('graph'));
   if (mode === 'top-level') showTopLevel();
@@ -260,12 +267,12 @@ function show() {
     {failed: Boolean(structural.failure),
       changeCategory: value => { categories.structural = value; show(); }}));
   const freshness = region('freshness');
-  if (changed(byId('findings-attention-summary'), [freshness])) {
+  // The summary text belongs to the same render as the drawer content.
+  update(byId('findings-attention-content'), [freshness], () => {
     const attention = findingsAttention(freshness);
     byId('findings-attention-summary').textContent = attention.message;
-    preserveRenderInteraction(byId('findings-attention-content'), () =>
-      renderFindingsAttention(byId('findings-attention-content'), attention, select));
-  }
+    renderFindingsAttention(byId('findings-attention-content'), attention, select);
+  });
   update(byId('freshness-content'), [freshness.good, freshness.failure, categories.freshness], () => renderFreshnessFindings(byId('freshness-content'),
     freshness.good ? freshnessFindings(freshness.good.result, categories.freshness) : null, select,
     {failed: Boolean(freshness.failure), inspect,

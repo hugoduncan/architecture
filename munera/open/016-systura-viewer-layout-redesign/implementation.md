@@ -2300,3 +2300,19 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
 ## 2026-11-18 — code-shaper review 26
 
 - Added 3 steps to be addressed. The design-status step is still open.
+
+## 2026-11-18 — review follow-up 61: code-shaper review 26
+
+- Addressed 3 review steps. `needsAttention(summary)` beside `tally` replaces
+  `retainSource` in `listItems` and the row mark in `renderList`; the
+  list-filters test asserts that the attention filter keeps only the sources.
+  `graphModes` and `nodeTypes` are exported from `presentation.mjs`;
+  `graphViewTransition` and the `showGraph` panel loop use `graphModes`, and
+  `app.mjs` checks at start that `#graph-mode` and `#filter-type` offer the
+  two lists in order (labels stay in `index.html`). The findings attention
+  render uses `update` on `#findings-attention-content` and sets the summary
+  text in the same render.
+- Node tests (123), the renderer check, the four keyboard flows, and the
+  facets, layout, and findings-freshness checks pass. Doc counts unchanged.
+- Design-status step still blocked: it requires a `design.md` edit; this pass
+  has `design.md` as read-only context.

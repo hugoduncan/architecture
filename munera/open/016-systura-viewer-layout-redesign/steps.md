@@ -1687,7 +1687,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
 
 ## Code-shaper review 26 follow-up — 2026-11-18
 
-- [ ] Use one rule for "this source has outgoing links that need attention or
+- [x] Use one rule for "this source has outgoing links that need attention or
   are unknown". `attentionSummary` (`viewer/presentation.mjs`) adds
   `retainSource: items.some(item => item.group !== 'other')` to every summary,
   and `listItems` filters on it. `renderList` (`viewer/render.mjs`) decides the
@@ -1701,7 +1701,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
   `viewer/tests/list-filters.test.mjs` to assert the list behaviour. Run the
   Node tests and the renderer check.
 
-- [ ] State the graph modes and the proposition types once. The three modes
+- [x] State the graph modes and the proposition types once. The three modes
   are written in `index.html` (`#graph-mode` options), in
   `graphViewTransition` (`['neighborhood', 'top-level', 'model-map']`), and in
   `showGraph` (`viewer/app.mjs`, one `hidden` line for each panel ID). The
@@ -1716,7 +1716,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
   order. Run the Node tests, the keyboard flows, and the facets and layout
   browser checks.
 
-- [ ] Key the findings attention render on the container that it renders.
+- [x] Key the findings attention render on the container that it renders.
   `show()` (`viewer/app.mjs`) calls `changed(byId('findings-attention-summary'),
   [freshness])` and then calls `preserveRenderInteraction` on
   `#findings-attention-content`. All other render boundaries key the container
