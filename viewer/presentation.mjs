@@ -579,31 +579,15 @@ export function topLevelScopes(outgoing) {
     const items = new Set(links.map(edge => classifiedItem(outgoing, edge)));
     return tally([...items]);
   };
-  const requirements = new Map(graph.nodes.filter(node => node.type === 'requirements')
-    .map(node => [node.id, node]));
+  const {children} = requirementRefinements(graph);
   // Sources of refines links have a parent, so they are not roots.
-  const refining = new Set();
-  const children = new Map();
-  for (const edge of graph.edges) {
-    if (edge.kind !== 'refines') continue;
-    refining.add(edge.source);
-    if (!requirements.has(edge.source) || !requirements.has(edge.target)) continue;
-    const ids = children.get(edge.target) ?? new Set();
-    ids.add(edge.source);
-    children.set(edge.target, ids);
-  }
-  const items = [...requirements.values()]
-    .filter(node => node.lifecycle === 'active' && !refining.has(node.id))
+  const refining = new Set(graph.edges.filter(edge => edge.kind === 'refines')
+    .map(edge => edge.source));
+  const items = graph.nodes
+    .filter(node => node.type === 'requirements' && node.lifecycle === 'active'
+      && !refining.has(node.id))
     .map(node => {
-      const scope = new Set([node.id]);
-      const pending = [node.id];
-      while (pending.length) {
-        for (const child of children.get(pending.pop()) ?? []) {
-          if (scope.has(child)) continue;
-          scope.add(child);
-          pending.push(child);
-        }
-      }
+      const scope = reachable(node.id, id => children.get(id));
       const links = graph.edges.filter(edge =>
         edge.reviewable && scope.has(edge.target));
       return {node, descendantCount: scope.size - 1,
@@ -638,33 +622,46 @@ export function topLevelCards(scoped, listed) {
       : scopes.length === 0 ? 'no-roots' : visible === 0 ? 'no-match' : 'ready'};
 }
 
-// Collapse mutually reachable requirements for levels only. Iterative traversal
-// bounds cycles without a call-stack limit; original nodes and edges stay intact.
-function refinementLevels(graph) {
-  const parents = new Map(graph.nodes.filter(node => node.type === 'requirements')
-    .map(node => [node.id, new Set()]));
+// The refinement relation between requirements: refines links whose two
+// endpoints are requirements. parents maps a source to its targets, children a
+// target to its sources; each requirement ID has an entry in both.
+function requirementRefinements(graph) {
+  const ids = graph.nodes.filter(node => node.type === 'requirements').map(node => node.id);
+  const parents = new Map(ids.map(id => [id, new Set()]));
+  const children = new Map(ids.map(id => [id, new Set()]));
   for (const edge of graph.edges) {
-    if (edge.kind === 'refines' && parents.has(edge.source) && parents.has(edge.target)) {
-      parents.get(edge.source).add(edge.target);
-    }
+    if (edge.kind !== 'refines' || !parents.has(edge.source) || !parents.has(edge.target)) continue;
+    parents.get(edge.source).add(edge.target);
+    children.get(edge.target).add(edge.source);
   }
-  const reachable = new Map();
-  for (const id of parents.keys()) {
-    const seen = new Set();
-    const pending = [id];
-    while (pending.length) {
-      const current = pending.pop();
-      if (seen.has(current)) continue;
-      seen.add(current);
-      pending.push(...parents.get(current));
-    }
-    reachable.set(id, seen);
+  return {parents, children};
+}
+
+// The IDs reachable from start through next, start included. Iterative traversal
+// bounds cycles without a call-stack limit.
+function reachable(start, next) {
+  const seen = new Set();
+  const pending = [start];
+  while (pending.length) {
+    const current = pending.pop();
+    if (seen.has(current)) continue;
+    seen.add(current);
+    pending.push(...next(current) ?? []);
   }
+  return seen;
+}
+
+// Collapse mutually reachable requirements for levels only; original nodes and
+// edges stay intact.
+function refinementLevels(graph) {
+  const {parents} = requirementRefinements(graph);
+  const ancestors = new Map([...parents.keys()].map(id =>
+    [id, reachable(id, current => parents.get(current))]));
   const componentOf = new Map();
   const components = [];
   for (const id of [...parents.keys()].sort()) {
     if (componentOf.has(id)) continue;
-    const members = [...reachable.get(id)].filter(other => reachable.get(other).has(id));
+    const members = [...ancestors.get(id)].filter(other => ancestors.get(other).has(id));
     const component = {members, parents: new Set(), level: null};
     components.push(component);
     for (const member of members) componentOf.set(member, component);
