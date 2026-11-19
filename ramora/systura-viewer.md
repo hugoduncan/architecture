@@ -47,7 +47,7 @@ measurements are complete. Narrow pages still require long scrolling. The later
 review follow-ups corrected long-ID map overlap and stale documentation. Test
 review follow-ups then removed test-only product code and changed many tests.
 Code-shaper review follow-ups then simplified product code and added tests.
-Now 124 Node tests pass. The last full viewer run followed implementation
+Now 123 Node tests pass. The last full viewer run followed implementation
 review 10 and ran in the foreground: all 146 viewer Python tests passed,
 including the 4 launcher tests; it covers all earlier follow-ups. The full Systura Python
 regression (408 tests) was last run in slice 5a. No manual visual,

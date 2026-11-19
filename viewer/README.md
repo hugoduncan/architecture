@@ -202,7 +202,7 @@ tests. Later test-review changes removed test-only product code (the legacy SVG
 neighborhood path, the default links destination of `renderDetail`, and
 test-only presentation exports) and changed many tests. Code-shaper
 review follow-ups then simplified product code and added tests. `node --test
-viewer/tests/*.test.mjs` now runs 124 tests, and all pass. The last full viewer
+viewer/tests/*.test.mjs` now runs 123 tests, and all pass. The last full viewer
 run followed implementation review 10 (after code-shaper reviews 11–20) and ran
 in the foreground (about 24 min): all 146 viewer Python tests passed, including
 the 4 launcher tests. That run

@@ -259,9 +259,3 @@ test('annotation disclosures refer to the read, not copy its diagnostics', () =>
   assert.deepEqual(graphFacts({title: 'T', type: 'requirements', observation: region.good.observation,
     cause: ''}), {title: 'T', type: 'requirements', observation: reference, cause: null});
 });
-
-test('links order rejects a link that is not in the classified detail input', () => {
-  const edge = {source: 'R1', target: 'A', endpoint: 'A', kind: 'refines', pin: null, reviewable: false};
-  const links = linkAttention({node: {id: 'R1'}, incoming: [], outgoing: [edge]}, null);
-  assert.throws(() => orderByAttention([{edge: {...edge}}], links), /not in the classified detail input/);
-});

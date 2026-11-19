@@ -1394,7 +1394,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
 
 ## Test review 22 follow-up — 2026-11-18
 
-- [ ] Remove the test "links order rejects a link that is not in the
+- [x] Remove the test "links order rejects a link that is not in the
   classified detail input" from `viewer/tests/attention.test.mjs`. It asserts
   a product guard of `orderByAttention` with `assert.throws` and its error
   text. The guard is a programming-error check, not observable behaviour of
@@ -1402,7 +1402,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
   ("the product guards stay"). Keep the guard. Run the Node tests and update
   the doc counts if the count changes.
 
-- [ ] Do not tie the map anchor checks to the path encoding.
+- [x] Do not tie the map anchor checks to the path encoding.
   `pathEnds` in `viewer/tests/model-map.test.mjs` takes the 1st/2nd and
   7th/8th numbers of the first subpath, so it requires one cubic `C` segment
   directly after `M`. A change to a quadratic curve, a polyline, or a

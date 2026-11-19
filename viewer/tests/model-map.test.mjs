@@ -13,10 +13,26 @@ const positions = layout => layout.clusters.flatMap(cluster => cluster.nodes);
 
 // The app reads map coordinates through modelMap; refinement order is relative y.
 const map = graph => modelMap(modelMapLayout(graph), list(graph), null);
-// The first point of a link path, and the end point of its first curve segment.
+// The first and last points of the link subpath (the first subpath; the
+// arrowhead follows). Reads absolute M/L/H/V/C/S/Q/T commands of any count.
 const pathEnds = path => {
-  const [x1, y1, , , , , x2, y2] = path.match(/^M ([^M]*)/)[1].match(/-?[\d.]+/g).map(Number);
-  return {start: {x: x1, y: y1}, end: {x: x2, y: y2}};
+  const arity = {M: 2, L: 2, H: 1, V: 1, C: 6, S: 4, Q: 4, T: 2};
+  const commands = [...path.matchAll(/([A-Za-z])([^A-Za-z]*)/g)];
+  let start = null;
+  let point = null;
+  for (const [index, [, command, args]] of commands.entries()) {
+    if (command === 'M' && index > 0) break;
+    assert.ok(command in arity, `absolute command expected, got ${command}`);
+    const numbers = (args.match(/-?[\d.]+(?:e-?\d+)?/g) ?? []).map(Number);
+    for (let at = 0; at + arity[command] <= numbers.length; at += arity[command]) {
+      const values = numbers.slice(at, at + arity[command]);
+      point = command === 'H' ? {x: values[0], y: point.y}
+        : command === 'V' ? {x: point.x, y: values[0]}
+        : {x: values.at(-2), y: values.at(-1)};
+      start ??= point;
+    }
+  }
+  return {start, end: point};
 };
 // A point lies on a node box: inside it and on one of its edges.
 const onBoundary = (point, box, {width, height}) => {

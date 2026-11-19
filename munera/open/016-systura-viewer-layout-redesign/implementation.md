@@ -2101,3 +2101,15 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
 ## 2026-11-18 — test review 22
 
 - Added 2 steps to be addressed. The design-status step is still open.
+
+## 2026-11-18 — review follow-up 50: test review 22
+
+- Addressed 2 review steps. Removed the `orderByAttention` guard test (the
+  guard stays). `pathEnds` in `model-map.test.mjs` now interprets the absolute
+  `M`/`L`/`H`/`V`/`C`/`S`/`Q`/`T` commands of the link subpath and takes its
+  first and last points; boundary and distinct-path checks kept. Product code
+  and `render.html` unchanged, so the renderer check was not rerun.
+- 123 Node tests pass. Doc counts updated (124 → 123) in `viewer/README.md`,
+  `ramora/systura-viewer.md`, `munera/plan.md`.
+- Design-status step still blocked: it requires a `design.md` edit; this pass
+  has `design.md` as read-only context.
