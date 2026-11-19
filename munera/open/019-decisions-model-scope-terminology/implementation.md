@@ -203,3 +203,20 @@ pin, or viewer behavior was changed. D35 adds no relationship assertions.
   definitions. Reconcile that choice under revision/replacement rules while writing
   the maintained result reference. Remaining usage edits and preservation cases
   A–C are still open. No full-regression or browser claim for this slice.
+
+## 2026-11-19 — Slice 4d: maintained usage and workflow terminology
+
+- Updated the six usage/workflow surfaces in the manifest to model terminology
+  and the implemented `systura/2` marker. No runtime, component, dependency,
+  numbered definition, revision, pin, or stored index changed. No new tests are
+  needed for these wording-only edits; existing pure viewer tests cover the
+  described filtering, grouping, and admission behavior.
+- Verification: `node --test viewer/tests/*.test.mjs` passed all 124 tests;
+  `python3 scripts/systura_relationships.py check` and `git diff --check` passed.
+  No mocks or Clojure changes. Workflow frontmatter and data flow are unchanged;
+  the workflow skill's runtime documentation is absent from this checkout, and
+  no workflow reload/runtime execution is claimed.
+- Next: reconcile VIEW-D7 and write/link the complete maintained result reference.
+  Current usage now states the implemented version, but that does not resolve
+  VIEW-D7's explicit older choice. Preservation cases A–C, browser smoke, full
+  regression, and final audit remain open.

@@ -44,7 +44,7 @@ completes. Do not treat unchecked items as unresolved design choices.
 - [ ] Reconcile VIEW-D7’s explicit result-version choice with the maintained result reference; record its materiality treatment without inventing review evidence.
 - [ ] Write `systura/systura-cli/result-contract.md` with the complete envelope, operation payloads, pending/retained semantics, errors, source compatibility, and unchanged input boundaries; reconcile current locking behavior with CLI-D1.
 - [ ] Link that contract from the CLI index, revision-tooling guide, viewer integration boundary, and viewer README; update schema pointers in CLI/catalog/graph modules without deleting historical evidence links.
-- [ ] Update remaining maintained usage examples and workflow sections from the manifest, retaining archived definitions, dated accounts, actual entity meanings, and task-018 content.
+- [x] Update remaining maintained usage examples and workflow sections from the manifest, retaining archived definitions, dated accounts, actual entity meanings, and task-018 content.
 
 ## 5. Preservation and integration evidence
 

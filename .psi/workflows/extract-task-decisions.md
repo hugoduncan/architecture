@@ -50,7 +50,7 @@ Inspect relevant diffs when needed. Do not mine unrelated history. Implementatio
 
 A candidate must have evidence of a selected choice, govern future project work beyond this task, and be significant enough to retain. Exclude progress reports, local workarounds, unresolved alternatives, rejected proposals, and generic lessons better suited to mementum.
 
-For each candidate, identify its subject, selected alternative, evidence, and existing model coverage. Read plausible matches, including archived decisions. Choose the existing project entity that governs the subject; do not default to the task entity or broaden task-specific scope. If entity or scope is ambiguous, skip and report it.
+For each candidate, identify its subject, selected alternative, evidence, and existing model coverage. Read plausible matches, including archived decisions. Choose the existing project model that governs the subject; do not default to the task model or broaden task-specific scope. If model or scope is ambiguous, skip and report it.
 
 - Already represented: skip; repeated runs must not create duplicates or cosmetic updates.
 - New supporting detail: update an existing decision only after an explicit non-materiality judgment under the project protocol.
@@ -58,7 +58,7 @@ For each candidate, identify its subject, selected alternative, evidence, and ex
 
 ## 4. Prepare definitions
 
-Allocate unused IDs using project conventions. Check all active and archived types and retained identity history; never reuse an ID for another proposition. New definitions start at revision 1 in `systura/<entity>/decisions/<ID>-<title-slug>.md`.
+Allocate unused IDs using project conventions. Check all active and archived types and retained identity history; never reuse an ID for another proposition. New definitions start at revision 1 in `systura/<model>/decisions/<ID>-<title-slug>.md`.
 
 Include every required decision field: Subject, Alternatives, Chosen alternative, Rationale, and Consequences. Cite task paths/sections and relevant exact commits outside Relationships. Keep governing meaning self-contained. Mark missing rationale, alternatives, or consequences `Unknown` with the open question; never invent them. Subject and chosen alternative must be evidenced. Distinguish expected benefits from observed results and preserve any recorded commitment limits.
 

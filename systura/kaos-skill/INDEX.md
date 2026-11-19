@@ -8,7 +8,7 @@ or correct: inspect its status, evidence, and review history.
 
 Search the shared [requirements](../requirements-index.tsv),
 [decisions](../decisions-index.tsv), and [qualities](../qualities-index.tsv)
-indexes for entity `kaos-skill`. Each row gives the complete proposition definition.
+indexes for model `kaos-skill`. Each row gives the complete proposition definition.
 Use the [relationship index](../relationships-index.tsv) for declared connections.
 
 | IDs | Recorded meaning |

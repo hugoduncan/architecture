@@ -2,7 +2,7 @@
 
 ## Purpose and boundary
 
-This entity describes the command-line tooling as an enduring product: what it must
+This model describes the command-line tooling as an enduring product: what it must
 help people and agents accomplish, independently of a particular implementation task.
 It is separate from the Systura protocol's general requirements and the task-012
 implementation model. No task records are moved, superseded, or silently reallocated.

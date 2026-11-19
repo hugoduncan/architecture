@@ -45,7 +45,7 @@ Task 015 extends the read-only features. See the
 127.0.0.1 for one canonical worktree and serves packaged assets and JSON on one
 origin. Python 3.10+, Git, and current desktop Chromium are the selected baseline.
 
-The same-checkout CLI supplies validated `systura/1` results through six fixed
+The same-checkout CLI supplies validated `systura/2` results through six fixed
 commands: graph, node, validate, status, history, and resolve. Model reads use the
 selected working or HEAD state. History and resolve use retained state. Evidence
 uses working status, HEAD source and target nodes, and conditional retained resolve.

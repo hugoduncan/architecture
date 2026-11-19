@@ -132,3 +132,13 @@ approve those relationships. Existing dated implementation statements are retain
 
 VIEW-D7 remains unchanged: its explicit `systura/1` choice needs separate treatment
 with the current result reference, rather than classification as a word-only edit.
+
+### 2026-11-19 — Maintained usage and extraction guidance
+
+Updated `systure-README.md`, `viewer/README.md`, the CLI and KAOS model indexes,
+the viewer integration boundary, and steps 3–4 of `extract-task-decisions.md`.
+These are non-material corrections to grouping terminology and implemented result
+compatibility. Workflow selection, authorization, routing, and variables are
+unchanged. Historical evidence and actual entity meanings remain intact. No
+numbered definition, revision, pin, index row, or stored path changed. VIEW-D7
+and the maintained result reference remain separate work.

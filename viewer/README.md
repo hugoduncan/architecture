@@ -45,7 +45,7 @@ cannot change the root. Browser state is disposable and is not saved across relo
 
 ## Explore
 
-- Choose Working (default) or HEAD for model reads. Filter by entity, type,
+- Choose Working (default) or HEAD for model reads. Filter by model, type,
   lifecycle, and ID/title search. Type checkboxes allow multiple types or none. A proposition must match all active filters.
   Each “Hidden by” count uses the whole loaded graph independently. Counts can
   overlap, so their sum can exceed the total number hidden. The model summary
@@ -100,10 +100,10 @@ Use the graph mode control without changing the selected definition:
   individual. More than six eligible links of one kind form an expandable bundle;
   more than eight displayed nodes on one side use compact two-column rows.
   Full titles appear on focus or hover. The links pane always retains all links.
-- **Top level:** active requirements that refine nothing, grouped by entity.
+- **Top level:** active requirements that refine nothing, grouped by model.
   Cards show full-model scope counts, even when descendants are filtered out.
   Selecting a card opens its neighborhood.
-- **Model map:** propositions grouped by entity at fixed positions. Filters and
+- **Model map:** propositions grouped by model at fixed positions. Filters and
   selection do not move nodes. Node boxes have a fixed size and show a shortened
   label; the full title appears in the box on focus or hover and scrolls in the
   box, so it does not cover adjacent nodes. Accessible names contain the full
@@ -177,7 +177,7 @@ viewer checkout and an explicit target root:
 The browser sends reads one at a time. New actions discard obsolete unsent reads;
 late results cannot replace newer selections. History can delay later reads.
 
-Compatibility is limited to their tested `systura/1` result subset, with required
+Compatibility is limited to their tested `systura/2` result subset, with required
 field validation. The format marker alone does not establish compatibility. In
 the viewer's JSON transport, all JSON integers become decimal strings, including
 nested diagnostic integers. Revisions and pins remain exact beyond JavaScript's

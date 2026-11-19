@@ -42,7 +42,7 @@ rationale fields remain required.
 3. Add an instruction to your agent entry point to read `systura.md` when discovering,
    authoring, changing, or reviewing development propositions. Do not eagerly include
    every protocol detail document in every prompt.
-4. Create your own `systura/<entity>/<type>/` definitions and matching type indexes,
+4. Create your own `systura/<model>/<type>/` definitions and matching type indexes,
    following the record rules. Start with the types you need; use repository-wide
    unique IDs. Do not overwrite or reuse an existing proposition's identity.
 5. Validate and commit the initial coherent records with repository authorization.
