@@ -1,0 +1,15 @@
+# Steps
+
+- [x] Close task 017 as superseded and remove it from the open plan.
+- [x] Create this task with independent protocol scope and decision artifacts.
+- [x] Review prior choices and record their model-local application.
+- [x] Replace R29 explicitly; add separate-model and lifecycle requirements.
+- [x] Settle model boundary, semantic model IDs and fully prefixed entity IDs.
+- [x] Review model examples against identity and scope rules; readable model prefixes
+  keep repeated local suffixes separate. This is design review, not tool conformance.
+- [ ] Specify model versions, retention, retirement, and replica/conflict behavior.
+- [ ] Select reference syntax, storage, indexes, glossaries, and record grammar.
+- [ ] Specify discovery, maintenance, and structural/semantic validation operations.
+- [ ] Write the standalone protocol and complete its independent development model.
+- [ ] Review requirement satisfaction without claiming unsupported tooling.
+- [ ] Decide task closure.

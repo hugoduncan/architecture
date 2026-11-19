@@ -1,0 +1,39 @@
+# Task decisions
+
+## 1. Close and replace the task instead of expanding it
+
+- **Subject:** Handling changed scope.
+- **Alternatives:** Rewrite task 017 as if it always described a standalone protocol;
+  close it and create a separate task.
+- **Chosen alternative:** Close 017 as superseded and create 018. Reference prior
+  artifacts and record carry-forward judgments; do not merge task contents.
+- **Rationale:** Munera prohibits scope-changing task merges. The user approved the
+  recommended close/create approach.
+- **Consequences:** Task 017 is not completed protocol work; its unchecked steps
+  are historical. Task 018 has its own acceptance and plan.
+
+## 2. Separate requirement history from the new protocol's scope
+
+- **Subject:** R29 reconciliation.
+- **Alternatives:** Silently reinterpret R29; revise it in place across subjects;
+  retire it and author a replacement for the independent protocol.
+- **Chosen alternative:** Retire R29 at the next material revision and create
+  EM-R1 at revision 1 with Replaces. Add EM-R2/EM-R3 for model plurality and
+  independent lifecycle. EM-D1 records separation; EM-D3 records the semantic-prefix
+  identity choice and replaces the retired UUID choice EM-D2.
+- **Rationale:** The old obligation names a Systura entity-model extension. The
+  new subject is different and must be explicit.
+- **Consequences:** Repair navigation without redirecting logical references to
+  EM-R1. No reviewed pins are invented; new Addresses links remain unassessed.
+
+## 3. Settle logical identity before version/storage mechanics
+
+- **Subject:** Design sequence and evidence.
+- **Alternatives:** Select file layout first; resolve model boundaries/identity first.
+- **Chosen alternative:** Settle model-local boundaries and qualified identity now;
+  specify versions, retirement, exact references, and storage next. Use illustrative
+  FCA/KAOS cases without running generators or claiming method completeness.
+- **Rationale:** A version belongs to a model whose identity and scope must be clear.
+- **Consequences:** No automatic extraction, CLI/viewer changes, or implemented
+  cross-protocol reference system is implied. The working subject name is not a
+  selected public protocol name.

@@ -2,6 +2,11 @@
 
 ## Modeled subjects
 
+- [Entity-model protocol](entity-model-protocol/INDEX.md) — standalone protocol
+  design for multiple independently evolving models. R29 is retired; EM-R1 replaces
+  its bounded-model obligation for this subject. Model boundary and semantic model-prefixed
+  entity identity are selected; versions, storage, and lifecycle mechanics remain open.
+
 - [Systura viewer](systura-viewer/INDEX.md) — proposed requirements for model and link
   exploration, consistency inspection, and explicitly authorized no-source-change
   link reconciliation. Separate from the CLI and EventStorming viewer models.

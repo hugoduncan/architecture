@@ -5,5 +5,6 @@ D16	systura	Provide Relation-aware Review Tooling	systura/systura/decisions/arch
 D4	systura	Author Typed Relationships in Definitions	systura/systura/decisions/archived/D4-author-typed-relationships-in-definitions.md
 D7	systura	Retain Retired Propositions and Replace Material Changes	systura/systura/decisions/archived/D7-retain-retired-propositions-and-replace-material-changes.md
 D8	systura	Require Minimum Proposition Fields	systura/systura/decisions/archived/D8-require-minimum-proposition-fields.md
+EM-D2	entity-model-protocol	Use Purpose-bounded Models and Qualified Identity	systura/entity-model-protocol/decisions/archived/EM-D2-use-purpose-bounded-models-and-qualified-identity.md
 VIEW-D11	systura-viewer	Start with Desktop Chromium Support	systura/systura-viewer/decisions/archived/VIEW-D11-start-with-desktop-chromium-support.md
 VIEW-D18	systura-viewer	Provide a model summary and a neighborhood diagram as the overview	systura/systura-viewer/decisions/archived/VIEW-D18-provide-a-model-summary-and-a-neighborhood-diagram-as-the-overview.md

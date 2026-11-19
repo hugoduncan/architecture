@@ -6,8 +6,9 @@ Extend Systura with explicit entity definitions and typed entity-to-entity links
 Readers must identify architectural and code entities, understand their links,
 and maintain them as the model changes.
 
-Status: design discussion. Resolve record and relationship choices before protocol
-implementation.
+Status: closed as superseded, not implemented. The user selected a separate
+entity-model protocol. [Task 018](../../open/018-independent-entity-model-protocol/design.md)
+owns that scope. The former proposal below is input, not new-protocol authority.
 
 ## Problem and context
 
@@ -19,7 +20,7 @@ authority. User discussion on 2026-11-18 established the constraints below.
 
 Enclosing concerns: retrieval (R0/R1), independent completeness (R5), low mechanical
 maintenance (R7), compact references (R8), and language-independent bounded scope
-([R29](../../../systura/systura/requirements/R29-keep-the-entity-model-language-independent-and-bounded.md)).
+([R29](../../../systura/systura/requirements/archived/R29-keep-the-entity-model-language-independent-and-bounded.md)).
 Evaluate context usage (Q1) and maintenance cost (Q2); benefits are not measured.
 
 ## Scope and constraints

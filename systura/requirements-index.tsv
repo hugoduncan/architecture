@@ -15,6 +15,9 @@ CLI-R6	systura-cli	Provide Predictable Interfaces for People and Automation	syst
 CLI-R7	systura-cli	Expose the Proposition Graph as Reusable Data	systura/systura-cli/requirements/CLI-R7-expose-the-proposition-graph-as-reusable-data.md
 CLI-R8	systura-cli	Retrieve Selected Propositions and Their Neighbors	systura/systura-cli/requirements/CLI-R8-retrieve-selected-propositions-and-their-neighbors.md
 CLI-R9	systura-cli	Retrieve Revision History Without Guessing Exact Content	systura/systura-cli/requirements/CLI-R9-retrieve-revision-history-without-guessing-exact-content.md
+EM-R1	entity-model-protocol	Keep Entity Models Language Independent and Bounded	systura/entity-model-protocol/requirements/EM-R1-keep-entity-models-language-independent-and-bounded.md
+EM-R2	entity-model-protocol	Support Multiple Independently Bounded Models	systura/entity-model-protocol/requirements/EM-R2-support-multiple-independently-bounded-models.md
+EM-R3	entity-model-protocol	Preserve Independent Model Lifecycle and References	systura/entity-model-protocol/requirements/EM-R3-preserve-independent-model-lifecycle-and-references.md
 KAOS-R1	kaos-skill	Provide a Reviewable Goal-oriented Model	systura/kaos-skill/requirements/KAOS-R1-provide-a-reviewable-goal-oriented-model.md
 KAOS-R10	kaos-skill	Respect the Authorized Modeling Scope	systura/kaos-skill/requirements/KAOS-R10-respect-the-authorized-modeling-scope.md
 KAOS-R11	kaos-skill	Resolve Material Intent Decisions	systura/kaos-skill/requirements/KAOS-R11-resolve-material-intent-decisions.md
@@ -49,7 +52,6 @@ R25	task-012-material-revision-tooling	Demonstrate Protocol Conformance With Rea
 R26	task-012-material-revision-tooling	Provide Targeted Catalog Discovery	systura/task-012-material-revision-tooling/requirements/R26-provide-targeted-catalog-discovery.md
 R27	task-012-material-revision-tooling	Export the Complete Proposition Graph as Data	systura/task-012-material-revision-tooling/requirements/R27-export-the-complete-proposition-graph-as-data.md
 R28	systura	Scope the Protocol to Single-developer Use	systura/systura/requirements/R28-scope-the-protocol-to-single-developer-use.md
-R29	systura	Keep the Entity Model Language Independent and Bounded	systura/systura/requirements/R29-keep-the-entity-model-language-independent-and-bounded.md
 R3	systura	Discover Incoming and Outgoing Relationships	systura/systura/requirements/R3-discover-incoming-and-outgoing-relationships.md
 R4	systura	Preserve Relationship Integrity	systura/systura/requirements/R4-preserve-relationship-integrity.md
 R5	systura	Preserve Independent Completeness	systura/systura/requirements/R5-preserve-independent-completeness.md

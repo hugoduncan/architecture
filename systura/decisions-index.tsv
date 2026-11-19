@@ -25,6 +25,8 @@ D33	systura	Leave Concurrency Policy to Implementations	systura/systura/decision
 D5	systura	Generate Relationship Index from Definitions	systura/systura/decisions/D5-generate-relationship-index-from-definitions.md
 D6	systura	Preserve Repository-wide Proposition Identity	systura/systura/decisions/D6-preserve-repository-wide-proposition-identity.md
 D9	systura	Keep Protocol and Development Description Independent	systura/systura/decisions/D9-keep-protocol-and-development-description-independent.md
+EM-D1	entity-model-protocol	Separate Entity Model and Decision Protocols	systura/entity-model-protocol/decisions/EM-D1-separate-entity-model-and-decision-protocols.md
+EM-D3	entity-model-protocol	Use Semantic Model IDs and Prefixed Entity IDs	systura/entity-model-protocol/decisions/EM-D3-use-semantic-model-ids-and-prefixed-entity-ids.md
 KAOS-D1	kaos-skill	Use Explicit Goal Groups and Single-agent Leaves	systura/kaos-skill/decisions/KAOS-D1-use-explicit-goal-groups-and-single-agent-leaves.md
 KAOS-D2	kaos-skill	Keep Unresolved Models Explicitly Draft	systura/kaos-skill/decisions/KAOS-D2-keep-unresolved-models-explicitly-draft.md
 KAOS-D3	kaos-skill	Preserve KAOS Semantics Beside Systura Records	systura/kaos-skill/decisions/KAOS-D3-preserve-kaos-semantics-beside-systura-records.md

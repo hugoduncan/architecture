@@ -1,5 +1,8 @@
 # Approach
 
+This plan is superseded by task 018 and is retained only for context.
+
+
 This is a design-first task. Selected content choices are recorded in design.md.
 The later protocol-editing pass is gated on resolution of the design questions.
 

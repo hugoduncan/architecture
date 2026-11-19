@@ -1,5 +1,9 @@
 # Steps
 
+Closed as superseded by task 018, not completed. Unchecked items were not executed
+and are not a remaining implementation queue.
+
+
 - [x] Create the task and preserve the user-confirmed scope constraints.
 - [ ] Review applicable protocol rules and development requirements/qualities.
 - [x] Incorporate the CLI example and type/instance clarification into the design.
@@ -28,3 +32,5 @@
 - [ ] Review entity/link validation, lifecycle, and maintenance scenarios.
 - [ ] Verify independent completeness and exclusion of deferred concerns.
 - [ ] Record handoff limits and decide task closure.
+
+- [x] Close task 017 after the separate-protocol scope change.

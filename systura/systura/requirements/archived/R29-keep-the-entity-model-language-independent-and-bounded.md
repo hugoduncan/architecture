@@ -1,6 +1,6 @@
 # R29 Keep the Entity Model Language Independent and Bounded
 
-Revision: 2
+Revision: 3
 
 ## Subject
 
@@ -70,5 +70,7 @@ This bounds complexity while retaining architecture and code structure.
   semantics, runtime inventories, or automatic extraction to use the model.
 
 These criteria require semantic review. Structural catalog validation alone does
-not establish satisfaction. Task 017 develops the extension; this requirement is
-not a claim that the protocol or existing tools already implement it.
+not establish satisfaction. Task 017 proposed the extension; it closed as superseded without implementation.
+This requirement is retired after the separate-protocol scope change. EM-R1 records
+the replacement obligation for the independent entity-model protocol. The former
+subject and obligation above remain historical; retirement does not imply satisfaction.

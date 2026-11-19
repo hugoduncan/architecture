@@ -1,13 +1,12 @@
 # Plan
 
-1. [017-systura-entity-definitions-and-links](open/017-systura-entity-definitions-and-links/design.md)
-   — design work: extend the protocol with entity definitions, relationship-type
-   descriptions, and entity-to-entity links. Entities need not be realised;
-   intended/observed status is orthogonal. Decision connections are excluded.
-   Selected: one common record and optional overlapping kind labels.
-   Adopted: shared label meanings, explicit definition gaps, and separate structural
-   and semantic validation, six relationships, source-owned links, composite link
-   identity, and explicit decomposition keys. Next: entity IDs, file syntax, storage,
-   and lifecycle before protocol edits. CLI/viewer support is outside this task.
+1. [018-independent-entity-model-protocol](open/018-independent-entity-model-protocol/design.md)
+   — define a separate protocol for multiple purpose-bounded entity models with
+   lifecycle independent of Systura decision models. Selected: short semantic model IDs,
+   full prefixed entity IDs, local links/vocabulary, and explicit membership rules.
+   Next: model version identity, retained references, retirement, and replica
+   conflicts; then storage and record syntax. Task 017 closed as superseded,
+   not as implemented. Protocol naming and tool implementation remain outside
+   the completed design work.
 
 Closed tasks are in [closed/](closed/).
