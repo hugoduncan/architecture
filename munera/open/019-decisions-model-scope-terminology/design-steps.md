@@ -12,10 +12,11 @@
   unchanged exact historical content/provenance, and current structured metadata.
   Preserve existing historical support limits rather than adding fallback reads.
   Evidence: [source and retained-read rules](design/retained-reads.md).
-- [ ] Complete the maintained-document inventory using task decision 3. Classify
+- [x] Complete the maintained-document inventory using task decision 3. Classify
   paths or sections as current guidance, historical evidence, compatibility
   reference, or actual entity usage. Identify current contract references that
   need maintained replacements while preserving historical originals.
+  Evidence: [document inventory](design/documents.md).
 - [ ] Define separate acceptance evidence for projection-only catalog preservation
   and edited-definition pending state (project decision 4). Confirm that reviewed
   non-material edits can retain revisions but remain pending until committed;

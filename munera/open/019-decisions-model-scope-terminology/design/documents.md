@@ -1,0 +1,75 @@
+# Maintained-document inventory
+
+Paths are repository-relative. Record IDs identify their unique indexed definition
+paths. Classification applies by section: a dated evidence paragraph remains
+historical even inside an active definition. Review governing edits for materiality;
+being terminology work is not permission to retain a revision without review.
+
+## Current guidance: migrate grouping terminology
+
+| Paths or sections | Treatment |
+|---|---|
+| `systura.md`; `systura-protocol/{definition-fields,relationships,navigation-maintenance,lifecycle,attachments}.md` | Path notation, index-column name, optional declaration rules, cross-model links, and maintenance constraints |
+| `skills/systura/systura.md`; `skills/systura/SKILL.md` | Maintain the standalone entry copy and tool instructions. `skills/systura/systura-protocol` and `scripts` are symlinks to the root sources, not separate copies |
+| `systura/INDEX.md`; `systura/systura/{glossary,navigation-maintenance,attachments}.md`; `systura/relationships.md` authoring/validation sections | Independent development description, model filtering, current storage and relationship rules; retain historical adoption counts/accounts |
+| Active Decisions definitions D1, D2, D6, D14, D15, D23, D31; R0 and R2 | Grouping/path/index/cross-model clauses. In R0 retain the title and first-class-entity meaning; clarify only its grouping metadata criterion. In D23 distinguish model membership from Subject; do not imply that a subject is contained by a model |
+| `systura/systura-cli/INDEX.md`; CLI-R7, CLI-R8, CLI-R15 | Product-model introduction and exported/discovered grouping fields; preserve prototype and authority limits |
+| `systura/task-012-material-revision-tooling/requirements/` R19, R26, R27 | Active parser/discovery/export obligations, including cross-model records. These definitions remain governing despite task 012 being closed |
+| `systura/systura-viewer/INDEX/integration-boundary.md`; VIEW-D7, VIEW-D24, VIEW-D27, VIEW-R2 | Current result version, facets, top-level groups, map clusters, and detail metadata; retain dated implementation evidence |
+| `systura/kaos-skill/INDEX.md`; KAOS-D3 chosen storage clause | Grouping name for `kaos-skill` only. Do not resolve the separate KAOS semantic conflict |
+| `systure-README.md`; `viewer/README.md` usage and compatibility sections | Current setup, paths, filtering, graph modes, and supported contract; retain linked dated evidence |
+| `.psi/workflows/extract-task-decisions.md`, steps 3–4 | Destination model selection and definition path notation, not generic entity resolution |
+| `systura/systura/revision-tooling.md`; `ramora/systura-viewer.md`; `mementum/state.md`; `munera/plan.md` | Update current contract links and migration status only when implementation supports the claim |
+
+D34/D35 and the glossary deliberately explain old/new naming and the two protocols.
+Keep those comparisons. Remove stale claims that tools still use entity only when
+the migration is implemented. Task 019's own target rules remain current; its dated
+implementation notes remain historical. Task 018's actual entity-model work is not
+part of this migration.
+
+## Historical evidence: preserve originals
+
+- `munera/closed/**`: designs, plans, implementation/evidence accounts, and task-016
+  mockups, including their snapshot JSON and generator. They are not current runtime
+  fixtures. Do not rewrite them to pass a terminology search.
+- `systura/**/{requirements,decisions,qualities}/archived/**`: preserve definitions,
+  titles, paths, and quoted relationship labels. This includes old Decisions grouping
+  terms, archived VIEW-D18, R29, and EM-D2.
+- `systura/systura-cli/tooling-observations.md`,
+  `systura/kaos-skill/reconciliation-status.md` dated checks,
+  `systura/baseline-adoption/**`, and `systura/systura/` prototype/evaluation accounts:
+  retain observations as made. Do not turn past test results into new evidence.
+- Existing `mementum/memories/**` accounts and attributed historical statements in
+  active records: preserve their provenance; they are not current schema authority.
+
+## Compatibility references and maintained replacements
+
+The only detailed common result schema is currently the frozen
+`munera/closed/012-systura-material-revision-tooling/plan/results.md`.
+Implementation must supply `systura/systura-cli/result-contract.md` as the maintained
+`systura/2` reference, covering the whole envelope and operation payloads, including
+current/pending records, retained metadata, errors, and unchanged input boundaries.
+Do not edit the frozen original or present it as the current schema.
+
+Link the maintained reference from the CLI product index, current revision-tooling
+usage, viewer integration boundary, and viewer README. Update schema pointers in
+`scripts/systura_cli.py`, `systura_catalog.py`, and `systura_graph.py`. Keep task-012
+links used as implementation evidence. Its CLI/history/snapshots/publication plans
+can remain attributed references for unchanged mechanics; they must not be the
+sole authority for renamed fields. The new reference must state the relevant
+retained-read and input-version boundaries without requiring old grouping names.
+Legacy Entity source-field syntax and rejected `systura/1` results remain explicit
+compatibility examples, not active authoring/output recommendations.
+
+## Actual entity usage: retain meaning
+
+Preserve Systura Entities material under `systura/entity-model-protocol/` and task
+018; generic ontology/architecture entities in `ramora/system-design/` and
+`skills/`; KAOS/domain objects; `AGENTS.md`'s modeled-entity obligation; and semantic
+UI entity/intent vocabulary in VIEW-D8, VIEW-D16, VIEW-R9 and viewer semantics.
+D3/D9 relationship labels citing R0 retain its actual title. Generic entity-resolution
+workflows/skills do not name a Decisions grouping. Never rename these by word match.
+
+Audit both lower/title-case entity/entities and `systura/1`, including hidden
+`.psi/workflows`. Classify remaining hits by the roles above; report any new
+unclassified grouping use before declaring migration complete.

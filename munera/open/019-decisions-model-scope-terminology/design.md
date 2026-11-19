@@ -79,6 +79,8 @@ See [project decisions 2–4](project-decisions.md) and
 3. Classify maintained guidance and historical evidence by role, including sections
    of mixed documents. Preserve archived definitions and historical accounts;
    maintain current contract references without rewriting their historical sources.
+   The [document inventory](design/documents.md) assigns paths/sections and identifies
+   the maintained result-contract reference needed during implementation.
 4. A projection-only field rename must not create pending state. Actual definition
    or indexed-metadata edits remain pending under existing rules, even if reviewed
    as non-material. Materiality review and pending detection are not interchangeable.
