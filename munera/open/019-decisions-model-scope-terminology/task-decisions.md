@@ -23,3 +23,26 @@
   Entities. Replacing it indiscriminately would change authored meaning.
 - **Consequences:** The terminology audit must justify retained occurrences. No
   directory, identifier, or general refactoring work is implied.
+
+## 3. Classify documentation by its role
+
+- **Subject:** Applying the existing maintained-document and historical boundary.
+- **Alternatives:** Replace every grouping occurrence; classify by directory alone;
+  classify each document or section by its current role.
+- **Chosen alternative:** Inventory current governing instructions, protocol skill
+  copies, independently maintained development descriptions, current interface
+  references, usage guides, and executable examples as maintained surfaces.
+  Preserve archived definitions, historical task accounts, and dated evidence as
+  historical sources. In a mixed document, update current guidance but preserve
+  attributed historical statements. An active definition is not historical merely
+  because it was created by a closed task. Preserve actual entity references.
+- **Rationale:** Location alone does not distinguish current obligations from
+  historical evidence. The two protocol representations remain independently
+  complete; neither becomes a generated substitute for the other.
+- **Consequences:** Before implementation, produce a path/section inventory with
+  classification and reasons for retained grouping terminology. If a historical
+  document is still the only current contract reference, supply a maintained
+  current reference and update current links without rewriting the historical
+  account. Review materiality for governing definitions rather than assuming all
+  terminology edits are non-material. This applies the frozen boundary; it does
+  not add unrelated documentation work.

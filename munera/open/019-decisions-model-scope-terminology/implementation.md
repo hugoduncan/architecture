@@ -17,3 +17,17 @@ pin, or viewer behavior was changed. D35 adds no relationship assertions.
 - For later compatibility decisions: `systura/systura-cli/INDEX.md` states prototype
   maturity, not a stable public interface guarantee. A breaking rename is not
   excluded on that basis; retained-history and safety obligations still apply.
+
+## 2026-11-19 — Ambiguity review
+
+- Ambiguity review added 4 new design steps and recorded project decisions 2–4
+  and task decision 3. Scope unchanged; task plan and steps not reviewed.
+- Targeted checks: `scripts/systura_cli.py` owns the shared `systura/1` envelope;
+  `scripts/systura_viewer_contract.py` and `viewer/reads.mjs` check that marker.
+  The service validator permits extra fields, so changing its required field
+  alone would not reject dual grouping keys.
+- `systura-protocol/definition-fields.md` already requires repeated grouping
+  declarations to match the path. The inspected catalog loader derives grouping
+  from paths/indexes; do not assume that it enforces authored declarations. The
+  source-field design follow-up must address this distinction, not add a required
+  field or use a global prose search as a parser.

@@ -9,7 +9,8 @@ with an entity defined in a Systura Entities model.
 
 This task is separate from [task 018](../018-independent-entity-model-protocol/design.md).
 It does not implement Systura Entities. Status: design-first migration task;
-compatibility and historical-read choices must be resolved before implementation.
+compatibility and historical-read choices are recorded below; their surface inventory
+and design checks must be complete before implementation.
 
 ## Current problem and evidence
 
@@ -59,17 +60,30 @@ Systura Entities implementation, cross-protocol links, unrelated UI redesign,
 general code refactoring, and reinterpretation of actual entity references in
 proposition subjects, domain descriptions, or historical task artifacts.
 
-## Choices before execution
+## Selected migration policies
 
-1. Public compatibility: coordinated breaking rename, versioned result contract,
-   or bounded transition with explicit legacy handling. Decide input/output behavior
-   and whether public format markers must change; do not silently emit both keys.
-2. Retained reads: how historical definition fields and old metadata are interpreted
-   while current outputs use the selected contract. No broad fallback by assumption.
-3. Define the maintained-document boundary and treatment of archived definitions;
-   distinguish grammar recognition from rewriting historical prose.
-4. Specify conflict behavior if both old and new field names are supplied or found
-   under a transition policy. Unsupported versions must fail explicitly.
+See [project decisions 2–4](project-decisions.md) and
+[task decision 3](task-decisions.md) for alternatives and rationale.
+
+1. Use one coordinated breaking result contract: `systura/2`, with only `model`
+   at grouping-field locations. Bundled consumers reject other result versions
+   and reject legacy `entity` keys at those locations, including dual keys.
+   Unchanged input schemas keep their versions and validation rules.
+2. Read retained source catalogs without rewriting them. Preserve source content
+   and provenance; project historical grouping values as `model` in current
+   structured results. Legacy Entity declarations remain readable; Model is the
+   preferred current label. Any repeated grouping declaration must match the path,
+   including both labels when present. No JSON alias or broad fallback follows.
+3. Classify maintained guidance and historical evidence by role, including sections
+   of mixed documents. Preserve archived definitions and historical accounts;
+   maintain current contract references without rewriting their historical sources.
+4. A projection-only field rename must not create pending state. Actual definition
+   or indexed-metadata edits remain pending under existing rules, even if reviewed
+   as non-material. Materiality review and pending detection are not interchangeable.
+
+Before execution, complete the producer/consumer inventory, document classifications,
+and source-field recognition rules. Record the checks in
+[design follow-ups](design-steps.md). These choices do not claim implementation.
 
 ## Acceptance criteria
 
@@ -89,4 +103,5 @@ proposition subjects, domain descriptions, or historical task artifacts.
 - Search results distinguish legacy compatibility/history references from stale
   active terminology and legitimate uses of entity. Report remaining exceptions.
 - Verify public-interface and migration behavior with bounded tests and document
-  results. Do not claim implementation until the compatibility choices are resolved.
+  results. The selected policies alone do not establish implementation; complete
+  the design follow-ups before execution.
