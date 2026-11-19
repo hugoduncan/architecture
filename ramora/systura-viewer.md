@@ -56,15 +56,22 @@ measurements are complete. Narrow pages still require long scrolling. The later
 review follow-ups corrected long-ID map overlap and stale documentation. Test
 review follow-ups then removed test-only product code and changed many tests.
 Code-shaper review follow-ups then simplified product code and added tests.
-Now 123 Node tests pass. The last full viewer run followed implementation
-review 10 and ran in the foreground: all 146 viewer Python tests passed,
-including the 4 launcher tests; it covers all earlier follow-ups. Review
-follow-ups 49–54 (row-identity disclosures in `viewer/render.mjs`, and test and
-rendered-visibility helper changes) have Node, renderer, and selected browser
-checks only. The full Systura Python
-regression (408 tests) was last run in slice 5a. No manual visual,
+Task 016 reached 123 passing Node tests. Its full viewer run after implementation
+review 10 passed 146 viewer Python tests, including 4 launcher tests. Its later
+follow-ups 49–54 had Node, renderer, and selected browser checks only. The 408-test
+full Python regression was task-016 slice-5a evidence, not the latest full run.
+See the [task-016 evidence](../munera/closed/016-systura-viewer-layout-redesign/implementation.md).
+
+Task 019 completed the model-terminology migration, documentation, preservation
+checks, and final audit. Slice 5e on 2026-11-19 passed 124 Node tests and the full
+426-test Python regression, including real Chrome checks for model filters,
+grouping, and retained detail through the public HTTP/CLI boundary. Later test-review
+changes removed duplicate test discovery, strengthened byte-exact retained-content
+checks, and isolated request-version rejection. Those changes have focused checks
+only; no subsequent full Python or browser rerun is recorded. See the
+[task-019 verification record](../munera/open/019-decisions-model-scope-terminology/implementation.md).
+No new test execution or approval is implied by this summary. No manual visual,
 spoken screen-reader, large-model performance, or full conformance claim is made.
-See the [task evidence](../munera/closed/016-systura-viewer-layout-redesign/implementation.md).
 Git diffs, staging, and commits remain in separate Git tools.
 
 ### Read infrastructure

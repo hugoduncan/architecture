@@ -199,21 +199,23 @@ checks are deferred. Use separate Git tools for diffs, staging, and commits.
 
 ## Verification evidence
 
-The task-016 full regression on 2026-11-18 passed 408 Python tests and 113 Node
-tests. Later test-review changes removed test-only product code (the legacy SVG
-neighborhood path, the default links destination of `renderDetail`, and
-test-only presentation exports) and changed many tests. Code-shaper
-review follow-ups then simplified product code and added tests. `node --test
-viewer/tests/*.test.mjs` now runs 123 tests, and all pass. The last full viewer
-run followed implementation review 10 (after code-shaper reviews 11–20) and ran
-in the foreground (about 24 min): all 146 viewer Python tests passed, including
-the 4 launcher tests. That run
-did not repeat the other Systura Python tests. Review follow-ups 49–54 came
-later and have focused checks only: follow-up 49 changed product code (list and
-findings row disclosures keyed on row identity in `viewer/render.mjs`), and
-follow-ups 50–54 changed tests and the shared rendered-visibility helper. They
-ran the Node tests, the renderer check, and selected browser checks. Tests use real repositories, child processes, HTTP, and
-Chromium, without mocks. Node is a test tool, not a service runtime dependency.
+Task 019 slice 5e on 2026-11-19 passed 124 Node tests and the full 426-test
+Systura Python regression. Real Chrome checks covered model filters, grouping,
+and retained detail through the public HTTP/CLI boundary. Later test-review
+changes removed duplicate test discovery, strengthened byte-exact retained-content
+checks, and isolated request-version rejection. Those changes have focused checks
+only; no subsequent full Python or browser rerun is recorded. See the
+[task-019 verification record](../munera/open/019-decisions-model-scope-terminology/implementation.md).
+These results do not establish approval.
+
+Earlier task-016 evidence: the 2026-11-18 full regression passed 408 Python and
+113 Node tests. Later reviews reached 123 passing Node tests. The full viewer run
+after implementation review 10 passed 146 viewer Python tests, including 4 launcher
+tests, but did not repeat the other Systura Python tests. Task-016 follow-ups 49–54
+then had Node, renderer, and selected browser checks only. These are historical
+task-016 results, not current suite counts or the latest full regression.
+Tests use real repositories, child processes, HTTP, and Chromium, without mocks.
+Node is a test tool, not a service runtime dependency.
 
 From the checkout root:
 
@@ -249,8 +251,8 @@ The review follow-ups corrected long-ID map overlap and stale handoff
 documentation. Test-review follow-ups then removed test-only product code and
 made tests independent of CSS mechanisms and internal representations. The
 viewer run after implementation review 10 covers all earlier test-review,
-code-shaper, and implementation-review follow-ups. The full
-Systura Python regression (408 tests) was last run in slice 5a. No manual visual inspection, spoken
+code-shaper, and implementation-review follow-ups. The task-016 full
+Systura Python regression (408 tests) ran in slice 5a; task-019 evidence is above. No manual visual inspection, spoken
 screen-reader check, large-model performance claim, or full layout conformance is
 implied. See the [task-016 checklist](../munera/closed/016-systura-viewer-layout-redesign/steps.md)
 and [implementation evidence](../munera/closed/016-systura-viewer-layout-redesign/implementation.md)

@@ -6,8 +6,12 @@ selects these names without changing paths, IDs, or protocol lifecycles.
 
 [D35](systura/decisions/D35-call-the-decisions-grouping-scope-a-model.md) selects
 model for the Decisions grouping scope. Current CLI results use `systura/2` and
-`model`;
-[task 019](../munera/open/019-decisions-model-scope-terminology/design.md) tracks the remaining documentation and preservation checks.
+`model`. [Task 019](../munera/open/019-decisions-model-scope-terminology/design.md)
+has completed the migration, documentation, preservation checks, and final audit.
+Its [verification record](../munera/open/019-decisions-model-scope-terminology/implementation.md)
+reports 124 Node tests and 426 Python tests, including browser checks, in slice 5e.
+Later test-review changes have focused checks only; no subsequent full Python or
+browser rerun is recorded. Completion does not establish relationship approval.
 
 ## Modeled subjects
 

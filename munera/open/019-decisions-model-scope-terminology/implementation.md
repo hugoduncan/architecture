@@ -423,3 +423,10 @@ pin, or viewer behavior was changed. D35 adds no relationship assertions.
 - Addressed 1 review step: added linked migration notices to both entry guides.
   Checked compatibility wording against the maintained result contract; relative
   links resolve and `git diff --check` passes. No tests run; documentation only.
+
+## 2026-11-19 — Documentation-review follow-up 2
+
+- Addressed 1 review step: refreshed three migration/verification summaries;
+  separated task-016 evidence, task-019 full regression, and later focused checks.
+  Verified counts against this record, checked relative links, and passed
+  `git diff --check`. No tests run; documentation only. No blockers remain.
