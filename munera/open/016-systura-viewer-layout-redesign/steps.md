@@ -1531,3 +1531,38 @@ Record results and limits in `implementation.md`, with evidence or commit refere
   review 15–19 follow-ups. Add one sentence to each document (and to the
   `munera/plan.md` task entry) that names follow-ups 49–54 and their focused
   checks, or run the full viewer suite in the foreground and record that run.
+
+## Code-shaper review 21 follow-up — 2026-11-18
+
+- [ ] Use one edge identity encoding. Follow-ups 48 and 49 added three more
+  forms of the `(source, kind, target)` identity. `viewer/render.mjs` now
+  writes `[direction, source, kind, target]` twice on adjacent lines in
+  `renderNeighborhoodLayout` (graph link and disclosure),
+  `['model-map', source, kind, target]` in `renderModelMap`, and
+  `['findings', retained, group, source, kind, target]` in
+  `renderFindingsAttention`. `inspectControl` uses the object
+  `{source, kind, target}`, and the Close handler and `inspect` in
+  `viewer/app.mjs` compare it through `JSON.stringify` (key order).
+  `evidenceReads` in `viewer/changes.mjs` uses `[source, kind, target]`. Only
+  `sameEdge` in `viewer/basis.mjs` states the rule. The container prefixes
+  are also inconsistent (`list`, `top-level`, `model-map`, `findings`, but
+  none for the neighborhood), and they have no effect, because
+  `preserveRenderInteraction` matches identities in one container only. Add
+  one `edgeIdentity(edge)` beside `sameEdge` and use it in these places;
+  compute the neighborhood identity once for the link and its disclosure;
+  remove the container prefixes (or use them in all identities). Keep the
+  direction for self-loops and the retained and group parts of the findings
+  identity. Run the Node tests, the renderer check, and the evidence app
+  check.
+
+- [ ] Split `preserveRenderInteraction` (`viewer/render.mjs`) into one step
+  for disclosures and one step for focus. Follow-up 48 added a third
+  restoration rule to the function (index disclosures, identity disclosures,
+  and focus). It now calls `allDisclosures()` four times and filters with
+  `keyed` four times to partition the same lists before and after the render.
+  Partition the disclosures once before and once after the render (for
+  example, `restoreDisclosures(container)` returns a function to call after
+  the render, and `restoreFocus(container)` likewise). Keep the index rule for
+  disclosures without identity, the identity rule with closed default, and the
+  graph-identity focus rule. Run the renderer check and the neighborhood
+  check.

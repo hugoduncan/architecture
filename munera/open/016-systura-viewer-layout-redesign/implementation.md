@@ -2208,3 +2208,7 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
 ## 2026-11-18 — documentation review 7
 
 - No new steps. The design-status step is still open.
+
+## 2026-11-18 — code-shaper review 21
+
+- Added 2 steps to be addressed. The design-status step is still open.
