@@ -74,7 +74,8 @@ See [project decisions 2–4](project-decisions.md) and
    and provenance; project historical grouping values as `model` in current
    structured results. Legacy Entity declarations remain readable; Model is the
    preferred current label. Any repeated grouping declaration must match the path,
-   including both labels when present. No JSON alias or broad fallback follows.
+   including both labels when present. The [source and retained-read rules](design/retained-reads.md)
+   specify recognized forms and checks. No JSON alias or broad fallback follows.
 3. Classify maintained guidance and historical evidence by role, including sections
    of mixed documents. Preserve archived definitions and historical accounts;
    maintain current contract references without rewriting their historical sources.

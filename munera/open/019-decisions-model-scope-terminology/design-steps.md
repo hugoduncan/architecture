@@ -6,11 +6,12 @@
   missing `model`, legacy `entity`, and dual keys. Confirm that unchanged input
   formats do not receive incidental version changes.
   Evidence: [interface inventory](design/interfaces.md).
-- [ ] Specify retained-read and optional grouping-declaration cases (project
+- [x] Specify retained-read and optional grouping-declaration cases (project
   decision 3). Identify the recognized headings/labelled-field forms; distinguish
   these from ordinary entity prose. Cover path matching, both labels, mismatches,
   unchanged exact historical content/provenance, and current structured metadata.
   Preserve existing historical support limits rather than adding fallback reads.
+  Evidence: [source and retained-read rules](design/retained-reads.md).
 - [ ] Complete the maintained-document inventory using task decision 3. Classify
   paths or sections as current guidance, historical evidence, compatibility
   reference, or actual entity usage. Identify current contract references that
