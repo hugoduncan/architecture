@@ -1,7 +1,7 @@
 """Shared JSON envelope and exit-code handling for Systura entry points (Python 3.10+).
 
 Every non-help invocation prints exactly one JSON object on stdout; success
-exits 0 and every tool-produced error exits 2 (plan/cli.md, plan/results.md).
+exits 0 and every tool-produced error exits 2 (systura/systura-cli/result-contract.md).
 """
 
 import argparse
@@ -45,7 +45,7 @@ def known_conflicts(args):
 
 
 def diagnostic_order(diagnostic):
-    """results.md order: location, line, code, then edge (source, kind, target); null sorts as empty."""
+    """Result-contract order: location, line, code, then edge (source, kind, target); null sorts as empty."""
     text = lambda key: diagnostic.get(key) or ""
     return (text("location"), diagnostic.get("line") or 0, text("code"),
             text("source"), text("kind"), text("target"))

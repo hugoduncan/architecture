@@ -142,3 +142,14 @@ compatibility. Workflow selection, authorization, routing, and variables are
 unchanged. Historical evidence and actual entity meanings remain intact. No
 numbered definition, revision, pin, index row, or stored path changed. VIEW-D7
 and the maintained result reference remain separate work.
+
+### 2026-11-19 — Maintained result reference
+
+Added `systura/systura-cli/result-contract.md` and four topic pages, split for
+selective reading. Checked payloads against current CLI, graph, catalog, history,
+and publication dispatch. Linked the four required entry points and updated the
+three producer schema pointers. Frozen task-012 evidence remains unchanged.
+Current lock policy is explicitly CLI-D1, not the historical publication sequence.
+No numbered definition, revision, pin, stored index, or component changed.
+VIEW-D7 remains a separate materiality/replacement item, not silently reconciled
+by this descriptive reference.

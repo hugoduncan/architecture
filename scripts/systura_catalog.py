@@ -109,7 +109,7 @@ class Edge:
         return self.kind in REVIEWABLE
 
     def as_json(self):
-        """Typed-edge result object (plan/results.md)."""
+        """Typed-edge result object (systura/systura-cli/result-contract.md)."""
         return {"source": self.source, "target": self.target, "kind": self.kind,
                 "pin": self.pin, "reviewable": self.reviewable}
 

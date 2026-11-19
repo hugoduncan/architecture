@@ -1,5 +1,7 @@
 # Revision and pinned-link commands
 
+[Current CLI result contract](../systura-cli/result-contract.md) documents the versioned envelope and operation payloads.
+
 ## Implementation boundary
 
 These commands implement

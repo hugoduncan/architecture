@@ -1,5 +1,7 @@
 # Systura viewer
 
+[Current CLI result contract](../systura/systura-cli/result-contract.md) documents the versioned envelope and operation payloads.
+
 Inspect Systura propositions and relationships in a local browser. This read-only
 prototype uses the public CLI for model reads. It does not parse repository files
 itself. The browser and service run on the same computer; no build, database,

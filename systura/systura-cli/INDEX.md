@@ -1,5 +1,7 @@
 # Systura CLI product model
 
+[Current CLI result contract](result-contract.md) documents the versioned envelope and operation payloads.
+
 ## Purpose and boundary
 
 This model describes the command-line tooling as an enduring product: what it must

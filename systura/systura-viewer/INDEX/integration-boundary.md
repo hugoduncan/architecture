@@ -1,5 +1,7 @@
 # Integration boundary and open design questions
 
+[Current CLI result contract](../../systura-cli/result-contract.md) documents the versioned envelope and operation payloads.
+
 VIEW-R15 and VIEW-R16 assign graph and model operations to public CLI interfaces.
 The existing CLI exposes graph data, definitions/history, validation, direct freshness,
 and preview/apply pin operations. Graph output alone has no freshness or definition

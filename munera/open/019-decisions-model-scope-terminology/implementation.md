@@ -220,3 +220,21 @@ pin, or viewer behavior was changed. D35 adds no relationship assertions.
   Current usage now states the implemented version, but that does not resolve
   VIEW-D7's explicit older choice. Preservation cases A–C, browser smoke, full
   regression, and final audit remain open.
+
+## 2026-11-19 — Slice 4e: maintained result contract
+
+- Added and linked the current result reference, split into envelope, records,
+  operations, and compatibility pages. It covers unchanged input versions and
+  saved-preview extraction separately from result admission. Current coordination
+  follows CLI-D1; frozen task-012 schemas remain historical evidence.
+- No runtime behavior, component, dependency, numbered definition, or stored index
+  changed. No new tests were needed for these documentation and docstring edits.
+  No Clojure work or mocks. No separate actor-step worktree or PR data was supplied.
+- Verification: real graph suite passed (14); service-contract suite passed (19),
+  using `python3 -m unittest discover -s tests -p 'test_systura_graph.py'` and
+  `test_systura_viewer_contract.py`. New reference links resolve; all reference pages
+  are below 1000 words. `git diff --check` passed. No full regression/browser claim.
+- Next: VIEW-D7 explicitly selects the old result version. Apply the established
+  decision replacement rules if changing that choice; do not treat it as a word-only
+  edit or infer relationship approval. Preservation cases A–C and integration/audit
+  work remain unchecked. The result reference itself is now available for that review.
