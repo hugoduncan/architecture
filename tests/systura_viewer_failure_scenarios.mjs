@@ -1,5 +1,6 @@
 // Real browser failure scenarios. Inputs select data, not source transformations.
 const assert = (value, message) => { if (!value) throw Error(message); };
+/* rendered visibility */
 
 // Compare observation metadata, not the summary that describes its current state.
 const metadata = (panel, label = 'Read state') =>
@@ -26,10 +27,10 @@ function checkRetainedOverviews(doc, expectedState, expectedMetadata, stale) {
     control.value = mode;
     control.dispatchEvent(new Event('change'));
     const panel = doc.getElementById(mode);
-    assert(!panel.hidden && panel.querySelectorAll('a').length === 2,
+    assert(shown(panel) && panel.querySelectorAll('a').length === 2,
       mode + ' retains both real propositions');
     const observation = doc.querySelector('#overview-observation');
-    assert(!observation.hidden && observation.querySelector(`[data-state="${expectedState}"]`),
+    assert(shown(observation) && observation.querySelector(`[data-state="${expectedState}"]`),
       mode + ' exposes graph read state');
     assert(metadata(observation, stale ? 'Retained result state' : 'Read state') === expectedMetadata,
       mode + ' exposes exact graph metadata');

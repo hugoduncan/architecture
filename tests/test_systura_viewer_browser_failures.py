@@ -15,6 +15,7 @@ from scripts.systura_viewer_http import ViewerHandler, ViewerServer
 from scripts.systura_viewer_process import ReadAdapter
 from tests.systura_fixtures import RepoFixture, tree_state
 from tests.systura_viewer_barriers import cli_barrier
+from tests.systura_viewer_fixtures import with_rendered_visibility
 
 
 class BrowserFailureTests(RepoFixture):
@@ -138,9 +139,10 @@ class BrowserFailureTests(RepoFixture):
         catalog_text = catalog.read_text()
         config = json.dumps({'scenario': scenario, 'errorCode': error_code, 'retained': retained})
         scenarios = Path(__file__).with_name('systura_viewer_failure_scenarios.mjs').read_text()
-        page = ('<!doctype html><iframe id="app"></iframe><script type="module">'
-                + f'const {{scenario, errorCode, retained}} = {config};\n'
-                + scenarios + '</script>').encode()
+        page = with_rendered_visibility(
+            '<!doctype html><iframe id="app"></iframe><script type="module">'
+            + f'const {{scenario, errorCode, retained}} = {config};\n'
+            + scenarios + '</script>').encode()
 
         class TestPageHandler(ViewerHandler):
             def do_POST(self):

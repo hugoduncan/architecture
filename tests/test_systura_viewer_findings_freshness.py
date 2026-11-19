@@ -10,6 +10,7 @@ import threading
 from scripts.systura_viewer_http import ViewerHandler, ViewerServer
 from scripts.systura_viewer_process import ReadAdapter
 from tests.systura_fixtures import RepoFixture, tree_state
+from tests.systura_viewer_fixtures import with_rendered_visibility
 
 
 class FindingsFreshnessTests(RepoFixture):
@@ -24,9 +25,10 @@ class FindingsFreshnessTests(RepoFixture):
         head = self.repo.git('rev-parse', 'HEAD')
         completed = threading.Event()
         outcomes, reads, mutation_states = [], [], []
-        page = Path('viewer/index.html').read_text().replace('</body>', r"""
+        page = with_rendered_visibility(Path('viewer/index.html').read_text().replace('</body>', r"""
 <script type="module">
 const assert = (value, message) => { if (!value) throw Error(message); };
+/* rendered visibility */
 const wait = predicate => new Promise(resolve => {
   if (predicate()) return resolve();
   const observer = new MutationObserver(() => {
@@ -85,7 +87,7 @@ try {
     .find(control => JSON.parse(control.dataset.edgeKey).source === 'B');
   drawer.open = true;
   document.querySelector('#freshness-tab').click();
-  assert(!document.querySelector('#freshness-panel').hidden, 'freshness controls are reachable');
+  assert(shown(document.querySelector('#freshness-panel')), 'freshness controls are reachable');
   assert(inspect(), 'failed stream retains Inspect for B');
   inspect().click();
   const current = () => document.querySelector('[data-role="current-pane"]');
@@ -107,7 +109,7 @@ try {
   outcome = 'PASS: findings freshness';
 } catch (error) { outcome = 'FAIL: ' + error.message; }
 await fetch('/test-result', {method: 'POST', body: outcome});
-</script></body>""").encode()
+</script></body>""")).encode()
         repo = self.repo
 
         class TestPageHandler(ViewerHandler):

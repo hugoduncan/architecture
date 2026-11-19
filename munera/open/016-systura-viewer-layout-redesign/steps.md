@@ -1500,7 +1500,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
 
 ## Test review 26 follow-up — 2026-11-18
 
-- [ ] Check the last visibility facts that this task added from the rendered
+- [x] Check the last visibility facts that this task added from the rendered
   result, not from the `hidden` property. Test reviews 24 and 25 did not
   list these reads. In `tests/systura_viewer_failure_scenarios.mjs`,
   `checkRetainedOverviews` (added by this task) asserts the mode change with

@@ -2172,3 +2172,14 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
 ## 2026-11-18 — test review 26
 
 - Added 1 step to be addressed. The design-status step is still open.
+
+## 2026-11-18 — review follow-up 54: test review 26
+
+- Addressed 1 review step. `checkRetainedOverviews`
+  (`tests/systura_viewer_failure_scenarios.mjs`) and the findings tab check
+  (`tests/test_systura_viewer_findings_freshness.py`) use the shared `shown`
+  rule through `with_rendered_visibility` in place of `.hidden`.
+- Browser failures check (19 tests, 781 s) and findings-freshness check pass.
+  Doc counts unchanged.
+- Design-status step still blocked: it requires a `design.md` edit; this pass
+  has `design.md` as read-only context.
