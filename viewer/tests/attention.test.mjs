@@ -72,7 +72,7 @@ test('links order: stale or mismatch, no pin, unknown, pending match, fresh, not
   const rows = order.map((name, index) => caseRow(name, String.fromCharCode(90 - index)));
   const region = caseRegion(rows);
   const ordered = orderByAttention([...rows].reverse().map(({row}) => ({edge: row})),
-    linkAttention(rows.map(({row}) => row), region));
+    linkAttention({node: center, incoming: [], outgoing: rows.map(({row}) => row)}, region));
   const rankOrder = ordered.map(item => item.edge.endpoint);
   // Stale and pending mismatch share one category; the endpoint orders them.
   assert.deepEqual(rankOrder.slice(0, 2).sort(), ['Y', 'Z']);
@@ -84,8 +84,8 @@ test('pending match, fresh, and not-reviewable rows bundle; no-pin, mismatch, an
   for (const name of Object.keys(cases)) {
     const rows = Array.from({length: 7}, (_, index) => caseRow(name, `N${index}`));
     const outgoing = rows.map(item => item.row);
-    const view = neighborhoodLayout({node: center, incoming: [], outgoing},
-      null, linkAttention(outgoing, caseRegion(rows)), initialFilters().type, selected);
+    const view = neighborhoodLayout(linkAttention({node: center, incoming: [], outgoing}, caseRegion(rows)),
+      null, initialFilters().type, selected);
     const bundles = view.outgoing.nodes.filter(node => node.type === 'bundle');
     if (['match', 'fresh', 'notReviewable'].includes(name)) {
       assert.equal(bundles.length, 1, name);
@@ -233,7 +233,8 @@ test('links-pane order: attention rank, then kind, then endpoint; other item fie
   region.good.result.dependencies = [{...stale, status: 'stale'}];
   const rows = [link('Z', 'refines', false), link('B', 'refines', false), link('A', 'addresses', false),
     link('M', 'addresses'), stale].map((value, index) => ({row: index, edge: value}));
-  const ordered = orderByAttention(rows, linkAttention(rows.map(item => item.edge), region));
+  const ordered = orderByAttention(rows,
+    linkAttention({node: {id: 'R1'}, incoming: rows.map(item => item.edge), outgoing: []}, region));
   assert.deepEqual(ordered.map(item => item.edge.endpoint), ['D9', 'M', 'A', 'B', 'Z']);
   assert.deepEqual(ordered.map(item => item.attention.group), ['attention', 'unknown', 'other', 'other', 'other']);
   assert.deepEqual(ordered.map(item => item.row), [4, 3, 2, 1, 0]);
@@ -257,4 +258,10 @@ test('annotation disclosures refer to the read, not copy its diagnostics', () =>
   assert.equal(freshnessFacts(classify(edge, null)).observation, null);
   assert.deepEqual(graphFacts({title: 'T', type: 'requirements', observation: region.good.observation,
     cause: ''}), {title: 'T', type: 'requirements', observation: reference, cause: null});
+});
+
+test('links order rejects a link that is not in the classified detail input', () => {
+  const edge = {source: 'R1', target: 'A', endpoint: 'A', kind: 'refines', pin: null, reviewable: false};
+  const links = linkAttention({node: {id: 'R1'}, incoming: [], outgoing: [edge]}, null);
+  assert.throws(() => orderByAttention([{edge: {...edge}}], links), /not in the classified detail input/);
 });

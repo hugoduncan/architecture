@@ -1287,7 +1287,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
 
 ## Code-shaper review 19 follow-up — 2026-11-18
 
-- [ ] Make the link classification carry the detail input it came from.
+- [x] Make the link classification carry the detail input it came from.
   `linkAttention(edges, freshnessRegion)` (`viewer/presentation.mjs`) returns a
   `Map` keyed by edge object identity. `orderByAttention` reads
   `attention.get(item.edge)`. When an edge is not a key, `item.attention` is
@@ -1307,7 +1307,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
   the renderer check, the neighborhood check, and the observation browser
   test.
 
-- [ ] Rename the local `linkAttention` in `modelMap`
+- [x] Rename the local `linkAttention` in `modelMap`
   (`viewer/presentation.mjs`). Follow-up 45 added the exported function
   `linkAttention(edges, region)`, which classifies edges. `modelMap` defines a
   local closure with the same name that looks up an already classified item

@@ -15,8 +15,7 @@ const sideRows = direction => kinds.flatMap(kind => Array.from({length: 7}, (_, 
 }));
 const center = {node: {id: 'R1'}, incoming: sideRows('incoming'), outgoing: sideRows('outgoing')};
 const expandedBundles = state => {
-  const view = neighborhoodLayout(center, null,
-    linkAttention([...center.incoming, ...center.outgoing], null), initialFilters().type, state);
+  const view = neighborhoodLayout(linkAttention(center, null), null, initialFilters().type, state);
   return ['incoming', 'outgoing'].flatMap(direction => kinds
     .filter(kind => !view[direction].nodes.some(node => node.type === 'bundle' && node.kind === kind))
     .map(kind => `${direction}/${kind}`));

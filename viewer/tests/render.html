@@ -11,9 +11,8 @@ const listInput = (graph, search = '', freshness = null) =>
   listItems(outgoingAttention(graph, freshness), search, initialFilters());
 const cardsFor = listed => topLevelCards(topLevelScopes(listed.outgoing), listed);
 // The app classifies the detail links once for each freshness read.
-const linksOf = (input, freshness = null) => linkAttention([...input.incoming, ...input.outgoing], freshness);
 const layoutInput = (input, graphRegion = null) =>
-  neighborhoodLayout(input, graphRegion, linksOf(input), initialFilters().type, graphViewState());
+  neighborhoodLayout(linkAttention(input, null), graphRegion, initialFilters().type, graphViewState());
 try {
   const hostile = '<img src="https://example.invalid/attack" onerror="alert(1)">';
   const huge = '9'.repeat(100);
@@ -131,7 +130,7 @@ try {
   const opener = links.querySelector('button');
   opener.focus();
   links.querySelector('details').open = true;
-  renderRelationshipAttention(links, linksOf(linksInput, freshness));
+  renderRelationshipAttention(links, linkAttention(linksInput, freshness));
   assert(links.querySelector('[data-attention-group="attention"] article').textContent.includes('No reviewed pin'),
     'known attention is grouped first with text');
   assert(links.querySelector('[data-attention-group="unknown"] article').textContent.includes('Missing freshness entry'),
@@ -141,12 +140,12 @@ try {
   assert(document.activeElement === opener && opener.closest('article').querySelector('details').open,
     'group moves preserve focus and disclosures');
   for (const state of [{stale: true}, {phase: 'loading'}, {failure: {code: 'failed'}}]) {
-    renderRelationshipAttention(links, linksOf(linksInput, {...freshness, ...state}));
+    renderRelationshipAttention(links, linkAttention(linksInput, {...freshness, ...state}));
     assert(links.querySelector('[data-attention-group="attention"]').hidden &&
       links.querySelectorAll('[data-attention-group="unknown"] article').length === 2,
       'retained status cannot provide current attention');
   }
-  renderRelationshipAttention(links, linksOf(linksInput, freshness));
+  renderRelationshipAttention(links, linkAttention(linksInput, freshness));
   assert(!links.querySelector('[data-attention-group="attention"]').hidden &&
     links.querySelector('[data-link-freshness-provenance]').textContent.includes('working'),
     'same-result recovery restores current groups with provenance');
@@ -235,8 +234,8 @@ try {
     observation: {state: 'working'}, result: {addresses: [], dependencies: [
       {source: 'R1', target: 'G0', kind: 'depends-on', pin: null, status: 'unassessed', reason: 'No pin'}]}}};
   const legendInput = {node, incoming: [], outgoing: legendRows};
-  const legendLayout = neighborhoodLayout(legendInput,
-    null, linksOf(legendInput, legendFreshness), initialFilters().type, graphViewState());
+  const legendLayout = neighborhoodLayout(linkAttention(legendInput, legendFreshness),
+    null, initialFilters().type, graphViewState());
   const legendTarget = document.createElement('div');
   target.after(legendTarget);
   renderNeighborhoodLayout(legendTarget, legendLayout, select, () => {});

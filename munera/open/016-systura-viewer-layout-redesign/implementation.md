@@ -2033,3 +2033,16 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
 ## 2026-11-18 — code-shaper review 19
 
 - Added 2 steps to be addressed. The design-status step is still open.
+
+## 2026-11-18 — review follow-up 46: code-shaper review 19
+
+- Addressed 2 review steps. `linkAttention(input, region)` returns
+  `{input, attention}`; `neighborhoodLayout(links, graphRegion, types, view)`
+  takes it; `orderByAttention` throws for an edge outside the value (new Node
+  test). Spreads removed from `app.mjs` and the test helpers;
+  `neighborhood-layout.test.mjs` uses `layout`. The `modelMap` closure is
+  `classifiedLink`.
+- 124 Node tests pass. Renderer, neighborhood, and observation browser checks
+  pass. Doc counts unchanged.
+- Design-status step still blocked: it requires a `design.md` edit; this pass
+  has `design.md` as read-only context.

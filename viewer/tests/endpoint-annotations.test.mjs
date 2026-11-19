@@ -14,8 +14,7 @@ function loadedGraph() {
 // Membership is observed through the layout that the app renders: endpoint nodes
 // are the displayed rows; total, hidden, and unknown are the per-side counts.
 const layout = (input, graph, types) =>
-  neighborhoodLayout(input, graph,
-    linkAttention([...input.incoming, ...input.outgoing], null), types, graphViewState());
+  neighborhoodLayout(linkAttention(input, null), graph, types, graphViewState());
 const endpoints = side => side.nodes.filter(node => node.type === 'endpoint');
 function nodeDetail() {
   const edge = {source: 'A', target: 'B', kind: 'addresses', pin: null, reviewable: true};

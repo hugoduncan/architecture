@@ -492,15 +492,22 @@ const wrapThreshold = 8;
 const linksOrder = attentionComparator(item => item.attention.rank,
   (a, b) => a.edge.endpoint.localeCompare(b.edge.endpoint));
 
-// The classification of each node-read link for one freshness read, keyed by the
-// edge object. The links pane and the neighborhood order their rows from it, so a
-// bundle expansion or a type filter change does not classify the links again.
-export function linkAttention(edges, freshnessRegion) {
-  return new Map(edges.map(edge => [edge, edgeAttention(edge, freshnessRegion)]));
+// The classification of each link of one detail input for one freshness read.
+// The value carries its input, so the rows and the classification come from the
+// same detail input. The links pane and the neighborhood order their rows from
+// it, so a bundle expansion or a type filter change does not classify the links
+// again.
+export function linkAttention(input, freshnessRegion) {
+  return {input, attention: new Map([...input.incoming, ...input.outgoing]
+    .map(edge => [edge, edgeAttention(edge, freshnessRegion)]))};
 }
 
-export function orderByAttention(items, attention) {
-  return items.map(item => ({...item, attention: attention.get(item.edge)})).sort(linksOrder);
+export function orderByAttention(items, links) {
+  return items.map(item => {
+    const attention = links.attention.get(item.edge);
+    if (!attention) throw new Error('Link is not in the classified detail input.');
+    return {...item, attention};
+  }).sort(linksOrder);
 }
 
 // Replace each unexpanded large group of bundle-eligible rows of one kind with a
@@ -538,13 +545,13 @@ function bundleRows(rows, direction, view) {
 // Compose node-owned membership with independent freshness annotations. Bundles
 // keep their counts and status counts; expansion shows their rows. A bundle never
 // stands for a majority verdict. view holds only the graph-state values that the
-// layout reads: {selected, expanded}. attention is the linkAttention value of the
-// input edges.
-export function neighborhoodLayout(input, graphRegion, attention, types, view) {
-  const membership = neighborhoodMembership(input, graphRegion, types);
+// layout reads: {selected, expanded}. links is the linkAttention value of the
+// detail input.
+export function neighborhoodLayout(links, graphRegion, types, view) {
+  const membership = neighborhoodMembership(links.input, graphRegion, types);
   const side = direction => {
     const member = membership[direction];
-    const nodes = bundleRows(orderByAttention(member.items, attention), direction, view);
+    const nodes = bundleRows(orderByAttention(member.items, links), direction, view);
     const compact = nodes.length > wrapThreshold;
     return {total: member.total, hidden: member.hidden, unknown: member.unknown,
       nodes: nodes.map((node, index) => ({...node,
@@ -747,7 +754,7 @@ export function modelMap(layout, listed, selectedId) {
   if (graph !== listed.outgoing.graph) throw new Error('Map layout and list use different graphs.');
   const {attention} = listed.outgoing;
   // attentionSummary removes duplicate links, so match the classified item by sameEdge.
-  const linkAttention = edge => {
+  const classifiedLink = edge => {
     const {edge: _, ...value} = attention[edge.source].items.find(item => sameEdge(item.edge, edge));
     return value;
   };
@@ -771,7 +778,7 @@ export function modelMap(layout, listed, selectedId) {
       return {edge,
         path: mapLinkPath(start, end, parallelIndex, edge.source === edge.target),
         selected: edge.source === selectedId || edge.target === selectedId,
-        attention: linkAttention(edge)};
+        attention: classifiedLink(edge)};
     });
   return {...geometry, clusters, edges, total: graph.nodes.length, visible,
     hidden: graph.nodes.length - visible,
