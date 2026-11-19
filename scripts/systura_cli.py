@@ -52,7 +52,7 @@ def diagnostic_order(diagnostic):
 
 
 def envelope(root=None, head=None, state=None, scope=None, effect="read", pending=(), diagnostics=()):
-    return {"format": "systura/1", "repository": str(root) if root else None, "head": head,
+    return {"format": "systura/2", "repository": str(root) if root else None, "head": head,
             "state": state, "scope": scope, "effect": effect, "pending": list(pending),
             "diagnostics": list(diagnostics)}
 

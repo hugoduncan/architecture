@@ -6,7 +6,7 @@ import {modelMap, modelMapLayout, listItems, outgoingAttention, initialFilters} 
 const list = (graph, search = '', filters = {}, freshness = null) =>
   listItems(outgoingAttention(graph, freshness), search, {...initialFilters(), ...filters});
 
-const node = (id, extra = {}) => ({id, title: id, entity: 'viewer',
+const node = (id, extra = {}) => ({id, title: id, model: 'viewer',
   type: 'requirements', lifecycle: 'active', ...extra});
 const refines = (source, target) => ({source, target, kind: 'refines'});
 const positions = layout => layout.clusters.flatMap(cluster => cluster.nodes);
@@ -63,13 +63,13 @@ test('map rows collapse cycles and follow the longest parent path, retaining eve
   assert.deepEqual(coords(map(reversed)), at);
 });
 
-test('fixed map slots sort entities by size/name and numeric levels before decisions and qualities', () => {
+test('fixed map slots sort models by size/name and numeric levels before decisions and qualities', () => {
   const graph = {nodes: Array.from({length: 12}, (_, i) => node(`R${i}`, {lifecycle: 'retired'})),
     edges: Array.from({length: 11}, (_, i) => refines(`R${i + 1}`, `R${i}`))};
   graph.nodes.push(node('D', {type: 'decisions'}), node('Q', {type: 'qualities'}),
-    node('Z', {entity: 'zeta'}), node('A', {entity: 'alpha'}));
+    node('Z', {model: 'zeta'}), node('A', {model: 'alpha'}));
   const layout = map(graph);
-  assert.deepEqual(layout.clusters.map(cluster => cluster.entity), ['viewer', 'alpha', 'zeta']);
+  assert.deepEqual(layout.clusters.map(cluster => cluster.model), ['viewer', 'alpha', 'zeta']);
   const viewer = layout.clusters[0].nodes;
   assert.deepEqual(viewer.map(item => item.node.id),
     [...Array.from({length: 12}, (_, i) => `R${i}`), 'D', 'Q']);
@@ -98,7 +98,7 @@ test('wide rows wrap at fixed slots and disconnected cycles remain on the first 
 
 test('map membership keeps fixed slots, visible-endpoint edges, and full outgoing attention', () => {
   const link = {source: 'A', target: 'B', kind: 'depends-on', reviewable: true, pin: null};
-  const graph = {nodes: [node('A'), node('B'), node('C', {entity: 'other'})],
+  const graph = {nodes: [node('A'), node('B'), node('C', {model: 'other'})],
     edges: [link, {...link, kind: 'addresses'}, refines('A', 'A'), refines('A', 'missing')]};
   const freshness = {phase: 'idle', good: {observation: {label: 'separate status read'},
     result: {dependencies: [{...link, status: 'unassessed'}], addresses: []}}};
@@ -144,7 +144,7 @@ test('map freshness failure retains separate evidence without clear marks or coo
 
 test('map node size and edge anchors come from the layout: nodes never overlap, anchors lie on node boundaries', () => {
   const graph = {nodes: ['A', 'B', 'C', 'D', 'E', 'F'].map(id => node(id))
-    .concat([node('X', {entity: 'other'})]),
+    .concat([node('X', {model: 'other'})]),
   edges: [refines('B', 'A'), {source: 'A', target: 'X', kind: 'depends-on', reviewable: false, pin: null}]};
   const layout = map(graph);
   const {width, height} = layout.node;

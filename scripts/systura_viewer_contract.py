@@ -36,9 +36,10 @@ def strings(value, label):
 
 
 def node(value):
-    fields(value, "id entity type title revision lifecycle location committed_revision "
+    fields(value, "id model type title revision lifecycle location committed_revision "
            "committed_reference pending pending_states", "node")
-    for key in ("id", "entity", "title", "location"):
+    require("entity" not in value, "node.entity")
+    for key in ("id", "model", "title", "location"):
         text(value[key], key)
     require(value["type"] in ("requirements", "decisions", "qualities"), "type")
     require(value["lifecycle"] in ("active", "retired"), "lifecycle")
@@ -109,8 +110,9 @@ def occurrence(value, ident, number, content):
         re.fullmatch(r"[0-9a-f]{40}|[0-9a-f]{64}", commit)
         for commit in value["commits"]), "commits")
     metadata = value["metadata"]
-    fields(metadata, "entity type title lifecycle location", "metadata")
-    for key in ("entity", "title", "location"):
+    fields(metadata, "model type title lifecycle location", "metadata")
+    require("entity" not in metadata, "metadata.entity")
+    for key in ("model", "title", "location"):
         text(metadata[key], key)
     require(metadata["type"] in ("requirements", "decisions", "qualities"), "type")
     require(metadata["lifecycle"] in ("active", "retired"), "lifecycle")
@@ -126,7 +128,7 @@ def validate(payload, operation, repository, ident=None, returncode=0,
     """Return the unchanged envelope, or raise; CLI errors remain envelopes."""
     require(operation in ("graph", "node", "history", "resolve", "validate", "status"), "operation")
     fields(payload, "format repository head state scope effect pending diagnostics", "envelope")
-    require(payload["format"] == "systura/1", "format")
+    require(payload["format"] == "systura/2", "format")
     failed = "error" in payload
     require(returncode == (2 if failed else 0), "exit status")
     require(payload["repository"] == str(repository) or

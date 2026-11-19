@@ -39,12 +39,12 @@ export class ReadTransport {
     if (result?.error && typeof result.error.code === 'string' &&
         typeof result.error.message === 'string') {
       throw new ReadError(result.error.code, result.error.message,
-        result.format === 'systura/1' ? result : null);
+        result.format === 'systura/2' ? result : null);
     }
     if (!response.ok) {
       throw new ReadError('http-error', `The service returned HTTP ${response.status}.`);
     }
-    if (result?.format !== 'systura/1') {
+    if (result?.format !== 'systura/2') {
       throw new ReadError('incompatible-output', 'The service returned an unsupported result.');
     }
     return result;

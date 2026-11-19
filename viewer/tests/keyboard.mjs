@@ -249,7 +249,7 @@ try {
     assert.equal(named('button', name), true, `Missing named button: ${name}`);
   }
   assert.equal(named('searchbox', 'Search ID or title'), true);
-  for (const name of ['Model state', 'Entity', 'Lifecycle']) {
+  for (const name of ['Model state', 'Model', 'Lifecycle']) {
     assert.equal(named('combobox', name), true, `Missing named selector: ${name}`);
   }
   for (const name of ['Requirements', 'Decisions', 'Qualities', 'Needs attention or unknown (freshness observation)']) {
@@ -258,7 +258,7 @@ try {
   for (const name of ['Clear all filters', 'Load', 'Inspect evidence']) {
     assert.equal(named('button', name), true, `Missing named read control: ${name}`);
   }
-  for (const selector of ['#state', '#filter-entity', '#filter-type input',
+  for (const selector of ['#state', '#filter-model', '#filter-type input',
     '#filter-lifecycle', '#clear-filters']) {
     await focus(selector);
   }
@@ -279,7 +279,7 @@ try {
 
   const beforeFacets = await evaluate(`['graph', 'detail-node', 'detail-status', 'structural', 'freshness'].map(region => document.querySelector('#' + region + '-observation').textContent)`);
   for (const [selector, letter, code, value] of [
-    ['#filter-entity', 'e', 69, 'ex'],
+    ['#filter-model', 'e', 69, 'ex'],
     ['#filter-lifecycle', 'a', 65, 'active'],
   ]) {
     await focus(selector);
@@ -304,7 +304,7 @@ try {
   await focus('#clear-filters');
   await enter();
   await until(`document.querySelector('#list [role="status"]').textContent.includes('Showing 2 of 2')`);
-  for (const selector of ['#search', '#filter-entity', '#filter-lifecycle']) {
+  for (const selector of ['#search', '#filter-model', '#filter-lifecycle']) {
     assert.equal(await evaluate(`document.querySelector('${selector}').value`), '');
   }
   assert.deepEqual(await evaluate(`['graph', 'detail-node', 'detail-status', 'structural', 'freshness'].map(region => document.querySelector('#' + region + '-observation').textContent)`), observationsBeforeFilters);
@@ -313,7 +313,7 @@ try {
   // Summary buttons apply the same facets without reading the model again.
   const summaryTree = await send('Accessibility.getFullAXTree');
   for (const [index, facet, value] of [
-    [1, 'entity', 'ex'], [2, 'type', 'requirements'], [3, 'lifecycle', 'active'],
+    [1, 'model', 'ex'], [2, 'type', 'requirements'], [3, 'lifecycle', 'active'],
   ]) {
     const label = `${value}: 2`;
     assert.equal(summaryTree.nodes.some(node => !node.ignored &&

@@ -11,7 +11,8 @@
 
 2. [019-decisions-model-scope-terminology](open/019-decisions-model-scope-terminology/design.md)
    — D35 selects model rather than entity for the Decisions grouping scope.
-   Current schemas and tools are unchanged. Next: inventory producers/consumers and
-   select compatibility and historical-read policies before migration.
+   CLI/viewer results now use `systura/2` and `model`; optional source declarations
+   accept Entity and Model. Next: maintained documentation, preservation comparisons,
+   and integration verification.
 
 Closed tasks are in [closed/](closed/).

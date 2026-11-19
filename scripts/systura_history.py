@@ -168,7 +168,7 @@ class History:
         for group in groups.values():
             record = group["record"]
             item = {"id": ident, "revision": record.revision, "commits": sorted(group["commits"]),
-                    "metadata": {"entity": record.entity, "type": record.type, "title": record.title,
+                    "metadata": {"model": record.model, "type": record.type, "title": record.title,
                                  "lifecycle": record.lifecycle, "location": record.path},
                     "outgoing": list(group["outgoing"]), "exact_available": True}
             if content:

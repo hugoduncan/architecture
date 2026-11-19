@@ -10,7 +10,7 @@ from tests.systura_fixtures import RepoFixture, tree_state
 
 
 def model():
-    """R1 <-refines- R2 (single entity `ex`), D1 addresses/depends, Q1 affected, R9 isolated, R8 retired."""
+    """R1 <-refines- R2 (single model `ex`), D1 addresses/depends, Q1 affected, R9 isolated, R8 retired."""
     return {"R1": {"title": "Parent Need"},
             "R2": {"title": "Child need", "links": [("Refines", "R1", "R1")]},
             "R8": {"title": "Old need", "archived": True},
@@ -26,7 +26,7 @@ def model():
 class Fixture(RepoFixture):
     def read(self, command, *args, scope=None):
         result = self.repo.cli(command, *args)
-        self.assertEqual(("systura/1", "read", self.repo.git("rev-parse", "HEAD")),
+        self.assertEqual(("systura/2", "read", self.repo.git("rev-parse", "HEAD")),
                          (result["format"], result["effect"], result["head"]))
         self.assertEqual(str(self.repo.root.resolve()), result["repository"])
         self.assertEqual(scope or command, result["scope"])
@@ -44,9 +44,32 @@ class Fixture(RepoFixture):
 
 
 class GraphExportTests(Fixture):
+    def test_all_grouping_projections_use_model(self):
+        commit = self.repo.commit("model", model())
+        for command, args, select in (
+                ("current", ["R1"], lambda p: [p["node"]]),
+                ("find", ["need"], lambda p: p["results"]),
+                ("node", ["R8"], lambda p: [p["node"]]),
+                ("graph", [], lambda p: p["nodes"]),
+                ("history", ["R1"], lambda p: [o["metadata"] for o in p["occurrences"]]),
+                ("resolve", ["R1@1"], lambda p: [o["metadata"] for o in p["occurrences"]]),
+                ("resolve", ["--content", "--commit", commit, "R1@1"],
+                 lambda p: [o["metadata"] for o in p["occurrences"]])):
+            with self.subTest(command=command, args=args):
+                for metadata in select(self.repo.cli(command, *args)):
+                    self.assertEqual("ex", metadata["model"])
+                    self.assertNotIn("entity", metadata)
+        records = model()
+        records["NEW"] = {}
+        self.repo.write(records)
+        current = self.repo.cli("current", "NEW")
+        self.assertIsNone(current["node"])
+        self.assertEqual("ex", current["pending_record"]["model"])
+        self.assertNotIn("entity", current["pending_record"])
+
     def test_complete_graph_reconstructs_nodes_edges_and_locations(self):
         records = model()
-        records["R3"] = {"title": "Other entity need", "entity": "other", "links": [("Refines", "R1", "R1")]}
+        records["R3"] = {"title": "Other model need", "model": "other", "links": [("Refines", "R1", "R1")]}
         self.repo.commit("model", records)
         before = tree_state(self.repo.root)
         result = self.read("graph", scope="complete")
@@ -56,8 +79,8 @@ class GraphExportTests(Fixture):
         self.assertEqual(sorted(nodes), [n["id"] for n in result["nodes"]])
         self.assertEqual({"R1", "R2", "R3", "R8", "R9", "Q1", "D0", "D1"}, set(nodes))
         self.assertEqual(("other", "systura/other/requirements/R3-record.md", "ex"),
-                         (nodes["R3"]["entity"], nodes["R3"]["location"], nodes["R1"]["entity"]))
-        self.assertEqual({"id": "R8", "entity": "ex", "type": "requirements", "title": "Old need",
+                         (nodes["R3"]["model"], nodes["R3"]["location"], nodes["R1"]["model"]))
+        self.assertEqual({"id": "R8", "model": "ex", "type": "requirements", "title": "Old need",
                           "revision": 1, "lifecycle": "retired",
                           "location": "systura/ex/requirements/archived/R8-record.md",
                           "committed_revision": 1, "committed_reference": "R8@1",

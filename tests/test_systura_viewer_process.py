@@ -269,7 +269,7 @@ class AdapterTests(RepoFixture):
                             self.assertFalse(result.done())
                             connection.sendall(b'x')
                             payload = result.result(timeout=5)
-                            self.assertEqual('systura/1', payload['format'])
+                            self.assertEqual('systura/2', payload['format'])
                             self.assertEqual('working', payload['state'])
                         with self.assertRaises(ProcessLookupError):
                             os.kill(pid, 0)
@@ -336,7 +336,7 @@ class AdapterTests(RepoFixture):
         cases = [('malformed JSON', b'{', 0),
                  ('invalid UTF-8', b'\xff', 0),
                  ('exit mismatch', json.dumps(graph).encode(), 2)]
-        for field, value in [('format', 'systura/2'), ('nodes', {}),
+        for field, value in [('format', 'systura/1'), ('nodes', {}),
                              ('diagnostics', None)]:
             changed = copy.deepcopy(graph)
             changed[field] = value

@@ -56,7 +56,7 @@ def index_files(files, definitions):
     for ident, record in sorted(definitions.items()):
         archive = 'archived/' if record.lifecycle == 'retired' else ''
         index = f'systura/{archive}{record.type}-index.tsv'
-        rows[index].append('\t'.join((ident, record.entity, record.title, record.path)) + '\n')
+        rows[index].append('\t'.join((ident, record.model, record.title, record.path)) + '\n')
     result = dict(files)
     for index, values in rows.items():
         if values or index in files:
@@ -119,8 +119,8 @@ def propose(files, prior, operation, ident=None, title=None, path=None, revision
             raise ValueError('title must be nonempty and safe for relationship labels')
         if path is not None:
             location = catalog.canonical_path(path, ident)
-            if location is None or location[:2] != (record.entity, record.type):
-                raise ValueError('destination must preserve ID/entity/type and canonical path')
+            if location is None or location[:2] != (record.model, record.type):
+                raise ValueError('destination must preserve ID/model/type and canonical path')
             if operation == 'change' and location[2] != (record.lifecycle == 'retired'):
                 raise ValueError('use retire/restore for lifecycle transitions')
             if path != record.path and path in files:
@@ -221,8 +221,8 @@ def reindex_admission(head, prepared, retained):
             raise catalog.CatalogError('invalid-catalog', f'{ident}: committed ID lost its prior index row',
                                        **where)
         for prior in filter(None, (committed and catalog.row_key(committed), row)):
-            if prior[:2] != (record.entity, record.type):
-                raise catalog.CatalogError('invalid-catalog', f'{ident}: entity/type changes require '
+            if prior[:2] != (record.model, record.type):
+                raise catalog.CatalogError('invalid-catalog', f'{ident}: model/type changes require '
                                            'explicit semantic migration', **where)
         if row is not None and row[4] != record.lifecycle:
             raise catalog.CatalogError('invalid-catalog', f'{ident}: lifecycle differs from its index row; '

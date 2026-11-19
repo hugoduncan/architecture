@@ -4,10 +4,10 @@ import {listItems, outgoingAttention, modelSummary, initialFilters, modelMap, mo
   topLevelScopes, topLevelCards} from '../presentation.mjs';
 
 const nodes = [
-  {id: 'R1', title: 'Root', type: 'requirements', entity: 'viewer', lifecycle: 'active', pending_states: []},
-  {id: 'D1', title: 'First choice', type: 'decisions', entity: 'viewer', lifecycle: 'active', pending_states: []},
-  {id: 'D2', title: 'Old choice', type: 'decisions', entity: 'cli', lifecycle: 'retired', pending_states: []},
-  {id: 'Q1', title: 'Quality', type: 'qualities', entity: 'viewer', lifecycle: 'active', pending_states: []},
+  {id: 'R1', title: 'Root', type: 'requirements', model: 'viewer', lifecycle: 'active', pending_states: []},
+  {id: 'D1', title: 'First choice', type: 'decisions', model: 'viewer', lifecycle: 'active', pending_states: []},
+  {id: 'D2', title: 'Old choice', type: 'decisions', model: 'cli', lifecycle: 'retired', pending_states: []},
+  {id: 'Q1', title: 'Quality', type: 'qualities', model: 'viewer', lifecycle: 'active', pending_states: []},
 ];
 const edges = ['D1', 'D2'].map(source => ({source, target: 'R1', kind: 'addresses', pin: null, reviewable: true}));
 const graph = {nodes, edges};
@@ -23,17 +23,17 @@ const filtersWith = overrides => ({...initialFilters(), ...overrides});
 
 test('multi-type and attention filters combine with independent whole-graph exclusion counts', () => {
   const before = structuredClone({graph, region});
-  const filters = filtersWith({type: ['requirements', 'decisions'], entity: 'viewer', lifecycle: 'active', attention: true});
+  const filters = filtersWith({type: ['requirements', 'decisions'], model: 'viewer', lifecycle: 'active', attention: true});
   const view = list(graph, 'choice', filters, region);
   assert.deepEqual(ids(view), ['D1']);
-  assert.deepEqual(view.hidden, {search: 2, entity: 1, type: 1, lifecycle: 1, attention: 2});
+  assert.deepEqual(view.hidden, {search: 2, model: 1, type: 1, lifecycle: 1, attention: 2});
   assert.equal(view.total, 4);
   assert.equal(view.outgoing.attention.D1.attention, 1);
   assert.equal(view.outgoing.attention.D2.unknown, 1);
   // Incoming attention does not retain a target: the attention filter alone keeps only the sources.
   assert.deepEqual(ids(list(graph, '', filtersWith({attention: true}), region)), ['D1', 'D2']);
   // Only the single-value filters are select facets; type has its own hidden count.
-  assert.deepEqual(Object.keys(view.facets).sort(), ['entity', 'lifecycle']);
+  assert.deepEqual(Object.keys(view.facets).sort(), ['lifecycle', 'model']);
   assert.equal(modelSummary(graph).type[0].count, 2);
   assert.deepEqual({graph, region}, before);
 });
@@ -48,7 +48,7 @@ test('empty type selection hides all; absent selections persist; clearing restor
   assert.equal(list({nodes: [], edges: []}, '', filters, null).status, 'empty-model');
   const cleared = list(graph, '', initialFilters(), null);
   assert.deepEqual(ids(cleared), nodes.map(node => node.id));
-  assert.deepEqual(cleared.hidden, {search: 0, entity: 0, type: 0, lifecycle: 0, attention: 0});
+  assert.deepEqual(cleared.hidden, {search: 0, model: 0, type: 0, lifecycle: 0, attention: 0});
 });
 
 test('attention filtering retains unknown outgoing sources across freshness availability changes', () => {

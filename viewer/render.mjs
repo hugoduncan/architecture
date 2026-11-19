@@ -160,7 +160,7 @@ function semanticEntity(node, kind, defaultIntent, input, diagnostics = node) {
 export function renderSummary(container, input, applyFacet) {
   const document = container.ownerDocument;
   container.replaceChildren(element(document, 'h3', 'Model summary'));
-  for (const name of ['entity', 'type', 'lifecycle']) {
+  for (const name of ['model', 'type', 'lifecycle']) {
     const group = element(document, 'fieldset');
     group.append(element(document, 'legend', name));
     for (const {value, count} of input[name]) {
@@ -833,8 +833,8 @@ export function renderTopLevelCards(container, input, select) {
     'no-match': 'No top-level requirements match the list filters.'}[input.status];
   if (empty) section.append(element(document, 'p', empty));
   for (const group of input.groups) {
-    const entity = element(document, 'section');
-    entity.append(element(document, 'h3', group.entity));
+    const model = element(document, 'section');
+    model.append(element(document, 'h3', group.model));
     for (const card of group.cards) {
       const row = element(document, 'article');
       const name = `${card.node.id}: ${card.node.title}`;
@@ -853,9 +853,9 @@ export function renderTopLevelCards(container, input, select) {
         fields(document, freshnessFacts(item)));
       }
       row.append(facts);
-      entity.append(row);
+      model.append(row);
     }
-    section.append(entity);
+    section.append(model);
   }
   container.replaceChildren(section);
 }
@@ -904,7 +904,7 @@ export function renderModelMap(container, input, select) {
   });
   canvas.append(svg);
   for (const cluster of input.clusters) {
-    const heading = element(document, 'h3', cluster.entity);
+    const heading = element(document, 'h3', cluster.model);
     heading.style.left = `${cluster.x}px`;
     heading.style.width = `${cluster.width}px`;
     canvas.append(heading);

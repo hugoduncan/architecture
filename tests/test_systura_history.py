@@ -39,7 +39,7 @@ class NumberedResolutionTests(Fixture):
                          {pin: o["commits"] for pin, o in by_pin.items()})
         self.assertEqual(sorted(o["commits"][0] for o in occurrences), [o["commits"][0] for o in occurrences])
         self.assertNotIn("content", occurrences[0])
-        self.assertEqual({"entity": "ex", "type": "decisions", "title": "D1", "lifecycle": "active",
+        self.assertEqual({"model": "ex", "type": "decisions", "title": "D1", "lifecycle": "active",
                           "location": "systura/ex/decisions/D1-record.md"}, by_pin[None]["metadata"])
         exact = self.repo.cli("resolve", "D1@1", "--commit", second, "--content")["occurrences"]
         self.assertEqual([[second]], [o["commits"] for o in exact])
@@ -232,7 +232,7 @@ class AdoptionTests(Fixture):
 
     def test_exact_commit_selection_returns_each_state_path_after_move(self):
         before = self.repo.commit("one", {"R1": {"revision": 1, "body": "Before move."}})
-        after = self.repo.commit("move", {"R1": {"revision": 1, "entity": "moved", "body": "After move."}})
+        after = self.repo.commit("move", {"R1": {"revision": 1, "model": "moved", "body": "After move."}})
         for commit, location, body in (
                 (before, "systura/ex/requirements/R1-record.md", "Before move."),
                 (after, "systura/moved/requirements/R1-record.md", "After move.")):

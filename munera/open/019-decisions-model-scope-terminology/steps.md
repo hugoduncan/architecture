@@ -23,18 +23,18 @@ completes. Do not treat unchecked items as unresolved design choices.
 
 ## 3. Coordinated CLI and viewer migration
 
-- [ ] Rename grouping attributes and internal uses in catalog and maintenance code to `model`, preserving tuple positions, exact-state comparison, directory discovery, row values, and same-model restrictions.
-- [ ] Rename every graph/current/find and retained history/resolve grouping result location listed in `design/interfaces.md` to `model`.
-- [ ] Change the shared CLI envelope to `systura/2` for all non-help results without changing request, conflict-file, or journal formats.
-- [ ] Update service node/occurrence validators to require string `model` and reject `entity`, including equal or unequal dual keys, while preserving unrelated extra-field handling.
-- [ ] Update browser admission to accept only `systura/2` successful results and attach CLI-error evidence only for that version; keep unversioned transport failures separate.
-- [ ] Rename local viewer facet/filter state, counts, groups, map clusters, selectors, labels, and wiring across presentation/app/render/HTML without changing sorting or adding HTTP parameters.
-- [ ] Update executable Python and viewer fixtures, assertions, and selectors to the new contract; preserve closed-task mockups and legitimate entity content.
-- [ ] Add producer checks for all grouping locations, including null current node with pending record, empty graphs, archived nodes, and retained metadata with/without content or exact selection.
-- [ ] Add service/browser rejection checks for missing/null/old/unsupported markers, missing/non-string model values, legacy/dual keys, and unsupported error evidence at their respective validation boundaries.
-- [ ] Verify shared markers for field-free reads, previews, apply, recovery, and errors through all three CLI entry points, retaining error and exit codes.
-- [ ] Verify saved-preview request/token extraction accepts unchanged valid inputs regardless of the old outer marker and still rejects invalid requests/tokens; retain conflict/journal validation coverage.
-- [ ] Run focused producer, service, browser-read, and pure presentation tests before committing the coordinated boundary change.
+- [x] Rename grouping attributes and internal uses in catalog and maintenance code to `model`, preserving tuple positions, exact-state comparison, directory discovery, row values, and same-model restrictions.
+- [x] Rename every graph/current/find and retained history/resolve grouping result location listed in `design/interfaces.md` to `model`.
+- [x] Change the shared CLI envelope to `systura/2` for all non-help results without changing request, conflict-file, or journal formats.
+- [x] Update service node/occurrence validators to require string `model` and reject `entity`, including equal or unequal dual keys, while preserving unrelated extra-field handling.
+- [x] Update browser admission to accept only `systura/2` successful results and attach CLI-error evidence only for that version; keep unversioned transport failures separate.
+- [x] Rename local viewer facet/filter state, counts, groups, map clusters, selectors, labels, and wiring across presentation/app/render/HTML without changing sorting or adding HTTP parameters.
+- [x] Update executable Python and viewer fixtures, assertions, and selectors to the new contract; preserve closed-task mockups and legitimate entity content.
+- [x] Add producer checks for all grouping locations, including null current node with pending record, empty graphs, archived nodes, and retained metadata with/without content or exact selection.
+- [x] Add service/browser rejection checks for missing/null/old/unsupported markers, missing/non-string model values, legacy/dual keys, and unsupported error evidence at their respective validation boundaries.
+- [x] Verify shared markers for field-free reads, previews, apply, recovery, and errors through all three CLI entry points, retaining error and exit codes.
+- [x] Verify saved-preview request/token extraction accepts unchanged valid inputs regardless of the old outer marker and still rejects invalid requests/tokens; retain conflict/journal validation coverage.
+- [x] Run focused producer, service, browser-read, and pure presentation tests before committing the coordinated boundary change.
 
 ## 4. Maintained documentation
 

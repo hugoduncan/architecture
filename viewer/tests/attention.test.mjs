@@ -8,7 +8,7 @@ const edge = {source: 'D1', target: 'R1', kind: 'addresses', pin: 2, reviewable:
 // and source retention through the list attention filter.
 const listed = (edges, region, attention = false) => {
   const graph = {nodes: [{id: 'D1'}, {id: 'R1'}, {id: 'D2'}].map(node => ({...node, title: node.id,
-    entity: 'E', type: 'requirements', lifecycle: 'active'})), edges};
+    model: 'E', type: 'requirements', lifecycle: 'active'})), edges};
   return listItems(outgoingAttention(graph, region), '', {...initialFilters(), attention});
 };
 // One edge's classification, as the app reads it: an item of the source's

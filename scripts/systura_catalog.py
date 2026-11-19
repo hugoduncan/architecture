@@ -79,7 +79,7 @@ class Snapshot:
 @dataclass(frozen=True)
 class Record:
     id: str
-    entity: str
+    model: str
     type: str
     title: str
     revision: int | None
@@ -89,7 +89,7 @@ class Record:
 
     def key(self):
         """Exact definition and indexed metadata used for pending comparison."""
-        return (self.entity, self.type, self.title, self.revision,
+        return (self.model, self.type, self.title, self.revision,
                 self.lifecycle, self.path, self.body)
 
 
@@ -130,7 +130,7 @@ class Catalog:
 # ---------------------------------------------------------------- parsing
 
 def definition_location(path):
-    """Return (entity, type, archived) for a canonical definition path, else None."""
+    """Return (model, type, archived) for a canonical definition path, else None."""
     parts = path.split("/")
     if (len(parts) in (4, 5) and parts[0] == "systura" and parts[2] in KINDS
             and parts[-1].endswith(".md") and (len(parts) == 4 or parts[3] == "archived")):
@@ -139,7 +139,7 @@ def definition_location(path):
 
 
 def canonical_path(path, ident):
-    """(entity, type, archived) when PATH is a safe canonical definition location
+    """(model, type, archived) when PATH is a safe canonical definition location
     whose file name is owned by IDENT, else None. The single ownership predicate
     shared by index validation, reindex preparation and maintenance destinations."""
     location = definition_location(path)
@@ -314,15 +314,15 @@ def load_records(snapshot, draft=None, require_markers=True):
             if len(fields) != 4 or not all(fields):
                 raise CatalogError("invalid-catalog",
                                    f"{index}:{number}: expected four nonempty tab-separated fields", **where)
-            ident, entity, title, path = fields
+            ident, model, title, path = fields
             if ID.fullmatch(ident) is None:
                 raise CatalogError("invalid-catalog", f"{index}:{number}: invalid ID", **where)
             if ident in records:
                 raise CatalogError("invalid-catalog", f"{index}:{number}: duplicate ID {ident}",
                                    id=ident, **where)
-            if canonical_path(path, ident) != (entity, kind, archived):
+            if canonical_path(path, ident) != (model, kind, archived):
                 raise CatalogError("invalid-catalog",
-                                   f"{index}:{number}: definition path does not match entity/type/archive",
+                                   f"{index}:{number}: definition path does not match model/type/archive",
                                    id=ident, **where)
             if path in snapshot.symlinks:
                 raise CatalogError("invalid-catalog", f"{path}: symlink definition", id=ident, location=path)
@@ -338,9 +338,9 @@ def load_records(snapshot, draft=None, require_markers=True):
                 raise CatalogError("invalid-catalog", f"{path}:1: heading does not match ID/title",
                                    id=ident, location=path, line=1)
             numbered = require_markers and not (draft and draft == (ident, path))
-            validate_grouping_declarations(body, path, ident, entity)
+            validate_grouping_declarations(body, path, ident, model)
             revision = revision_marker(body, path, ident, required=numbered)
-            records[ident] = Record(ident, entity, kind, title, revision,
+            records[ident] = Record(ident, model, kind, title, revision,
                                     "retired" if archived else "active", path, snapshot.files[path])
     for path in sorted(snapshot.symlinks):
         if definition_location(path):
@@ -469,7 +469,7 @@ def prepare_init(snapshot, ident, path):
     if location is None or location[2] or path not in snapshot.files:
         raise CatalogError("invalid-catalog", f"{path}: not an active canonical draft", id=ident, location=path)
     lines = text(snapshot, path).splitlines(keepends=True)
-    entity, kind, _ = location
+    model, kind, _ = location
     if not lines or not lines[0].startswith(f"# {ident} "):
         raise CatalogError("invalid-catalog", f"{path}:1: heading does not match {ident}", id=ident, location=path, line=1)
     heading, ending = line_parts(lines[0])
@@ -477,7 +477,7 @@ def prepare_init(snapshot, ident, path):
     if revision_marker([line_parts(line)[0] for line in lines], path, ident, required=False) is not None:
         raise CatalogError("invalid-catalog", f"{path}: draft already has a revision marker", id=ident, location=path)
     index = f"systura/{kind}-index.tsv"
-    row = f"{ident}\t{entity}\t{title}\t{path}\n"
+    row = f"{ident}\t{model}\t{title}\t{path}\n"
     rows = text(snapshot, index).splitlines(keepends=True) if index in snapshot.files else []
     if row not in rows:
         if any(r.split("\t", 1)[0] == ident for r in rows):
@@ -502,7 +502,7 @@ class Preparation:
     """Reindex-only working view (plan/reindex.md); NOT a validated indexed catalog.
 
     `definitions`: ID -> Record parsed from canonical definitions alone.
-    `rows`: ID -> prior working index row as (entity, type, title, path, lifecycle).
+    `rows`: ID -> prior working index row as (model, type, title, path, lifecycle).
     """
 
     definitions: dict
@@ -510,7 +510,7 @@ class Preparation:
 
 
 def row_key(record):
-    return (record.entity, record.type, record.title, record.path, record.lifecycle)
+    return (record.model, record.type, record.title, record.path, record.lifecycle)
 
 
 def prepare_reindex(snapshot):
@@ -528,7 +528,7 @@ def reindex_definitions(snapshot):
             raise CatalogError("invalid-catalog", f"{path}: symlink definition", location=path)
     records = {}
     for path in sorted(p for p in snapshot.files if definition_location(p)):
-        entity, kind, archived = definition_location(path)
+        model, kind, archived = definition_location(path)
         lines = text(snapshot, path).splitlines()
         match = re.fullmatch(r"# ([^\s\[\]]+) (.+)", lines[0]) if lines else None
         if match is None or canonical_path(path, match.group(1)) is None:
@@ -537,9 +537,9 @@ def reindex_definitions(snapshot):
         ident, title = match.groups()
         if ident in records:
             raise CatalogError("invalid-catalog", f"duplicate definition ID {ident}", id=ident, location=path)
-        validate_grouping_declarations(lines, path, ident, entity)
+        validate_grouping_declarations(lines, path, ident, model)
         revision = revision_marker(lines, path, ident)
-        records[ident] = Record(ident, entity, kind, title, revision,
+        records[ident] = Record(ident, model, kind, title, revision,
                                 "retired" if archived else "active", path, snapshot.files[path])
     return records
 
@@ -556,11 +556,11 @@ def reindex_rows(snapshot):
             fields = line.split("\t")
             if len(fields) != 4 or not all(fields) or ID.fullmatch(fields[0]) is None:
                 raise CatalogError("invalid-catalog", f"{index}:{number}: malformed index row", **where)
-            ident, entity, title, path = fields
+            ident, model, title, path = fields
             if ident in rows or path in paths:
                 raise CatalogError("invalid-catalog", f"{index}:{number}: duplicate index ID or path",
                                    id=ident, **where)
-            if canonical_path(path, ident) != (entity, kind, archived):
+            if canonical_path(path, ident) != (model, kind, archived):
                 raise CatalogError("invalid-catalog", f"{index}:{number}: invalid old path ownership",
                                    id=ident, **where)
             if path in snapshot.symlinks:
@@ -569,7 +569,7 @@ def reindex_rows(snapshot):
                 raise CatalogError("invalid-catalog", f"{index}:{number}: old path belongs to another definition",
                                    id=ident, **where)
             paths.add(path)
-            rows[ident] = (entity, kind, title, path, "retired" if archived else "active")
+            rows[ident] = (model, kind, title, path, "retired" if archived else "active")
     return rows
 
 
@@ -621,7 +621,7 @@ def validate_directory_entry(path, mode, input_state):
     directory = (len(parts) == 1 or path == "systura/archived"
                  or (len(parts) in (3, 4) and parts[2] in KINDS
                      and (len(parts) == 3 or parts[3] == "archived")))
-    # Immediate children can be documents or entity directories. Links and
+    # Immediate children can be documents or model directories. Links and
     # gitlinks are neither, even when no indexed definition descends from them.
     unsafe_child = len(parts) == 2 and mode not in ("040000", "100644", "100755")
     if (directory and mode != "040000") or unsafe_child:
@@ -820,15 +820,15 @@ def working_snapshot(root):
 
     for path in (*INDEXES, RELATIONSHIP_INDEX):
         capture(path)
-    for entity in listing("systura") or ():
-        if os.path.islink(root / "systura" / entity):
-            raise CatalogError("invalid-catalog", f"systura/{entity}: symlinked directory",
-                               location=f"systura/{entity}", input_state="working")
-        if not (root / "systura" / entity).is_dir():
+    for model in listing("systura") or ():
+        if os.path.islink(root / "systura" / model):
+            raise CatalogError("invalid-catalog", f"systura/{model}: symlinked directory",
+                               location=f"systura/{model}", input_state="working")
+        if not (root / "systura" / model).is_dir():
             continue
         for kind in KINDS:
             for suffix in ("", "/archived"):
-                directory = f"systura/{entity}/{kind}{suffix}"
+                directory = f"systura/{model}/{kind}{suffix}"
                 for name in listing(directory, lambda n: n.endswith(".md")) or ():
                     capture(f"{directory}/{name}")
     for index in INDEXES:

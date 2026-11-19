@@ -98,11 +98,11 @@ const currentLinks = () => linksInput([currentDetail(), region('freshness')]).va
 
 // The list input and the values it depends on. Every list, membership, and
 // overview render reads the same input; it is recomputed only when a value changes.
-const listInput = memo((outgoing, search, entity, type, lifecycle, attention) => outgoing
-  ? listItems(outgoing, search, {entity, type, lifecycle, attention}) : null);
+const listInput = memo((outgoing, search, model, type, lifecycle, attention) => outgoing
+  ? listItems(outgoing, search, {model, type, lifecycle, attention}) : null);
 function currentList() {
-  const {entity, type, lifecycle, attention} = filters;
-  return listInput([currentOutgoing(), byId('search').value, entity, type, lifecycle, attention]);
+  const {model, type, lifecycle, attention} = filters;
+  return listInput([currentOutgoing(), byId('search').value, model, type, lifecycle, attention]);
 }
 
 // Filter controls change the list, the links annotations, and the graph area together.
@@ -355,7 +355,7 @@ byId('graph-mode').addEventListener('change', event => {
   showGraph();
 });
 
-for (const name of ['entity', 'lifecycle']) {
+for (const name of ['model', 'lifecycle']) {
   byId(`filter-${name}`).addEventListener('change', event => {
     filters[name] = event.target.value;
     showList();

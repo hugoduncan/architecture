@@ -58,18 +58,18 @@ try {
   assert(summaryText.includes('Pending index: 0; working: 0; not pending: 7.'), 'whole graph pending counts');
   assert(![...summary.querySelectorAll('button')].some(b => /pending/i.test(b.textContent)), 'pending is not a filter');
   [...summary.querySelectorAll('button')].find(b => b.textContent === 'other: 3').click();
-  assert(document.querySelector('#filter-entity').value === 'other', 'summary applies entity');
+  assert(document.querySelector('#filter-model').value === 'other', 'summary applies model');
   set('type', 'requirements');
   set('lifecycle', 'active');
   assert(count().includes('Showing 1 of 7'), 'AND facets');
-  assert(text().includes('Hidden by entity: 4') && text().includes('Hidden by type: 3')
+  assert(text().includes('Hidden by model: 4') && text().includes('Hidden by type: 3')
     && text().includes('Hidden by lifecycle: 1'), 'overlapping exclusions');
   const search = document.querySelector('#search');
   search.value = 'beacon'; search.dispatchEvent(new Event('input'));
   assert(count().includes('Showing 0 of 7') && text().includes('Hidden by search: 6'), 'AND search');
   assert(summary.textContent === summaryText, 'filters do not change summary');
   [...summary.querySelectorAll('button')].find(b => b.textContent === 'decisions: 2').click();
-  assert(search.value === 'beacon' && document.querySelector('#filter-entity').value === 'other'
+  assert(search.value === 'beacon' && document.querySelector('#filter-model').value === 'other'
     && document.querySelector('#filter-lifecycle').value === 'active', 'summary preserves other filters');
   assert([...document.querySelectorAll('#filter-type input:checked')].map(input => input.value).join() === 'decisions', 'summary applies type');
   document.querySelector('#clear-filters').click();
@@ -89,11 +89,11 @@ try {
   search.value = 'beacon'; search.dispatchEvent(new Event('input'));
   assert(count().includes('Showing 1 of 7'), 'isolated title');
   document.querySelector('#clear-search').click();
-  set('entity', 'other');
+  set('model', 'other');
   await fetch('/test-change-facet', {method: 'POST'});
   document.querySelector('#refresh').click();
   await wait(() => ready('freshness'));
-  assert(document.querySelector('#filter-entity').value === 'other', 'kept selection');
+  assert(document.querySelector('#filter-model').value === 'other', 'kept selection');
   assert(count().includes('Showing 0 of 7') && text().includes('other is not in the loaded graph'), 'absent filter');
   const state = document.querySelector('#state');
   state.value = 'head'; state.dispatchEvent(new Event('change'));
@@ -174,7 +174,7 @@ await fetch('/test-result', {method: 'POST', body: outcome});
                 if self.path == '/test-change-facet':
                     mutation_states.append(tree_state(repo.root))
                     for record in records.values():
-                        record['entity'] = 'example'
+                        record['model'] = 'example'
                     repo.write(records)
                     mutation_states.append(tree_state(repo.root))
                     self.send_bytes(200, b'ok', 'text/plain')

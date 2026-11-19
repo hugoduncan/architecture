@@ -67,16 +67,16 @@ class Model:
         self.files = {}
 
     def add(self, ident, kind, title, relations="", revision="Revision: 1", archived=False,
-            entity="example", body=None):
+            model="example", body=None):
         sub = "/archived" if archived else ""
-        path = f"systura/{entity}/{kind}{sub}/{ident}-record.md"
+        path = f"systura/{model}/{kind}{sub}/{ident}-record.md"
         marker = f"\n{revision}\n" if revision is not None else ""
         text = body if body is not None else f"# {ident} {title}\n{marker}\n## Subject\n\nText.\n"
         if relations:
             text += "\n## Relationships\n\n" + relations
         self.files[path] = text
         index = f"systura/{'archived/' if archived else ''}{kind}-index.tsv"
-        self.files[index] = self.files.get(index, "") + f"{ident}\t{entity}\t{title}\t{path}\n"
+        self.files[index] = self.files.get(index, "") + f"{ident}\t{model}\t{title}\t{path}\n"
         return path
 
     def parse(self, **kw):
@@ -126,15 +126,15 @@ class Repo:
         return result.stdout.strip()
 
     def write(self, records):
-        """records: {id: dict(kind, title, revision, archived, body, links, entity)}; replaces
-        the model. `entity` defaults to `ex`."""
+        """records: {id: dict(kind, title, revision, archived, body, links, model)}; replaces
+        the model. `model` defaults to `ex`."""
         shutil.rmtree(self.root / "systura", ignore_errors=True)
         rows = {}
         for ident, spec in records.items():
             kind = spec.get("kind", "requirements")
             archived = spec.get("archived", False)
-            entity = spec.get("entity", "ex")
-            path = f"systura/{entity}/{kind}/{'archived/' if archived else ''}{ident}-record.md"
+            model = spec.get("model", "ex")
+            path = f"systura/{model}/{kind}/{'archived/' if archived else ''}{ident}-record.md"
             marker = spec.get("revision", 1)
             text = f"# {ident} {spec.get('title', ident)}\n\n"
             if marker is not None:
@@ -144,13 +144,13 @@ class Repo:
                 text += "\n## Relationships\n\n"
             for label, token, target in spec.get("links", ()):
                 other = records[target]
-                to = (f"systura/{other.get('entity', 'ex')}/{other.get('kind', 'requirements')}/"
+                to = (f"systura/{other.get('model', 'ex')}/{other.get('kind', 'requirements')}/"
                       f"{'archived/' if other.get('archived') else ''}{target}-record.md")
                 rel = os.path.relpath(to, os.path.dirname(path))
                 text += f"- {label}: [{token} — {other.get('title', target)}]({rel})\n"
             self.put(path, text)
             index = f"systura/{'archived/' if archived else ''}{kind}-index.tsv"
-            rows.setdefault(index, []).append(f"{ident}\t{entity}\t{spec.get('title', ident)}\t{path}\n")
+            rows.setdefault(index, []).append(f"{ident}\t{model}\t{spec.get('title', ident)}\t{path}\n")
         for index, lines in rows.items():
             self.put(index, "".join(sorted(lines)))
         if not rows:
@@ -172,6 +172,8 @@ class Repo:
         result = subprocess.run([sys.executable, str(REVIEW), "--root", str(self.root), *args],
                                 capture_output=True, text=True, cwd=self.root.parent)
         payload = json.loads(result.stdout)
+        if payload.get("format") != "systura/2":
+            raise AssertionError(f"unsupported result format: {payload}")
         if result.returncode != code:
             raise AssertionError(f"exit {result.returncode}: {result.stdout}{result.stderr}")
         return payload
@@ -220,7 +222,11 @@ class BuildRepository(unittest.TestCase):
         result = subprocess.run([sys.executable, script, "--root", self.root, *args],
                                 capture_output=True, text=True)
         self.assertEqual(code, result.returncode, result.stdout + result.stderr)
-        return json.loads(result.stdout) if result.stdout.strip().startswith("{") else result
+        if result.stdout.strip().startswith("{"):
+            payload = json.loads(result.stdout)
+            self.assertEqual("systura/2", payload["format"])
+            return payload
+        return result
 
     def preview(self):
         result = self.run_cli(RELATIONSHIPS, "build")

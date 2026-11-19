@@ -14,8 +14,11 @@ CLI = Path(__file__).resolve().parents[1] / 'scripts' / 'systura_maintain.py'
 
 class MaintenanceFixture(RecordsFixture):
     def run_cli(self, *args, timeout=None):
-        return subprocess.run(['python3', str(CLI), '--root', str(self.root), *args],
-                              capture_output=True, text=True, timeout=timeout)
+        result = subprocess.run(['python3', str(CLI), '--root', str(self.root), *args],
+                                capture_output=True, text=True, timeout=timeout)
+        if result.stdout.startswith('{'):
+            self.assertEqual('systura/2', json.loads(result.stdout)['format'])
+        return result
 
 
     def preview(self, *args):
@@ -38,6 +41,20 @@ class MaintenanceFixture(RecordsFixture):
         self.assertEqual(2, result.returncode, result.stdout)
         return json.loads(result.stdout)['error']['code']
 
+
+    def test_saved_preview_wrapper_does_not_version_requests(self):
+        from scripts.systura_publish import load_preview
+        from scripts.systura_catalog import CatalogError
+        self.commit_records()
+        response, saved = self.preview('reindex', '--non-material')
+        for marker in (None, 'systura/1', 'systura/2', 'future-wrapper'):
+            saved.write_text(json.dumps({**response, 'format': marker}))
+            self.assertEqual(response['request'], load_preview(saved, response['token']))
+        with self.assertRaises(CatalogError):
+            load_preview(saved, 'wrong-token')
+        saved.write_text(json.dumps({**response, 'request': {'version': 2}}))
+        with self.assertRaises(CatalogError):
+            load_preview(saved, response['token'])
 
     def commit_records(self):
         self.git('add', '-A')
@@ -936,7 +953,7 @@ class ReindexTests(MaintenanceFixture):
         moved = self.root / 'systura/example/decisions/A-record.md'
         moved.parent.mkdir(parents=True)
         (self.root / self.path('A')).rename(moved)
-        self.assert_reindex_rejected('working', 'entity/type')
+        self.assert_reindex_rejected('working', 'model/type')
 
 
     def test_reindex_pending_projection(self):

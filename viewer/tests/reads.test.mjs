@@ -15,3 +15,24 @@ test('read URLs preserve IDs and exact revisions without adding parameters', () 
   assert.deepEqual([...new URL(readPath('history', { id }), 'http://localhost').searchParams],
     [['id', id]]);
 });
+
+// Exercise the real Fetch transport with data URLs, not a substituted response.
+test('transport admits only current results and current CLI error evidence', async () => {
+  const {ReadTransport} = await import('../reads.mjs');
+  const transport = new ReadTransport();
+  for (const format of [undefined, null, 'systura/1', 'systura/999', 'systura/2']) {
+    const payload = {format};
+    const url = value => `data:application/json,${encodeURIComponent(JSON.stringify(value))}`;
+    if (format === 'systura/2') {
+      assert.deepEqual(await transport.read(url(payload)), payload);
+    } else {
+      await assert.rejects(transport.read(url(payload)), {code: 'incompatible-output'});
+    }
+    const failed = {...payload, error: {code: 'invalid-catalog', message: 'Invalid input'}};
+    await assert.rejects(transport.read(url(failed)), error => {
+      assert.equal(error.code, 'invalid-catalog');
+      assert.deepEqual(error.cliResult, format === 'systura/2' ? failed : null);
+      return true;
+    });
+  }
+});

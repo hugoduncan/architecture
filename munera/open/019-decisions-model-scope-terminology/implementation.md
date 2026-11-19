@@ -136,3 +136,24 @@ pin, or viewer behavior was changed. D35 adds no relationship assertions.
   in slice 5; this slice changes no viewer behavior.
 - Next: slice 3 must migrate all result producers and bundled consumers together.
   Internal `entity` attributes and `systura/1` remain intentionally unchanged here.
+
+## 2026-11-19 — Slice 3: coordinated result boundary
+
+- CLI results now use `systura/2`; current, find, graph/node, and retained metadata
+  expose `model`. Catalog exact-state tuples retain their positions and values.
+  Service validators reject legacy/dual keys, without rejecting unrelated fields.
+  Viewer filters, cards, map clusters, and selectors now use model. Semantic UI
+  entity vocabulary and optional Entity source syntax are unchanged.
+- No new component, dependency, request format, or stored catalog edit. Existing
+  project decisions 2–3 govern the breaking result change. Saved-preview extraction
+  accepts old or absent outer markers while still rejecting invalid requests/tokens.
+- Verification: Python catalog/graph/history/service-contract/process/maintenance
+  suite passed (158 tests); graph rerun with all projection locations passed (14).
+  Maintenance/contract/process/review/conflict suite passed (108), including marker
+  assertions in shared real-CLI helpers. Pure viewer suite passed (124). Tests use
+  real Git, pure values, and real Fetch data URLs, not mocks. No Clojure work.
+  `git diff --check` passed. A sorted facet-key expectation needed lexical reordering
+  after the rename; the corrected test passes.
+- Next: slice 4 documentation. Do not regenerate frozen baseline results. Full
+  regression, browser smoke, and separate preservation comparisons remain slice 5;
+  no browser execution or complete acceptance claim is made in this slice.

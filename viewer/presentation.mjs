@@ -1,10 +1,10 @@
 import {sameEdge, statusEntries, exactStatusEntry} from './basis.mjs';
 
 // Pure representation inputs. Only validated viewer transport values enter here.
-// Summary counts cover every facet; entity and lifecycle are also single-value
+// Summary counts cover every facet; model and lifecycle are also single-value
 // select filters. The type filter is a multi-select array with its own match.
-const facetNames = ['entity', 'type', 'lifecycle'];
-const selectFacets = ['entity', 'lifecycle'];
+const facetNames = ['model', 'type', 'lifecycle'];
+const selectFacets = ['model', 'lifecycle'];
 // The one list of proposition types and graph modes. index.html labels them, and
 // app.mjs checks its controls against these lists at start.
 export const nodeTypes = ['requirements', 'decisions', 'qualities'];
@@ -24,7 +24,7 @@ function groupBy(items, key) {
 
 // The cleared list filters: every type selected, no facet value, no attention filter.
 export function initialFilters() {
-  return {entity: '', type: [...nodeTypes], lifecycle: '', attention: false};
+  return {model: '', type: [...nodeTypes], lifecycle: '', attention: false};
 }
 
 // `outgoing` is the filter-independent output of outgoingAttention. It carries its
@@ -630,7 +630,7 @@ export function topLevelScopes(outgoing) {
         sourceCount: new Set(links.map(edge => edge.source)).size,
         attention: scopeAttention(links)};
     })
-    .sort((a, b) => a.node.entity.localeCompare(b.node.entity) ||
+    .sort((a, b) => a.node.model.localeCompare(b.node.model) ||
       b.descendantCount - a.descendantCount || a.node.id.localeCompare(b.node.id));
   return {outgoing, items};
 }
@@ -644,9 +644,9 @@ export function topLevelCards(scoped, listed) {
   const scopes = scoped.items;
   const visibleIds = new Set(listed.items.map(item => item.id));
   const shown = scopes.filter(card => visibleIds.has(card.node.id));
-  const groups = groupBy(shown, card => card.node.entity);
+  const groups = groupBy(shown, card => card.node.model);
   const visible = shown.length;
-  return {groups: [...groups].map(([entity, cards]) => ({entity, cards})),
+  return {groups: [...groups].map(([model, cards]) => ({model, cards})),
     total: scopes.length, visible, hidden: scopes.length - visible,
     status: graph.nodes.length === 0 ? 'empty-model'
       : scopes.length === 0 ? 'no-roots' : visible === 0 ? 'no-match' : 'ready'};
@@ -740,10 +740,10 @@ function mapLinkPath(start, end, parallelIndex, selfLoop) {
 // the returned nodes without packing gaps.
 export function modelMapLayout(graph) {
   const levels = refinementLevels(graph);
-  const entities = groupBy(graph.nodes, node => node.entity);
+  const models = groupBy(graph.nodes, node => node.model);
   let height = 0;
-  const clusters = [...entities].sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]))
-    .map(([entity, nodes], index) => {
+  const clusters = [...models].sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]))
+    .map(([model, nodes], index) => {
       const lastLevel = Math.max(-1, ...nodes.filter(node => levels.has(node.id)).map(node => levels.get(node.id)));
       const rowOf = node => levels.get(node.id) ?? (lastLevel + (node.type === 'decisions' ? 1 : 2));
       const rows = groupBy(nodes, rowOf);
@@ -758,7 +758,7 @@ export function modelMapLayout(graph) {
         y += Math.ceil(items.length / mapColumns) * mapRow;
       }
       height = Math.max(height, y);
-      return {entity, x: index * mapClusterStep, width: mapClusterWidth, nodes: positioned};
+      return {model, x: index * mapClusterStep, width: mapClusterWidth, nodes: positioned};
     });
   return {graph, clusters, node: {width: mapNode.width, height: mapNode.height},
     width: clusters.length ? clusters.length * mapClusterStep - mapClusterGap : 0, height};

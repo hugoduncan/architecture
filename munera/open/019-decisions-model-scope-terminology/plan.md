@@ -49,7 +49,7 @@ source bytes, and file inventory for the later manifest comparison.
 
 Exit: repeatable case-A/C baselines and an explicit allowed-edit boundary.
 Captured in [baseline](baseline/README.md) and the
-[documentation edit manifest](documentation-edit-manifest.md). Slice 2 is now complete; next: slice 3.
+[documentation edit manifest](documentation-edit-manifest.md). Slices 2 and 3 are now complete; next: slice 4.
 
 ### 2. Enforce optional source declarations
 
@@ -73,6 +73,8 @@ Cover the complete interface inventory, not only the viewer's six-read subset.
 
 Exit: bundled producers and consumers agree on `systura/2`; rejection and unchanged
 input-boundary tests pass. No transitional result compatibility mode remains.
+Completed; focused verification is recorded in implementation notes. Full browser
+and regression evidence remains in slice 5.
 
 ### 4. Align maintained protocol and usage documentation
 

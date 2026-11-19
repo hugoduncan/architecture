@@ -396,9 +396,9 @@ try {
     'bundle status counts are text, not JSON');
 
   const rootsGraph = {nodes: [
-    {...node, id: 'ROOT', entity: hostile, type: 'requirements', lifecycle: 'active'},
-    {...node, id: 'CHILD', entity: hostile, type: 'requirements'},
-    {...node, id: 'OTHER', entity: 'second', type: 'requirements', lifecycle: 'active'}],
+    {...node, id: 'ROOT', model: hostile, type: 'requirements', lifecycle: 'active'},
+    {...node, id: 'CHILD', model: hostile, type: 'requirements'},
+    {...node, id: 'OTHER', model: 'second', type: 'requirements', lifecycle: 'active'}],
     edges: [{source: 'CHILD', target: 'ROOT', kind: 'refines', reviewable: false},
       {source: 'OTHER', target: 'CHILD', kind: 'addresses', reviewable: true, pin: null}]};
   const cards = cardsFor(listInput(rootsGraph, 'ROOT'));
@@ -408,7 +408,7 @@ try {
     'filtered cards retain full scope');
   assert(target.textContent.includes('0 need attention; 1 unknown'), 'unavailable attention is explicit');
   assert(target.querySelector('h3').textContent === hostile && !target.querySelector('img'),
-    'entity and title stay literal');
+    'model and title stay literal');
   const rootControl = target.querySelector('a');
   rootControl.focus();
   assert(document.activeElement === rootControl && rootControl.getAttribute('aria-label').includes(hostile),
@@ -503,7 +503,7 @@ try {
   }
 
   const longMapGraph = {nodes: ['A'.repeat(121), 'B', 'C', 'D', 'E'].map(id =>
-    ({id, title: `Full title ${id}`, entity: 'long-ids', type: 'requirements', lifecycle: 'active'})), edges: []};
+    ({id, title: `Full title ${id}`, model: 'long-ids', type: 'requirements', lifecycle: 'active'})), edges: []};
   for (const width of [1440, 288]) {
     target.style.width = `${width}px`;
     renderModelMap(target, modelMap(modelMapLayout(longMapGraph), listInput(longMapGraph), null), select);

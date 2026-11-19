@@ -51,47 +51,47 @@ test('relationships preserve direction, distinct kinds, exact pins, and endpoint
 });
 
 const facetedGraph = {nodes: [
-  {id: 'A', title: 'Alpha', entity: 'viewer', type: 'requirements', lifecycle: 'active', pending_states: ['index', 'working']},
-  {id: 'B', title: 'Beta', entity: 'cli', type: 'decisions', lifecycle: 'retired', pending_states: []},
-  {id: 'C', title: 'Gamma', entity: 'viewer', type: 'decisions', lifecycle: 'active', pending_states: ['working']},
+  {id: 'A', title: 'Alpha', model: 'viewer', type: 'requirements', lifecycle: 'active', pending_states: ['index', 'working']},
+  {id: 'B', title: 'Beta', model: 'cli', type: 'decisions', lifecycle: 'retired', pending_states: []},
+  {id: 'C', title: 'Gamma', model: 'viewer', type: 'decisions', lifecycle: 'active', pending_states: ['working']},
 ], edges: []};
 
 test('facets AND with search while exclusion counts overlap over the whole graph', () => {
   const before = structuredClone(facetedGraph);
   const view = list(facetedGraph, 'alpha', {
-    entity: 'viewer', type: ['requirements'], lifecycle: 'active',
+    model: 'viewer', type: ['requirements'], lifecycle: 'active',
   });
   assert.deepEqual(view.items.map(item => item.id), ['A']);
   assert.equal(view.visible, 1);
   assert.equal(view.total, 3);
-  assert.deepEqual(view.hidden, {search: 2, entity: 1, type: 2, lifecycle: 1, attention: 0});
-  assert.deepEqual(view.facets.entity, {values: ['cli', 'viewer'], selected: 'viewer', absent: false});
+  assert.deepEqual(view.hidden, {search: 2, model: 1, type: 2, lifecycle: 1, attention: 0});
+  assert.deepEqual(view.facets.model, {values: ['cli', 'viewer'], selected: 'viewer', absent: false});
   assert.deepEqual(facetedGraph, before);
   assert.equal(list(facetedGraph).visible, 3);
-  assert.deepEqual(list(facetedGraph).hidden, {search: 0, entity: 0, type: 0, lifecycle: 0, attention: 0});
+  assert.deepEqual(list(facetedGraph).hidden, {search: 0, model: 0, type: 0, lifecycle: 0, attention: 0});
 });
 
 test('an absent selected facet survives a refreshed or empty observation', () => {
-  const filters = {...initialFilters(), entity: 'viewer'};
+  const filters = {...initialFilters(), model: 'viewer'};
   for (const nodes of [[facetedGraph.nodes[1]], []]) {
     const view = listItems(outgoingAttention({nodes, edges: []}, null), '', filters);
     assert.equal(view.visible, 0);
-    assert.equal(view.facets.entity.selected, 'viewer');
-    assert.equal(view.facets.entity.absent, true);
-    assert.equal(view.hidden.entity, nodes.length);
+    assert.equal(view.facets.model.selected, 'viewer');
+    assert.equal(view.facets.model.absent, true);
+    assert.equal(view.hidden.model, nodes.length);
   }
-  assert.deepEqual(filters, {...initialFilters(), entity: 'viewer'});
+  assert.deepEqual(filters, {...initialFilters(), model: 'viewer'});
 });
 
 test('summary counts the complete graph and counts dual pending in both states', () => {
   assert.deepEqual(modelSummary(facetedGraph), {
-    entity: [{value: 'cli', count: 1}, {value: 'viewer', count: 2}],
+    model: [{value: 'cli', count: 1}, {value: 'viewer', count: 2}],
     type: [{value: 'decisions', count: 2}, {value: 'requirements', count: 1}],
     lifecycle: [{value: 'active', count: 2}, {value: 'retired', count: 1}],
     pending: {index: 1, working: 2, notPending: 1},
   });
   assert.deepEqual(modelSummary({nodes: []}), {
-    entity: [], type: [], lifecycle: [], pending: {index: 0, working: 0, notPending: 0},
+    model: [], type: [], lifecycle: [], pending: {index: 0, working: 0, notPending: 0},
   });
 });
 

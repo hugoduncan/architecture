@@ -198,7 +198,7 @@ class GrammarTests(unittest.TestCase):
 
     def test_refines_multiple_parents_across_entities_and_archive(self):
         model = Model()
-        model.add("P1", "requirements", "Parent one", entity="alpha")
+        model.add("P1", "requirements", "Parent one", model="alpha")
         model.add("P2", "requirements", "Parent two", archived=True)
         model.add("C1", "requirements", "Child",
                   "- Refines: [P1 — Parent one](../../alpha/requirements/P1-record.md)\n"
@@ -224,7 +224,7 @@ class GrammarTests(unittest.TestCase):
         model = Model()
         model.add("A", "requirements", "A", "- Refines: [B — B](../../beta/requirements/archived/B-record.md)\n")
         model.add("B", "requirements", "B", "- Refines: [A — A](../../../example/requirements/A-record.md)\n",
-                  archived=True, entity="beta")
+                  archived=True, model="beta")
         error = self.assertInvalid(model, "Refines cycle")
         self.assertEqual("refines", error.detail["kind"])
 
@@ -244,7 +244,7 @@ class GrammarTests(unittest.TestCase):
         self.assertInvalid(model, "duplicate ID")
         model = base()
         model.files["systura/requirements-index.tsv"] = "R1\texample\tFind records\tsystura/other/requirements/R1-record.md\n"
-        self.assertInvalid(model, "entity/type/archive")
+        self.assertInvalid(model, "model/type/archive")
         model = base()
         model.files["systura/requirements-index.tsv"] = "R1\texample\tFind records\n"
         self.assertInvalid(model, "four nonempty")

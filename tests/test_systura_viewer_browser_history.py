@@ -209,7 +209,7 @@ try {
   // returns exact_available=true for every successful retained occurrence.
   const unavailable = {
     id: 'LOST', revision: '9007199254740993', exact_available: false,
-    metadata: {entity: 'example', type: 'requirements', title: 'Unavailable text',
+    metadata: {model: 'example', type: 'requirements', title: 'Unavailable text',
       lifecycle: 'retired', location: 'systura/example/requirements/archived/LOST.md'},
     outgoing: [], commits: ['a'.repeat(40)],
     content: '<script>must not appear<' + '/script>',

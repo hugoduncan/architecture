@@ -83,7 +83,7 @@ class ViewerContractTests(RepoFixture):
             self.assertEqual('invalid-conflict', result['error']['code'])
             self.assertEqual(result, decode(json.dumps(result), **context))
             changes = [*success_fields.items(), ('effect', 'write'),
-                       ('format', 'systura/2'), ('scope', operation),
+                       ('format', 'systura/1'), ('scope', operation),
                        ('error', {'code': 'invalid-conflict', 'message': 'bad', 'detail': []})]
             for field, value in changes:
                 with self.subTest(operation=operation, ident=ident, field=field):
@@ -126,7 +126,7 @@ class ViewerContractTests(RepoFixture):
             del changed[key]
             with self.subTest(missing=key), self.assertRaises(IncompatibleOutput):
                 self.check(changed)
-        for key, value in (("format", "systura/2"), ("nodes", {}),
+        for key, value in (("format", "systura/1"), ("nodes", {}),
                            ("diagnostics", None), ("state", "head"), ("head", "bad")):
             changed = {**valid, key: value}
             with self.subTest(field=key), self.assertRaises(IncompatibleOutput):
@@ -139,6 +139,31 @@ class ViewerContractTests(RepoFixture):
                 self.check(changed)
         with self.assertRaises(IncompatibleOutput):
             self.check(valid, returncode=1)
+
+    def test_model_metadata_and_result_versions(self):
+        graph = self.repo.cli("graph", "--state", "working")
+        retained = self.repo.cli("history", "R1")
+        for payload, operation, ident, select in (
+                (graph, "graph", None, lambda p: p["nodes"][0]),
+                (retained, "history", "R1", lambda p: p["occurrences"][0]["metadata"])):
+            self.assertEqual("systura/2", payload["format"])
+            for marker in (None, "systura/1", "systura/999"):
+                with self.subTest(operation=operation, marker=marker):
+                    with self.assertRaises(IncompatibleOutput):
+                        self.check({**payload, "format": marker}, operation, ident)
+            for fields in ({}, {"model": None}, {"model": 1}, {"entity": "ex"},
+                           {"model": "ex", "entity": "ex"},
+                           {"model": "ex", "entity": "other"}):
+                changed = copy.deepcopy(payload)
+                metadata = select(changed)
+                metadata.pop("model")
+                metadata.update(fields)
+                with self.subTest(operation=operation, fields=fields):
+                    with self.assertRaises(IncompatibleOutput):
+                        self.check(changed, operation, ident)
+            changed = copy.deepcopy(payload)
+            select(changed)["extension"] = "An entity is not a model declaration."
+            self.check(changed, operation, ident)
 
     def test_graph_edge_source_must_be_a_node(self):
         valid = self.repo.cli("graph", "--state", "working")

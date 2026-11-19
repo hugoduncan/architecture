@@ -19,11 +19,11 @@ def exploration_model():
     """Overlapping facets, isolation, parallel kinds, and a dependency cycle."""
     return {
         "R1": {"title": "Parent need"},
-        "R2": {"title": "Child need", "entity": "other",
+        "R2": {"title": "Child need", "model": "other",
                "links": [("Refines", "R1", "R1")]},
-        "R8": {"title": "Retired need", "archived": True, "entity": "other"},
+        "R8": {"title": "Retired need", "archived": True, "model": "other"},
         "R9": {"title": "Isolated beacon"},
-        "Q1": {"title": "Latency", "kind": "qualities", "entity": "other"},
+        "Q1": {"title": "Latency", "kind": "qualities", "model": "other"},
         "D0": {"kind": "decisions", "links": [("Depends on", "D1@1", "D1")]},
         "D1": {"kind": "decisions", "links": [
             ("Depends on", "D0@1", "D0"), ("Related to", "D0", "D0"),
@@ -39,7 +39,7 @@ def stage_exploration_changes(repo, records):
     repo.git("add", "--all")
     del records["R1"]["body"]
     records["D1"]["body"] = "Working decision text."
-    records["NEW"] = {"title": "New uncommitted need", "entity": "other"}
+    records["NEW"] = {"title": "New uncommitted need", "model": "other"}
     repo.write(records)
 
 

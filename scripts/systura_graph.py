@@ -20,7 +20,7 @@ def node(record, catalogs, pending_ids):
     key = lambda r: r and r.key()
     states = [s for s in ("index", "working")
               if key(catalogs[s].records.get(record.id)) != key(committed)]
-    return {"id": record.id, "entity": record.entity, "type": record.type, "title": record.title,
+    return {"id": record.id, "model": record.model, "type": record.type, "title": record.title,
             "revision": record.revision, "lifecycle": record.lifecycle, "location": record.path,
             "committed_revision": committed.revision if committed else None,
             "committed_reference": f"{record.id}@{committed.revision}" if committed else None,

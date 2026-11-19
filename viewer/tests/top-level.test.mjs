@@ -9,7 +9,7 @@ const list = (graph, search = '', filters = {}, freshness = null) =>
 const cardsFor = listed => topLevelCards(topLevelScopes(listed.outgoing), listed);
 
 const node = (id, extra = {}) => ({id, title: id, type: 'requirements',
-  entity: 'viewer', lifecycle: 'active', ...extra});
+  model: 'viewer', lifecycle: 'active', ...extra});
 const refines = (source, target) => ({source, target, kind: 'refines', reviewable: false});
 const link = (source, target, kind = 'addresses') =>
   ({source, target, kind, reviewable: true, pin: null});
@@ -31,9 +31,9 @@ test('roots precede filters; scopes deduplicate diamonds, multiple parents, and 
   assert.deepEqual(cardsOf({nodes: [], edges: []}), []);
 });
 
-test('only active requirement roots qualify; retired descendants and cross-entity links count', () => {
+test('only active requirement roots qualify; retired descendants and cross-model links count', () => {
   const graph = {nodes: [node('A'), node('OLD', {lifecycle: 'retired'}),
-    node('D', {type: 'decisions', entity: 'other'}), node('Q', {type: 'qualities'}),
+    node('D', {type: 'decisions', model: 'other'}), node('Q', {type: 'qualities'}),
     node('R', {lifecycle: 'retired'}), node('M')],
   edges: [refines('OLD', 'A'), refines('M', 'missing'), link('D', 'A'),
     link('D', 'OLD', 'depends-on'), link('D', 'A'), link('Q', 'OLD')]};
@@ -58,17 +58,17 @@ test('only active requirement roots qualify; retired descendants and cross-entit
   }
 });
 
-test('cards use list membership while full scopes and entity ordering stay unchanged', () => {
+test('cards use list membership while full scopes and model ordering stay unchanged', () => {
   const graph = {nodes: [node('Z'), node('B'), node('A'), node('CHILD'),
-    node('OTHER', {entity: 'alpha'}), node('D', {type: 'decisions'})],
+    node('OTHER', {model: 'alpha'}), node('D', {type: 'decisions'})],
   edges: [refines('CHILD', 'Z'), link('D', 'CHILD'), link('A', 'OTHER')]};
   const cards = (search = '', filters = {}) =>
     cardsFor(list(graph, search, filters));
   const all = cards();
-  assert.deepEqual(all.groups.map(group => [group.entity,
+  assert.deepEqual(all.groups.map(group => [group.model,
     group.cards.map(card => card.node.id)]), [['alpha', ['OTHER']], ['viewer', ['Z', 'A', 'B']]]);
   assert.deepEqual([all.total, all.visible, all.hidden, all.status], [4, 4, 0, 'ready']);
-  const filtered = cards('Z', {entity: 'viewer', type: ['requirements'], lifecycle: 'active'});
+  const filtered = cards('Z', {model: 'viewer', type: ['requirements'], lifecycle: 'active'});
   assert.deepEqual(filtered.groups[0].cards, [all.groups[1].cards[0]]);
   assert.equal(filtered.groups[0].cards[0].sourceCount, 1);
   assert.equal(filtered.groups[0].cards[0].attention.unknown, 1);
