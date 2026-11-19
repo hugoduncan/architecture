@@ -1426,3 +1426,33 @@ Record results and limits in `implementation.md`, with evidence or commit refere
   observe. Use `assert.deepEqual`. Keep the observation identity checks: they
   show which read supplied the observation (the design keeps separate
   provenance for each read). Run the Node tests.
+
+## Test review 24 follow-up — 2026-11-18
+
+- [ ] Remove the remaining reference-identity checks from
+  `viewer/tests/endpoint-annotations.test.mjs`. Test review 23 fixed the same
+  kind of check in `attention.test.mjs` and `neighborhood-layout.test.mjs`
+  only. `assert.equal(view.center, input.node)` (two tests) and
+  `.find(node => node.edge === input.outgoing[0])` fail if the product copies
+  or normalizes the center or the edge; the display cannot observe this. Use
+  `assert.deepEqual` for the center, and find the row by its edge values
+  (source, target, kind). Also remove
+  `assert.equal(recovered.good.result, graph.good.result)`: it checks
+  `finishRegion` in `regions.mjs`, which this task did not change, and not a
+  displayed annotation. Keep the observation identity checks. Run the Node
+  tests.
+
+- [ ] Check pane and graph-mode visibility from the rendered result, not from
+  the `hidden` property. Widen graph, the restore rails, the mode switch, and
+  evidence-replaces-definition are checked with `.hidden` in
+  `tests/test_systura_viewer_browser_layout.py` (`.list-pane`, `.links-pane`),
+  `viewer/tests/keyboard.mjs` (`#list-pane`, `#links-pane`, `#restore-list`,
+  `#restore-links`), `tests/test_systura_viewer_browser_neighborhood.py`
+  (`#neighborhood`, `#model-map`), `tests/test_systura_viewer_browser_empty.py`
+  (mode panel, `#overview-observation`), and
+  `viewer/tests/keyboard-occurrences.mjs` (`#detail`, `#neighborhood`). A
+  collapse or mode change made with CSS (a class, `display`, or a zero-width
+  rail) fails these checks while the user sees the same result. Use the
+  `checkVisibility()` and non-empty rendered box rule of test review 13 (as
+  `shown` in the neighborhood check). Run the layout, neighborhood, empty, and
+  four keyboard browser checks.
