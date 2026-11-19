@@ -11,4 +11,5 @@
   See [verification](verification.md) for timings and the apparent-hang diagnosis.
 - [x] Review changes; record evidence and limits; update current orientation.
   Model and documentation reviews pass. Runtime review findings were fixed;
-  full regression now passes. Commit and task closure remain separate.
+  full regression passes. Implementation committed in `bfc1fd1`; task closed at
+  the user’s request. See [closure](verification.md#closure--2026-11-19).

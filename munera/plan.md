@@ -9,10 +9,4 @@
    not as implemented. Family naming is selected; tool implementation remains
    outside the completed design work.
 
-2. [020-decisions-family-storage-layout](open/020-decisions-family-storage-layout/design.md)
-   — migrate Decisions storage to `systura/decisions/`, rename protocol documents
-   and the protocol model, and preserve retained reads. Entities storage remains
-   undecided. Migration implemented; full regression passes (438 Python, 124 Node,
-   five repository migration checks). Task remains open; closure is separate from implementation publication.
-
 Closed tasks are in [closed/](closed/).

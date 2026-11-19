@@ -27,10 +27,10 @@ open. No protocol or tooling implementation is claimed. Task 017 closed as super
 ## Systura Decisions
 
 [D38](../systura/decisions/systura-decisions-protocol/decisions/D38-separate-protocol-paths-within-the-systura-family.md)
-records the family-path migration in [task 020](../munera/open/020-decisions-family-storage-layout/design.md).
+records the family-path migration in [task 020](../munera/closed/020-decisions-family-storage-layout/design.md).
 D36/D37 replace D1/D2 storage choices; D1/D2 are retired. Incoming D2 pins are
 unchanged and need review. Full regression and migration checks pass; see the
-task verification record for evidence. Task 020 remains open; relationship review
+task verification record for evidence. Task 020 is closed; relationship review
 is separate from implementation publication.
 
 [D35](../systura/decisions/systura-decisions-protocol/decisions/D35-call-the-decisions-grouping-scope-a-model.md)
