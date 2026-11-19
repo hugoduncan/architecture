@@ -322,3 +322,26 @@ pin, or viewer behavior was changed. D35 adds no relationship assertions.
   the VIEW-D7/VIEW-D30 lifecycle exception. These fixture tests do not establish
   real-repository preservation. Browser smoke, full regression, and final audit
   remain open. No separate actor-step worktree or PR metadata was supplied.
+
+
+## 2026-11-19 — Slice 5d: real-repository storage comparison
+
+- Added the read-only `verify-repository.py` check against the frozen baseline.
+  All type-index bytes match after only the explicit VIEW-D7 retirement and
+  VIEW-D30 addition. Four-column layout, all other IDs/titles/model values/paths,
+  and existing relationship rows are unchanged. The only added relationship rows
+  are VIEW-D30's five declared links. File inventory changes match the manifest:
+  the decision move/addition and five maintained result-reference files.
+- Pre-existing archived definitions match their SHA-256 hashes. Baseline indexes
+  and archive blobs remain retrievable unchanged at the pre-migration commit.
+  This check does not claim that edited active definitions retain identical bytes
+  or that new links have approval. No runtime, component, dependency, or policy
+  changed; decision artifacts remain applicable.
+- Verification: `python3 munera/open/019-decisions-model-scope-terminology/verify-repository.py`
+  passed all 3 tests. Checks use real Git and file data without mocks. No Clojure
+  changes; its coding standards are not applicable to this Python-only slice.
+  `git diff --check` passed. No separate actor-step worktree or PR data was supplied.
+- Next: run pure viewer tests, affected-flow browser smoke, and the full Python
+  regression, then finish the terminology/link audit and acceptance handoff.
+  This repository-specific check is task evidence, not a permanent prohibition
+  on future modeled changes. Frozen baseline artifacts were not modified.
