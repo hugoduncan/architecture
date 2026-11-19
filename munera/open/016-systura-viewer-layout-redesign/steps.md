@@ -1628,3 +1628,27 @@ Record results and limits in `implementation.md`, with evidence or commit refere
   modules. Use the container IDs as the locations (`'relationships'`,
   `'freshness-content'`) and let Close use `byId(location)` as the
   fallback. Run the evidence app check and the keyboard flows.
+
+## Code-shaper review 24 follow-up — 2026-11-18
+
+- [ ] Read the reviewable rule from the edge in `topLevelScopes`
+  (`viewer/presentation.mjs`). The scope links filter writes
+  `['addresses', 'depends-on'].includes(edge.kind)`. The graph read already
+  supplies this rule: the viewer contract
+  (`scripts/systura_viewer_contract.py`) requires
+  `edge.reviewable == (kind in ("addresses", "depends-on"))`, and
+  `edgeAttention`, `relationship`, and `detailFreshness` read
+  `edge.reviewable`. The task added a second copy of the kind list, so a
+  change of reviewable kinds must find it by search. Use `edge.reviewable`.
+  Run the Node tests.
+
+- [ ] Use one text form for a link row. The task writes the source, target,
+  kind, and attention message of one link in four places with three
+  separators: the neighborhood row and the model-map link summary use
+  `source → target; kind; message`, the top-level card disclosure uses
+  `source → target; kind: message`, and the findings drawer
+  (`renderFindingsAttention`) uses `source → target · kind · message`. Add one
+  function in `viewer/render.mjs` (for example, `linkText(edge, message)`)
+  and use it in the four places. The `render.html` check splits the drawer
+  text on ` · `; update it to the new form. Run the renderer check and the
+  findings-freshness check.

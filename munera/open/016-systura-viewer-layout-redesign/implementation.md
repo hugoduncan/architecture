@@ -2264,3 +2264,7 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
   during the run; it does not show a viewer write.
 - Design-status step still blocked: it requires a `design.md` edit; this pass
   has `design.md` as read-only context.
+
+## 2026-11-18 — code-shaper review 24
+
+- Added 2 steps to be addressed. The design-status step is still open.
