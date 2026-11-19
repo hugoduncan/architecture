@@ -2284,3 +2284,15 @@ The user confirmed the five graph-mode defaults. Design is ready for planning.
 ## 2026-11-18 — code-shaper review 25
 
 - Added 3 steps to be addressed. The design-status step is still open.
+
+## 2026-11-18 — review follow-up 60: code-shaper review 25
+
+- Addressed 3 review steps. `requirementRefinements(graph)` gives the parents
+  and children of the requirement `refines` relation, and `reachable(start,
+  next)` is the one walk; `topLevelScopes` and `refinementLevels` use them.
+  `groupBy(items, key)` replaces the four Map grouping loops. `index.html`
+  is indented by structure (whitespace-only diff).
+- Node tests (123), the renderer check, and the layout check pass. Doc counts
+  unchanged.
+- Design-status step still blocked: it requires a `design.md` edit; this pass
+  has `design.md` as read-only context.

@@ -1655,7 +1655,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
 
 ## Code-shaper review 25 follow-up — 2026-11-18
 
-- [ ] Derive the requirement refinement relation once
+- [x] Derive the requirement refinement relation once
   (`viewer/presentation.mjs`). `topLevelScopes` builds `children` (target →
   sources) and `refinementLevels` builds `parents` (source → targets). Both
   read the same rule: `refines` links whose two endpoints are requirements.
@@ -1668,7 +1668,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
   `topLevelScopes` as it is (any `refines` source is not a root). Run the Node
   tests.
 
-- [ ] Use one grouping idiom in `viewer/presentation.mjs`. The task groups
+- [x] Use one grouping idiom in `viewer/presentation.mjs`. The task groups
   values into a Map in four places: `eligible` in `bundleRows`, `groups` in
   `topLevelCards`, and `entities` and `rows` in `modelMapLayout`. Three use
   `get(key) ?? []` then `push` then `set`; `bundleRows` copies the array
@@ -1677,7 +1677,7 @@ Record results and limits in `implementation.md`, with evidence or commit refere
   the four places. Keep the current order of groups and members. Run the Node
   tests.
 
-- [ ] Indent `viewer/index.html` to show its structure. The task moved
+- [x] Indent `viewer/index.html` to show its structure. The task moved
   elements without a new indent: the children of `.graph-slot` are at the
   level of `.graph-slot`, `#evidence` is four levels less than its parent
   `#definition-slot`, and the three tab panels are less than their parent
