@@ -397,3 +397,7 @@ pin, or viewer behavior was changed. D35 adds no relationship assertions.
 
 - Addressed review step 1: moved saved-preview coverage to ReindexTests; discovery confirms one instance. Maintenance suite passed (52 tests).
 - Addressed review step 2: strengthened the existing retained-read case with raw Git blobs, CRLF, UTF-8, and trailing spaces/tabs. History, resolve, and exact-commit content match bytes without normalization. History (25) and migration (4) tests passed; no new test case or production change. Both review steps are complete; no blockers.
+
+## 2026-11-19 — Test-review recheck
+
+- No new findings after the two fixes. Passed: 44 focused Python tests, 124 pure viewer tests, projection replay, and 3 repository-preservation checks. Full Python and browser suites were not rerun.
