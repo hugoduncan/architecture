@@ -196,3 +196,18 @@ Implementation is complete; task closure is not performed by this pass.
   appropriate. Preserve viewer confirmation, expected-value binding obligations,
   and its separate secret request-token choice; do not claim direct apply
   implements those deferred guarantees or silently rewrite a selected choice.
+
+## Code-shaper review follow-up
+
+- [ ] Enforce agreement between a Proposal's captured digests and its publication
+  bytes in `scripts/systura_publish.py` (`Proposal` and `apply_proposal`). The frozen
+  dataclass contains mutable dictionaries. The recheck compares only `request`,
+  but `publish` writes `before`/`after` without checking their agreement with
+  `request["proposal"]`. A real revision proposal whose `after[R1]` is changed to
+  invalid definition bytes still passes recomputation, publishes those bytes, and
+  removes the journal. This is an internal invariant gap, not a demonstrated public
+  CLI input path. Validate the byte maps against their bound digests before journal
+  creation, or make their agreement hold by construction. Preserve capture rechecks
+  and no-op behavior. Add a real-repository regression that changes a proposal's
+  byte map and requires refusal, unchanged working bytes/index/HEAD, and no journal;
+  keep normal direct-publication and recovery tests passing.

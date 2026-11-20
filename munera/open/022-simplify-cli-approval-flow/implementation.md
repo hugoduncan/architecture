@@ -867,3 +867,7 @@ not claimed. Recovery and external-write evidence limits remain explicit in the 
 
 - No new actionable documentation issues. The 58 authoring, direct-publication,
   and viewer-contract tests passed.
+
+## 2026-11-19 — Code-shaper review
+
+- Added 1 step to be addressed.
