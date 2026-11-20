@@ -292,3 +292,27 @@ Verification: `python3 -m unittest tests.test_systura_direct_publication
 passed. `git diff --check` passed. Next slice still needs the coordinated public
 migration and saved-preview fixture removal. These internal checks do not establish
 public direct-apply acceptance or test argument-parser affirmation requirements.
+
+
+## 2026-11-19 — Public semantic-input admission tests
+
+Added state-based public CLI checks for omitted affirmation/classification, invalid
+pin kind/revision, prepared-revision pairing, and revision classification/reason
+rules. Each case preserves exact working/index state and HEAD and creates no
+journal. Tests use real Git and subprocesses, without mocks. Legacy saved-request
+tests remain until transport removal; the new tests require only command-name
+changes during migration. No runtime, schema, dependency, or component changed.
+Clojure-specific checks do not apply. No additional actor-step or PR handoff was
+supplied.
+
+The coordinated runtime migration remains open. Inspection confirms that several
+legacy suites inspect request internals, not just fixture methods; changing fixture
+helpers alone is insufficient. This slice adds independent semantic admission
+coverage without leaving a mixed runtime interface or broken legacy tests.
+
+Verification: `python3 -m unittest
+ tests.test_systura_authoring.SemanticInputUsageTests
+ tests.test_systura_direct_publication tests.test_systura_viewer_contract` passed
+38 tests in 17.959 s. These tests exercise current preview parsers, not direct apply.
+The full `tests.test_systura_authoring` suite also passed 23 tests in 16.956 s.
+`git diff --check` passed.

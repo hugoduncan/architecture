@@ -347,6 +347,45 @@ class AuthoringWriterTests(PinRepository):
 
 
 
+class SemanticInputUsageTests(PinRepository):
+    """Reject missing judgments before proposal construction or publication."""
+
+    def test_pin_requires_explicit_reconciliation_and_classification(self):
+        cases = (
+            ("missing-affirmation", tuple(x for x in CLEAN if x != "--affirm-reconciled")),
+            ("missing-classification", CLEAN[:-2]),
+            ("invalid-kind", ("D1", "affects", *CLEAN[2:])),
+            ("invalid-revision", (*CLEAN[:4], "0", *CLEAN[5:])),
+            ("missing-prepared", (*CLEAN[:-1], "prepared-material")),
+            ("unexpected-prepared", (*CLEAN, "--prepared-revision", "2")),
+        )
+        for name, arguments in cases:
+            with self.subTest(case=name):
+                self.assert_rejected("preview-pin", *arguments)
+
+    def test_revision_requires_one_classification_and_applicable_reason(self):
+        cases = (
+            ("missing-classification", ()),
+            ("both-classifications", ("--material", "--non-material", "--reason",
+                                      "continuing-requirement")),
+            ("missing-reason", ("--material",)),
+            ("unexpected-reason", ("--non-material", "--reason", "continuing-requirement")),
+            ("invalid-reason", ("--material", "--reason", "automatic")),
+        )
+        for name, arguments in cases:
+            with self.subTest(case=name):
+                self.assert_rejected("preview-revision", "R1", *arguments)
+
+    def assert_rejected(self, *arguments):
+        before = tree_state(self.root)
+        head = self.git("rev-parse", "HEAD")
+        result = self.run_cli(*arguments, code=2)
+        self.assertEqual("usage", result["error"]["code"])
+        self.assertEqual(before, tree_state(self.root))
+        self.assertEqual(head, self.git("rev-parse", "HEAD"))
+        self.assertFalse(publish.journal_path(self.root).exists())
+
+
 class SavedAuthoringRequestTests(PinRepository):
     def test_malformed_requests_with_valid_tokens_are_usage_without_writes(self):
         cases = (

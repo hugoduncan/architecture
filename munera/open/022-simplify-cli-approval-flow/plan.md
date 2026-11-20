@@ -29,6 +29,9 @@
    after capture is also refused without target changes or a remaining journal.
    Pin rechecks also refuse a newly pending target or a source marker that now needs
    prepared-material classification, preserving the external changes.
+   Public semantic-input usage tests now cover missing affirmation, classification,
+   prepared-revision pairing, and materiality reasons without saved requests. They
+   still use current preview command names; migrate those names with the parsers.
    Public-interface acceptance review remains open. Run relevant CLI
    regressions and a bounded viewer read-contract check. Validate model/index/link
    changes. Record exact commands, results, and evidence limits in implementation.md.

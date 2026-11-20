@@ -85,7 +85,9 @@ invocation-local publisher is implemented and verified with authoring and mainte
 and relationship-build proposals. Recovery tests exercise the public `recover --apply` command for partial publication
 rollback and refusal after a later edit. Direct-publication tests also cover changes to HEAD,
 the staged index, retained refs, and conflict-file bytes during execution. The legacy transport adapter now uses that same publisher; changes after its initial
-preview comparison report `capture-race`. Public command migration remains open. An internal direct-publication check also verifies
+preview comparison report `capture-race`. Public command migration remains open. Public usage tests now isolate missing or
+invalid semantic inputs without saved-request tampering; their command names still
+need migration. An internal direct-publication check also verifies
 refusal when a destination becomes an external symlink after capture; it preserves
 the external target and repository state. Pin execution rechecks also retain pending-target
 and source-classification rejection; these semantic errors can precede a generic

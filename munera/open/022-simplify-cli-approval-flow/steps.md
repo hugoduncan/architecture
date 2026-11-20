@@ -18,6 +18,8 @@
     with preview preservation and unchanged HEAD, index, and unrelated bytes.
   - [x] Route the temporary saved-preview adapter through the invocation-local
     publisher so all current writers exercise the shared execution boundary.
+  - [x] Add public semantic-input usage checks independent of saved-request contents.
+    Keep legacy tampering tests until their transport is removed.
   - [ ] Switch all three entry points and their tests together; then remove the old
     publisher signature, saved-request loader, and token transport.
 - [ ] Align authoring, maintenance, relationship build, help, and obsolete-syntax errors.
