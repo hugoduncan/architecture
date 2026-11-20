@@ -239,3 +239,26 @@
   calls, including protocol-scope tests and lock child programs. The old operation
   and viewer suites are not expected to pass until their planned caller migration;
   they were not run in this pass. Retained-journal fixture bytes are unchanged.
+
+## 2026-11-19 — Slice 3 ownership and recovery
+
+- Migrated lock, direct-publication, and retained-journal process calls to the
+  unified entry. Both synchronized children now call `systura.main`; trace barriers
+  pause real production execution without replacing handlers or acquiring test locks.
+  Competing reads/maintenance are refused during recheck and write-result construction.
+  Success, operation error, and process termination release ownership.
+- Journal barriers now cover reads, maintenance preview/apply, and review apply.
+  Validated recovery succeeds; fixed pre-consolidation bytes restore the tree/index
+  without changing HEAD, and later edits retain all bytes and the journal. Fixture
+  bytes were not regenerated.
+- `PinRepository.run_cli` now selects `decisions review`. `scoped_args` accepts an
+  optional group while remaining transitional for callers not yet migrated. Next
+  slice must migrate the remaining helpers and operation/history suites; this pass
+  does not establish their regression status.
+- Verification: `python3 -m unittest tests.test_systura_operation_lock
+  tests.test_systura_direct_publication tests.test_systura_retained_journal`: 28 tests,
+  15.374 seconds, exit 0. `python3 -m unittest tests.test_systura_unified_cli
+  tests.test_systura_unified_operations tests.test_systura_legacy_entries`: 15 tests,
+  16.220 seconds, exit 0. No failures; `git diff --check` passed.
+- No runtime, schema, dependency, component, or design change. No Clojure/Babashka
+  changes were needed. No separate actor-step worktree or PR metadata was supplied.

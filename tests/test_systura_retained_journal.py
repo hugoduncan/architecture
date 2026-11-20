@@ -28,8 +28,8 @@ class RetainedJournalTests(PinRepository):
 
     def recover(self):
         return subprocess.run(
-            [sys.executable, str(MAINTAIN), '--root', str(self.root),
-             'decisions', 'recover', '--apply'], capture_output=True, text=True, timeout=10)
+            [sys.executable, str(MAINTAIN.parent / "systura.py"), '--root', str(self.root),
+             'decisions', 'maintain', 'recover', '--apply'], capture_output=True, text=True, timeout=10)
 
     def test_retained_bytes_restore_without_changing_index_or_head(self):
         state, initial = self.install_interruption()

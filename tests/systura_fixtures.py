@@ -284,7 +284,8 @@ class PinRepository(unittest.TestCase):
         self.git("commit", "-qm", "model")
 
     def run_cli(self, *args, code=0):
-        result = subprocess.run([sys.executable, REVIEW, "--root", self.root, *scoped_args(args)],
+        result = subprocess.run([sys.executable, SCRIPTS / "systura.py", "--root", self.root,
+                                 *scoped_args(args, group="review")],
                                 capture_output=True, text=True)
         self.assertEqual(code, result.returncode, result.stdout + result.stderr)
         return json.loads(result.stdout)
@@ -352,10 +353,10 @@ class RecordsFixture(unittest.TestCase):
         return self.git('rev-parse', 'HEAD')
 
 
-def scoped_args(args):
+def scoped_args(args, group=None):
     """Add protocol selection after the fixture caller's leading global options."""
     args = list(args)
     offset = 0
     while offset < len(args) and args[offset] in ("--root", "--known-conflict"):
         offset += 2
-    return [*args[:offset], "decisions", *args[offset:]]
+    return [*args[:offset], "decisions", *([group] if group else []), *args[offset:]]

@@ -75,6 +75,12 @@ capture checks, optional preview/direct apply, semantic inputs, error contracts,
 revision/pin rules, and unrelated-work preservation. Verify Decisions operations
 with missing and malformed unrelated Entities data.
 
+Lock and direct-publication suites now use unified dispatch, including trace-based
+child barriers during publication recheck and result construction. Fixed retained
+journal recovery and later-edit refusal pass without changing fixture bytes.
+The shared PinRepository review helper now uses the unified entry; other operation
+helpers and broader preservation/history regressions still need migration.
+
 ### 4. Maintained callers and viewer
 
 Migrate remaining helpers, imported test dispatch, embedded process programs, and

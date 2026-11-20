@@ -28,10 +28,10 @@ complete these items.
 
 ## Slice 3 — Safety and operation contracts
 
-- [ ] Migrate lock-ownership child programs to production unified dispatch; prove competing real reads/maintenance fail with `writer-busy` during publication and result construction.
-- [ ] Verify successful, failed, and terminated dispatcher processes release ownership so a subsequent real operation succeeds.
-- [ ] Verify unfinished journals block normal reads/previews/writes while validated `decisions maintain recover --apply` retains its guarded exception.
-- [ ] Recover the pre-consolidation journal fixture through the new entry; compare recovered bytes and verify conflicting later edits are refused.
+- [x] Migrate lock-ownership child programs to production unified dispatch; prove competing real reads/maintenance fail with `writer-busy` during publication and result construction.
+- [x] Verify successful, failed, and terminated dispatcher processes release ownership so a subsequent real operation succeeds.
+- [x] Verify unfinished journals block normal reads/previews/writes while validated `decisions maintain recover --apply` retains its guarded exception.
+- [x] Recover the pre-consolidation journal fixture through the new entry; compare recovered bytes and verify conflicting later edits are refused.
 - [ ] Migrate operation regression helpers to the unified entry; verify optional preview/direct apply, semantic inputs, capture checks, payloads, error codes, and exits remain unchanged.
 - [ ] Run preservation/history regressions; record evidence for unrelated bytes, Git index, HEAD, retained history, pins, and revisions within each operation's guarantees.
 - [ ] Test Decisions reads and maintenance with absent and malformed unrelated Entities data; verify isolation and unsupported Entities/analysis routes.

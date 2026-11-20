@@ -1,6 +1,5 @@
 """Shared CLI operation boundary: real Git, flock, pipes and subprocesses; no mocks."""
 
-from tests.systura_fixtures import scoped_args
 
 import json
 import os
@@ -20,7 +19,8 @@ class OperationLockTests(RepoFixture):
         self.repo.commit("model", {"R1": {"title": "Need"}})
 
     def call(self, script, *args, code=0):
-        result = subprocess.run([sys.executable, str(script), "--root", str(self.repo.root), *scoped_args(args)],
+        result = subprocess.run([sys.executable, str(REVIEW.parent / "systura.py"), "--root", str(self.repo.root),
+                                 "decisions", script.stem.removeprefix("systura_"), *args],
                                 capture_output=True, text=True, timeout=10)
         self.assertEqual(code, result.returncode, result.stdout + result.stderr)
         return json.loads(result.stdout)
@@ -49,16 +49,16 @@ class OperationLockTests(RepoFixture):
         # read operation with deterministic control of its duration.
         program = '''
 import os, sys
-from scripts import systura_cli as cli, systura_review as review
+from scripts import systura_cli as cli, systura
 
-def held_read(args, context):
-    result = review.run(args, context)
-    os.write(int(sys.argv[2]), b"ready")
-    sys.stdin.buffer.read(1)
-    return result
+def pause(frame, event, arg):
+    if event == "call" and frame.f_code is cli.envelope.__code__:
+        os.write(int(sys.argv[2]), b"ready")
+        sys.stdin.buffer.read(1)
+    return pause
 
-sys.exit(cli.main(review.arguments, held_read, review.__doc__,
-                  ["--root", sys.argv[1], "decisions", "graph"]))
+sys.settrace(pause)
+sys.exit(systura.main(["--root", sys.argv[1], "decisions", "review", "graph"]))
 '''
         read_fd, write_fd = os.pipe()
         process = subprocess.Popen([sys.executable, "-c", program, str(self.repo.root), str(write_fd)],
@@ -88,7 +88,10 @@ sys.exit(cli.main(review.arguments, held_read, review.__doc__,
         journal = publish.journal_path(self.repo.root)
         journal.write_text("{}")
         for script, args in ((REVIEW, ("graph",)), (REVIEW, ("history", "R1")),
-                             (RELATIONSHIPS, ("check",))):
+                             (RELATIONSHIPS, ("check",)),
+                             (MAINTAIN, ("reindex", "--non-material")),
+                             (MAINTAIN, ("reindex", "--non-material", "--apply")),
+                             (REVIEW, ("revision", "R1", "--non-material", "--apply"))):
             with self.subTest(args=args):
                 self.assertEqual("recovery-required", self.call(script, *args, code=2)["error"]["code"])
         self.assertEqual([], self.call(MAINTAIN, "recover", "--apply")["recovered"])
@@ -98,7 +101,7 @@ sys.exit(cli.main(review.arguments, held_read, review.__doc__,
     def test_help_and_argument_errors_do_not_need_the_lock(self):
         before = tree_state(self.repo.root)
         with publish.operation_lock(self.repo.root):
-            help_result = subprocess.run([sys.executable, str(REVIEW), "--help"],
+            help_result = subprocess.run([sys.executable, str(REVIEW.parent / "systura.py"), "--help"],
                                          capture_output=True, text=True, timeout=10)
             self.assertEqual(0, help_result.returncode)
             invalid = ((REVIEW, ("unknown-command",)), (REVIEW, ("resolve", "R1@0")),

@@ -1,6 +1,5 @@
 """Invocation-local publication with real catalogs and Git; no mocks."""
 
-from tests.systura_fixtures import scoped_args
 
 import json
 from pathlib import Path
@@ -61,8 +60,8 @@ class DirectPublicationTests(PinRepository):
         before, head = tree_state(self.root), self.git("rev-parse", "HEAD")
         for entry, arguments in cases:
             with self.subTest(entry=entry, arguments=arguments):
-                result = subprocess.run([sys.executable, scripts / f"systura_{entry}.py",
-                                         "--root", self.root, *scoped_args(arguments)],
+                result = subprocess.run([sys.executable, scripts / "systura.py",
+                                         "--root", self.root, "decisions", entry, *arguments],
                                         capture_output=True, text=True)
                 self.assertEqual(2, result.returncode, result.stdout + result.stderr)
                 self.assertEqual("usage", json.loads(result.stdout)["error"]["code"])
@@ -229,7 +228,7 @@ class DirectPublicationTests(PinRepository):
 
         driver = """
 import sys
-from scripts import systura_cli as cli, systura_review as review
+from scripts import systura_cli as cli, systura
 
 def pause(frame, event, arg):
     if event == "call" and frame.f_code.co_name == "recheck" and frame.f_globals.get("__name__") == "scripts.systura_publish":
@@ -244,7 +243,7 @@ def pause(frame, event, arg):
     return pause
 
 sys.settrace(pause)
-raise SystemExit(review.main(["--root", sys.argv[1], "decisions", "revision", "R1",
+raise SystemExit(systura.main(["--root", sys.argv[1], "decisions", "review", "revision", "R1",
                              "--material", "--reason", "continuing-requirement", "--apply"]))
 """
         head = self.git("rev-parse", "HEAD")
@@ -263,7 +262,8 @@ raise SystemExit(review.main(["--root", sys.argv[1], "decisions", "revision", "R
                         for script, arguments in ((REVIEW, ("graph",)),
                                                   (MAINTAIN, ("reindex", "--non-material"))):
                             result = subprocess.run(
-                                [sys.executable, str(script), "--root", str(self.root), *scoped_args(arguments)],
+                                [sys.executable, str(REVIEW.parent / "systura.py"), "--root", str(self.root),
+                                 "decisions", script.stem.removeprefix("systura_"), *arguments],
                                 capture_output=True, text=True, timeout=10)
                             self.assertEqual(2, result.returncode, result.stdout + result.stderr)
                             self.assertEqual("writer-busy", json.loads(result.stdout)["error"]["code"])
@@ -282,7 +282,7 @@ raise SystemExit(review.main(["--root", sys.argv[1], "decisions", "revision", "R
         self.assertFalse(publish.journal_path(self.root).exists())
         self.assertEqual("complete", self.run_cli("graph")["scope"])
         admitted = subprocess.run(
-            [sys.executable, str(MAINTAIN), "--root", str(self.root), "decisions", "reindex", "--non-material"],
+            [sys.executable, str(MAINTAIN.parent / "systura.py"), "--root", str(self.root), "decisions", "maintain", "reindex", "--non-material"],
             capture_output=True, text=True, timeout=10)
         self.assertEqual(0, admitted.returncode, admitted.stdout + admitted.stderr)
 
@@ -323,10 +323,10 @@ class DirectFamilyTests(PinRepository):
                 expected_files.pop(path)
             else:
                 expected_files[path] = after
-        script = Path(__file__).resolve().parents[1] / "scripts" / f"systura_{entry}.py"
+        script = Path(__file__).resolve().parents[1] / "scripts" / "systura.py"
         for mode, effect in (((), "preview"), (("--apply",), "write")):
             process = subprocess.run([sys.executable, script, "--root", self.root,
-                                      *scoped_args(command), *mode], capture_output=True, text=True)
+                                      "decisions", entry, *command, *mode], capture_output=True, text=True)
             self.assertEqual(0, process.returncode, process.stdout + process.stderr)
             result = json.loads(process.stdout)
             self.assertEqual(effect, result["effect"])
@@ -401,9 +401,9 @@ class DirectFamilyTests(PinRepository):
 
 class DirectRecoveryTests(PinRepository):
     def recover_cli(self, *, code=0):
-        script = Path(__file__).resolve().parents[1] / "scripts/systura_maintain.py"
+        script = Path(__file__).resolve().parents[1] / "scripts/systura.py"
         result = subprocess.run(
-            [sys.executable, str(script), "--root", str(self.root), "decisions", "recover", "--apply"],
+            [sys.executable, str(script), "--root", str(self.root), "decisions", "maintain", "recover", "--apply"],
             capture_output=True, text=True, timeout=10)
         self.assertEqual(code, result.returncode, result.stdout + result.stderr)
         return json.loads(result.stdout)
