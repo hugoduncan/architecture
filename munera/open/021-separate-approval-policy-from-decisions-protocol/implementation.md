@@ -118,3 +118,8 @@ and working-state snapshot. No unrelated changes were present. Addresses links r
 unassessed; publication does not establish approval, reconciliation, or task completion.
 Acceptance-scenario review and implementation review remain open. This section's
 containing Git commit identifies the publication.
+
+## 2026-11-19 — Implementation review
+
+Recorded [acceptance and scenario evidence](implementation-review.md) for `942e947`.
+No new follow-up steps were needed.

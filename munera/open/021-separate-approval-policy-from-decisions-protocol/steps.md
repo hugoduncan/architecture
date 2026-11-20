@@ -13,5 +13,9 @@
 - [x] Align maintained guidance while preserving local tool and workflow policy.
   README, CLI guides, development index, and viewer integration guidance distinguish
   local gates. Workflow definitions and runtime code are unchanged.
-- [ ] Verify acceptance scenarios, preserved safeguards, and relevant structural checks.
-- [ ] Record verification evidence and prepare the task for implementation review.
+- [x] Verify acceptance scenarios, preserved safeguards, and relevant structural checks.
+  See [implementation review](implementation-review.md): criteria 1–7 and scenarios
+  A–F pass within the stated limits; full reindex remains blocked by the known symlink.
+- [x] Record verification evidence and prepare the task for implementation review.
+  Review of `942e947` found no blocker or new actionable issue. Closure is recommended
+  after user acceptance; the task remains open.
