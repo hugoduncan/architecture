@@ -29,3 +29,7 @@ architecture. Trial-specific scope and granularity are recorded in task decision
 The [whole-CLI trial](implementation/whole-cli-model-trial.md) applies independent
 model identity to DCLI and preserves SCLI. Task decision 6 records this modeling
 choice; no new protocol rule or CLI architecture change is selected.
+
+The [closure review](closure-review.md) found no new governing protocol choice needed.
+The pass adds acceptance evidence and current navigation/status, not new requirement
+or decision assertions. Addresses pins remain unchanged.

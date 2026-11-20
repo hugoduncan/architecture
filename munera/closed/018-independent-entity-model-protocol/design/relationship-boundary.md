@@ -20,5 +20,6 @@ and reader compatibility. No protocol-version marker or migration mechanism is
 selected here. Models/tools cannot silently extend the grammar.
 
 The six relations do not claim complete modeling coverage. EM-D19 selects discovery.
-Maintenance, validation operations, publication, and cross-protocol integration remain open.
+EM-D20–EM-D22 select maintenance, validation, and standalone publication.
+Concrete cross-protocol integration remains outside this task.
 No parser/store or new software component is created. See [boundary cases](../model-boundary-examples/relationship-boundary.md).

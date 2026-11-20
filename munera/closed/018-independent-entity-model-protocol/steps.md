@@ -38,7 +38,7 @@
   and no implied access permission (EM-D17).
 - [x] Close the initial relationship set to six types; reject unknown tokens and
   keep unsupported modeling needs explicit in prose (EM-D18).
-  No Entities store or tooling is implemented yet.
+  This selection did not implement tooling; authored trial models now exist.
 - [x] Select scoped read-only discovery, explicit repository/state, deterministic
   literal search, and catalog-error behavior (EM-D19).
 - [x] Select preview/apply maintenance, semantic-review boundaries, reindex safety,
@@ -47,23 +47,31 @@
   evidence and explicit incomplete outcomes (EM-D21).
 - [x] Adopt modular standalone publication and authority boundaries (EM-D22), with
   explicit gap review and evidence-scoped acceptance review.
-- [ ] Write the standalone entry and subject documents; preserve selected rules
+- [x] Write the standalone entry and subject documents; preserve selected rules
   and surface governing gaps/conflicts for separate decisions.
-- [ ] Add independently usable language, model-boundary, lifecycle, and negative examples.
-- [ ] Build EM-R1–EM-R3 and task-acceptance coverage matrix with scoped evidence.
-- [ ] Update entry points after documents exist and complete the development description.
-- [ ] Review the specification and requirement satisfaction without tooling claims;
+- [x] Add independently usable language, model-boundary, lifecycle, and negative examples.
+- [x] Build EM-R1–EM-R3 and task-acceptance coverage matrix with scoped evidence.
+- [x] Update entry points after documents exist and complete the development description.
+- [x] Review the specification and requirement satisfaction without tooling claims;
   keep unresolved findings visible and defer affirmative Addresses review until then.
-- [ ] Decide task closure.
+- [x] Decide task closure.
+  User authorized closure and commit after the passing specification review.
+  Task moved to munera/closed/; verification limits and unassessed pins remain.
 - [x] Trial the published protocol on scripts/systura_cli.py with a bounded source model.
   SCLI has 14 entities and 21 relationships. Structural checks and scoped semantic
   review passed; change/history validation remains incomplete. See
-  [trial evidence](implementation/cli-model-trial.md). Model changes remain pending.
+  [trial evidence](implementation/cli-model-trial.md). SCLI revision 1 is recorded in ea906f1.
 - [x] Build independent DCLI whole-CLI model from all three public commands and shared services.
   29 entities and 90 relationships cover 21 command names and 13 source modules.
-  SCLI model files remain unchanged; both models remain pending.
+  SCLI model files remain unchanged; both models are recorded in ea906f1.
 - [x] Check DCLI structure and source coverage; review semantics and record protocol findings.
-  Independent review found two inaccurate source claims; both are corrected in pending
-  revision 2. Structural and focused in-memory source checks pass. No independent
+  Independent review found two inaccurate source claims; both are corrected in DCLI
+  revision 2, recorded in ea906f1. Structural and focused in-memory source checks pass. No independent
   re-review or full history validation is claimed; see
   [correction evidence](implementation/whole-cli-model-corrections.md).
+- [x] Complete the specification closure pass: clause-level evidence, independent review,
+  current-state cleanup, and a closure-readiness decision with explicit limits.
+
+  Independent specification review passed; its missing evidence-link finding is fixed.
+  See [closure review](closure-review.md). Ready for user closure decision; no pins
+  published, task move, or commit performed in this pass.

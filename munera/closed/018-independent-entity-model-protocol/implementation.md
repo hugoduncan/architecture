@@ -22,3 +22,12 @@
   DCLI responsibility model, command/source coverage, and validation limits.
 - [Whole-CLI model corrections](implementation/whole-cli-model-corrections.md): both
   independent review findings corrected in pending DCLI revision 2; source checks passed.
+- [Specification closure review](closure-review.md): clause-level coverage, passing
+  independent specification review, evidence-link correction, and closure readiness.
+
+## Closure
+
+The user authorized closure and commit after the specification closure pass. Task 018
+is completed and moved to munera/closed/. Coverage and independent review evidence
+remain in closure-review.md. No tooling conformance or affirmative Addresses review
+is implied; no CLI source, trial-model revision, or governing record changed at closure.

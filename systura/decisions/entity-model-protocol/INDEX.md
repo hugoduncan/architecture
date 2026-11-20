@@ -98,13 +98,16 @@ Using Systura Decisions for these records does not couple model lifecycle to dec
 
 - [EM-D22 — Independent modular specification](decisions/EM-D22-publish-an-independent-modular-specification.md):
   standalone entry and subject pages, explicit authority separation, and publication
-  review before closure. The specification is not yet published.
+  review before closure. The [specification](../../../systura-entities-protocol.md)
+  and standalone examples are published.
 
-Addresses links are unassessed; structural validity is not approval. Standalone
-publication and cross-protocol
-integration remain incomplete. No Entities store or tooling is implemented.
-[Task 018](../../../munera/open/018-independent-entity-model-protocol/design.md) tracks
-that work and reviews the prior task's entity/link choices for the new scope.
+Addresses links remain unassessed; publication and structural validity are not approval.
+[Task 018 coverage](../../../munera/closed/018-independent-entity-model-protocol/acceptance-coverage.md)
+maps requirements and acceptance criteria to the specification and examples.
+[Closure review](../../../munera/closed/018-independent-entity-model-protocol/closure-review.md)
+records review findings and readiness. Authored SCLI/DCLI models exist under
+`systura/entities/`; no Entities tooling is implemented. Concrete cross-protocol
+citation embedding remains outside this specification task.
 
 [D34](../systura-decisions-protocol/decisions/D34-name-the-family-systura-with-decisions-and-entities-protocols.md)
 records family naming without path, identifier, command, or lifecycle migration.

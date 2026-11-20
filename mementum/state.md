@@ -15,50 +15,30 @@
 
 ## Systura Entities
 
-[Task 018](../munera/open/018-independent-entity-model-protocol/design.md) designs
-Systura Entities, independent of Systura Decisions within the Systura family. Several purpose-bounded models can
-coexist for one subject and evolve independently of decision models. Selected:
-short semantic model IDs and full prefixed entity IDs (e.g. SYSFCA-publication),
-model-local links/vocabulary, and explicit membership. Whole-model material revisions
-cover the header, entities, links, and local vocabulary (EM-D4). EM-D5 selects
-Decisions-style revision numbers: non-material edits may retain a number, edits
-are pending until committed, and retained Git commits identify exact occurrences.
-No independent entity revisions or separate publication operation are introduced.
-The [development description](../systura/decisions/entity-model-protocol/INDEX.md) records
-EM-R1–R3 and EM-D1/EM-D3–D22. EM-D6 makes changed assertions, membership, or
-interpretation material, with separate identity checks. R29 and the UUID choice
-EM-D2 are retired. EM-D7 selects whole-model retirement/restoration with revision
-advances, separate Git commits, and no independent entity retirement. Retired models
-remain discoverable and editable. EM-D8 matches Decisions retrieval at model scope:
-current/history/resolve, exact commit selection, and failure on incomplete history.
-EM-D9 requires explicit replica review and stops on identity/material allocation
-conflicts without automatic repair. EM-D10 selects ID-at-model-revision citations
-with separate exact-commit context; model-local links remain bare full IDs. EM-D11
-selects Markdown definitions, local vocabulary, derived TSV indexes, and whole-model
-archive placement under `systura/entities/`. EM-D12 selects fixed-column headerless
-UTF-8 TSV indexes, including relationship decomposition-key fields. EM-D13 selects
-fixed model/entity fields with substantive prose and model-only revisions. EM-D14
-selects typed model-local vocabulary sections. EM-D15 selects headed relationship
-entries with optional scope/condition prose. EM-D16 selects ASCII token grammar and
-exact managed paths, without silent normalization. EM-D17 requires explicit external
-repository context with consumer-selected packaging and no implied access permission.
-EM-D18 closes the initial six-relation set and rejects unknown tokens. EM-D19 selects
-scoped read-only discovery with explicit state and no silent catalog repair. EM-D20
-selects preview/apply maintenance with explicit semantic review, safe reindexing,
-and bounded navigation repair. EM-D21 separates structural, change/history, and
-semantic validation with scoped evidence and incomplete outcomes. EM-D22 selects
-standalone modular publication. The [specification](../systura-entities-protocol.md)
-and examples now exist; requirement coverage and publication review remain open.
-The [DCLI model](../systura/entities/decisions-cli/model.md) describes all
-three Decisions CLI entry points and shared services: 29 entities, 90 relationships.
-Revision 2 corrects reindex lifecycle and symlink-capture claims from review;
-see [correction evidence](../munera/open/018-independent-entity-model-protocol/implementation/whole-cli-model-corrections.md).
+[Systura Entities](../systura-entities-protocol.md) is a standalone specification for
+independently maintained, purpose-bounded models. The
+[development description](../systura/decisions/entity-model-protocol/INDEX.md) records
+EM-R1–EM-R3 and EM-D1/EM-D3–D22. Short semantic model IDs prefix entity IDs;
+links and vocabulary are model-local. Whole-model material revisions and retained
+Git occurrences separate continuing identity, meaning, and exact content. Storage
+is Markdown plus derived TSV under `systura/entities/`, with whole-model retirement.
+
+[Task 018](../munera/closed/018-independent-entity-model-protocol/design.md) has published
+rules and examples, clause-level coverage, and a passing independent specification
+review. It is closed as completed on user instruction; see
+[closure evidence](../munera/closed/018-independent-entity-model-protocol/closure-review.md).
+Addresses links remain unassessed. No Entities tooling or runtime conformance is
+claimed. Concrete cross-protocol citation embedding remains outside that task.
+
+The [DCLI model](../systura/entities/decisions-cli/model.md) describes all three
+Decisions CLI entry points and shared services: 29 entities, 90 relationships.
+Revision 2 corrects reindex lifecycle and symlink-capture claims from source review.
 The independent [SCLI model](../systura/entities/cli-boundary/model.md) retains its
-shared-boundary scope: 14 entities, 21 relationships. DCLI does not import SCLI entities.
-See [whole-CLI evidence](../munera/open/018-independent-entity-model-protocol/implementation/whole-cli-model-trial.md)
-and [boundary evidence](../munera/open/018-independent-entity-model-protocol/implementation/cli-model-trial.md)
-for scoped validation and limits. The initial recorded models are DCLI revision 2 and SCLI revision 1.
-No Entities tooling implementation is claimed. Task 017 closed as superseded.
+shared-boundary purpose: 14 entities, 21 relationships. Initial recorded revisions
+are DCLI 2 and SCLI 1 at ea906f1; neither imports the other's definitions. See
+[trial correction evidence](../munera/closed/018-independent-entity-model-protocol/implementation/whole-cli-model-corrections.md)
+for verification limits. Trial history validation remains incomplete. Task 017 is
+closed as superseded, not implemented.
 
 ## Systura Decisions
 

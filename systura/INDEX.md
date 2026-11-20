@@ -15,9 +15,11 @@ shared storage rules, identity, authority, or lifecycle.
   [SCLI trial](entities/cli-boundary/model.md) retains its narrower shared-boundary
   purpose. Initial recorded revisions are DCLI 2 and SCLI 1; neither imports the other's entities.
   The [development description](decisions/entity-model-protocol/INDEX.md) uses
-  Decisions; it is not Entities model data. [Task 018](../munera/open/018-independent-entity-model-protocol/design.md)
-  retains requirement-coverage and publication-review work. No Entities tooling
-  implementation or complete protocol validation is claimed.
+  Decisions; it is not Entities model data. [Task 018](../munera/closed/018-independent-entity-model-protocol/design.md)
+  has completed specification coverage and review; see its
+  [closure review](../munera/closed/018-independent-entity-model-protocol/closure-review.md).
+  Task 018 is closed as completed. No Entities tooling implementation or runtime
+  conformance is claimed.
 
 Equal model names across protocols do not establish identity or links. Decisions
 records about Entities remain in the Decisions branch because storage follows the

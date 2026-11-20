@@ -86,3 +86,16 @@
   identities continue. Advance DCLI once to pending revision 2 under the existing rules.
 - **Consequences:** No new protocol rule or CLI behavior is selected. SCLI and source
   code remain unchanged. See [correction evidence](implementation/whole-cli-model-corrections.md).
+
+## 8. Assess closure at specification scope
+
+- **Subject:** Evidence required to finish task 018.
+- **Alternatives:** Treat CLI trials as sufficient; require tooling implementation;
+  review the standalone specification against every requirement/acceptance clause.
+- **Chosen alternative:** Complete the clause-level specification review. Preserve
+  explicit runtime/history limits and leave out-of-scope integration/tooling separate.
+- **Rationale:** The task delivers an independent protocol, not an implementation.
+  Independent review passed; its missing evidence-link finding is resolved.
+- **Consequences:** Ready for the user closure decision. No new governing protocol
+  choice, affirmative Addresses pin, task movement, or commit is implied. See
+  [closure review](closure-review.md).

@@ -1,6 +1,6 @@
 ---
 name: systura
-description: Systura Decisions constraints and decision storage for system development
+description: Systura Decisions and Entities protocols for system development and bounded entity models
 ---
 
 # Systura

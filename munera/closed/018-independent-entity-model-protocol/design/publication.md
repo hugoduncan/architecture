@@ -1,8 +1,9 @@
 # Adopted publication approach
 
 EM-D22 selects a standalone entry at systura-entities-protocol.md and linked subject
-pages under systura-entities-protocol/. This is the publication plan, not a claim
-that those documents exist.
+pages under systura-entities-protocol/. The entry, eleven subject pages, and examples now exist.
+The [coverage matrix](../acceptance-coverage.md) and [closure review](../closure-review.md)
+record acceptance evidence; publication alone does not establish satisfaction.
 
 ## Structure and authority
 

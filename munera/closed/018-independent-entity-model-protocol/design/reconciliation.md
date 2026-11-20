@@ -33,5 +33,5 @@ material allocation conflicts stop with explicit errors. The initial protocol ne
 not supply a repair operation; any later mechanism must preserve retained reference
 meaning. Structural checks cannot decide semantic equivalence or materiality.
 
-EM-D10 selects reference syntax and EM-D11 selects storage layout. Exact record
-grammar, validation operations, and cross-protocol integration remain separate work. No tooling support is claimed.
+EM-D10 selects reference syntax and EM-D11 selects storage layout. EM-D13–EM-D16 select exact record
+grammar and EM-D21 selects validation. Concrete cross-protocol integration remains separate. No tooling support is claimed.

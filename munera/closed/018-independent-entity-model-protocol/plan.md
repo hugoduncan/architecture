@@ -4,8 +4,9 @@ Public protocol name: Systura Entities; Systura Decisions is its independent
 sibling in the Systura family. Task 020 handles the Decisions path migration;
 commands remain unchanged. EM-D11 selects `systura/entities/` with Markdown
 definitions, model-local vocabulary, derived TSV indexes, and whole-directory
-retirement. Core record and operation rules are selected through EM-D21; no
-Entities store is implemented. EM-D22 selects the standalone publication structure.
+retirement. Core record and operation rules are selected through EM-D21. EM-D22 selects the
+published standalone structure. SCLI/DCLI are authored model data, not an implemented
+Entities parser, CLI, or viewer.
 
 
 1. Close the obsolete Systura-extension task and explicitly replace its requirement.
@@ -53,4 +54,15 @@ implementation services, starting from scripts/systura_cli.py. Create independen
 model DCLI rather than change SCLI's narrow boundary. Inspect command dispatch and
 service contracts, author cohesive entities with local relationships and vocabulary,
 derive catalogs, then check structure and review semantic/source coverage. Record
-limits in task evidence. Do not change CLI code, introduce Entities tooling, or commit.
+limits in task evidence. Do not change CLI code or introduce Entities tooling. The user subsequently authorized
+commit ea906f1, which records SCLI revision 1 and DCLI revision 2.
+
+## Specification closure pass
+
+Build a clause-level EM-R1–EM-R3 and task-acceptance matrix. Check published rules
+and standalone examples independently of the CLI trials, and request a read-only
+specification review. Separate structural evidence, semantic acceptance, and remaining
+limits. Update current entry points/checklist without rewriting historical trial notes
+or claiming implementation conformance. Surface governing gaps for user decisions;
+do not silently select new rules. Leave Addresses pins unchanged. Record closure
+readiness after review; task movement and a commit are not implied by this pass.

@@ -7,7 +7,7 @@ Readers must identify architectural and code entities, understand their links,
 and maintain them as the model changes.
 
 Status: closed as superseded, not implemented. The user selected a separate
-entity-model protocol. [Task 018](../../open/018-independent-entity-model-protocol/design.md)
+entity-model protocol. [Task 018](../../closed/018-independent-entity-model-protocol/design.md)
 owns that scope. The former proposal below is input, not new-protocol authority.
 
 ## Problem and context

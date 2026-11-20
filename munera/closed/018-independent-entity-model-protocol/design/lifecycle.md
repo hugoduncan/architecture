@@ -14,7 +14,7 @@ Model transitions do not change other models or Decisions records that cite them
 Entities have no separate retirement lifecycle initially. Removing an entity is a
 material membership change; reserve its ID and retain earlier occurrences. Links
 in the resulting model must resolve there, not fall back to historical targets.
-EM-D11 selects storage paths and location-based lifecycle state. Exact record grammar remains open.
+EM-D11 selects storage paths and location-based lifecycle state. EM-D13–EM-D16 select record and token grammar.
 
 ## Verification
 
