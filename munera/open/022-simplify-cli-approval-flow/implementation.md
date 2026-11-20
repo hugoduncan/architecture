@@ -483,3 +483,23 @@ Verification: `python3 -m unittest tests.test_systura_pin` passed 18 tests (15.1
 `python3 -m unittest tests.test_systura_revision tests.test_systura_init
  tests.test_systura_direct_publication tests.test_systura_viewer_contract` passed
 68 tests (48.784 s). `git diff --check` passed. Full regression remains open.
+
+
+## 2026-11-19 — Conflict suite migration
+
+Replaced build saved-request binding assertions with current conflict-file application
+and explicit per-invocation path checks. A missing explicit file fails without writes;
+omitting that path applies without inheriting preview inputs. Preview checks preserve
+working bytes, HEAD, and index; successful build checks preserve HEAD/index. Existing
+read conflict rules and execution-time conflict capture tests remain. Tests use real
+Git, files, and processes without mocks. No runtime, dependency, component, or policy
+changed; Clojure-specific checks do not apply. No additional handoff metadata was supplied.
+
+Next slice must migrate the remaining authoring, maintenance, relationship-build,
+lock, and other legacy callers and shared fixtures. Maintained guidance and full
+regression remain open. The conflict suite no longer uses the legacy fixture preview
+or apply helpers; those helpers remain for other suites.
+
+Verification: `python3 -m unittest tests.test_systura_conflicts
+ tests.test_systura_direct_publication tests.test_systura_viewer_contract` passed
+53 tests (35.217 s). `git diff --check` passed. No full regression success is claimed.

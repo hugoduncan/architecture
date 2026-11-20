@@ -1,7 +1,7 @@
 """Known-conflict family (task 012 S4): real Git repositories, subprocess CLI, no mocks.
 
 Covers the `--known-conflict FILE` schema (plan/authoring.md#material-conflict-input),
-read blocking for current/resolve/history/status, and capture binding for build.
+read blocking, invocation-local build inputs, and execution-time capture binding.
 """
 
 import json
@@ -182,31 +182,42 @@ class BuildBindingTests(Repository):
         path.write_text(json.dumps(content))
         return path
 
-    def test_build_binds_conflict_paths_and_digests(self):
+    def state(self):
+        return (self.git("rev-parse", "HEAD"),
+                (self.root / ".git/index").read_bytes(),
+                {str(p.relative_to(self.root)): p.read_bytes()
+                 for p in self.root.rglob("*")
+                 if p.is_file() and ".git" not in p.relative_to(self.root).parts})
+
+    def test_build_uses_current_conflict_file_after_optional_preview(self):
         path = self.conflict(document(("R1", 1)))
         flag = ("--known-conflict", str(path))
+        before = self.state()
         result = self.run_cli(RELATIONSHIPS, *flag, "build")
-        self.assertEqual([str(path)], result["request"]["operation"]["conflicts"])
-        self.assertEqual([str(path)], [c["path"] for c in result["request"]["capture"]["conflicts"]])
-        saved = self.outside / "build.json"
-        saved.write_text(json.dumps(result))
-        apply = ("build", "--apply", "--preview", saved, "--token", result["token"])
+        self.assertEqual(before, self.state())
+        self.assertEqual([str(path)], result["operation"]["conflicts"])
+        self.assertNotIn("request", result)
+        self.assertNotIn("token", result)
         self.conflict(document(("R1", 2)))
-        error = self.run_cli(RELATIONSHIPS, *apply, code=2)["error"]
-        self.assertEqual(("stale-preview", "inputs"), (error["code"], error["detail"]["reason"]))
-        path.unlink()
-        self.assertEqual("invalid-conflict", self.run_cli(RELATIONSHIPS, *apply, code=2)["error"]["code"])
-        other = self.outside / "other.json"
-        other.write_text(json.dumps(document()))
-        error = self.run_cli(RELATIONSHIPS, "--known-conflict", other, *apply, code=2)["error"]
-        self.assertEqual(("stale-preview", "operation"), (error["code"], error["detail"]["reason"]))
-        self.conflict(document(("R1", 1)))
-        # Conflict manifest entries bind only path and digest: a fresh preview over the
-        # rewritten file applies with --known-conflict omitted (saved paths stay mandatory).
-        result = self.run_cli(RELATIONSHIPS, *flag, "build")
-        saved.write_text(json.dumps(result))
-        applied = self.run_cli(RELATIONSHIPS, "build", "--apply", "--preview", saved, "--token", result["token"])
+        applied = self.run_cli(RELATIONSHIPS, *flag, "build", "--apply")
         self.assertTrue(applied["applied"])
+        self.assertEqual([str(path)], applied["operation"]["conflicts"])
+        self.assertEqual(before[:2], self.state()[:2])
+        self.run_cli(RELATIONSHIPS, "check")
+
+    def test_build_does_not_inherit_conflict_paths_from_preview(self):
+        path = self.conflict(document(("R1", 1)))
+        self.run_cli(RELATIONSHIPS, "--known-conflict", path, "build")
+        path.unlink()
+        before = self.state()
+        error = self.run_cli(RELATIONSHIPS, "--known-conflict", path,
+                             "build", "--apply", code=2)["error"]
+        self.assertEqual("invalid-conflict", error["code"])
+        self.assertEqual(before, self.state())
+        applied = self.run_cli(RELATIONSHIPS, "build", "--apply")
+        self.assertEqual([], applied["operation"]["conflicts"])
+        self.assertTrue(applied["applied"])
+        self.assertEqual(before[:2], self.state()[:2])
 
     def test_check_validates_conflict_input(self):
         path = self.conflict({"format": "nope", "conflicts": []})
