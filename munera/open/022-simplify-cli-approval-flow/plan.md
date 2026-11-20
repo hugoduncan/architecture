@@ -4,7 +4,8 @@
    CLI policy decision and explicit dispositions for CLI-R4/R11, CLI-D1, D14, and
    task-012 R22/R23/D27/D28. Use requirement revisions or decision replacement as
    applicable; preserve historical evidence and unresolved relationship reviews.
-2. Inventory writer entry points, callers, help, saved-request handling, and tests.
+2. Use the reviewed [interface mapping](interface-plan.md) and
+   [model dispositions](design-review.md). Inventory writer entry points, callers, help, saved-request handling, and tests.
    Specify the exact command/result mapping before code changes. Keep `systura/2`
    read envelopes unchanged; document changed write payloads and obsolete syntax.
 3. Implement direct publication through the existing shared publication boundary.

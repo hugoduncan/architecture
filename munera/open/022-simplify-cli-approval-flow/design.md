@@ -78,6 +78,10 @@ breaking write-interface change. Preserve existing read results and the viewer's
 public read operations. Preview and write results must clearly identify their mode,
 changed files, and diffs without presenting a token as approval evidence.
 
+The pre-implementation [design review](design-review.md) records model dispositions.
+The [interface plan](interface-plan.md) fixes command/result mapping and the shared
+publication boundary. These describe the target; runtime behavior is not yet changed.
+
 ## Scope and exclusions
 
 Cover all three Decisions CLI entry points, their maintained usage/result guidance,
