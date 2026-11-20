@@ -423,3 +423,21 @@
 - Next: slice 5 Decisions allocation/replacement, UCLI source evidence and model,
   and maintained guidance. Do not treat the completed executable-caller audit as
   guidance acceptance or the final full regression run. No blocker was found.
+
+
+## 2026-11-19 — Slice 5 allocation and source basis
+
+- Checked 71 distinct current/legacy active/archived catalog blobs across 60
+  catalog-changing commits reachable from all refs. CLI-D5/CLI-D6 are unused;
+  CLI-D4 has only retained revision 1, so retirement next uses 2. See
+  [allocation and source evidence](record-allocation-and-source.md) for method and limits.
+- Selected existing committed baseline `f83d8a04e6636849c244dccc638dd9ae5514d6b4`
+  for UCLI. Source inspection distinguishes guarded result construction from JSON
+  serialization after lock release. Do not claim serialization is lock-protected.
+- Design is unchanged. No records, runtime code, dependencies, or tests changed;
+  no mocks or Clojure/Babashka changes. Verification was Git catalog/definition
+  inspection and `git diff --check`, not a new runtime regression run.
+- Next: author CLI-D5/CLI-D6 and retire CLI-D4 with unchanged incoming targets/pins.
+  Recheck allocation if intervening model work occurs. UCLI creation and guidance
+  remain open; shared dispatch has a stale “three entry points” docstring to fix.
+  No blocker or separate actor-step worktree/PR metadata was supplied.

@@ -126,6 +126,12 @@ Record source commit/locations and bounded verification. Leave historical DCLI/S
 records unchanged. Update maintained guidance and current orientation, not historical
 claims. Keep prototype maturity and unsupported Entities/analysis explicit.
 
+Allocation and committed source inspection are recorded in
+[record-allocation-and-source.md](record-allocation-and-source.md). CLI-D5/CLI-D6
+are unused in reachable indexed history; CLI-D4 retirement next uses revision 2.
+The existing f83d8a0 commit supplies the UCLI source baseline. Record authoring,
+retirement, UCLI uniqueness/creation, and guidance migration remain open.
+
 ### 6. Acceptance evidence and final audit
 
 Run the complete relevant regression set, classify remaining old-name references,
