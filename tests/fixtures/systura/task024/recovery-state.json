@@ -1,0 +1,26 @@
+{
+  "source_commit": "e43ddcbb9dd0494bdf52302450dea797e79170e5",
+  "replaced": "systura/decisions/decisions-index.tsv",
+  "initial_files": {
+    "systura/decisions/decisions-index.tsv": "RDIJZXhhbXBsZQlTdG9yZQlzeXN0dXJhL2RlY2lzaW9ucy9leGFtcGxlL2RlY2lzaW9ucy9EMi1yZWNvcmQubWQKRDEJZXhhbXBsZQlVc2UgaW5kZXgJc3lzdHVyYS9kZWNpc2lvbnMvZXhhbXBsZS9kZWNpc2lvbnMvRDEtcmVjb3JkLm1kCg==",
+    "systura/decisions/relationships-index.tsv": "RDEJYWRkcmVzc2VzCVIxCkQxCWRlcGVuZHMtb24JRDIK",
+    "systura/decisions/requirements-index.tsv": "UjEJZXhhbXBsZQlGaW5kIHJlY29yZHMJc3lzdHVyYS9kZWNpc2lvbnMvZXhhbXBsZS9yZXF1aXJlbWVudHMvUjEtcmVjb3JkLm1kCg==",
+    "systura/decisions/example/requirements/R1-record.md": "IyBSMSBGaW5kIHJlY29yZHMKClJldmlzaW9uOiAxCgojIyBTdWJqZWN0CgpUZXh0Lgo=",
+    "systura/decisions/example/decisions/D1-record.md": "IyBEMSBVc2UgaW5kZXgKClJldmlzaW9uOiAxCgojIyBTdWJqZWN0CgpUZXh0LgoKIyMgUmVsYXRpb25zaGlwcwoKLSBBZGRyZXNzZXM6IFtSMSDigJQgRmluZCByZWNvcmRzXSguLi9yZXF1aXJlbWVudHMvUjEtcmVjb3JkLm1kKQotIERlcGVuZHMgb246IFtEMiDigJQgU3RvcmVdKEQyLXJlY29yZC5tZCkK",
+    "systura/decisions/example/decisions/D2-record.md": "IyBEMiBTdG9yZQoKUmV2aXNpb246IDEKCiMjIFN1YmplY3QKClRleHQuCg=="
+  },
+  "expected_restored": {
+    "systura/decisions/decisions-index.tsv": "RDIJZXhhbXBsZQlTdG9yZQlzeXN0dXJhL2RlY2lzaW9ucy9leGFtcGxlL2RlY2lzaW9ucy9EMi1yZWNvcmQubWQKRDEJZXhhbXBsZQlVc2UgaW5kZXgJc3lzdHVyYS9kZWNpc2lvbnMvZXhhbXBsZS9kZWNpc2lvbnMvRDEtcmVjb3JkLm1kCg==",
+    "systura/decisions/example/decisions/D1-record.md": "IyBEMSBVc2UgaW5kZXgKClJldmlzaW9uOiAxCgojIyBTdWJqZWN0CgpUZXh0LgoKIyMgUmVsYXRpb25zaGlwcwoKLSBBZGRyZXNzZXM6IFtSMSDigJQgRmluZCByZWNvcmRzXSguLi9yZXF1aXJlbWVudHMvUjEtcmVjb3JkLm1kKQotIERlcGVuZHMgb246IFtEMiDigJQgU3RvcmVdKEQyLXJlY29yZC5tZCkK",
+    "systura/decisions/example/requirements/R1-record.md": "IyBSMSBGaW5kIHJlY29yZHMKClJldmlzaW9uOiAxCgojIyBTdWJqZWN0CgpUZXh0Lgo=",
+    "systura/decisions/requirements-index.tsv": "UjEJZXhhbXBsZQlGaW5kIHJlY29yZHMJc3lzdHVyYS9kZWNpc2lvbnMvZXhhbXBsZS9yZXF1aXJlbWVudHMvUjEtcmVjb3JkLm1kCg=="
+  },
+  "interrupted_files": {
+    "systura/decisions/decisions-index.tsv": "RDEJZXhhbXBsZQlVc2UgaW5kZXgJc3lzdHVyYS9kZWNpc2lvbnMvZXhhbXBsZS9kZWNpc2lvbnMvRDEtcmVjb3JkLm1kCkQyCWV4YW1wbGUJU3RvcmUJc3lzdHVyYS9kZWNpc2lvbnMvZXhhbXBsZS9kZWNpc2lvbnMvRDItcmVjb3JkLm1kCg==",
+    "systura/decisions/relationships-index.tsv": "RDEJYWRkcmVzc2VzCVIxCkQxCWRlcGVuZHMtb24JRDIK",
+    "systura/decisions/requirements-index.tsv": "UjEJZXhhbXBsZQlGaW5kIHJlY29yZHMJc3lzdHVyYS9kZWNpc2lvbnMvZXhhbXBsZS9yZXF1aXJlbWVudHMvUjEtcmVjb3JkLm1kCg==",
+    "systura/decisions/example/requirements/R1-record.md": "IyBSMSBGaW5kIHJlY29yZHMKClJldmlzaW9uOiAxCgojIyBTdWJqZWN0CgpUZXh0Lgo=",
+    "systura/decisions/example/decisions/D1-record.md": "IyBEMSBVc2UgaW5kZXgKClJldmlzaW9uOiAxCgojIyBTdWJqZWN0CgpUZXh0LgoKIyMgUmVsYXRpb25zaGlwcwoKLSBBZGRyZXNzZXM6IFtSMSDigJQgRmluZCByZWNvcmRzXSguLi9yZXF1aXJlbWVudHMvUjEtcmVjb3JkLm1kKQotIERlcGVuZHMgb246IFtEMiDigJQgU3RvcmVdKEQyLXJlY29yZC5tZCkK",
+    "systura/decisions/example/decisions/D2-record.md": "IyBEMiBTdG9yZQoKUmV2aXNpb246IDEKCiMjIFN1YmplY3QKClRleHQuCg=="
+  }
+}

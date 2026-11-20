@@ -100,3 +100,26 @@
   constructs a journal from the current maintenance proposal and publisher helpers.
   Reusing it after consolidation alone does not establish pre-consolidation recovery
   evidence; retain its baseline journal bytes and expected restored bytes before changes.
+
+## 2026-11-19 — Slice 1 complete
+
+- Source baseline: `e43ddcbb9dd0494bdf52302450dea797e79170e5`; clean worktree.
+  No separate actor-step worktree, PR, or handoff metadata was supplied.
+- [Inventory](baseline-inventory.md) maps all 18 operations, parser validation,
+  handlers, result scopes, tests, and caller/history classifications. Design remains
+  unchanged. No runtime component, API, schema, or dependency was added.
+- Baseline command: `python3 -m unittest tests.test_systura_protocol_scope
+  tests.test_systura_operation_lock tests.test_systura_review
+  tests.test_systura_maintain tests.test_systura_viewer_process
+  tests.test_systura_viewer_contract`. Result: 102 tests, 140.547 seconds, exit 0,
+  no failures. This is the focused baseline, not the full acceptance suite.
+- Captured existing journal bytes and expected restored bytes before consolidation;
+  see `tests/fixtures/systura/task024/PROVENANCE.md`. Real legacy recovery restored
+  the capture's original working bytes and index.
+- Added fixed-byte recovery and external-edit refusal tests without mocks.
+  `python3 -m unittest tests.test_systura_retained_journal`: 2 tests, 0.317 seconds,
+  exit 0. An initial import of nonexistent `Repository` failed; corrected to the
+  existing `PinRepository` fixture before the passing run.
+- Next slice: preserve separate command/operation destinations and recovery admission.
+  Later migrate the retained-journal test's explicit legacy process command, but
+  never regenerate its journal from post-consolidation code. No blocker found.

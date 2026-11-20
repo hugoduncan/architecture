@@ -43,6 +43,10 @@ editing it. Run a focused pre-change baseline and retain existing-format journal
 fixture provenance. Record commands, source commit, results, and limitations in
 [implementation.md](implementation.md).
 
+Slice 1 evidence is in [baseline-inventory.md](baseline-inventory.md). Fixed recovery
+bytes are under `tests/fixtures/systura/task024/`; migrate the retained-journal test
+command in slice 3 without regenerating those bytes. No interface change was needed.
+
 ### 2. Unified routing and argument admission
 
 Compose the public parser and capability handlers under one guarded boundary. Add

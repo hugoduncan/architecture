@@ -7,10 +7,10 @@ complete these items.
 
 ## Slice 1 — Inventory and baseline
 
-- [ ] Record an 18-operation matrix from the design to current parsers, validators, handlers, result scopes, and regression tests.
-- [ ] Inventory maintained raw/imported callers, embedded child programs, fixtures, viewer arguments, skills/workflows, and guidance; classify historical references separately.
-- [ ] Run `python3 -m unittest tests.test_systura_protocol_scope tests.test_systura_operation_lock tests.test_systura_review tests.test_systura_maintain tests.test_systura_viewer_process tests.test_systura_viewer_contract`; record baseline commit, counts, exit status, and failures.
-- [ ] Identify or capture an existing-format unfinished-journal fixture before consolidation; record its source baseline and expected recovered bytes.
+- [x] Record an 18-operation matrix from the design to current parsers, validators, handlers, result scopes, and regression tests.
+- [x] Inventory maintained raw/imported callers, embedded child programs, fixtures, viewer arguments, skills/workflows, and guidance; classify historical references separately.
+- [x] Run `python3 -m unittest tests.test_systura_protocol_scope tests.test_systura_operation_lock tests.test_systura_review tests.test_systura_maintain tests.test_systura_viewer_process tests.test_systura_viewer_contract`; record baseline commit, counts, exit status, and failures.
+- [x] Identify or capture an existing-format unfinished-journal fixture before consolidation; record its source baseline and expected recovered bytes.
 
 ## Slice 2 — Unified routing and admission
 
