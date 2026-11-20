@@ -149,3 +149,15 @@ Implementation is complete; task closure is not performed by this pass.
   Check working bytes, index, HEAD, and journal absence immediately after each
   invocation. Retain the separate identity-conflict checks; do not add duplicate
   cases or production test hooks. Rerun the pin suite.
+
+- [ ] Isolate numeric admission failures in the migrated CLI tests and check direct
+  apply. In `tests/test_systura_decimal_limits.py`, the oversized pin-option cases
+  omit required classification/affirmation inputs; the prepared-revision case also
+  omits `--revision`. They can therefore report `usage` even if the numeric guard
+  is missing. Start from valid pin arguments, use `prepared-material` with its
+  required inputs for the prepared-revision case, and change only the tested
+  number. Check the numeric rejection diagnostic in both preview and `--apply`
+  modes. Run the existing maximum-allocation overflow case in both modes as well.
+  Require unchanged working bytes, Git index and HEAD, and no journal after each
+  invocation. Keep the existing marker/pin/selector read checks; no production
+  test hooks or new numeric rules are needed.
