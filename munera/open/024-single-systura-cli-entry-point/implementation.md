@@ -604,3 +604,10 @@
 ## 2026-11-19 — Documentation review
 
 - Added 2 steps to be addressed.
+
+## 2026-11-19 — Documentation follow-up: viewer invocation
+
+- Addressed 1 review step. Corrected the current route; launcher, result, and
+  historical evidence limits are unchanged. Verified against ReadAdapter.read
+  and viewer/README.md. The two focused tests named in the review step passed
+  with `python3 -m unittest` (2 tests, exit 0). No runtime or design changes.

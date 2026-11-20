@@ -129,7 +129,7 @@ complete these items.
 
 ## Documentation review follow-up — 2026-11-19
 
-- [ ] Update the current invocation description in `ramora/systura-viewer.md`
+- [x] Update the current invocation description in `ramora/systura-viewer.md`
   under “CLI result migration.” It still attributes current behavior to task 023
   and describes only a `decisions` selector before the operation. State that
   task 024 uses `scripts/systura.py [GLOBAL_OPTIONS] decisions review OPERATION`
