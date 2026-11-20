@@ -21,9 +21,16 @@ class Revision(Repository):
         return self.run_cli("revision", *args, "--apply", code=code)
 
     def assertError(self, args, code, reason=None, *extra):
-        result = self.run_cli(*extra, "revision", *args, code=2)
-        self.assertEqual((code, reason), (result["error"]["code"], result["error"]["detail"].get("reason")),
-                         result)
+        for mode in ((), ("--apply",)):
+            with self.subTest(mode=mode):
+                before = tree_state(self.root)
+                head = self.git("rev-parse", "HEAD")
+                result = self.run_cli(*extra, "revision", *args, *mode, code=2)
+                self.assertEqual((code, reason),
+                                 (result["error"]["code"], result["error"]["detail"].get("reason")), result)
+                self.assertEqual(before, tree_state(self.root))
+                self.assertEqual(head, self.git("rev-parse", "HEAD"))
+                self.assertFalse(publish.journal_path(self.root).exists())
 
 
 MATERIAL = ("R1", "--material", "--reason", "continuing-requirement")

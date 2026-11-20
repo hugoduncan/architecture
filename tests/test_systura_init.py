@@ -29,13 +29,15 @@ class Init(Repository):
         return self.run_cli(*extra, "init-marker", ident, "--path", path, "--apply", code=code)
 
     def assertError(self, code, reason=None, *extra, **kwargs):
-        error = self.preview(*extra, code=2, **kwargs)["error"]
-        self.assertEqual((code, reason), (error["code"], error["detail"].get("reason")), error)
-        state = tree_state(self.root)
-        error = self.apply(*extra, code=2, **kwargs)["error"]
-        self.assertEqual((code, reason), (error["code"], error["detail"].get("reason")), error)
-        self.assertEqual(state, tree_state(self.root))
-        self.assertFalse(publish.journal_path(self.root).exists())
+        for invoke in (self.preview, self.apply):
+            with self.subTest(mode=invoke.__name__):
+                state = tree_state(self.root)
+                head = self.git("rev-parse", "HEAD")
+                error = invoke(*extra, code=2, **kwargs)["error"]
+                self.assertEqual((code, reason), (error["code"], error["detail"].get("reason")), error)
+                self.assertEqual(state, tree_state(self.root))
+                self.assertEqual(head, self.git("rev-parse", "HEAD"))
+                self.assertFalse(publish.journal_path(self.root).exists())
 
 
 class RoundTripTests(Init):

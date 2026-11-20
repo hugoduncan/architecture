@@ -109,7 +109,7 @@ Implementation is complete; task closure is not performed by this pass.
   deterministic synchronization; do not supply the lock from the test or replace
   collaborators with mocks/stubs. Assert contention during recheck and post-write
   result construction, then successful admission after release.
-- [ ] Extend the migrated semantic rejection checks to direct apply, with state
+- [x] Extend the migrated semantic rejection checks to direct apply, with state
   preservation checked separately for each mode. `Revision.assertError` in
   `tests/test_systura_revision.py` and `MaintenanceFixture.assert_rejected` /
   `assert_reindex_rejected` in `tests/test_systura_maintain.py` still invoke only

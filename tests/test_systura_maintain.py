@@ -49,24 +49,32 @@ class MaintenanceFixture(RecordsFixture):
 
 
     def assert_reindex_rejected(self, state, pattern):
-        before = tree_state(self.root)
-        result = self.run_cli('reindex', '--non-material')
-        self.assertEqual('invalid-catalog', self.error_code(result))
-        error = json.loads(result.stdout)['error']
-        self.assertEqual(state, error['detail']['input_state'], result.stdout)
-        self.assertRegex(error['message'], pattern)
-        self.assertEqual(before, tree_state(self.root))
-        self.assertFalse(journal_path(self.root).exists())
+        for mode in ((), ("--apply",)):
+            with self.subTest(mode=mode):
+                before = tree_state(self.root)
+                head = self.git("rev-parse", "HEAD")
+                result = self.run_cli('reindex', '--non-material', *mode)
+                self.assertEqual('invalid-catalog', self.error_code(result))
+                error = json.loads(result.stdout)['error']
+                self.assertEqual(state, error['detail']['input_state'], result.stdout)
+                self.assertRegex(error['message'], pattern)
+                self.assertEqual(before, tree_state(self.root))
+                self.assertEqual(head, self.git("rev-parse", "HEAD"))
+                self.assertFalse(journal_path(self.root).exists())
 
 
     def assert_rejected(self, args, code, pattern=None):
-        before = tree_state(self.root)
-        result = self.run_cli(*args)
-        self.assertEqual(code, self.error_code(result))
-        if pattern:
-            self.assertRegex(json.loads(result.stdout)['error']['message'], pattern)
-        self.assertEqual(before, tree_state(self.root))
-        self.assertFalse(journal_path(self.root).exists())
+        for mode in ((), ("--apply",)):
+            with self.subTest(mode=mode):
+                before = tree_state(self.root)
+                head = self.git("rev-parse", "HEAD")
+                result = self.run_cli(*args, *mode)
+                self.assertEqual(code, self.error_code(result))
+                if pattern:
+                    self.assertRegex(json.loads(result.stdout)['error']['message'], pattern)
+                self.assertEqual(before, tree_state(self.root))
+                self.assertEqual(head, self.git("rev-parse", "HEAD"))
+                self.assertFalse(journal_path(self.root).exists())
 
 
     def conflict_file(self, ident, revision):

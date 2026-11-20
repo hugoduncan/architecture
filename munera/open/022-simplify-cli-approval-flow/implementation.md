@@ -780,3 +780,7 @@ not claimed. Recovery and external-write evidence limits remain explicit in the 
 ## 2026-11-19 — Independent test review
 
 - Added 3 steps to be addressed.
+
+## 2026-11-19 — Semantic rejection review follow-up
+
+- Addressed 1 review step: each rejection mode checks bytes, index, HEAD, and journal independently. The 82 revision, maintenance, and init tests pass. No runtime or policy change.
