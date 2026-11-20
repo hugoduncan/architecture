@@ -336,3 +336,23 @@
 - No runtime, schema, dependency, component, or design change. The design remains
   synchronized without edits. No Clojure/Babashka code changed. No separate actor-step
   worktree or PR metadata was supplied. No blocker was found.
+
+
+## 2026-11-19 — Slice 3 protocol-scope migration
+
+- Protocol-scope process tests now invoke the unified entry with explicit groups;
+  parser checks use `systura.arguments`. Git-trace positive controls and admission,
+  literal-operand, and repository-preservation assertions remain. `scoped_args` now
+  requires a group; it can no longer generate the transitional command grammar.
+- Verification: `python3 -m unittest tests.test_systura_protocol_scope
+  tests.test_systura_unified_cli tests.test_systura_parser_composition
+  tests.test_systura_legacy_entries tests.test_systura_pin tests.test_systura_init`:
+  47 tests, 38.958 seconds, exit 0. An initial focused run found that unified and
+  legacy tests import the trace-call helper; preserved its script parameter and
+  reran successfully. No mocks were added. `git diff --check` passed.
+- Legacy fixture path constants remain in safety-test selectors and the viewer
+  barrier. Remove them after those consumers migrate; do not remove the generic
+  trace helper's script parameter while legacy rejection tests need it.
+- No runtime, component, schema, dependency, or design change. No Clojure/Babashka
+  code changed. No separate actor-step worktree or PR metadata was supplied.
+  Full preservation verification, viewer migration, and model work remain open.

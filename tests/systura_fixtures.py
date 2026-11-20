@@ -353,10 +353,10 @@ class RecordsFixture(unittest.TestCase):
         return self.git('rev-parse', 'HEAD')
 
 
-def scoped_args(args, group=None):
-    """Add protocol selection after the fixture caller's leading global options."""
+def scoped_args(args, group):
+    """Add protocol and capability selection after the fixture caller's leading global options."""
     args = list(args)
     offset = 0
     while offset < len(args) and args[offset] in ("--root", "--known-conflict"):
         offset += 2
-    return [*args[:offset], "decisions", *([group] if group else []), *args[offset:]]
+    return [*args[:offset], "decisions", group, *args[offset:]]

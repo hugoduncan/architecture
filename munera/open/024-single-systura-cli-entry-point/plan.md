@@ -88,7 +88,10 @@ including independent shell examples. Their suites plus pin/init pass (66 tests)
 Catalog, decimal-limit, and line-ending helpers now use explicit unified groups;
 their 36 tests pass with existing assertions unchanged. The imported-call audit found
 removed `module.arguments` calls in protocol-scope tests, which also retain legacy
-process paths. Migrate those callers next. Full preservation evidence remains open.
+process paths. Those protocol-scope callers now use the unified entry and parser. The shared
+`scoped_args` helper now requires a capability group. Legacy-path constants still
+have safety-test and viewer-barrier consumers; remove them after those consumers
+migrate. Full preservation evidence remains open.
 
 ### 4. Maintained callers and viewer
 
