@@ -234,7 +234,19 @@ class JudgmentTests(Revision):
         self.write("systura/decisions/example/decisions/D3-record.md", "# D3 New\n\nRevision: 1\n\nText.\n")
         index = self.root / "systura/decisions/decisions-index.tsv"
         index.write_text(index.read_text() + "D3\texample\tNew\tsystura/decisions/example/decisions/D3-record.md\n")
-        self.assertError(("D3", "--non-material"), "invalid-revision", "uncommitted")
+        before = tree_state(self.root)
+        head = self.git("rev-parse", "HEAD")
+        for mode in ((), ("--apply",)):
+            with self.subTest(mode=mode):
+                error = self.run_cli("revision", "D3", "--non-material", *mode,
+                                     code=2)["error"]
+                self.assertEqual(("invalid-revision", "uncommitted"),
+                                 (error["code"], error["detail"]["reason"]))
+                self.assertIn("init-marker or pinning rules", error["message"])
+                self.assertNotIn("preview-init-marker", error["message"])
+                self.assertEqual(before, tree_state(self.root))
+                self.assertEqual(head, self.git("rev-parse", "HEAD"))
+                self.assertFalse(publish.journal_path(self.root).exists())
         self.assertEqual("unknown-id", self.run_cli("revision", "D9", "--non-material",
                                                     code=2)["error"]["code"])
 

@@ -55,7 +55,7 @@
     integration guidance without changing viewer policy.
   - [ ] Resolve the stale DCLI Entities trial description as a separate model update
     or explicit historical-scope notice; do not silently rewrite its revision.
-  - [ ] Replace obsolete command names in authoring diagnostics; inspect internal
+  - [x] Replace obsolete command names in authoring diagnostics; inspect internal
     operation descriptors separately from the public result contract.
 - [ ] Verify each write family, semantic rejection, preservation, races, and recovery.
   - [x] Verify rollback and later-edit refusal with a partial journal state from a real

@@ -100,7 +100,7 @@ def check_source(edge, classification, prepared, catalogs, retained, known):
 
 
 def pin_proposal(root, head, arguments, paths):
-    """Compute a preview-pin proposal from fresh inputs; raises before any preview."""
+    """Compute a pin proposal from fresh inputs before preview or publication."""
     known = conflicts.load(paths)
     source, kind, target = arguments["source"], arguments["kind"], arguments["target"]
     revision = arguments["revision"]
@@ -145,7 +145,7 @@ def invalid_revision(reason, message, **detail):
 
 
 def revision_arguments(ident, material, reason=None, prepared=None):
-    """Request `arguments` for preview-revision (plan/publication.md naming)."""
+    """Build explicit revision arguments."""
     arguments = {"id": ident}
     if material:
         arguments.update({"material": True, "reason": reason})
@@ -188,7 +188,7 @@ def revision_target(ident, arguments, catalogs, retained, known):
         raise conflicts.error(ident, blocked[0], input_state="working", location=working.path)
     if committed is None:
         raise invalid_revision("uncommitted", f"{ident}: no committed identity; new IDs use "
-                               "preview-init-marker or pinning rules, not revision advancement", **where)
+                               "init-marker or pinning rules, not revision advancement", **where)
     material = arguments.get("material", False)
     if material and arguments["reason"] == "continuing-requirement" and working.type != "requirements":
         raise invalid_revision("reason", f"{ident}: continuing-requirement applies only to requirements; "
@@ -213,7 +213,7 @@ def revision_target(ident, arguments, catalogs, retained, known):
 
 
 def revision_proposal(root, head, arguments, paths):
-    """Compute a preview-revision proposal from fresh inputs; raises before any preview."""
+    """Compute a revision proposal from fresh inputs before preview or publication."""
     known = conflicts.load(paths)
     ident = arguments["id"]
     initial, working, catalogs = capture.first_capture(root, head, known.entries)
@@ -246,7 +246,7 @@ def invalid_init(reason, message, **detail):
 
 
 def init_arguments(ident, path):
-    """Request `arguments` for preview-init-marker (plan/publication.md naming)."""
+    """Build explicit init-marker arguments."""
     return {"id": ident, "path": path}
 
 
@@ -276,7 +276,7 @@ def init_files(working, ident, path):
 
 
 def init_proposal(root, head, arguments, paths):
-    """Compute a preview-init-marker proposal from fresh inputs; raises before any preview."""
+    """Compute an init-marker proposal from fresh inputs before preview or publication."""
     known = conflicts.load(paths)
     ident, path = arguments["id"], arguments["path"]
     where = dict(id=ident, location=path)

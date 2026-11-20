@@ -27,8 +27,9 @@
    obsolete-syntax refusal, and execution-time safety. Navigation-maintenance now agrees
    with direct apply and preserves recovery guidance. Result-contract pages now describe
    token-free results, current inputs, and CLI-D2 coordination. The current-policy audit corrected CLI model navigation and viewer integration
-   guidance. It also found obsolete authoring diagnostic text and stale DCLI Entities
-   trial descriptions. Resolve those explicitly next, respecting the independent
+   guidance. Authoring diagnostics now name current commands. Internal capture descriptors
+   remain private; the result boundary supplies canonical public operation names. Stale
+   DCLI Entities trial descriptions remain. Resolve those next, respecting the independent
    Entities model revision rules; preserve historical task documents.
 5. Verify each command family and the shared safety boundaries. Internal recovery
    tests now cover public `recover --apply` rollback and later-edit refusal using a real

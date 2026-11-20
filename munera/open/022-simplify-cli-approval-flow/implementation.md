@@ -683,3 +683,21 @@ Verification: `python3 -m unittest tests.test_systura_authoring
 58 tests (35.888 s), using existing real Git/files without mocks. No new tests were
 needed for these guidance corrections. `git diff --check` passed. Full regression
 and public safety acceptance review remain open.
+
+
+## 2026-11-19 — Authoring diagnostic correction
+
+Changed the uncommitted-identity diagnostic to name `init-marker`, not its removed
+preview command. Updated proposal docstrings. Inspected internal operation descriptors:
+they are invocation-local capture data, not dispatch commands or public results. Their
+private names remain unchanged; the shared result boundary already uses canonical names.
+No schema, component, dependency, or policy changed. No additional actor-step or PR
+metadata was supplied. Clojure checks do not apply to these Python changes.
+
+Extended the real-repository uncommitted-ID check to both preview and apply. It checks
+the actionable diagnostic, unchanged working/index bytes and HEAD, and no journal,
+without mocks. `python3 -m unittest tests.test_systura_revision
+ tests.test_systura_direct_publication tests.test_systura_viewer_contract` passed
+55 tests (36.503 s). `git diff --check` passed. Full regression remains unverified.
+Next slice must resolve the DCLI historical-scope notice or model revision, then finish
+bounded regression and public safety acceptance review.
