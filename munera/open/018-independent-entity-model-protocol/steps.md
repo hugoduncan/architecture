@@ -55,3 +55,15 @@
 - [ ] Review the specification and requirement satisfaction without tooling claims;
   keep unresolved findings visible and defer affirmative Addresses review until then.
 - [ ] Decide task closure.
+- [x] Trial the published protocol on scripts/systura_cli.py with a bounded source model.
+  SCLI has 14 entities and 21 relationships. Structural checks and scoped semantic
+  review passed; change/history validation remains incomplete. See
+  [trial evidence](implementation/cli-model-trial.md). Model changes remain pending.
+- [x] Build independent DCLI whole-CLI model from all three public commands and shared services.
+  29 entities and 90 relationships cover 21 command names and 13 source modules.
+  SCLI model files remain unchanged; both models remain pending.
+- [x] Check DCLI structure and source coverage; review semantics and record protocol findings.
+  Independent review found two inaccurate source claims; both are corrected in pending
+  revision 2. Structural and focused in-memory source checks pass. No independent
+  re-review or full history validation is claimed; see
+  [correction evidence](implementation/whole-cli-model-corrections.md).

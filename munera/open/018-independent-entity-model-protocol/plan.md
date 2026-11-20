@@ -45,3 +45,12 @@ Entities store is implemented. EM-D22 selects the standalone publication structu
 
 No commit, generator, model version schema, or protocol implementation is implied
 by completion of the task-transition and identity-design work.
+
+## Whole-CLI source-model trial
+
+At the user's request, model all three Decisions CLI entry points and their shared
+implementation services, starting from scripts/systura_cli.py. Create independent
+model DCLI rather than change SCLI's narrow boundary. Inspect command dispatch and
+service contracts, author cohesive entities with local relationships and vocabulary,
+derive catalogs, then check structure and review semantic/source coverage. Record
+limits in task evidence. Do not change CLI code, introduce Entities tooling, or commit.

@@ -1,0 +1,21 @@
+SCLI-argument-parser	part-of	SCLI-boundary	responsibilities
+SCLI-build-envelope	part-of	SCLI-boundary	responsibilities
+SCLI-build-envelope	returns	SCLI-result	
+SCLI-build-error	calls	SCLI-build-envelope	
+SCLI-build-error	part-of	SCLI-boundary	responsibilities
+SCLI-build-error	returns	SCLI-result	
+SCLI-command-handler	returns	SCLI-result	
+SCLI-conflict-paths	calls	SCLI-normalize-paths	
+SCLI-conflict-paths	part-of	SCLI-boundary	responsibilities
+SCLI-diagnostic-order	part-of	SCLI-boundary	responsibilities
+SCLI-invoke	calls	SCLI-build-error	
+SCLI-invoke	calls	SCLI-command-handler	
+SCLI-invoke	calls	SCLI-journal-guard	
+SCLI-invoke	calls	SCLI-operation-lock	
+SCLI-invoke	part-of	SCLI-boundary	responsibilities
+SCLI-invoke	uses	SCLI-argument-parser	
+SCLI-invoke	uses	SCLI-catalog-error	
+SCLI-invoke	uses	SCLI-diagnostic-order	
+SCLI-invoke	uses	SCLI-repository-access	
+SCLI-invoke	uses	SCLI-result	
+SCLI-result	part-of	SCLI-boundary	responsibilities

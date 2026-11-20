@@ -3,7 +3,7 @@
 ## Start here
 
 - [Systura Decisions rules](../systura-decisions-protocol.md): required for system development.
-- [Systura family](../systura/INDEX.md): protocol boundaries; Entities storage is not selected.
+- [Systura family](../systura/INDEX.md): independent protocol boundaries and model entry points.
 - [Decisions models](../systura/decisions/INDEX.md): requirements, decisions, and qualities.
   Current storage is `systura/decisions/`; the protocol model is
   `systura-decisions-protocol`. Retained states keep original paths, model metadata,
@@ -47,8 +47,18 @@ scoped read-only discovery with explicit state and no silent catalog repair. EM-
 selects preview/apply maintenance with explicit semantic review, safe reindexing,
 and bounded navigation repair. EM-D21 separates structural, change/history, and
 semantic validation with scoped evidence and incomplete outcomes. EM-D22 selects
-standalone modular publication; consolidation, examples, and requirement review remain
-to be done. No protocol or tooling implementation is claimed. Task 017 closed as superseded.
+standalone modular publication. The [specification](../systura-entities-protocol.md)
+and examples now exist; requirement coverage and publication review remain open.
+The [DCLI model](../systura/entities/decisions-cli/model.md) describes all
+three Decisions CLI entry points and shared services: 29 entities, 90 relationships.
+Revision 2 corrects reindex lifecycle and symlink-capture claims from review;
+see [correction evidence](../munera/open/018-independent-entity-model-protocol/implementation/whole-cli-model-corrections.md).
+The independent [SCLI model](../systura/entities/cli-boundary/model.md) retains its
+shared-boundary scope: 14 entities, 21 relationships. DCLI does not import SCLI entities.
+See [whole-CLI evidence](../munera/open/018-independent-entity-model-protocol/implementation/whole-cli-model-trial.md)
+and [boundary evidence](../munera/open/018-independent-entity-model-protocol/implementation/cli-model-trial.md)
+for scoped validation and limits. The initial recorded models are DCLI revision 2 and SCLI revision 1.
+No Entities tooling implementation is claimed. Task 017 closed as superseded.
 
 ## Systura Decisions
 

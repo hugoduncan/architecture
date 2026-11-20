@@ -53,3 +53,36 @@
 - **Rationale:** The user adopted the proposed publication pass.
 - **Consequences:** No automatic satisfaction or tooling claim. Cross-protocol citation
   embedding is outside the pass. Adoption does not itself publish or commit documents.
+
+## 5. Trial the protocol against the supplied CLI boundary
+
+- **Subject:** Source-model trial scope and granularity.
+- **Alternatives:** Declaration inventory; whole-CLI model; bounded responsibility model.
+- **Chosen alternative:** Model the supplied scripts/systura_cli.py boundary and selected
+  direct collaborators as SCLI, with substantive grouped abstractions.
+- **Rationale:** Test the published protocol on source without inventing a larger request
+  or requiring one entity per declaration.
+- **Consequences:** The working model remains pending. This creates model definitions,
+  not new software components or protocol rules. Evidence and limits are in
+  [the trial record](implementation/cli-model-trial.md). Whole-CLI coverage is not claimed.
+
+## 6. Keep whole-CLI and shared-boundary models independent
+
+- **Subject:** The user's explicit whole-CLI model request.
+- **Alternatives:** Expand SCLI in place; replace it; create an independent broader model.
+- **Chosen alternative:** Create DCLI at revision 1 for all three public commands and
+  their shared services. Keep SCLI's definition files, boundary, IDs, and revision unchanged.
+- **Rationale:** The broader purpose merits independent identity. Keeping both models
+  tests model plurality without silently changing the meaning of the earlier trial.
+- **Consequences:** DCLI has model-local definitions and relationships, including its own
+  treatment of overlapping source. No equivalence or cross-model edges are asserted.
+  This describes existing software, not a new implementation component or redesign.
+  See [whole-CLI trial evidence](implementation/whole-cli-model-trial.md).
+
+## 7. Classify the CLI model corrections as material
+
+- **Subject:** Corrections from the independent DCLI source review.
+- **Judgment:** Both corrections change asserted meaning, while model and entity
+  identities continue. Advance DCLI once to pending revision 2 under the existing rules.
+- **Consequences:** No new protocol rule or CLI behavior is selected. SCLI and source
+  code remain unchanged. See [correction evidence](implementation/whole-cli-model-corrections.md).

@@ -1,0 +1,29 @@
+DCLI-apply	Apply a saved preview	systura/entities/decisions-cli/entities/DCLI-apply.md
+DCLI-authoring	Explicit authoring proposal service	systura/entities/decisions-cli/entities/DCLI-authoring.md
+DCLI-capture	Current-state capture and race checks	systura/entities/decisions-cli/entities/DCLI-capture.md
+DCLI-catalog	Numbered Decisions catalog	systura/entities/decisions-cli/entities/DCLI-catalog.md
+DCLI-catalog-parser	Decisions catalog interpretation	systura/entities/decisions-cli/entities/DCLI-catalog-parser.md
+DCLI-cli	Decisions command-line system	systura/entities/decisions-cli/entities/DCLI-cli.md
+DCLI-conflicts	Caller-asserted material conflicts	systura/entities/decisions-cli/entities/DCLI-conflicts.md
+DCLI-coordination	Operation locking and journal admission	systura/entities/decisions-cli/entities/DCLI-coordination.md
+DCLI-freshness	Direct pin freshness reporting	systura/entities/decisions-cli/entities/DCLI-freshness.md
+DCLI-graph-projection	Selected-state graph projections	systura/entities/decisions-cli/entities/DCLI-graph-projection.md
+DCLI-init-proposal	Prepare new-definition numbering	systura/entities/decisions-cli/entities/DCLI-init-proposal.md
+DCLI-invocation	Shared CLI invocation and reporting	systura/entities/decisions-cli/entities/DCLI-invocation.md
+DCLI-maintain-command	Navigation and lifecycle commands	systura/entities/decisions-cli/entities/DCLI-maintain-command.md
+DCLI-maintenance-proposal	Prepare navigation and lifecycle edits	systura/entities/decisions-cli/entities/DCLI-maintenance-proposal.md
+DCLI-navigation	Bounded Markdown navigation repair	systura/entities/decisions-cli/entities/DCLI-navigation.md
+DCLI-pin-proposal	Prepare one relationship pin	systura/entities/decisions-cli/entities/DCLI-pin-proposal.md
+DCLI-proposal	Computed writer proposal	systura/entities/decisions-cli/entities/DCLI-proposal.md
+DCLI-publish-files	Journal and publish working bytes	systura/entities/decisions-cli/entities/DCLI-publish-files.md
+DCLI-publisher	Bound preview and apply publication	systura/entities/decisions-cli/entities/DCLI-publisher.md
+DCLI-recovery	Roll back an unfinished journal	systura/entities/decisions-cli/entities/DCLI-recovery.md
+DCLI-relationships-command	Relationship index commands	systura/entities/decisions-cli/entities/DCLI-relationships-command.md
+DCLI-repository-io	Repository and snapshot access	systura/entities/decisions-cli/entities/DCLI-repository-io.md
+DCLI-request	Caller-carried publication request	systura/entities/decisions-cli/entities/DCLI-request.md
+DCLI-request-validation	Validate a publication request	systura/entities/decisions-cli/entities/DCLI-request-validation.md
+DCLI-result	Common CLI result contract	systura/entities/decisions-cli/entities/DCLI-result.md
+DCLI-retained-history	Retained revision history	systura/entities/decisions-cli/entities/DCLI-retained-history.md
+DCLI-review-command	Review and authoring commands	systura/entities/decisions-cli/entities/DCLI-review-command.md
+DCLI-revision-proposal	Prepare a revision marker	systura/entities/decisions-cli/entities/DCLI-revision-proposal.md
+DCLI-snapshot	Captured repository content	systura/entities/decisions-cli/entities/DCLI-snapshot.md

@@ -1,0 +1,90 @@
+DCLI-apply	calls	DCLI-publish-files	
+DCLI-apply	part-of	DCLI-publisher	responsibilities
+DCLI-apply	uses	DCLI-coordination	
+DCLI-apply	uses	DCLI-request	
+DCLI-authoring	part-of	DCLI-cli	responsibilities
+DCLI-authoring	uses	DCLI-capture	
+DCLI-authoring	uses	DCLI-catalog-parser	
+DCLI-authoring	uses	DCLI-conflicts	
+DCLI-authoring	uses	DCLI-publisher	
+DCLI-authoring	uses	DCLI-retained-history	
+DCLI-capture	part-of	DCLI-cli	responsibilities
+DCLI-capture	uses	DCLI-catalog	
+DCLI-capture	uses	DCLI-catalog-parser	
+DCLI-capture	uses	DCLI-publisher	
+DCLI-capture	uses	DCLI-repository-io	
+DCLI-catalog	part-of	DCLI-catalog-parser	responsibilities
+DCLI-catalog-parser	part-of	DCLI-cli	responsibilities
+DCLI-catalog-parser	uses	DCLI-catalog	
+DCLI-catalog-parser	uses	DCLI-snapshot	
+DCLI-conflicts	part-of	DCLI-cli	responsibilities
+DCLI-coordination	part-of	DCLI-cli	responsibilities
+DCLI-freshness	part-of	DCLI-review-command	responsibilities
+DCLI-freshness	uses	DCLI-catalog	
+DCLI-freshness	uses	DCLI-conflicts	
+DCLI-freshness	uses	DCLI-retained-history	
+DCLI-graph-projection	part-of	DCLI-cli	responsibilities
+DCLI-graph-projection	uses	DCLI-catalog	
+DCLI-init-proposal	part-of	DCLI-authoring	responsibilities
+DCLI-init-proposal	returns	DCLI-proposal	
+DCLI-invocation	part-of	DCLI-cli	responsibilities
+DCLI-invocation	uses	DCLI-conflicts	
+DCLI-invocation	uses	DCLI-coordination	
+DCLI-invocation	uses	DCLI-repository-io	
+DCLI-invocation	uses	DCLI-result	
+DCLI-maintain-command	part-of	DCLI-cli	responsibilities
+DCLI-maintain-command	uses	DCLI-capture	
+DCLI-maintain-command	uses	DCLI-conflicts	
+DCLI-maintain-command	uses	DCLI-invocation	
+DCLI-maintain-command	uses	DCLI-maintenance-proposal	
+DCLI-maintain-command	uses	DCLI-publisher	
+DCLI-maintain-command	uses	DCLI-recovery	
+DCLI-maintenance-proposal	part-of	DCLI-maintain-command	responsibilities
+DCLI-maintenance-proposal	returns	DCLI-proposal	
+DCLI-maintenance-proposal	uses	DCLI-capture	
+DCLI-maintenance-proposal	uses	DCLI-catalog-parser	
+DCLI-maintenance-proposal	uses	DCLI-conflicts	
+DCLI-maintenance-proposal	uses	DCLI-navigation	
+DCLI-maintenance-proposal	uses	DCLI-publisher	
+DCLI-maintenance-proposal	uses	DCLI-repository-io	
+DCLI-maintenance-proposal	uses	DCLI-retained-history	
+DCLI-navigation	part-of	DCLI-cli	responsibilities
+DCLI-pin-proposal	part-of	DCLI-authoring	responsibilities
+DCLI-pin-proposal	returns	DCLI-proposal	
+DCLI-proposal	part-of	DCLI-publisher	responsibilities
+DCLI-publish-files	part-of	DCLI-publisher	responsibilities
+DCLI-publisher	part-of	DCLI-cli	responsibilities
+DCLI-publisher	uses	DCLI-proposal	
+DCLI-publisher	uses	DCLI-repository-io	
+DCLI-publisher	uses	DCLI-request	
+DCLI-publisher	uses	DCLI-request-validation	
+DCLI-recovery	part-of	DCLI-publisher	responsibilities
+DCLI-recovery	uses	DCLI-coordination	
+DCLI-relationships-command	part-of	DCLI-cli	responsibilities
+DCLI-relationships-command	uses	DCLI-capture	
+DCLI-relationships-command	uses	DCLI-catalog	
+DCLI-relationships-command	uses	DCLI-conflicts	
+DCLI-relationships-command	uses	DCLI-graph-projection	
+DCLI-relationships-command	uses	DCLI-invocation	
+DCLI-relationships-command	uses	DCLI-publisher	
+DCLI-repository-io	part-of	DCLI-cli	responsibilities
+DCLI-repository-io	uses	DCLI-snapshot	
+DCLI-request	part-of	DCLI-publisher	responsibilities
+DCLI-request-validation	accepts	DCLI-request	
+DCLI-request-validation	part-of	DCLI-publisher	responsibilities
+DCLI-result	part-of	DCLI-invocation	responsibilities
+DCLI-retained-history	part-of	DCLI-cli	responsibilities
+DCLI-retained-history	uses	DCLI-catalog-parser	
+DCLI-retained-history	uses	DCLI-repository-io	
+DCLI-review-command	part-of	DCLI-cli	responsibilities
+DCLI-review-command	uses	DCLI-authoring	
+DCLI-review-command	uses	DCLI-capture	
+DCLI-review-command	uses	DCLI-conflicts	
+DCLI-review-command	uses	DCLI-freshness	
+DCLI-review-command	uses	DCLI-graph-projection	
+DCLI-review-command	uses	DCLI-invocation	
+DCLI-review-command	uses	DCLI-publisher	
+DCLI-review-command	uses	DCLI-retained-history	
+DCLI-revision-proposal	part-of	DCLI-authoring	responsibilities
+DCLI-revision-proposal	returns	DCLI-proposal	
+DCLI-snapshot	part-of	DCLI-repository-io	responsibilities

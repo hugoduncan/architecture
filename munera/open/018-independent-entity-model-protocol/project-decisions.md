@@ -21,3 +21,11 @@ Further retained entity/link choices are reviewed in carry-forward-review.md.
 - [Previewed maintenance (EM-D20)](project-decisions/maintenance.md).
 - [Validation categories and evidence (EM-D21)](project-decisions/validation.md).
 - [Independent specification publication (EM-D22)](project-decisions/publication.md).
+
+The [CLI source-model trial](implementation/cli-model-trial.md) applies the selected
+protocol to existing software abstractions. It selects no new protocol rule or CLI
+architecture. Trial-specific scope and granularity are recorded in task decision 5.
+
+The [whole-CLI trial](implementation/whole-cli-model-trial.md) applies independent
+model identity to DCLI and preserves SCLI. Task decision 6 records this modeling
+choice; no new protocol rule or CLI architecture change is selected.

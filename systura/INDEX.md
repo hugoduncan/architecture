@@ -7,19 +7,17 @@ shared storage rules, identity, authority, or lifecycle.
   relationships. Read the [protocol](../systura-decisions-protocol.md) for its rules
   and the [development description](decisions/INDEX.md) for requirements and choices.
   Decisions catalogs and model descriptions are stored under `systura/decisions/`.
-- **Systura Entities** is being designed for independently maintained entity models.
-  Its [development description](decisions/entity-model-protocol/INDEX.md) uses the
-  Decisions protocol; it is not an Entities data store. [Task 018](../munera/open/018-independent-entity-model-protocol/design.md)
-  owns the unfinished protocol design. EM-D11 selects `systura/entities/` with Markdown
-  definitions, local vocabulary, derived TSV indexes, and whole-directory retirement.
-  EM-D12 selects fixed-column TSV encoding; EM-D13 selects model/entity fields.
-  EM-D14 selects typed vocabulary sections and EM-D15 selects headed relationship
-  entries. EM-D16 selects token/path grammar; EM-D17 selects explicit external
-  repository context with consumer-selected packaging. EM-D18 closes the initial
-  six-relation set; EM-D19 selects scoped read-only discovery and EM-D20 selects
-  preview/apply maintenance. EM-D21 separates validation categories and evidence;
-  standalone publication remains open;
-  no store or tooling is created.
+- **Systura Entities** describes independently maintained entity models. Read the
+  [standalone specification](../systura-entities-protocol.md) for its rules and the
+  [model catalog](entities/models-index.tsv) for authored models. The
+  [DCLI trial](entities/decisions-cli/model.md) describes all three Decisions CLI
+  entry points and their shared services. The independent
+  [SCLI trial](entities/cli-boundary/model.md) retains its narrower shared-boundary
+  purpose. Initial recorded revisions are DCLI 2 and SCLI 1; neither imports the other's entities.
+  The [development description](decisions/entity-model-protocol/INDEX.md) uses
+  Decisions; it is not Entities model data. [Task 018](../munera/open/018-independent-entity-model-protocol/design.md)
+  retains requirement-coverage and publication-review work. No Entities tooling
+  implementation or complete protocol validation is claimed.
 
 Equal model names across protocols do not establish identity or links. Decisions
 records about Entities remain in the Decisions branch because storage follows the

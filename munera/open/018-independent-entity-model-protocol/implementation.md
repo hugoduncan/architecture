@@ -16,3 +16,9 @@
 - [EM-D20 maintenance operations](implementation/maintenance.md).
 - [EM-D21 validation categories](implementation/validation.md).
 - [Publication approach adoption](implementation/publication-approach.md).
+- [CLI source-model trial](implementation/cli-model-trial.md): pending SCLI model,
+  structural checks, scoped semantic review, and history limits.
+- [Whole-CLI source-model trial](implementation/whole-cli-model-trial.md): independent
+  DCLI responsibility model, command/source coverage, and validation limits.
+- [Whole-CLI model corrections](implementation/whole-cli-model-corrections.md): both
+  independent review findings corrected in pending DCLI revision 2; source checks passed.

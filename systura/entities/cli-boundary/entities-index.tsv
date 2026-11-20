@@ -1,0 +1,14 @@
+SCLI-argument-parser	Argument parser and usage signaling	systura/entities/cli-boundary/entities/SCLI-argument-parser.md
+SCLI-boundary	Shared invocation boundary	systura/entities/cli-boundary/entities/SCLI-boundary.md
+SCLI-build-envelope	Build common result envelope	systura/entities/cli-boundary/entities/SCLI-build-envelope.md
+SCLI-build-error	Build structured error result	systura/entities/cli-boundary/entities/SCLI-build-error.md
+SCLI-catalog-error	Structured catalog failure	systura/entities/cli-boundary/entities/SCLI-catalog-error.md
+SCLI-command-handler	Command handler callback contract	systura/entities/cli-boundary/entities/SCLI-command-handler.md
+SCLI-conflict-paths	Conflict option preparation	systura/entities/cli-boundary/entities/SCLI-conflict-paths.md
+SCLI-diagnostic-order	Diagnostic ordering key	systura/entities/cli-boundary/entities/SCLI-diagnostic-order.md
+SCLI-invoke	Invoke and report one operation	systura/entities/cli-boundary/entities/SCLI-invoke.md
+SCLI-journal-guard	Unfinished-journal guard	systura/entities/cli-boundary/entities/SCLI-journal-guard.md
+SCLI-normalize-paths	Normalize conflict file locators	systura/entities/cli-boundary/entities/SCLI-normalize-paths.md
+SCLI-operation-lock	Repository operation lock	systura/entities/cli-boundary/entities/SCLI-operation-lock.md
+SCLI-repository-access	Repository identity access	systura/entities/cli-boundary/entities/SCLI-repository-access.md
+SCLI-result	Common CLI result value	systura/entities/cli-boundary/entities/SCLI-result.md
