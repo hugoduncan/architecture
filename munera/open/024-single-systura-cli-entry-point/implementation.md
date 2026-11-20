@@ -69,3 +69,9 @@
 
 - No new actionable ambiguity feedback after T4 and P3 were applied to the design;
   no additional decisions, design steps, or scope changes.
+
+## 2026-11-19 — Inconsistency review after design follow-ups
+
+- No new actionable inconsistency feedback. The split design agrees with P1–P3,
+  T1–T4, and the governing records, including the explicit replacement of CLI-D4.
+  No additional decisions, design steps, or scope changes.
