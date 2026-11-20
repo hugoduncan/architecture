@@ -20,7 +20,7 @@ Governing context, purpose, and qualities:
 1. R28 defines single-developer, non-shared-computer use. CLI-R16 retains prototype
    maturity; this is not a production authorization system.
 2. CLI-R1/R4 require reliable, low-effort caller-directed maintenance. CLI-R4/R11 revision 2 now require optional preview and direct application.
-   CLI-D2 replaces the conflicting choices; runtime implementation remains open.
+   CLI-D2 replaces the conflicting choices; the public runtime switch is implemented.
 3. CLI-R13 and D21/D22/D24 retain materiality, revision identity, explicit edge review,
    committed non-pending targets, and pending-state meaning.
 4. CLI-R17/CLI-D1 retain operation serialization, atomic file replacement, and guarded
@@ -86,7 +86,9 @@ are removed. Family integration tests exercise public processes for every ordina
 write family; revision tests distinguish edits after preview from execution races.
 Obsolete syntax returns structured usage errors without changing repository state.
 
-Migration is not complete: legacy saved-request fixtures and suites still require
+The revision suite now uses explicit operation inputs and verifies allocation against
+refs added after preview, while retaining unavailable-history refusal checks.
+Migration is not complete: other legacy saved-request fixtures and suites still require
 conversion or replacement, and maintained guides still describe the old interface.
 The full regression attempt failed and timed out; focused new-interface checks pass.
 Do not infer completion from the runtime switch alone.

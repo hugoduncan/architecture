@@ -420,3 +420,24 @@ Verification: python3 -m unittest tests.test_systura_direct_publication
  tests.test_systura_viewer_contract passed 41 tests in 25.902 s. Relationship check
 and git diff --check passed. Full unittest discovery failed in legacy suites and
 was stopped by the 120-second tool timeout; no full-suite success is claimed.
+
+
+## 2026-11-19 — Revision suite migration
+
+Migrated all 17 revision tests to explicit `revision` inputs and direct `--apply`.
+Edits and retained allocations added after preview now succeed against current state;
+execution-race refusal remains covered in the direct-publication suite. Obsolete
+apply syntax is checked for usage refusal and repository preservation. History damage,
+prepared revision, materiality, and conflict checks retain real Git/files, without mocks.
+No runtime, component, dependency, or policy change; no Clojure-specific checks apply.
+No additional actor-step or PR metadata was supplied.
+
+Next slice must migrate the other legacy suites and shared fixtures; this pass does
+not make full regression pass. Revision helpers now return the result directly and
+apply accepts operation arguments, not a saved path/token. Maintained guides and
+acceptance review remain open.
+
+Verification: `python3 -m unittest tests.test_systura_revision` passed 17 tests
+(16.119 s). `python3 -m unittest tests.test_systura_direct_publication
+tests.test_systura_viewer_contract` passed 38 tests (25.840 s). `git diff --check`
+passed. No full regression success is claimed.

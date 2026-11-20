@@ -30,6 +30,10 @@
     publisher signature, saved-request loader, schema module, and token transport.
   - [ ] Migrate remaining legacy fixtures and suites; replace saved-request tampering
     checks with direct semantic/capture checks. Full regression is currently failing.
+    - [x] Migrate revision tests to explicit inputs, current-state allocation, and
+      obsolete-syntax refusal; retain unavailable-history and judgment coverage.
+    - [ ] Migrate remaining authoring, pin, init, maintenance, relationship-build,
+      conflict, and lock suites and shared legacy fixtures.
 - [ ] Align authoring, maintenance, relationship build, help, and obsolete-syntax errors.
 - [ ] Update maintained guidance and current model descriptions.
 - [ ] Verify each write family, semantic rejection, preservation, races, and recovery.
