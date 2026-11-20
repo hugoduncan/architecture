@@ -14,9 +14,9 @@ complete these items.
 
 ## Slice 2 — Unified routing and admission
 
-- [ ] Separate review parser registration and argument validation from entry handling; verify unchanged defaults and semantic rejection cases.
-- [ ] Separate maintenance parser registration and validation from entry handling; verify `args.operation` and mandatory recovery `--apply` behavior.
-- [ ] Separate relationships parser registration from entry handling; verify check/build arguments and handler fields.
+- [x] Separate review parser registration and argument validation from entry handling; verify unchanged defaults and semantic rejection cases.
+- [x] Separate maintenance parser registration and validation from entry handling; verify `args.operation` and mandatory recovery `--apply` behavior.
+- [x] Separate relationships parser registration from entry handling; verify check/build arguments and handler fields.
 - [ ] Add `scripts/systura.py` with explicit protocol/group routing to capability handlers under the shared invocation boundary; verify no subprocess forwarding or nested dispatch.
 - [ ] Implement T4 help selection at all four levels from shared command/global definitions; verify it completes before repository admission.
 - [ ] Add raw process cases for all 18 operation paths using valid fixtures; assert each reaches the intended handler and retains its result scope.

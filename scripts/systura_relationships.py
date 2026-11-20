@@ -44,13 +44,19 @@ except ImportError:
 KINDS = catalog.KINDS
 
 
-def arguments(argv):
-    parser = cli.parser("systura_relationships.py", __doc__)
-    commands = cli.decisions_parser(parser).add_subparsers(dest="command", required=True, parser_class=cli.Parser)
+def register_commands(parser):
+    """Register capability operations on a supplied group parser."""
+    commands = parser.add_subparsers(dest="command", required=True, parser_class=cli.Parser)
     check = commands.add_parser("check")
     check.add_argument("--state", choices=("head", "working"), default="working")
     build = commands.add_parser("build")
     build.add_argument("--apply", action="store_true")
+    return commands.choices
+
+
+def arguments(argv):
+    parser = cli.parser("systura_relationships.py", __doc__)
+    register_commands(cli.decisions_parser(parser))
     return parser.parse_args(argv)
 
 

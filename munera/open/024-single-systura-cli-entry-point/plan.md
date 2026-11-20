@@ -55,6 +55,11 @@ help examples, invalid execution arguments, globals, and literal operands. Migra
 only the test support needed for this slice. Remove old executable routes and test
 removed paths separately from retained internal modules.
 
+Parser preparation is complete: each capability exposes `register_commands(parser)`;
+review and maintenance also expose `validate_arguments(args)`. The existing entries
+use these functions until unified routing replaces them. Continue slice 2 with the
+public router, help selection, raw admission tests, and legacy-entry removal.
+
 ### 3. Execution safety and operation contracts
 
 Migrate dispatcher ownership tests and operation suites to the unified entry. Verify

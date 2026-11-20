@@ -165,9 +165,9 @@ OPERATION_SCOPE = {'change': 'change', 'retire': 'retire', 'restore': 'restore',
                    'reindex': 'reindex', 'recover': 'recovery'}
 
 
-def arguments(argv):
-    parser = cli.parser('systura_maintain.py', __doc__)
-    commands = cli.decisions_parser(parser).add_subparsers(dest='operation', required=True, parser_class=cli.Parser)
+def register_commands(parser):
+    """Register capability operations on a supplied group parser."""
+    commands = parser.add_subparsers(dest='operation', required=True, parser_class=cli.Parser)
 
     def apply_option(command):
         command.add_argument('--apply', action='store_true')
@@ -185,7 +185,11 @@ def arguments(argv):
     reindex.add_argument('--non-material', action='store_true', dest='non_material')
     apply_option(reindex)
     commands.add_parser('recover').add_argument('--apply', action='store_true')
-    args = parser.parse_args(argv)
+    return commands.choices
+
+
+def validate_arguments(args):
+    """Reject semantic argument errors before repository admission."""
     if args.operation == 'recover':
         if not args.apply:
             raise cli.Usage('recovery requires recover --apply')
@@ -195,6 +199,12 @@ def arguments(argv):
     if args.operation == 'change' and args.title is None and args.path is None:
         raise cli.Usage('change requires --title and/or --path')
     return args
+
+
+def arguments(argv):
+    parser = cli.parser('systura_maintain.py', __doc__)
+    register_commands(cli.decisions_parser(parser))
+    return validate_arguments(parser.parse_args(argv))
 
 
 def operation_arguments(args):

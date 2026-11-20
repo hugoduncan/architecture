@@ -65,9 +65,9 @@ except ImportError:
     import systura_history as history
     import systura_publish as publish
 
-def arguments(argv):
-    parser = cli.parser("systura_review.py", __doc__)
-    commands = cli.decisions_parser(parser).add_subparsers(dest="command", required=True, parser_class=cli.Parser)
+def register_commands(parser):
+    """Register capability operations on a supplied group parser."""
+    commands = parser.add_subparsers(dest="command", required=True, parser_class=cli.Parser)
     current = commands.add_parser("current")
     current.add_argument("id")
     current.add_argument("--state", choices=("head", "working"), default="head")
@@ -112,7 +112,11 @@ def arguments(argv):
     init.add_argument("--path", required=True)
     for command in (pin, revision, init):
         command.add_argument("--apply", action="store_true")
-    args = parser.parse_args(argv)
+    return commands.choices
+
+
+def validate_arguments(args):
+    """Reject semantic argument errors before repository admission."""
     if args.command == "revision" and (args.reason is None) == args.material:
         raise cli.Usage("--reason is required exactly with --material")
     if args.command == "pin":
@@ -127,6 +131,12 @@ def arguments(argv):
         if args.commit is not None and history.FULL_SHA.fullmatch(args.commit) is None:
             raise cli.Usage(f"{args.commit!r}: --commit requires a full lowercase object ID")
     return args
+
+
+def arguments(argv):
+    parser = cli.parser("systura_review.py", __doc__)
+    register_commands(cli.decisions_parser(parser))
+    return validate_arguments(parser.parse_args(argv))
 
 
 def positive(value):

@@ -123,3 +123,19 @@
 - Next slice: preserve separate command/operation destinations and recovery admission.
   Later migrate the retained-journal test's explicit legacy process command, but
   never regenerate its journal from post-consolidation code. No blocker found.
+
+## 2026-11-19 — Slice 2 parser preparation
+
+- Extracted `register_commands(parser)` in all three capability modules. It returns
+  operation-name/parser mappings for later help routing. Review and maintenance
+  expose `validate_arguments(args)` separately. Existing entry handling delegates
+  to these functions; no execution boundary or operation behavior changed.
+- Nested-parser tests use real argparse objects without mocks. They check separate
+  group/handler selectors, defaults, recovery `--apply`, and semantic rejections.
+- Verification: `python3 -m unittest tests.test_systura_parser_composition
+  tests.test_systura_protocol_scope tests.test_systura_review
+  tests.test_systura_maintain`: 61 tests, 109.399 seconds, exit 0, no failures.
+- Design is unchanged. No new component, dependency, or result schema was added.
+  The public router, T4 help, raw admission coverage, and removal of legacy entries
+  remain in slice 2. Old entries remain temporarily for regression continuity;
+  this pass does not establish the unified public interface.
