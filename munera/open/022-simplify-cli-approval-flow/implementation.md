@@ -757,3 +757,10 @@ not claimed. Recovery and external-write evidence limits remain explicit in the 
 ## 2026-11-19 — Independent implementation review
 
 - Added 2 steps to be addressed.
+
+## 2026-11-19 — Review follow-up: decision guidance
+
+- Addressed 1 review step: removed transient runtime status from CLI-D2.
+- Non-material correction; revision 1 and the selected choice are unchanged.
+  Outgoing relationships retain their meaning and unassessed status; no pins changed.
+- Verification: relationship check and `git diff --check` passed.

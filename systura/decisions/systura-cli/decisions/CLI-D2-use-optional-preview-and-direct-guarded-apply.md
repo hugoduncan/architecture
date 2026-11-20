@@ -116,7 +116,7 @@ no power-loss durability guarantee or directory synchronization is established.
 Python 3.10+, Git, and Unix `fcntl.flock` remain required, with no new dependencies.
 Unsupported references need human attention. No hook is installed. Successful validation,
 commit, or pin agreement does not establish approval, satisfaction, measured savings,
-or production readiness. This is the selected target; task 022 runtime work remains open.
+or production readiness.
 
 ## Relationships
 

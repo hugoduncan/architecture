@@ -81,7 +81,7 @@ Implementation is complete; task closure is not performed by this pass.
 
 ## Implementation review follow-up
 
-- [ ] Correct the stale implementation-status sentence in
+- [x] Correct the stale implementation-status sentence in
   `systura/decisions/systura-cli/decisions/CLI-D2-use-optional-preview-and-direct-guarded-apply.md`
   (Consequences: “task 022 runtime work remains open”). Remove transient task status
   or link to the current acceptance evidence. Preserve the selected decision,
