@@ -87,3 +87,21 @@ complete these items.
   the unified CLI/operations, parser composition, legacy entry, operation lock,
   retained journal, and viewer process/contract/preservation/launcher suites;
   those tests do not cover these malformed help tokens.
+
+## Test review follow-up — 2026-11-19
+
+- [ ] Strengthen the public help assertions in
+  `tests/test_systura_unified_cli.py`. The help matrices currently check only
+  `startswith('usage: systura.py' + depth + ' ')`; a deeper command's usage also
+  matches its parent's prefix. They do not check the required help content:
+  supported/unsupported protocols at the top level, all three Decisions groups,
+  each group's operations, and operation arguments. The migrated
+  `tests/test_systura_protocol_scope.py` also removed its unsupported-feature
+  notice assertion without replacing it. Add focused real-process assertions
+  for these observable requirements and an unambiguous check of the selected
+  help level, including parent fallback. Keep assertions independent of line
+  wrapping and argparse internals. Verify that wrong-level help and missing
+  command/argument/support guidance cause failures, while retaining exit,
+  stderr, and no-Git-access checks. This closes the acceptance-criterion-2 gap;
+  the current 69-test routing/admission/safety/viewer run passes without checking
+  these content requirements.
