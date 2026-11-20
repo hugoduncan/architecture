@@ -1,6 +1,8 @@
 """Explicit protocol grammar and pre-admission behavior; real processes, no mocks."""
 
 import json
+import os
+from pathlib import Path
 import subprocess
 import sys
 import tempfile
@@ -23,8 +25,14 @@ def invalid(operation):
 
 
 def call(script, root, args):
-    return subprocess.run([sys.executable, str(script), '--root', str(root), *args],
-                          cwd=root, capture_output=True, text=True, timeout=10)
+    with tempfile.TemporaryDirectory() as trace_dir:
+        trace = Path(trace_dir) / 'git.trace'
+        result = subprocess.run(
+            [sys.executable, str(script), '--root', str(root), *args],
+            cwd=root, capture_output=True, text=True, timeout=10,
+            env={**os.environ, 'GIT_TRACE': str(trace)})
+        result.git_trace = trace.read_text() if trace.exists() else ''
+        return result
 
 
 class ProtocolGrammarTests(unittest.TestCase):
@@ -35,10 +43,23 @@ class ProtocolGrammarTests(unittest.TestCase):
                     with self.subTest(script=script.name, args=args):
                         result = call(script, root, args)
                         self.assertEqual(2, result.returncode, result.stdout + result.stderr)
+                        self.assertEqual('', result.git_trace, args)
                         body = json.loads(result.stdout)
                         self.assertEqual(('systura/2', 'usage', None),
                                          (body['format'], body['error']['code'], body['repository']))
                         self.assertEqual('', result.stderr)
+
+    def test_valid_scoped_requests_invoke_git(self):
+        with tempfile.TemporaryDirectory() as root:
+            for script, _, operation in ENTRIES:
+                with self.subTest(script=script.name):
+                    args = ['decisions', operation]
+                    if operation == 'recover':
+                        args.append('--apply')
+                    result = call(script, root, args)
+                    self.assertEqual(2, result.returncode)
+                    self.assertEqual('usage', json.loads(result.stdout)['error']['code'])
+                    self.assertIn('rev-parse', result.git_trace)
 
     def test_help_precedes_validation_but_not_delimiter(self):
         with tempfile.TemporaryDirectory() as root:
@@ -48,6 +69,7 @@ class ProtocolGrammarTests(unittest.TestCase):
                                  ['entities', 'bad', flag]):
                         result = call(script, root, args)
                         self.assertEqual(0, result.returncode, result.stdout + result.stderr)
+                        self.assertEqual('', result.git_trace, args)
                         self.assertIn('[GLOBAL_OPTIONS] decisions OPERATION', result.stdout)
                         self.assertIn('not implemented', result.stdout)
                 result = call(script, root, ['decisions', operation, '--', '--help'])
@@ -78,7 +100,9 @@ class ProtocolAdmissionTests(RepoFixture):
         lock = journal.with_suffix('.lock')
         self.assertFalse(lock.exists())
         for script, _, operation in ENTRIES:
-            self.assertEqual('usage', json.loads(call(script, root, [operation]).stdout)['error']['code'])
+            result = call(script, root, [operation])
+            self.assertEqual('usage', json.loads(result.stdout)['error']['code'])
+            self.assertEqual('', result.git_trace)
         self.assertFalse(lock.exists())
         journal.write_bytes(b'invalid journal')
         with publish.operation_lock(root):
@@ -89,9 +113,11 @@ class ProtocolAdmissionTests(RepoFixture):
                         result = call(script, root, ['--known-conflict', str(root / conflict), *args])
                         self.assertEqual(2, result.returncode, result.stdout + result.stderr)
                         self.assertEqual('usage', json.loads(result.stdout)['error']['code'])
+                        self.assertEqual('', result.git_trace, args)
                 for flag in ('-h', '--help'):
                     result = call(script, root, ['--known-conflict', str(root / 'absent'), 'entities', flag])
                     self.assertEqual(0, result.returncode)
+                    self.assertEqual('', result.git_trace)
             self.assertEqual(identity, (lock.stat().st_dev, lock.stat().st_ino))
         self.assertEqual(b'invalid journal', journal.read_bytes())
         self.assertEqual(before, tree_state(root))

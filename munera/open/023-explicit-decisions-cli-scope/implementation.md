@@ -327,3 +327,11 @@ Git history as `docs: record task 023 caller inventory and baseline`.
 ## 2026-11-19 — Independent test review
 
 - Added 2 steps to be addressed.
+
+## 2026-11-19 — Review follow-up: Git observation
+
+- Addressed 1 review step. Real per-process Git traces are empty for invalid
+  selections and help, outside Git and at repository barriers, on all three entry
+  points. Valid scoped controls record `rev-parse` on each entry point.
+- `python3 -m unittest tests.test_systura_protocol_scope`: exit 0, 5 tests passed.
+  `git diff --check` passed. No runtime or design changes.
