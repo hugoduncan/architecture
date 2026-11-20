@@ -59,7 +59,7 @@ Decisions tools, pins, and review ledgers; sharing the pattern creates no shared
 revision sequence or lifecycle.
 
 EM-D6 supplies materiality examples; EM-D7 supplies retirement/restoration rules.
-EM-D9 supplies replica reconciliation. EM-D10 selects reference syntax; storage/index layout remains open. No content-digest version
+EM-D9 supplies replica reconciliation. EM-D10 selects reference syntax; EM-D11 selects storage/index layout; exact grammar remains open. No content-digest version
 identifier, additional integrity mechanism, or tooling implementation is selected.
 
 ## Relationships

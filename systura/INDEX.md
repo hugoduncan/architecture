@@ -10,8 +10,9 @@ shared storage rules, identity, authority, or lifecycle.
 - **Systura Entities** is being designed for independently maintained entity models.
   Its [development description](decisions/entity-model-protocol/INDEX.md) uses the
   Decisions protocol; it is not an Entities data store. [Task 018](../munera/open/018-independent-entity-model-protocol/design.md)
-  owns the unfinished protocol design. `systura/entities/` is a proposed location
-  only. Its storage format and internal layout remain undecided; no store is created.
+  owns the unfinished protocol design. EM-D11 selects `systura/entities/` with Markdown
+  definitions, local vocabulary, derived TSV indexes, and whole-directory retirement.
+  Exact record/index grammar remains open; no store or tooling is created.
 
 Equal model names across protocols do not establish identity or links. Decisions
 records about Entities remain in the Decisions branch because storage follows the

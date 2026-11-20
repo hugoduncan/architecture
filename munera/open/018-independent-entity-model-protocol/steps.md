@@ -22,9 +22,10 @@
   identity/material allocation conflicts; no automatic repair operation (EM-D9).
 - [x] Adopt ID-at-model-revision citations with separate exact-commit context and
   bare full IDs for model-local links (EM-D10).
-- [ ] Select storage, indexes, glossaries, and record grammar.
-  Consider `systura/entities/` as the proposed family-scoped location; task 020
-  does not select its internal layout or implement an Entities store.
+- [x] Select Markdown/derived-TSV layout under `systura/entities/`, model-local
+  vocabulary, and whole-directory retirement (EM-D11).
+- [ ] Select exact TSV columns, Markdown fields, link grammar, and remaining
+  identifier/path rules. No Entities store or tooling is implemented yet.
 - [ ] Specify discovery, maintenance, and structural/semantic validation operations.
 - [ ] Write the standalone protocol and complete its independent development model.
 - [ ] Review requirement satisfaction without claiming unsupported tooling.

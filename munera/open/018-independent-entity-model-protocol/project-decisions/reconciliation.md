@@ -18,5 +18,5 @@
   algorithm, coordination service, or initial repair operation. Any future repair
   must preserve retained reference meaning. Known conflicts may remain explicit errors.
   Distinct models may disagree without conflict. EM-D10 selects reference syntax.
-  Storage, validation operations, and cross-protocol integration remain open; no
+  EM-D11 selects storage layout. Validation operations and cross-protocol integration remain open; no
   tooling is implemented.

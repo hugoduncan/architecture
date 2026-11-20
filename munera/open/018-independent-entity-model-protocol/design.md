@@ -102,6 +102,11 @@ identity or material allocation conflicts.
 [EM-D10 reference rules](design/references.md) use ID-at-model-revision citations
 with separate exact-commit context. Model-local links remain bare full entity IDs.
 
+## Selected storage
+
+[EM-D11 storage rules](design/storage.md) select Markdown definitions and derived
+TSV indexes under `systura/entities/`, with whole-directory retirement.
+
 ## Entity content and links
 
 The [carry-forward review](carry-forward-review.md) explicitly retains task 017's
@@ -130,4 +135,4 @@ See [completion criteria](design/acceptance.md).
 
 ## Remaining decisions
 
-See [open choices and proposed storage](design/remaining-decisions.md).
+See [remaining record and operation choices](design/remaining-decisions.md).

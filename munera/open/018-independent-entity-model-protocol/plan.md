@@ -2,8 +2,9 @@
 
 Public protocol name: Systura Entities; Systura Decisions is its independent
 sibling in the Systura family. Task 020 handles the Decisions path migration;
-commands remain unchanged. Evaluate the proposed `systura/entities/` location
-when selecting Entities storage. No internal layout is selected yet.
+commands remain unchanged. EM-D11 selects `systura/entities/` with Markdown
+definitions, model-local vocabulary, derived TSV indexes, and whole-directory
+retirement. Exact record grammar remains open; no Entities store is implemented.
 
 
 1. Close the obsolete Systura-extension task and explicitly replace its requirement.
@@ -15,8 +16,8 @@ when selecting Entities storage. No internal layout is selected yet.
    materiality rules (EM-D6), whole-model retirement/restoration (EM-D7), and
    Decisions-style retrieval (EM-D8), and explicit replica reconciliation (EM-D9).
    Include missing history and rename versus alternative.
-5. Apply reference syntax (EM-D10). Select record/storage/index/glossary formats
-   and maintenance.
+5. Apply reference syntax (EM-D10) and storage layout (EM-D11). Select exact
+   record/index grammar and maintenance.
    State the selected material-revision rules independently. Do not introduce
    Decisions pins, review ledgers, or runtime dependencies.
 6. Publish standalone protocol documentation and an independently complete

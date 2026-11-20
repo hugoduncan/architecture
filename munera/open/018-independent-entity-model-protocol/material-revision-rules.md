@@ -40,7 +40,7 @@ equality nor completed semantic review.
 These rules use the Decisions pattern without requiring Decisions tools, pins,
 review ledgers, or shared lifecycle transitions. EM-D7 separately selects whole-model
 retirement/restoration; EM-D9 selects explicit replica reconciliation. Reference
-syntax is selected by EM-D10; storage remains open.
+syntax is selected by EM-D10; EM-D11 selects the storage layout.
 
 ## Adopted materiality classification
 

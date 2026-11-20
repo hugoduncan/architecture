@@ -87,7 +87,7 @@ rules complement EM-D3's identity boundary and EM-D4/EM-D5's revision mechanics.
 
 Retirement and restoration remain separate lifecycle decisions; they can require
 revision advances without changes to descriptive meaning. Their rules are not
-selected here; EM-D7 separately selects them. EM-D9 separately selects replica reconciliation. EM-D10 selects reference syntax. Storage and standalone protocol publication remain open. No tooling implementation or complete requirement
+selected here; EM-D7 separately selects them. EM-D9 separately selects replica reconciliation. EM-D10 selects reference syntax. EM-D11 selects storage layout. Exact record grammar and standalone publication remain open. No tooling implementation or complete requirement
 satisfaction is claimed.
 
 ## Relationships

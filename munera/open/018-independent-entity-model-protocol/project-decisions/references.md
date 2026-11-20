@@ -17,5 +17,5 @@
   while preserving whole-model context and the absence of independent entity revisions.
 - **Consequences:** No Decisions pins or freshness mechanism. The compact syntax
   does not make revision-only references exact. Record fields, repository identifier
-  encoding, remaining local-ID grammar, storage, and cross-protocol embedding remain
-  separate design work. No parser or tool support is implemented.
+  encoding, remaining local-ID grammar, and cross-protocol embedding remain
+  separate design work; EM-D11 selects storage layout. No parser or tool support is implemented.

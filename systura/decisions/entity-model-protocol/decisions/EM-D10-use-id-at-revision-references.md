@@ -67,8 +67,8 @@ An entity revision reference always uses its owning model's revision. Exact cont
 still requires retained Git context; readable revision syntax cannot recover missing
 history. Current paths are navigation, not identity.
 
-Record grammar, storage/index/glossary layout, lifecycle record syntax, and validation
-operations remain open. Embedding Entities citations in Decisions records is separate
+EM-D11 separately selects storage/index/glossary layout and lifecycle placement.
+Exact record grammar and validation operations remain open. Embedding Entities citations in Decisions records is separate
 cross-protocol integration work. No tooling support or complete requirement
 satisfaction is claimed; Addresses links remain subject to separate review.
 

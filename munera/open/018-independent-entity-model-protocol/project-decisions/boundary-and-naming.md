@@ -51,5 +51,5 @@
 - **Consequences:** Shared naming joins no lifecycle or authority. Keep technical
   paths, IDs, commands, and tool names unchanged within that naming decision.
   Task 020 separately selects the Decisions path migration; it proposes
-  `systura/entities/` for later storage design, not an implemented Entities store.
+  `systura/entities/`; EM-D11 separately selects its layout, not an implemented store.
   No Entities implementation or cross-protocol integration is implied.

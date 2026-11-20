@@ -4,3 +4,4 @@
 - [EM-D8 retrieval](implementation/retrieval.md).
 - [EM-D9 reconciliation](implementation/reconciliation.md).
 - [EM-D10 reference syntax](implementation/references.md).
+- [EM-D11 storage layout](implementation/storage.md).

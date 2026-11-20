@@ -9,7 +9,9 @@
    materiality, whole-model retirement/restoration, and Decisions-style retrieval
    rules are selected. Replica integration requires explicit review and stops on
    identity/material allocation conflicts. ID-at-model-revision citations use separate
-   exact-commit context; model links remain bare full IDs. Next: storage and record syntax. Task 017 closed as superseded,
+   exact-commit context; model links remain bare full IDs. EM-D11 selects Markdown
+   definitions and derived indexes under `systura/entities/`, with whole-model
+   archive placement. Next: exact record/index grammar. Task 017 closed as superseded,
    not as implemented. Family naming is selected; tool implementation remains
    outside the completed design work.
 

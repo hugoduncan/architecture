@@ -51,5 +51,5 @@ identities; squashing can lose exact states or revisions. Numbers cannot recover
 lost content. Caches are derived and rebuildable. Git is the historical store;
 no duplicate snapshots or mandatory assessment ledger is required.
 
-EM-D9 selects replica reconciliation; EM-D10 selects reference syntax. Storage
-formats, lifecycle record syntax, and cross-protocol integration remain open. No tool implementation is claimed.
+EM-D9 selects replica reconciliation; EM-D10 selects reference syntax and EM-D11 selects storage layout. Exact record
+grammar and cross-protocol integration remain open. No tool implementation is claimed.

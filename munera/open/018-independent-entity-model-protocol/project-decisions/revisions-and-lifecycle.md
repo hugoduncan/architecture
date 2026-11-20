@@ -32,7 +32,7 @@
   are not allocation conflicts. Report materially conflicting allocations and missing
   history without silent selection, substitution, or citation renumbering. EM-D6
   supplies materiality rules and EM-D7 supplies retirement/restoration rules;
-  storage remains open. EM-D9 selects replica reconciliation and EM-D10 selects
+  EM-D11 selects storage layout; exact record grammar remains open. EM-D9 selects replica reconciliation and EM-D10 selects
   reference syntax. No Decisions runtime dependency or separate publication step is introduced.
 
 ## 6. Classify changes by meaning and identity (EM-D6)
@@ -67,5 +67,5 @@
   no redirected citations. Independent alternatives get new model IDs. Entities have
   no separate retirement lifecycle initially: removal changes membership materially,
   reserves the ID, and retains earlier occurrences. Resulting links must resolve in
-  that occurrence, not through historical fallback. Storage and lifecycle record syntax
-  remain open. EM-D8 selects retrieval operations and EM-D9 selects reconciliation.
+  that occurrence, not through historical fallback. EM-D11 selects storage and lifecycle placement; exact record grammar
+  remains open. EM-D8 selects retrieval operations and EM-D9 selects reconciliation.
