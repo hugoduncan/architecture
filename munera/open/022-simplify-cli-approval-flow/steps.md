@@ -24,6 +24,8 @@
     payloads and post-write pending state; verify with real repositories.
   - [x] Correct canonical operation names at the shared result boundary and verify
     preview/write results across all ordinary write families, including no-op reindex.
+  - [x] Preserve Proposal values through all three legacy adapter callers without
+    tuple conversion and reconstruction.
   - [ ] Switch all three entry points and their tests together; then remove the old
     publisher signature, saved-request loader, and token transport.
 - [ ] Align authoring, maintenance, relationship build, help, and obsolete-syntax errors.

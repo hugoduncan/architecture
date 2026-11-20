@@ -84,7 +84,8 @@ publication boundary. These describe the target; public command behavior is not 
 invocation-local publisher is implemented and verified with authoring and maintenance
 and relationship-build proposals. Recovery tests exercise the public `recover --apply` command for partial publication
 rollback and refusal after a later edit. Direct-publication tests also cover changes to HEAD,
-the staged index, retained refs, and conflict-file bytes during execution. The legacy transport adapter now uses that same publisher; changes after its initial
+the staged index, retained refs, and conflict-file bytes during execution. The legacy transport adapter now uses that same publisher and preserves Proposal
+values through all three callers; changes after its initial
 preview comparison report `capture-race`. Public command migration remains open. Public usage tests now isolate missing or
 invalid semantic inputs without saved-request tampering; their command names still
 need migration. An internal direct-publication check also verifies

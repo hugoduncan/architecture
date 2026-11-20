@@ -374,3 +374,22 @@ Verification: `python3 -m unittest tests.test_systura_direct_publication
 metadata was supplied. Public dispatchers still use legacy transport; the next
 slice must migrate all three and their saved-request tests together. This result
 boundary correction is not public-interface completion.
+
+
+## 2026-11-19 — Preserve proposals through the transport adapter
+
+Commit cfcddb7 changes the internal `publish.apply` callback and return contract
+from request/before/after tuples to `Proposal`. All three callers and the adapter
+race test use that contract. This removes discarded context and reconstruction.
+Public syntax and results remain unchanged. No component or dependency was added.
+No additional actor-step or PR metadata was supplied. Clojure checks do not apply.
+
+Next slice can connect proposal callbacks to `proposal_result` without another
+conversion. Coordinated parser/test migration and transport removal remain open.
+Verification: `python3 -m unittest tests.test_systura_direct_publication
+ tests.test_systura_authoring tests.test_systura_maintain tests.test_systura_pin
+ tests.test_systura_revision tests.test_systura_init tests.test_systura_viewer_contract`
+passed 159 tests in 179.789 s using real Git/files without mocks. The adapter race
+test retains execution-time refusal coverage. `git diff --check` passed. This is
+not evidence of public direct apply. A task-note update script had a syntax error;
+the corrected update is committed separately from the verified runtime change.
