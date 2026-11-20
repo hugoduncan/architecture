@@ -30,3 +30,8 @@
 - Ambiguity review added 2 new design steps. T4 resolves help-path selection;
   P3 selects the Entities model identity and boundary. The follow-ups carry these
   decisions into `design.md`; no scope change or runtime implementation was made.
+
+## 2026-11-19 — Inconsistency design review
+
+- No new inconsistency review feedback. The two existing ambiguity follow-ups
+  remain open; no duplicate steps or decision changes were needed.
