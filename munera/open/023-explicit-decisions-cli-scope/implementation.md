@@ -353,3 +353,9 @@ Git history as `docs: record task 023 caller inventory and baseline`.
 ## 2026-11-19 — Independent documentation review
 
 - Added 2 steps to be addressed.
+
+## 2026-11-19 — Documentation-review follow-up: main README
+
+- Addressed 1 review step: documented scoped invocation, help, and unsupported
+  features in the main README. Checked the example and link against the current
+  command contract; `git diff --check` passed. Documentation only; no tests run.
