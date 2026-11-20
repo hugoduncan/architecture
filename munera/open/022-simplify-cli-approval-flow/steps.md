@@ -171,7 +171,7 @@ Implementation is complete; task closure is not performed by this pass.
   current-input direct `--apply`, removal of saved-request/token transport, and
   the breaking authoring command changes. Keep the unchanged read contract,
   semantic judgments, execution safeguards, and separate human acceptance limits.
-- [ ] Correct `ramora/systura-viewer.md` under “CLI result migration” (lines 15–23).
+- [x] Correct `ramora/systura-viewer.md` under “CLI result migration” (lines 15–23).
   “Publication requests remain version 1” describes removed transport, and
   “Command names ... are unchanged” needs explicit task-019/storage-migration
   scope. Link to the current direct-apply contract and distinguish unchanged

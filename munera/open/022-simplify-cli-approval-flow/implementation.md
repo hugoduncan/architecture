@@ -850,3 +850,7 @@ not claimed. Recovery and external-write evidence limits remain explicit in the 
 ## 2026-11-19 — Documentation follow-up
 
 - Addressed 1 review step: updated bundled-tool policy and breaking-interface guidance; retained acceptance limits. Checked wording against the current contract and `git diff --check`.
+
+## 2026-11-19 — Documentation follow-up
+
+- Addressed 1 review step: scoped the migration statements and linked current direct-apply guidance; no viewer behavior or verification claim changed. `git diff --check` passes.

@@ -16,9 +16,13 @@ opens board data in a browser without a local service.
 All non-help CLI results now use `systura/2`; grouping metadata uses only
 `model`. Bundled consumers reject old results. Task 019 changed the result format,
 not stored paths or index values. Optional legacy Entity source declarations remain
-supported, and publication requests remain version 1. The separate storage migration
-uses `systura/decisions/` and names the protocol model `systura-decisions-protocol`.
-Command names and the `systura/2` marker are unchanged. See the [current result contract](../systura/decisions/systura-cli/result-contract.md)
+supported. The separate storage migration uses `systura/decisions/` and names the
+protocol model `systura-decisions-protocol`. Command names were unchanged by task
+019 and that storage migration only. Task 022 separately changes the write interface:
+optional preview and current-input direct `--apply` replace saved version-1 publication
+requests and token-bound apply. Old write forms are rejected. The `systura/2` read
+contract and the viewer's six public CLI reads are unchanged. This does not implement
+viewer writes or provide new browser verification. See the [current direct-apply and result contract](../systura/decisions/systura-cli/result-contract.md)
 for compatibility and input boundaries.
 
 ## Usage and evidence
