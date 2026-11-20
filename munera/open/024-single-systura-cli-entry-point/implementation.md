@@ -35,3 +35,15 @@
 
 - No new inconsistency review feedback. The two existing ambiguity follow-ups
   remain open; no duplicate steps or decision changes were needed.
+
+## 2026-11-19 — Design follow-up handoff
+
+- Help evidence: `scripts/systura_cli.py` currently detects help before parsing
+  and prints one tool-level document. Preserve that early admission barrier when
+  specifying T4's new help-depth behavior. `tests/test_systura_protocol_scope.py`
+  supplies the existing help and Git-access checks, not proof of hierarchical help.
+- Model evidence: consult `systura-entities-protocol/model-boundary.md` and
+  `systura-entities-protocol/identifiers-and-references.md`. Check both
+  `systura/entities/models-index.tsv` and `systura/entities/archived/models-index.tsv`,
+  including retained Git occurrences, before allocating UCLI. Current catalog absence
+  alone does not establish that an ID has never been used.
