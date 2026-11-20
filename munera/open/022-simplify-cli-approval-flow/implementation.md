@@ -771,3 +771,8 @@ not claimed. Recovery and external-write evidence limits remain explicit in the 
   invocation-local recheck. Runtime behavior is unchanged.
 - Verification: authoring, direct-publication, and viewer-contract suites passed
   (58 tests); `git diff --check` passed. No review follow-ups remain unchecked.
+
+## 2026-11-19 — Independent implementation re-review
+
+- No new actionable issues. The 82 authoring, direct-publication, operation-lock,
+  viewer-contract, and viewer-process tests passed.
