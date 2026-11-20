@@ -8,8 +8,8 @@
    pending edits, and retained Git occurrences for exact content. Meaning-based
    materiality, whole-model retirement/restoration, and Decisions-style retrieval
    rules are selected. Replica integration requires explicit review and stops on
-   identity/material allocation conflicts. Next: reference syntax, storage, and
-   record syntax. Task 017 closed as superseded,
+   identity/material allocation conflicts. ID-at-model-revision citations use separate
+   exact-commit context; model links remain bare full IDs. Next: storage and record syntax. Task 017 closed as superseded,
    not as implemented. Family naming is selected; tool implementation remains
    outside the completed design work.
 

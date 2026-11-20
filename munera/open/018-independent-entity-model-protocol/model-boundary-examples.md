@@ -81,7 +81,7 @@ continues semantically. The mnemonic is a stable reference, not a live classific
 SYSFCA revision 3 and SYSKAOS revision 3 identify distinct model revisions. The
 shared number establishes no relationship between them. A citation to
 SYSFCA-publication in SYSFCA revision 3 does not follow a later SYSFCA revision.
-These words show reference components, not selected citation syntax.
+EM-D10 selects the corresponding reference syntax.
 
 After review, a spelling correction to SYSFCA can retain revision 3. Before commit,
 that changed model is pending. After an authorized commit, revision 3 has another
@@ -119,3 +119,5 @@ See [retirement, restoration, and entity removal](model-boundary-examples/lifecy
 [Retrieval cases](model-boundary-examples/retrieval.md).
 
 [Replica reconciliation cases](model-boundary-examples/reconciliation.md).
+
+[Reference cases](model-boundary-examples/references.md).

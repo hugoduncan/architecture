@@ -40,7 +40,7 @@ equality nor completed semantic review.
 These rules use the Decisions pattern without requiring Decisions tools, pins,
 review ledgers, or shared lifecycle transitions. EM-D7 separately selects whole-model
 retirement/restoration; EM-D9 selects explicit replica reconciliation. Reference
-syntax and storage remain open.
+syntax is selected by EM-D10; storage remains open.
 
 ## Adopted materiality classification
 
@@ -73,3 +73,9 @@ design rules; the standalone protocol must state them independently.
 [EM-D8 retrieval rules](design/retrieval.md) define current, history, and resolve at
 model scope, with exact lookup as a resolve mode. Incomplete relevant history fails;
 retention requires reachable commits/refs, not reflogs or unreachable objects.
+
+## Reference syntax
+
+[EM-D10 reference rules](design/references.md) use `<ID>@<revision>` with separate
+commit context for exact citations. Entity citations use the owning model revision;
+model-local links use bare full entity IDs within the same occurrence.

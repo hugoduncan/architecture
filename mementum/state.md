@@ -25,15 +25,16 @@ Decisions-style revision numbers: non-material edits may retain a number, edits
 are pending until committed, and retained Git commits identify exact occurrences.
 No independent entity revisions or separate publication operation are introduced.
 The [development description](../systura/decisions/entity-model-protocol/INDEX.md) records
-EM-R1–R3 and EM-D1/EM-D3–D9. EM-D6 makes changed assertions, membership, or
+EM-R1–R3 and EM-D1/EM-D3–D10. EM-D6 makes changed assertions, membership, or
 interpretation material, with separate identity checks. R29 and the UUID choice
 EM-D2 are retired. EM-D7 selects whole-model retirement/restoration with revision
 advances, separate Git commits, and no independent entity retirement. Retired models
 remain discoverable and editable. EM-D8 matches Decisions retrieval at model scope:
 current/history/resolve, exact commit selection, and failure on incomplete history.
 EM-D9 requires explicit replica review and stops on identity/material allocation
-conflicts without automatic repair. Storage, reference syntax, and lifecycle record
-syntax remain open. No protocol or tooling implementation is claimed. Task 017 closed as superseded.
+conflicts without automatic repair. EM-D10 selects ID-at-model-revision citations
+with separate exact-commit context; model-local links remain bare full IDs. Storage
+and record grammar remain open. No protocol or tooling implementation is claimed. Task 017 closed as superseded.
 
 ## Systura Decisions
 

@@ -18,6 +18,7 @@
   correcting the initial weaker incomplete-history wording and unnecessary separate
   exact-retrieval operation. Scope-specific adaptation does not require new mechanics.
 - **Consequences:** No Decisions runtime, pins, freshness reports, or review ledger.
-  Reads are read-only and establish no approval. Reference syntax, storage, lifecycle
-  record syntax and cross-protocol integration remain open; EM-D9 selects reconciliation.
+  Reads are read-only and establish no approval. Storage, lifecycle record syntax,
+  and cross-protocol integration remain open. EM-D9 selects reconciliation and EM-D10
+  selects reference syntax.
   No implementation or complete requirement satisfaction is claimed.

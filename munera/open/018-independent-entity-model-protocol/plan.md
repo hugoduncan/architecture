@@ -15,7 +15,8 @@ when selecting Entities storage. No internal layout is selected yet.
    materiality rules (EM-D6), whole-model retirement/restoration (EM-D7), and
    Decisions-style retrieval (EM-D8), and explicit replica reconciliation (EM-D9).
    Include missing history and rename versus alternative.
-5. Select reference syntax, record/storage/index/glossary formats, and maintenance.
+5. Apply reference syntax (EM-D10). Select record/storage/index/glossary formats
+   and maintenance.
    State the selected material-revision rules independently. Do not introduce
    Decisions pins, review ledgers, or runtime dependencies.
 6. Publish standalone protocol documentation and an independently complete

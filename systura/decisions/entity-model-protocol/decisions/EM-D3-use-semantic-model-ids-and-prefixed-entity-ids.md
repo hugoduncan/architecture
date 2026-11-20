@@ -54,7 +54,7 @@ Models can disagree without forced entity equivalence. Human allocation requires
 collision checking and stable-ID discipline. A semantic ID is not a label that
 must track every descriptive change. No cross-model link permission, correspondence,
 shared mutable glossary authority, or automatic migration follows. Explicit model
-prefixes do not expand the selected local-link boundary. Reference syntax remains separate design work. This is not implemented tooling.
+prefixes do not expand the selected local-link boundary. EM-D10 separately selects reference syntax. This is not implemented tooling.
 
 ## Relationships
 

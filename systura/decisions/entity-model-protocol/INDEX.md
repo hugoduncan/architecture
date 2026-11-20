@@ -48,6 +48,10 @@ Using Systura Decisions for these records does not couple model lifecycle to dec
   review the whole result, preserve required history and citations, and stop on
   identity/material allocation conflicts without an automatic repair operation.
 
+- [EM-D10 — ID-at-revision references](decisions/EM-D10-use-id-at-revision-references.md):
+  model/entity citations use the model revision, exact citations add a separate full
+  commit ID, and model-local links remain bare full entity IDs.
+
 Addresses links are unassessed; structural validity is not approval. Storage,
 lifecycle record syntax, and cross-protocol
 integration remain incomplete.

@@ -32,7 +32,8 @@
   are not allocation conflicts. Report materially conflicting allocations and missing
   history without silent selection, substitution, or citation renumbering. EM-D6
   supplies materiality rules and EM-D7 supplies retirement/restoration rules;
-  reference syntax and storage remain open. EM-D9 selects replica reconciliation. No Decisions runtime dependency or separate publication step is introduced.
+  storage remains open. EM-D9 selects replica reconciliation and EM-D10 selects
+  reference syntax. No Decisions runtime dependency or separate publication step is introduced.
 
 ## 6. Classify changes by meaning and identity (EM-D6)
 

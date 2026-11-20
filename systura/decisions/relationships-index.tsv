@@ -216,6 +216,8 @@ D9	affects	Q1
 D9	affects	Q2
 EM-D1	addresses	EM-R2
 EM-D1	addresses	EM-R3
+EM-D10	addresses	EM-R2
+EM-D10	addresses	EM-R3
 EM-D2	addresses	EM-R2
 EM-D2	addresses	EM-R3
 EM-D3	addresses	EM-R2

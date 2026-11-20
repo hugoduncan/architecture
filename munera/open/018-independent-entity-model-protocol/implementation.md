@@ -3,3 +3,4 @@
 - [Initial design through EM-D7](implementation/initial-design.md).
 - [EM-D8 retrieval](implementation/retrieval.md).
 - [EM-D9 reconciliation](implementation/reconciliation.md).
+- [EM-D10 reference syntax](implementation/references.md).

@@ -68,8 +68,8 @@ merge, a larger revision, or a later commit does not establish a valid current m
 Known conflicts can stop integration without a protocol-defined repair procedure.
 No coordination service, repair component, or tooling implementation is introduced.
 
-Reference syntax, storage/index/glossary layout, lifecycle record syntax, validation
-operations, and cross-protocol integration remain open. These rules do not establish
+EM-D10 separately selects reference syntax. Storage/index/glossary layout, lifecycle
+record syntax, validation operations, and cross-protocol integration remain open. These rules do not establish
 complete requirement satisfaction or reviewed Addresses relationships.
 
 ## Relationships
