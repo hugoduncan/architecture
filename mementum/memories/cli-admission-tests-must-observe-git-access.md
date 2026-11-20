@@ -1,9 +1,9 @@
 🔁 Observe Git access directly when testing Systura CLI rejection before repository access.
 
-Task 023's initial tests could not distinguish argument rejection from failed worktree lookup. Outside Git, both paths returned `usage`, exit 2, and a null repository. Unchanged files, no new lock, and rejection beside a busy lock or unfinished journal also permitted an early read-only Git lookup.
+Task 023's initial tests could not distinguish argument rejection from failed worktree lookup. Outside Git, both returned `usage`, exit 2, and a null repository. Unchanged files and rejection beside a lock or journal also permitted an early read-only Git lookup.
 
-The corrected tests give each real CLI process a separate `GIT_TRACE` file. Invalid arguments and informational help must leave the trace empty, both outside Git and with repository barriers present. A valid scoped call on each entry point must record `rev-parse`, even when that call later fails outside Git. This positive control proves that the observation can detect Git access.
+Give each real CLI process a separate `GIT_TRACE` file. Invalid arguments and informational help must leave it empty, outside Git and beside repository barriers. Valid calls for each capability group must record `rev-parse`, even if they later fail. These positive controls prove that observation can detect Git access. Empty traces do not prove absence of every filesystem read.
 
-For future argument-boundary changes, retain this direct observation alongside error-contract and preservation checks. An empty Git trace supports the no-Git-access claim; it does not prove absence of every filesystem read.
+Keep the full spelling/depth matrix outside Git. At repository barriers, use representative malformed-help, semantic-error, and exact-help cases across all groups. Retain missing/malformed conflict inputs, lock/journal precedence, positive controls, and preservation checks. Task 024 reduced barrier calls from 452 to 108 without removing the full grammar matrix. Label cases with arguments and conflict input.
 
-Evidence: task 023 `steps.md`, “Test-review follow-up”; `implementation.md`, “Review follow-up: Git observation”; commit `91566cb`.
+Evidence: task 023 `implementation.md`, Git-observation follow-up, commit `91566cb`; task 024 `steps.md` and `implementation.md`, test-shaper follow-up, commit `4bf014d`.
