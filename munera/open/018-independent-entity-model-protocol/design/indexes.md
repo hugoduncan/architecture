@@ -36,6 +36,6 @@ Rebuild rows from definitions without inventing entities, links, or semantic jud
 A rebuild does not itself allocate a material revision. Validate historical indexes
 against definitions in the same commit, never today's paths.
 
-This selects index encoding, not Markdown fields or authored link syntax. Remaining
+EM-D13 separately selects model/entity fields. Authored link syntax, remaining
 identifier/path grammar, repository identifier encoding, and operation details remain
 open. No store or parser is implemented. See [index cases](../model-boundary-examples/indexes.md).

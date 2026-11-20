@@ -6,3 +6,4 @@
 - [EM-D10 reference syntax](implementation/references.md).
 - [EM-D11 storage layout](implementation/storage.md).
 - [EM-D12 index format](implementation/indexes.md).
+- [EM-D13 model/entity fields](implementation/record-fields.md).

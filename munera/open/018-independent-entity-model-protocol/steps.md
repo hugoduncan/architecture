@@ -26,8 +26,10 @@
   vocabulary, and whole-directory retirement (EM-D11).
 - [x] Select fixed-column UTF-8 TSV catalogs, relation tokens, empty non-part-of
   key fields, uniqueness, and consistency rules (EM-D12).
-- [ ] Select Markdown fields, authored link grammar, and remaining identifier/path
-  rules. No Entities store or tooling is implemented yet.
+- [x] Select fixed Markdown model/entity fields, optional metadata, and substantive
+  partial-definition rules (EM-D13).
+- [ ] Select vocabulary entries, authored relationship entries, and remaining
+  identifier/path rules. No Entities store or tooling is implemented yet.
 - [ ] Specify discovery, maintenance, and structural/semantic validation operations.
 - [ ] Write the standalone protocol and complete its independent development model.
 - [ ] Review requirement satisfaction without claiming unsupported tooling.

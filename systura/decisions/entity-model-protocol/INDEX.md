@@ -60,8 +60,12 @@ Using Systura Decisions for these records does not couple model lifecycle to dec
   headerless UTF-8 catalogs, repository-relative paths, relationship key fields,
   identity uniqueness, and agreement with authoritative records.
 
-Addresses links are unassessed; structural validity is not approval. Markdown fields,
-authored link/identifier grammar, operations, standalone publication, and cross-protocol
+- [EM-D13 — Fixed model and entity fields](decisions/EM-D13-use-fixed-markdown-model-and-entity-fields.md):
+  model-only revisions, one common entity record, exact section headings, substantive
+  required fields, and explicit unresolved questions.
+
+Addresses links are unassessed; structural validity is not approval. Vocabulary and
+relationship entries, remaining identifier/path grammar, operations, publication, and cross-protocol
 integration remain incomplete. No Entities store or tooling is implemented.
 [Task 018](../../../munera/open/018-independent-entity-model-protocol/design.md) tracks
 that work and reviews the prior task's entity/link choices for the new scope.

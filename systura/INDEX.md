@@ -12,7 +12,8 @@ shared storage rules, identity, authority, or lifecycle.
   Decisions protocol; it is not an Entities data store. [Task 018](../munera/open/018-independent-entity-model-protocol/design.md)
   owns the unfinished protocol design. EM-D11 selects `systura/entities/` with Markdown
   definitions, local vocabulary, derived TSV indexes, and whole-directory retirement.
-  EM-D12 selects fixed-column TSV encoding. Markdown/link grammar remains open;
+  EM-D12 selects fixed-column TSV encoding; EM-D13 selects model/entity fields.
+  Vocabulary/relationship entries and remaining identifier/path grammar remain open;
   no store or tooling is created.
 
 Equal model names across protocols do not establish identity or links. Decisions

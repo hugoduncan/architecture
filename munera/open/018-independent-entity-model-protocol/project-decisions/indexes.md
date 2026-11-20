@@ -17,6 +17,6 @@
 - **Rationale:** The user adopted Decisions-style TSV encoding with one extra field
   for model-local decomposition identity. Avoid duplicate authoritative metadata.
 - **Consequences:** Parsers must retain empty fourth fields. Indexes support discovery,
-  not semantic interpretation. Markdown fields, authored link syntax, remaining
+  not semantic interpretation. EM-D13 selects model/entity fields. Authored link syntax, remaining
   identifier/path grammar, and operation details remain open. No parser or store is
   implemented. Existing Decisions index schemas are unchanged.

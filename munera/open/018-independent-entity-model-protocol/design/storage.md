@@ -57,8 +57,9 @@ Decisions catalogs do not own or discover Entities records. Development records 
 Entities stay in the Decisions branch. Use regular UTF-8 files; reject symlinks and
 paths that escape the repository.
 
-[EM-D12](indexes.md) selects exact TSV columns and encoding. Markdown fields, link
-grammar, remaining identifier/path rules,
+[EM-D12](indexes.md) selects exact TSV columns and encoding;
+[EM-D13](record-fields.md) selects model/entity fields. Vocabulary and relationship
+entries, remaining identifier/path rules,
 and repository identifier encoding remain open. No store or tool support is created.
 
 See [storage cases](../model-boundary-examples/storage.md).

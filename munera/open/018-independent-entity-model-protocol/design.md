@@ -112,6 +112,11 @@ TSV indexes under `systura/entities/`, with whole-directory retirement.
 [EM-D12 index rules](design/indexes.md) select fixed-column UTF-8 TSV catalogs
 without headers, with a fourth decomposition-key field on relationship rows.
 
+## Selected record fields
+
+[EM-D13 field rules](design/record-fields.md) select fixed model/entity headings,
+required prose sections, optional metadata, and explicit partial-definition rules.
+
 ## Entity content and links
 
 The [carry-forward review](carry-forward-review.md) explicitly retains task 017's

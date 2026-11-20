@@ -71,7 +71,8 @@ Readers must preserve the empty fourth field on non-part-of rows. Different
 Part of decomposition keys can distinguish otherwise equal source/type/target tuples.
 Index validity is not semantic review or complete model interpretation.
 
-This selects index columns and encoding only. Markdown fields, authored link syntax,
+This selects index columns and encoding only. EM-D13 selects model/entity fields.
+Authored link syntax,
 remaining identifier/path grammar, repository identifier encoding, operation details,
 and cross-protocol integration remain open. No Entities store, parser, or tooling
 implementation is introduced; Addresses links require separate review.
