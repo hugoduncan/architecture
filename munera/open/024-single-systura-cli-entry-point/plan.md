@@ -85,8 +85,10 @@ the unified entry. Their 20 non-viewer tests pass, including absent/malformed En
 isolation and exact retained-content checks. The storage-layout viewer test remains
 for slice 4. Authoring, relationship-build, and conflict helpers now use explicit unified groups,
 including independent shell examples. Their suites plus pin/init pass (66 tests).
-Catalog, decimal-limit, and line-ending helpers still need migration; imported dispatch
-callers and full preservation evidence remain open.
+Catalog, decimal-limit, and line-ending helpers now use explicit unified groups;
+their 36 tests pass with existing assertions unchanged. The imported-call audit found
+removed `module.arguments` calls in protocol-scope tests, which also retain legacy
+process paths. Migrate those callers next. Full preservation evidence remains open.
 
 ### 4. Maintained callers and viewer
 

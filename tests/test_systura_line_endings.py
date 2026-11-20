@@ -7,21 +7,21 @@ import subprocess
 import sys
 
 from scripts import systura_publish as publish
-from tests.systura_fixtures import D1, R1, MAINTAIN, REVIEW, PinRepository, tree_state
+from tests.systura_fixtures import D1, R1, SCRIPTS, PinRepository, tree_state
 
 
 class LineEndingTests(PinRepository):
-    def cli(self, script, *args):
-        result = subprocess.run([sys.executable, script, '--root', self.root, *scoped_args(args)],
+    def cli(self, group, *args):
+        result = subprocess.run([sys.executable, SCRIPTS / "systura.py", '--root', self.root, *scoped_args(args, group=group)],
                                 capture_output=True, text=True)
         self.assertEqual(0, result.returncode, result.stdout + result.stderr)
         return json.loads(result.stdout)
 
-    def round_trip(self, operation, script=REVIEW):
+    def round_trip(self, operation, group="review"):
         before = tree_state(self.root)
-        response = self.cli(script, *operation)
+        response = self.cli(group, *operation)
         self.assertEqual(before, tree_state(self.root))
-        applied = self.cli(script, *operation, '--apply')
+        applied = self.cli(group, *operation, '--apply')
         self.assertEqual(response['changed'], applied['changed'])
         self.assertFalse(publish.journal_path(self.root).exists())
         return response, applied
@@ -67,11 +67,11 @@ class LineEndingTests(PinRepository):
                 (self.root / R1).write_bytes(body)
                 self.commit()
                 archived = R1.replace('/R1-', '/archived/R1-')
-                self.round_trip(('retire', 'R1'), MAINTAIN)
+                self.round_trip(('retire', 'R1'), "maintain")
                 self.assertEqual(body.replace(b'Revision: 1', b'Revision: 2'),
                                  (self.root / archived).read_bytes())
                 self.commit()
-                self.round_trip(('restore', 'R1'), MAINTAIN)
+                self.round_trip(('restore', 'R1'), "maintain")
                 self.assertEqual(body.replace(b'Revision: 1', b'Revision: 3'),
                                  (self.root / R1).read_bytes())
                 # Return to the initial active revision for the next subtest.

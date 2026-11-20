@@ -8,7 +8,7 @@ import subprocess
 import sys
 
 from scripts import systura_catalog as catalog, systura_publish as publish
-from tests.systura_fixtures import REVIEW, RepoFixture, tree_state
+from tests.systura_fixtures import SCRIPTS, RepoFixture, tree_state
 
 
 class DecimalLimitTests(RepoFixture):
@@ -16,7 +16,7 @@ class DecimalLimitTests(RepoFixture):
         before = tree_state(self.repo.root)
         head = self.repo.git("rev-parse", "HEAD")
         result = subprocess.run(
-            [sys.executable, str(REVIEW), '--root', str(self.repo.root), *scoped_args(args)],
+            [sys.executable, str(SCRIPTS / "systura.py"), '--root', str(self.repo.root), *scoped_args(args, group="review")],
             capture_output=True, text=True,
             env={**os.environ, 'PYTHONINTMAXSTRDIGITS': '640'})
         self.assertEqual(code, result.returncode, result.stdout + result.stderr)

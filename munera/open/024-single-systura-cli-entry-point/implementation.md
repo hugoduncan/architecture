@@ -317,3 +317,22 @@
 - Next: catalog, decimal-limit, and line-ending process helpers still use retired
   routes. Audit imported dispatch callers as well. Full preservation and acceptance
   runs, viewer migration, and model work remain open. No blocker was found.
+
+
+## 2026-11-19 — Slice 3 catalog and byte-boundary migration
+
+- Migrated catalog, decimal-limit, and line-ending process calls to explicit unified
+  groups, including raw catalog calls. Existing assertions are unchanged. Real Git
+  tests retain catalog rejection, numeric limits, preview/apply, exact line-boundary
+  preservation, and byte/index/HEAD checks. No mocks were added.
+- Verification: `python3 -m unittest tests.test_systura_catalog
+  tests.test_systura_decimal_limits tests.test_systura_line_endings`: 36 tests,
+  55.984 seconds, exit 0, no failures. `git diff --check` passed.
+- Imported-dispatch audit found remaining `module.arguments` calls in
+  `test_systura_protocol_scope.py`; its process callers also need migration. Shared
+  legacy path constants remain for that suite and legacy-entry rejection tests.
+  The viewer launcher still creates a barrier at the old script path; migrate it
+  with the viewer adapter in slice 4. These suites were not run in this pass.
+- No runtime, schema, dependency, component, or design change. The design remains
+  synchronized without edits. No Clojure/Babashka code changed. No separate actor-step
+  worktree or PR metadata was supplied. No blocker was found.
