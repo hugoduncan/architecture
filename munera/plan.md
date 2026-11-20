@@ -5,6 +5,7 @@
    semantic judgments and execution safety. Design and initial plan are written;
    design review and command mapping are recorded; model reconciliation is complete;
    direct-apply runtime, test migration, and maintained guides are complete.
-   Bounded CLI/viewer regression passes; final acceptance review remains open.
+   Bounded CLI/viewer regression and implementation acceptance review pass.
+   Implementation is complete; the task remains open pending closure.
 
 Closed tasks are in [closed/](closed/).

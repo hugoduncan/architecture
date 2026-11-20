@@ -42,9 +42,9 @@
    use the migrated commands in both preview and apply modes.
    Direct-publication tests also verify that competing public read and maintenance
    processes receive `writer-busy` during recheck and result handling, then can
-   enter after lock release. Public-interface acceptance review remains open. CLI regressions, bounded viewer read-contract/process checks, and model/index/link
-   validation now pass. The next slice must finish the acceptance review, including
-   help and obsolete-syntax alignment. Evidence limits remain explicit.
+   enter after lock release. Public-interface acceptance review is complete (acceptance-review.md). CLI regressions, bounded viewer read-contract/process checks, and model/index/link
+   validation now pass. Help and obsolete-syntax alignment are verified. Evidence limits remain explicit
+   in acceptance-review.md; no implementation follow-up remains.
 6. Review the diff against all acceptance criteria. Update current-state guidance
    only when behavior has changed. Leave closure and commits to applicable policy.
 

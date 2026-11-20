@@ -1,6 +1,8 @@
 # Command and result mapping
 
-This is the implementation target, not the current runtime contract.
+This mapping was set before implementation and is now implemented. The boundary
+and caller sections below retain the migration plan; see acceptance-review.md for
+completion evidence.
 
 ## Commands
 
@@ -8,7 +10,7 @@ Global `--root` and repeatable `--known-conflict FILE` remain before the command
 An omitted conflict option means no caller-supplied conflict files for this invocation;
 there is no saved request from which to inherit paths.
 
-| Entry point | Current command | Replacement |
+| Entry point | Former command | Current command |
 |---|---|---|
 | systura_review.py | preview-pin / apply-pin | pin SRC KIND TARGET --revision N --affirm-reconciled --source-classification CLASS [--prepared-revision N] [--apply] |
 | systura_review.py | preview-revision / apply-revision | revision ID (--material --reason REASON \| --non-material) [--prepared-revision N] [--apply] |

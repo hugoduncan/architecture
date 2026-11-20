@@ -46,7 +46,7 @@
     - [x] Migrate maintenance suites to direct inputs and current-state application.
     - [x] Remove or migrate remaining shared legacy fixture helpers and callers.
       Line-ending, unsafe-mode, numeric, model/storage, and catalog checks pass.
-- [ ] Align authoring, maintenance, relationship build, help, and obsolete-syntax errors.
+- [x] Align authoring, maintenance, relationship build, help, and obsolete-syntax errors.
 - [x] Update maintained guidance and current model descriptions.
   - [x] Update the maintained revision-tooling authoring guide and check CLI help.
   - [x] Update navigation-maintenance for optional preview and direct apply.
@@ -57,7 +57,7 @@
     or explicit historical-scope notice; do not silently rewrite its revision.
   - [x] Replace obsolete command names in authoring diagnostics; inspect internal
     operation descriptors separately from the public result contract.
-- [ ] Verify each write family, semantic rejection, preservation, races, and recovery.
+- [x] Verify each write family, semantic rejection, preservation, races, and recovery.
   - [x] Verify rollback and later-edit refusal with a partial journal state from a real
     invocation-local maintenance proposal; preserve unrelated working/index bytes.
   - [x] Verify direct publication refuses changed HEAD, staged index, retained refs,
@@ -70,8 +70,11 @@
     rules after invocation capture, with exact state preservation and journal cleanup.
   - [x] Verify competing public reads and maintenance calls remain locked out during
     direct publication recheck and result handling; verify release after success.
-  - [ ] Complete public-interface safety acceptance review after migration.
+  - [x] Complete public-interface safety acceptance review after migration.
 - [x] Run relevant regressions, viewer read-contract checks, and model/link validation.
   All 331 CLI/viewer-contract tests and 18 viewer-process tests pass; relationship
   indexes match. Full browser discovery is outside this bounded verification.
-- [ ] Review acceptance evidence and record remaining limits.
+- [x] Review acceptance evidence and record remaining limits.
+
+Final evidence and limits: [acceptance-review.md](acceptance-review.md).
+Implementation is complete; task closure is not performed by this pass.

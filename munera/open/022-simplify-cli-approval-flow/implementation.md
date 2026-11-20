@@ -737,3 +737,19 @@ The earlier full-discovery timeout is not a current CLI regression failure; this
 pass deliberately excludes browser discovery and makes no full-browser claim.
 Next slice must finish public safety and acceptance review, including help/error
 alignment, before marking implementation complete. Maintained guidance is complete.
+
+
+## 2026-11-19 — Final implementation acceptance review
+
+Completed criterion-level review in acceptance-review.md. Clarified maintenance
+help so recovery is not described as previewable, and relationship help so conflict
+capture is invocation-local. No runtime behavior, schema, dependency, component,
+or policy changed. No extra actor-step or PR metadata was supplied.
+
+The 64 authoring/direct-publication/operation-lock/viewer-contract tests passed
+in 29.281 s using real repositories without mocks. All three help outputs were
+inspected. Relationship check passed with exact indexes and 169 unassessed links;
+`git diff --check` passed. Prior bounded regression evidence remains in force.
+Clojure-specific checks do not apply. All implementation checklist items are done;
+no next implementation slice is required. Task closure and semantic approval are
+not claimed. Recovery and external-write evidence limits remain explicit in the review.

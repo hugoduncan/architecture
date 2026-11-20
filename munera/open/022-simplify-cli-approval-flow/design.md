@@ -114,8 +114,9 @@ diagnostic text and stale DCLI Entities trial descriptions. The diagnostic now n
 historical source baseline; its model files and revision remain unchanged. Internal capture operation
 descriptors retain their private names; public results use canonical command names. Bounded regression now passes: all 331 CLI/viewer-contract tests and 18 viewer-process
 tests. Relationship validation reports exact indexes and no error diagnostics; 169
-links remain unassessed. Full browser discovery is not claimed. Final acceptance
-review remains open; do not infer completion from the runtime switch alone.
+links remain unassessed. Full browser discovery is not claimed. The implementation acceptance review is complete; see
+[acceptance-review.md](acceptance-review.md) for criterion-level evidence and limits.
+This does not establish semantic approval or close the task.
 
 ## Scope and exclusions
 

@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-"""Preview-first Systura navigation/index maintenance (Python 3.10+).
+"""Optional-preview Systura navigation/index maintenance (Python 3.10+).
 
-  change ID [--title TITLE] [--path PATH] --non-material
-  retire ID | restore ID          lifecycle move with allocated revision marker
-  reindex --non-material          repair indexes/navigation after working drift
+  change ID [--title TITLE] [--path PATH] --non-material [--apply]
+  retire ID [--apply] | restore ID [--apply]  lifecycle move with allocated revision marker
+  reindex --non-material [--apply]  repair indexes/navigation after working drift
   recover --apply                 roll back an unfinished maintenance journal
 
 Selected state: always the working tree (no --state); inputs are read from the
 working tree plus HEAD/index for allocation and pending, and apply writes
 working-tree files only (never stages or commits).
-Each operation previews by default (no writes); apply with the same arguments plus
+Each ordinary operation previews by default (no writes); apply with the same arguments plus
 `--apply`. Each invocation computes current inputs; previews do not bind later writes.
 Saved-preview and token arguments are rejected.
 Global options precede COMMAND: --root ROOT, --known-conflict FILE (repeatable).

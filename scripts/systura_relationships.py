@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check or preview Systura's derived relationship index (Python 3.10+).
+"""Check or regenerate Systura's derived relationship index (Python 3.10+).
 
   check [--state head|working]  require exact relationship-TSV equality (default working)
   build                         preview working relationship-index regeneration
@@ -8,7 +8,9 @@
                                 lock/journal publisher (systura_publish.py)
 
 Global options precede COMMAND: --root ROOT, --known-conflict FILE (repeatable;
-validated and bound into build previews, never resolved against identities).
+validated and captured per invocation, never resolved against identities).
+Build previews by default; --apply writes current inputs without a saved preview
+or token. Previews do not bind later writes. No operation stages or commits.
 Output is one JSON object on stdout; success exits 0, every error exits 2.
 All repository operations share one nonblocking worktree lock. Contention returns
 writer-busy (exit 2); an unfinished journal blocks normal reads and writes until
