@@ -810,3 +810,7 @@ not claimed. Recovery and external-write evidence limits remain explicit in the 
 
 - Addressed 1 review step: source, target, prior-pin, prepared-source, and revision-allocation conflicts now check preview and direct apply separately, including conflict identity, working bytes, index, HEAD, and journal absence. Unrelated-conflict success cases remain.
 - All 35 pin and revision tests pass; `git diff --check` passes. No runtime, component, or policy change.
+
+## 2026-11-19 — Pin rejection test review
+
+- Added 1 step to be addressed.

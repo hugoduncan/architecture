@@ -139,3 +139,13 @@ Implementation is complete; task closure is not performed by this pass.
   journal separately after each invocation. Retain the unrelated-conflict success
   cases. This completes the direct-write conflict coverage for design criterion 2;
   it does not require new conflict rules or production test hooks.
+- [ ] Check pin semantic rejection results and preservation separately for each mode.
+  `Repository.error` in `tests/test_systura_pin.py` runs preview and apply before
+  checking repository state, compares only their error codes, and returns only the
+  preview error to `PreconditionTests.assertReason`. Thus direct apply can report
+  the wrong rejection reason without failing these tests, and preview mutation is
+  not checked before the next invocation. Run the existing precondition cases in
+  both modes with the expected code and applicable reason checked for each result.
+  Check working bytes, index, HEAD, and journal absence immediately after each
+  invocation. Retain the separate identity-conflict checks; do not add duplicate
+  cases or production test hooks. Rerun the pin suite.
