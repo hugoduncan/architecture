@@ -814,3 +814,8 @@ not claimed. Recovery and external-write evidence limits remain explicit in the 
 ## 2026-11-19 — Pin rejection test review
 
 - Added 1 step to be addressed.
+
+## 2026-11-19 — Pin rejection review follow-up
+
+- Addressed 1 review step: pin precondition and usage checks now verify the expected error code and reason, working bytes, index, HEAD, and journal absence separately for preview and apply. Identity-conflict checks are unchanged.
+- All 18 pin tests pass; `git diff --check` passes. No runtime, component, or policy change.

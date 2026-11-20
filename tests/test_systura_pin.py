@@ -22,16 +22,17 @@ class Repository(PinRepository):
     def apply(self, *args, code=0):
         return self.run_cli("pin", *args, "--apply", code=code)
 
-    def error(self, *args):
-        state = tree_state(self.root)
-        head = self.git("rev-parse", "HEAD")
-        error = self.preview(*args, code=2)["error"]
-        applied = self.apply(*args, code=2)["error"]
-        self.assertEqual(error["code"], applied["code"])
-        self.assertEqual(state, tree_state(self.root))
-        self.assertEqual(head, self.git("rev-parse", "HEAD"))
-        self.assertFalse(publish.journal_path(self.root).exists())
-        return error
+    def error(self, *args, code, reason=None):
+        for mode in ((), ("--apply",)):
+            with self.subTest(mode=mode):
+                state = tree_state(self.root)
+                head = self.git("rev-parse", "HEAD")
+                error = self.run_cli("pin", *args, *mode, code=2)["error"]
+                self.assertEqual((code, reason),
+                                 (error["code"], error["detail"].get("reason")), error)
+                self.assertEqual(state, tree_state(self.root))
+                self.assertEqual(head, self.git("rev-parse", "HEAD"))
+                self.assertFalse(publish.journal_path(self.root).exists())
 
 
 class RoundTripTests(Repository):
@@ -128,15 +129,13 @@ class UsageTests(Repository):
                      ("D1", "depends-on", "D2", "--revision", "1", "--affirm-reconciled",
                       "--source-classification", "prepared-material")):
             with self.subTest(args=args):
-                self.assertEqual("usage", self.error(*args)["code"])
+                self.error(*args, code="usage")
         self.assertEqual("usage", self.run_cli("apply-pin", "--preview", "x", code=2)["error"]["code"])
 
 
 class PreconditionTests(Repository):
     def assertReason(self, args, code, reason=None):
-        error = self.error(*args)
-        self.assertEqual((code, reason), (error["code"], error["detail"].get("reason")), error)
-        return error
+        self.error(*args, code=code, reason=reason)
 
     def test_missing_edge_and_unknown_ids(self):
         self.assertReason(("D2", "depends-on", "D1", *CLEAN[3:]), "invalid-pin", "edge")
