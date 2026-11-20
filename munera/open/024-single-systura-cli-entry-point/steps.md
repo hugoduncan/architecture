@@ -45,7 +45,7 @@ complete these items.
 
 ## Slice 4 — Callers and viewer
 
-- [ ] Migrate remaining maintained automation, fixtures, imported dispatch calls, and embedded process programs; audit them against the slice-1 inventory.
+- [x] Migrate remaining maintained automation, fixtures, imported dispatch calls, and embedded process programs; audit them against the slice-1 inventory (see caller-audit.md).
 - [x] Change the viewer adapter to `scripts/systura.py` with `decisions review`; verify globals still precede protocol selection.
 - [x] Exercise graph, node, validate, status, history, and resolve through real viewer-adapter child processes; assert unchanged decoded results and errors.
 - [x] Run viewer process, contract, preservation, and launcher suites in the foreground; record unchanged launch syntax, counts, exit codes, and any failures.

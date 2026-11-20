@@ -63,8 +63,8 @@ checks. The outside-Git help and raw rejection matrices now pass. Literal operan
 repeated root options also pass through real repository calls. Execution-time repeated conflict globals and Git-trace admission tests beside lock
 and journal barriers now pass. Legacy public entry functions and standalone parsers are now removed. All three
 capability files remain internal modules; direct execution fails without Git access.
-Existing callers still require migration in slices 3–4; their old routes no longer
-work and are not acceptance evidence for the new route.
+Executable callers are now migrated and audited in slices 3–4. Old routes remain
+only in intentional rejection tests, not as supported operation interfaces.
 
 ### 3. Execution safety and operation contracts
 
@@ -106,7 +106,9 @@ features or use private capability imports in the adapter.
 The viewer adapter and socket-barrier child now use the unified entry with explicit
 `decisions review`. All six reads, ordered globals, unchanged launcher syntax,
 process lifetime, decoded errors, and preservation pass the focused viewer suites.
-The previously excluded storage-layout viewer case also passes. Safety-test legacy constants are now removed. The wider caller/guidance audit remains open.
+The previously excluded storage-layout viewer case also passes. Safety-test legacy constants are now removed. The executable caller audit is complete; see [caller-audit.md](caller-audit.md).
+No further caller changes were needed. Maintained guidance remains in slice 5,
+and the final repository-wide reference audit remains in slice 6.
 
 ### 5. Decisions, component model, and guidance
 

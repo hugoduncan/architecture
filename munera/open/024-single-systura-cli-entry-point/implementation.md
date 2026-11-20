@@ -406,3 +406,20 @@
 - Next: audit remaining maintained callers against the baseline inventory, then
   complete the Decisions records, UCLI, and guidance. This run does not replace
   the final filesystem-discovered regression run or establish semantic approval.
+
+
+## 2026-11-19 — Slice 4 caller audit complete
+
+- Reconciled executable callers with the baseline inventory; see [caller-audit.md](caller-audit.md)
+  for classifications and search scope. No additional caller changes were needed.
+  Internal parser/proposal imports and intentional legacy rejection tests remain.
+- Verification: `python3 -m unittest tests.test_systura_legacy_entries
+  tests.test_systura_parser_composition tests.test_systura_unified_operations
+  tests.test_systura_viewer_contract`: 30 tests, 14.444 seconds, exit 0, no failures
+  or skips. No mocks or new tests were needed; `git diff --check` passed.
+- Design and selected decisions remain unchanged. No runtime, schema, dependency,
+  or component change; no Clojure/Babashka code changed. No separate actor-step
+  worktree or PR metadata was supplied.
+- Next: slice 5 Decisions allocation/replacement, UCLI source evidence and model,
+  and maintained guidance. Do not treat the completed executable-caller audit as
+  guidance acceptance or the final full regression run. No blocker was found.
