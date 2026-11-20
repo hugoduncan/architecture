@@ -86,7 +86,7 @@ Implementation is complete; task closure is not performed by this pass.
   (Consequences: “task 022 runtime work remains open”). Remove transient task status
   or link to the current acceptance evidence. Preserve the selected decision,
   revision, and unassessed relationships; do not imply semantic approval.
-- [ ] Update the module guidance in `scripts/systura_authoring.py:7`: it still names
+- [x] Update the module guidance in `scripts/systura_authoring.py:7`: it still names
   the removed `publish.apply` round trip. Describe the current
   `systura_cli.proposal_result` / `systura_publish.apply_proposal` boundary and its
   invocation-local recheck, without implying saved-preview transport.

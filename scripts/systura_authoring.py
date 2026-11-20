@@ -4,7 +4,10 @@ Each `*_proposal` is a pure-ish compute step for `systura_publish`: it captures
 the complete manifest, validates the explicit caller judgment against HEAD,
 index, working and retained history, and returns a named `publish.Proposal`
 with publication inputs, pending IDs and proposed-catalog diagnostics. Nothing here
-writes; publication is the caller's `publish.apply` round trip. No tool proves the caller's semantic judgment.
+writes. The caller uses `systura_cli.proposal_result` for preview or direct apply.
+Direct apply calls `systura_publish.apply_proposal`, which recomputes and checks
+the invocation-local proposal before publication; no saved preview is an input.
+No tool proves the caller's semantic judgment.
 """
 
 try:

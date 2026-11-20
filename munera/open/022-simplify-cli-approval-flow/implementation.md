@@ -764,3 +764,10 @@ not claimed. Recovery and external-write evidence limits remain explicit in the 
 - Non-material correction; revision 1 and the selected choice are unchanged.
   Outgoing relationships retain their meaning and unassessed status; no pins changed.
 - Verification: relationship check and `git diff --check` passed.
+
+## 2026-11-19 — Review follow-up: module guidance
+
+- Addressed 1 review step: documented the current result/publication boundary and
+  invocation-local recheck. Runtime behavior is unchanged.
+- Verification: authoring, direct-publication, and viewer-contract suites passed
+  (58 tests); `git diff --check` passed. No review follow-ups remain unchecked.
