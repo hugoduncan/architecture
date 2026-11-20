@@ -36,3 +36,17 @@
 - The ambiguity review checked help precedence by inspecting `main` in
   `scripts/systura_cli.py`, not by executing commands. This source check is not
   runtime evidence for the new scoped interface.
+
+## 2026-11-19 — Plan update and review
+
+- Updated the plan and unchecked implementation checklist into six ordered slices.
+  No implementation work or runtime verification was performed.
+- Plan ambiguity review treated `steps.md` as read-only after drafting. No actionable
+  ambiguity was found. Local links and named test modules exist; `git diff --check`
+  passed.
+- Design inconsistency review found no internal conflict or conflict with CLI-D2/D3,
+  CLI-R1/R6/R14/R16/R17, EM-D1, VIEW-R15/R16, or the current result contract.
+  The design explicitly distinguishes the target syntax from current implementation.
+- Non-blocking interpretation: the existing help scan takes precedence over invalid
+  arguments before `--`; the plan preserves it. The three entry points remain an
+  explicit transition, not full delivery of CLI-D3. No design change is needed.

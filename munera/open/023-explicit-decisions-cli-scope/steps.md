@@ -1,13 +1,48 @@
-# Steps
+# Implementation steps
 
-- [ ] Review the task design and governing choices before implementation.
-- [ ] Inventory current entry points, callers, helpers, and maintained guidance.
-- [ ] Require positional `decisions` before repository admission on all three tools.
-- [ ] Verify help, rejection, global options, and literal operands after `--`.
-- [ ] Migrate callers and test helpers, including the viewer's six public reads.
-- [ ] Update maintained command guidance and record the enduring interface choice.
-- [ ] Run focused process tests and relevant CLI/viewer regressions.
-- [ ] Review preservation, historical-evidence boundaries, and acceptance evidence.
+All items are implementation work. Planning and source inspection do not complete
+these items. Record verification and commit references in
+[implementation.md](implementation.md) as each slice completes.
 
-Record implementation findings in [implementation.md](implementation.md). Link test
-results and decision dispositions here as work completes; no implementation is done.
+## Slice 1 — Inventory and baseline
+
+- [ ] Record a classified inventory of all three script names, imported entry points, argument builders, and embedded process calls in scripts, tests, skills, `.psi`, viewer, Ramora, and current Systura guidance; identify retained evidence that must not change.
+- [ ] Run `python3 -m unittest tests.test_systura_review tests.test_systura_maintain tests.test_systura_operation_lock tests.test_systura_viewer_process tests.test_systura_viewer_contract`; record baseline results and distinguish pre-existing failures from task changes.
+
+## Slice 2 — Required protocol boundary
+
+- [ ] Add the required `decisions` parser boundary in `scripts/systura_cli.py` and attach the existing operation parsers in all three entry points; verify parsing retains operation destinations and rejects misplaced global options before repository lookup.
+- [ ] Update the three entry-point help texts with global-options/`decisions`/operation grammar, breaking-syntax notice, and unsupported Entities/analysis limits; verify top-level, scoped, and operation help outside Git.
+- [ ] Migrate shared fixtures, local CLI test builders, parser calls, and embedded dispatcher programs from the inventory; retain explicit raw calls for intentionally missing or invalid protocol selectors.
+- [ ] Add raw process tests for all three entry points covering no arguments, missing/unknown/unsupported/misplaced protocol, legacy operations, `--protocol`, and valid `decisions` with an invalid operation; assert one `systura/2` JSON usage error and exit 2 outside Git.
+- [ ] Extend admission-order tests to repeat invalid selections with a busy lock and an unfinished journal, including invalid conflict-file inputs; assert usage wins and repository/index/journal bytes and existing lock identity remain unchanged, with no lock file created for rejection in a fresh repository.
+- [ ] Add grammar tests for ordered `--root` and repeated `--known-conflict`, misplaced globals, and literal operands after an operation's `--`, including `decisions`, `entities`, and `--help`; verify operands reach the operation unchanged rather than selecting a protocol or help.
+- [ ] Add help-precedence tests for `-h` and `--help` before `--` beside invalid arguments and with repository barriers; assert informational success without repository admission, and retain non-help behavior for `--help` after the delimiter.
+- [ ] Run the changed CLI parser/process suites and operation-lock suite; record results that show valid scoped calls reach their intended operations rather than fail with usage errors.
+
+## Slice 3 — Viewer migration
+
+- [ ] Insert `decisions` into `ReadAdapter.read` after all global options and before the operation; update exact argument assertions without changing read parameters or decoding.
+- [ ] Extend real-process adapter coverage for graph, node, validate, status, history, and resolve, including status `--all`, known conflicts, and literal IDs; verify the unchanged envelope and existing CLI-error handling.
+- [ ] Run `python3 -m unittest tests.test_systura_viewer_process tests.test_systura_viewer_contract tests.test_systura_viewer_preservation tests.test_systura_viewer_launcher`; record results and repository-preservation evidence.
+
+## Slice 4 — Safety and protocol isolation
+
+- [ ] Run scoped representative review reads and authoring preview/apply, relationship check/build preview/apply, and maintenance reindex preview/apply/recovery in temporary repositories; assert effects, operation scopes, defaults, JSON fields, and unstaged publication remain unchanged using existing integration suites.
+- [ ] Extend storage-layout coverage to run representative Decisions reads and preview/apply with no Entities store and with malformed unrelated Entities content; assert identical Decisions results apart from repository provenance and unchanged Entities bytes.
+- [ ] Run existing direct-publication, operation-lock, capture, authoring, pin, revision, maintenance, history, status, conflicts, and storage-layout suites; retain tests of dispatcher-owned locking through publication and result construction, recovery barriers, revisions/pins, and unrelated-file preservation.
+
+## Slice 5 — Guidance and decision record
+
+- [ ] Update each maintained caller and command guide from the inventory, including revision-tooling, navigation-maintenance, working-with-versions, current result guidance, and viewer instructions where applicable; verify each new example has globals before `decisions` and operation arguments after the operation.
+- [ ] Record P1's bounded positional transition in the enduring CLI decision model after duplicate/conflict checks; use the protocol's definition, revision, and relationship rules, regenerate required indexes, and link its disposition from `project-decisions.md` without changing CLI-D3's meaning or claiming relationship approval.
+- [ ] Reconcile `task-decisions.md` with implemented choices and check that no new component was introduced; if one was necessary, record its creation decision and model it before acceptance.
+- [ ] Update current CLI orientation and `mementum/state.md` to state that explicit Decisions selection is implemented but executable consolidation, Entities, and analysis are not; preserve historical DCLI/SCLI trial descriptions and prototype maturity.
+- [ ] Repeat the invocation search and record the disposition of remaining old syntax; verify that retained historical evidence was not rewritten and active instructions do not rely on compatibility aliases.
+
+## Slice 6 — Acceptance review
+
+- [ ] Run the bounded regression set with `python3 -m unittest`: all filesystem-discovered `tests/test_systura_*.py` modules excluding `test_systura_viewer_*`, plus `tests.test_systura_viewer_contract`; record the exact expanded module list, exit code, count, and failures rather than assuming the task-022 count still applies.
+- [ ] Rerun the four viewer-boundary suites listed in slice 3 after all caller and guidance changes; record any additional existing smoke test needed by an affected caller, without adding a browser feature matrix.
+- [ ] Map each of design acceptance criteria 1–8 to concrete test or inspection evidence in `implementation.md`, including early rejection, isolation, unchanged contracts, and explicit limits on conformance, approval, and CLI-D3 completion.
+- [ ] Run `git diff --check` and review the complete task diff and Git status for unrelated edits, historical-evidence changes, accidental staging by CLI operations, schema changes, and unsupported feature claims; record the outcome and commit the completed slice.
