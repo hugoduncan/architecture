@@ -2,6 +2,20 @@
 
 Revision: 1
 
+## Historical CLI applicability notice
+
+The CLI preview/apply token comparison below refers to the former CLI interface.
+Task 022 removed that transport under
+[CLI-D2](../../systura-cli/decisions/CLI-D2-use-optional-preview-and-direct-guarded-apply.md);
+see the [current contract](../../systura-cli/result-contract.md) and
+[viewer integration boundary](../INDEX/integration-boundary.md).
+The viewer's separate secret write-request token and localhost-only default remain
+selected. Neither direct apply nor a viewer request token binds reviewed revisions
+or pins to publication. Human confirmation and VIEW-D2's expected-value binding
+obligations remain unchanged. Viewer writes and token delivery/lifetime remain
+deferred. This external-basis clarification retains revision 1 and all relationships;
+it does not claim implementation, acceptance, or semantic approval.
+
 ## Subject
 
 Request protection and default network binding for the viewer's local service.

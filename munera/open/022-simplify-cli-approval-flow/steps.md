@@ -185,7 +185,7 @@ Implementation is complete; task closure is not performed by this pass.
   implementation acceptance review and bounded regression. Remove transient
   status or link to scoped evidence; distinguish implementation review from
   human acceptance, full browser regression, and semantic approval.
-- [ ] Resolve stale CLI assumptions in the linked viewer decisions without changing
+- [x] Resolve stale CLI assumptions in the linked viewer decisions without changing
   viewer policy. `VIEW-D2-check-material-revisions-and-pins-before-confirmation.md`
   still instructs callers to preserve CLI preview/apply tokens and cites CLI-D1
   as current protection; `VIEW-D3-use-a-request-token-and-localhost-by-default.md`

@@ -2,6 +2,24 @@
 
 Revision: 1
 
+## Historical CLI applicability notice
+
+The CLI token and CLI-D1 references below describe the publication interface that
+existed when this choice was recorded. They are historical, not instructions to
+use the current CLI. [CLI-D2](../../systura-cli/decisions/CLI-D2-use-optional-preview-and-direct-guarded-apply.md)
+replaces CLI-D1; task 022 removed saved-preview/token transport and uses optional
+preview or current-input direct `--apply`. See the
+[current contract](../../systura-cli/result-contract.md) and
+[viewer integration boundary](../INDEX/integration-boundary.md).
+
+This notice corrects the external CLI basis only. It does not change the selected
+viewer checks, explicit human confirmation, or prohibition on staging and commits.
+Invocation-local rechecks, validation, locking, and recovery remain CLI safeguards.
+Binding the viewer's expected edge, old pin, endpoint revisions, and non-pending
+state to publication remains required and unverified through public interfaces.
+Direct apply does not supply that deferred guarantee. Viewer writes remain deferred;
+revision 1 and the unassessed relationships below are unchanged.
+
 ## Subject
 
 The mechanism for checking that a link confirmation still applies to the model

@@ -858,3 +858,7 @@ not claimed. Recovery and external-write evidence limits remain explicit in the 
 ## 2026-11-19 — Documentation follow-up
 
 - Addressed 1 review step: cited CLI-D2 as current policy and linked scoped implementation evidence. D14 remains historical; acceptance limits remain explicit. `git diff --check` passes.
+
+## 2026-11-19 — Documentation follow-up
+
+- Addressed 1 review step: added explicit historical CLI applicability notices to VIEW-D2/D3 without changing viewer choices, revisions, or relationships. Expected-value binding remains deferred; outgoing links retain their unresolved assessment status. Documentation links and `git diff --check` pass.
