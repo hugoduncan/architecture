@@ -161,3 +161,22 @@
   model remain required in slice 5. Design is unchanged. Legacy executable routes
   remain temporarily; remove them and migrate callers in the remaining slices.
   All-operation fixture coverage and lock/journal admission evidence are still open.
+
+## 2026-11-19 — Slice 2 all-operation process coverage
+
+- Added `tests.test_systura_unified_operations`: explicit public command arrays for
+  all 18 operations, real Git fixtures, result scope/effect checks, handler-specific
+  payload checks, and byte/index preservation for reads and previews. No mocks,
+  prefix-inserting adapters, runtime changes, dependencies, or new components.
+- Recovery uses the fixed pre-consolidation journal bytes, not a newly generated
+  journal. Restore uses a committed retired record; init-marker uses a new draft.
+  These successful route checks supplement, not replace, operation regressions.
+- Initial tests assumed incorrect read payload keys, allowed init on a committed ID,
+  and allowed recovery without a journal. Corrected tests to the existing contracts.
+  A second run exposed an unchanged fixture commit; it now permits an empty commit.
+- Verification: `python3 -m unittest tests.test_systura_unified_operations
+  tests.test_systura_unified_cli tests.test_systura_parser_composition`: 10 tests,
+  5.574 seconds, exit 0, no failures. No Clojure/Babashka changes were needed.
+- Design and selected decisions remain unchanged. Next: finish raw admission/barrier
+  coverage and legacy-entry removal. Dedicated retained-journal conflict tests still
+  need caller migration in slice 3. No blocker found.

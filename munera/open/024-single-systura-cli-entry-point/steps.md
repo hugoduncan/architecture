@@ -19,7 +19,7 @@ complete these items.
 - [x] Separate relationships parser registration from entry handling; verify check/build arguments and handler fields.
 - [x] Add `scripts/systura.py` with explicit protocol/group routing to capability handlers under the shared invocation boundary; verify no subprocess forwarding or nested dispatch.
 - [x] Implement T4 help selection at all four levels from shared command/global definitions; verify it completes before repository admission.
-- [ ] Add raw process cases for all 18 operation paths using valid fixtures; assert each reaches the intended handler and retains its result scope.
+- [x] Add raw process cases for all 18 operation paths using valid fixtures; assert each reaches the intended handler and retains its result scope.
 - [ ] Add outside-Git help tests for every design example, both help flags, separated/equals global values, repeated globals, missing values, parent fallback, and the first `--`; assert help depth, stdout text, and exit 0.
 - [ ] Add raw rejection tests for missing/unknown command levels, flat operations, aliases, unsupported Entities/analysis, misplaced globals, and invalid operation inputs; assert one `systura/2` usage error and exit 2.
 - [ ] Verify global values and literal operands after `--`, including option-like IDs, help flags, and group names, through real public calls.
