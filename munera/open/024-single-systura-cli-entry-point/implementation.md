@@ -619,3 +619,8 @@
   model catalog, and UCLI header; all five storage-section link targets exist.
   Protocol independence and runtime-conformance limits remain explicit.
   `git diff --check` passed. No runtime, model, or design changes.
+
+## 2026-11-19 — Documentation re-review
+
+- No new actionable findings. Focused help, legacy-entry, and viewer-adapter
+  verification passed: 24 tests, exit 0.
