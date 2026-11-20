@@ -5,7 +5,7 @@
 - [x] Review design and record explicit proposition dispositions in design-review.md.
 - [x] Materially revise CLI-R4/R11 to revision 2 after retained-allocation checks;
   review their relationships and validate unchanged indexes.
-- [ ] Complete model reconciliation: replace CLI-D1/D14; record task-012
+- [x] Complete model reconciliation: replace CLI-D1/D14; record task-012
   applicability in the successor choice, review outgoing links, and validate
   successor/lifecycle allocations and indexes.
 - [x] Specify command/result mappings and affected callers before implementation

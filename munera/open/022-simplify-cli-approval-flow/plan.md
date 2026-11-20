@@ -1,6 +1,6 @@
 # Plan
 
-1. Complete model reconciliation. CLI-R4/R11 are now materially revised to revision 2.
+1. Model reconciliation is complete through CLI-D2; retain the recorded review limits. CLI-R4/R11 are now materially revised to revision 2.
    Review the selected design against the protocol and current model. Record the
    CLI policy decision and explicit dispositions for CLI-R4/R11, CLI-D1, D14, and
    task-012 R22/R23/D27/D28. Use requirement revisions or decision replacement as

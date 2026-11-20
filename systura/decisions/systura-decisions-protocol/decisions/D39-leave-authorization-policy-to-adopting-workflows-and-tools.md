@@ -81,7 +81,7 @@ examines affected propositions against baseline
 
 - Addresses: [R17 — Make Protocol Standalone and Mechanistic](../requirements/R17-make-protocol-standalone-and-mechanistic.md)
 - Addresses: [R28 — Scope the Protocol to Single-developer Use](../requirements/R28-scope-the-protocol-to-single-developer-use.md)
-- Related to: [D14 — Automate Navigation and Index Maintenance](D14-automate-navigation-and-index-maintenance.md)
+- Related to: [D14 — Automate Navigation and Index Maintenance](archived/D14-automate-navigation-and-index-maintenance.md)
 - Related to: [D33 — Leave Concurrency Policy to Implementations](D33-leave-concurrency-policy-to-implementations.md)
 - Affects: [Q1 — LLM Context Usage](../qualities/Q1-llm-context-usage.md)
 - Affects: [Q2 — Maintenance Cost](../qualities/Q2-maintenance-cost.md)

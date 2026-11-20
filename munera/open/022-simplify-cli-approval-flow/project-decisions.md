@@ -16,8 +16,8 @@
   existing read contracts remain unchanged.
 - Source: the user's request for a CLI simplification task following task 021;
   the concrete interaction is the selected task design, not a claimed prior user choice.
-- Model status: proposed for the enduring `systura-cli` model during implementation.
-  No proposition ID, reviewed pin, or satisfaction claim is allocated here.
+- Model status: recorded as CLI-D2 in the enduring `systura-cli` model.
+  Replaces CLI-D1 and D14; reviewable links remain unassessed.
 
 ## Reconciliation obligations
 

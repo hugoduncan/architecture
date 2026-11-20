@@ -49,7 +49,7 @@ sets the operating context: one developer on a non-shared computer, with no expe
 multi-user writes. Local editor, Git, and automation activity remains possible.
 [D33](systura-decisions-protocol/decisions/D33-leave-concurrency-policy-to-implementations.md) leaves
 concurrency policy to implementations. The standalone protocol now states this
-boundary; the [CLI choice](systura-cli/decisions/CLI-D1-use-one-operation-lock-and-atomic-file-replacement.md)
+boundary; the [CLI choice](systura-cli/decisions/archived/CLI-D1-use-one-operation-lock-and-atomic-file-replacement.md)
 uses one operation lock and atomic replacement with multi-file recovery.
 
 [D39](systura-decisions-protocol/decisions/D39-leave-authorization-policy-to-adopting-workflows-and-tools.md)
@@ -149,7 +149,7 @@ earlier scope and historical references; they are not silently rewritten to spec
 D22. Schema-1 events remain dependency reviews without rewriting. Dependency check
 is not governance approval; retired-source governance blocking remains open.
 
-[D14](systura-decisions-protocol/decisions/D14-automate-navigation-and-index-maintenance.md) provides
+[D14](systura-decisions-protocol/decisions/archived/D14-automate-navigation-and-index-maintenance.md) provides
 [preview-first maintenance](systura-decisions-protocol/navigation-maintenance.md) for titles, paths,
 lifecycle, and derived indexes. Supported repairs preserve targets and historical
 evidence; no automatic semantic redirects or reassessments occur. Current maintenance

@@ -71,7 +71,7 @@ lock sequence is historical, not current operation policy.
 
 ## Current coordination
 
-[CLI-D1](../decisions/CLI-D1-use-one-operation-lock-and-atomic-file-replacement.md)
+[CLI-D1](../decisions/archived/CLI-D1-use-one-operation-lock-and-atomic-file-replacement.md)
 selects one exclusive, nonblocking advisory worktree lock for reads, previews,
 applies, and recovery. Help and argument parsing need no lock. Busy operations fail
 with `writer-busy`; there is no automatic retry. Reads can create the stable lock

@@ -63,4 +63,4 @@ This records the selected boundary, not a claim of implementation safety or sati
 
 - Addresses: [R28 — Scope the Protocol to Single-developer Use](../requirements/R28-scope-the-protocol-to-single-developer-use.md)
 - Related to: [R5 — Preserve Independent Completeness](../requirements/R5-preserve-independent-completeness.md)
-- Related to: [CLI-D1 — Use One Operation Lock and Atomic File Replacement](../../systura-cli/decisions/CLI-D1-use-one-operation-lock-and-atomic-file-replacement.md)
+- Related to: [CLI-D1 — Use One Operation Lock and Atomic File Replacement](../../systura-cli/decisions/archived/CLI-D1-use-one-operation-lock-and-atomic-file-replacement.md)

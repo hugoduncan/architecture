@@ -1,5 +1,14 @@
 CLI-D1	addresses	CLI-R17
 CLI-D1	related-to	D28
+CLI-D2	addresses	CLI-R11
+CLI-D2	addresses	CLI-R17
+CLI-D2	addresses	CLI-R4
+CLI-D2	addresses	R4
+CLI-D2	addresses	R7
+CLI-D2	affects	Q2
+CLI-D2	depends-on	D10
+CLI-D2	replaces	CLI-D1
+CLI-D2	replaces	D14
 CLI-R10	refines	CLI-R3
 CLI-R11	refines	CLI-R4
 CLI-R12	refines	CLI-R4

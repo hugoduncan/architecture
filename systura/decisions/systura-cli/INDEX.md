@@ -61,7 +61,7 @@ decisions, task reallocations, or review pins are introduced.
 
 [CLI-R17](requirements/CLI-R17-coordinate-local-repository-operations.md) requires
 serialized local repository operations and explicit interruption handling.
-[CLI-D1](decisions/CLI-D1-use-one-operation-lock-and-atomic-file-replacement.md)
+[CLI-D1](decisions/archived/CLI-D1-use-one-operation-lock-and-atomic-file-replacement.md)
 selects one exclusive worktree operation lock, atomic replacement, and retained
 multi-file recovery. It covers reads and previews as well as apply/recovery; this
 is CLI policy, not a protocol concurrency mandate. No lock spans human review.
@@ -84,3 +84,12 @@ are complete; human acceptance remains pending. See the
 [review results](../../../munera/closed/012-systura-material-revision-tooling/acceptance-review-results.md)
 for evidence, resolved blockers and remaining non-blocking concerns.
 Review the product/task boundaries before further elaboration.
+
+## Selected write interaction
+
+[CLI-D2](decisions/CLI-D2-use-optional-preview-and-direct-guarded-apply.md) replaces
+CLI-D1 and D14 with optional previews and direct explicit apply, while preserving
+coordination, bounded navigation repair, semantic inputs, and guarded publication.
+Task-012 R22/R23/D27/D28 remain historical allocations; their token policy does not
+govern this selected interaction. Task 022 runtime implementation remains open;
+current commands still require saved previews and tokens.

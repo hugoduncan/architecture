@@ -1,6 +1,6 @@
 # CLI-D1 Use One Operation Lock and Atomic File Replacement
 
-Revision: 1
+Revision: 2
 
 ## Subject
 
@@ -67,5 +67,5 @@ Addresses links remain unassessed; no requirement satisfaction is inferred.
 
 ## Relationships
 
-- Addresses: [CLI-R17 — Coordinate Local Repository Operations](../requirements/CLI-R17-coordinate-local-repository-operations.md)
-- Related to: [D28 — Share Guarded Publication Across All Record Writers](../../task-012-material-revision-tooling/decisions/D28-share-guarded-publication-across-all-record-writers.md)
+- Addresses: [CLI-R17 — Coordinate Local Repository Operations](../../requirements/CLI-R17-coordinate-local-repository-operations.md)
+- Related to: [D28 — Share Guarded Publication Across All Record Writers](../../../task-012-material-revision-tooling/decisions/D28-share-guarded-publication-across-all-record-writers.md)

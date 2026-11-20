@@ -1,6 +1,6 @@
 # D14 Automate Navigation and Index Maintenance
 
-Revision: 1
+Revision: 2
 
 ## Subject
 
@@ -73,18 +73,18 @@ Current maintenance does not allocate revision numbers.
 
 No automatic hook is installed. Unsupported syntax and out-of-repository references
 still require human attention. Complete R7 satisfaction and measured maintenance
-savings are not claimed. See [maintenance usage](../navigation-maintenance.md).
+savings are not claimed. See [maintenance usage](../../navigation-maintenance.md).
 
 ## Baseline review status
 
 Reviewed pins use committed target baseline 1; unpinned reviewable links remain
-unassessed. See [scoped findings](../../baseline-adoption/INDEX.md).
+unassessed. See [scoped findings](../../../baseline-adoption/INDEX.md).
 No material source change or archived-choice reactivation is implied.
 
 ## Relationships
 
-- Addresses: [R7@1 — Minimize Mechanical Maintenance](../requirements/R7-minimize-mechanical-maintenance.md)
-- Addresses: [R4@1 — Preserve Relationship Integrity](../requirements/R4-preserve-relationship-integrity.md)
-- Depends on: [D10@1 — Maintain Document Authority](D10-maintain-document-authority.md)
-- Depends on: [D12 — Use Compact Git Version References](archived/D12-use-compact-git-version-references.md)
-- Affects: [Q2 — Maintenance Cost](../qualities/Q2-maintenance-cost.md)
+- Addresses: [R7@1 — Minimize Mechanical Maintenance](../../requirements/R7-minimize-mechanical-maintenance.md)
+- Addresses: [R4@1 — Preserve Relationship Integrity](../../requirements/R4-preserve-relationship-integrity.md)
+- Depends on: [D10@1 — Maintain Document Authority](../D10-maintain-document-authority.md)
+- Depends on: [D12 — Use Compact Git Version References](D12-use-compact-git-version-references.md)
+- Affects: [Q2 — Maintenance Cost](../../qualities/Q2-maintenance-cost.md)

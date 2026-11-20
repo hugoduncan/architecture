@@ -1,6 +1,5 @@
-CLI-D1	systura-cli	Use One Operation Lock and Atomic File Replacement	systura/decisions/systura-cli/decisions/CLI-D1-use-one-operation-lock-and-atomic-file-replacement.md
+CLI-D2	systura-cli	Use Optional Preview and Direct Guarded Apply	systura/decisions/systura-cli/decisions/CLI-D2-use-optional-preview-and-direct-guarded-apply.md
 D10	systura-decisions-protocol	Maintain Document Authority	systura/decisions/systura-decisions-protocol/decisions/D10-maintain-document-authority.md
-D14	systura-decisions-protocol	Automate Navigation and Index Maintenance	systura/decisions/systura-decisions-protocol/decisions/D14-automate-navigation-and-index-maintenance.md
 D15	systura-decisions-protocol	Treat Attachments as Unversioned Supporting Evidence	systura/decisions/systura-decisions-protocol/decisions/D15-treat-attachments-as-unversioned-supporting-evidence.md
 D17	task-010-relation-aware-reviews	Normalize Typed Streams Without Migrating Events	systura/decisions/task-010-relation-aware-reviews/decisions/D17-normalize-typed-streams-without-migrating-events.md
 D18	task-010-relation-aware-reviews	Extend Assess With Explicit Relation Selection	systura/decisions/task-010-relation-aware-reviews/decisions/D18-extend-assess-with-explicit-relation-selection.md

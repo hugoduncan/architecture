@@ -63,3 +63,34 @@ Verification: `python3 scripts/systura_relationships.py check` exited 0: 182 nod
 455 edges, exact index match, only CLI-R4/R11 pending. It reports 163 existing
 unassessed links, not approval. `git diff --check` passed. No runtime or test code
 changed; no new tests or Clojure checks apply to this Markdown-only slice.
+
+## 2026-11-19 — Governing decision replacement slice
+
+Recorded CLI-D2 as the single product successor to CLI-D1 and D14. Both predecessors
+are retired at revision 2, with their meaning and existing pins preserved. History
+queries returned two CLI-D1 and four D14 exact occurrences, all at revision 1 and
+without diagnostics. Retained filename and index-history searches found no CLI-D2
+allocation. The existing maintenance CLI performed retirements and navigation repair;
+its token interface remains in force until the runtime slice. Temporary preview files
+were outside the repository. No historical task files were changed.
+
+Outgoing review dispositions: the two Replaces edges describe the selected change;
+the five Addresses edges express intended contributions to safe low-effort writes,
+explicit apply, coordination, mechanical maintenance, and relationship integrity.
+Their bases remain unassessed, not copied from predecessors. D10 remains the selected
+authority dependency, also unassessed; retired D12 is not a dependency of the new
+choice because current material-revision rules supersede its compact-SHA contract.
+Q2 remains affected without a savings claim. Existing predecessor outgoing links
+retain their historical meaning and pins. D33/D39 path repairs retain their logical
+targets and meaning, so their revisions remain unchanged. No incoming pin was advanced.
+Task-012 R22/R23/D27/D28 applicability is explicit in CLI-D2, not rewritten in task 012.
+
+Verification: `python3 scripts/systura_relationships.py check` passed with 183 nodes,
+464 edges, exact index match, and 169 unassessed links (six added by CLI-D2).
+`python3 -m unittest tests.test_systura_review tests.test_systura_viewer_contract`
+passed 20 tests in 8.323 s. `git diff --check` passed. This Markdown/model slice adds
+no runtime tests or dependencies; Clojure standards do not apply. Structural checks
+and existing read tests do not establish semantic approval or new write behavior.
+Next slice starts at direct guarded publication using interface-plan.md; current
+commands still require saved previews and tokens. Model reconciliation is complete
+with reviewable successor edges explicitly unassessed.

@@ -48,4 +48,6 @@ request/capture mechanism would remove safety checks and is not the selected cha
 
 CLI-R4/R11 now have material revision 2. Their allocation-history checks, outgoing
 relationship review, and structural validation are recorded in implementation.md.
-Decision replacements and their allocation/link checks remain concrete follow-up work. This review does not mark model reconciliation done.
+CLI-D2 now replaces CLI-D1 and D14, both retired at revision 2. Allocation and
+relationship dispositions are recorded in implementation.md. Runtime conformity
+remains unverified.
