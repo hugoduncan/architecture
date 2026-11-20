@@ -879,3 +879,8 @@ not claimed. Recovery and external-write evidence limits remain explicit in the 
   working bytes, index, HEAD, and no journal. The regression failed before the fix.
 - All 121 focused publication, capture, lock, viewer-contract, maintenance, and authoring
   tests pass; `git diff --check` passes. No new component or policy change.
+
+## 2026-11-19 — Code-shaper re-review
+
+- No new actionable issues. The 69 direct-publication, authoring, capture,
+  operation-lock, and viewer-contract tests passed.
