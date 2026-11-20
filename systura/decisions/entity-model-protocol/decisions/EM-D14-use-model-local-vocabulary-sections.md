@@ -67,7 +67,8 @@ infer meaning from spelling. Unused definitions are allowed; definition presence
 is not an entity assertion or relationship. Structural validity does not establish
 that a definition is substantively adequate.
 
-Relationship-entry syntax, exact key/local-ID grammar, path rules, repository
+EM-D15 separately selects relationship-entry syntax. Exact key/local-ID grammar,
+path rules, repository
 identifier encoding, and operation details remain open. This refines the selected
 vocabulary component without creating a parser, store, or software component.
 No complete requirement satisfaction or reviewed Addresses relationship is claimed.

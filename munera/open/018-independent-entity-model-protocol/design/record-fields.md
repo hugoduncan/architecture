@@ -27,7 +27,7 @@ Optional sections:
 - Source locators: bullet list of descriptive source references. They are not entity
   identity or permission to read outside the model.
 - Relationships: outgoing assertions owned by the source definition. An absent or
-  empty section declares no outgoing links; entry syntax remains open.
+  empty section declares no outgoing links; EM-D15 selects entry syntax.
 
 Do not add an entity revision or duplicate model declaration. The full ID supplies
 ownership; placement and membership must agree with it.
@@ -46,6 +46,6 @@ Unknown content must not make model identity or membership uninterpretable.
 No YAML frontmatter or alternate labelled-field forms for these fields. Examples
 inside code fences do not declare fields or relationships.
 
-EM-D14 selects vocabulary entries. Relationship entries, remaining key/local-ID/path
-rules, repository identifier encoding, and operation details remain open. No parser or store is created.
+EM-D14 selects vocabulary entries and EM-D15 selects relationship entries. Remaining
+key/local-ID/path rules, repository identifier encoding, and operation details remain open. No parser or store is created.
 See [field examples and cases](../model-boundary-examples/record-fields.md).

@@ -13,8 +13,8 @@ shared storage rules, identity, authority, or lifecycle.
   owns the unfinished protocol design. EM-D11 selects `systura/entities/` with Markdown
   definitions, local vocabulary, derived TSV indexes, and whole-directory retirement.
   EM-D12 selects fixed-column TSV encoding; EM-D13 selects model/entity fields.
-  EM-D14 selects typed vocabulary sections. Relationship entries and remaining
-  key/local-ID/path grammar remain open;
+  EM-D14 selects typed vocabulary sections and EM-D15 selects headed relationship
+  entries. Remaining key/local-ID/path grammar is open;
   no store or tooling is created.
 
 Equal model names across protocols do not establish identity or links. Decisions

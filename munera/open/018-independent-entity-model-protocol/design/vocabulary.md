@@ -36,6 +36,6 @@ revision after review. Do not silently rename keys or update their uses while
 assuming meaning/identity are unchanged. Review the whole result and keep definitions
 and references consistent.
 
-Relationship-entry syntax, exact key/local-ID grammar, path rules, repository
+EM-D15 selects relationship-entry syntax. Exact key/local-ID grammar, path rules, repository
 identifier encoding, and operation details remain open. No parser/store is created.
 See [vocabulary cases](../model-boundary-examples/vocabulary.md).

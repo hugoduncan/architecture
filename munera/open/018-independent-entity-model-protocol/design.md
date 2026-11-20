@@ -122,6 +122,11 @@ required prose sections, optional metadata, and explicit partial-definition rule
 [EM-D14 vocabulary rules](design/vocabulary.md) use separate model-local kind-label
 and decomposition-key sections, with substantive definitions and typed resolution.
 
+## Selected relationships
+
+[EM-D15 relationship rules](design/relationships.md) use typed level-three headings
+with bare targets and optional substantive scope/condition prose.
+
 ## Entity content and links
 
 The [carry-forward review](carry-forward-review.md) explicitly retains task 017's

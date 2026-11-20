@@ -68,8 +68,12 @@ Using Systura Decisions for these records does not couple model lifecycle to dec
   typed kind-label/decomposition namespaces, substantive local definitions, and
   occurrence-local key resolution.
 
-Addresses links are unassessed; structural validity is not approval. Relationship
-entries, remaining key/local-ID/path grammar, operations, publication, and cross-protocol
+- [EM-D15 — Headed relationship entries](decisions/EM-D15-use-headed-relationship-entries.md):
+  source-owned assertions with typed headings, bare full targets, Part of keys,
+  and optional scope/condition prose under existing link identities.
+
+Addresses links are unassessed; structural validity is not approval. Remaining
+key/local-ID/path grammar, operations, publication, and cross-protocol
 integration remain incomplete. No Entities store or tooling is implemented.
 [Task 018](../../../munera/open/018-independent-entity-model-protocol/design.md) tracks
 that work and reviews the prior task's entity/link choices for the new scope.

@@ -1,6 +1,6 @@
 # Project decisions
 
-These choices govern the independent protocol. EM-D1, EM-D3–EM-D14, and D34 record them in its
+These choices govern the independent protocol. EM-D1, EM-D3–EM-D15, and D34 record them in its
 Systura development description; recording them does not implement the protocol.
 Further retained entity/link choices are reviewed in carry-forward-review.md.
 
@@ -13,3 +13,4 @@ Further retained entity/link choices are reviewed in carry-forward-review.md.
 - [Fixed-column indexes (EM-D12)](project-decisions/indexes.md).
 - [Model and entity fields (EM-D13)](project-decisions/record-fields.md).
 - [Model-local vocabulary (EM-D14)](project-decisions/vocabulary.md).
+- [Headed relationship entries (EM-D15)](project-decisions/relationships.md).
