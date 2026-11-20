@@ -564,3 +564,25 @@ Verification: `python3 -m unittest tests.test_systura_authoring` passed 20 tests
 (11.582 s). `python3 -m unittest tests.test_systura_direct_publication
  tests.test_systura_operation_lock tests.test_systura_viewer_contract` passed
 44 tests (28.094 s). `git diff --check` passed. No full regression success is claimed.
+
+
+## 2026-11-19 — Maintenance suite migration
+
+Migrated maintenance preview/apply helpers and all maintenance tests to direct inputs.
+Preview returns the result only; apply no longer performs a preliminary preview.
+Edits, arguments, staged state, and refs changed after preview use current inputs.
+Removed request-loader assertions and replaced them with obsolete-option refusal that
+preserves the caller file. Navigation, lifecycle, invalid-input, and recovery checks
+remain. Tests use real Git, files, and subprocesses without mocks. No runtime,
+component, dependency, or policy changed; Clojure checks do not apply. No additional
+actor-step or PR metadata was supplied.
+
+Next slice must remove or migrate remaining shared legacy fixture helpers and callers,
+then update maintained guidance and run full regression. Maintenance helpers are local
+to test_systura_maintain.py; shared helpers have not changed. No full regression success
+is claimed.
+
+Verification: `python3 -m unittest tests.test_systura_maintain` passed 52 tests
+(105.628 s). `python3 -m unittest tests.test_systura_direct_publication
+ tests.test_systura_viewer_contract` passed 38 tests (21.117 s).
+`git diff --check` passed.

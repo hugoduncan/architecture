@@ -43,7 +43,8 @@
       tests and the shared BuildRepository fixture to direct apply.
     - [x] Migrate remaining authoring shell examples, writer admission, and saved-request
       checks to direct inputs and obsolete-transport refusal.
-    - [ ] Migrate maintenance suites and remaining shared legacy fixtures.
+    - [x] Migrate maintenance suites to direct inputs and current-state application.
+    - [ ] Remove or migrate remaining shared legacy fixture helpers and callers.
 - [ ] Align authoring, maintenance, relationship build, help, and obsolete-syntax errors.
 - [ ] Update maintained guidance and current model descriptions.
 - [ ] Verify each write family, semantic rejection, preservation, races, and recovery.

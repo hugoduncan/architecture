@@ -22,19 +22,15 @@ class MaintenanceFixture(RecordsFixture):
 
 
     def preview(self, *args):
-        """Run a preview, save its response, return (response, saved path)."""
+        """Return the non-mutating preview result."""
         result = self.run_cli(*args)
         self.assertEqual(0, result.returncode, result.stdout)
         response = json.loads(result.stdout)
-        saved = self.root.parent / f'preview-{id(response)}.json'
-        saved.write_text(result.stdout)
-        self.addCleanup(saved.unlink, missing_ok=True)
-        return response, saved
+        return response
 
 
     def apply_cli(self, *args):
-        response, saved = self.preview(*args)
-        return self.run_cli(*args, '--apply', '--preview', str(saved), '--token', response['token'])
+        return self.run_cli(*args, '--apply')
 
 
     def error_code(self, result):
@@ -171,7 +167,7 @@ class ChangeLifecycleTests(MaintenanceFixture):
                     notes = self.root / 'notes.md'
                     notes.write_text('Navigation notes.\n')
                     self.commit_records()
-                    response, saved = self.preview(*args)
+                    response = self.preview(*args)
                     if location == 'incoming':
                         document = notes
                         target = self.path('A')
@@ -183,8 +179,7 @@ class ChangeLifecycleTests(MaintenanceFixture):
                     self.assert_rejected(args, 'invalid-maintenance',
                                          'unsupported|outside supported')
                     self.assert_rejected(
-                        (*args, '--apply', '--preview', str(saved),
-                         '--token', response['token']),
+                        (*args, '--apply'),
                         'invalid-maintenance', 'unsupported|outside supported')
 
 
@@ -218,7 +213,7 @@ class ChangeLifecycleTests(MaintenanceFixture):
                         directory += '/archived'
                     if operation == 'reindex':
                         (self.root / self.path('A')).rename(self.root / renamed)
-                    response, saved = self.preview(*args)
+                    response = self.preview(*args)
                     # The reference uses a parent segment that returns to its directory.
                     text = template.format(directory=directory)
                     if operation == 'restore':
@@ -226,8 +221,7 @@ class ChangeLifecycleTests(MaintenanceFixture):
                     notes.write_text(text + '\n')
                     self.assert_rejected(args, 'invalid-maintenance', 'outside supported')
                     self.assert_rejected(
-                        (*args, '--apply', '--preview', str(saved),
-                         '--token', response['token']),
+                        (*args, '--apply'),
                         'invalid-maintenance', 'outside supported')
 
 
@@ -272,7 +266,7 @@ class ChangeLifecycleTests(MaintenanceFixture):
                             if location == 'outgoing':
                                 document = self.root / renamed
                         before = tree_state(self.root)
-                        response, saved = self.preview(*args)
+                        response = self.preview(*args)
                         self.assertEqual(before, tree_state(self.root))
                         original = document.read_bytes()
                         document.write_bytes(original + b'\n' + reference.encode())
@@ -280,12 +274,10 @@ class ChangeLifecycleTests(MaintenanceFixture):
                         pattern = attributed + ': (?:.*outside supported|unsupported navigation)'
                         self.assert_rejected(args, 'invalid-maintenance', pattern)
                         self.assert_rejected(
-                            (*args, '--apply', '--preview', str(saved),
-                             '--token', response['token']), 'invalid-maintenance', pattern)
+                            (*args, '--apply'), 'invalid-maintenance', pattern)
                         document.write_bytes(original)
-                        response, saved = self.preview(*args)
-                        result = self.run_cli(*args, '--apply', '--preview', str(saved),
-                                              '--token', response['token'])
+                        response = self.preview(*args)
+                        result = self.run_cli(*args, '--apply')
                         self.assertEqual(0, result.returncode, result.stdout)
                         final = notes if location == 'incoming' else self.root / {
                             'change': renamed, 'reindex': renamed,
@@ -329,13 +321,12 @@ class ChangeLifecycleTests(MaintenanceFixture):
                         directory += '/archived'
                     if operation == 'reindex':
                         (self.root / self.path('A')).rename(self.root / renamed)
-                    response, saved = self.preview(*args)
+                    response = self.preview(*args)
                     text = template.format(directory=directory)
                     notes.write_text(text + '\n')
                     self.assert_rejected(args, 'invalid-maintenance', 'notes.md: unsupported relative destination')
                     self.assert_rejected(
-                        (*args, '--apply', '--preview', str(saved),
-                         '--token', response['token']),
+                        (*args, '--apply'),
                         'invalid-maintenance', 'notes.md: unsupported relative destination')
 
 
@@ -376,11 +367,10 @@ class ChangeLifecycleTests(MaintenanceFixture):
                     (self.root / source).rename(self.root / target)
                     (self.root / target).write_bytes(original.replace(b'# A A\n', b'# A New\n'))
                 before = tree_state(self.root)
-                response, saved = self.preview(*args)
+                response = self.preview(*args)
                 self.assertEqual(before, tree_state(self.root))
                 self.assertFalse(journal_path(self.root).exists())
-                result = self.run_cli(*args, '--apply', '--preview', str(saved),
-                                      '--token', response['token'])
+                result = self.run_cli(*args, '--apply')
                 self.assertEqual(0, result.returncode, result.stdout)
                 expected = original.replace(b'# A A\n', f'# A {title}\n'.encode())
                 previous_revision = 2 if operation == 'restore' else 1
@@ -442,11 +432,10 @@ class ChangeLifecycleTests(MaintenanceFixture):
                     (self.root / source).rename(self.root / target)
                     (self.root / target).write_bytes(original.replace(b'# A A\n', b'# A New\n'))
                 before = tree_state(self.root)
-                response, saved = self.preview(*args)
+                response = self.preview(*args)
                 self.assertEqual(before, tree_state(self.root))
                 self.assertFalse(journal_path(self.root).exists())
-                result = self.run_cli(*args, '--apply', '--preview', str(saved),
-                                      '--token', response['token'])
+                result = self.run_cli(*args, '--apply')
                 self.assertEqual(0, result.returncode, result.stdout)
                 expected = original.replace(b'# A A\n', f'# A {title}\n'.encode())
                 previous_revision = 2 if operation == 'restore' else 1
@@ -511,11 +500,10 @@ class ChangeLifecycleTests(MaintenanceFixture):
                     (self.root / source).rename(self.root / target)
                     (self.root / target).write_bytes(original.replace(b'# A A\n', b'# A New\n'))
                 before = tree_state(self.root)
-                response, saved = self.preview(*args)
+                response = self.preview(*args)
                 self.assertEqual(before, tree_state(self.root))
                 self.assertFalse(journal_path(self.root).exists())
-                result = self.run_cli(*args, '--apply', '--preview', str(saved),
-                                      '--token', response['token'])
+                result = self.run_cli(*args, '--apply')
                 self.assertEqual(0, result.returncode, result.stdout)
                 expected = original.replace(b'# A A\n', f'# A {title}\n'.encode())
                 previous_revision = 2 if operation == 'restore' else 1
@@ -555,10 +543,10 @@ class ChangeLifecycleTests(MaintenanceFixture):
 
     def test_destination_created_after_preview_is_rejected_as_unindexed_definition(self):
         name = 'systura/decisions/example/requirements/A-new.md'
-        response, saved = self.preview('change', 'A', '--path', name, '--non-material')
+        response = self.preview('change', 'A', '--path', name, '--non-material')
         (self.root / name).write_text('User content')
         result = self.run_cli('change', 'A', '--path', name, '--non-material',
-                              '--apply', '--preview', str(saved), '--token', response['token'])
+                              '--apply')
         self.assertEqual('invalid-catalog', self.error_code(result))
         error = json.loads(result.stdout)['error']
         self.assertIn('unindexed definitions', error['message'])
@@ -577,11 +565,11 @@ class ChangeLifecycleTests(MaintenanceFixture):
     def test_preview_and_apply_emit_working_catalog_diagnostics(self):
         expected = self.review_cli('validate', '--state', 'working')['diagnostics']
         self.assertEqual(['incomplete-pin'] * 2, [d['code'] for d in expected])
-        response, saved = self.preview('change', 'A', '--title', 'New', '--non-material')
+        response = self.preview('change', 'A', '--title', 'New', '--non-material')
         self.assertEqual(expected, response['diagnostics'])
-        self.assertEqual(expected, self.preview('reindex', '--non-material')[0]['diagnostics'])
+        self.assertEqual(expected, self.preview('reindex', '--non-material')['diagnostics'])
         result = self.run_cli('change', 'A', '--title', 'New', '--non-material',
-                              '--apply', '--preview', str(saved), '--token', response['token'])
+                              '--apply')
         self.assertEqual(0, result.returncode, result.stdout)
         self.assertEqual(self.review_cli('validate', '--state', 'working')['diagnostics'], json.loads(result.stdout)['diagnostics'])
 
@@ -590,36 +578,33 @@ class ChangeLifecycleTests(MaintenanceFixture):
         self.commit_records()
         for args in (('change', 'A', '--title', 'New', '--non-material'), ('retire', 'A')):
             with self.subTest(args=args):
-                response, saved = self.preview(*args)
+                response = self.preview(*args)
                 self.assertEqual([], response['pending'])
-                result = self.run_cli(*args, '--apply', '--preview', str(saved),
-                                      '--token', response['token'])
+                result = self.run_cli(*args, '--apply')
                 self.assertEqual(0, result.returncode, result.stdout)
                 self.assertEqual(['A', 'B'], json.loads(result.stdout)['pending'])
                 self.git('reset', '-q', '--hard')
                 self.git('clean', '-qfd')
 
 
-    def test_apply_refuses_changed_inputs_arguments_and_token(self):
-        response, saved = self.preview('change', 'A', '--title', 'New', '--non-material')
-        token = response['token']
-        apply = ['--apply', '--preview', str(saved), '--token']
-        self.assertEqual('stale-preview', self.error_code(
-            self.run_cli('change', 'A', '--title', 'Other', '--non-material', *apply, token)))
-        self.assertEqual('stale-preview', self.error_code(
-            self.run_cli('change', 'A', '--title', 'New', '--non-material', *apply, '0' * 64)))
+    def test_apply_uses_current_arguments_and_preserves_unrelated_edits(self):
+        self.preview('change', 'A', '--title', 'New', '--non-material')
         (self.root / 'concurrent.md').write_text('new work')
-        before = tree_state(self.root)
-        self.assertEqual('stale-preview', self.error_code(
-            self.run_cli('change', 'A', '--title', 'New', '--non-material', *apply, token)))
-        self.assertEqual(before, tree_state(self.root))
+        head = self.git('rev-parse', 'HEAD')
+        index = tree_state(self.root)[1]
+        result = self.apply_cli('change', 'A', '--title', 'Other', '--non-material')
+        self.assertEqual(0, result.returncode, result.stdout)
+        self.assertIn('# A Other', (self.root / self.path('A')).read_text())
+        self.assertEqual('new work', (self.root / 'concurrent.md').read_text())
+        self.assertEqual(head, self.git('rev-parse', 'HEAD'))
+        self.assertEqual(index, tree_state(self.root)[1])
         self.assertFalse(journal_path(self.root).exists())
 
 
     def test_cli_usage_errors_exit_2_without_writes(self):
         before = tree_state(self.root)
         for args in (('change', 'A', '--title', 'New'), ('change', 'A', '--non-material'),
-                     ('reindex',), ('recover',), ('retire', 'A', '--apply'),
+                     ('reindex',), ('recover',), ('retire', 'A', '--token', 'old'),
                      ('--apply', 'change', 'A', '--title', 'New', '--non-material')):
             with self.subTest(args=args):
                 self.assertEqual('usage', self.error_code(self.run_cli(*args)))
@@ -630,9 +615,8 @@ class ChangeLifecycleTests(MaintenanceFixture):
     def test_retire_and_restore_allocate_lifecycle_revisions_through_commits(self):
         self.commit_records()
         archived = 'systura/decisions/example/requirements/archived/A-record.md'
-        response, _ = self.preview('retire', 'A')
-        self.assertEqual([{'id': 'A', 'retained': [1], 'index': [1], 'working': [1]}],
-                         response['request']['capture']['allocations'])
+        response = self.preview('retire', 'A')
+        self.assertIn('+Revision: 2', ''.join(response['diffs'].values()))
         result = self.apply_cli('retire', 'A')
         self.assertEqual(0, result.returncode, result.stdout)
         self.assertIn(b'\nRevision: 2\n', (self.root / archived).read_bytes())
@@ -660,10 +644,9 @@ class ChangeLifecycleTests(MaintenanceFixture):
                 ('retire', 2, 'archived/A-record.md', 'A-record.md'),
                 ('restore', 3, 'A-record.md', '../A-record.md')):
             with self.subTest(operation=operation):
-                response, saved = self.preview(operation, 'A')
+                response = self.preview(operation, 'A')
                 self.assertEqual(operation, response['scope'])
-                result = self.run_cli(operation, 'A', '--apply', '--preview', str(saved),
-                                      '--token', response['token'])
+                result = self.run_cli(operation, 'A', '--apply')
                 self.assertEqual(operation, json.loads(result.stdout)['scope'])
                 self.assertEqual(0, result.returncode, result.stdout)
                 retired = operation == 'retire'
@@ -714,7 +697,7 @@ class ChangeLifecycleTests(MaintenanceFixture):
         self.assertEqual(0, result.returncode, result.stdout)
         self.assertIn('(B-moved.md)', (self.root / self.path('C')).read_text())
         self.assertIn('B-moved.md', (self.root / 'systura/decisions/requirements-index.tsv').read_text())
-        repeat, _ = self.preview('reindex', '--non-material')
+        repeat = self.preview('reindex', '--non-material')
         self.assertEqual([], repeat['changed'])
 
 
@@ -764,27 +747,22 @@ class ChangeLifecycleTests(MaintenanceFixture):
 
 
 class ReindexTests(MaintenanceFixture):
-    def test_saved_preview_wrapper_does_not_version_requests(self):
-        from scripts.systura_publish import load_preview
-        from scripts.systura_catalog import CatalogError
-        self.commit_records()
-        response, saved = self.preview('reindex', '--non-material')
-        for marker in (None, 'systura/1', 'systura/2', 'future-wrapper'):
-            saved.write_text(json.dumps({**response, 'format': marker}))
-            self.assertEqual(response['request'], load_preview(saved, response['token']))
-        with self.assertRaises(CatalogError):
-            load_preview(saved, 'wrong-token')
-        unsupported_request = {**response['request'], 'version': 2}
-        saved.write_text(json.dumps({**response, 'request': unsupported_request}))
-        with self.assertRaises(CatalogError) as raised:
-            load_preview(saved, response['token'])
-        self.assertEqual('usage', raised.exception.code)
+    def test_obsolete_transport_is_rejected_without_changing_caller_file(self):
+        saved = self.root / 'old-preview.json'
+        saved.write_text('{"token": "old", "request": {}}')
+        before = tree_state(self.root)
+        for extra in (('--preview', str(saved)), ('--token', 'old')):
+            result = self.run_cli('reindex', '--non-material', '--apply', *extra)
+            self.assertEqual('usage', self.error_code(result))
+            self.assertEqual(before, tree_state(self.root))
+            self.assertFalse(journal_path(self.root).exists())
+
 
     def test_ignored_canonical_definitions_are_not_silently_omitted(self):
         (self.root / '.gitignore').write_text('systura/decisions/example/requirements/N-new.md\n')
         (self.root / 'systura/decisions/example/requirements/N-new.md').write_text('# N New\n\nRevision: 1\n')
         index = self.root / 'systura/decisions/requirements-index.tsv'
-        response, _ = self.preview('reindex', '--non-material')
+        response = self.preview('reindex', '--non-material')
         self.assertIn('systura/decisions/requirements-index.tsv', response['changed'])
         self.assertIn('+N\texample\tNew\tsystura/decisions/example/requirements/N-new.md',
                       response['diffs']['systura/decisions/requirements-index.tsv'])
@@ -795,13 +773,13 @@ class ReindexTests(MaintenanceFixture):
 
     def test_cli_preview_apply_and_idempotent_reindex(self):
         before = tree_state(self.root)
-        response, saved = self.preview('change', 'A', '--title', 'New', '--non-material')
+        response = self.preview('change', 'A', '--title', 'New', '--non-material')
         self.assertEqual(('preview', False), (response['effect'], response['applied']))
         self.assertEqual({'id': 'A', 'title': 'New', 'non-material': True},
-                         response['request']['operation']['arguments'])
+                         response['operation']['arguments'])
         self.assertEqual(before, tree_state(self.root))
         result = self.run_cli('change', 'A', '--title', 'New', '--non-material',
-                              '--apply', '--preview', str(saved), '--token', response['token'])
+                              '--apply')
         self.assertEqual(0, result.returncode, result.stdout)
         self.assertEqual(('write', True), (json.loads(result.stdout)['effect'], json.loads(result.stdout)['applied']))
         self.assertIn(b'# A New', (self.root / self.path('A')).read_bytes())
@@ -810,7 +788,7 @@ class ReindexTests(MaintenanceFixture):
 
     def test_reindex_manual_title_preparation(self):
         self.edit('A', '# A A', '# A Updated')
-        response, _ = self.preview('reindex', '--non-material')
+        response = self.preview('reindex', '--non-material')
         self.assertEqual(['A'], response['pending'], 'pre-repair: only the edited target')
         result = self.apply_cli('reindex', '--non-material')
         self.assertEqual(0, result.returncode, result.stdout)
@@ -823,7 +801,7 @@ class ReindexTests(MaintenanceFixture):
     def test_reindex_numbered_unindexed_addition(self):
         new = self.root / 'systura/decisions/example/requirements/N-new.md'
         new.write_text('# N New\n\nRevision: 1\n\nNew obligation.\n')
-        response, _ = self.preview('reindex', '--non-material')
+        response = self.preview('reindex', '--non-material')
         self.assertEqual(['N'], response['pending'])
         new.write_text('# N New\n\nRevision: 2\n\nNew obligation.\n')
         self.assert_reindex_rejected('working', 'must start at Revision: 1')
@@ -849,9 +827,9 @@ class ReindexTests(MaintenanceFixture):
         self.assert_reindex_rejected('working', 'retained ID')
 
 
-    def assert_indexed_admission_rejected(self, response, saved, ident, path, message):
+    def assert_indexed_admission_rejected(self, ident, path, message):
         before = tree_state(self.root)
-        for extra in ((), ('--apply', '--preview', str(saved), '--token', response['token'])):
+        for extra in ((), ('--apply',)):
             with self.subTest(apply=bool(extra)):
                 result = self.run_cli('reindex', '--non-material', *extra)
                 self.assertEqual('invalid-catalog', self.error_code(result))
@@ -869,9 +847,9 @@ class ReindexTests(MaintenanceFixture):
         new.write_text('# N New\n\nRevision: 1\n\nNew obligation.\n')
         rows = self.root / 'systura/decisions/requirements-index.tsv'
         rows.write_text(rows.read_text() + f'N\texample\tNew\t{path}\n')
-        response, saved = self.preview('reindex', '--non-material')
+        response = self.preview('reindex', '--non-material')
         new.write_text(new.read_text().replace('Revision: 1', 'Revision: 5'))
-        self.assert_indexed_admission_rejected(response, saved, 'N', path,
+        self.assert_indexed_admission_rejected('N', path,
                                                'must start at Revision: 1')
 
 
@@ -882,10 +860,10 @@ class ReindexTests(MaintenanceFixture):
         rows.write_text(''.join(line for line in rows.read_text().splitlines(keepends=True)
                                 if not line.startswith('U\t')))
         self.commit_records()
-        response, saved = self.preview('reindex', '--non-material')
+        response = self.preview('reindex', '--non-material')
         (self.root / path).write_text('# U Reused\n\nRevision: 1\n\nOther.\n')
         rows.write_text(rows.read_text() + f'U\texample\tReused\t{path}\n')
-        self.assert_indexed_admission_rejected(response, saved, 'U', path, 'retained ID')
+        self.assert_indexed_admission_rejected('U', path, 'retained ID')
 
 
     def test_reindex_preserves_indexed_new_and_existing_prepared_revisions(self):
@@ -897,11 +875,10 @@ class ReindexTests(MaintenanceFixture):
         self.edit('A', 'Revision: 1', 'Revision: 5')
         expected = {p: (self.root / p).read_bytes() for p in (path, self.path('A'))}
         before = tree_state(self.root)
-        response, saved = self.preview('reindex', '--non-material')
+        response = self.preview('reindex', '--non-material')
         self.assertEqual(before, tree_state(self.root))
         self.assertEqual(['A', 'N'], response['pending'])
-        result = self.run_cli('reindex', '--non-material', '--apply', '--preview', str(saved),
-                              '--token', response['token'])
+        result = self.run_cli('reindex', '--non-material', '--apply')
         self.assertEqual(0, result.returncode, result.stdout)
         for p, data in expected.items():
             self.assertEqual(data, (self.root / p).read_bytes())
@@ -918,7 +895,7 @@ class ReindexTests(MaintenanceFixture):
         self.edit('U', 'Unrelated.', 'Unrelated, edited.')
         self.git('add', self.path('U'))
         self.edit('A', '# A A', '# A Updated')
-        response, _ = self.preview('reindex', '--non-material')
+        response = self.preview('reindex', '--non-material')
         self.assertEqual(['A', 'U'], response['pending'])
 
 
@@ -962,7 +939,7 @@ class ReindexTests(MaintenanceFixture):
         rows = self.root / 'systura/decisions/requirements-index.tsv'
         rows.write_text(rows.read_text().replace('U\texample\tU\t', 'U\texample\tStale\t'))
         (self.root / 'systura/decisions/relationships-index.tsv').write_text('')
-        response, _ = self.preview('reindex', '--non-material')
+        response = self.preview('reindex', '--non-material')
         self.assertEqual(['U'], response['pending'], 'stale row only; TSV drift adds no IDs')
         result = self.apply_cli('reindex', '--non-material')
         self.assertEqual([], json.loads(result.stdout)['pending'])
@@ -975,7 +952,7 @@ class ReindexTests(MaintenanceFixture):
         self.commit_records()
         old = self.root / self.path('A')
         old.rename(old.with_name('A-renamed.md'))
-        response, _ = self.preview('reindex', '--non-material')
+        response = self.preview('reindex', '--non-material')
         self.assertEqual(['A'], response['pending'])
         result = self.apply_cli('reindex', '--non-material')
         self.assertEqual(0, result.returncode, result.stdout)
@@ -1017,7 +994,7 @@ class ReindexTests(MaintenanceFixture):
         self.assertEqual(before, tree_state(self.root))
 
 
-    def test_reindex_capture_and_idempotence(self):
+    def test_reindex_uses_current_inputs_and_is_idempotent(self):
         baseline = self.git('rev-parse', 'HEAD').strip()
         rows = self.root / 'systura/decisions/requirements-index.tsv'
         mutations = (
@@ -1031,13 +1008,14 @@ class ReindexTests(MaintenanceFixture):
             with self.subTest(case=name):
                 self.git('reset', '--hard', baseline)
                 self.edit('A', '# A A', '# A Updated')
-                response, saved = self.preview('reindex', '--non-material')
+                response = self.preview('reindex', '--non-material')
                 mutate()
                 before = tree_state(self.root)
-                result = self.run_cli('reindex', '--non-material', '--apply', '--preview',
-                                      str(saved), '--token', response['token'])
-                self.assertEqual('stale-preview', self.error_code(result))
-                self.assertEqual(before, tree_state(self.root))
+                result = self.run_cli('reindex', '--non-material', '--apply')
+                self.assertEqual(0, result.returncode, result.stdout)
+                self.assertEqual(before[1], tree_state(self.root)[1])
+                self.assertIn('[A — Updated]', (self.root / self.path('B')).read_text())
+                self.assertFalse(journal_path(self.root).exists())
         (self.root / 'unrelated.txt').write_text('keep')
         index_before = self.git('ls-files', '-s')
         result = self.apply_cli('reindex', '--non-material')
@@ -1045,7 +1023,7 @@ class ReindexTests(MaintenanceFixture):
         self.assertEqual('keep', (self.root / 'unrelated.txt').read_text())
         self.assertEqual(index_before, self.git('ls-files', '-s'))
         again = json.loads(self.run_cli('reindex', '--non-material').stdout)
-        self.assertEqual(([], []), (again['changed'], again['request']['capture']['allocations']))
+        self.assertEqual([], again['changed'])
 
 
     def test_reindex_idempotent_after_prepared_lifecycle_transition(self):
