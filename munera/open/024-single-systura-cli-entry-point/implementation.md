@@ -481,3 +481,20 @@
   revision, and validation rules. Recheck identity if collection changes intervene.
   Model creation, guidance migration, and final acceptance remain open. No blocker
   or separate actor-step worktree/PR metadata was supplied.
+
+
+## 2026-11-19 — Slice 5 UCLI authoring
+
+- Authored independent UCLI revision 1: 9 entities and 19 local relationships.
+  Direct callback contracts have their own identities; individual operations and
+  publication internals remain excluded. No new runtime component was introduced.
+- Source locators use f83d8a0. All five cited Python modules still match that baseline.
+  The model explicitly separates guarded handler results from unguarded JSON output
+  and exception-result construction. DCLI/SCLI bytes are unchanged.
+- One-off read-only Python structural/source checks and Git preservation checks
+  passed, exit 0; git diff --check passed. See ucli-verification.md for scope and
+  limits. No runtime code, dependencies, schemas, mocks, or Clojure/Babashka changed;
+  no runtime tests were required for this model-only slice.
+- Design and selected choices remain unchanged. Next: migrate maintained guidance
+  and orientation, then run final acceptance suites and reference audit. Existing
+  Addresses links remain unassessed. No blocker or separate actor-step metadata.

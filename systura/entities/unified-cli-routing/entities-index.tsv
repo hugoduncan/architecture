@@ -1,0 +1,9 @@
+UCLI-admission	Command admission and help	systura/entities/unified-cli-routing/entities/UCLI-admission.md
+UCLI-entry	Public CLI entry	systura/entities/unified-cli-routing/entities/UCLI-entry.md
+UCLI-handler-input	Guarded handler input contract	systura/entities/unified-cli-routing/entities/UCLI-handler-input.md
+UCLI-invocation	Guarded invocation owner	systura/entities/unified-cli-routing/entities/UCLI-invocation.md
+UCLI-maintain	Decisions maintenance capability	systura/entities/unified-cli-routing/entities/UCLI-maintain.md
+UCLI-relationships	Decisions relationships capability	systura/entities/unified-cli-routing/entities/UCLI-relationships.md
+UCLI-result	CLI result contract	systura/entities/unified-cli-routing/entities/UCLI-result.md
+UCLI-review	Decisions review capability	systura/entities/unified-cli-routing/entities/UCLI-review.md
+UCLI-routing	Capability handler routing	systura/entities/unified-cli-routing/entities/UCLI-routing.md

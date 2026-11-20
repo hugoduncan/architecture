@@ -51,8 +51,9 @@ Task 024 adds `scripts/systura.py` with `decisions review|maintain|relationships
 routing and hierarchical help. Legacy capability modules reject direct execution.
 The viewer now uses the unified entry for all six reads; focused viewer and storage
 regressions pass. Caller migration and bounded preservation verification are complete. CLI-D5/CLI-D6
-record unified routing; CLI-D4 is retired at revision 2. Guidance, the UCLI model,
-and final acceptance verification remain incomplete. Entities tooling is not implemented.
+record unified routing; CLI-D4 is retired at revision 2. UCLI revision 1 now models the unified route with 9 entities and 19 local links;
+bounded structure/source checks pass and historical DCLI/SCLI content is unchanged.
+Guidance and final acceptance verification remain incomplete. Entities tooling is not implemented.
 Task 023 introduced
 positional `decisions` on the now-retired entry routes. Maintained guidance still needs migration from that transitional interface.
 [CLI-D4](../systura/decisions/systura-cli/decisions/archived/CLI-D4-require-explicit-decisions-selection-on-current-entry-points.md)

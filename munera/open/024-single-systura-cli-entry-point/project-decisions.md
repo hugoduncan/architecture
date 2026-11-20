@@ -42,7 +42,7 @@
 ## Recorded disposition
 
 CLI-D5 records P1 and replaces CLI-D4, now retired at revision 2. CLI-D6 records
-P2 and P3's modeling choice. UCLI authoring remains open. New Addresses links
+P2 and P3's modeling choice. UCLI revision 1 is authored with 9 entities and 19 local relationships. New Addresses links
 remain unassessed; no pins or approval are inferred from record creation.
 
 ## Reconciliation obligations
@@ -75,7 +75,7 @@ an explicit decision and model disposition, not incidental refactoring.
 - Consequences: leave DCLI and SCLI unchanged. Author UCLI records against the
   implemented source baseline, with bounded evidence and no runtime-conformance
   claim from record presence. This choice adds no Entities runtime tooling.
-- Model status: UCLI is selected in this task, not yet an authored model. Active,
+- Model status: UCLI revision 1 is authored under the selected boundary. Active,
   archived, and retained model catalogs inspected during this review allocate only
   DCLI and SCLI. Recheck collection-wide uniqueness before creation; report a new
   collision rather than silently reusing an ID. This choice resolves P2's open

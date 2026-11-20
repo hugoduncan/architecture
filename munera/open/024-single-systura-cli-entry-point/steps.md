@@ -57,8 +57,8 @@ complete these items.
 - [x] Retire CLI-D4 at its next unused revision and repair indexes/navigation under protocol rules; preserve incoming targets/pins and list unresolved review needs.
 - [x] Commit the implemented source baseline for UCLI evidence; record its full commit ID and routing/handler contract source locations (existing f83d8a0 baseline; see record-allocation-and-source.md).
 - [x] Recheck UCLI uniqueness across active, archived, and retained model catalogs; report any collision and stop model creation rather than choose another ID.
-- [ ] Author UCLI model/entity definitions and local vocabulary under the Entities rules with P3's purpose, membership rule, exclusions, and source evidence.
-- [ ] Derive UCLI catalogs and check local relationships, IDs, paths, revision, and source coverage; verify DCLI/SCLI content is unchanged and record verification limits.
+- [x] Author UCLI model/entity definitions and local vocabulary under the Entities rules with P3's purpose, membership rule, exclusions, and source evidence.
+- [x] Derive UCLI catalogs and check local relationships, IDs, paths, revision, and source coverage; verify DCLI/SCLI content is unchanged and record verification limits.
 - [ ] Update maintained CLI/viewer guidance, skills/workflows, and orientation to the new grammar; retain historical evidence and unsupported-feature/maturity notices.
 
 ## Slice 6 — Acceptance and audit
