@@ -280,3 +280,23 @@
   maintenance publication, and preservation assertions. They are not full acceptance
   evidence. Remaining legacy helpers, Entities isolation, viewer migration, and model
   work remain listed in steps.md. No blocker or design deviation was found.
+
+## 2026-11-19 — Slice 3 storage and model preservation
+
+- Migrated storage-layout and model-migration process helpers to `systura.py` with
+  explicit group selectors. Existing state/result assertions are unchanged. No runtime,
+  schema, dependency, component, or design change; no Clojure/Babashka changes.
+- Verification used `unittest.TestLoader.loadTestsFromModule` for
+  `tests.test_systura_storage_layout` and `tests.test_systura_model_migration`, excluding
+  only `test_viewer_adapter_reads_new_working_and_exact_old_occurrence` (slice 4).
+  Final result: 20 tests, 34.129 seconds, exit 0. Two initial runs exposed leftover
+  local `script` names after conversion to group selectors; corrected before rerun.
+- `python3 -m unittest tests.test_systura_unified_cli`: 6 tests, 10.349 seconds,
+  exit 0, including unsupported Entities/analysis rejection. `git diff --check` passed.
+- Real Git/process tests compare complete results with absent versus malformed Entities
+  data and preserve Entities bytes, index, and HEAD during Decisions maintenance.
+  Retained layout/model metadata, literal content, revisions, and pins remain covered.
+  No mocks were added. Full operation regression migration remains incomplete.
+- Next slice: authoring/relationship/conflict helpers still use retired routes. The
+  excluded storage-layout viewer case must run after adapter migration; do not treat
+  this bounded run as full storage-layout or acceptance verification.

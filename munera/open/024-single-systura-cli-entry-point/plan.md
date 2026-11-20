@@ -80,9 +80,11 @@ child barriers during publication recheck and result construction. Fixed retaine
 journal recovery and later-edit refusal pass without changing fixture bytes.
 The shared PinRepository and Repo review helpers and review/maintenance suite helpers
 now use the unified entry. Capture, status, retained history, graph, and revision
-regressions pass, including raw shallow-history and actual-repository calls. Remaining
-authoring, relationship, conflict, storage-layout, and model-migration helpers still
-need migration; full preservation and Entities-isolation evidence remains open.
+regressions pass, including raw shallow-history and actual-repository calls. Storage-layout and model-migration helpers now select explicit capability groups through
+the unified entry. Their 20 non-viewer tests pass, including absent/malformed Entities
+isolation and exact retained-content checks. The storage-layout viewer test remains
+for slice 4. Authoring, relationship, and conflict helpers still need migration; full
+preservation evidence remains open.
 
 ### 4. Maintained callers and viewer
 

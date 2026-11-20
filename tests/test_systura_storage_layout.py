@@ -48,20 +48,20 @@ class StorageLayoutTests(RepoFixture):
         self.first = self.repo.commit("old Decisions layout")
         self.original = tree_state(self.repo.root)
 
-    def command(self, script, *args, code=0):
-        result = subprocess.run([sys.executable, str(SCRIPTS / script), "--root",
-                                 str(self.repo.root), *scoped_args(list(map(str, args)))],
+    def command(self, group, *args, code=0):
+        result = subprocess.run([sys.executable, str(SCRIPTS / "systura.py"), "--root",
+                                 str(self.repo.root), *scoped_args(list(map(str, args)), group)],
                                 capture_output=True, text=True)
         self.assertEqual(code, result.returncode, result.stdout + result.stderr)
         payload = json.loads(result.stdout)
         self.assertEqual("systura/2", payload["format"])
         return payload
 
-    def publish(self, script, *args):
+    def publish(self, group, *args):
         before = tree_state(self.repo.root)
-        self.command(script, *args)
+        self.command(group, *args)
         self.assertEqual(before, tree_state(self.repo.root))
-        result = self.command(script, *args, "--apply")
+        result = self.command(group, *args, "--apply")
         self.assertEqual(before[1], tree_state(self.repo.root)[1])
         return result
 
@@ -86,7 +86,7 @@ class StorageLayoutTests(RepoFixture):
                     self.assertEqual(self.original[0][item["metadata"]["location"]],
                                      item["content"].encode())
                 for state in ("head", "working"):
-                    self.command("systura_relationships.py", "check", "--state", state)
+                    self.command("relationships", "check", "--state", state)
                     graph = self.repo.cli("graph", "--state", state)
                     self.assertEqual(["D1", "R1", "R2"], graph["pending"])
                 edge = self.repo.cli("status", "D1")["addresses"][0]
@@ -124,11 +124,11 @@ class StorageLayoutTests(RepoFixture):
         # Legacy current state is readable, not a live legacy write mode.
         self.repo.cli("validate")
         before = tree_state(self.repo.root)
-        for script, args in (("systura_relationships.py", ("build",)),
-                             ("systura_maintain.py", ("reindex", "--non-material")),
-                             ("systura_review.py", ("revision", "R1", "--material",
+        for group, args in (("relationships", ("build",)),
+                             ("maintain", ("reindex", "--non-material")),
+                             ("review", ("revision", "R1", "--material",
                                                     "--reason", "continuing-requirement"))):
-            self.assertEqual("invalid-catalog", self.command(script, *args, code=2)["error"]["code"])
+            self.assertEqual("invalid-catalog", self.command(group, *args, code=2)["error"]["code"])
             self.assertEqual(before, tree_state(self.repo.root))
         self.write_layout(NEW, NEW_MODEL)
         self.repo.commit("migrated")
@@ -140,15 +140,15 @@ class StorageLayoutTests(RepoFixture):
         entities = {p: b for p, b in tree_state(self.repo.root)[0].items() if p.startswith("systura/entities/")}
         self.repo.cli("validate")
         self.repo.cli("history", "R1")
-        self.publish("systura_relationships.py", "build")
-        self.publish("systura_maintain.py", "reindex", "--non-material")
+        self.publish("relationships", "build")
+        self.publish("maintain", "reindex", "--non-material")
         destination = f"{NEW}/{NEW_MODEL}/requirements/R1-renamed.md"
-        self.publish("systura_maintain.py", "change", "R1", "--path", destination, "--non-material")
+        self.publish("maintain", "change", "R1", "--path", destination, "--non-material")
         self.assertEqual(entities, {p: b for p, b in tree_state(self.repo.root)[0].items()
                                    if p.startswith("systura/entities/")})
         self.assertTrue((self.repo.root / destination).exists())
         self.assertFalse((self.repo.root / "systura/requirements-index.tsv").exists())
-        error = self.command("systura_maintain.py", "change", "R1", "--path",
+        error = self.command("maintain", "change", "R1", "--path",
                              "systura/systura-decisions-protocol/requirements/R1-old.md",
                              "--non-material", code=2)["error"]
         self.assertEqual("invalid-maintenance", error["code"])
@@ -176,18 +176,18 @@ class StorageLayoutTests(RepoFixture):
                     self.assertFalse((self.repo.root / "systura/entities").exists())
                 before = tree_state(self.repo.root)
                 observed = [self.repo.cli("graph"), self.repo.cli("validate"),
-                            self.command("systura_relationships.py", "check")]
+                            self.command("relationships", "check")]
                 self.assertEqual(before, tree_state(self.repo.root))
-                for script, args in (
-                    ("systura_relationships.py", ("build",)),
-                    ("systura_maintain.py", ("reindex", "--non-material")),
-                    ("systura_review.py", ("revision", "R1", "--material",
+                for group, args in (
+                    ("relationships", ("build",)),
+                    ("maintain", ("reindex", "--non-material")),
+                    ("review", ("revision", "R1", "--material",
                                            "--reason", "continuing-requirement")),
                 ):
                     preview_state = tree_state(self.repo.root)
-                    observed.append(self.command(script, *args))
+                    observed.append(self.command(group, *args))
                     self.assertEqual(preview_state, tree_state(self.repo.root))
-                    observed.append(self.command(script, *args, "--apply"))
+                    observed.append(self.command(group, *args, "--apply"))
                 after, index = tree_state(self.repo.root)
                 self.assertEqual(before[1], index)
                 self.assertEqual(head, self.repo.git("rev-parse", "HEAD"))
@@ -283,14 +283,14 @@ class StorageLayoutTests(RepoFixture):
     def test_old_catalog_addition_invalidates_capture_and_direct_publication(self):
         self.write_layout(NEW, NEW_MODEL)
         self.repo.commit("migrated")
-        self.command("systura_relationships.py", "build")
+        self.command("relationships", "build")
         before_capture, *_ = capture.read_capture(self.repo.root, self.repo.git("rev-parse", "HEAD"))
         self.repo.put("systura/requirements-index.tsv", "")
         before = tree_state(self.repo.root)
         with self.assertRaises(catalog.CatalogError) as raised:
             capture.recheck(self.repo.root, before_capture)
         self.assertEqual("capture-race", raised.exception.code)
-        error = self.command("systura_relationships.py", "build", "--apply", code=2)["error"]
+        error = self.command("relationships", "build", "--apply", code=2)["error"]
         self.assertEqual("invalid-catalog", error["code"])
         self.assertEqual(before, tree_state(self.repo.root))
         self.assertFalse(publish.journal_path(self.repo.root).exists())
@@ -366,7 +366,7 @@ class StorageLayoutTests(RepoFixture):
                 self.repo.commit("new model named " + model)
                 self.repo.cli("validate")
                 self.repo.cli("history", "R1")
-                self.publish("systura_maintain.py", "reindex", "--non-material")
+                self.publish("maintain", "reindex", "--non-material")
                 self.assertEqual(model, self.repo.cli("current", "R1")["node"]["model"])
 
     def test_owned_legacy_entities_model_rejects_unindexed_definitions(self):

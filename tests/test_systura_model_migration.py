@@ -88,35 +88,35 @@ class ModelStoragePreservationTests(RepoFixture):
             "R3": {"model": "other", "archived": True},
             "D1": {"kind": "decisions", "links": [("Addresses", "R2@1", "R2")]},
         })
-        self.publish("systura_relationships.py", "build")
+        self.publish("relationships", "build")
         self.repo.commit("coherent relationship index")
 
-    def command(self, script, *args, code=0):
+    def command(self, group, *args, code=0):
         import json
         import subprocess
         import sys
         from tests.systura_fixtures import SCRIPTS
 
-        result = subprocess.run([sys.executable, str(SCRIPTS / script),
-                                 "--root", str(self.repo.root), *scoped_args(args)],
+        result = subprocess.run([sys.executable, str(SCRIPTS / "systura.py"),
+                                 "--root", str(self.repo.root), *scoped_args(args, group)],
                                 capture_output=True, text=True)
         self.assertEqual(code, result.returncode, result.stdout + result.stderr)
         payload = json.loads(result.stdout)
         self.assertEqual("systura/2", payload["format"])
         return payload
 
-    def publish(self, script, *args):
+    def publish(self, group, *args):
         before = tree_state(self.repo.root)
-        self.command(script, *args)
+        self.command(group, *args)
         self.assertEqual(before, tree_state(self.repo.root))
-        return self.command(script, *args, "--apply")
+        return self.command(group, *args, "--apply")
 
     def test_coherent_build_and_reindex_preserve_exact_storage_and_staging(self):
         before = tree_state(self.repo.root)
-        for script, args in (("systura_relationships.py", ("build",)),
-                             ("systura_maintain.py", ("reindex", "--non-material"))):
-            with self.subTest(script=script):
-                self.publish(script, *args)
+        for group, args in (("relationships", ("build",)),
+                             ("maintain", ("reindex", "--non-material"))):
+            with self.subTest(group=group):
+                self.publish(group, *args)
                 self.assertEqual(before, tree_state(self.repo.root))
         files, _ = before
         for path, content in files.items():
@@ -131,9 +131,9 @@ class ModelStoragePreservationTests(RepoFixture):
         before, staging = tree_state(self.repo.root)
         index = "systura/decisions/requirements-index.tsv"
         self.repo.put(index, before[index].decode().replace("R2\tother\tR2\t", "R2\tother\tStale\t"))
-        self.publish("systura_maintain.py", "reindex", "--non-material")
+        self.publish("maintain", "reindex", "--non-material")
         self.assertEqual((before, staging), tree_state(self.repo.root))
-        error = self.command("systura_maintain.py", "change", "R1", "--path",
+        error = self.command("maintain", "change", "R1", "--path",
                              "systura/decisions/other/requirements/R1-record.md", "--non-material",
                              code=2)["error"]
         self.assertEqual("invalid-maintenance", error["code"])
