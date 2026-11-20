@@ -41,8 +41,8 @@ misleading still require a new identity under the selected model-boundary rules.
 The protocol must define its rules independently; matching Decisions mechanics does
 not create a Decisions runtime dependency or shared lifecycle. No independent entity
 revisions, mandatory duplicate snapshots, or separate publication operation are
-introduced. Detailed materiality cases, retirement, replica reconciliation, reference
-syntax, and storage remain design work. No implementation or complete requirement
+introduced. EM-D6 separately supplies materiality cases. Retirement, replica
+reconciliation, reference syntax, and storage remain design work. No implementation or complete requirement
 satisfaction is claimed.
 
 ## Relationships

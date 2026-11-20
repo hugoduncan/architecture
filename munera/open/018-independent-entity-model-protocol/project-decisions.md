@@ -1,6 +1,6 @@
 # Project decisions
 
-These choices govern the independent protocol. EM-D1, EM-D3, EM-D4, EM-D5, and D34 record them in its
+These choices govern the independent protocol. EM-D1, EM-D3–EM-D6, and D34 record them in its
 Systura development description; recording them does not implement the protocol.
 Further retained entity/link choices are reviewed in carry-forward-review.md.
 
@@ -88,6 +88,21 @@ Further retained entity/link choices are reviewed in carry-forward-review.md.
 - **Consequences:** Different models have independent sequences. Equal numbers do
   not prove byte equality or completed review. Non-material text differences alone
   are not allocation conflicts. Report materially conflicting allocations and missing
-  history without silent selection, substitution, or citation renumbering. Detailed
-  materiality cases, lifecycle, reconciliation, reference syntax, and storage remain
-  open. No Decisions runtime dependency or separate publication step is introduced.
+  history without silent selection, substitution, or citation renumbering. EM-D6
+  supplies materiality rules; lifecycle, reconciliation, reference syntax, and storage
+  remain open. No Decisions runtime dependency or separate publication step is introduced.
+
+## 6. Classify changes by meaning and identity (EM-D6)
+
+- **Subject:** Model change classification.
+- **Alternatives:** Every text change; edit size or importance; asserted meaning
+  with a separate identity-continuity check.
+- **Chosen alternative:** Changed assertions, membership, or interpretation require
+  a material revision. Changed model/entity identity requires a new ID at that scope.
+  Expression-only changes may retain a revision after review. Apply EM-D6's table
+  and boundary cases, including corrections, Unknown resolution, source locators,
+  regeneration, mixed edits, and unresolved classification.
+- **Rationale:** The user adopted the proposed rules. Models are evolving descriptions,
+  not established Decisions choices that must always be replaced when materially changed.
+- **Consequences:** Semantic review is required; edit size and structural validity
+  cannot supply it. Retirement/restoration remain separate, unresolved lifecycle rules.

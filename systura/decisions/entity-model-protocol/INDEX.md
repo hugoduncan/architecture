@@ -32,9 +32,13 @@ Using Systura Decisions for these records does not couple model lifecycle to dec
   Decisions-style material revisions, pending edits, retained Git occurrences for
   exact content, and explicit reporting of materially conflicting allocations.
 
-Addresses links are unassessed; structural validity is not approval. Detailed
-materiality cases, historical retrieval operations, storage, lifecycle, replica
-reconciliation, and cross-protocol integration remain incomplete.
+- [EM-D6 — Model change classification](decisions/EM-D6-classify-model-changes-by-meaning-and-identity.md):
+  changed assertions, membership, or interpretation are material; review model/entity
+  identity separately; expression-only edits may retain the revision after review.
+
+Addresses links are unassessed; structural validity is not approval. Historical
+retrieval operations, storage, lifecycle, replica reconciliation, and cross-protocol
+integration remain incomplete.
 [Task 018](../../../munera/open/018-independent-entity-model-protocol/design.md) tracks
 that work and reviews the prior task's entity/link choices for the new scope.
 

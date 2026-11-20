@@ -12,8 +12,10 @@
   local vocabulary; no independent entity revisions (EM-D4).
 - [x] Select Decisions-style model-local revision numbers, pending edits, retained
   Git occurrences for exact content, and material allocation-conflict reporting (EM-D5).
-- [ ] Complete materiality cases, retirement/restoration, historical retrieval
-  operations, and replica reconciliation.
+- [x] Adopt meaning-based materiality rules, separate model/entity identity checks,
+  and boundary cases (EM-D6).
+- [ ] Complete retirement/restoration, historical retrieval operations, and replica
+  reconciliation.
 - [ ] Select reference syntax, storage, indexes, glossaries, and record grammar.
   Consider `systura/entities/` as the proposed family-scoped location; task 020
   does not select its internal layout or implement an Entities store.

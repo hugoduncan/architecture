@@ -99,3 +99,14 @@ an allocation conflict. Report it without silently selecting, merging, or renumb
 Non-material text differences under revision 3 alone are not an allocation conflict;
 review is needed to establish that they are non-material. Detailed reconciliation
 procedures remain open.
+
+## Adopted materiality cases
+
+- Add an existing but omitted viewer responsibility to SYSFCA: advance its revision.
+- Correct a wrong Calls target: material, even though this repairs an error.
+- Replace an abstraction with a different one: allocate a new entity ID and advance
+  SYSFCA's revision; a new model ID is not automatically required.
+- Reformat every record without changing meaning: may retain the revision after review.
+- Regenerate unchanged assertions: no automatic revision or new model identity.
+- Clarify an ambiguous contract by narrowing its supported interpretation: material.
+- Cannot determine whether a label edit changes meaning: leave classification unresolved.

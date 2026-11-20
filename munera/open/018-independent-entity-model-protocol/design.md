@@ -7,11 +7,9 @@ Several models can describe the same system from different purposes or methods,
 such as FCA-derived grouping and KAOS-derived analysis. One Systura Decisions
 structure can refer to multiple models without owning their definitions or lifecycle.
 
-This task replaces the scope of closed [task 017](../../closed/017-systura-entity-definitions-and-links/design.md),
-not its contents. That task's artifacts remain historical design inputs. Systura is the family; the existing protocol is Systura Decisions.
-The subject remains `entity-model-protocol`. Task 020 moves its Decisions
-development records to `systura/decisions/entity-model-protocol/`; this does not
-select or implement Entities storage.
+This replaces the scope of closed [task 017](../../closed/017-systura-entity-definitions-and-links/design.md),
+not its contents. Decisions development records are under
+`systura/decisions/entity-model-protocol/`; this is not Entities storage.
 
 ## Requirements and authority
 
@@ -23,11 +21,8 @@ The independent development description is under
 - EM-R3: lifecycle independent of decision models, with retained references that
   cannot silently change their meaning.
 
-Storing requirements in Systura Decisions does not make Entities its extension.
-The published protocol must be usable without Systura Decisions or task
-artifacts. Keep development rationale separate and review agreement with protocol
-rules. Selective retrieval and maintenance cost remain design concerns, not
-measured benefits.
+The protocol must be usable without Decisions or task artifacts. Keep development
+rationale separate. Retrieval and maintenance benefits remain unmeasured.
 
 ## Selected model boundary
 
@@ -80,43 +75,12 @@ A model ID identifies a continuing model, not an exact version.
 
 ## Selected material revision model
 
-Use numbered whole-model material revisions, following the Systura Decisions
-pattern. Review the model header, entity definitions, source-owned links, and local
-vocabulary together. Entities have no independent revisions. A model ID and revision
-identify materially unchanged model meaning, not byte-identical content.
-
-Material changes to a continuing model advance its revision. Non-material wording,
-navigation, or metadata changes may retain it after review. Changes that invalidate
-continuing model identity require a new model under the boundary rules above.
-Detailed materiality cases remain to be specified; structural checks and byte
-comparisons cannot supply that judgment.
-
-Numbers are positive decimal integers without leading zeroes, starting at 1.
-Allocate the next unused number above all retained allocations for that model after
-materiality review; gaps are harmless. Never reuse a number for materially different
-meaning. Different models have independent sequences. The current model declaration,
-not the largest historical number, selects the current revision.
-
-Working and staged differences from HEAD are pending, even with an unchanged
-revision number. New uncommitted models have no committed reference. Authorized
-Git commits record changes; no separate publication operation is introduced.
-
-A model revision can have several retained exact occurrences. Return those with
-commit provenance rather than guess one exact state. Exact retrieval additionally
-requires a full retained, reachable Git commit ID and matching model ID/revision.
-An entity citation also identifies its full entity ID within that occurrence.
-Resolve historical links and vocabulary there, not against current content or paths.
-Keep required history reachable. Report unavailable content or mismatches; never
-substitute HEAD, another revision, or another model.
-
-Review independent allocations before integration. Materially conflicting allocations
-must be reported, not silently selected, merged, or renumbered. Non-material text
-differences alone are not allocation conflicts. Equal numbers prove neither byte
-equality nor completed semantic review.
-
-These rules use the Decisions pattern without requiring Decisions tools, pins,
-review ledgers, or lifecycle transitions. Detailed materiality examples, retirement,
-replica reconciliation, reference syntax, and storage remain open.
+Use numbered whole-model material revisions, with Decisions-style pending state
+and retained Git occurrences for exact content. Entities have no independent
+revisions. [Material revision rules](material-revision-rules.md) specify allocation,
+retrieval, identity continuity, and the adopted EM-D6 classification: changed
+assertions require a new revision; changed identity requires a new ID; changed
+expression alone may retain the revision after review.
 
 ## Entity content and links
 
@@ -158,16 +122,12 @@ until model versioning is specified. No existing tools claim support.
 
 ## Remaining decisions
 
-Detailed model materiality and retirement semantics; replica reconciliation and
+Retirement and restoration semantics; replica reconciliation and
 historical retrieval operations; revision-reference syntax; storage/index/glossary
 layout; record grammar; independent replica/conflict behavior; relationship extensions;
-validation operations; and future cross-protocol reference integration. These do
-not reopen the selected model boundary or prefixed identity scheme.
+validation operations; and future cross-protocol reference integration. The selected boundary and prefixed identity scheme remain unchanged.
 
 ## Proposed storage location
 
-The family-directory discussion proposes `systura/entities/` alongside
-`systura/decisions/`. This is a location candidate only. Select it with the storage
-and record-format design; no Entities directory, format, index, or runtime support
-is implemented by task 020. The protocols retain independent identity, authority,
-and lifecycle. Decisions records about Entities stay in the Decisions branch.
+`systura/entities/` remains a candidate, not a selected format. Task 020 implements
+only Decisions storage. Development records stay in the Decisions branch.

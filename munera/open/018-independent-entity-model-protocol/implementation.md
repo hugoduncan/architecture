@@ -121,3 +121,11 @@ The user authorized committing the corrected whole-model material-revision desig
 EM-D4 and EM-D5 enter retained history at revision 1 with unassessed Addresses links.
 The discarded immutable-snapshot wording was not committed as a governing choice.
 Materiality details, lifecycle, reference syntax, and storage work remain open.
+
+
+## 2026-11-19 — Materiality rules
+
+User adopted EM-D6. Updated design/examples; EM-D4/EM-D5 navigation edits retain
+revision 1. Extracted revision detail for selective reading. Relationship check
+passes: 130 incomplete pins. Links/whitespace pass. Lifecycle remains open;
+changes uncommitted.

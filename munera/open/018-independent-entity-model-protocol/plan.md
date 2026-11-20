@@ -11,8 +11,9 @@ when selecting Entities storage. No internal layout is selected yet.
    than silently inheriting Systura scope or copying task contents.
 3. Settle the model boundary, semantic model IDs, prefixed entity identity, and isolation.
 4. Use whole-model material revisions (EM-D4) with Decisions-style numbered
-   revisions, pending edits, and retained Git occurrences (EM-D5). Complete materiality
-   cases, independent lifecycle, historical retrieval, and replica reconciliation.
+   revisions, pending edits, and retained Git occurrences (EM-D5). Apply the adopted
+   materiality rules (EM-D6); complete independent lifecycle, historical retrieval,
+   and replica reconciliation.
    Include missing history and rename versus alternative.
 5. Select reference syntax, record/storage/index/glossary formats, and maintenance.
    State the selected material-revision rules independently. Do not introduce
