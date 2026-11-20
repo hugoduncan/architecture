@@ -117,3 +117,23 @@ class UnifiedOperationTests(PinRepository):
                     self.assertEqual('unknown-id', body['error']['code'])
                     self.assertIn(operand + ': unknown ID', body['error']['message'])
         self.assertEqual(before, tree_state(self.root))
+
+    def test_repeated_conflict_globals_resolve_relative_to_caller(self):
+        before = tree_state(self.root)
+        for filename, ident in (('review', 'D1'), ('maintain', 'R1')):
+            (self.outside / filename).write_text(json.dumps({
+                'format': 'systura-conflicts/1',
+                'conflicts': [{'id': ident, 'revision': 1, 'note': 'Caller assertion'}]}))
+        for ident in ('D1', 'R1'):
+            with self.subTest(ident=ident):
+                result = subprocess.run(
+                    [sys.executable, str(SCRIPTS / 'systura.py'), '--root', str(self.root),
+                     '--known-conflict=review', '--known-conflict', 'maintain',
+                     'decisions', 'review', 'resolve', ident + '@1'],
+                    cwd=self.outside, capture_output=True, text=True, timeout=15)
+                self.assertEqual(2, result.returncode, result.stdout)
+                self.assertEqual('', result.stderr)
+                body = json.loads(result.stdout)
+                self.assertEqual('known-conflict', body['error']['code'])
+                self.assertEqual(ident, body['error']['detail']['id'])
+        self.assertEqual(before, tree_state(self.root))

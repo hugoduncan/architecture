@@ -1,5 +1,6 @@
 """Unified argument admission through real processes, without mocks."""
 
+from contextlib import nullcontext
 import json
 import os
 from pathlib import Path
@@ -7,6 +8,10 @@ import subprocess
 import sys
 import tempfile
 import unittest
+
+from scripts import systura_publish as publish
+from tests.systura_fixtures import RepoFixture, tree_state
+from tests.test_systura_protocol_scope import call
 
 ENTRY = Path(__file__).resolve().parents[1] / 'scripts/systura.py'
 
@@ -139,3 +144,60 @@ class UnifiedAdmissionTests(unittest.TestCase):
                 body = json.loads(result.stdout)
                 self.assertEqual(('systura/2', 'usage', None),
                                  (body['format'], body['error']['code'], body['repository']))
+
+
+
+
+class UnifiedBarrierAdmissionTests(RepoFixture):
+    def test_help_and_rejection_precede_repository_barriers(self):
+        root = self.repo.root
+        self.repo.commit('model', {'R1': {'title': 'Need'}})
+        (root / 'systura/decisions/relationships-index.tsv').write_text('')
+        (root / 'malformed.json').write_text('{')
+        before = tree_state(root)
+        journal = publish.journal_path(root)
+        lock = journal.with_suffix('.lock')
+        for barrier in ('none', 'lock', 'journal', 'both'):
+            with self.subTest(barrier=barrier):
+                if barrier in ('journal', 'both'):
+                    journal.write_bytes(b'invalid journal')
+                guard = publish.operation_lock(root) if barrier in ('lock', 'both') else nullcontext()
+                with guard:
+                    for conflict in ('absent', 'malformed.json'):
+                        flags = ['--known-conflict', str(root / conflict)]
+                        for words in ([], ['entities'], ['decisions', 'review', 'status'],
+                                      ['decisions', 'maintain', 'recover'],
+                                      ['decisions', 'relationships', 'check', '--apply']):
+                            result = call(ENTRY, root, [*flags, *words])
+                            self.assertEqual(2, result.returncode, result.stdout)
+                            self.assertEqual('', result.stderr)
+                            self.assertEqual('', result.git_trace)
+                            body = json.loads(result.stdout)
+                            self.assertEqual(('systura/2', 'usage', None),
+                                             (body['format'], body['error']['code'], body['repository']))
+                        for words in ([], ['decisions'], ['decisions', 'review'],
+                                      ['decisions', 'maintain', 'recover'],
+                                      ['decisions', 'relationships', 'check']):
+                            for flag in ('-h', '--help'):
+                                result = call(ENTRY, root, [*flags, *words, flag])
+                                self.assertEqual(0, result.returncode, result.stdout)
+                                self.assertTrue(result.stdout.startswith('usage: systura.py'))
+                                self.assertEqual('', result.stderr)
+                                self.assertEqual('', result.git_trace)
+                    if barrier == 'none':
+                        self.assertFalse(lock.exists())
+                    for words in (['review', 'graph'], ['maintain', 'reindex', '--non-material'],
+                                  ['relationships', 'check']):
+                        result = call(ENTRY, root, ['decisions', *words])
+                        self.assertIn('rev-parse', result.git_trace)
+                        body = json.loads(result.stdout)
+                        if barrier == 'none':
+                            self.assertEqual(0, result.returncode, body)
+                        else:
+                            self.assertEqual(2, result.returncode, body)
+                            expected = 'writer-busy' if barrier in ('lock', 'both') else 'recovery-required'
+                            self.assertEqual(expected, body['error']['code'])
+                if journal.exists():
+                    self.assertEqual(b'invalid journal', journal.read_bytes())
+                    journal.unlink()
+                self.assertEqual(before, tree_state(root))

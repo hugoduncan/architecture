@@ -200,3 +200,21 @@
   Next: execution-time repeated conflict globals, lock/journal admission observations,
   then legacy-entry removal. The global/operand checklist item stays open until its
   remaining global cases are verified. No blocker found.
+
+## 2026-11-19 — Slice 2 global values and admission barriers
+
+- Real public processes now verify both repeated conflict files, separated/equals
+  options, group names as file values, and resolution relative to caller cwd rather
+  than repository root. Each assertion reaches the selected conflict error.
+- Help and usage errors have empty Git traces with no barrier, a held lock, an
+  unfinished journal, and both barriers. Valid calls for all three groups observe
+  Git access and the expected success, writer-busy, or recovery-required result.
+  Repository bytes/index and journal bytes remain unchanged. These test-owned locks
+  establish admission order only, not production dispatcher lock ownership.
+- Verification: `python3 -m unittest tests.test_systura_unified_cli
+  tests.test_systura_unified_operations tests.test_systura_parser_composition`:
+  15 tests, 18.187 seconds, exit 0. Initial run found a missing relationship index
+  in the positive-control fixture; supplied its empty index, then reran successfully.
+- No runtime, schema, dependency, component, or design change. No Clojure/Babashka
+  changes were needed. Next: remove legacy public routes and migrate their callers;
+  dispatcher ownership and recovery regression migration remain separate work.

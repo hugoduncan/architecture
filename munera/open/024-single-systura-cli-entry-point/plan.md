@@ -60,8 +60,8 @@ capability handlers through the shared invocation owner. T4 help uses the compos
 parser paths and shared global-option names. Focused outside-Git process tests pass.
 All 18 operation paths now have real-process fixture coverage with result-scope
 checks. The outside-Git help and raw rejection matrices now pass. Literal operands and
-repeated root options also pass through real repository calls. Continue slice 2 with
-execution-time conflict globals, admission barrier tests, and legacy-entry removal. Existing callers still use old
+repeated root options also pass through real repository calls. Execution-time repeated conflict globals and Git-trace admission tests beside lock
+and journal barriers now pass. Continue slice 2 with legacy-entry removal. Existing callers still use old
 entries until migration; they are not acceptance evidence for the new route.
 
 ### 3. Execution safety and operation contracts
