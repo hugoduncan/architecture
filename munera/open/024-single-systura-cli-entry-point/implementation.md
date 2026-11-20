@@ -624,3 +624,8 @@
 
 - No new actionable findings. Focused help, legacy-entry, and viewer-adapter
   verification passed: 24 tests, exit 0.
+
+## 2026-11-19 — Code-shaper review
+
+- No new actionable findings. Focused routing, admission, recovery, and viewer
+  verification passed: 76 tests, exit 0.
