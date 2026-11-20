@@ -629,3 +629,20 @@ Verification: inspected public authoring help for all three operations.
 `python3 -m unittest tests.test_systura_authoring
  tests.test_systura_direct_publication tests.test_systura_viewer_contract` passed
 58 tests (31.069 s). `git diff --check` passed. Full regression remains unverified.
+
+
+## 2026-11-19 — Maintained navigation guide
+
+Updated navigation-maintenance to CLI-D2, optional preview, and direct apply. Removed
+saved-token examples and obsolete pin command references. The guide separates edits
+after preview from invocation-local checks and retains classification, pin preservation,
+pending-state, and recovery limits. No runtime, component, dependency, or policy changed.
+No additional actor-step, worktree, or PR metadata was supplied. The design is unchanged;
+result-contract pages and the current-policy audit are next, followed by regression
+and acceptance review.
+
+Verification: inspected maintenance top-level and change help.
+`python3 -m unittest tests.test_systura_maintain tests.test_systura_viewer_contract`
+passed 71 tests (104.552 s), using existing real-repository tests without mocks.
+`git diff --check` passed. No new tests are needed for this documentation-only slice;
+Clojure-specific checks do not apply. Full regression remains unverified.

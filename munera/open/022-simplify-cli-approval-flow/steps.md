@@ -49,7 +49,8 @@
 - [ ] Align authoring, maintenance, relationship build, help, and obsolete-syntax errors.
 - [ ] Update maintained guidance and current model descriptions.
   - [x] Update the maintained revision-tooling authoring guide and check CLI help.
-  - [ ] Update navigation-maintenance, result-contract pages, and remaining current-policy descriptions.
+  - [x] Update navigation-maintenance for optional preview and direct apply.
+  - [ ] Update result-contract pages and remaining current-policy descriptions.
 - [ ] Verify each write family, semantic rejection, preservation, races, and recovery.
   - [x] Verify rollback and later-edit refusal with a partial journal state from a real
     invocation-local maintenance proposal; preserve unrelated working/index bytes.

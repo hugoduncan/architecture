@@ -24,8 +24,9 @@
 4. Align all write families with default preview and explicit `--apply`. Keep
    recovery explicit, semantic inputs required, and obsolete forms non-mutating.
    The revision-tooling authoring guide now describes direct inputs, optional preview,
-   obsolete-syntax refusal, and execution-time safety. Update navigation-maintenance,
-   result-contract pages, and remaining current-policy descriptions next; preserve
+   obsolete-syntax refusal, and execution-time safety. Navigation-maintenance now agrees
+   with direct apply and preserves recovery guidance. Update result-contract pages
+   and remaining current-policy descriptions next; preserve
    historical task documents.
 5. Verify each command family and the shared safety boundaries. Internal recovery
    tests now cover public `recover --apply` rollback and later-edit refusal using a real

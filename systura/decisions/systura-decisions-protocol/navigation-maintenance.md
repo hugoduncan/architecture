@@ -2,34 +2,44 @@
 
 ## Implementation boundary
 
-These commands maintain navigation under D14 with D21/D22/D24 material revisions and
+These commands maintain navigation under CLI-D2 with D21/D22/D24 material revisions and
 target pins. Title/path repair and reindex preserve target pin numbers and logical
 identities; they never advance a pin as if a review occurred. Non-material navigation
 edits retain the source revision. Retire/restore allocate a lifecycle revision. See
 [revision commands](revision-tooling.md) for reads, freshness and explicit authoring.
 
 Use Python 3.10+ and Git on Unix (including macOS/Linux) from the worktree root. Commands preview by default, returning
-JSON changed-file lists and unified diffs. Inspect before applying; no command stages,
+JSON changed-file lists and unified diffs. Preview is optional; no command stages,
 commits, chooses replacement targets, or approves assessments.
 
-Preview/apply and no staging/commit are CLI policy, unchanged by the protocol's
+Optional preview, direct apply, and no staging/commit are CLI policy under CLI-D2,
+not requirements of the protocol's
 [authorization boundary](../../../systura-decisions-protocol.md#authorization-policy).
 Semantic judgments and pin-preserving repair remain protocol obligations.
 
 ```sh
-python3 scripts/systura_maintain.py change R0 --title 'Corrected requirement title' --non-material > /tmp/change.json
-TOK=$(python3 -c 'import json; print(json.load(open("/tmp/change.json"))["token"])')
-python3 scripts/systura_maintain.py change R0 --title 'Corrected requirement title' --non-material \
-  --apply --preview /tmp/change.json --token "$TOK"
+# Optional preview; it does not bind a later write.
+python3 scripts/systura_maintain.py change R0 --title 'Corrected requirement title' --non-material
+# Direct apply; no saved response or token is required.
+python3 scripts/systura_maintain.py change R0 --title 'Corrected requirement title' --non-material --apply
 python3 scripts/systura_maintain.py change R0 --path systura/decisions/systura-decisions-protocol/requirements/R0-new-slug.md --non-material
 python3 scripts/systura_maintain.py retire R0
 python3 scripts/systura_maintain.py restore R0
 python3 scripts/systura_maintain.py reindex --non-material
 ```
 
-These are command examples, not instructions to retire R0. To write, save the preview
-JSON response and repeat the same arguments followed by `--apply --preview FILE --token TOK`;
-apply refuses (`stale-preview`) if arguments, captured inputs or the proposal changed.
+These are command examples, not instructions to retire R0. Add `--apply` to an
+ordinary operation to write its current proposal. A prior preview is not required.
+Changes after an optional preview are read as current inputs, not refused merely
+because the preview differs. Review the intended change and avoid external edits
+between review and apply. `--non-material` is an explicit classification, not a
+permission grant. Maintenance cannot supply relationship-review judgments.
+
+The removed `--preview FILE` and `--token` options return a structured `usage` error
+(exit 2) without writes. Old preview files remain inert caller files; the CLI does
+not read, migrate, or delete them. Results identify preview or write mode and include
+`applied`, `changed`, and `diffs`, without public request or token fields. Successful
+writes remain pending; success is not approval.
 Retire/restore write an allocated lifecycle `Revision:` marker above every retained one. `--root /absolute/worktree` selects another explicit repository.
 Exit 0 means valid preview/apply; exit 2 means a validation or operational error.
 
@@ -61,7 +71,7 @@ updated; other labels are preserved. Version references and assessment JSON are 
 touched. Non-material repairs keep each source's `Revision:` number and every pin;
 only retire/restore allocate a new revision. Afterwards run
 `python3 scripts/systura_review.py status --all` to see which pins are now stale, and
-re-pin only after an explicit review (`preview-pin`/`apply-pin`).
+re-pin only after an explicit review (`pin ... --apply`).
 
 ## Markdown boundary
 
@@ -82,7 +92,9 @@ the scan; inspect the preview and search for other consumers before applying a m
 ## Safe apply and recovery
 
 Use a stable worktree. The command validates its proposed indexes and relationship
-endpoints before writing, then verifies the input snapshot still matches. Existing
+endpoints before writing, then verifies the invocation-local input snapshot still
+matches. Changes during capture or publication cause refusal; this check is separate
+from changes since an optional earlier preview. Existing
 paths cannot be overwritten by a move; unsafe symlink destinations are rejected.
 Unrelated working changes are not staged or discarded.
 
@@ -125,4 +137,4 @@ After applying, inspect `git diff`, run `systura_relationships.py check` and
 `systura_review.py validate`/`status --all`, and
 commit only with authorization. Commit retirement and restoration separately when
 both lifecycle states must remain inspectable. Pin advancement is separate authored
-review (`preview-pin`/`apply-pin`), never an automatic consequence of maintenance.
+review (`pin ... --apply`), never an automatic consequence of maintenance.

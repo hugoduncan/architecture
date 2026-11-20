@@ -104,8 +104,9 @@ The maintenance suite now uses direct inputs and current-state application, reta
 navigation, lifecycle, semantic rejection, and recovery checks.
 Shared legacy transport helpers are removed. Line-ending, unsafe-mode, numeric,
 model/storage, and catalog tests now use direct inputs. The maintained revision-tooling
-guide now describes direct authoring. Navigation-maintenance, result-contract pages,
-and remaining current-policy descriptions still need review and updates; full
+guide now describes direct authoring, and navigation-maintenance describes optional
+preview and direct apply. Result-contract pages and remaining current-policy
+descriptions still need review and updates; full
 regression and acceptance review remain open.
 The full regression attempt failed and timed out; focused new-interface checks pass.
 Do not infer completion from the runtime switch alone.
