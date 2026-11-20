@@ -90,6 +90,8 @@ The revision suite now uses explicit operation inputs and verifies allocation ag
 refs added after preview, while retaining unavailable-history refusal checks.
 The init-marker suite now verifies current-draft application and semantic rejection
 in both modes, with Git and unrelated-byte preservation.
+The pin suite now checks current source/catalog application, current explicit conflict
+inputs, target-pending refusal, and semantic rejection without saved transport.
 Migration is not complete: other legacy saved-request fixtures and suites still require
 conversion or replacement, and maintained guides still describe the old interface.
 The full regression attempt failed and timed out; focused new-interface checks pass.

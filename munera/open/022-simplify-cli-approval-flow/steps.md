@@ -34,7 +34,9 @@
       obsolete-syntax refusal; retain unavailable-history and judgment coverage.
     - [x] Migrate init-marker tests to direct inputs, current-draft application,
       obsolete-syntax refusal, and non-mutating semantic rejection.
-    - [ ] Migrate remaining authoring, pin, maintenance, relationship-build,
+    - [x] Migrate pin tests to explicit inputs, current-state application,
+      invocation-local conflicts, and non-mutating semantic rejection.
+    - [ ] Migrate remaining authoring, maintenance, relationship-build,
       conflict, and lock suites and shared legacy fixtures.
 - [ ] Align authoring, maintenance, relationship build, help, and obsolete-syntax errors.
 - [ ] Update maintained guidance and current model descriptions.

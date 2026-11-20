@@ -462,3 +462,24 @@ Verification: `python3 -m unittest tests.test_systura_init` passed 13 tests
 (9.339 s). `python3 -m unittest tests.test_systura_revision
  tests.test_systura_direct_publication tests.test_systura_viewer_contract` passed
 55 tests (36.407 s). `git diff --check` passed.
+
+
+## 2026-11-19 — Pin suite migration
+
+Migrated 18 pin tests to explicit inputs and direct apply. Source and catalog edits
+after preview now use current state; pending targets still fail. Conflict files are
+explicit per-invocation inputs, not inherited from preview. Semantic rejection checks
+exercise both modes and preserve repository state. Obsolete saved syntax leaves the
+caller file untouched. Publication checks preserve HEAD and unrelated staged/working
+bytes. Tests use real Git and subprocesses without mocks.
+
+Pin helpers are local to this suite; shared legacy fixtures remain unchanged because
+other unmigrated suites still use them. Next slice must migrate those suites and
+fixtures, then update maintained guidance and run full regression. No runtime,
+component, dependency, or policy changed. Clojure-specific checks do not apply.
+No additional actor-step, worktree, or PR metadata was supplied.
+
+Verification: `python3 -m unittest tests.test_systura_pin` passed 18 tests (15.149 s).
+`python3 -m unittest tests.test_systura_revision tests.test_systura_init
+ tests.test_systura_direct_publication tests.test_systura_viewer_contract` passed
+68 tests (48.784 s). `git diff --check` passed. Full regression remains open.
