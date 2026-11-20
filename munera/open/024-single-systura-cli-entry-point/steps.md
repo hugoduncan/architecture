@@ -53,8 +53,8 @@ complete these items.
 ## Slice 5 — Records and guidance
 
 - [x] Inspect active/archived Decisions indexes and retained allocations; record unused IDs for the interface and component decisions without reusing identities (CLI-D5/CLI-D6; see record-allocation-and-source.md).
-- [ ] Author the enduring P1/P2 choices with an explicit CLI-D4 replacement; verify CLI-D2/CLI-D3 meanings and prototype maturity are preserved.
-- [ ] Retire CLI-D4 at its next unused revision and repair indexes/navigation under protocol rules; preserve incoming targets/pins and list unresolved review needs.
+- [x] Author the enduring P1/P2 choices with an explicit CLI-D4 replacement; verify CLI-D2/CLI-D3 meanings and prototype maturity are preserved.
+- [x] Retire CLI-D4 at its next unused revision and repair indexes/navigation under protocol rules; preserve incoming targets/pins and list unresolved review needs.
 - [x] Commit the implemented source baseline for UCLI evidence; record its full commit ID and routing/handler contract source locations (existing f83d8a0 baseline; see record-allocation-and-source.md).
 - [ ] Recheck UCLI uniqueness across active, archived, and retained model catalogs; report any collision and stop model creation rather than choose another ID.
 - [ ] Author UCLI model/entity definitions and local vocabulary under the Entities rules with P3's purpose, membership rule, exclusions, and source evidence.

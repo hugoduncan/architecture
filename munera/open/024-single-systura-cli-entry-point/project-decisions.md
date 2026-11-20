@@ -39,6 +39,12 @@
   creation. Historical DCLI/SCLI trial revisions remain historical, not automatically
   refreshed implementation claims.
 
+## Recorded disposition
+
+CLI-D5 records P1 and replaces CLI-D4, now retired at revision 2. CLI-D6 records
+P2 and P3's modeling choice. UCLI authoring remains open. New Addresses links
+remain unassessed; no pins or approval are inferred from record creation.
+
 ## Reconciliation obligations
 
 Retain CLI-R16 prototype maturity, EM-D1 independence, current result contracts, and

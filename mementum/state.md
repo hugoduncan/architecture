@@ -50,11 +50,12 @@ separate protocol logic, and room for later cross-protocol operations such as an
 Task 024 adds `scripts/systura.py` with `decisions review|maintain|relationships`
 routing and hierarchical help. Legacy capability modules reject direct execution.
 The viewer now uses the unified entry for all six reads; focused viewer and storage
-regressions pass. Remaining caller cleanup, full safety verification, guidance, and
-the UCLI model remain incomplete. Entities tooling is not implemented.
+regressions pass. Caller migration and bounded preservation verification are complete. CLI-D5/CLI-D6
+record unified routing; CLI-D4 is retired at revision 2. Guidance, the UCLI model,
+and final acceptance verification remain incomplete. Entities tooling is not implemented.
 Task 023 introduced
 positional `decisions` on the now-retired entry routes. Maintained guidance still needs migration from that transitional interface.
-[CLI-D4](../systura/decisions/systura-cli/decisions/CLI-D4-require-explicit-decisions-selection-on-current-entry-points.md)
+[CLI-D4](../systura/decisions/systura-cli/decisions/archived/CLI-D4-require-explicit-decisions-selection-on-current-entry-points.md)
 records this breaking transition; Entities and analysis are unsupported.
 
 [D39](../systura/decisions/systura-decisions-protocol/decisions/D39-leave-authorization-policy-to-adopting-workflows-and-tools.md)

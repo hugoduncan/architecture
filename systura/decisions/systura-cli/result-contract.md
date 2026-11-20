@@ -22,7 +22,7 @@ admission. `--help` before `--` remains informational without a selector or repo
 Operation operands after `--` remain data. The `systura/2` envelope and operation
 semantics are unchanged. Only Decisions is implemented: no Entities or analysis
 operations are available. The three entry points are a transition toward CLI-D3,
-not the unified executable. See [CLI-D4](decisions/CLI-D4-require-explicit-decisions-selection-on-current-entry-points.md).
+not the unified executable. See [CLI-D4](decisions/archived/CLI-D4-require-explicit-decisions-selection-on-current-entry-points.md).
 
 - [Envelope and diagnostics](result-contract/envelope.md)
 - [Records, relationships, and pending state](result-contract/records.md)

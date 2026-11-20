@@ -441,3 +441,26 @@
   Recheck allocation if intervening model work occurs. UCLI creation and guidance
   remain open; shared dispatch has a stale “three entry points” docstring to fix.
   No blocker or separate actor-step worktree/PR metadata was supplied.
+
+## 2026-11-19 — Slice 5 Decisions replacement
+
+- Authored CLI-D5 (P1) and CLI-D6 (P2/P3), revision 1. No model changes occurred
+  after the recorded allocation scan. Retired CLI-D4 through unified maintenance
+  at revision 2; its choice is unchanged. Reindex and retire both returned exit 0.
+- Reviewed navigation repairs: the closed task-023 link still targets CLI-D4 and
+  retains its revision-1 evidence claim. No incoming reviewable CLI-D4 edges exist.
+  CLI-D4 differs only in lifecycle revision and outgoing relative paths. CLI-D2,
+  CLI-D3, and historical DCLI/SCLI content are unchanged.
+- CLI-D5 Addresses CLI-R6/CLI-R14 and CLI-D6 Addresses CLI-R17 remain unassessed
+  without pins. Their appropriateness review is unresolved, not implied by checks.
+  Related to and Replaces links carry no pin-review stream. UCLI is not yet authored.
+- Verification: `python3 scripts/systura.py decisions relationships check --state
+  working`: exit 0, matching index, 187 nodes, 476 edges, 172 incomplete links
+  (including the three new unassessed links). `python3 -m unittest
+  tests.test_systura_maintain tests.test_systura_unified_operations`: 59 tests,
+  95.445 seconds, exit 0, no failures. `git diff --check` passed. Real Git/process
+  tests were reused; no mocks or new tests were needed for this record-only change.
+- Design choices remain unchanged; navigation, plan, steps, and recorded disposition
+  are synchronized. No runtime, dependency, schema, or Clojure/Babashka change.
+  Next: recheck UCLI identity and author the bounded model, then migrate remaining
+  guidance and run final acceptance verification. No blocker was found.

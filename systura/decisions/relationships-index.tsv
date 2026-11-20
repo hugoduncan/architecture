@@ -13,6 +13,14 @@ CLI-D3	related-to	CLI-R1
 CLI-D3	related-to	EM-D1
 CLI-D4	related-to	CLI-D2
 CLI-D4	related-to	CLI-D3
+CLI-D5	addresses	CLI-R14
+CLI-D5	addresses	CLI-R6
+CLI-D5	related-to	CLI-D2
+CLI-D5	related-to	CLI-D3
+CLI-D5	replaces	CLI-D4
+CLI-D6	addresses	CLI-R17
+CLI-D6	related-to	CLI-D2
+CLI-D6	related-to	CLI-D5
 CLI-R10	refines	CLI-R3
 CLI-R11	refines	CLI-R4
 CLI-R12	refines	CLI-R4

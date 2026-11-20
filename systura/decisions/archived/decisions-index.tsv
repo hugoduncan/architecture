@@ -1,4 +1,5 @@
 CLI-D1	systura-cli	Use One Operation Lock and Atomic File Replacement	systura/decisions/systura-cli/decisions/archived/CLI-D1-use-one-operation-lock-and-atomic-file-replacement.md
+CLI-D4	systura-cli	Require Explicit Decisions Selection on Current Entry Points	systura/decisions/systura-cli/decisions/archived/CLI-D4-require-explicit-decisions-selection-on-current-entry-points.md
 D1	systura-decisions-protocol	Use TSV for index files	systura/decisions/systura-decisions-protocol/decisions/archived/D1-use-TSV-for-index-files.md
 D11	systura-decisions-protocol	Version Requirement Changes and Unknown Resolution	systura/decisions/systura-decisions-protocol/decisions/archived/D11-version-requirement-changes-and-unknown-resolution.md
 D12	systura-decisions-protocol	Use Compact Git Version References	systura/decisions/systura-decisions-protocol/decisions/archived/D12-use-compact-git-version-references.md

@@ -24,11 +24,13 @@ or measured performance.
 selects one public CLI with explicit `decisions` and `entities` command groups and
 separate protocol logic and data contracts. Future extensions may add operations,
 such as analysis, that span both protocols without merging their authority or
-lifecycle. The unified entry point, Entities tooling, and cross-protocol operations
-are not yet implemented. [CLI-D4](decisions/CLI-D4-require-explicit-decisions-selection-on-current-entry-points.md)
-records the implemented transition: all three existing entry points require
-`decisions` after global options and before the operation. Unscoped invocations
-are rejected; operation semantics and `systura/2` results remain unchanged.
+lifecycle. [CLI-D5](decisions/CLI-D5-expose-decisions-capabilities-through-one-entry.md)
+implements the Decisions route through `scripts/systura.py decisions
+review|maintain|relationships OPERATION`. It replaces retired
+[CLI-D4](decisions/archived/CLI-D4-require-explicit-decisions-selection-on-current-entry-points.md).
+[CLI-D6](decisions/CLI-D6-route-capabilities-through-one-guarded-invocation.md)
+selects direct routing through one guarded invocation. Entities and analysis remain
+unsupported. Operation semantics and `systura/2` results are unchanged.
 
 ## Product maturity
 

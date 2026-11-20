@@ -1,6 +1,6 @@
 # CLI-D4 Require Explicit Decisions Selection on Current Entry Points
 
-Revision: 1
+Revision: 2
 
 ## Subject
 
@@ -44,5 +44,5 @@ No new component is selected. Test success does not establish approval or confor
 
 ## Relationships
 
-- Related to: [CLI-D3 — Use One CLI with Explicit Protocol Command Groups](CLI-D3-use-one-cli-with-explicit-protocol-command-groups.md)
-- Related to: [CLI-D2 — Use Optional Preview and Direct Guarded Apply](CLI-D2-use-optional-preview-and-direct-guarded-apply.md)
+- Related to: [CLI-D3 — Use One CLI with Explicit Protocol Command Groups](../CLI-D3-use-one-cli-with-explicit-protocol-command-groups.md)
+- Related to: [CLI-D2 — Use Optional Preview and Direct Guarded Apply](../CLI-D2-use-optional-preview-and-direct-guarded-apply.md)

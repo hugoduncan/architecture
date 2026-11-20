@@ -6,7 +6,7 @@ required protocol selection on each tool but deliberately deferred consolidation
 
 1. [CLI-D3](../../../../systura/decisions/systura-cli/decisions/CLI-D3-use-one-cli-with-explicit-protocol-command-groups.md)
    selects one public CLI and explicit protocol groups.
-2. [CLI-D4](../../../../systura/decisions/systura-cli/decisions/CLI-D4-require-explicit-decisions-selection-on-current-entry-points.md)
+2. [CLI-D4](../../../../systura/decisions/systura-cli/decisions/archived/CLI-D4-require-explicit-decisions-selection-on-current-entry-points.md)
    selects the transitional interface; replace it explicitly.
 3. CLI-R1/R6/R14 require reliable, predictable, discoverable interfaces. CLI-R16 retains
    prototype maturity; no measured improvement is claimed.
