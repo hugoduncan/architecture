@@ -3,11 +3,11 @@ name: systura
 description: Systura Decisions constraints and decision storage for system development
 ---
 
-# Systura Decisions
+# Systura
 
-Systura is the family; this skill covers the Decisions protocol. Systura Entities
-is the separately designed entity-model protocol, not supported by these tools.
+Systura is the family; this skill covers the Decisions and Systura Entities protocols.
 
-[protocol](systura-decisions-protocol.md)
+[decisions-protocol](systura-decisions-protocol.md)
+[entities-protocol](systura-entities-protocol.md)
 [cli](scripts/systura_cli.py)
 [viewer](scripts/systura_viewer.py)
