@@ -595,3 +595,8 @@
   Barrier test plus protocol-scope, unified-operations, parser-composition, and
   legacy-entry suites: 18 tests passed, 16.340s. Both runs exited 0;
   `git diff --check` passed. No runtime, design, or component changes.
+
+## 2026-11-19 — Test-shaper review after barrier-matrix reduction
+
+- No new actionable findings. Focused routing, admission, recovery, and viewer
+  verification at `4bf014d`: 76 tests passed, exit 0 (54.842 seconds).
