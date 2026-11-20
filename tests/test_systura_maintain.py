@@ -11,12 +11,12 @@ import unittest
 from scripts.systura_publish import journal_path, encode, operation_lock
 from tests.systura_fixtures import RecordsFixture, tree_state
 
-CLI = Path(__file__).resolve().parents[1] / 'scripts' / 'systura_maintain.py'
+CLI = Path(__file__).resolve().parents[1] / 'scripts' / 'systura.py'
 
 
 class MaintenanceFixture(RecordsFixture):
     def run_cli(self, *args, timeout=None):
-        result = subprocess.run(['python3', str(CLI), '--root', str(self.root), *scoped_args(args)],
+        result = subprocess.run(['python3', str(CLI), '--root', str(self.root), *scoped_args(args, group="maintain")],
                                 capture_output=True, text=True, timeout=timeout)
         if result.stdout.startswith('{'):
             self.assertEqual('systura/2', json.loads(result.stdout)['format'])
@@ -88,8 +88,8 @@ class MaintenanceFixture(RecordsFixture):
 
 
     def review_cli(self, *args):
-        run = subprocess.run(['python3', str(CLI.parent / 'systura_review.py'),
-                              '--root', str(self.root), *scoped_args(args)], capture_output=True, text=True)
+        run = subprocess.run(['python3', str(CLI.parent / 'systura.py'),
+                              '--root', str(self.root), *scoped_args(args, group="review")], capture_output=True, text=True)
         self.assertEqual(0, run.returncode, run.stdout)
         return json.loads(run.stdout)
 

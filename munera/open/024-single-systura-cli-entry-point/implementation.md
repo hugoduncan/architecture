@@ -262,3 +262,21 @@
   16.220 seconds, exit 0. No failures; `git diff --check` passed.
 - No runtime, schema, dependency, component, or design change. No Clojure/Babashka
   changes were needed. No separate actor-step worktree or PR metadata was supplied.
+
+## 2026-11-19 — Slice 3 operation and retained-history migration
+
+- Migrated shared `Repo.cli`, review/maintenance suite helpers, and two raw history
+  calls to `systura.py decisions review|maintain`. Existing assertions and real Git
+  fixtures are unchanged. No mocks, runtime changes, dependencies, schema changes,
+  or new components. Design remains unchanged; no Clojure/Babashka code changed.
+- `python3 -m unittest tests.test_systura_review tests.test_systura_maintain`:
+  53 tests, 113.776 seconds, exit 0.
+- `python3 -m unittest tests.test_systura_capture tests.test_systura_status
+  tests.test_systura_history tests.test_systura_graph tests.test_systura_revision
+  tests.test_systura_revisions`: 93 tests, 77.914 seconds, exit 0. The first run
+  exposed the two raw legacy history calls (one failure, one error); migrated them
+  and reran the same complete set successfully.
+- These suites retain capture, pending-state, revision/pin, historical provenance,
+  maintenance publication, and preservation assertions. They are not full acceptance
+  evidence. Remaining legacy helpers, Entities isolation, viewer migration, and model
+  work remain listed in steps.md. No blocker or design deviation was found.

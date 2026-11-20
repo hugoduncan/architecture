@@ -7,10 +7,10 @@ import subprocess
 import sys
 import unittest
 
-from tests.systura_fixtures import REVIEW, RepoFixture, numbered, tree_state
+from tests.systura_fixtures import SCRIPTS, RepoFixture, numbered, tree_state
 
 
-SCRIPT = REVIEW
+SCRIPT = SCRIPTS / "systura.py"
 
 
 class Fixture(RepoFixture):
@@ -301,7 +301,7 @@ class ProvenanceTests(Fixture):
         self.repo.commit("two", numbered(R1=2))
         shallow = self.repo.root.parent / "shallow"
         subprocess.run(["git", "clone", "-q", "--depth", "1", f"file://{self.repo.root}", str(shallow)], check=True)
-        result = subprocess.run([sys.executable, str(SCRIPT), "--root", str(shallow), "decisions", "history", "R1"],
+        result = subprocess.run([sys.executable, str(SCRIPT), "--root", str(shallow), "decisions", "review", "history", "R1"],
                                 capture_output=True, text=True)
         self.assertEqual(2, result.returncode, result.stdout + result.stderr)
         error = json.loads(result.stdout)["error"]
@@ -382,7 +382,7 @@ class CurrentContextTests(Fixture):
 class ActualRepositoryTests(unittest.TestCase):
     def test_actual_repository_resolves_revision_one(self):
         root = Path(__file__).resolve().parents[1]
-        result = subprocess.run([sys.executable, str(SCRIPT), "--root", str(root), "decisions", "resolve", "R6@1"],
+        result = subprocess.run([sys.executable, str(SCRIPT), "--root", str(root), "decisions", "review", "resolve", "R6@1"],
                                 capture_output=True, text=True)
         payload = json.loads(result.stdout)
         if payload.get("error", {}).get("detail", {}).get("input_state") in ("index", "working"):

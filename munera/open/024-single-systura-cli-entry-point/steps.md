@@ -32,7 +32,9 @@ complete these items.
 - [x] Verify successful, failed, and terminated dispatcher processes release ownership so a subsequent real operation succeeds.
 - [x] Verify unfinished journals block normal reads/previews/writes while validated `decisions maintain recover --apply` retains its guarded exception.
 - [x] Recover the pre-consolidation journal fixture through the new entry; compare recovered bytes and verify conflicting later edits are refused.
-- [ ] Migrate operation regression helpers to the unified entry; verify optional preview/direct apply, semantic inputs, capture checks, payloads, error codes, and exits remain unchanged.
+- [x] Migrate the shared Repo review helper and review/maintenance suite helpers; run their operation regressions through unified dispatch (53 tests).
+- [x] Migrate raw retained-history calls and run capture, status, history, graph, and revision suites (93 tests).
+- [ ] Migrate remaining operation regression helpers to the unified entry; verify optional preview/direct apply, semantic inputs, capture checks, payloads, error codes, and exits remain unchanged.
 - [ ] Run preservation/history regressions; record evidence for unrelated bytes, Git index, HEAD, retained history, pins, and revisions within each operation's guarantees.
 - [ ] Test Decisions reads and maintenance with absent and malformed unrelated Entities data; verify isolation and unsupported Entities/analysis routes.
 

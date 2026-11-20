@@ -9,7 +9,7 @@ import unittest
 
 from tests.systura_fixtures import RecordsFixture, tree_state
 
-CLI = Path(__file__).resolve().parents[1] / 'scripts' / 'systura_review.py'
+CLI = Path(__file__).resolve().parents[1] / 'scripts' / 'systura.py'
 
 
 class ObsoleteCommandTests(RecordsFixture):
@@ -23,7 +23,7 @@ class ObsoleteCommandTests(RecordsFixture):
         for argv in (['assess', 'B@1', 'A@1', '--outcome', 'valid', '--note', 'n'],
                      ['check'], ['report'], ['history'], ['resolve', f'A@{self.initial}']):
             with self.subTest(argv=argv):
-                run = subprocess.run(['python3', str(CLI), '--root', str(self.root), *scoped_args(argv)],
+                run = subprocess.run(['python3', str(CLI), '--root', str(self.root), *scoped_args(argv, group="review")],
                                      capture_output=True, text=True)
                 self.assertEqual(2, run.returncode, run.stdout)
                 self.assertEqual('usage', json.loads(run.stdout)['error']['code'])

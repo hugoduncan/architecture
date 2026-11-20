@@ -78,8 +78,11 @@ with missing and malformed unrelated Entities data.
 Lock and direct-publication suites now use unified dispatch, including trace-based
 child barriers during publication recheck and result construction. Fixed retained
 journal recovery and later-edit refusal pass without changing fixture bytes.
-The shared PinRepository review helper now uses the unified entry; other operation
-helpers and broader preservation/history regressions still need migration.
+The shared PinRepository and Repo review helpers and review/maintenance suite helpers
+now use the unified entry. Capture, status, retained history, graph, and revision
+regressions pass, including raw shallow-history and actual-repository calls. Remaining
+authoring, relationship, conflict, storage-layout, and model-migration helpers still
+need migration; full preservation and Entities-isolation evidence remains open.
 
 ### 4. Maintained callers and viewer
 

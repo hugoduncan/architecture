@@ -169,7 +169,7 @@ class Repo:
         return self.git("rev-parse", "HEAD")
 
     def cli(self, *args, code=0):
-        result = subprocess.run([sys.executable, str(REVIEW), "--root", str(self.root), *scoped_args(args)],
+        result = subprocess.run([sys.executable, str(SCRIPTS / "systura.py"), "--root", str(self.root), *scoped_args(args, group="review")],
                                 capture_output=True, text=True, cwd=self.root.parent)
         payload = json.loads(result.stdout)
         if payload.get("format") != "systura/2":
