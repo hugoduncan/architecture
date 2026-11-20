@@ -343,3 +343,9 @@ Git history as `docs: record task 023 caller inventory and baseline`.
   rejection of scoped recovery without `--apply`. Git-observation step: `91566cb`.
 - `python3 -m unittest tests.test_systura_protocol_scope`: exit 0, 6 tests passed.
   `git diff --check` passed. Only tests and task evidence changed; no blockers.
+
+## 2026-11-19 — Test-review follow-up verification
+
+- Both prior test-review findings are resolved; no new actionable issues found.
+  Protocol-scope, storage-layout, viewer-process, and viewer-contract suites passed:
+  60 tests, exit 0.
