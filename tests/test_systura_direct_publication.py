@@ -53,3 +53,63 @@ class DirectPublicationTests(PinRepository):
         self.assertEqual("recovery-required", raised.exception.code)
         self.assertEqual("{}", journal.read_text())
         self.assertEqual(state, tree_state(self.root))
+
+
+class DirectFamilyTests(PinRepository):
+    def apply_current(self, compute):
+        # Use real proposal builders and preserve unrelated working and staged bytes.
+        self.write("notes.txt", "Staged note.\n")
+        self.git("add", "notes.txt")
+        self.write("notes.txt", "Unstaged note.\n")
+        head = self.git("rev-parse", "HEAD")
+        index = tree_state(self.root)[1]
+        with publish.operation_lock(self.root):
+            proposed = compute()
+            publish.apply_proposal(self.root, proposed, compute)
+        self.assertEqual(head, self.git("rev-parse", "HEAD"))
+        self.assertEqual(index, tree_state(self.root)[1])
+        self.assertEqual("Unstaged note.\n", self.read("notes.txt"))
+        self.assertFalse(publish.journal_path(self.root).exists())
+        return proposed
+
+    def test_pin_proposal_publishes_without_saved_request(self):
+        from tests.systura_fixtures import D1
+
+        root, head = catalog.repository(self.root)
+        arguments = authoring.pin_arguments("D1", "depends-on", "D2", 1, "non-material")
+        self.apply_current(lambda: authoring.pin_proposal(root, head, arguments, []))
+        self.assertIn("[D2@1", self.read(D1))
+        self.assertIn("Revision: 1", self.read(D1))
+
+    def test_init_proposal_publishes_definition_and_indexes(self):
+        path = "systura/decisions/example/requirements/R5-new.md"
+        self.write(path, "# R5 New\n\nDraft.\n")
+        root, head = catalog.repository(self.root)
+        arguments = authoring.init_arguments("R5", path)
+        self.apply_current(lambda: authoring.init_proposal(root, head, arguments, []))
+        self.assertIn("Revision: 1", self.read(path))
+        self.assertIn(path, self.read("systura/decisions/requirements-index.tsv"))
+
+    def test_maintenance_proposals_publish_navigation_and_lifecycle(self):
+        from scripts import systura_maintain as maintain
+
+        root, head = catalog.repository(self.root)
+        operations = (
+            ("change", {"id": "R1", "title": "Find all records", "non-material": True}),
+            ("retire", {"id": "R1"}),
+            ("restore", {"id": "R1"}),
+            ("reindex", {"non-material": True}),
+        )
+        for name, arguments in operations:
+            with self.subTest(operation=name):
+                operation = {"name": name, "arguments": arguments, "conflicts": []}
+                self.apply_current(lambda: maintain.proposal(root, head, operation))
+                selected = catalog.parse_catalog(catalog.working_snapshot(root))
+                self.assertEqual("retired" if name == "retire" else "active",
+                                 selected.records["R1"].lifecycle)
+                self.assertEqual("Find all records", selected.records["R1"].title)
+                self.assertEqual(selected.tsv(), (root / catalog.RELATIONSHIP_INDEX).read_bytes())
+                # A subsequent lifecycle change requires a committed transition.
+                if name != "reindex":
+                    self.commit()
+                root, head = catalog.repository(self.root)

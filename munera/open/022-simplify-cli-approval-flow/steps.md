@@ -12,6 +12,8 @@
   (interface-plan.md).
 - [ ] Implement direct guarded publication and remove saved-preview/token transport.
   - [x] Add and verify an invocation-local publication boundary.
+  - [x] Verify real pin, init, and maintenance proposals through the new boundary,
+    including unrelated staged/working preservation and lifecycle prerequisites.
   - [ ] Switch all three entry points and their tests together; then remove the old
     publisher signature, saved-request loader, and token transport.
 - [ ] Align authoring, maintenance, relationship build, help, and obsolete-syntax errors.

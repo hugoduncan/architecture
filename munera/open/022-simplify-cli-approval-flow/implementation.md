@@ -118,3 +118,26 @@ tests.test_systura_revision tests.test_systura_operation_lock
 tests.test_systura_viewer_contract` passed 46 tests. `git diff --check` passed.
 These checks do not establish new public command behavior; family integration,
 semantic rejection coverage, maintained guidance, and full acceptance review remain.
+
+
+## 2026-11-19 — Direct proposal integration verification
+
+Added real-Git tests for pin, init-marker, change, retire, restore, and reindex
+proposals through `apply_proposal`. Each publication preserves HEAD, the Git index,
+and unrelated unstaged bytes. Assertions cover pin text, marker/index insertion,
+lifecycle state, title repair, and exact relationship-index output. No mocks,
+dependencies, runtime changes, or new components were added. Clojure standards do
+not apply to these Python tests.
+
+The first test run confirmed that restore must not follow an uncommitted retirement:
+`lifecycle_revision` requires the pending transition to be committed first. The test
+now commits between lifecycle operations, outside the publisher. Reindex is a no-op
+on this valid catalog; drift repair remains covered by existing maintenance tests.
+
+Verification: `python3 -m unittest tests.test_systura_direct_publication
+tests.test_systura_capture tests.test_systura_operation_lock
+tests.test_systura_viewer_contract` passed 35 tests in 16.668 s.
+`git diff --check` passed. This slice extends internal integration evidence only.
+Next slice still needs the coordinated three-entry-point and fixture migration,
+legacy transport removal, public family/rejection tests, and maintained guidance.
+Relationship-build direct integration and recovery acceptance evidence remain open.

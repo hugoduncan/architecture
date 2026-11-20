@@ -10,7 +10,8 @@
    Specify the exact command/result mapping before code changes. Keep `systura/2`
    read envelopes unchanged; document changed write payloads and obsolete syntax.
 3. Implement direct publication through the existing shared publication boundary.
-   The internal `apply_proposal` boundary is implemented and tested. Next, switch
+   The internal `apply_proposal` boundary is implemented and tested with revision,
+   pin, init, change, retire, restore, and reindex proposals. Next, switch
    all three callers and their fixtures together before removing legacy transport.
    Keep validated proposal construction and execution-time rechecks separate from
    removed cross-invocation preview binding. Remove obsolete token transport used
