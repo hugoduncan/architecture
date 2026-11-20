@@ -42,7 +42,8 @@ python3 scripts/systura_relationships.py [GLOBAL_OPTIONS] decisions OPERATION [A
 ```
 
 The parsers and viewer callers now implement this interface. Safety and Entities
-isolation checks pass. Maintained guidance uses the new syntax. Examples:
+isolation checks pass. Bounded acceptance verification is complete; see
+[implementation evidence](implementation.md). Maintained guidance uses the new syntax. Examples:
 
 ```sh
 python3 scripts/systura_review.py --root /absolute/worktree decisions graph --state working

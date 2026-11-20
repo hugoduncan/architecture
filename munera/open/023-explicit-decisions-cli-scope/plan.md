@@ -23,10 +23,10 @@ even beside otherwise invalid arguments. A help-like operand after `--` is data.
 Top-level, scoped, and operation help must show the new grammar and state that only
 Decisions operations are supported. Do not change result fields or `systura/2`.
 
-Slices 2–4 are implemented and verified. Viewer reads use the scoped CLI. Safety
-regressions and absent/malformed Entities isolation checks pass. Maintained guidance
-and the transition decision are recorded. The next slice runs bounded acceptance
-verification and maps its evidence to the design criteria.
+All six slices are complete. The bounded CLI regression passed 337 tests and the
+four viewer-boundary suites passed 43 tests. Acceptance evidence and execution
+limits are recorded in `implementation.md`. No further implementation is identified;
+independent review and task closure remain separate workflow actions.
 
 ### Callers and evidence
 

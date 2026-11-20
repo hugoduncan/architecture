@@ -260,3 +260,60 @@ Git history as `docs: record task 023 caller inventory and baseline`.
   record acceptance mapping and limits. No blocker or design deviation. This slice
   does not establish semantic approval, protocol conformance, or full CLI-D3 delivery.
   Commit: `docs: migrate scoped Decisions guidance and record CLI-D4`.
+
+
+## 2026-11-19 — Slice 6: acceptance verification
+
+- Baseline: `a396bbb`, clean worktree and index. Used the named task in the current
+  worktree; no actor-step metadata or alternate worktree was supplied. No runtime,
+  schema, dependency, component, or decision changes were needed. Clojure standards
+  were read; no Clojure/Babashka code changed. Existing real-process/repository tests
+  were sufficient; no mocks or new tests were added.
+- Exact filesystem-expanded bounded command:
+
+  ```sh
+  python3 -m unittest tests.test_systura_authoring tests.test_systura_capture tests.test_systura_catalog tests.test_systura_conflicts tests.test_systura_decimal_limits tests.test_systura_direct_publication tests.test_systura_directory_modes tests.test_systura_graph tests.test_systura_history tests.test_systura_index_modes tests.test_systura_init tests.test_systura_line_endings tests.test_systura_maintain tests.test_systura_model_migration tests.test_systura_navigation tests.test_systura_operation_lock tests.test_systura_pin tests.test_systura_protocol_scope tests.test_systura_review tests.test_systura_revision tests.test_systura_revisions tests.test_systura_status tests.test_systura_storage_layout tests.test_systura_viewer_contract
+  ```
+
+  Completed with exit 0: **337 tests in 416.178 seconds**, no failures or skips.
+  The first foreground attempt ended with tool exit 137 and no test summary; it
+  is not counted as a passing run. The complete rerun used a background process
+  with a captured log to avoid the tool execution limit.
+- Viewer command:
+
+  ```sh
+  python3 -m unittest tests.test_systura_viewer_process tests.test_systura_viewer_contract tests.test_systura_viewer_preservation tests.test_systura_viewer_launcher
+  ```
+
+  Foreground execution: exit 0, **43 tests in 31.049 seconds**, no failures or skips.
+  An earlier background execution ran 43 tests in 72.368 seconds with four Ctrl-C
+  shutdown timeout errors (exit 1). Background shell signal inheritance can disable
+  SIGINT; the same unmodified suites passed in the foreground. Use foreground
+  execution for launcher shutdown checks. No browser asset or browser caller changed,
+  so no additional browser smoke matrix was needed.
+
+### Acceptance mapping
+
+| Criterion | Evidence |
+|---|---|
+| 1 — explicit selection and retained operation semantics | `test_systura_protocol_scope` exercises all three entry points; `test_systura_direct_publication`, authoring, and maintenance suites exercise reads, preview/apply families, and explicit recovery. |
+| 2 — early structured rejection | Protocol grammar/admission tests cover outside-Git rejection, busy lock, unfinished journal, absent/malformed conflict files, unchanged tree/index/journal, stable lock identity, and no new lock on fresh rejection. |
+| 3 — help and grammar | Protocol grammar tests cover top-level/scoped/operation help, help precedence, repeated globals, misplaced arguments, and literal operands after `--`; viewer real-read tests confirm option-like and protocol-like IDs remain data. |
+| 4 — contracts and viewer reads | Viewer `test_fixed_read_table_matches_real_cli` compares all six reads through real processes, including status `--all`, history and resolve; process and contract suites cover unchanged `systura/2`, conflicts and error handling. Production diff adds no result fields. |
+| 5 — safety regressions | Bounded suites cover dispatcher-owned locks through publication/result construction, capture, conflicts, pins/revisions, retained history, journals/recovery, unstaged writes, and unrelated-file preservation. Viewer preservation and launcher suites also pass. |
+| 6 — maintained guidance and historical evidence | Slice-5 classified search plus full `0940aff..a396bbb` diff inspection: maintained commands use positional scope; no closed-task or historical DCLI/SCLI evidence changed. Breaking syntax and unsupported features are explicit. |
+| 7 — Entities independence | Storage-layout `test_scoped_results_are_identical_without_or_with_malformed_entities` compares complete results and Decisions bytes for reads and preview/apply; unrelated Entities bytes remain unchanged. Help explicitly excludes Entities and analysis. |
+| 8 — decisions and limits | P1 is recorded as CLI-D4; T1–T3 remain unchanged. No new component is introduced. CLI-D3 executable consolidation remains separate work. |
+
+- Reviewed the complete task implementation diff from `0940aff` through `a396bbb`:
+  changes are limited to the selected argument boundary, maintained callers/guides,
+  tests, transition record/indexes, and orientation/task evidence. No historical
+  evidence, existing definition revision/pin, or result schema was rewritten.
+  Git status and index were clean after verification, before task evidence edits:
+  no CLI operation staged repository changes. Both range and working-tree
+  `git diff --check` passed.
+- All implementation checklist items are complete. No blocker or remaining concrete
+  implementation slice is known. This is bounded prototype evidence, not protocol
+  conformance, semantic approval, production readiness, or full CLI-D3 delivery.
+  Independent review and closure are not performed by this pass. Commit this slice
+  as `docs: complete task 023 acceptance verification`; its SHA is in Git history.

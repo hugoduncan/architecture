@@ -42,7 +42,7 @@ these items. Record verification and commit references in
 
 ## Slice 6 — Acceptance review
 
-- [ ] Run the bounded regression set with `python3 -m unittest`: all filesystem-discovered `tests/test_systura_*.py` modules excluding `test_systura_viewer_*`, plus `tests.test_systura_viewer_contract`; record the exact expanded module list, exit code, count, and failures rather than assuming the task-022 count still applies.
-- [ ] Rerun the four viewer-boundary suites listed in slice 3 after all caller and guidance changes; record any additional existing smoke test needed by an affected caller, without adding a browser feature matrix.
-- [ ] Map each of design acceptance criteria 1–8 to concrete test or inspection evidence in `implementation.md`, including early rejection, isolation, unchanged contracts, and explicit limits on conformance, approval, and CLI-D3 completion.
-- [ ] Run `git diff --check` and review the complete task diff and Git status for unrelated edits, historical-evidence changes, accidental staging by CLI operations, schema changes, and unsupported feature claims; record the outcome and commit the completed slice.
+- [x] Run the bounded regression set with `python3 -m unittest`: all filesystem-discovered `tests/test_systura_*.py` modules excluding `test_systura_viewer_*`, plus `tests.test_systura_viewer_contract`; record the exact expanded module list, exit code, count, and failures rather than assuming the task-022 count still applies.
+- [x] Rerun the four viewer-boundary suites listed in slice 3 after all caller and guidance changes; record any additional existing smoke test needed by an affected caller, without adding a browser feature matrix.
+- [x] Map each of design acceptance criteria 1–8 to concrete test or inspection evidence in `implementation.md`, including early rejection, isolation, unchanged contracts, and explicit limits on conformance, approval, and CLI-D3 completion.
+- [x] Run `git diff --check` and review the complete task diff and Git status for unrelated edits, historical-evidence changes, accidental staging by CLI operations, schema changes, and unsupported feature claims; record the outcome and commit the completed slice.
