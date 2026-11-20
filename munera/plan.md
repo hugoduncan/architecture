@@ -16,7 +16,8 @@
    relationship entries. EM-D16 selects exact token/path grammar; EM-D17 selects
    external repository context without mandatory encoding. EM-D18 closes the initial
    six-relation set; EM-D19 selects scoped read-only discovery and EM-D20 selects
-   preview/apply maintenance. Next: structural/semantic validation operations. Task 017 closed as superseded,
+   preview/apply maintenance. EM-D21 separates validation categories and evidence.
+   Next: standalone publication and requirement review. Task 017 closed as superseded,
    not as implemented. Family naming is selected; tool implementation remains
    outside the completed design work.
 

@@ -152,6 +152,11 @@ with explicit state, literal search, and no silent catalog repair.
 [EM-D20 maintenance rules](design/maintenance.md) select preview/apply operations,
 explicit semantic review, safe reindexing, and bounded navigation repair.
 
+## Selected validation
+
+[EM-D21 validation rules](design/validation.md) separate structural, change/history,
+and semantic checks, with explicit scope, evidence, and incomplete outcomes.
+
 ## Entity content and links
 
 See [retained entity and link semantics](design/entity-content.md).

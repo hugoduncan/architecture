@@ -42,5 +42,5 @@ is separate from navigation edits and never redirects logical references.
 
 Implementations select coordination and interruption handling. No lock/transaction
 scheme is mandated; partial moves and inconsistent catalogs are not valid completed
-results. Validation operations and publication remain open. No tooling is implemented.
+results. EM-D21 selects validation categories; publication remains open. No tooling is implemented.
 See [maintenance cases](../model-boundary-examples/maintenance.md).

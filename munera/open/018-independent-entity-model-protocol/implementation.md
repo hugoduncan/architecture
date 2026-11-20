@@ -14,3 +14,4 @@
 - [EM-D18 relationship boundary](implementation/relationship-boundary.md).
 - [EM-D19 discovery operations](implementation/discovery.md).
 - [EM-D20 maintenance operations](implementation/maintenance.md).
+- [EM-D21 validation categories](implementation/validation.md).

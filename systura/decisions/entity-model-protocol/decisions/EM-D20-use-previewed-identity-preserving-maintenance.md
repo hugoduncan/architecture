@@ -88,8 +88,8 @@ logical targets. Applied work remains pending; separate authorized Git recording
 still required. External consumers and unsupported navigation can require manual work.
 No lock service, transaction journal, repair engine, parser, or store is implemented.
 
-Structural/semantic validation operations, standalone publication, and concrete
-cross-protocol integration remain incomplete. Requirement satisfaction and Addresses
+EM-D21 separately selects validation categories and evidence boundaries. Standalone
+publication and concrete cross-protocol integration remain incomplete. Requirement satisfaction and Addresses
 review remain separate.
 
 ## Relationships
