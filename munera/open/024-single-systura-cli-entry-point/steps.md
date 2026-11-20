@@ -1,17 +1,63 @@
 # Steps
 
-- [ ] Review the design, decision replacement, component boundary, and model scope.
-- [ ] Inventory public/imported callers, parser/dispatch contracts, help, and recovery.
-- [ ] Run and record a focused baseline before consolidation.
-- [ ] Implement the unified protocol/group/operation interface with one execution owner.
-- [ ] Remove old public executable routes and any temporary compatibility shims.
-- [ ] Migrate all maintained callers, test builders, and the viewer's six reads.
-- [ ] Verify help, admission order, global options, `--`, and unsupported routes.
-- [ ] Verify dispatcher-owned locking, existing-journal recovery, and operation semantics.
-- [ ] Record enduring decisions, replace/retire CLI-D4, and model the routing component.
-- [ ] Update maintained guidance and orientation; audit retained historical references.
-- [ ] Run relevant CLI/contract and viewer-boundary regressions; record exact results.
-- [ ] Map acceptance criteria to evidence, review the diff, and record remaining limits.
+Follow [plan.md](plan.md) in slice order. Record commands, outcomes, source commits,
+and limits in [implementation.md](implementation.md); tick items only with evidence.
+Commit each completed implementation step with its evidence. Planning does not
+complete these items.
 
-Record findings and evidence in [implementation.md](implementation.md). Task creation
-and planning do not complete implementation items.
+## Slice 1 — Inventory and baseline
+
+- [ ] Record an 18-operation matrix from the design to current parsers, validators, handlers, result scopes, and regression tests.
+- [ ] Inventory maintained raw/imported callers, embedded child programs, fixtures, viewer arguments, skills/workflows, and guidance; classify historical references separately.
+- [ ] Run `python3 -m unittest tests.test_systura_protocol_scope tests.test_systura_operation_lock tests.test_systura_review tests.test_systura_maintain tests.test_systura_viewer_process tests.test_systura_viewer_contract`; record baseline commit, counts, exit status, and failures.
+- [ ] Identify or capture an existing-format unfinished-journal fixture before consolidation; record its source baseline and expected recovered bytes.
+
+## Slice 2 — Unified routing and admission
+
+- [ ] Separate review parser registration and argument validation from entry handling; verify unchanged defaults and semantic rejection cases.
+- [ ] Separate maintenance parser registration and validation from entry handling; verify `args.operation` and mandatory recovery `--apply` behavior.
+- [ ] Separate relationships parser registration from entry handling; verify check/build arguments and handler fields.
+- [ ] Add `scripts/systura.py` with explicit protocol/group routing to capability handlers under the shared invocation boundary; verify no subprocess forwarding or nested dispatch.
+- [ ] Implement T4 help selection at all four levels from shared command/global definitions; verify it completes before repository admission.
+- [ ] Add raw process cases for all 18 operation paths using valid fixtures; assert each reaches the intended handler and retains its result scope.
+- [ ] Add outside-Git help tests for every design example, both help flags, separated/equals global values, repeated globals, missing values, parent fallback, and the first `--`; assert help depth, stdout text, and exit 0.
+- [ ] Add raw rejection tests for missing/unknown command levels, flat operations, aliases, unsupported Entities/analysis, misplaced globals, and invalid operation inputs; assert one `systura/2` usage error and exit 2.
+- [ ] Verify global values and literal operands after `--`, including option-like IDs, help flags, and group names, through real public calls.
+- [ ] Extend Git-trace admission tests outside Git and beside lock/journal barriers; require empty traces for help/rejection and observed Git access for valid-call positive controls.
+- [ ] Remove old public entry functions and executable routes; verify retained modules fail nonzero without Git access on direct execution and removed paths fail as missing files.
+
+## Slice 3 — Safety and operation contracts
+
+- [ ] Migrate lock-ownership child programs to production unified dispatch; prove competing real reads/maintenance fail with `writer-busy` during publication and result construction.
+- [ ] Verify successful, failed, and terminated dispatcher processes release ownership so a subsequent real operation succeeds.
+- [ ] Verify unfinished journals block normal reads/previews/writes while validated `decisions maintain recover --apply` retains its guarded exception.
+- [ ] Recover the pre-consolidation journal fixture through the new entry; compare recovered bytes and verify conflicting later edits are refused.
+- [ ] Migrate operation regression helpers to the unified entry; verify optional preview/direct apply, semantic inputs, capture checks, payloads, error codes, and exits remain unchanged.
+- [ ] Run preservation/history regressions; record evidence for unrelated bytes, Git index, HEAD, retained history, pins, and revisions within each operation's guarantees.
+- [ ] Test Decisions reads and maintenance with absent and malformed unrelated Entities data; verify isolation and unsupported Entities/analysis routes.
+
+## Slice 4 — Callers and viewer
+
+- [ ] Migrate remaining maintained automation, fixtures, imported dispatch calls, and embedded process programs; audit them against the slice-1 inventory.
+- [ ] Change the viewer adapter to `scripts/systura.py` with `decisions review`; verify globals still precede protocol selection.
+- [ ] Exercise graph, node, validate, status, history, and resolve through real viewer-adapter child processes; assert unchanged decoded results and errors.
+- [ ] Run viewer process, contract, preservation, and launcher suites in the foreground; record unchanged launch syntax, counts, exit codes, and any failures.
+
+## Slice 5 — Records and guidance
+
+- [ ] Inspect active/archived Decisions indexes and retained allocations; record unused IDs for the interface and component decisions without reusing identities.
+- [ ] Author the enduring P1/P2 choices with an explicit CLI-D4 replacement; verify CLI-D2/CLI-D3 meanings and prototype maturity are preserved.
+- [ ] Retire CLI-D4 at its next unused revision and repair indexes/navigation under protocol rules; preserve incoming targets/pins and list unresolved review needs.
+- [ ] Commit the implemented source baseline for UCLI evidence; record its full commit ID and routing/handler contract source locations.
+- [ ] Recheck UCLI uniqueness across active, archived, and retained model catalogs; report any collision and stop model creation rather than choose another ID.
+- [ ] Author UCLI model/entity definitions and local vocabulary under the Entities rules with P3's purpose, membership rule, exclusions, and source evidence.
+- [ ] Derive UCLI catalogs and check local relationships, IDs, paths, revision, and source coverage; verify DCLI/SCLI content is unchanged and record verification limits.
+- [ ] Update maintained CLI/viewer guidance, skills/workflows, and orientation to the new grammar; retain historical evidence and unsupported-feature/maturity notices.
+
+## Slice 6 — Acceptance and audit
+
+- [ ] Run filesystem-discovered non-viewer `test_systura_*.py` modules plus the viewer contract suite; record exact modules, counts, exits, failures, and exclusions.
+- [ ] Rerun viewer process, preservation, and launcher suites in the foreground against the final tree; record exact results.
+- [ ] Search for old script names and public `main` routes; classify each remaining reference as internal implementation or historical evidence and eliminate supported legacy usage.
+- [ ] Map acceptance criteria 1–8 to recorded evidence; identify unverified claims and unresolved review pins without claiming semantic approval or runtime conformance.
+- [ ] Review staged and unstaged changes for unintended scope and historical-model changes; commit the final evidence and leave any remaining limits explicit.

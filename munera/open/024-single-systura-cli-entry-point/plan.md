@@ -2,62 +2,131 @@
 
 ## Approach
 
-1. Inventory entry parsers, operation dispatch, help handling, recovery admission,
-   public and imported callers, test builders, viewer process arguments, and maintained
-   instructions. Classify historical references before changing them. Capture the
-   existing operation/result mapping and run a focused baseline.
-2. Fix parser composition and in-process dispatch around one guarded invocation.
-   Separate operation-parser registration and validation from public entry handling
-   where needed. Preserve the recovery discriminator used by journal admission.
-   Keep dependencies directed from the public router to capability handlers and
-   shared services; avoid callbacks that re-enter public dispatch or import cycles.
-3. Add `scripts/systura.py` with `decisions review|maintain|relationships` routing and
-   level-specific help. Migrate the operation modules from independent executable
-   interfaces to internal capabilities. Remove temporary compatibility paths before
-   completion. Do not implement routing by launching the old tools.
-4. Migrate fixtures, raw command calls, embedded process programs, dispatcher ownership
-   tests, and the viewer adapter. Keep raw negative tests independent of helpers that
-   automatically insert protocol/group arguments.
-5. Record the enduring interface and routing-component choices. Replace and retire
-   CLI-D4 under the protocol rules, preserve incoming references for explicit review,
-   and retain CLI-D3/CLI-D2 meanings. Create a narrowly scoped current Entities model
-   for unified invocation, with purpose, boundary, vocabulary, origin, and modeled
-   responsibility/relationships. Use P3's selected UCLI identity and routing boundary;
-   recheck active, archived, and retained catalogs before creation and report any new
-   collision. Record source-baseline evidence and leave historical DCLI/SCLI unchanged.
-6. Update maintained instructions and orientation. Audit old script names and direct
-   module entry routes; classify internal names and retained evidence explicitly.
-7. Run focused admission/routing, operation-family, lock/recovery, viewer, and isolation
-   checks, followed by the relevant existing regressions. Record criterion-level
-   evidence and limits. Review all staged and unstaged changes for unintended scope.
+Implement the complete [design](design.md), including all four linked sections.
+Keep P1–P3 in [project-decisions.md](project-decisions.md) and T1–T4 in
+[task-decisions.md](task-decisions.md) as the selected choices. This plan selects
+implementation order, not a different public contract.
+
+Use `scripts/systura.py` as the only public Decisions entry. Compose the existing
+operation parsers and validators beneath `decisions review|maintain|relationships`.
+Route in-process to capability handlers under the existing shared invocation
+responsibility in `scripts/systura_cli.py`. Do not invoke legacy `main` functions,
+launch forwarding subprocesses, or introduce a second execution lifecycle.
+
+Separate parser registration and argument validation from executable entry handling
+only where composition requires it. Keep protocol, group, and operation selectors
+separate from handler fields: review/relationships currently use `args.command`,
+while maintenance and recovery admission use `args.operation`. Select recovery only
+for validated `decisions maintain recover --apply`. Preserve argument defaults,
+semantic checks, result scopes, `systura/2`, and publication behavior.
+
+Build help selection from the same command and global-option definitions used by
+execution. Apply T4 before repository admission: recognize only the leading path,
+consume global values, stop at a broken path or the first `--`, and never resume by
+scanning later command words. Operation arguments cannot change selected help depth.
+Invalid non-help input must produce one JSON usage error and exit 2 before Git,
+conflict-file, lock, or journal admission.
+
+Retain capability modules when needed by internal imports, but remove their public
+`main` routes. Direct execution of a retained module must fail nonzero without
+repository access. Removed paths may use Python's missing-file failure. No aliases
+or temporary forwarding routes may remain at acceptance.
+
+## Slice order
+
+### 1. Inventory and baseline
+
+Map all 18 operations to parsers, validators, handlers, result scopes, and tests.
+Inventory imported entry calls, raw subprocesses, embedded child programs, fixtures,
+viewer arguments, skills/workflows, and guidance. Classify historical evidence before
+editing it. Run a focused pre-change baseline and retain existing-format journal
+fixture provenance. Record commands, source commit, results, and limitations in
+[implementation.md](implementation.md).
+
+### 2. Unified routing and argument admission
+
+Compose the public parser and capability handlers under one guarded boundary. Add
+hierarchical help and raw public process tests for every operation path, all design
+help examples, invalid execution arguments, globals, and literal operands. Migrate
+only the test support needed for this slice. Remove old executable routes and test
+removed paths separately from retained internal modules.
+
+### 3. Execution safety and operation contracts
+
+Migrate dispatcher ownership tests and operation suites to the unified entry. Verify
+one lock through publication and result construction, release on success/failure,
+journal barriers, and explicit recovery from a pre-consolidation journal. Retain
+capture checks, optional preview/direct apply, semantic inputs, error contracts,
+revision/pin rules, and unrelated-work preservation. Verify Decisions operations
+with missing and malformed unrelated Entities data.
+
+### 4. Maintained callers and viewer
+
+Migrate remaining helpers, imported test dispatch, embedded process programs, and
+maintained automation. Change `scripts/systura_viewer_process.py` to invoke the new
+entry with `decisions review` for all six reads. Verify real processes, unchanged
+viewer launch syntax, result decoding, and repository preservation. Do not add viewer
+features or use private capability imports in the adapter.
+
+### 5. Decisions, component model, and guidance
+
+Check unused Decisions IDs and retained allocations. Record the enduring interface
+and component choices; replace CLI-D4 explicitly and retire it at its next unused
+revision. Follow the Decisions field, relationship, version, lifecycle, and maintenance
+rules. Repair navigation without redirecting logical targets or reconciling pins.
+
+Commit the implemented source baseline before authoring UCLI. Recheck active,
+archived, and retained Entities catalogs for UCLI uniqueness; stop on collision.
+Read the Entities authoring, vocabulary, relationship, storage, revision, and validation
+rules. Create `Unified CLI routing` at `systura/entities/unified-cli-routing/` with
+P3's purpose, membership rule, exclusions, local vocabulary, and direct contracts.
+Record source commit/locations and bounded verification. Leave historical DCLI/SCLI
+records unchanged. Update maintained guidance and current orientation, not historical
+claims. Keep prototype maturity and unsupported Entities/analysis explicit.
+
+### 6. Acceptance evidence and final audit
+
+Run the complete relevant regression set, classify remaining old-name references,
+and map design acceptance criteria 1–8 to evidence. Review the final diff for scope,
+model/history preservation, unsupported aliases, and unresolved review pins. Record
+limits rather than treating test success or model presence as semantic approval.
 
 ## Verification scope
 
-Use real temporary Git repositories and real CLI processes. Retain direct Git traces
-with positive controls for admission tests and real-dispatch ownership tests for
-locking. Test all supported operation paths through existing suites, not only the
-three example commands. Reuse publication and recovery tests; ensure their public
-paths now enter the unified dispatcher. Verify recovery from existing-format journal
-bytes rather than only journals produced after consolidation.
+Use real temporary Git repositories and real CLI processes. Keep raw negative calls
+independent of helpers that insert command words. Observe Git access directly with
+`GIT_TRACE` and valid-call positive controls, including outside Git and beside lock
+or journal barriers. Empty traces do not prove absence of every filesystem read.
 
-Run the filesystem-discovered non-viewer `test_systura_*.py` suites plus the viewer
-contract suite. Run viewer process, preservation, and launcher suites separately;
-launcher signal tests run in the foreground. Record exact modules, counts, exit
-codes, failures, and exclusions rather than copying task 023's counts. A new browser
-feature matrix is not required for unchanged viewer behavior.
+Use deterministic synchronization of production-dispatch child processes for lock
+ownership; do not substitute a lock held by the test. Reuse existing publication,
+recovery, history, conflict, preservation, and operation suites through the new entry.
 
-## Risks and controls
+Run filesystem-discovered non-viewer `tests/test_systura_*.py` modules plus
+`tests.test_systura_viewer_contract` with `python3 -m unittest`. Separately run viewer
+process, preservation, and launcher suites in the foreground. Record exact module
+lists, test counts, exit codes, failures, and exclusions. No new browser feature
+matrix is required for unchanged viewer behavior.
 
-- Dispatching through old `main` functions can double-lock or emit multiple results:
-  dispatch operations under one shared owner and test raw processes.
-- Group identifiers can overwrite operation destinations, especially `recover`:
-  verify parsed routing and journal admission separately.
-- Help can consume literal operands: test each depth and the first `--` boundary.
-- Migrated helpers can conceal unsupported legacy routes: keep raw executable tests.
-- Removing entry interfaces can break internal tests or viewer launchers: inventory
-  imported callers as well as shell strings.
-- New component modeling can expand into a complete runtime inventory: limit the model
-  to unified invocation and its required responsibilities; preserve historical trials.
+## Risks and blockers
 
-See [project decisions](project-decisions.md) and [task decisions](task-decisions.md).
-No implementation or verification is complete at task creation.
+- Nested dispatch can double-lock or duplicate output: keep one invocation owner.
+- Parser destinations can hide recovery: test routing and journal admission together.
+- Help can mistake values/operands for commands: cover T4's full boundary cases.
+- Migrated helpers can hide legacy support: retain independent raw process checks.
+- Internal entry imports can survive string replacement: inspect callers and child programs.
+- Model work can expand scope: apply P3's membership rule, not a full call graph.
+- Historical allocations can collide: recheck before authoring; report conflicts.
+- Lifecycle maintenance can touch historical navigation: inspect each repair and retain
+  citation meaning, original pins, and unchanged DCLI/SCLI content.
+
+No design blocker is known. Module layout and new Decisions IDs remain implementation
+choices constrained above; neither changes the selected interface or UCLI identity.
+
+## Planning review — 2026-11-19
+
+Reviewed plan ambiguity with `steps.md` read-only. The source-baseline step can record
+an existing implementation commit; it does not require an empty commit. Checked all
+design sections against P1–P3, T1–T4, governing propositions, and protocol rules.
+No unresolved design ambiguity or inconsistency was found. Runtime checks remain
+implementation work.
