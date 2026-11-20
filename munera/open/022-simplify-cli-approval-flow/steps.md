@@ -150,7 +150,7 @@ Implementation is complete; task closure is not performed by this pass.
   invocation. Retain the separate identity-conflict checks; do not add duplicate
   cases or production test hooks. Rerun the pin suite.
 
-- [ ] Isolate numeric admission failures in the migrated CLI tests and check direct
+- [x] Isolate numeric admission failures in the migrated CLI tests and check direct
   apply. In `tests/test_systura_decimal_limits.py`, the oversized pin-option cases
   omit required classification/affirmation inputs; the prepared-revision case also
   omits `--revision`. They can therefore report `usage` even if the numeric guard

@@ -823,3 +823,12 @@ not claimed. Recovery and external-write evidence limits remain explicit in the 
 ## 2026-11-19 — Numeric admission test review
 
 - Added 1 step to be addressed.
+
+## 2026-11-19 — Numeric admission review follow-up
+
+- Addressed 1 review step: oversized pin inputs now include all required semantic
+  arguments and assert the numeric diagnostic in preview and apply. Allocation
+  overflow runs in both modes. Each invocation checks working bytes, index, HEAD,
+  and journal absence; existing read checks remain.
+- Both decimal-limit tests pass; `git diff --check` passes. No runtime, component,
+  or policy change.

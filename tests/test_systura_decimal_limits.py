@@ -12,6 +12,7 @@ from tests.systura_fixtures import REVIEW, RepoFixture, tree_state
 class DecimalLimitTests(RepoFixture):
     def invoke(self, *args, code=2):
         before = tree_state(self.repo.root)
+        head = self.repo.git("rev-parse", "HEAD")
         result = subprocess.run(
             [sys.executable, str(REVIEW), '--root', str(self.repo.root), *args],
             capture_output=True, text=True,
@@ -20,6 +21,7 @@ class DecimalLimitTests(RepoFixture):
         self.assertEqual('', result.stderr)
         payload = json.loads(result.stdout)
         self.assertEqual(before, tree_state(self.repo.root))
+        self.assertEqual(head, self.repo.git("rev-parse", "HEAD"))
         self.assertFalse(publish.journal_path(self.repo.root).exists())
         if code == 2:
             self.assertEqual([], payload['pending'])
@@ -50,9 +52,20 @@ class DecimalLimitTests(RepoFixture):
                 self.assertEqual('usage', result['error']['code'])
                 self.assertEqual('A', result['error']['detail']['id'])
             for option in ('--revision', '--prepared-revision'):
-                with self.subTest(digits=digits, boundary=option):
-                    result = self.invoke('pin', 'B', 'depends-on', 'A', option, number)
-                    self.assertEqual('usage', result['error']['code'])
+                args = ['pin', 'B', 'depends-on', 'A', '--affirm-reconciled',
+                        '--source-classification']
+                if option == '--revision':
+                    args += ['non-material', '--revision', number]
+                else:
+                    args += ['prepared-material', '--revision', '1',
+                             '--prepared-revision', number]
+                for mode in ((), ('--apply',)):
+                    with self.subTest(digits=digits, boundary=option, mode=mode):
+                        result = self.invoke(*args, *mode)
+                        self.assertEqual('usage', result['error']['code'])
+                        self.assertIn(
+                            f'positive decimal revision of at most {catalog.MAX_REVISION_DIGITS} digits',
+                            result['error']['message'])
 
     def test_maximum_round_trips_and_allocation_overflow_is_structured(self):
         number = '9' * catalog.MAX_REVISION_DIGITS
@@ -65,6 +78,9 @@ class DecimalLimitTests(RepoFixture):
         resolved = self.invoke('resolve', 'A@' + number, code=0)
         self.assertEqual(int(number), resolved['revision'])
         self.assertTrue(resolved['occurrences'])
-        result = self.invoke('revision', 'A', '--material', '--reason', 'complete-unknown')
-        self.assertEqual('invalid-catalog', result['error']['code'])
-        self.assertEqual('A', result['error']['detail']['id'])
+        for mode in ((), ('--apply',)):
+            with self.subTest(mode=mode):
+                result = self.invoke('revision', 'A', '--material', '--reason',
+                                     'complete-unknown', *mode)
+                self.assertEqual('invalid-catalog', result['error']['code'])
+                self.assertEqual('A', result['error']['detail']['id'])
