@@ -167,3 +167,24 @@ Follow-up inspection found a local preview variable that shadowed the extracted
 builder. Renamed it before handoff. The real `python3 scripts/systura_relationships.py
 build` preview passed, and the same 33 tests passed again in 14.573 s. No model or
 index files were written by the preview.
+
+## 2026-11-19 — Direct-proposal recovery verification
+
+Added two state-based recovery tests using a real maintenance proposal and Git
+repository, without mocks. A constructed partial-publication journal restores exact
+working bytes and preserves HEAD and staged state. A later edit blocks all rollback
+and retains the exact journal. This tests recovery from a representative interrupted
+state, not process termination during publication. No runtime, dependencies, or
+components changed; Clojure-specific checks do not apply. No additional actor-step
+or PR metadata was supplied.
+
+Initial tests showed that revision and pin proposals in this fixture change only one
+file. The tests now use a title-change proposal to exercise multi-file recovery.
+The coordinated public-entry-point and fixture migration remains the next runtime
+slice; do not treat this internal evidence as completion of the public acceptance
+criteria or removal of token transport.
+
+Verification: `python3 -m unittest tests.test_systura_direct_publication
+ tests.test_systura_capture tests.test_systura_operation_lock
+ tests.test_systura_viewer_contract` passed 38 tests in 18.620 s.
+`git diff --check` passed.

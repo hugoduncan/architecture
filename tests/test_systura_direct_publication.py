@@ -1,5 +1,7 @@
 """Invocation-local publication with real catalogs and Git; no mocks."""
 
+import json
+
 from scripts import systura_authoring as authoring
 from scripts import systura_catalog as catalog
 from scripts import systura_publish as publish
@@ -129,3 +131,53 @@ class DirectFamilyTests(PinRepository):
         self.assertEqual(selected.tsv(), (root / catalog.RELATIONSHIP_INDEX).read_bytes())
         self.assertEqual([catalog.RELATIONSHIP_INDEX],
                          [item["path"] for item in applied.request["proposal"]])
+
+
+class DirectRecoveryTests(PinRepository):
+    def interrupted_change(self):
+        # Represent interruption after one atomic replacement in a multi-file write.
+        root, head = catalog.repository(self.root)
+        from scripts import systura_maintain as maintain
+
+        operation = {"name": "change", "arguments": {"id": "R1",
+                     "title": "Find all records", "non-material": True}, "conflicts": []}
+        proposed = maintain.proposal(root, head, operation)
+        changed = [name for name in proposed.before
+                   if proposed.before[name] != proposed.after[name]]
+        self.assertGreater(len(changed), 1)
+        journal = publish.journal_path(root)
+        journal.write_text(json.dumps({
+            name: {"before": publish.encode(proposed.before[name]),
+                   "after": publish.encode(proposed.after[name])}
+            for name in changed
+        }))
+        publish.atomic_write(root / changed[0], proposed.after[changed[0]])
+        return proposed, changed[0]
+
+    def test_interrupted_direct_proposal_can_be_rolled_back(self):
+        self.write("notes.txt", "Staged note.\n")
+        self.git("add", "notes.txt")
+        self.write("notes.txt", "Working note.\n")
+        initial = tree_state(self.root)
+        head = self.git("rev-parse", "HEAD")
+        proposed, _ = self.interrupted_change()
+        with publish.operation_lock(self.root):
+            recovered = publish.recover(self.root)
+        self.assertEqual(sorted(name for name in proposed.before
+                                if proposed.before[name] != proposed.after[name]), recovered)
+        self.assertEqual(initial, tree_state(self.root))
+        self.assertEqual(head, self.git("rev-parse", "HEAD"))
+        self.assertFalse(publish.journal_path(self.root).exists())
+
+    def test_later_edit_blocks_all_rollback_and_preserves_journal(self):
+        _, replaced = self.interrupted_change()
+        self.write(replaced, self.read(replaced) + "\nLater external edit.\n")
+        initial = tree_state(self.root)
+        journal = publish.journal_path(self.root)
+        journal_bytes = journal.read_bytes()
+        with publish.operation_lock(self.root):
+            with self.assertRaises(catalog.CatalogError) as raised:
+                publish.recover(self.root)
+        self.assertEqual("unsafe-recovery", raised.exception.code)
+        self.assertEqual(initial, tree_state(self.root))
+        self.assertEqual(journal_bytes, journal.read_bytes())
