@@ -90,3 +90,32 @@ Implementation is complete; task closure is not performed by this pass.
   the removed `publish.apply` round trip. Describe the current
   `systura_cli.proposal_result` / `systura_publish.apply_proposal` boundary and its
   invocation-local recheck, without implying saved-preview transport.
+
+## Test review follow-up
+
+- [ ] Give the public write-family tests independent inputs and expected results.
+  In `tests/test_systura_direct_publication.py`, `DirectFamilyTests.apply_current`
+  builds CLI arguments from a production proposal and computes expected `changed`,
+  `operation`, and `diffs` through the same production code used by the CLI.
+  This can hide a shared result defect and couples public tests to the private
+  request representation. Use explicit command cases and fixture-derived expected
+  paths, arguments, and diff content. Keep internal capture tests separate.
+- [ ] Verify the direct-write lock lifetime through the shared CLI dispatcher.
+  `test_direct_publication_keeps_operation_lock_through_recheck_and_result` holds
+  `operation_lock` in the test itself and never calls `cli.main` or
+  `proposal_result`. Its competing processes must fail even if the CLI releases
+  its lock before publication or post-write result construction. Exercise the
+  production dispatcher and result path with real repository/process state and
+  deterministic synchronization; do not supply the lock from the test or replace
+  collaborators with mocks/stubs. Assert contention during recheck and post-write
+  result construction, then successful admission after release.
+- [ ] Extend the migrated semantic rejection checks to direct apply, with state
+  preservation checked separately for each mode. `Revision.assertError` in
+  `tests/test_systura_revision.py` and `MaintenanceFixture.assert_rejected` /
+  `assert_reindex_rejected` in `tests/test_systura_maintain.py` still invoke only
+  previews. Thus prepared-allocation, maintenance conflict, and several complete
+  catalog rejection cases do not verify the new write path. Reuse these cases in
+  both modes; require the expected error, unchanged working bytes, index and HEAD,
+  and no journal. In `tests/test_systura_init.py`, capture preservation state before
+  the preview in `Init.assertError`, rather than after it, so preview mutation
+  cannot become the baseline for the apply assertion.

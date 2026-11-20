@@ -776,3 +776,7 @@ not claimed. Recovery and external-write evidence limits remain explicit in the 
 
 - No new actionable issues. The 82 authoring, direct-publication, operation-lock,
   viewer-contract, and viewer-process tests passed.
+
+## 2026-11-19 — Independent test review
+
+- Added 3 steps to be addressed.
