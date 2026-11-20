@@ -61,8 +61,8 @@ unresolved needs but cannot supply an additional structural edge. Future changes
 need explicit semantics and compatibility treatment; no extension machinery is
 implemented or selected here.
 
-Discovery, maintenance, validation operations, standalone publication, and concrete
-cross-protocol integration remain open. No parser, store, or software component is
+EM-D19 separately selects discovery. Maintenance, validation operations, standalone
+publication, and concrete cross-protocol integration remain open. No parser, store, or software component is
 created. Requirement satisfaction and Addresses review remain separate.
 
 ## Relationships

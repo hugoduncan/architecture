@@ -16,7 +16,8 @@ shared storage rules, identity, authority, or lifecycle.
   EM-D14 selects typed vocabulary sections and EM-D15 selects headed relationship
   entries. EM-D16 selects token/path grammar; EM-D17 selects explicit external
   repository context with consumer-selected packaging. EM-D18 closes the initial
-  six-relation set. Operations remain open;
+  six-relation set; EM-D19 selects scoped read-only discovery. Maintenance and
+  validation operations remain open;
   no store or tooling is created.
 
 Equal model names across protocols do not establish identity or links. Decisions

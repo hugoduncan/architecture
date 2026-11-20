@@ -19,6 +19,6 @@ roles, assertion identity/fields, structural/semantic checks, index representati
 and reader compatibility. No protocol-version marker or migration mechanism is
 selected here. Models/tools cannot silently extend the grammar.
 
-The six relations do not claim complete modeling coverage. Discovery, maintenance,
-validation operations, publication, and cross-protocol integration remain open.
+The six relations do not claim complete modeling coverage. EM-D19 selects discovery.
+Maintenance, validation operations, publication, and cross-protocol integration remain open.
 No parser/store or new software component is created. See [boundary cases](../model-boundary-examples/relationship-boundary.md).

@@ -142,6 +142,11 @@ context outside the repository, without prescribing serialization or access poli
 [EM-D18](design/relationship-boundary.md) closes the initial six-type set. Unknown
 relations fail validation; unsupported needs remain explicit prose, not extra edges.
 
+## Selected discovery
+
+[EM-D19 discovery rules](design/discovery.md) select scoped read-only operations
+with explicit state, literal search, and no silent catalog repair.
+
 ## Entity content and links
 
 See [retained entity and link semantics](design/entity-content.md).

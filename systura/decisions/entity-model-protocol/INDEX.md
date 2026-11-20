@@ -84,8 +84,12 @@ Using Systura Decisions for these records does not couple model lifecycle to dec
   six protocol-defined types, errors for unknown tokens, and explicit prose for
   unsupported needs rather than implicit extensions.
 
-Addresses links are unassessed; structural validity is not approval. Operations,
-publication, and cross-protocol
+- [EM-D19 — Scoped read-only discovery](decisions/EM-D19-use-scoped-read-only-discovery.md):
+  explicit repository/state, model-local reads, deterministic literal search,
+  source-owned relationship discovery, and no silent catalog repair.
+
+Addresses links are unassessed; structural validity is not approval. Maintenance,
+validation operations, publication, and cross-protocol
 integration remain incomplete. No Entities store or tooling is implemented.
 [Task 018](../../../munera/open/018-independent-entity-model-protocol/design.md) tracks
 that work and reviews the prior task's entity/link choices for the new scope.

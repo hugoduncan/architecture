@@ -39,7 +39,9 @@
 - [x] Close the initial relationship set to six types; reject unknown tokens and
   keep unsupported modeling needs explicit in prose (EM-D18).
   No Entities store or tooling is implemented yet.
-- [ ] Specify discovery, maintenance, and structural/semantic validation operations.
+- [x] Select scoped read-only discovery, explicit repository/state, deterministic
+  literal search, and catalog-error behavior (EM-D19).
+- [ ] Specify maintenance and structural/semantic validation operations.
 - [ ] Write the standalone protocol and complete its independent development model.
 - [ ] Review requirement satisfaction without claiming unsupported tooling.
 - [ ] Decide task closure.

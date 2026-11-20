@@ -1,7 +1,6 @@
 # Remaining decisions
 
-Discovery, maintenance,
-and validation operations; standalone publication; and future cross-protocol reference
+Maintenance and validation operations; standalone publication; and future cross-protocol reference
 integration. The selected boundary and prefixed identity scheme remain unchanged.
 
 ## Storage boundary

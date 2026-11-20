@@ -1,6 +1,6 @@
 # Project decisions
 
-These choices govern the independent protocol. EM-D1, EM-D3–EM-D18, and D34 record them in its
+These choices govern the independent protocol. EM-D1, EM-D3–EM-D19, and D34 record them in its
 Systura development description; recording them does not implement the protocol.
 Further retained entity/link choices are reviewed in carry-forward-review.md.
 
@@ -17,3 +17,4 @@ Further retained entity/link choices are reviewed in carry-forward-review.md.
 - [Identifiers and managed paths (EM-D16)](project-decisions/identifiers-and-paths.md).
 - [External repository context (EM-D17)](project-decisions/external-citations.md).
 - [Closed initial relationship set (EM-D18)](project-decisions/relationship-boundary.md).
+- [Scoped read-only discovery (EM-D19)](project-decisions/discovery.md).
