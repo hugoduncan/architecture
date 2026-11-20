@@ -3,6 +3,7 @@
 from contextlib import nullcontext
 import json
 import os
+import re
 from pathlib import Path
 import subprocess
 import sys
@@ -25,6 +26,37 @@ MALFORMED_HELP = [
                  ['decisions', 'relationships', 'check'])
     for flag in ('--hel', '--he', '-hh', '-hfoo', '--help=true')
 ]
+
+
+# Public help contract, kept independent of parser registration and formatting.
+HELP_CONTENT = {
+    '': ('Decisions operations', 'Entities and analysis are not implemented',
+         '--root ROOT', '--known-conflict FILE'),
+    ' decisions': ('review', 'maintain', 'relationships'),
+    ' decisions review': ('current', 'resolve', 'history', 'status', 'find',
+                         'node', 'graph', 'validate', 'pin', 'revision', 'init-marker'),
+    ' decisions maintain': ('change', 'retire', 'restore', 'reindex', 'recover'),
+    ' decisions relationships': ('check', 'build'),
+    ' decisions review graph': ('--state {head,working}',),
+    ' decisions review current': ('--state {head,working}', 'id'),
+    ' decisions maintain recover': ('--apply',),
+    ' decisions relationships build': ('--apply',),
+    ' decisions relationships check': ('--state {head,working}',),
+}
+
+
+def assert_help(test, result, depth):
+    test.assertEqual(0, result.returncode, result.stdout + result.stderr)
+    test.assertEqual('', result.stderr)
+    test.assertEqual('', result.git_trace)
+    text = ' '.join(result.stdout.split())
+    # The next usage item must be an option/choice, not another command word.
+    # This distinguishes a parent's help from all of its descendants.
+    test.assertRegex(text, '^' + re.escape('usage: systura.py' + depth)
+                     + r' (?=\[|\{)', result.stdout)
+    for guidance in HELP_CONTENT[depth]:
+        test.assertRegex(text, r'(?<![\w-])' + re.escape(guidance)
+                         + r'(?![\w-])', result.stdout)
 
 
 class UnifiedAdmissionTests(unittest.TestCase):
@@ -59,17 +91,17 @@ class UnifiedAdmissionTests(unittest.TestCase):
                 # A leading help flag still permits recognition of later selectors.
                 with self.subTest(words=words, flag=flag):
                     result = self.call([flag, *words])
-                    self.assertEqual(0, result.returncode, result.stderr)
-                    self.assertEqual('', result.git_trace)
-                    self.assertEqual('', result.stderr)
-                    self.assertTrue(' '.join(result.stdout.split()).startswith('usage: systura.py' + depth + ' '),
-                                    result.stdout)
+                    assert_help(self, result, depth)
             for words, depth in [(['decisions', flag, 'review'], ' decisions review'),
                                  (['--root', flag, 'decisions', 'review'], '')]:
                 result = self.call(words)
-                self.assertEqual(0, result.returncode)
-                self.assertEqual('', result.git_trace)
-                self.assertTrue(' '.join(result.stdout.split()).startswith('usage: systura.py' + depth + ' '))
+                assert_help(self, result, depth)
+
+    def test_help_documents_public_commands_and_arguments(self):
+        for depth in HELP_CONTENT:
+            with self.subTest(depth=depth):
+                result = self.call([*depth.split(), '--help'])
+                assert_help(self, result, depth)
 
     def test_invalid_execution_never_admits_repository(self):
         for words in ([], ['decisions'], ['decisions', 'review'], ['entities'], ['analysis'],
@@ -131,11 +163,7 @@ class UnifiedAdmissionTests(unittest.TestCase):
                          for word in command.split()]
                 with self.subTest(words=words):
                     result = self.call(words)
-                    self.assertEqual(0, result.returncode, result.stdout + result.stderr)
-                    self.assertEqual('', result.stderr)
-                    self.assertEqual('', result.git_trace)
-                    self.assertTrue(' '.join(result.stdout.split()).startswith('usage: systura.py' + depth + ' '),
-                                    result.stdout)
+                    assert_help(self, result, depth)
 
     def test_raw_rejection_matrix(self):
         commands = [
@@ -202,10 +230,7 @@ class UnifiedBarrierAdmissionTests(RepoFixture):
                                       ['decisions', 'relationships', 'check']):
                             for flag in ('-h', '--help'):
                                 result = call(ENTRY, root, [*flags, *words, flag])
-                                self.assertEqual(0, result.returncode, result.stdout)
-                                self.assertTrue(result.stdout.startswith('usage: systura.py'))
-                                self.assertEqual('', result.stderr)
-                                self.assertEqual('', result.git_trace)
+                                assert_help(self, result, ' ' + ' '.join(words) if words else '')
                     if barrier == 'none':
                         self.assertFalse(lock.exists())
                     for words in (['review', 'graph'], ['maintain', 'reindex', '--non-material'],

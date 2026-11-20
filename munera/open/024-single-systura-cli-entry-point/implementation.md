@@ -561,3 +561,16 @@
 ## 2026-11-19 — Test review
 
 - Added 1 step to be addressed.
+
+
+## 2026-11-19 — Test-review follow-up
+
+- Addressed 1 review step. Help matrices now distinguish the exact command level,
+  including parent fallback, and check protocol support, all groups and operations,
+  and representative option/positional arguments without line-wrap dependence.
+  Exit, stderr, and Git-trace checks remain, including repository barriers.
+- Verification: `tests.test_systura_unified_cli`: 8 tests passed;
+  protocol-scope, unified-operations, parser-composition, and legacy-entry suites:
+  17 tests passed (`python3 -m unittest`, both exit 0). A read-only sensitivity
+  experiment rejected 121 wrong-level or missing-guidance mutations of real process
+  output. `git diff --check` passed. No runtime or design changes.

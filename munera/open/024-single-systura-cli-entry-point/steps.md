@@ -90,7 +90,7 @@ complete these items.
 
 ## Test review follow-up — 2026-11-19
 
-- [ ] Strengthen the public help assertions in
+- [x] Strengthen the public help assertions in
   `tests/test_systura_unified_cli.py`. The help matrices currently check only
   `startswith('usage: systura.py' + depth + ' ')`; a deeper command's usage also
   matches its parent's prefix. They do not check the required help content:
