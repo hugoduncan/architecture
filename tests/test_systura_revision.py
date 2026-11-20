@@ -268,8 +268,17 @@ class JudgmentTests(Revision):
         conflict = self.outside / "conflicts.json"
         conflict.write_text(json.dumps({"format": "systura-conflicts/1", "conflicts": [
             {"id": "R1", "revision": 7, "note": "future collision"}]}))
-        result = self.run_cli("--known-conflict", conflict, "revision", *MATERIAL, code=2)
-        self.assertEqual(("known-conflict", 7), (result["error"]["code"], result["error"]["detail"]["revision"]))
+        for mode in ((), ("--apply",)):
+            with self.subTest(mode=mode):
+                before = tree_state(self.root)
+                head = self.git("rev-parse", "HEAD")
+                error = self.run_cli("--known-conflict", conflict, "revision", *MATERIAL,
+                                     *mode, code=2)["error"]
+                self.assertEqual(("known-conflict", "R1", 7),
+                                 (error["code"], error["detail"]["id"], error["detail"]["revision"]))
+                self.assertEqual(before, tree_state(self.root))
+                self.assertEqual(head, self.git("rev-parse", "HEAD"))
+                self.assertFalse(publish.journal_path(self.root).exists())
         conflict.write_text(json.dumps({"format": "systura-conflicts/1", "conflicts": [
             {"id": "D1", "revision": 1, "note": "unrelated"}]}))
         ok = self.run_cli("--known-conflict", conflict, "revision", *MATERIAL)

@@ -205,30 +205,37 @@ class ConflictTests(Repository):
                                     "conflicts": [{"id": ident, "revision": revision, "note": "n"}]}))
         return str(path)
 
+    def assert_conflict_rejected(self, ident, revision, args):
+        conflict = self.conflict(ident, revision)
+        for mode in ((), ("--apply",)):
+            with self.subTest(ident=ident, revision=revision, mode=mode):
+                before = tree_state(self.root)
+                head = self.git("rev-parse", "HEAD")
+                error = self.run_cli("--known-conflict", conflict, "pin", *args, *mode,
+                                     code=2)["error"]
+                self.assertEqual(("known-conflict", ident, revision),
+                                 (error["code"], error["detail"]["id"], error["detail"]["revision"]))
+                self.assertEqual(before, tree_state(self.root))
+                self.assertEqual(head, self.git("rev-parse", "HEAD"))
+                self.assertFalse(publish.journal_path(self.root).exists())
+
     def test_source_target_and_prior_pin_identities_block(self):
         for ident in ("D1", "D2"):
-            with self.subTest(ident=ident):
-                error = self.run_cli("--known-conflict", self.conflict(ident, 1), "pin", *CLEAN,
-                                     code=2)["error"]
-                self.assertEqual(("known-conflict", ident), (error["code"], error["detail"]["id"]))
+            self.assert_conflict_rejected(ident, 1, CLEAN)
         self.run_cli("--known-conflict", self.conflict("R1", 7), "pin", *CLEAN)
         # Repin: committed D2@1 pin, D2 advanced to 2; the prior pin identity D2@1 blocks.
         self.write(D1, self.read(D1).replace("[D2 — Store]", "[D2@1 — Store]"))
         self.bump(D2, 1, 2)
         self.commit()
         repin = ("D1", "depends-on", "D2", "--revision", "2", *CLEAN[5:])
-        error = self.run_cli("--known-conflict", self.conflict("D2", 1), "pin", *repin,
-                             code=2)["error"]
-        self.assertEqual(("known-conflict", "D2", 1),
-                         (error["code"], error["detail"]["id"], error["detail"]["revision"]))
+        self.assert_conflict_rejected("D2", 1, repin)
         self.run_cli("--known-conflict", self.conflict("R1", 7), "pin", *repin)
 
     def test_prepared_number_blocks(self):
         self.bump(D1, 1, 2)
-        error = self.run_cli("--known-conflict", self.conflict("D1", 2), "pin", "D1", "depends-on",
-                             "D2", "--revision", "1", "--affirm-reconciled", "--source-classification",
-                             "prepared-material", "--prepared-revision", "2", code=2)["error"]
-        self.assertEqual(("known-conflict", 2), (error["code"], error["detail"]["revision"]))
+        prepared = ("D1", "depends-on", "D2", "--revision", "1", "--affirm-reconciled",
+                    "--source-classification", "prepared-material", "--prepared-revision", "2")
+        self.assert_conflict_rejected("D1", 2, prepared)
 
     def test_conflicts_are_explicit_current_invocation_inputs(self):
         path = self.conflict("R1", 7)
