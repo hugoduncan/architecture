@@ -25,94 +25,65 @@ from tests.systura_fixtures import (CLEAN, D1, INDEX, R1 as R1_PATH, MAINTAIN, R
 
 class RoundTripTests(Repository):
     def test_preview_writes_nothing_and_apply_publishes_through_journal(self):
-        result, saved = self.preview()
-        request = result["request"]
-        # plan/publication.md: TOK = lowercase SHA-256 of the frozen canonical JSON of the request.
-        frozen = json.dumps(request, sort_keys=True, separators=(",", ":"),
-                            ensure_ascii=False, allow_nan=False).encode("utf-8")
-        self.assertEqual(hashlib.sha256(frozen).hexdigest(), result["token"])
-        self.assertEqual({"version", "repository", "operation", "capture", "proposal"}, set(request))
-        self.assertEqual(1, request["version"])
-        self.assertEqual({"name": "build", "arguments": {}, "conflicts": []}, request["operation"])
-        self.assertEqual({"head", "refs", "history_configuration", "index", "files",
-                          "directories", "path_sets", "allocations", "conflicts"},
-                         set(request["capture"]))
-        self.assertEqual([INDEX], [p["path"] for p in request["proposal"]])
-        self.assertEqual(b"stale\n", (self.root / INDEX).read_bytes())
+        before = tree_state(self.root)
+        head = self.git("rev-parse", "HEAD")
+        result = self.preview()
+        self.assertEqual(before, tree_state(self.root))
+        self.assertEqual(("preview", False, [INDEX]),
+                         (result["effect"], result["applied"], result["changed"]))
+        self.assertNotIn("token", result)
+        self.assertNotIn("request", result)
         self.assertFalse(publish.journal_path(self.root).exists())
-        applied = self.apply(saved, result["token"])
-        self.assertEqual(("write", True, [INDEX], result["token"]),
-                         (applied["effect"], applied["applied"], applied["changed"], applied["token"]))
+        applied = self.apply()
+        self.assertEqual(("write", True, [INDEX]),
+                         (applied["effect"], applied["applied"], applied["changed"]))
         self.assertEqual(b"D1\taddresses\tR1\nD1\taffects\tQ1\n", (self.root / INDEX).read_bytes())
+        self.assertEqual(head, self.git("rev-parse", "HEAD"))
+        self.assertEqual(before[1], tree_state(self.root)[1])
         self.assertFalse(publish.journal_path(self.root).exists())
         self.run_cli(RELATIONSHIPS, "check")
 
-    def test_true_no_op_can_be_repeated(self):
-        result, saved = self.preview()
-        self.apply(saved, result["token"])
-        noop, saved = self.preview()
-        self.assertEqual([], noop["changed"])
-        self.assertEqual([], self.apply(saved, noop["token"])["changed"])
-        self.assertEqual([], self.apply(saved, noop["token"])["changed"])
-
-    def test_consumed_preview_cannot_publish_again(self):
-        result, saved = self.preview()
-        self.apply(saved, result["token"])
-        self.assertEqual("stale-preview", self.apply(saved, result["token"], code=2)["error"]["code"])
+    def test_direct_apply_and_true_no_op_can_be_repeated(self):
+        self.apply()
+        self.assertEqual([], self.preview()["changed"])
+        before = tree_state(self.root)
+        for _ in range(2):
+            self.assertEqual([], self.apply()["changed"])
+            self.assertEqual(before, tree_state(self.root))
 
 
 class TamperTests(Repository):
-    def assertStale(self, saved, token, reason):
-        error = self.apply(saved, token, code=2)["error"]
-        self.assertEqual(("stale-preview", reason), (error["code"], error["detail"].get("reason")))
-        self.assertEqual(b"stale\n", (self.root / INDEX).read_bytes())
-
-    def test_wrong_or_missing_token_and_modified_request_fail(self):
-        result, saved = self.preview()
-        self.assertStale(saved, "0" * 64, "token")
-        result["request"]["proposal"][0]["after"] = "0" * 64
-        saved.write_text(json.dumps(result))
-        self.assertStale(saved, result["token"], "token")
-        self.assertEqual("usage", self.run_cli(RELATIONSHIPS, "build", "--apply", "--preview", saved,
-                                               code=2)["error"]["code"])
-
-    def test_wrong_root_and_operation_fail(self):
-        result, saved = self.preview()
-        result["request"]["repository"] = str(self.outside)
-        result["token"] = publish.token(result["request"])
-        saved.write_text(json.dumps(result))
-        self.assertStale(saved, result["token"], "repository")
-        result, saved = self.preview()
-        result["request"]["operation"]["arguments"] = {"extra": True}
-        result["token"] = publish.token(result["request"])
-        saved.write_text(json.dumps(result))
-        self.assertEqual("usage", self.apply(saved, result["token"], code=2)["error"]["code"])
-
-    def test_malformed_saved_response_is_usage(self):
-        result, saved = self.preview()
+    def test_obsolete_saved_arguments_are_usage_without_writes(self):
+        saved = self.outside / "build.json"
         saved.write_text('{"token": "a", "token": "b"}')
-        self.assertEqual("usage", self.apply(saved, result["token"], code=2)["error"]["code"])
-        saved.write_text(json.dumps({**result, "request": {**result["request"], "version": 1.0}}))
-        self.assertEqual("usage", self.apply(saved, result["token"], code=2)["error"]["code"])
-        saved.write_text(json.dumps({**result, "request": {**result["request"], "version": float("nan")}}))
-        self.assertIn("NaN", saved.read_text())
-        self.assertEqual("usage", self.apply(saved, result["token"], code=2)["error"]["code"])
+        original = saved.read_bytes()
+        before = tree_state(self.root)
+        for args in (("--preview", saved), ("--token", "0" * 64),
+                     ("--preview", saved, "--token", "0" * 64)):
+            with self.subTest(args=args):
+                error = self.run_cli(RELATIONSHIPS, "build", "--apply", *args, code=2)["error"]
+                self.assertEqual("usage", error["code"])
+                self.assertEqual(before, tree_state(self.root))
+                self.assertEqual(original, saved.read_bytes())
+                self.assertFalse(publish.journal_path(self.root).exists())
 
-    def test_source_only_staged_only_and_ref_only_changes_invalidate(self):
+    def test_source_staged_and_ref_changes_after_preview_use_current_inputs(self):
+        self.preview()
         decision = self.root / "systura/decisions/example/decisions/D1-record.md"
-        original = decision.read_text()
-        result, saved = self.preview()
-        decision.write_text(original.replace("Text.", "Edited."))
-        self.assertStale(saved, result["token"], "inputs")
-        decision.write_text(original)
-        self.assertStale(saved, result["token"], "inputs")  # identical bytes, new lstat identity
-        result, saved = self.preview()
+        decision.write_text(decision.read_text().replace("Text.", "Edited."))
         blob = self.git("rev-parse", "HEAD:systura/decisions/example/decisions/D1-record.md").strip()
         self.git("update-index", "--add", "--cacheinfo", f"100644,{blob},unrelated.txt")
-        self.assertStale(saved, result["token"], "inputs")
-        result, saved = self.preview()
-        self.git("tag", "moved")
-        self.assertStale(saved, result["token"], "inputs")
+        self.git("tag", "added-after-preview")
+        before = tree_state(self.root)
+        head = self.git("rev-parse", "HEAD")
+        self.apply()
+        after = tree_state(self.root)
+        self.assertEqual({k: v for k, v in before[0].items() if k != INDEX},
+                         {k: v for k, v in after[0].items() if k != INDEX})
+        self.assertEqual(before[1], after[1])
+        self.assertEqual(head, self.git("rev-parse", "HEAD"))
+        self.assertEqual(head.strip(), self.git("rev-parse", "added-after-preview").strip())
+        self.run_cli(RELATIONSHIPS, "check")
 
     def test_capture_rereads_detached_head(self):
         self.git("checkout", "-q", "--detach")
@@ -170,22 +141,22 @@ class TamperTests(Repository):
                 self.assertFalse(publish.journal_path(self.root).exists())
 
     def test_new_untracked_definition_invalidates(self):
-        result, saved = self.preview()
+        self.preview()
         (self.root / "systura/decisions/example/requirements/R9-new.md").write_text("# R9 New\n")
-        error = self.apply(saved, result["token"], code=2)["error"]
+        error = self.apply(code=2)["error"]
         self.assertEqual("invalid-catalog", error["code"])  # unindexed definition rejected first
         self.assertEqual(b"stale\n", (self.root / INDEX).read_bytes())
 
 
 class WriterTests(Repository):
     def test_contention_and_remaining_journal_refuse_without_writing(self):
-        result, saved = self.preview()
+        self.preview()
         with publish.operation_lock(self.root):
-            self.assertEqual("writer-busy", self.apply(saved, result["token"], code=2)["error"]["code"])
+            self.assertEqual("writer-busy", self.apply(code=2)["error"]["code"])
         journal = publish.journal_path(self.root)
         journal.write_text(json.dumps({INDEX: {"before": publish.encode(b"stale\n"),
                                                "after": publish.encode(b"partial\n")}}))
-        self.assertEqual("recovery-required", self.apply(saved, result["token"], code=2)["error"]["code"])
+        self.assertEqual("recovery-required", self.apply(code=2)["error"]["code"])
         self.assertEqual(b"stale\n", (self.root / INDEX).read_bytes())
 
     def test_interrupted_build_is_recovered_by_maintenance_recover(self):
@@ -205,7 +176,7 @@ class WriterTests(Repository):
         journal.write_text(json.dumps({INDEX: {"before": publish.encode(b"stale\n"),
                                                "after": publish.encode(b"partial\n")}}))
         for script, args in ((RELATIONSHIPS, ("build",)),
-                             (REVIEW, ("preview-revision", "R1", "--non-material")),
+                             (REVIEW, ("revision", "R1", "--non-material")),
                              (MAINTAIN, ("reindex", "--non-material"))):
             with self.subTest(args=args):
                 error = self.run_cli(script, *args, code=2)["error"]
@@ -224,10 +195,10 @@ class WriterTests(Repository):
         self.assertEqual(b"someone else\n", (self.root / INDEX).read_bytes())
 
     def test_invalid_working_catalog_blocks_preview_and_apply(self):
-        result, saved = self.preview()
+        self.preview()
         decision = self.root / "systura/decisions/example/decisions/D1-record.md"
         decision.write_text(decision.read_text().replace("R1@1", "R1@01"))
-        self.assertEqual("invalid-catalog", self.apply(saved, result["token"], code=2)["error"]["code"])
+        self.assertEqual("invalid-catalog", self.apply(code=2)["error"]["code"])
         self.assertEqual("invalid-catalog", self.run_cli(RELATIONSHIPS, "build", code=2)["error"]["code"])
         self.assertEqual(b"stale\n", (self.root / INDEX).read_bytes())
 

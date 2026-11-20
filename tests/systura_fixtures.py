@@ -229,13 +229,10 @@ class BuildRepository(unittest.TestCase):
         return result
 
     def preview(self):
-        result = self.run_cli(RELATIONSHIPS, "build")
-        saved = self.outside / "build.json"
-        saved.write_text(json.dumps(result))
-        return result, saved
+        return self.run_cli(RELATIONSHIPS, "build")
 
-    def apply(self, saved, token, code=0):
-        return self.run_cli(RELATIONSHIPS, "build", "--apply", "--preview", saved, "--token", token, code=code)
+    def apply(self, code=0):
+        return self.run_cli(RELATIONSHIPS, "build", "--apply", code=code)
 
 
 # ---------------------------------------------------------------------------

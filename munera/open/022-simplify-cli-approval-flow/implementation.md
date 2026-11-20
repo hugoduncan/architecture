@@ -522,3 +522,25 @@ Verification: `python3 -m unittest tests.test_systura_operation_lock
  tests.test_systura_direct_publication tests.test_systura_viewer_contract` passed
 44 tests (23.862 s). `git diff --check` passed. Full regression and maintained-guide
 updates remain open; this slice does not establish complete task acceptance.
+
+
+## 2026-11-19 — Relationship-build test migration
+
+Migrated relationship-build round-trip, input-change, and writer safety tests and
+BuildRepository helpers to direct apply. Preview returns a result; apply takes only
+an optional expected exit code. Removed saved-request tampering assertions in this
+family; obsolete options now fail without changing repository or caller-file bytes.
+Changes after preview use current source, staged state, and refs. Existing capture
+race, invalid-catalog, contention, and recovery checks remain. No runtime, component,
+dependency, or policy change; Clojure checks do not apply. Tests use real Git/files
+and subprocesses without mocks. No additional actor-step or PR data was supplied.
+
+Next slice must migrate the remaining classes in test_systura_authoring.py (shell
+examples, authoring writers, request-schema checks), maintenance tests, and remaining
+legacy fixtures. The whole authoring module is not yet migrated or passing.
+
+Verification: the RoundTripTests, TamperTests, and WriterTests classes plus
+`tests.test_systura_conflicts` passed 28 tests (12.867 s).
+`python3 -m unittest tests.test_systura_direct_publication
+ tests.test_systura_viewer_contract` passed 38 tests (22.983 s).
+`git diff --check` passed. Full regression and maintained guidance remain open.

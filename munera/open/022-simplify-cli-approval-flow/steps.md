@@ -39,8 +39,9 @@
     - [x] Migrate conflict tests to current invocation inputs and explicit path omission.
     - [x] Migrate lock-suite command admission checks to direct preview/apply and
       obsolete-syntax rejection before lock acquisition.
-    - [ ] Migrate remaining authoring, maintenance, relationship-build suites
-      and shared legacy fixtures.
+    - [x] Migrate relationship-build round-trip, input-change, and writer safety
+      tests and the shared BuildRepository fixture to direct apply.
+    - [ ] Migrate remaining authoring and maintenance suites and shared legacy fixtures.
 - [ ] Align authoring, maintenance, relationship build, help, and obsolete-syntax errors.
 - [ ] Update maintained guidance and current model descriptions.
 - [ ] Verify each write family, semantic rejection, preservation, races, and recovery.
