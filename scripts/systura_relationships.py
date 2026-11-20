@@ -104,13 +104,13 @@ def run(args, context):
 
     if args.apply:
         def fresh(paths):
-            return compute(paths).publication_inputs()
+            return compute(paths)
 
-        req, before, after = publish.apply(root, args.preview, args.token, operation, fresh)
+        applied = publish.apply(root, args.preview, args.token, operation, fresh)
         _, catalogs, pending = capture.current_state(root, head)
         selected = catalogs["working"]
         result = cli.envelope(root, head, "working", "build", "write", pending, selected.diagnostics)
-        result.update(publish.presentation(req, before, after, True))
+        result.update(publish.presentation(*applied.publication_inputs(), True))
     else:
         publish.refuse_journal(root)
         proposed = compute(operation["conflicts"])

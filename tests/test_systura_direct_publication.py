@@ -74,7 +74,7 @@ class DirectPublicationTests(PinRepository):
             if not captured_state:
                 self.write(R1, self.read(R1) + "\nExternal edit.\n")
                 captured_state.append(tree_state(self.root))
-            return current.publication_inputs()
+            return current
 
         with publish.operation_lock(self.root):
             with self.assertRaises(catalog.CatalogError) as raised:

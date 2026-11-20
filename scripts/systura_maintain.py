@@ -306,13 +306,13 @@ def run(args, context):
         scope = OPERATION_SCOPE[args.operation]
         if args.apply:
             def fresh(paths):
-                return proposal(root, head, {**operation, 'conflicts': paths}).publication_inputs()
+                return proposal(root, head, {**operation, 'conflicts': paths})
 
-            req, before, after = publish.apply(root, args.preview, args.token, operation, fresh)
+            applied = publish.apply(root, args.preview, args.token, operation, fresh)
             _, selected, pending = capture_state.current_state(root, head)
             result = cli.envelope(root, head, 'working', scope, 'write', pending,
                                   selected['working'].diagnostics)
-            result.update(publish.presentation(req, before, after, True))
+            result.update(publish.presentation(*applied.publication_inputs(), True))
         else:
             publish.refuse_journal(root)
             operation['conflicts'] = paths or []

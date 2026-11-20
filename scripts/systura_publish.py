@@ -424,7 +424,7 @@ def recover(root):
 def apply(root, preview_path, supplied, operation, compute):
     """Apply under the caller's operation lock.
 
-    `compute(paths)` -> (request, before, after) from fresh inputs.
+    `compute(paths)` -> Proposal from fresh inputs.
 
     `operation` is the {name, arguments, conflicts} object recomputed from this
     invocation's arguments; it must equal the saved one. `conflicts` None means
@@ -440,20 +440,12 @@ def apply(root, preview_path, supplied, operation, compute):
     if saved["operation"] != operation:
         raise error("stale-preview", "operation arguments differ from the saved preview", reason="operation")
     refuse_journal(root)
-    fresh, before, after = compute(paths)
-    if fresh != saved:
+    proposed = compute(paths)
+    if proposed.request != saved:
         raise error("stale-preview", "captured inputs or proposal changed since preview", reason="inputs")
 
-    # Temporary transport adapter: execution safety has one publication boundary.
-    # Preview context is unused here; legacy callers build their result after apply.
-    def current_proposal():
-        request, current_before, current_after = compute(paths)
-        return Proposal(request=request, before=current_before, after=current_after,
-                        pending=[], diagnostics=())
-
-    proposed = Proposal(request=fresh, before=before, after=after, pending=[], diagnostics=())
-    apply_proposal(root, proposed, current_proposal)
-    return fresh, before, after
+    # Temporary transport adapter; preserve the proposal through the execution boundary.
+    return apply_proposal(root, proposed, lambda: compute(paths))
 
 
 def apply_proposal(root, proposed, compute):

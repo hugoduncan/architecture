@@ -344,12 +344,12 @@ def author(args, root, head):
     operation = {**saved, "conflicts": paths}
 
     def fresh(paths):
-        return proposal_of(root, head, saved["arguments"], paths).publication_inputs()
+        return proposal_of(root, head, saved["arguments"], paths)
 
-    req, before, after = publish.apply(root, args.preview, args.token, operation, fresh)
+    applied = publish.apply(root, args.preview, args.token, operation, fresh)
     _, catalogs, pending_ids = capture.current_state(root, head)
     result = cli.envelope(root, head, "working", scope, "write", pending_ids, catalogs["working"].diagnostics)
-    result.update(publish.presentation(req, before, after, True))
+    result.update(publish.presentation(*applied.publication_inputs(), True))
     return result
 
 
