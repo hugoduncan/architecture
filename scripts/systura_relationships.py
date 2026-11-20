@@ -1,7 +1,7 @@
-#!/usr/bin/env python3
 """Check or regenerate Systura's derived relationship index (Python 3.10+).
 
-Usage: systura_relationships.py [GLOBAL_OPTIONS] decisions OPERATION [ARGUMENTS]
+Internal capability module. Public entry:
+  systura.py [GLOBAL_OPTIONS] decisions relationships OPERATION [ARGUMENTS]
 Breaking change: unscoped operations are rejected. Only Decisions is supported;
 Entities and analysis operations are not implemented.
 Operation options follow OPERATION.
@@ -54,12 +54,6 @@ def register_commands(parser):
     return commands.choices
 
 
-def arguments(argv):
-    parser = cli.parser("systura_relationships.py", __doc__)
-    register_commands(cli.decisions_parser(parser))
-    return parser.parse_args(argv)
-
-
 def proposal(root, head, operation):
     """Build a validated relationship-index proposal from current inputs."""
     paths = operation["conflicts"]
@@ -106,9 +100,5 @@ def run(args, context):
                                lambda: proposal(root, head, operation), apply=args.apply)
 
 
-def main(argv=None):
-    return cli.main(arguments, run, __doc__, argv)
-
-
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit("Internal capability module; use scripts/systura.py.")

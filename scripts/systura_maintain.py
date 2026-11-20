@@ -1,7 +1,7 @@
-#!/usr/bin/env python3
 """Optional-preview Systura navigation/index maintenance (Python 3.10+).
 
-Usage: systura_maintain.py [GLOBAL_OPTIONS] decisions OPERATION [ARGUMENTS]
+Internal capability module. Public entry:
+  systura.py [GLOBAL_OPTIONS] decisions maintain OPERATION [ARGUMENTS]
 Breaking change: unscoped operations are rejected. Only Decisions is supported;
 Entities and analysis operations are not implemented.
 Operation options follow OPERATION.
@@ -201,12 +201,6 @@ def validate_arguments(args):
     return args
 
 
-def arguments(argv):
-    parser = cli.parser('systura_maintain.py', __doc__)
-    register_commands(cli.decisions_parser(parser))
-    return validate_arguments(parser.parse_args(argv))
-
-
 def operation_arguments(args):
     """Validated arguments in request form (plan/publication.md)."""
     result = {'id': args.id} if args.operation != 'reindex' else {}
@@ -323,9 +317,5 @@ def run(args, context):
         raise catalog.CatalogError('invalid-maintenance', str(problem)) from None
 
 
-def main(argv=None):
-    return cli.main(arguments, run, __doc__, argv)
-
-
-if __name__ == '__main__':
-    sys.exit(main())
+if __name__ == "__main__":
+    sys.exit("Internal capability module; use scripts/systura.py.")

@@ -1,7 +1,7 @@
-#!/usr/bin/env python3
 """Read Systura numbered revisions and retained history; preview/apply authoring (Python 3.10+).
 
-Usage: systura_review.py [GLOBAL_OPTIONS] decisions OPERATION [ARGUMENTS]
+Internal capability module. Public entry:
+  systura.py [GLOBAL_OPTIONS] decisions review OPERATION [ARGUMENTS]
 Breaking change: unscoped operations are rejected. Only Decisions is supported;
 Entities and analysis operations are not implemented.
 Operation options follow OPERATION.
@@ -131,12 +131,6 @@ def validate_arguments(args):
         if args.commit is not None and history.FULL_SHA.fullmatch(args.commit) is None:
             raise cli.Usage(f"{args.commit!r}: --commit requires a full lowercase object ID")
     return args
-
-
-def arguments(argv):
-    parser = cli.parser("systura_review.py", __doc__)
-    register_commands(cli.decisions_parser(parser))
-    return validate_arguments(parser.parse_args(argv))
 
 
 def positive(value):
@@ -329,10 +323,5 @@ def author(args, root, head):
                                apply=args.apply)
 
 
-def main(argv=None):
-    argv = sys.argv[1:] if argv is None else argv
-    return cli.main(arguments, run, __doc__, argv)
-
-
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit("Internal capability module; use scripts/systura.py.")

@@ -24,7 +24,7 @@ complete these items.
 - [x] Add raw rejection tests for missing/unknown command levels, flat operations, aliases, unsupported Entities/analysis, misplaced globals, and invalid operation inputs; assert one `systura/2` usage error and exit 2.
 - [x] Verify global values and literal operands after `--`, including option-like IDs, help flags, and group names, through real public calls.
 - [x] Extend Git-trace admission tests outside Git and beside lock/journal barriers; require empty traces for help/rejection and observed Git access for valid-call positive controls.
-- [ ] Remove old public entry functions and executable routes; verify retained modules fail nonzero without Git access on direct execution and removed paths fail as missing files.
+- [x] Remove old public entry functions and executable routes; verify retained modules fail nonzero without Git access on direct execution and removed paths fail as missing files.
 
 ## Slice 3 — Safety and operation contracts
 

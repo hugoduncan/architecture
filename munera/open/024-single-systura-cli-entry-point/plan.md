@@ -61,8 +61,10 @@ parser paths and shared global-option names. Focused outside-Git process tests p
 All 18 operation paths now have real-process fixture coverage with result-scope
 checks. The outside-Git help and raw rejection matrices now pass. Literal operands and
 repeated root options also pass through real repository calls. Execution-time repeated conflict globals and Git-trace admission tests beside lock
-and journal barriers now pass. Continue slice 2 with legacy-entry removal. Existing callers still use old
-entries until migration; they are not acceptance evidence for the new route.
+and journal barriers now pass. Legacy public entry functions and standalone parsers are now removed. All three
+capability files remain internal modules; direct execution fails without Git access.
+Existing callers still require migration in slices 3–4; their old routes no longer
+work and are not acceptance evidence for the new route.
 
 ### 3. Execution safety and operation contracts
 

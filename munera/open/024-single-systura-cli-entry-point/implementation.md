@@ -218,3 +218,24 @@
 - No runtime, schema, dependency, component, or design change. No Clojure/Babashka
   changes were needed. Next: remove legacy public routes and migrate their callers;
   dispatcher ownership and recovery regression migration remain separate work.
+
+## 2026-11-19 — Slice 2 legacy entry retirement
+
+- Removed `main` and standalone `arguments` from all three capability modules.
+  Parser registration, validators, and handlers remain available to the unified
+  router. Direct file execution now fails with an internal-module diagnostic,
+  including help and apply requests. No files were removed, so missing-file
+  rejection is not applicable. Module guidance points to the unified entry.
+- Real-process tests check rejection outside Git and inside a fixture repository,
+  empty Git traces, and unchanged repository bytes/index. Imported modules expose
+  capabilities but no legacy entry functions. No mocks, new components, dependencies,
+  schemas, or design changes. Clojure standards were read; no Clojure code changed.
+- Verification: `python3 -m unittest tests.test_systura_legacy_entries
+  tests.test_systura_unified_cli tests.test_systura_unified_operations
+  tests.test_systura_parser_composition`: 17 tests, 18.984 seconds, exit 0.
+  The first run used RepoFixture as a context manager; corrected the test to use
+  its existing unittest lifecycle before the passing run.
+- Next slice must migrate old process commands and imported `main`/`arguments`
+  calls, including protocol-scope tests and lock child programs. The old operation
+  and viewer suites are not expected to pass until their planned caller migration;
+  they were not run in this pass. Retained-journal fixture bytes are unchanged.
