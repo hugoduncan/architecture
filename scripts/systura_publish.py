@@ -444,11 +444,15 @@ def apply(root, preview_path, supplied, operation, compute):
     if fresh != saved:
         raise error("stale-preview", "captured inputs or proposal changed since preview", reason="inputs")
 
-    def recheck():
-        if compute(paths)[0] != saved:
-            raise error("stale-preview", "inputs changed immediately before publication", reason="inputs")
+    # Temporary transport adapter: execution safety has one publication boundary.
+    # Preview context is unused here; legacy callers build their result after apply.
+    def current_proposal():
+        request, current_before, current_after = compute(paths)
+        return Proposal(request=request, before=current_before, after=current_after,
+                        pending=[], diagnostics=())
 
-    publish(root, before, after, recheck)
+    proposed = Proposal(request=fresh, before=before, after=after, pending=[], diagnostics=())
+    apply_proposal(root, proposed, current_proposal)
     return fresh, before, after
 
 

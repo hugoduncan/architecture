@@ -12,7 +12,9 @@
 3. Implement direct publication through the existing shared publication boundary.
    The internal `apply_proposal` boundary is implemented and tested with revision,
    pin, init, change, retire, restore, reindex, and relationship-build proposals.
-   Relationship build now exposes its existing proposal construction for reuse. Next, switch
+   Relationship build now exposes its existing proposal construction for reuse.
+   The temporary saved-preview adapter now delegates execution to `apply_proposal`;
+   cross-invocation checks remain in that adapter until its removal. Next, switch
    all three callers and their fixtures together before removing legacy transport.
    Keep validated proposal construction and execution-time rechecks separate from
    removed cross-invocation preview binding. Remove obsolete token transport used

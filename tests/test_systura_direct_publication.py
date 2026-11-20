@@ -33,6 +33,29 @@ class DirectPublicationTests(PinRepository):
         self.assertEqual(index, tree_state(self.root)[1])
         self.assertFalse(publish.journal_path(self.root).exists())
 
+    def test_legacy_transport_uses_invocation_capture_for_publication(self):
+        # The temporary adapter must retain execution checks after preview validation.
+        proposed = self.proposal()
+        saved = self.outside / "preview.json"
+        response = publish.presentation(*proposed.publication_inputs(), False)
+        saved.write_text(json.dumps(response))
+        captured_state = []
+
+        def compute(paths):
+            current = self.proposal()
+            if not captured_state:
+                self.write(R1, self.read(R1) + "\nExternal edit.\n")
+                captured_state.append(tree_state(self.root))
+            return current.publication_inputs()
+
+        with publish.operation_lock(self.root):
+            with self.assertRaises(catalog.CatalogError) as raised:
+                publish.apply(self.root, saved, response["token"],
+                              proposed.request["operation"], compute)
+        self.assertEqual("capture-race", raised.exception.code)
+        self.assertEqual(captured_state[0], tree_state(self.root))
+        self.assertFalse(publish.journal_path(self.root).exists())
+
     def test_changes_after_invocation_capture_refuse_even_for_no_op(self):
         for material in (True, False):
             with self.subTest(material=material):

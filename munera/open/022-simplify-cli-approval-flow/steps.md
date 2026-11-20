@@ -16,6 +16,8 @@
     including unrelated staged/working preservation and lifecycle prerequisites.
   - [x] Expose the existing relationship-build proposal and verify direct drift repair
     with preview preservation and unchanged HEAD, index, and unrelated bytes.
+  - [x] Route the temporary saved-preview adapter through the invocation-local
+    publisher so all current writers exercise the shared execution boundary.
   - [ ] Switch all three entry points and their tests together; then remove the old
     publisher signature, saved-request loader, and token transport.
 - [ ] Align authoring, maintenance, relationship build, help, and obsolete-syntax errors.

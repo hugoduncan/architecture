@@ -249,3 +249,28 @@ Verification: `python3 -m unittest tests.test_systura_direct_publication
  tests.test_systura_viewer_contract` passed 43 tests in 19.574 s.
 `git diff --check` passed. This deterministic capture-boundary test does not prove
 protection against arbitrary external edits after the final execution-time check.
+
+
+## 2026-11-19 — Shared execution boundary integration
+
+Routed the existing saved-preview adapter through `apply_proposal`. All current
+writers now use the invocation-local execution recheck; saved-preview validation
+still occurs first. A change after that comparison returns `capture-race`, rather
+than `stale-preview`. Earlier preview mismatches retain their old errors until the
+coordinated public migration removes the adapter. No new component or dependency
+was added. The public command syntax is unchanged.
+
+Added a deterministic real-repository check that changes source bytes after the
+adapter's first computation. Refusal preserves those bytes and removes the journal.
+This temporary adapter test must be removed with the legacy adapter; direct-publisher
+race tests remain. Next slice still needs all three command parsers, their saved-file
+fixtures, result presentation, and maintained guidance migrated together.
+
+Verification: `python3 -m unittest tests.test_systura_direct_publication
+ tests.test_systura_authoring tests.test_systura_revision tests.test_systura_pin
+ tests.test_systura_init tests.test_systura_maintain tests.test_systura_conflicts
+ tests.test_systura_operation_lock tests.test_systura_viewer_contract` passed
+173 tests in 169.486 s. `git diff --check` passed. Tests use real Git and files,
+without mocks. Clojure checks do not apply to this Python-only slice. No additional
+actor-step, worktree, or PR metadata was supplied. Public interface acceptance and
+legacy transport removal remain incomplete.
