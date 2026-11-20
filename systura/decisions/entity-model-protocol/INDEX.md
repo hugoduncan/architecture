@@ -40,8 +40,12 @@ Using Systura Decisions for these records does not couple model lifecycle to dec
   preserve continuing IDs, advance revisions for each separately committed transition,
   keep retired models maintainable, and introduce no separate entity retirement.
 
-Addresses links are unassessed; structural validity is not approval. Historical
-retrieval operations, storage, lifecycle record syntax, replica reconciliation, and cross-protocol
+- [EM-D8 — Decisions retrieval at model scope](decisions/EM-D8-match-decisions-retrieval-at-model-scope.md):
+  current, history, and resolve with exact commit selection, occurrence-local context,
+  explicit incomplete-history failure, and reachable Git retention.
+
+Addresses links are unassessed; structural validity is not approval. Storage,
+lifecycle record syntax, replica reconciliation, and cross-protocol
 integration remain incomplete.
 [Task 018](../../../munera/open/018-independent-entity-model-protocol/design.md) tracks
 that work and reviews the prior task's entity/link choices for the new scope.

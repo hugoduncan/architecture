@@ -1,7 +1,6 @@
 # Remaining decisions
 
-Lifecycle record syntax; replica reconciliation and
-historical retrieval operations; revision-reference syntax; storage/index/glossary
+Lifecycle record syntax; replica reconciliation; revision-reference syntax; storage/index/glossary
 layout; record grammar; independent replica/conflict behavior; relationship extensions;
 validation operations; and future cross-protocol reference integration. The selected boundary and prefixed identity scheme remain unchanged.
 

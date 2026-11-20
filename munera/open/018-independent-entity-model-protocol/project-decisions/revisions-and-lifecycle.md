@@ -67,4 +67,4 @@
   no separate retirement lifecycle initially: removal changes membership materially,
   reserves the ID, and retains earlier occurrences. Resulting links must resolve in
   that occurrence, not through historical fallback. Storage, lifecycle record syntax,
-  retrieval operations, and reconciliation remain open.
+  and reconciliation remain open. EM-D8 separately selects retrieval operations.

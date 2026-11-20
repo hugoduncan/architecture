@@ -87,6 +87,11 @@ expression alone may retain the revision after review.
 [EM-D7 lifecycle rules](design/lifecycle.md) select whole-model retirement/restoration
 with revision advances and no independent entity retirement.
 
+## Selected retrieval
+
+[EM-D8 retrieval rules](design/retrieval.md) match Decisions mechanics at whole-model
+scope, including explicit failures for incomplete history.
+
 ## Entity content and links
 
 The [carry-forward review](carry-forward-review.md) explicitly retains task 017's

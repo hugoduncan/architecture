@@ -16,7 +16,9 @@
   and boundary cases (EM-D6).
 - [x] Adopt whole-model retirement/restoration with revision advances and no separate
   entity retirement lifecycle (EM-D7).
-- [ ] Complete historical retrieval operations and replica reconciliation.
+- [x] Adopt Decisions retrieval mechanics at whole-model scope, including exact
+  resolve and explicit incomplete-history failure (EM-D8).
+- [ ] Complete replica reconciliation.
 - [ ] Select reference syntax, storage, indexes, glossaries, and record grammar.
   Consider `systura/entities/` as the proposed family-scoped location; task 020
   does not select its internal layout or implement an Entities store.

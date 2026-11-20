@@ -226,6 +226,7 @@ EM-D5	addresses	EM-R3
 EM-D6	addresses	EM-R2
 EM-D6	addresses	EM-R3
 EM-D7	addresses	EM-R3
+EM-D8	addresses	EM-R3
 EM-R1	replaces	R29
 KAOS-D1	addresses	KAOS-R4
 KAOS-D1	addresses	KAOS-R5

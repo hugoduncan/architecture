@@ -64,7 +64,7 @@ changing SYSKAOS or assigning an independent revision to either entity.
 
 Retiring A must not retire a Systura decision referring to A or silently redirect
 it to B. Missing historical content is unavailable, not a request for current
-content. EM-D7 selects retirement/restoration; historical retrieval operations remain open.
+content. EM-D7 selects retirement/restoration; EM-D8 selects historical retrieval operations.
 
 ## Collision and readability checks
 
@@ -115,3 +115,5 @@ procedures remain open.
 ## Adopted lifecycle cases
 
 See [retirement, restoration, and entity removal](model-boundary-examples/lifecycle.md).
+
+[Retrieval cases](model-boundary-examples/retrieval.md).

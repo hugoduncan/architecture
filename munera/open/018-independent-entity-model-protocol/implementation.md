@@ -134,3 +134,5 @@ changes uncommitted.
 ## EM-D7
 
 Adopted; [verification](design/lifecycle.md#verification).
+
+[EM-D8](implementation/retrieval.md).

@@ -56,8 +56,9 @@ exact occurrences. Removing an entity requires review of links in the resulting
 model, not fallback to a historical entity.
 
 This choice does not select storage paths, archive layout, lifecycle record syntax,
-historical retrieval operations, replica reconciliation, or cross-protocol citation
-integration. No tooling implementation or complete requirement satisfaction is claimed.
+replica reconciliation, or cross-protocol citation integration. EM-D8 separately
+selects historical retrieval operations. No tooling implementation or complete
+requirement satisfaction is claimed.
 
 ## Relationships
 

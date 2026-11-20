@@ -66,3 +66,9 @@ design rules; the standalone protocol must state them independently.
 - EM-D7 requires a revision advance for retirement and restoration, even without
   changed descriptive meaning. Retired-model maintenance follows the same materiality
   rules; entity removal is a material membership change, not separate entity retirement.
+
+## Retrieval operations
+
+[EM-D8 retrieval rules](design/retrieval.md) define current, history, and resolve at
+model scope, with exact lookup as a resolve mode. Incomplete relevant history fails;
+retention requires reachable commits/refs, not reflogs or unreachable objects.

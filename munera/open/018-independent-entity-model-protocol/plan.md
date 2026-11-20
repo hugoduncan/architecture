@@ -12,8 +12,8 @@ when selecting Entities storage. No internal layout is selected yet.
 3. Settle the model boundary, semantic model IDs, prefixed entity identity, and isolation.
 4. Use whole-model material revisions (EM-D4) with Decisions-style numbered
    revisions, pending edits, and retained Git occurrences (EM-D5). Apply the adopted
-   materiality rules (EM-D6) and whole-model retirement/restoration (EM-D7). Complete
-   historical retrieval and replica reconciliation.
+   materiality rules (EM-D6), whole-model retirement/restoration (EM-D7), and
+   Decisions-style retrieval at model scope (EM-D8). Complete replica reconciliation.
    Include missing history and rename versus alternative.
 5. Select reference syntax, record/storage/index/glossary formats, and maintenance.
    State the selected material-revision rules independently. Do not introduce
