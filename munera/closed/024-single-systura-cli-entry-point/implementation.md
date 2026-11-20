@@ -629,3 +629,17 @@
 
 - No new actionable findings. Focused routing, admission, recovery, and viewer
   verification passed: 76 tests, exit 0.
+
+## 2026-11-19 — Closure
+
+- Closed as completed on explicit user instruction after implementation, independent
+  reviews, resolved review follow-ups, and knowledge extraction. All implementation
+  and design checklist items are complete; no unresolved blocker is recorded.
+- Knowledge extraction created exact-help and hierarchical-help memories and updated
+  the admission-test memory in commits `ddfccaf`, `6234e16`, and `0c20565`.
+- Moved the task to `munera/closed/024-single-systura-cli-entry-point/` and removed it
+  from the active plan. Existing verification evidence and limits remain unchanged;
+  the full acceptance suites were not rerun after every review follow-up.
+- The three new Addresses links remain unassessed. Closure does not establish semantic
+  approval, production readiness, Entities runtime conformance, or implemented Entities
+  or analysis operations. No runtime changes or test reruns were made for this closure.
