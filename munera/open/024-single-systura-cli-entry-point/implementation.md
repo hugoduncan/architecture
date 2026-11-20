@@ -24,3 +24,9 @@
   from `AGENTS.md`, `ramora/system-design/INDEX.md` and its relevant decision,
   embodiment, and principle documents, plus the governing Systura records cited
   in the design. These are the source paths for later review turns.
+
+## 2026-11-19 — Ambiguity design review
+
+- Ambiguity review added 2 new design steps. T4 resolves help-path selection;
+  P3 selects the Entities model identity and boundary. The follow-ups carry these
+  decisions into `design.md`; no scope change or runtime implementation was made.

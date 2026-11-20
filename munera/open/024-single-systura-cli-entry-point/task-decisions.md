@@ -35,3 +35,32 @@
   access. Task 022 showed that test-owned locks do not prove dispatcher ownership.
 - Consequences: retain direct observation and positive controls. Bound claims to
   recorded tests; do not claim semantic approval or full protocol conformance.
+
+## T4 — Select help from a leading command path without repository access
+
+- Subject: help selection when help flags occur beside invalid or incomplete input.
+- Alternatives: help at the first help flag; scan all tokens for known command names;
+  recognize only a leading command path with global-option values excluded.
+- Choice: any exact `-h` or `--help` before the first `--` selects informational
+  help, stdout text, and exit 0. For help depth, ignore those help flags between
+  command words. Before `decisions`, consume recognized global options and their
+  values, including `--root=VALUE` and `--known-conflict=VALUE`. Values are not
+  command words. A missing value, unknown option, misplaced global, or unknown
+  command stops path recognition at the last recognized level. A help flag does
+  not supply a missing option value. Never search later tokens to resume a broken
+  path. After recognizing an operation, its arguments cannot change help depth.
+  The first `--` ends help-path recognition as well as help-flag detection.
+- Examples (arguments to `scripts/systura.py`):
+  - `--help decisions review graph`: graph operation help.
+  - `decisions --help review`: review group help.
+  - `--root review decisions maintain --help`: maintain group help; `review` is a path value.
+  - `decisions unknown review --help`: Decisions help.
+  - `decisions --root /tmp review --help`: Decisions help; the global is misplaced.
+  - `--root --help`: top-level help; the global value is missing.
+  - `decisions review graph --bad --help`: graph operation help.
+  - `decisions review current -- --help`: no informational help; the final token is an operand.
+- Rationale: informational help must remain available beside invalid input, without
+  treating option values or later operands as command selections.
+- Consequences: add help-depth cases alongside the existing no-repository-access
+  observations. This rule selects help only; it does not admit invalid execution
+  arguments, change operation semantics, or interpret tokens after `--` as options.

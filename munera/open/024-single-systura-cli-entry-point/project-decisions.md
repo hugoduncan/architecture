@@ -44,3 +44,32 @@ Retain CLI-R16 prototype maturity, EM-D1 independence, current result contracts,
 viewer public-boundary obligations. Do not invent review pins or infer semantic
 approval from tests. Any additional component or changed execution policy requires
 an explicit decision and model disposition, not incidental refactoring.
+
+## P3 — Model unified routing separately from historical CLI trials
+
+- Subject: identity and boundary of the Entities model required for unified routing.
+- Alternatives: revise DCLI; revise SCLI; create an independent routing-focused model.
+- Choice: select model ID `UCLI`, name `Unified CLI routing`, and directory
+  `systura/entities/unified-cli-routing/`. Its purpose is to explain how one public
+  entry selects a Decisions capability and delegates execution to one guarded
+  invocation boundary. Include the public entry, argument/help admission, protocol
+  and capability-group routing, the guarded invocation responsibility, and the
+  handler/result contracts needed to explain their interactions. Include an entity
+  only when that responsibility or contract needs an independent reference.
+- Boundary: describe the implemented unified route and its direct contracts, not
+  a complete operation inventory or call graph. Exclude publication internals,
+  catalog parsing internals, viewer internals, and future Entities/analysis execution.
+  The Decisions groups remain distinct capability responsibilities; shared access
+  does not imply a shared protocol lifecycle. Define relationships and vocabulary
+  locally; do not import DCLI or SCLI entities.
+- Rationale: the task requires current routing evidence while preserving the
+  historical DCLI/SCLI trials. A separate model can describe this boundary without
+  rewriting those trials or claiming to refresh the whole Decisions implementation.
+- Consequences: leave DCLI and SCLI unchanged. Author UCLI records against the
+  implemented source baseline, with bounded evidence and no runtime-conformance
+  claim from record presence. This choice adds no Entities runtime tooling.
+- Model status: UCLI is selected in this task, not yet an authored model. Active,
+  archived, and retained model catalogs inspected during this review allocate only
+  DCLI and SCLI. Recheck collection-wide uniqueness before creation; report a new
+  collision rather than silently reusing an ID. This choice resolves P2's open
+  model-identity selection; P2's guarded execution choice is unchanged.
