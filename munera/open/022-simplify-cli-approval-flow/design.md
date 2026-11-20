@@ -95,6 +95,10 @@ and source-classification rejection; these semantic errors can precede a generic
 check also verifies lock exclusion during direct publication recheck and result
 handling, with successful reads after lock release.
 
+The shared CLI now has an internal `proposal_result` boundary for token-free
+preview/write results and post-write pending state. Public dispatchers do not yet
+use it; public command behavior remains unchanged.
+
 ## Scope and exclusions
 
 Cover all three Decisions CLI entry points, their maintained usage/result guidance,

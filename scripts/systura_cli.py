@@ -10,9 +10,11 @@ from pathlib import Path
 import sys
 
 try:
+    from . import systura_capture as capture
     from . import systura_catalog as catalog
     from . import systura_publish as publish
 except ImportError:
+    import systura_capture as capture
     import systura_catalog as catalog
     import systura_publish as publish
 
@@ -55,6 +57,28 @@ def envelope(root=None, head=None, state=None, scope=None, effect="read", pendin
     return {"format": "systura/2", "repository": str(root) if root else None, "head": head,
             "state": state, "scope": scope, "effect": effect, "pending": list(pending),
             "diagnostics": list(diagnostics)}
+
+
+def proposal_result(root, head, scope, compute, apply=False):
+    """Compute an optional preview or direct write under the caller's lock.
+
+    The callback captures the explicit operation inputs for this invocation.
+    Capture data stays internal; neither mode exposes a saved request or token.
+    Public dispatchers will use this boundary when their parsers migrate together.
+    """
+    publish.refuse_journal(root)
+    proposed = compute()
+    pending, diagnostics = proposed.pending, proposed.diagnostics
+    if apply:
+        publish.apply_proposal(root, proposed, compute)
+        _, catalogs, pending = capture.current_state(root, head)
+        diagnostics = catalogs["working"].diagnostics
+    result = envelope(root, head, "working", scope, "write" if apply else "preview",
+                      pending, diagnostics)
+    result.update(operation=proposed.request["operation"], applied=apply,
+                  changed=[item["path"] for item in proposed.request["proposal"]],
+                  diffs=publish.diffs(proposed.before, proposed.after))
+    return result
 
 
 def error_result(context, code, message, detail=None, diagnostics=()):

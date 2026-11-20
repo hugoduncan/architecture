@@ -20,6 +20,8 @@
     publisher so all current writers exercise the shared execution boundary.
   - [x] Add public semantic-input usage checks independent of saved-request contents.
     Keep legacy tampering tests until their transport is removed.
+  - [x] Add a shared invocation-local CLI result boundary with token-free preview/write
+    payloads and post-write pending state; verify with real repositories.
   - [ ] Switch all three entry points and their tests together; then remove the old
     publisher signature, saved-request loader, and token transport.
 - [ ] Align authoring, maintenance, relationship build, help, and obsolete-syntax errors.

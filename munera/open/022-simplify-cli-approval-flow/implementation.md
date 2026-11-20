@@ -334,3 +334,25 @@ Verification: `python3 -m unittest tests.test_systura_direct_publication
 lock contract, not a public direct-apply interface. The coordinated three-entry-point
 migration, saved-request test migration, transport removal, and maintained guidance
 remain the next runtime slice; no blocker or new policy decision was found.
+
+
+## 2026-11-19 — Shared direct-result boundary
+
+Added `systura_cli.proposal_result` in the existing CLI component. It computes a
+proposal, optionally applies it through the guarded publisher, and returns the
+planned token-free payload. Write results obtain pending IDs and diagnostics from
+the post-write catalog. The caller must retain the operation lock. Public dispatchers
+remain unchanged; the next slice must connect all three and migrate legacy fixtures
+together. No new component, dependency, or policy choice was introduced.
+
+A real-repository test verifies non-mutating preview, current-input application,
+result modes/diffs, internal capture data, pending state, and HEAD/index preservation.
+An initial assertion incorrectly expected unchanged body text inside the bounded
+unified diff; the corrected assertion checks the resulting file. No mocks were used.
+Clojure checks do not apply to these Python changes. No additional handoff metadata
+was supplied.
+
+Verification: `python3 -m unittest tests.test_systura_direct_publication
+ tests.test_systura_operation_lock tests.test_systura_viewer_contract` passed
+44 tests in 18.298 s. `git diff --check` passed. This is internal integration evidence,
+not public-interface acceptance.

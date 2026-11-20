@@ -7,6 +7,7 @@ import sys
 
 from scripts import systura_authoring as authoring
 from scripts import systura_catalog as catalog
+from scripts import systura_cli as cli
 from scripts import systura_publish as publish
 from tests.systura_fixtures import R1, PinRepository, tree_state
 
@@ -17,6 +18,32 @@ class DirectPublicationTests(PinRepository):
         arguments = authoring.revision_arguments(
             "R1", material, "continuing-requirement" if material else None)
         return authoring.revision_proposal(root, head, arguments, [])
+
+    def test_direct_result_preview_and_write_keep_capture_internal(self):
+        root, head = catalog.repository(self.root)
+        original = tree_state(root)
+        with publish.operation_lock(root):
+            preview = cli.proposal_result(root, head, "revision", self.proposal)
+        self.assertEqual(original, tree_state(root))
+        self.write(R1, self.read(R1).replace("Text.", "Current text."))
+        index = tree_state(root)[1]
+        with publish.operation_lock(root):
+            written = cli.proposal_result(root, head, "revision", self.proposal, apply=True)
+        for result, effect, applied in ((preview, "preview", False), (written, "write", True)):
+            self.assertEqual("systura/2", result["format"])
+            self.assertEqual("working", result["state"])
+            self.assertEqual("revision", result["scope"])
+            self.assertEqual(effect, result["effect"])
+            self.assertIs(applied, result["applied"])
+            self.assertEqual([R1], result["changed"])
+            self.assertIn("+Revision: 2", result["diffs"][R1])
+            self.assertNotIn("request", result)
+            self.assertNotIn("token", result)
+        self.assertIn("R1", written["pending"])
+        self.assertIn("Current text.", self.read(R1))
+        self.assertEqual(index, tree_state(root)[1])
+        self.assertEqual(head, self.git("rev-parse", "HEAD").strip())
+        self.assertFalse(publish.journal_path(root).exists())
 
     def test_apply_uses_current_inputs_not_an_earlier_preview(self):
         earlier = self.proposal()

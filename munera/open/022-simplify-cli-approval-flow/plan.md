@@ -16,6 +16,8 @@
    The temporary saved-preview adapter now delegates execution to `apply_proposal`;
    cross-invocation checks remain in that adapter until its removal. Next, switch
    all three callers and their fixtures together before removing legacy transport.
+   Use `systura_cli.proposal_result` for the shared token-free result construction;
+   it is tested internally but not yet connected to public dispatchers.
    Keep validated proposal construction and execution-time rechecks separate from
    removed cross-invocation preview binding. Remove obsolete token transport used
    only by the old interface; do not remove capture or recovery data it shared.
