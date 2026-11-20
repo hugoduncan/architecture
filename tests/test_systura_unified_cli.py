@@ -215,35 +215,45 @@ class UnifiedBarrierAdmissionTests(RepoFixture):
                 with guard:
                     for conflict in ('absent', 'malformed.json'):
                         flags = ['--known-conflict', str(root / conflict)]
-                        for words in [*MALFORMED_HELP, [], ['entities'], ['decisions', 'review', 'status'],
-                                      ['decisions', 'maintain', 'recover'],
-                                      ['decisions', 'relationships', 'check', '--apply']]:
-                            result = call(ENTRY, root, [*flags, *words])
-                            self.assertEqual(2, result.returncode, result.stdout)
-                            self.assertEqual('', result.stderr)
-                            self.assertEqual('', result.git_trace)
-                            body = json.loads(result.stdout)
-                            self.assertEqual(('systura/2', 'usage', None),
-                                             (body['format'], body['error']['code'], body['repository']))
-                        for words in ([], ['decisions'], ['decisions', 'review'],
+                        # The full spelling/depth matrix runs outside Git. Here,
+                        # sample each group at the repository admission boundary.
+                        for words in (
+                                ['decisions', 'review', 'graph', '--hel'],
+                                ['decisions', 'maintain', 'recover', '--apply', '-hh'],
+                                ['decisions', 'relationships', 'check', '--help=true'],
+                                ['decisions', 'review', 'status'],
+                                ['decisions', 'maintain', 'recover'],
+                                ['decisions', 'relationships', 'check', '--apply']):
+                            with self.subTest(words=words, conflict=conflict):
+                                result = call(ENTRY, root, [*flags, *words])
+                                self.assertEqual(2, result.returncode, result.stdout)
+                                self.assertEqual('', result.stderr)
+                                self.assertEqual('', result.git_trace)
+                                body = json.loads(result.stdout)
+                                self.assertEqual(('systura/2', 'usage', None),
+                                                 (body['format'], body['error']['code'], body['repository']))
+                        for words in (['decisions', 'review'],
                                       ['decisions', 'maintain', 'recover'],
                                       ['decisions', 'relationships', 'check']):
                             for flag in ('-h', '--help'):
-                                result = call(ENTRY, root, [*flags, *words, flag])
-                                assert_help(self, result, ' ' + ' '.join(words) if words else '')
+                                arguments = [*words, flag]
+                                with self.subTest(words=arguments, conflict=conflict):
+                                    result = call(ENTRY, root, [*flags, *arguments])
+                                    assert_help(self, result, ' ' + ' '.join(words))
                     if barrier == 'none':
                         self.assertFalse(lock.exists())
                     for words in (['review', 'graph'], ['maintain', 'reindex', '--non-material'],
                                   ['relationships', 'check']):
-                        result = call(ENTRY, root, ['decisions', *words])
-                        self.assertIn('rev-parse', result.git_trace)
-                        body = json.loads(result.stdout)
-                        if barrier == 'none':
-                            self.assertEqual(0, result.returncode, body)
-                        else:
-                            self.assertEqual(2, result.returncode, body)
-                            expected = 'writer-busy' if barrier in ('lock', 'both') else 'recovery-required'
-                            self.assertEqual(expected, body['error']['code'])
+                        with self.subTest(words=['decisions', *words], conflict=None):
+                            result = call(ENTRY, root, ['decisions', *words])
+                            self.assertIn('rev-parse', result.git_trace)
+                            body = json.loads(result.stdout)
+                            if barrier == 'none':
+                                self.assertEqual(0, result.returncode, body)
+                            else:
+                                self.assertEqual(2, result.returncode, body)
+                                expected = 'writer-busy' if barrier in ('lock', 'both') else 'recovery-required'
+                                self.assertEqual(expected, body['error']['code'])
                 if journal.exists():
                     self.assertEqual(b'invalid journal', journal.read_bytes())
                     journal.unlink()

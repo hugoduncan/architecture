@@ -583,3 +583,15 @@
 ## 2026-11-19 — Test-shaper economy review
 
 - Added 1 step to be addressed.
+
+## 2026-11-19 — Test-shaper follow-up
+
+- Addressed 1 review step. Reduced barrier calls from 452 to 108: 6 rejection
+  cases and 6 exact-help cases × 4 barriers × 2 conflict inputs, plus 12 valid
+  controls. All groups, both help flags, lock/journal precedence, Git traces,
+  and preservation checks remain. Subtests identify arguments and conflict input.
+  The full outside-Git grammar and exact-help matrices are unchanged.
+- `python3 -m unittest tests.test_systura_unified_cli`: 8 tests passed, 11.221s.
+  Barrier test plus protocol-scope, unified-operations, parser-composition, and
+  legacy-entry suites: 18 tests passed, 16.340s. Both runs exited 0;
+  `git diff --check` passed. No runtime, design, or component changes.

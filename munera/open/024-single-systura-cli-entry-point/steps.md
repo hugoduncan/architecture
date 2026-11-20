@@ -108,7 +108,7 @@ complete these items.
 
 ## Test-shaper review follow-up — 2026-11-19
 
-- [ ] Reduce redundant process combinations in
+- [x] Reduce redundant process combinations in
   `tests/test_systura_unified_cli.py::UnifiedBarrierAdmissionTests.test_help_and_rejection_precede_repository_barriers`.
   The test launches 452 CLI processes: 40 malformed-help cases plus 5 other
   invalid cases across 4 barrier states and 2 conflict inputs, 80 help calls,
@@ -123,3 +123,6 @@ complete these items.
   Give each selected case a subtest label with its arguments and conflict input
   so a failure identifies the violated boundary. Record the reduced process count
   and focused test results; do not remove the exact-help regression coverage.
+
+  Completed: 108 CLI processes instead of 452; focused verification passed.
+  See the test-shaper follow-up entry in implementation.md.
