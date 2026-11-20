@@ -836,3 +836,8 @@ not claimed. Recovery and external-write evidence limits remain explicit in the 
 ## 2026-11-19 — Final test re-review
 
 - No new actionable issues. The 199 focused CLI and viewer contract/process tests passed.
+
+## 2026-11-19 — Test-shaper verification pass
+
+- No new actionable issues. Fresh runs passed 147 focused tests in 86.364 s and
+  52 maintenance tests in 97.492 s.
