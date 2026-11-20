@@ -23,9 +23,9 @@ even beside otherwise invalid arguments. A help-like operand after `--` is data.
 Top-level, scoped, and operation help must show the new grammar and state that only
 Decisions operations are supported. Do not change result fields or `systura/2`.
 
-Slices 2 and 3 are implemented and verified. Viewer reads now use the scoped CLI,
-including the storage-layout adapter case. The next slice checks safety and protocol
-isolation.
+Slices 2–4 are implemented and verified. Viewer reads use the scoped CLI. Safety
+regressions and absent/malformed Entities isolation checks pass. The next slice
+migrates maintained guidance and records the enduring transition decision.
 
 ### Callers and evidence
 

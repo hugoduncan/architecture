@@ -153,6 +153,53 @@ class StorageLayoutTests(RepoFixture):
                              "--non-material", code=2)["error"]
         self.assertEqual("invalid-maintenance", error["code"])
 
+    def test_scoped_results_are_identical_without_or_with_malformed_entities(self):
+        self.write_layout(NEW, NEW_MODEL)
+        head = self.repo.commit("migrated")
+        results = []
+        decisions = []
+        for malformed in (False, True):
+            with self.subTest(malformed_entities=malformed):
+                self.repo.git("reset", "--hard", head)
+                entities = {}
+                if malformed:
+                    entities = {
+                        "systura/entities/requirements-index.tsv": b"invalid catalog\n",
+                        "systura/entities/example/model.md": b"\xffinvalid model\n",
+                        "systura/entities/example/R1.md": b"# R1\nRevision: invalid\n",
+                    }
+                    for path, content in entities.items():
+                        target = self.repo.root / path
+                        target.parent.mkdir(parents=True, exist_ok=True)
+                        target.write_bytes(content)
+                else:
+                    self.assertFalse((self.repo.root / "systura/entities").exists())
+                before = tree_state(self.repo.root)
+                observed = [self.repo.cli("graph"), self.repo.cli("validate"),
+                            self.command("systura_relationships.py", "check")]
+                self.assertEqual(before, tree_state(self.repo.root))
+                for script, args in (
+                    ("systura_relationships.py", ("build",)),
+                    ("systura_maintain.py", ("reindex", "--non-material")),
+                    ("systura_review.py", ("revision", "R1", "--material",
+                                           "--reason", "continuing-requirement")),
+                ):
+                    preview_state = tree_state(self.repo.root)
+                    observed.append(self.command(script, *args))
+                    self.assertEqual(preview_state, tree_state(self.repo.root))
+                    observed.append(self.command(script, *args, "--apply"))
+                after, index = tree_state(self.repo.root)
+                self.assertEqual(before[1], index)
+                self.assertEqual(head, self.repo.git("rev-parse", "HEAD"))
+                self.assertEqual(entities, {p: b for p, b in after.items()
+                                            if p.startswith("systura/entities/")})
+                self.assertIn(b"Revision: 2", after[f"{NEW}/{NEW_MODEL}/requirements/R1-record.md"])
+                results.append(observed)
+                decisions.append({p: b for p, b in after.items() if p.startswith(NEW + "/")})
+        # The same HEAD and root permit comparison of the complete public results.
+        self.assertEqual(results[0], results[1])
+        self.assertEqual(decisions[0], decisions[1])
+
     def test_mixed_roots_fail_in_working_index_head_and_retained_history(self):
         for state in ("working", "index", "head", "retained"):
             with self.subTest(state=state):

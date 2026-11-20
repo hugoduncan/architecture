@@ -28,9 +28,9 @@ these items. Record verification and commit references in
 
 ## Slice 4 — Safety and protocol isolation
 
-- [ ] Run scoped representative review reads and authoring preview/apply, relationship check/build preview/apply, and maintenance reindex preview/apply/recovery in temporary repositories; assert effects, operation scopes, defaults, JSON fields, and unstaged publication remain unchanged using existing integration suites.
-- [ ] Extend storage-layout coverage to run representative Decisions reads and preview/apply with no Entities store and with malformed unrelated Entities content; assert identical Decisions results apart from repository provenance and unchanged Entities bytes.
-- [ ] Run existing direct-publication, operation-lock, capture, authoring, pin, revision, maintenance, history, status, conflicts, and storage-layout suites; retain tests of dispatcher-owned locking through publication and result construction, recovery barriers, revisions/pins, and unrelated-file preservation.
+- [x] Run scoped representative review reads and authoring preview/apply, relationship check/build preview/apply, and maintenance reindex preview/apply/recovery in temporary repositories; assert effects, operation scopes, defaults, JSON fields, and unstaged publication remain unchanged using existing integration suites.
+- [x] Extend storage-layout coverage to run representative Decisions reads and preview/apply with no Entities store and with malformed unrelated Entities content; assert identical Decisions results apart from repository provenance and unchanged Entities bytes.
+- [x] Run existing direct-publication, operation-lock, capture, authoring, pin, revision, maintenance, history, status, conflicts, and storage-layout suites; retain tests of dispatcher-owned locking through publication and result construction, recovery barriers, revisions/pins, and unrelated-file preservation.
 
 ## Slice 5 — Guidance and decision record
 

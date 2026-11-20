@@ -197,3 +197,34 @@ Git history as `docs: record task 023 caller inventory and baseline`.
   safety regression set. Guidance and the enduring transition decision remain
   pending. No blocker or design deviation. `git diff --check` passed; only the
   adapter, its tests, task artifacts, and current orientation changed.
+
+## 2026-11-19 — Slice 4: safety and protocol isolation
+
+- Added a real-process storage-layout test that compares complete read, preview,
+  and apply results with absent Entities storage and malformed unrelated Entities
+  files. The same root and HEAD permit exact result comparison without filtering
+  provenance. Graph, validate, relationship check/build, maintenance reindex, and
+  material revision results and published Decisions bytes match. Preview preserves
+  the tree; apply preserves HEAD, index entries, and exact Entities bytes.
+- The first regression run found two raw history calls missed by slice 2 (shallow
+  clone and actual-repository resolution). Added explicit `decisions` to both;
+  they now reach history checks instead of failing with usage errors.
+- Verification: the new test alone passed (exit 0, 1 test, 5.235 seconds). Ran:
+
+  ```sh
+  python3 -m unittest tests.test_systura_direct_publication tests.test_systura_operation_lock tests.test_systura_capture tests.test_systura_authoring tests.test_systura_pin tests.test_systura_revision tests.test_systura_revisions tests.test_systura_maintain tests.test_systura_history tests.test_systura_status tests.test_systura_conflicts tests.test_systura_storage_layout tests.test_systura_review
+  ```
+
+  Initial run: exit 1, 228 tests, one failure and one error from the missed callers.
+  After migration: exit 0, **228 tests in 233.013 seconds**, no failures or skips.
+  Existing checks cover preview/write envelopes and scopes, unstaged publication,
+  explicit recovery and journal barriers, dispatcher-owned locks through recheck
+  and result construction, capture, pins/revisions, conflicts, and preservation.
+- No runtime semantics, schema, dependency, component, or design choice changed.
+  Tests use real repositories and processes, without mocks. Clojure standards were
+  read; no Clojure or Babashka files changed. No blocker or scope deviation.
+- Next: slice 5 must migrate maintained guidance and record P1 in the CLI model.
+  Slice 6 still requires the full bounded acceptance run and evidence mapping.
+  These checks do not establish semantic approval, full conformance, or completion
+  of CLI-D3. `git diff --check` passed; the slice diff contains only tests, task
+  evidence, and task-plan orientation. Commit: `test: verify scoped Decisions safety and Entities isolation`.
