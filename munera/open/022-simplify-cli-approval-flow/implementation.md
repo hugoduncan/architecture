@@ -753,3 +753,7 @@ inspected. Relationship check passed with exact indexes and 169 unassessed links
 Clojure-specific checks do not apply. All implementation checklist items are done;
 no next implementation slice is required. Task closure and semantic approval are
 not claimed. Recovery and external-write evidence limits remain explicit in the review.
+
+## 2026-11-19 — Independent implementation review
+
+- Added 2 steps to be addressed.
