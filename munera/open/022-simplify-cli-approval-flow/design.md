@@ -102,8 +102,9 @@ The authoring module now checks direct shell commands, writer lock/journal refus
 semantic admission in both modes, and preservation of obsolete caller files.
 The maintenance suite now uses direct inputs and current-state application, retaining
 navigation, lifecycle, semantic rejection, and recovery checks.
-Migration is not complete: shared legacy fixtures still require conversion or removal,
-and maintained guides still describe the old interface.
+Shared legacy transport helpers are removed. Line-ending, unsafe-mode, numeric,
+model/storage, and catalog tests now use direct inputs. Maintained guides still
+describe the old interface; full regression and acceptance review remain open.
 The full regression attempt failed and timed out; focused new-interface checks pass.
 Do not infer completion from the runtime switch alone.
 

@@ -361,7 +361,9 @@ class GitCliTests(unittest.TestCase):
         index.unlink()
         self.assertEqual([catalog.RELATIONSHIP_INDEX], self.cli("build")["changed"])
         self.assertFalse(index.exists())
-        self.assertEqual("usage", self.cli("build", "--apply", code=2)["error"]["code"])
+        applied = self.cli("build", "--apply")
+        self.assertEqual(("write", True), (applied["effect"], applied["applied"]))
+        self.assertEqual(b"D1\taddresses\tR1\nD1\taffects\tQ1\n", index.read_bytes())
 
     def test_invalid_working_catalog_fails_with_input_state_and_preserves_index(self):
         decision = self.root / "systura/decisions/example/decisions/D1-record.md"

@@ -51,7 +51,7 @@ class DecimalLimitTests(RepoFixture):
                 self.assertEqual('A', result['error']['detail']['id'])
             for option in ('--revision', '--prepared-revision'):
                 with self.subTest(digits=digits, boundary=option):
-                    result = self.invoke('preview-pin', 'B', 'depends-on', 'A', option, number)
+                    result = self.invoke('pin', 'B', 'depends-on', 'A', option, number)
                     self.assertEqual('usage', result['error']['code'])
 
     def test_maximum_round_trips_and_allocation_overflow_is_structured(self):
@@ -65,6 +65,6 @@ class DecimalLimitTests(RepoFixture):
         resolved = self.invoke('resolve', 'A@' + number, code=0)
         self.assertEqual(int(number), resolved['revision'])
         self.assertTrue(resolved['occurrences'])
-        result = self.invoke('preview-revision', 'A', '--material', '--reason', 'complete-unknown')
+        result = self.invoke('revision', 'A', '--material', '--reason', 'complete-unknown')
         self.assertEqual('invalid-catalog', result['error']['code'])
         self.assertEqual('A', result['error']['detail']['id'])

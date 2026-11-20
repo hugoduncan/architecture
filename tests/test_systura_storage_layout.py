@@ -57,12 +57,9 @@ class StorageLayoutTests(RepoFixture):
 
     def publish(self, script, *args):
         before = tree_state(self.repo.root)
-        preview = self.command(script, *args)
+        self.command(script, *args)
         self.assertEqual(before, tree_state(self.repo.root))
-        saved = self.repo.root.parent / "preview.json"
-        saved.write_text(json.dumps(preview))
-        result = self.command(script, *args, "--apply", "--preview", saved,
-                              "--token", preview["token"])
+        result = self.command(script, *args, "--apply")
         self.assertEqual(before[1], tree_state(self.repo.root)[1])
         return result
 
@@ -127,7 +124,7 @@ class StorageLayoutTests(RepoFixture):
         before = tree_state(self.repo.root)
         for script, args in (("systura_relationships.py", ("build",)),
                              ("systura_maintain.py", ("reindex", "--non-material")),
-                             ("systura_review.py", ("preview-revision", "R1", "--material",
+                             ("systura_review.py", ("revision", "R1", "--material",
                                                     "--reason", "continuing-requirement"))):
             self.assertEqual("invalid-catalog", self.command(script, *args, code=2)["error"]["code"])
             self.assertEqual(before, tree_state(self.repo.root))
@@ -234,20 +231,17 @@ class StorageLayoutTests(RepoFixture):
                          (error["code"], error["detail"]["input_state"], error["detail"]["location"]))
         self.assertEqual(before, tree_state(self.repo.root))
 
-    def test_old_catalog_addition_invalidates_capture_and_saved_publication(self):
+    def test_old_catalog_addition_invalidates_capture_and_direct_publication(self):
         self.write_layout(NEW, NEW_MODEL)
         self.repo.commit("migrated")
-        preview = self.command("systura_relationships.py", "build")
-        saved = self.repo.root.parent / "preview.json"
-        saved.write_text(json.dumps(preview))
+        self.command("systura_relationships.py", "build")
         before_capture, *_ = capture.read_capture(self.repo.root, self.repo.git("rev-parse", "HEAD"))
         self.repo.put("systura/requirements-index.tsv", "")
         before = tree_state(self.repo.root)
         with self.assertRaises(catalog.CatalogError) as raised:
             capture.recheck(self.repo.root, before_capture)
         self.assertEqual("capture-race", raised.exception.code)
-        error = self.command("systura_relationships.py", "build", "--apply", "--preview", saved,
-                             "--token", preview["token"], code=2)["error"]
+        error = self.command("systura_relationships.py", "build", "--apply", code=2)["error"]
         self.assertEqual("invalid-catalog", error["code"])
         self.assertEqual(before, tree_state(self.repo.root))
         self.assertFalse(publish.journal_path(self.repo.root).exists())

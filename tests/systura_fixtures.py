@@ -289,18 +289,6 @@ class PinRepository(unittest.TestCase):
         self.assertEqual(code, result.returncode, result.stdout + result.stderr)
         return json.loads(result.stdout)
 
-    def preview(self, *args, code=0):
-        result = self.run_cli("preview-pin", *args, code=code)
-        saved = self.outside / "pin.json"
-        saved.write_text(json.dumps(result))
-        return result, saved
-
-    def apply(self, saved, token, *extra, code=0):
-        return self.run_cli(*extra, "apply-pin", "--preview", saved, "--token", token, code=code)
-
-    def error(self, *args):
-        return self.preview(*args, code=2)[0]["error"]
-
     def bump(self, path, old, new):
         self.write(path, self.read(path).replace(f"Revision: {old}", f"Revision: {new}"))
 

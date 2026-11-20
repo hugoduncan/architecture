@@ -1,7 +1,5 @@
 """Real-Git model-index mode regressions for review R20."""
 
-import json
-
 from scripts import systura_catalog as catalog
 from scripts import systura_publish as publish
 from tests.systura_fixtures import PinRepository, git_in, tree_state
@@ -14,9 +12,6 @@ class IndexModes(PinRepository):
         for state in ("index", "head", "retained", "retained-only"):
             for path in (*catalog.INDEXES, catalog.RELATIONSHIP_INDEX):
                 with self.subTest(state=state, path=path):
-                    preview = self.run_cli("preview-revision", *material)
-                    saved = self.outside / "revision.json"
-                    saved.write_text(json.dumps(preview))
                     target = self.root / path
                     original = target.read_bytes() if target.exists() else b""
                     target.parent.mkdir(parents=True, exist_ok=True)
@@ -46,8 +41,8 @@ class IndexModes(PinRepository):
                             self.commit()
                     before = tree_state(self.root)
                     index_bytes = (self.root / ".git/index").read_bytes()
-                    commands = [("history", "R1"), ("preview-revision", *material),
-                                ("apply-revision", "--preview", saved, "--token", preview["token"])]
+                    commands = [("history", "R1"), ("revision", *material),
+                                ("revision", *material, "--apply")]
                     if state in ("head", "index"):
                         commands += [("validate",), ("graph", "--state", "working")]
                     for args in commands:
@@ -71,4 +66,4 @@ class IndexModes(PinRepository):
     def test_absent_optional_indexes_remain_supported(self):
         self.run_cli("validate")
         self.run_cli("history", "R1")
-        self.run_cli("preview-revision", "R1", "--material", "--reason", "continuing-requirement")
+        self.run_cli("revision", "R1", "--material", "--reason", "continuing-requirement")

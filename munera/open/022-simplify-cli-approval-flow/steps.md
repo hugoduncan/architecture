@@ -10,7 +10,7 @@
   successor/lifecycle allocations and indexes.
 - [x] Specify command/result mappings and affected callers before implementation
   (interface-plan.md).
-- [ ] Implement direct guarded publication and remove saved-preview/token transport.
+- [x] Implement direct guarded publication and remove saved-preview/token transport.
   - [x] Add and verify an invocation-local publication boundary.
   - [x] Verify real pin, init, and maintenance proposals through the new boundary,
     including unrelated staged/working preservation and lifecycle prerequisites.
@@ -28,8 +28,8 @@
     tuple conversion and reconstruction.
   - [x] Switch all three entry points and public family checks; remove the old
     publisher signature, saved-request loader, schema module, and token transport.
-  - [ ] Migrate remaining legacy fixtures and suites; replace saved-request tampering
-    checks with direct semantic/capture checks. Full regression is currently failing.
+  - [x] Migrate remaining legacy fixtures and suites; replace saved-request tampering
+    checks with direct semantic/capture checks. Full regression remains unverified.
     - [x] Migrate revision tests to explicit inputs, current-state allocation, and
       obsolete-syntax refusal; retain unavailable-history and judgment coverage.
     - [x] Migrate init-marker tests to direct inputs, current-draft application,
@@ -44,7 +44,8 @@
     - [x] Migrate remaining authoring shell examples, writer admission, and saved-request
       checks to direct inputs and obsolete-transport refusal.
     - [x] Migrate maintenance suites to direct inputs and current-state application.
-    - [ ] Remove or migrate remaining shared legacy fixture helpers and callers.
+    - [x] Remove or migrate remaining shared legacy fixture helpers and callers.
+      Line-ending, unsafe-mode, numeric, model/storage, and catalog checks pass.
 - [ ] Align authoring, maintenance, relationship build, help, and obsolete-syntax errors.
 - [ ] Update maintained guidance and current model descriptions.
 - [ ] Verify each write family, semantic rejection, preservation, races, and recovery.

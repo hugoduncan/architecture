@@ -104,15 +104,10 @@ class ModelStoragePreservationTests(RepoFixture):
         return payload
 
     def publish(self, script, *args):
-        import json
-
         before = tree_state(self.repo.root)
-        preview = self.command(script, *args)
+        self.command(script, *args)
         self.assertEqual(before, tree_state(self.repo.root))
-        saved = self.repo.root.parent / "preview.json"
-        saved.write_text(json.dumps(preview))
-        return self.command(script, *args, "--apply", "--preview", str(saved),
-                            "--token", preview["token"])
+        return self.command(script, *args, "--apply")
 
     def test_coherent_build_and_reindex_preserve_exact_storage_and_staging(self):
         before = tree_state(self.repo.root)

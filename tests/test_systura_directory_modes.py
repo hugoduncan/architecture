@@ -1,7 +1,5 @@
 """Real-Git scan-ancestor mode regressions for review R21."""
 
-import json
-
 from scripts import systura_publish as publish
 from tests.systura_fixtures import PinRepository, git_in, tree_state
 
@@ -21,9 +19,6 @@ class DirectoryModes(PinRepository):
         for state in ("index", "head", "retained", "retained-only"):
             for path, mode in cases:
                 with self.subTest(state=state, path=path, mode=mode):
-                    preview = self.run_cli("preview-revision", *material)
-                    saved = self.outside / "revision.json"
-                    saved.write_text(json.dumps(preview))
                     scratch = self.outside / "scratch-index"
                     scratch.unlink(missing_ok=True)
                     env = {"GIT_INDEX_FILE": str(scratch)}
@@ -55,8 +50,8 @@ class DirectoryModes(PinRepository):
                     # Working paths stay real directories, including for HEAD/index.
                     before = tree_state(self.root)
                     index_bytes = (self.root / ".git/index").read_bytes()
-                    commands = [("history", "R1"), ("preview-revision", *material),
-                                ("apply-revision", "--preview", saved, "--token", preview["token"])]
+                    commands = [("history", "R1"), ("revision", *material),
+                                ("revision", *material, "--apply")]
                     if state in ("index", "head"):
                         commands += [("validate",), ("graph", "--state", "working")]
                     for args in commands:

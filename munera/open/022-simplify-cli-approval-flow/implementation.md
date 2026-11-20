@@ -586,3 +586,26 @@ Verification: `python3 -m unittest tests.test_systura_maintain` passed 52 tests
 (105.628 s). `python3 -m unittest tests.test_systura_direct_publication
  tests.test_systura_viewer_contract` passed 38 tests (21.117 s).
 `git diff --check` passed.
+
+
+## 2026-11-19 — Shared fixture and remaining caller migration
+
+Removed unused saved-pin helpers from PinRepository. Migrated line-ending,
+index/directory safety, numeric admission, model/storage, and catalog tests to current
+commands and direct inputs. These checks retain real Git/files and state assertions,
+without mocks. No runtime, component, dependency, or policy changed. Clojure-specific
+checks do not apply. No additional actor-step or PR metadata was supplied.
+
+Verification: the line_endings, index_modes, directory_modes, model_migration,
+storage_layout, and decimal_limits modules passed 27 tests (152.675 s).
+The authoring, direct_publication, and viewer_contract modules passed 58 tests
+(39.581 s). The catalog module passed 32 tests (9.561 s). All commands used
+`python3 -m unittest tests.test_systura_<module>`. `git diff --check` passed.
+
+Full `python3 -m unittest discover -s tests` ran for over ten minutes without a
+summary and was terminated. A fail-fast verbose run identified its first failure:
+the catalog test still expected direct build apply to fail. That assertion now
+checks write mode and exact published bytes; the catalog module passes. Full
+regression is not established. Next slice must update maintained guidance and run
+bounded CLI regression separately from browser discovery, then finish acceptance
+review. Remaining old command spellings in tests are deliberate refusal cases.

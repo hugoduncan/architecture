@@ -15,13 +15,11 @@ class LineEndingTests(PinRepository):
         self.assertEqual(0, result.returncode, result.stdout + result.stderr)
         return json.loads(result.stdout)
 
-    def round_trip(self, preview, apply, script=REVIEW):
+    def round_trip(self, operation, script=REVIEW):
         before = tree_state(self.root)
-        response = self.cli(script, *preview)
+        response = self.cli(script, *operation)
         self.assertEqual(before, tree_state(self.root))
-        saved = self.outside / 'preview.json'
-        saved.write_text(json.dumps(response))
-        applied = self.cli(script, *apply, '--preview', saved, '--token', response['token'])
+        applied = self.cli(script, *operation, '--apply')
         self.assertEqual(response['changed'], applied['changed'])
         self.assertFalse(publish.journal_path(self.root).exists())
         return response, applied
@@ -41,23 +39,21 @@ class LineEndingTests(PinRepository):
                 self.run_cli('validate')
                 before = tree_state(self.root)
                 response, applied = self.round_trip(
-                    ('preview-revision', 'D1', '--non-material'), ('apply-revision',))
+                    ('revision', 'D1', '--non-material'))
                 self.assertEqual([], response['changed'])
                 self.assertEqual(before, tree_state(self.root))
                 self.assertEqual(body, (self.root / D1).read_bytes())
                 self.assertEqual([], applied['pending'])
                 unpinned = body
-                self.round_trip(('preview-pin', 'D1', 'addresses', 'R1', '--revision', '1',
-                                 '--affirm-reconciled', '--source-classification', 'non-material'),
-                                ('apply-pin',))
+                self.round_trip(('pin', 'D1', 'addresses', 'R1', '--revision', '1',
+                                 '--affirm-reconciled', '--source-classification', 'non-material'))
                 expected = unpinned.replace(b'[R1 ', b'[R1@1 ')
                 self.assertEqual(expected, (self.root / D1).read_bytes())
                 response, _ = self.round_trip(
-                    ('preview-pin', 'D1', 'addresses', 'R1', '--revision', '1',
-                     '--affirm-reconciled', '--source-classification', 'non-material'), ('apply-pin',))
+                    ('pin', 'D1', 'addresses', 'R1', '--revision', '1',
+                     '--affirm-reconciled', '--source-classification', 'non-material'))
                 self.assertEqual([], response['changed'])
-                self.round_trip(('preview-revision', 'D1', '--material', '--reason', 'complete-unknown'),
-                                ('apply-revision',))
+                self.round_trip(('revision', 'D1', '--material', '--reason', 'complete-unknown'))
                 self.assertEqual(expected.replace(b'Revision: 1', b'Revision: 2'),
                                  (self.root / D1).read_bytes())
 
@@ -69,11 +65,11 @@ class LineEndingTests(PinRepository):
                 (self.root / R1).write_bytes(body)
                 self.commit()
                 archived = R1.replace('/R1-', '/archived/R1-')
-                self.round_trip(('retire', 'R1'), ('retire', 'R1', '--apply'), MAINTAIN)
+                self.round_trip(('retire', 'R1'), MAINTAIN)
                 self.assertEqual(body.replace(b'Revision: 1', b'Revision: 2'),
                                  (self.root / archived).read_bytes())
                 self.commit()
-                self.round_trip(('restore', 'R1'), ('restore', 'R1', '--apply'), MAINTAIN)
+                self.round_trip(('restore', 'R1'), MAINTAIN)
                 self.assertEqual(body.replace(b'Revision: 1', b'Revision: 3'),
                                  (self.root / R1).read_bytes())
                 # Return to the initial active revision for the next subtest.
@@ -81,12 +77,11 @@ class LineEndingTests(PinRepository):
                 draft = 'systura/decisions/example/requirements/R5-new.md'
                 raw = ending.join((b'# R5 New', b'', b'Unchanged prose.', b''))
                 (self.root / draft).write_bytes(raw)
-                self.round_trip(('preview-init-marker', 'R5', '--path', draft), ('init-marker',))
+                self.round_trip(('init-marker', 'R5', '--path', draft))
                 expected = raw.replace(ending + ending,
                                        ending + ending + b'Revision: 1' + ending + ending, 1)
                 self.assertEqual(expected, (self.root / draft).read_bytes())
-                response, _ = self.round_trip(('preview-init-marker', 'R5', '--path', draft),
-                                              ('init-marker',))
+                response, _ = self.round_trip(('init-marker', 'R5', '--path', draft))
                 self.assertEqual([], response['changed'])
                 self.git('reset', '--hard', 'HEAD')
                 (self.root / draft).unlink()

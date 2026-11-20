@@ -15,11 +15,12 @@
    Relationship build now exposes its existing proposal construction for reuse.
    All three public dispatchers now use `systura_cli.proposal_result`; the saved
    request loader, adapter, token presentation, and schema module are removed.
-   Public family and semantic-input checks pass. Next, migrate the remaining legacy
-   fixtures and tests (revision, init-marker, pin, conflict, and lock suites migrated; relationship-build fixture and publication tests migrated; authoring and maintenance modules migrated), replacing transport-tampering assertions with direct-input
-   or execution-capture checks. Do not restore compatibility transport for tests.
-   This separates runtime migration from the larger fixture conversion; the full
-   suite is not yet passing. Preserve capture and recovery validation.
+   Public family and semantic-input checks pass. Legacy fixture and caller migration
+   is complete, including line-ending, unsafe-mode, numeric, model/storage, and catalog
+   checks. Shared saved-request helpers are removed. Full discovery still needs a
+   completed run; the latest attempt was stopped after ten minutes and its first
+   failure (an old catalog apply-refusal assertion) is corrected. Preserve capture
+   and recovery validation. Do not restore compatibility transport for tests.
 4. Align all write families with default preview and explicit `--apply`. Keep
    recovery explicit, semantic inputs required, and obsolete forms non-mutating.
    Update maintained guidance and examples; preserve historical task documents.
