@@ -75,7 +75,10 @@ def proposal_result(root, head, scope, compute, apply=False):
         diagnostics = catalogs["working"].diagnostics
     result = envelope(root, head, "working", scope, "write" if apply else "preview",
                       pending, diagnostics)
-    result.update(operation=proposed.request["operation"], applied=apply,
+    # The proposal capture can still use legacy names during dispatcher migration.
+    # Result names describe the current interface, without changing captured inputs.
+    operation = {**proposed.request["operation"], "name": scope}
+    result.update(operation=operation, applied=apply,
                   changed=[item["path"] for item in proposed.request["proposal"]],
                   diffs=publish.diffs(proposed.before, proposed.after))
     return result

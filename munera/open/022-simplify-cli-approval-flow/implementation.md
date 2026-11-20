@@ -356,3 +356,21 @@ Verification: `python3 -m unittest tests.test_systura_direct_publication
  tests.test_systura_operation_lock tests.test_systura_viewer_contract` passed
 44 tests in 18.298 s. `git diff --check` passed. This is internal integration evidence,
 not public-interface acceptance.
+
+
+## 2026-11-19 — Canonical direct-result operation names
+
+Found that the shared result helper exposed legacy `preview-*` authoring names.
+It now copies the operation descriptor with the canonical scope as its name; captured
+proposal data stays unchanged. Expanded existing real-repository family checks to
+exercise both result modes for pin, init-marker, change, retire, restore, reindex,
+and build. Revision coverage also checks the canonical name. No-op reindex still
+reports explicit write mode with no changed files. No mocks, components, or
+dependencies were added; Clojure checks do not apply to these Python changes.
+
+Verification: `python3 -m unittest tests.test_systura_direct_publication
+ tests.test_systura_operation_lock tests.test_systura_viewer_contract` passed
+44 tests in 22.256 s. `git diff --check` passed. No additional actor-step or PR
+metadata was supplied. Public dispatchers still use legacy transport; the next
+slice must migrate all three and their saved-request tests together. This result
+boundary correction is not public-interface completion.

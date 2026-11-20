@@ -33,6 +33,7 @@ class DirectPublicationTests(PinRepository):
             self.assertEqual("systura/2", result["format"])
             self.assertEqual("working", result["state"])
             self.assertEqual("revision", result["scope"])
+            self.assertEqual("revision", result["operation"]["name"])
             self.assertEqual(effect, result["effect"])
             self.assertIs(applied, result["applied"])
             self.assertEqual([R1], result["changed"])
@@ -255,7 +256,22 @@ class DirectFamilyTests(PinRepository):
         index = tree_state(self.root)[1]
         with publish.operation_lock(self.root):
             proposed = compute()
-            publish.apply_proposal(self.root, proposed, compute)
+            scope = proposed.request["operation"]["name"].removeprefix("preview-")
+            state = tree_state(self.root)
+            preview = cli.proposal_result(self.root, head.strip(), scope, compute)
+            self.assertEqual(state, tree_state(self.root))
+            written = cli.proposal_result(self.root, head.strip(), scope, compute, apply=True)
+        for result, effect in ((preview, "preview"), (written, "write")):
+            self.assertEqual(effect, result["effect"])
+            self.assertEqual(effect == "write", result["applied"])
+            self.assertEqual(scope, result["scope"])
+            self.assertEqual({**proposed.request["operation"], "name": scope},
+                             result["operation"])
+            self.assertEqual([item["path"] for item in proposed.request["proposal"]],
+                             result["changed"])
+            self.assertEqual(publish.diffs(proposed.before, proposed.after), result["diffs"])
+            self.assertNotIn("request", result)
+            self.assertNotIn("token", result)
         self.assertEqual(head, self.git("rev-parse", "HEAD"))
         self.assertEqual(index, tree_state(self.root)[1])
         self.assertEqual("Unstaged note.\n", self.read("notes.txt"))

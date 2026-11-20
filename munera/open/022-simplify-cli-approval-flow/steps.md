@@ -22,6 +22,8 @@
     Keep legacy tampering tests until their transport is removed.
   - [x] Add a shared invocation-local CLI result boundary with token-free preview/write
     payloads and post-write pending state; verify with real repositories.
+  - [x] Correct canonical operation names at the shared result boundary and verify
+    preview/write results across all ordinary write families, including no-op reindex.
   - [ ] Switch all three entry points and their tests together; then remove the old
     publisher signature, saved-request loader, and token transport.
 - [ ] Align authoring, maintenance, relationship build, help, and obsolete-syntax errors.

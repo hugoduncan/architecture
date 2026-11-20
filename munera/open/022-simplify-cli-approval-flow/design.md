@@ -97,7 +97,9 @@ handling, with successful reads after lock release.
 
 The shared CLI now has an internal `proposal_result` boundary for token-free
 preview/write results and post-write pending state. Public dispatchers do not yet
-use it; public command behavior remains unchanged.
+use it; public command behavior remains unchanged. The result boundary now uses canonical
+operation names and has preview/write coverage for every ordinary write family,
+including no-op reindex. Internal capture descriptors remain unchanged.
 
 ## Scope and exclusions
 
