@@ -64,3 +64,8 @@
 - Rechecked the split design, including T4 help selection and P3's UCLI model
   obligation, against the architecture principles and governing Systura records.
   No new actionable architectural feedback; no new design steps or scope changes.
+
+## 2026-11-19 — Ambiguity review after design follow-ups
+
+- No new actionable ambiguity feedback after T4 and P3 were applied to the design;
+  no additional decisions, design steps, or scope changes.
