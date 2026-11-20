@@ -335,3 +335,11 @@ Git history as `docs: record task 023 caller inventory and baseline`.
   points. Valid scoped controls record `rev-parse` on each entry point.
 - `python3 -m unittest tests.test_systura_protocol_scope`: exit 0, 5 tests passed.
   `git diff --check` passed. No runtime or design changes.
+
+## 2026-11-19 — Review follow-up: valid negative-case operands
+
+- Addressed 1 review step (2 total). Operation tuples now include `recover --apply`
+  throughout protocol-negative and misplaced-global cases. A separate test checks
+  rejection of scoped recovery without `--apply`. Git-observation step: `91566cb`.
+- `python3 -m unittest tests.test_systura_protocol_scope`: exit 0, 6 tests passed.
+  `git diff --check` passed. Only tests and task evidence changed; no blockers.

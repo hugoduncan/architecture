@@ -25,8 +25,9 @@ Decisions operations are supported. Do not change result fields or `systura/2`.
 
 All six slices are complete. The bounded CLI regression passed 337 tests and the
 four viewer-boundary suites passed 43 tests. Acceptance evidence and execution
-limits are recorded in `implementation.md`. No further implementation is identified;
-independent review and task closure remain separate workflow actions.
+limits are recorded in `implementation.md`. Both test-review follow-ups are complete: real Git tracing checks admission order,
+and negative cases use valid operation arguments. The focused suite passes 6 tests.
+No further implementation is identified; task closure remains a separate action.
 
 ### Callers and evidence
 
