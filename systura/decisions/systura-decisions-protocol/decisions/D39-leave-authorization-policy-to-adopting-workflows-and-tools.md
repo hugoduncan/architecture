@@ -55,8 +55,8 @@ automation under standing permission, and per-change confirmation can produce re
 with the same meaning and validity. None needs a new protocol approval record.
 Removing review obligations would instead weaken what a reconciled pin means.
 
-The [task design](../../../../munera/open/021-separate-approval-policy-from-decisions-protocol/design.md)
-records the selected scope. The [conflict review](../../../../munera/open/021-separate-approval-policy-from-decisions-protocol/proposition-conflict-review.md)
+The [task design](../../../../munera/closed/021-separate-approval-policy-from-decisions-protocol/design.md)
+records the selected scope. The [conflict review](../../../../munera/closed/021-separate-approval-policy-from-decisions-protocol/proposition-conflict-review.md)
 examines affected propositions against baseline
 `1d416f5b9872c5367083e526d51de23a5443a3c3`.
 

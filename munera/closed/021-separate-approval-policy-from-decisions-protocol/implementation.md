@@ -143,3 +143,20 @@ Independently confirmed criteria 1–7 and repeated focused checks from `85e0f76
 see [final review](final-review.md). No blocker or new follow-up step was found.
 The task remains open. No commit, model edit, pin reconciliation, or knowledge
 extraction was performed in this final pass.
+
+## 2026-11-19 — Closure
+
+The user instructed closure and commit after the final review was recorded in
+`69b3e79`. Closed task 021 as completed and removed it from the open plan. Prior
+review statements that the task remained open describe their review-time state.
+
+Repaired D39's two task-navigation links from open to closed. This is a non-material
+path repair: its choice, revision 1, six outgoing relationship assertions, and pins
+are unchanged. Reviewed those assertions for this source edit; their scope is
+unchanged and the two Addresses links remain unassessed. Closure does not reconcile
+those links or imply runtime conformance. No knowledge extraction was performed.
+
+Closure checks: working catalog validation and relationship-index check exited 0
+(182 nodes, 455 edges, 163 incomplete pins). D39 is pending only for its navigation
+repair. Local link paths in the moved task and D39 resolve; staged and working diff
+whitespace checks passed. The user-requested closure commit records these changes.

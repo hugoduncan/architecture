@@ -1,7 +1,7 @@
 # Steps
 
 - [x] Classify affected protocol and maintained-guidance rules.
-  See [rule audit](rule-audit.md). Model conflict review remains the next step.
+  See [rule audit](rule-audit.md) and the completed conflict review below.
 - [x] Review affected model propositions and record the project decision.
   - [x] Complete [proposition-level conflict review](proposition-conflict-review.md).
     No blocking conflict found; preserve D14 as tooling policy under D33.
@@ -21,3 +21,6 @@
   after user acceptance; the task remains open.
   [Final confirmation](final-review.md) independently rechecked criteria 1–7 from
   `85e0f76`; no further implementation work was identified.
+
+- [x] Close as completed on user instruction (2026-11-19).
+  Final review is recorded in `69b3e79`; no implementation follow-up remains.
