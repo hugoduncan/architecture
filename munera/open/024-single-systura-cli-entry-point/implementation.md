@@ -75,3 +75,9 @@
 - No new actionable inconsistency feedback. The split design agrees with P1–P3,
   T1–T4, and the governing records, including the explicit replacement of CLI-D4.
   No additional decisions, design steps, or scope changes.
+
+## 2026-11-19 — Review handoff
+
+- These three re-reviews establish design-level findings only. `plan.md` and
+  `steps.md` were deliberately not reviewed; agreement with the revised design
+  remains for plan review. No runtime verification was performed in these passes.
