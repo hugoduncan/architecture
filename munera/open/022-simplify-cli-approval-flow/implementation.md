@@ -663,3 +663,23 @@ Verification: `python3 -m unittest tests.test_systura_authoring
 `git diff --check` passed. No new tests were needed for this documentation change.
 Next slice must audit remaining current-policy descriptions, then complete bounded
 regression and public safety acceptance review. Full regression is not established.
+
+
+## 2026-11-19 — Current-policy guidance audit
+
+Corrected CLI model navigation to cite CLI-D2 and describe the implemented interface.
+Updated viewer integration guidance without changing its confirmation or request-token
+policy. No propositions, pins, runtime, components, or dependencies changed. No extra
+actor-step or PR metadata was supplied. Clojure checks do not apply to Markdown.
+
+Next slice must address obsolete command names in systura_authoring.py diagnostics
+and the independent DCLI Entities trial model, which still describes removed request
+validation and saved apply. Do not silently edit its recorded revision or treat it as
+current runtime evidence. Historical task/archived choice text remains unchanged.
+These findings are follow-up work, not a human blocker.
+
+Verification: `python3 -m unittest tests.test_systura_authoring
+ tests.test_systura_direct_publication tests.test_systura_viewer_contract` passed
+58 tests (35.888 s), using existing real Git/files without mocks. No new tests were
+needed for these guidance corrections. `git diff --check` passed. Full regression
+and public safety acceptance review remain open.

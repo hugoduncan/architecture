@@ -26,9 +26,10 @@
    The revision-tooling authoring guide now describes direct inputs, optional preview,
    obsolete-syntax refusal, and execution-time safety. Navigation-maintenance now agrees
    with direct apply and preserves recovery guidance. Result-contract pages now describe
-   token-free results, current inputs, and CLI-D2 coordination. Audit remaining
-   current-policy descriptions next; preserve
-   historical task documents.
+   token-free results, current inputs, and CLI-D2 coordination. The current-policy audit corrected CLI model navigation and viewer integration
+   guidance. It also found obsolete authoring diagnostic text and stale DCLI Entities
+   trial descriptions. Resolve those explicitly next, respecting the independent
+   Entities model revision rules; preserve historical task documents.
 5. Verify each command family and the shared safety boundaries. Internal recovery
    tests now cover public `recover --apply` rollback and later-edit refusal using a real
    maintenance proposal; direct-publication checks also cover HEAD, index, retained-ref, and conflict-file

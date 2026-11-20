@@ -51,7 +51,12 @@
   - [x] Update the maintained revision-tooling authoring guide and check CLI help.
   - [x] Update navigation-maintenance for optional preview and direct apply.
   - [x] Update result-contract operation, input, coordination, and diagnostic pages.
-  - [ ] Audit and update remaining current-policy descriptions.
+  - [x] Audit current-policy descriptions; update CLI model navigation and viewer
+    integration guidance without changing viewer policy.
+  - [ ] Resolve the stale DCLI Entities trial description as a separate model update
+    or explicit historical-scope notice; do not silently rewrite its revision.
+  - [ ] Replace obsolete command names in authoring diagnostics; inspect internal
+    operation descriptors separately from the public result contract.
 - [ ] Verify each write family, semantic rejection, preservation, races, and recovery.
   - [x] Verify rollback and later-edit refusal with a partial journal state from a real
     invocation-local maintenance proposal; preserve unrelated working/index bytes.

@@ -107,8 +107,10 @@ model/storage, and catalog tests now use direct inputs. The maintained revision-
 guide now describes direct authoring, and navigation-maintenance describes optional
 preview and direct apply. Result-contract pages now describe token-free preview/write
 payloads, current-input application, obsolete-syntax refusal, and retained execution
-safety. Remaining current-policy descriptions still need review and updates; full
-regression and acceptance review remain open.
+safety. CLI model navigation and viewer integration guidance now agree with CLI-D2,
+without changing viewer confirmation policy. The audit found obsolete authoring
+diagnostic text and stale DCLI Entities trial descriptions; their disposition remains
+open. Full regression and acceptance review remain open.
 The full regression attempt failed and timed out; focused new-interface checks pass.
 Do not infer completion from the runtime switch alone.
 
