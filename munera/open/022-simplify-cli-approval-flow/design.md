@@ -88,6 +88,8 @@ Obsolete syntax returns structured usage errors without changing repository stat
 
 The revision suite now uses explicit operation inputs and verifies allocation against
 refs added after preview, while retaining unavailable-history refusal checks.
+The init-marker suite now verifies current-draft application and semantic rejection
+in both modes, with Git and unrelated-byte preservation.
 Migration is not complete: other legacy saved-request fixtures and suites still require
 conversion or replacement, and maintained guides still describe the old interface.
 The full regression attempt failed and timed out; focused new-interface checks pass.

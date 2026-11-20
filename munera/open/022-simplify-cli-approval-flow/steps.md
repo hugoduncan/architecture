@@ -32,7 +32,9 @@
     checks with direct semantic/capture checks. Full regression is currently failing.
     - [x] Migrate revision tests to explicit inputs, current-state allocation, and
       obsolete-syntax refusal; retain unavailable-history and judgment coverage.
-    - [ ] Migrate remaining authoring, pin, init, maintenance, relationship-build,
+    - [x] Migrate init-marker tests to direct inputs, current-draft application,
+      obsolete-syntax refusal, and non-mutating semantic rejection.
+    - [ ] Migrate remaining authoring, pin, maintenance, relationship-build,
       conflict, and lock suites and shared legacy fixtures.
 - [ ] Align authoring, maintenance, relationship build, help, and obsolete-syntax errors.
 - [ ] Update maintained guidance and current model descriptions.

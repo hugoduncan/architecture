@@ -16,7 +16,7 @@
    All three public dispatchers now use `systura_cli.proposal_result`; the saved
    request loader, adapter, token presentation, and schema module are removed.
    Public family and semantic-input checks pass. Next, migrate the remaining legacy
-   fixtures and tests (revision suite migrated), replacing transport-tampering assertions with direct-input
+   fixtures and tests (revision and init-marker suites migrated), replacing transport-tampering assertions with direct-input
    or execution-capture checks. Do not restore compatibility transport for tests.
    This separates runtime migration from the larger fixture conversion; the full
    suite is not yet passing. Preserve capture and recovery validation.

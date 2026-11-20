@@ -441,3 +441,24 @@ Verification: `python3 -m unittest tests.test_systura_revision` passed 17 tests
 (16.119 s). `python3 -m unittest tests.test_systura_direct_publication
 tests.test_systura_viewer_contract` passed 38 tests (25.840 s). `git diff --check`
 passed. No full regression success is claimed.
+
+
+## 2026-11-19 — Init-marker suite migration
+
+Migrated init-marker tests from saved files/tokens to explicit ID/path inputs.
+Edits after preview now initialize the current draft. Rejection cases run in both
+preview and apply modes and check exact repository preservation and journal absence.
+Added direct apply without prior preview, HEAD/index/unrelated-byte preservation,
+and obsolete-syntax refusal that preserves the caller's saved file. Real Git and
+subprocesses are used without mocks. No runtime, component, dependency, or policy
+change; Clojure checks do not apply. No additional actor-step or PR handoff was supplied.
+
+Next slice must migrate the remaining legacy suites and shared fixtures. These
+changes do not establish full regression success; maintained guides and acceptance
+review remain open. Init helpers now return results directly and apply accepts
+explicit operation inputs, not saved paths or tokens.
+
+Verification: `python3 -m unittest tests.test_systura_init` passed 13 tests
+(9.339 s). `python3 -m unittest tests.test_systura_revision
+ tests.test_systura_direct_publication tests.test_systura_viewer_contract` passed
+55 tests (36.407 s). `git diff --check` passed.
