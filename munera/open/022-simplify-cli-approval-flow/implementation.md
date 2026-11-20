@@ -229,3 +229,23 @@ public safety acceptance review complete from these checks.
 Verification: `python3 -m unittest tests.test_systura_direct_publication
  tests.test_systura_operation_lock tests.test_systura_viewer_contract` passed
 38 tests in 15.431 s. `git diff --check` passed.
+
+
+## 2026-11-19 — Unsafe destination replacement verification
+
+Added a real-filesystem direct-publication check for a destination replaced by an
+external symlink after proposal capture. It returns `invalid-catalog`, preserves
+the symlink and external target bytes, HEAD, index, and remaining working files,
+and removes the newly created journal. No mocks, runtime changes, dependencies,
+or components were added. Clojure-specific checks do not apply.
+
+Inspected the coordinated public migration and discarded partial runtime edits:
+its saved-request fixture and token assertions must migrate together with all three
+entry points. That remains the next runtime slice; no mixed public interface is
+left in this pass. No additional actor-step or PR metadata was supplied.
+
+Verification: `python3 -m unittest tests.test_systura_direct_publication
+ tests.test_systura_capture tests.test_systura_operation_lock
+ tests.test_systura_viewer_contract` passed 43 tests in 19.574 s.
+`git diff --check` passed. This deterministic capture-boundary test does not prove
+protection against arbitrary external edits after the final execution-time check.

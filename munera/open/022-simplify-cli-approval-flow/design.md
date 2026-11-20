@@ -85,7 +85,9 @@ invocation-local publisher is implemented and verified with authoring and mainte
 and relationship-build proposals. Recovery tests exercise the public `recover --apply` command for partial publication
 rollback and refusal after a later edit. Direct-publication tests also cover changes to HEAD,
 the staged index, retained refs, and conflict-file bytes during execution. Public
-command integration remains open.
+command integration remains open. An internal direct-publication check also verifies
+refusal when a destination becomes an external symlink after capture; it preserves
+the external target and repository state.
 
 ## Scope and exclusions
 

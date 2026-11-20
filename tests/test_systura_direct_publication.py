@@ -90,6 +90,28 @@ class DirectPublicationTests(PinRepository):
         self.assert_capture_change_refused(
             lambda path: path.write_bytes(path.read_bytes() + b"\n"))
 
+    def test_symlink_replacement_refuses_publication_without_touching_target(self):
+        # A destination changed after capture must not redirect publication outside the repo.
+        destination = self.root / R1
+        external = self.outside / "external-record.md"
+        external.write_bytes(destination.read_bytes())
+        head = self.git("rev-parse", "HEAD")
+        with publish.operation_lock(self.root):
+            proposed = self.proposal()
+            destination.unlink()
+            destination.symlink_to(external)
+            state = tree_state(self.root)
+            external_bytes = external.read_bytes()
+            with self.assertRaises(catalog.CatalogError) as raised:
+                publish.apply_proposal(self.root, proposed, self.proposal)
+        self.assertEqual("invalid-catalog", raised.exception.code)
+        self.assertTrue(destination.is_symlink())
+        self.assertEqual(external, destination.readlink())
+        self.assertEqual(external_bytes, external.read_bytes())
+        self.assertEqual(state, tree_state(self.root))
+        self.assertEqual(head, self.git("rev-parse", "HEAD"))
+        self.assertFalse(publish.journal_path(self.root).exists())
+
     def test_unfinished_journal_refuses_direct_publication(self):
         proposed = self.proposal()
         journal = publish.journal_path(self.root)
