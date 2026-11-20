@@ -574,3 +574,8 @@
   17 tests passed (`python3 -m unittest`, both exit 0). A read-only sensitivity
   experiment rejected 121 wrong-level or missing-guidance mutations of real process
   output. `git diff --check` passed. No runtime or design changes.
+
+## 2026-11-19 — Test re-review
+
+- No new actionable findings. Focused routing, admission, recovery, and viewer tests:
+  76 passed, exit 0.
