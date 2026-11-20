@@ -2,6 +2,8 @@
 
 import json
 import shutil
+from tests.systura_fixtures import scoped_args
+
 import subprocess
 import sys
 
@@ -48,7 +50,7 @@ class StorageLayoutTests(RepoFixture):
 
     def command(self, script, *args, code=0):
         result = subprocess.run([sys.executable, str(SCRIPTS / script), "--root",
-                                 str(self.repo.root), *map(str, args)],
+                                 str(self.repo.root), *scoped_args(list(map(str, args)))],
                                 capture_output=True, text=True)
         self.assertEqual(code, result.returncode, result.stdout + result.stderr)
         payload = json.loads(result.stdout)

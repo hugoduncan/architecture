@@ -11,14 +11,14 @@ these items. Record verification and commit references in
 
 ## Slice 2 — Required protocol boundary
 
-- [ ] Add the required `decisions` parser boundary in `scripts/systura_cli.py` and attach the existing operation parsers in all three entry points; verify parsing retains operation destinations and rejects misplaced global options before repository lookup.
-- [ ] Update the three entry-point help texts with global-options/`decisions`/operation grammar, breaking-syntax notice, and unsupported Entities/analysis limits; verify top-level, scoped, and operation help outside Git.
-- [ ] Migrate shared fixtures, local CLI test builders, parser calls, and embedded dispatcher programs from the inventory; retain explicit raw calls for intentionally missing or invalid protocol selectors.
-- [ ] Add raw process tests for all three entry points covering no arguments, missing/unknown/unsupported/misplaced protocol, legacy operations, `--protocol`, and valid `decisions` with an invalid operation; assert one `systura/2` JSON usage error and exit 2 outside Git.
-- [ ] Extend admission-order tests to repeat invalid selections with a busy lock and an unfinished journal, including invalid conflict-file inputs; assert usage wins and repository/index/journal bytes and existing lock identity remain unchanged, with no lock file created for rejection in a fresh repository.
-- [ ] Add grammar tests for ordered `--root` and repeated `--known-conflict`, misplaced globals, and literal operands after an operation's `--`, including `decisions`, `entities`, and `--help`; verify operands reach the operation unchanged rather than selecting a protocol or help.
-- [ ] Add help-precedence tests for `-h` and `--help` before `--` beside invalid arguments and with repository barriers; assert informational success without repository admission, and retain non-help behavior for `--help` after the delimiter.
-- [ ] Run the changed CLI parser/process suites and operation-lock suite; record results that show valid scoped calls reach their intended operations rather than fail with usage errors.
+- [x] Add the required `decisions` parser boundary in `scripts/systura_cli.py` and attach the existing operation parsers in all three entry points; verify parsing retains operation destinations and rejects misplaced global options before repository lookup.
+- [x] Update the three entry-point help texts with global-options/`decisions`/operation grammar, breaking-syntax notice, and unsupported Entities/analysis limits; verify top-level, scoped, and operation help outside Git.
+- [x] Migrate shared fixtures, local CLI test builders, parser calls, and embedded dispatcher programs from the inventory; retain explicit raw calls for intentionally missing or invalid protocol selectors.
+- [x] Add raw process tests for all three entry points covering no arguments, missing/unknown/unsupported/misplaced protocol, legacy operations, `--protocol`, and valid `decisions` with an invalid operation; assert one `systura/2` JSON usage error and exit 2 outside Git.
+- [x] Extend admission-order tests to repeat invalid selections with a busy lock and an unfinished journal, including invalid conflict-file inputs; assert usage wins and repository/index/journal bytes and existing lock identity remain unchanged, with no lock file created for rejection in a fresh repository.
+- [x] Add grammar tests for ordered `--root` and repeated `--known-conflict`, misplaced globals, and literal operands after an operation's `--`, including `decisions`, `entities`, and `--help`; verify operands reach the operation unchanged rather than selecting a protocol or help.
+- [x] Add help-precedence tests for `-h` and `--help` before `--` beside invalid arguments and with repository barriers; assert informational success without repository admission, and retain non-help behavior for `--help` after the delimiter.
+- [x] Run the changed CLI parser/process suites and operation-lock suite; record results that show valid scoped calls reach their intended operations rather than fail with usage errors.
 
 ## Slice 3 — Viewer migration
 

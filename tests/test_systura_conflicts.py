@@ -6,6 +6,8 @@ read blocking, invocation-local build inputs, and execution-time capture binding
 
 import json
 from pathlib import Path
+from tests.systura_fixtures import scoped_args
+
 import subprocess
 import sys
 import tempfile
@@ -140,7 +142,7 @@ class UnresolvedCommandTests(Fixture):
     STRUCTURE = (("find", "A"), ("node", "A"), ("graph",), ("validate",))
 
     def maintain(self, *args):
-        result = subprocess.run([sys.executable, str(MAINTAIN), "--root", str(self.repo.root), *args],
+        result = subprocess.run([sys.executable, str(MAINTAIN), "--root", str(self.repo.root), *scoped_args(args)],
                                 capture_output=True, text=True)
         self.assertEqual(2, result.returncode, result.stdout + result.stderr)
         return json.loads(result.stdout)["error"]

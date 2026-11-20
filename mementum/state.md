@@ -47,7 +47,9 @@ closed as superseded, not implemented.
 [CLI-D3](../systura/decisions/systura-cli/decisions/CLI-D3-use-one-cli-with-explicit-protocol-command-groups.md)
 selects one public CLI with explicit `decisions` and `entities` command groups,
 separate protocol logic, and room for later cross-protocol operations such as analysis.
-The unified CLI and Entities tooling are not implemented; existing commands are unchanged.
+The unified CLI and Entities tooling are not implemented. Task 023 now requires
+positional `decisions` after global options on the three existing entry points.
+Viewer callers and maintained guidance still await migration; analysis is unsupported.
 
 [D39](../systura/decisions/systura-decisions-protocol/decisions/D39-leave-authorization-policy-to-adopting-workflows-and-tools.md)
 separates authorization policy from protocol semantics. The protocol assigns reviewer

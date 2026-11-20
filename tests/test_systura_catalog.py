@@ -1,5 +1,7 @@
 """Catalog/grammar family (task 012 S1): real files, real Git, subprocess CLI; no mocks."""
 
+from tests.systura_fixtures import scoped_args
+
 import json
 import os
 import shutil
@@ -307,7 +309,7 @@ class GitCliTests(unittest.TestCase):
         write_model(self.root, model)
 
     def cli(self, *args, code=0):
-        result = subprocess.run([sys.executable, SCRIPT, "--root", self.root, *args],
+        result = subprocess.run([sys.executable, SCRIPT, "--root", self.root, *scoped_args(args)],
                                 capture_output=True, text=True)
         self.assertEqual(code, result.returncode, result.stdout + result.stderr)
         return json.loads(result.stdout)
@@ -334,7 +336,7 @@ class GitCliTests(unittest.TestCase):
         self.addCleanup(outside.unlink)
         index = next(p for p in catalog.INDEXES if (self.root / p).exists())
         (self.root / index).write_text(f"R1\texample\tOutside\t../{outside.name}\n")
-        result = subprocess.run([sys.executable, SCRIPT, "--root", self.root, "check"],
+        result = subprocess.run([sys.executable, SCRIPT, "--root", self.root, "decisions", "check"],
                                 capture_output=True, text=True, timeout=20)
         self.assertEqual(2, result.returncode, result.stdout + result.stderr)
         self.assertEqual("invalid-catalog", json.loads(result.stdout)["error"]["code"])
@@ -410,7 +412,7 @@ class GitCliTests(unittest.TestCase):
     def test_usage_and_root_errors_are_json_exit_2(self):
         self.assertEqual("usage", self.cli("check", "--state", "index", code=2)["error"]["code"])
         self.assertEqual("usage", self.cli("build-index", code=2)["error"]["code"])
-        result = subprocess.run([sys.executable, SCRIPT, "--root", self.root / "systura", "check"],
+        result = subprocess.run([sys.executable, SCRIPT, "--root", self.root / "systura", "decisions", "check"],
                                 capture_output=True, text=True)
         self.assertEqual((2, "usage"), (result.returncode, json.loads(result.stdout)["error"]["code"]))
 
@@ -468,7 +470,7 @@ class DiagnosticOrderTests(unittest.TestCase):
         d2 = "systura/decisions/example/decisions/D2-record.md"
         for script, command in ((REVIEW, "validate"), (SCRIPT, "check")):
             with self.subTest(command=command):
-                result = subprocess.run([sys.executable, script, "--root", root, command],
+                result = subprocess.run([sys.executable, script, "--root", root, "decisions", command],
                                         capture_output=True, text=True)
                 self.assertEqual(0, result.returncode, result.stdout + result.stderr)
                 got = [(d["location"], d["line"], d["code"], d["target"])
@@ -518,7 +520,7 @@ class WorkingPathTypeTests(unittest.TestCase):
                     for command in ("validate", "graph"):
                         result = subprocess.run(
                             [sys.executable, str(REVIEW), "--root", str(root),
-                             command, "--state", state],
+                             "decisions", command, "--state", state],
                             capture_output=True, text=True, timeout=10)
                         self.assertEqual(2, result.returncode, result.stdout + result.stderr)
                         response = json.loads(result.stdout)

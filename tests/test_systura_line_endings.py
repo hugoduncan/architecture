@@ -1,5 +1,7 @@
 """Real-Git authoring round trips preserve accepted definition line boundaries."""
 
+from tests.systura_fixtures import scoped_args
+
 import json
 import subprocess
 import sys
@@ -10,7 +12,7 @@ from tests.systura_fixtures import D1, R1, MAINTAIN, REVIEW, PinRepository, tree
 
 class LineEndingTests(PinRepository):
     def cli(self, script, *args):
-        result = subprocess.run([sys.executable, script, '--root', self.root, *args],
+        result = subprocess.run([sys.executable, script, '--root', self.root, *scoped_args(args)],
                                 capture_output=True, text=True)
         self.assertEqual(0, result.returncode, result.stdout + result.stderr)
         return json.loads(result.stdout)

@@ -23,6 +23,9 @@ even beside otherwise invalid arguments. A help-like operand after `--` is data.
 Top-level, scoped, and operation help must show the new grammar and state that only
 Decisions operations are supported. Do not change result fields or `systura/2`.
 
+Slice 2 is implemented and verified. The next slice is viewer migration; until then,
+viewer adapter calls fail with `usage`, including the storage-layout adapter case.
+
 ### Callers and evidence
 
 Inventory tracked and relevant hidden guidance before editing. Search for all three

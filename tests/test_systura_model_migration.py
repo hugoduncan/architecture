@@ -1,5 +1,7 @@
 """Cases B/C: model-label and storage preservation in real Git; no mocks."""
 
+from tests.systura_fixtures import scoped_args
+
 from tests.systura_fixtures import RepoFixture, tree_state
 
 
@@ -96,7 +98,7 @@ class ModelStoragePreservationTests(RepoFixture):
         from tests.systura_fixtures import SCRIPTS
 
         result = subprocess.run([sys.executable, str(SCRIPTS / script),
-                                 "--root", str(self.repo.root), *args],
+                                 "--root", str(self.repo.root), *scoped_args(args)],
                                 capture_output=True, text=True)
         self.assertEqual(code, result.returncode, result.stdout + result.stderr)
         payload = json.loads(result.stdout)

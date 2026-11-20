@@ -2,6 +2,8 @@
 
 import json
 import os
+from tests.systura_fixtures import scoped_args
+
 import subprocess
 import sys
 
@@ -14,7 +16,7 @@ class DecimalLimitTests(RepoFixture):
         before = tree_state(self.repo.root)
         head = self.repo.git("rev-parse", "HEAD")
         result = subprocess.run(
-            [sys.executable, str(REVIEW), '--root', str(self.repo.root), *args],
+            [sys.executable, str(REVIEW), '--root', str(self.repo.root), *scoped_args(args)],
             capture_output=True, text=True,
             env={**os.environ, 'PYTHONINTMAXSTRDIGITS': '640'})
         self.assertEqual(code, result.returncode, result.stdout + result.stderr)

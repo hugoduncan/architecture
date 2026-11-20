@@ -1,5 +1,7 @@
 """Real Git integration tests for the CLI event-command break (SHA-era version tests removed with systura_versions.py); no mocks."""
 
+from tests.systura_fixtures import scoped_args
+
 import json
 from pathlib import Path
 import subprocess
@@ -21,7 +23,7 @@ class ObsoleteCommandTests(RecordsFixture):
         for argv in (['assess', 'B@1', 'A@1', '--outcome', 'valid', '--note', 'n'],
                      ['check'], ['report'], ['history'], ['resolve', f'A@{self.initial}']):
             with self.subTest(argv=argv):
-                run = subprocess.run(['python3', str(CLI), '--root', str(self.root), *argv],
+                run = subprocess.run(['python3', str(CLI), '--root', str(self.root), *scoped_args(argv)],
                                      capture_output=True, text=True)
                 self.assertEqual(2, run.returncode, run.stdout)
                 self.assertEqual('usage', json.loads(run.stdout)['error']['code'])

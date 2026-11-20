@@ -1,6 +1,11 @@
 #!/usr/bin/env python3
 """Optional-preview Systura navigation/index maintenance (Python 3.10+).
 
+Usage: systura_maintain.py [GLOBAL_OPTIONS] decisions OPERATION [ARGUMENTS]
+Breaking change: unscoped operations are rejected. Only Decisions is supported;
+Entities and analysis operations are not implemented.
+Operation options follow OPERATION.
+
   change ID [--title TITLE] [--path PATH] --non-material [--apply]
   retire ID [--apply] | restore ID [--apply]  lifecycle move with allocated revision marker
   reindex --non-material [--apply]  repair indexes/navigation after working drift
@@ -12,7 +17,7 @@ working-tree files only (never stages or commits).
 Each ordinary operation previews by default (no writes); apply with the same arguments plus
 `--apply`. Each invocation computes current inputs; previews do not bind later writes.
 Saved-preview and token arguments are rejected.
-Global options precede COMMAND: --root ROOT, --known-conflict FILE (repeatable).
+Global options precede decisions: --root ROOT, --known-conflict FILE (repeatable).
 Output is one JSON object on stdout; success exits 0, every error exits 2.
 All repository operations share one nonblocking worktree lock. Contention returns
 writer-busy (exit 2); an unfinished journal blocks normal reads and writes until
@@ -162,7 +167,7 @@ OPERATION_SCOPE = {'change': 'change', 'retire': 'retire', 'restore': 'restore',
 
 def arguments(argv):
     parser = cli.parser('systura_maintain.py', __doc__)
-    commands = parser.add_subparsers(dest='operation', required=True, parser_class=cli.Parser)
+    commands = cli.decisions_parser(parser).add_subparsers(dest='operation', required=True, parser_class=cli.Parser)
 
     def apply_option(command):
         command.add_argument('--apply', action='store_true')

@@ -141,3 +141,36 @@ viewer tests can fail between those two commits. No blocker or plan deviation.
 `git diff --check` passed before committing this slice; only task evidence and
 slice-1 checklist state changed. The slice commit is discoverable in this file's
 Git history as `docs: record task 023 caller inventory and baseline`.
+
+
+## 2026-11-19 — Slice 2: required protocol boundary
+
+- Added the required nested `decisions` parser within the existing shared CLI
+  module. Operation destinations and result envelopes are unchanged. Help retains
+  its pre-delimiter precedence and now describes the breaking grammar and limits.
+  No new component or dependency was introduced; no Clojure code changed.
+- Migrated CLI fixtures, local builders, and embedded dispatcher programs.
+  `scoped_args` is test-only and places the selector after leading global options;
+  raw protocol tests bypass it. Additional callers found during verification were
+  conflict recovery and decimal-limit tests.
+- Added real-process rejection/help tests outside Git and with a held lock, invalid
+  journal, and absent/malformed conflict inputs. Checked repository/index bytes,
+  journal bytes, stable lock identity, and no lock creation on fresh rejection.
+  Parser checks preserve repeated globals and literal IDs after `--`.
+- Verification: `python3 -m unittest` with modules
+  `tests.test_systura_protocol_scope`, `tests.test_systura_review`,
+  `tests.test_systura_maintain`, `tests.test_systura_operation_lock`,
+  `tests.test_systura_conflicts`, `tests.test_systura_direct_publication`,
+  `tests.test_systura_catalog`, `tests.test_systura_model_migration`,
+  `tests.test_systura_authoring`, and `tests.test_systura_line_endings`: exit 0,
+  156 tests in 200.049 seconds. After extending malformed-conflict coverage and
+  migrating the decimal caller, protocol-scope and decimal-limit suites passed:
+  exit 0, 6 tests in 7.233 seconds. `git diff --check` passed.
+- An initial combined run exceeded its 200-second tool timeout. Smaller runs
+  exposed missed callers and a test that omitted recovery's required `--apply`;
+  these were corrected. This was not an external blocker.
+- Next slice: viewer invocation construction is intentionally unchanged. The
+  storage-layout suite's viewer-adapter test currently fails because that caller
+  lacks `decisions`; migrate it through the production adapter in slice 3. The
+  other 16 storage-layout tests passed in the diagnostic run. Do not treat this
+  intermediate commit as full task acceptance or complete CLI-D3 delivery.

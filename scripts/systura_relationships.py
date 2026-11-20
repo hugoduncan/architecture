@@ -1,13 +1,18 @@
 #!/usr/bin/env python3
 """Check or regenerate Systura's derived relationship index (Python 3.10+).
 
+Usage: systura_relationships.py [GLOBAL_OPTIONS] decisions OPERATION [ARGUMENTS]
+Breaking change: unscoped operations are rejected. Only Decisions is supported;
+Entities and analysis operations are not implemented.
+Operation options follow OPERATION.
+
   check [--state head|working]  require exact relationship-TSV equality (default working)
   build                         preview working relationship-index regeneration
 
   build --apply                  recompute current inputs and publish through the shared
                                 lock/journal publisher (systura_publish.py)
 
-Global options precede COMMAND: --root ROOT, --known-conflict FILE (repeatable;
+Global options precede decisions: --root ROOT, --known-conflict FILE (repeatable;
 validated and captured per invocation, never resolved against identities).
 Build previews by default; --apply writes current inputs without a saved preview
 or token. Previews do not bind later writes. No operation stages or commits.
@@ -41,7 +46,7 @@ KINDS = catalog.KINDS
 
 def arguments(argv):
     parser = cli.parser("systura_relationships.py", __doc__)
-    commands = parser.add_subparsers(dest="command", required=True, parser_class=cli.Parser)
+    commands = cli.decisions_parser(parser).add_subparsers(dest="command", required=True, parser_class=cli.Parser)
     check = commands.add_parser("check")
     check.add_argument("--state", choices=("head", "working"), default="working")
     build = commands.add_parser("build")

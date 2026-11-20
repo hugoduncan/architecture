@@ -1,5 +1,7 @@
 """Shared CLI operation boundary: real Git, flock, pipes and subprocesses; no mocks."""
 
+from tests.systura_fixtures import scoped_args
+
 import json
 import os
 from pathlib import Path
@@ -18,7 +20,7 @@ class OperationLockTests(RepoFixture):
         self.repo.commit("model", {"R1": {"title": "Need"}})
 
     def call(self, script, *args, code=0):
-        result = subprocess.run([sys.executable, str(script), "--root", str(self.repo.root), *args],
+        result = subprocess.run([sys.executable, str(script), "--root", str(self.repo.root), *scoped_args(args)],
                                 capture_output=True, text=True, timeout=10)
         self.assertEqual(code, result.returncode, result.stdout + result.stderr)
         return json.loads(result.stdout)
@@ -56,7 +58,7 @@ def held_read(args, context):
     return result
 
 sys.exit(cli.main(review.arguments, held_read, review.__doc__,
-                  ["--root", sys.argv[1], "graph"]))
+                  ["--root", sys.argv[1], "decisions", "graph"]))
 '''
         read_fd, write_fd = os.pipe()
         process = subprocess.Popen([sys.executable, "-c", program, str(self.repo.root), str(write_fd)],

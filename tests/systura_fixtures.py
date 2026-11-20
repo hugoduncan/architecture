@@ -169,7 +169,7 @@ class Repo:
         return self.git("rev-parse", "HEAD")
 
     def cli(self, *args, code=0):
-        result = subprocess.run([sys.executable, str(REVIEW), "--root", str(self.root), *args],
+        result = subprocess.run([sys.executable, str(REVIEW), "--root", str(self.root), *scoped_args(args)],
                                 capture_output=True, text=True, cwd=self.root.parent)
         payload = json.loads(result.stdout)
         if payload.get("format") != "systura/2":
@@ -219,7 +219,7 @@ class BuildRepository(unittest.TestCase):
         return git_in(self.root, *args, extra_env={"GIT_OPTIONAL_LOCKS": "0"})
 
     def run_cli(self, script, *args, code=0):
-        result = subprocess.run([sys.executable, script, "--root", self.root, *args],
+        result = subprocess.run([sys.executable, script, "--root", self.root, *scoped_args(args)],
                                 capture_output=True, text=True)
         self.assertEqual(code, result.returncode, result.stdout + result.stderr)
         if result.stdout.strip().startswith("{"):
@@ -284,7 +284,7 @@ class PinRepository(unittest.TestCase):
         self.git("commit", "-qm", "model")
 
     def run_cli(self, *args, code=0):
-        result = subprocess.run([sys.executable, REVIEW, "--root", self.root, *args],
+        result = subprocess.run([sys.executable, REVIEW, "--root", self.root, *scoped_args(args)],
                                 capture_output=True, text=True)
         self.assertEqual(code, result.returncode, result.stdout + result.stderr)
         return json.loads(result.stdout)
@@ -350,3 +350,12 @@ class RecordsFixture(unittest.TestCase):
         self.git('add', '--all')
         self.git('commit', '-qm', message)
         return self.git('rev-parse', 'HEAD')
+
+
+def scoped_args(args):
+    """Add protocol selection after the fixture caller's leading global options."""
+    args = list(args)
+    offset = 0
+    while offset < len(args) and args[offset] in ("--root", "--known-conflict"):
+        offset += 2
+    return [*args[:offset], "decisions", *args[offset:]]

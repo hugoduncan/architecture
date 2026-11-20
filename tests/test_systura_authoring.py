@@ -1,5 +1,7 @@
 """Public publication and recovery checks with real Git and no mocks."""
 
+from tests.systura_fixtures import scoped_args
+
 import json
 import os
 import subprocess
@@ -197,14 +199,14 @@ class WriterTests(Repository):
 
 EXAMPLES = r"""
 set -e
-python3 scripts/systura_review.py --root "$REPO" resolve R1@1 --content > "$OUT/resolve.json"
-python3 scripts/systura_review.py --root "$REPO" history R1 > "$OUT/history.json"
-python3 scripts/systura_review.py --root "$REPO" status --all --state working > "$OUT/status.json"
-python3 scripts/systura_review.py --root "$REPO" pin D1 depends-on D2 \
+python3 scripts/systura_review.py --root "$REPO" decisions resolve R1@1 --content > "$OUT/resolve.json"
+python3 scripts/systura_review.py --root "$REPO" decisions history R1 > "$OUT/history.json"
+python3 scripts/systura_review.py --root "$REPO" decisions status --all --state working > "$OUT/status.json"
+python3 scripts/systura_review.py --root "$REPO" decisions pin D1 depends-on D2 \
   --revision 1 --affirm-reconciled --source-classification non-material > "$OUT/pin.json"
-python3 scripts/systura_review.py --root "$REPO" pin D1 depends-on D2 \
+python3 scripts/systura_review.py --root "$REPO" decisions pin D1 depends-on D2 \
   --revision 1 --affirm-reconciled --source-classification non-material --apply > "$OUT/applied.json"
-python3 scripts/systura_relationships.py --root "$REPO" check --state head > "$OUT/check.json"
+python3 scripts/systura_relationships.py --root "$REPO" decisions check --state head > "$OUT/check.json"
 """
 
 
@@ -231,7 +233,7 @@ class CrossProcessExampleTests(PinRepository):
 
 class CliUsageTests(PinRepository):
     def assertUsage(self, *args):
-        result = subprocess.run([sys.executable, REVIEW, "--root", self.root, *args],
+        result = subprocess.run([sys.executable, REVIEW, "--root", self.root, *scoped_args(args)],
                                 capture_output=True, text=True)
         self.assertEqual(2, result.returncode, result.stdout + result.stderr)
         self.assertEqual("usage", json.loads(result.stdout)["error"]["code"])
@@ -290,7 +292,7 @@ class AuthoringWriterTests(PinRepository):
                     (self.root / extra).unlink()
 
     def cli(self, script, *args, code=0):
-        result = subprocess.run([sys.executable, script, "--root", self.root, *args],
+        result = subprocess.run([sys.executable, script, "--root", self.root, *scoped_args(args)],
                                 capture_output=True, text=True)
         self.assertEqual(code, result.returncode, result.stdout + result.stderr)
         return json.loads(result.stdout)

@@ -35,6 +35,12 @@ def parser(prog, doc):
     return result
 
 
+def decisions_parser(parser):
+    """Require explicit protocol selection before parsing Decisions operations."""
+    protocols = parser.add_subparsers(dest="protocol", required=True, parser_class=Parser)
+    return protocols.add_parser("decisions", help="Decisions operations only")
+
+
 def known_conflicts(args):
     """Absolute sorted --known-conflict paths, or None when the option was omitted."""
     if args.known_conflict is None:

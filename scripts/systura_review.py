@@ -1,6 +1,11 @@
 #!/usr/bin/env python3
 """Read Systura numbered revisions and retained history; preview/apply authoring (Python 3.10+).
 
+Usage: systura_review.py [GLOBAL_OPTIONS] decisions OPERATION [ARGUMENTS]
+Breaking change: unscoped operations are rejected. Only Decisions is supported;
+Entities and analysis operations are not implemented.
+Operation options follow OPERATION.
+
 Read-only (no writes): current, resolve, history, status, find, node, graph,
 validate. --state selects HEAD or the working tree; default `head` except
 `status` (default `working`); resolve/history read retained history only.
@@ -25,7 +30,7 @@ lock/journal, without staging. Saved-preview and token arguments are rejected.
       | --non-material) [--prepared-revision N] [--apply]
   init-marker ID --path PATH [--apply]    initialize a new definition at revision 1
 
-Global options precede COMMAND: --root ROOT (worktree top level, default cwd),
+Global options precede decisions: --root ROOT (worktree top level, default cwd),
 --known-conflict FILE (repeatable systura-conflicts/1 caller assertions; matching
 ID@N identities fail `known-conflict`, exit 2).
 Output is one JSON object on stdout; success exits 0, every error exits 2.
@@ -62,7 +67,7 @@ except ImportError:
 
 def arguments(argv):
     parser = cli.parser("systura_review.py", __doc__)
-    commands = parser.add_subparsers(dest="command", required=True, parser_class=cli.Parser)
+    commands = cli.decisions_parser(parser).add_subparsers(dest="command", required=True, parser_class=cli.Parser)
     current = commands.add_parser("current")
     current.add_argument("id")
     current.add_argument("--state", choices=("head", "working"), default="head")
