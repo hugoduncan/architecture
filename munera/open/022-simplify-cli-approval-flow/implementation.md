@@ -162,3 +162,8 @@ Verification: `python3 -m unittest tests.test_systura_direct_publication
  tests.test_systura_viewer_contract` passed 33 tests in 15.641 s.
 `git diff --check` passed. Public direct-apply behavior, recovery acceptance review,
 and maintained-interface guidance remain open; these tests do not establish them.
+
+Follow-up inspection found a local preview variable that shadowed the extracted
+builder. Renamed it before handoff. The real `python3 scripts/systura_relationships.py
+build` preview passed, and the same 33 tests passed again in 14.573 s. No model or
+index files were written by the preview.

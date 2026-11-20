@@ -113,10 +113,10 @@ def run(args, context):
         result.update(publish.presentation(req, before, after, True))
     else:
         publish.refuse_journal(root)
-        proposal = compute(operation["conflicts"])
+        proposed = compute(operation["conflicts"])
         result = cli.envelope(root, head, "working", "build", "preview",
-                              proposal.pending, proposal.diagnostics)
-        result.update(publish.presentation(*proposal.publication_inputs(), False))
+                              proposed.pending, proposed.diagnostics)
+        result.update(publish.presentation(*proposed.publication_inputs(), False))
     return result
 
 
