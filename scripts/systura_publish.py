@@ -450,3 +450,21 @@ def apply(root, preview_path, supplied, operation, compute):
 
     publish(root, before, after, recheck)
     return fresh, before, after
+
+
+def apply_proposal(root, proposed, compute):
+    """Publish an invocation-local proposal under the caller's operation lock.
+
+    `proposed` is the validated Proposal built in this invocation. `compute()`
+    rebuilds it from the same explicit arguments and conflict paths. No earlier
+    preview is an input. Recompute after journal creation to retain the last
+    input check before atomic publication, including for a no-op proposal.
+    """
+    refuse_journal(root)
+
+    def recheck():
+        if compute().request != proposed.request:
+            raise error("capture-race", "inputs changed immediately before publication; re-run")
+
+    publish(root, proposed.before, proposed.after, recheck)
+    return proposed

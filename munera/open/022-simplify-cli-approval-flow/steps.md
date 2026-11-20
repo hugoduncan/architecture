@@ -11,6 +11,9 @@
 - [x] Specify command/result mappings and affected callers before implementation
   (interface-plan.md).
 - [ ] Implement direct guarded publication and remove saved-preview/token transport.
+  - [x] Add and verify an invocation-local publication boundary.
+  - [ ] Switch all three entry points and their tests together; then remove the old
+    publisher signature, saved-request loader, and token transport.
 - [ ] Align authoring, maintenance, relationship build, help, and obsolete-syntax errors.
 - [ ] Update maintained guidance and current model descriptions.
 - [ ] Verify each write family, semantic rejection, preservation, races, and recovery.

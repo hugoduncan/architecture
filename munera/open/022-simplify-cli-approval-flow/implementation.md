@@ -94,3 +94,27 @@ and existing read tests do not establish semantic approval or new write behavior
 Next slice starts at direct guarded publication using interface-plan.md; current
 commands still require saved previews and tokens. Model reconciliation is complete
 with reviewable successor edges explicitly unassessed.
+
+## 2026-11-19 — Invocation-local publication boundary
+
+Added `systura_publish.apply_proposal(root, proposed, compute)` within the existing
+publisher. It accepts a validated invocation-local Proposal, refuses an unfinished
+journal, and recomputes against its capture immediately before publication. A changed
+capture returns `capture-race`; failed rechecks remove the newly created journal.
+No-op proposals also recheck. Existing atomic publication and recovery are unchanged.
+
+This is an internal integration slice, not a second public publication mode. Public
+commands still use the old publisher. Next slice must switch all three callers and
+their fixtures together, then remove `apply`, `load_preview`, request-schema import,
+and token presentation. The new callback returns a Proposal, not the old tuple.
+No dependencies, components, or public result schemas changed. Clojure checks do not
+apply to these Python changes. No additional actor-step or PR handoff was supplied.
+
+Verification: `python3 -m unittest tests.test_systura_direct_publication` passed
+3 tests using real Git/catalogs without mocks. They cover preview/edit/current apply,
+HEAD/index preservation, execution-time edit refusal including no-op proposals, and
+unfinished-journal refusal. `python3 -m unittest tests.test_systura_capture
+tests.test_systura_revision tests.test_systura_operation_lock
+tests.test_systura_viewer_contract` passed 46 tests. `git diff --check` passed.
+These checks do not establish new public command behavior; family integration,
+semantic rejection coverage, maintained guidance, and full acceptance review remain.
