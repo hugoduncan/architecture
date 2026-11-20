@@ -41,8 +41,8 @@ python3 scripts/systura_maintain.py [GLOBAL_OPTIONS] decisions OPERATION [ARGUME
 python3 scripts/systura_relationships.py [GLOBAL_OPTIONS] decisions OPERATION [ARGUMENTS]
 ```
 
-The parser now implements this interface. Viewer callers and maintained guidance
-still require migration in later slices. Examples:
+The parsers and viewer callers now implement this interface. Maintained guidance
+still requires migration in a later slice. Examples:
 
 ```sh
 python3 scripts/systura_review.py --root /absolute/worktree decisions graph --state working

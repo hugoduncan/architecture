@@ -174,3 +174,26 @@ Git history as `docs: record task 023 caller inventory and baseline`.
   lacks `decisions`; migrate it through the production adapter in slice 3. The
   other 16 storage-layout tests passed in the diagnostic run. Do not treat this
   intermediate commit as full task acceptance or complete CLI-D3 delivery.
+
+## 2026-11-19 — Slice 3: viewer migration
+
+- `ReadAdapter.read` now places `decisions` after all global options and before
+  the fixed operation. Read parameters, literal-ID delimiter, decoder, and result
+  schema are unchanged. No new component, dependency, or Clojure code was added.
+- Reused real-process coverage for all six reads, Working/HEAD, status `--all`,
+  known conflicts, busy locks, unfinished journals, and process errors. Extended
+  literal-ID coverage with `decisions` and `entities`; both remain data. Updated
+  exact argument checks and added index preservation to the six-read contract test.
+  No mocks were introduced.
+- Verification: `python3 -m unittest tests.test_systura_viewer_process
+  tests.test_systura_viewer_contract tests.test_systura_viewer_preservation
+  tests.test_systura_viewer_launcher`: exit 0, 43 tests in 28.213 seconds.
+  Repository tree, HEAD, and index preservation checks passed.
+- Additional verification: `python3 -m unittest tests.test_systura_storage_layout`:
+  exit 0, 16 tests in 23.172 seconds. The prior viewer-adapter failure is resolved.
+  This corrects the prior diagnostic note's implied 17-test total; the current
+  module runs 16 tests. This run does not complete slice 4's new isolation coverage.
+- Next: slice 4 must add absent/malformed Entities isolation evidence and run the
+  safety regression set. Guidance and the enduring transition decision remain
+  pending. No blocker or design deviation. `git diff --check` passed; only the
+  adapter, its tests, task artifacts, and current orientation changed.

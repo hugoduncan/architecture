@@ -38,7 +38,7 @@ class AdapterTests(RepoFixture):
         self.assertEqual(10**99 + 7, detail['node']['revision'])
         self.assertEqual('R2', detail['incoming'][0]['source'])
         self.assertEqual([], detail['outgoing'])
-        for ident in ('--help', '../outside', 'x;echo', '$(echo)'):
+        for ident in ('--help', 'decisions', 'entities', '../outside', 'x;echo', '$(echo)'):
             with self.subTest(ident=ident):
                 self.assertEqual('unknown-id', self.adapter.read('node', ident)['error']['code'])
         self.assertEqual(before, tree_state(self.repo.root))
@@ -92,7 +92,7 @@ class AdapterTests(RepoFixture):
                             arguments = json.loads(stream.readline())
                             self.assertEqual(
                                 ['--root', str(adapter.root), '--known-conflict', str(first),
-                                 '--known-conflict', str(second), operation], arguments[:7])
+                                 '--known-conflict', str(second), 'decisions', operation], arguments[:8])
                             active.sendall(b'x')
                         result = future.result(timeout=10)
                         self.assertEqual('invalid-conflict', result['error']['code'])
@@ -117,6 +117,7 @@ class AdapterTests(RepoFixture):
     def test_fixed_read_table_matches_real_cli(self):
         before = tree_state(self.repo.root)
         head = self.repo.git('rev-parse', 'HEAD')
+        index = self.repo.git('ls-files', '--stage')
         for state in ('working', 'head'):
             for operation, ident, options, args in [
                     ('graph', None, {}, []), ('validate', None, {}, []),
@@ -137,6 +138,7 @@ class AdapterTests(RepoFixture):
                              self.adapter.read(operation, 'R1', number=number))
         self.assertEqual(before, tree_state(self.repo.root))
         self.assertEqual(head, self.repo.git('rev-parse', 'HEAD'))
+        self.assertEqual(index, self.repo.git('ls-files', '--stage'))
 
     def test_invalid_parameters_are_rejected_before_process_admission(self):
         # A closed real runner reports stopped if validation admits any read.
@@ -261,7 +263,7 @@ class AdapterTests(RepoFixture):
                         with connection, connection.makefile('rb') as stream:
                             pid = int(stream.readline())
                             arguments = json.loads(stream.readline())
-                            expected = ['--root', str(self.repo.root.resolve()), operation,
+                            expected = ['--root', str(self.repo.root.resolve()), 'decisions', operation,
                                         '--state', 'working']
                             if ident:
                                 expected += ['--content', '--', ident]

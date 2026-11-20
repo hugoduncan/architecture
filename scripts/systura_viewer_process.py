@@ -137,7 +137,7 @@ class ReadAdapter:
         arguments = [sys.executable, str(self.cli), '--root', str(self.root)]
         for path in self.known_conflicts:
             arguments += ['--known-conflict', path]
-        arguments += [operation]
+        arguments += ['decisions', operation]
         if model_read:
             if all_entries:
                 arguments += ['--all']

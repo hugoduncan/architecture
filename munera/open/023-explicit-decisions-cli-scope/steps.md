@@ -22,9 +22,9 @@ these items. Record verification and commit references in
 
 ## Slice 3 — Viewer migration
 
-- [ ] Insert `decisions` into `ReadAdapter.read` after all global options and before the operation; update exact argument assertions without changing read parameters or decoding.
-- [ ] Extend real-process adapter coverage for graph, node, validate, status, history, and resolve, including status `--all`, known conflicts, and literal IDs; verify the unchanged envelope and existing CLI-error handling.
-- [ ] Run `python3 -m unittest tests.test_systura_viewer_process tests.test_systura_viewer_contract tests.test_systura_viewer_preservation tests.test_systura_viewer_launcher`; record results and repository-preservation evidence.
+- [x] Insert `decisions` into `ReadAdapter.read` after all global options and before the operation; update exact argument assertions without changing read parameters or decoding.
+- [x] Extend real-process adapter coverage for graph, node, validate, status, history, and resolve, including status `--all`, known conflicts, and literal IDs; verify the unchanged envelope and existing CLI-error handling.
+- [x] Run `python3 -m unittest tests.test_systura_viewer_process tests.test_systura_viewer_contract tests.test_systura_viewer_preservation tests.test_systura_viewer_launcher`; record results and repository-preservation evidence.
 
 ## Slice 4 — Safety and protocol isolation
 
