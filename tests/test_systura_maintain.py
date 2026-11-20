@@ -186,9 +186,6 @@ class ChangeLifecycleTests(MaintenanceFixture):
                                         template.format(path=target) + '\n')
                     self.assert_rejected(args, 'invalid-maintenance',
                                          'unsupported|outside supported')
-                    self.assert_rejected(
-                        (*args, '--apply'),
-                        'invalid-maintenance', 'unsupported|outside supported')
 
 
     def test_equivalent_unsupported_paths_reject_preview_and_apply(self):
@@ -228,9 +225,6 @@ class ChangeLifecycleTests(MaintenanceFixture):
                         text = text.replace('../requirements/', '../archived/')
                     notes.write_text(text + '\n')
                     self.assert_rejected(args, 'invalid-maintenance', 'outside supported')
-                    self.assert_rejected(
-                        (*args, '--apply'),
-                        'invalid-maintenance', 'outside supported')
 
 
     def test_container_references_reject_preview_and_apply(self):
@@ -281,8 +275,6 @@ class ChangeLifecycleTests(MaintenanceFixture):
                         attributed = 'notes.md' if location == 'incoming' else source
                         pattern = attributed + ': (?:.*outside supported|unsupported navigation)'
                         self.assert_rejected(args, 'invalid-maintenance', pattern)
-                        self.assert_rejected(
-                            (*args, '--apply'), 'invalid-maintenance', pattern)
                         document.write_bytes(original)
                         response = self.preview(*args)
                         result = self.run_cli(*args, '--apply')
@@ -333,9 +325,6 @@ class ChangeLifecycleTests(MaintenanceFixture):
                     text = template.format(directory=directory)
                     notes.write_text(text + '\n')
                     self.assert_rejected(args, 'invalid-maintenance', 'notes.md: unsupported relative destination')
-                    self.assert_rejected(
-                        (*args, '--apply'),
-                        'invalid-maintenance', 'notes.md: unsupported relative destination')
 
 
     def test_prose_punctuation_survives_navigation_preview_and_apply(self):

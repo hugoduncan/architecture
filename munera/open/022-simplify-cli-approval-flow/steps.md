@@ -119,7 +119,7 @@ Implementation is complete; task closure is not performed by this pass.
   and no journal. In `tests/test_systura_init.py`, capture preservation state before
   the preview in `Init.assertError`, rather than after it, so preview mutation
   cannot become the baseline for the apply assertion.
-- [ ] Remove redundant apply-only calls to `MaintenanceFixture.assert_rejected`
+- [x] Remove redundant apply-only calls to `MaintenanceFixture.assert_rejected`
   in `tests/test_systura_maintain.py` (lines 189–191, 231–233, 284–285,
   and 336–338). The helper now runs preview and apply itself. Each second call
   repeats apply and then passes `--apply --apply`, adding two subprocess runs
