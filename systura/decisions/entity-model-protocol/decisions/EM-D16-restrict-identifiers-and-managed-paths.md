@@ -77,8 +77,9 @@ lowercase grammar serves local IDs, keys, and directory names without making the
 identity scopes interchangeable. Filesystem location and display wording do not
 replace logical identity. These rules do not claim universal filesystem portability.
 
-Repository identifier encoding, relationship extensions, operation details, standalone
-publication, and cross-protocol integration remain open. No parser, store, or new
+EM-D17 separately selects external repository context with consumer-selected packaging.
+Relationship extensions, operation details, standalone publication, and cross-protocol
+integration remain open. No parser, store, or new
 software component is introduced. Addresses review and requirement satisfaction
 remain separate.
 

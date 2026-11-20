@@ -76,8 +76,12 @@ Using Systura Decisions for these records does not couple model lifecycle to dec
   ASCII token grammar, exact path matching, reserved archive placement, and no
   silent normalization or symlink components.
 
-Addresses links are unassessed; structural validity is not approval. Repository
-identification, extensions, operations, publication, and cross-protocol
+- [EM-D17 — Explicit external repository context](decisions/EM-D17-require-explicit-repository-context-for-external-citations.md):
+  consumer-interpretable context, retained reference matching, no substitution,
+  consumer-selected packaging, and no implied access permission.
+
+Addresses links are unassessed; structural validity is not approval. Extensions,
+operations, publication, and cross-protocol
 integration remain incomplete. No Entities store or tooling is implemented.
 [Task 018](../../../munera/open/018-independent-entity-model-protocol/design.md) tracks
 that work and reviews the prior task's entity/link choices for the new scope.

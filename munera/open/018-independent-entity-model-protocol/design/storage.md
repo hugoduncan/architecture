@@ -60,6 +60,6 @@ paths that escape the repository.
 [EM-D12](indexes.md) selects exact TSV columns and encoding;
 [EM-D13](record-fields.md) selects model/entity fields; [EM-D14](vocabulary.md) selects
 vocabulary entries; EM-D15 selects relationship entries. EM-D16 selects key/local-ID/path rules.
-Repository identifier encoding remains open. No store or tool support is created.
+EM-D17 selects external repository context with consumer-selected packaging. No store or tool support is created.
 
 See [storage cases](../model-boundary-examples/storage.md).

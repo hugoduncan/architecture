@@ -30,7 +30,7 @@ never silently choose one exact state. EM-D8 supplies retrieval and failure rule
 
 References are repository-local; external citations must identify the repository.
 Current paths and repository location changes do not alter the logical target.
-Repository identifier encoding and record grammar remain separate choices.
+EM-D17 selects external repository context and leaves packaging to consumers.
 
 ## Model-local links
 

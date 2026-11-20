@@ -132,6 +132,11 @@ with bare targets and optional substantive scope/condition prose.
 [EM-D16 token/path rules](design/identifiers-and-paths.md) select ASCII IDs/keys and
 exact managed paths without silent normalization.
 
+## Selected external citations
+
+[EM-D17 context rules](design/external-citations.md) require explicit repository
+context outside the repository, without prescribing serialization or access policy.
+
 ## Entity content and links
 
 See [retained entity and link semantics](design/entity-content.md).

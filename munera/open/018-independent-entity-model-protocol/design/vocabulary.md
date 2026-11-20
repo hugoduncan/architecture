@@ -36,6 +36,5 @@ revision after review. Do not silently rename keys or update their uses while
 assuming meaning/identity are unchanged. Review the whole result and keep definitions
 and references consistent.
 
-EM-D15 selects relationship-entry syntax. EM-D16 selects key/local-ID grammar and path rules. Repository identifier encoding
-and operation details remain open. No parser/store is created.
+EM-D15 selects relationship-entry syntax. EM-D16 selects key/local-ID grammar and path rules. EM-D17 selects external context; operation details remain open. No parser/store is created.
 See [vocabulary cases](../model-boundary-examples/vocabulary.md).

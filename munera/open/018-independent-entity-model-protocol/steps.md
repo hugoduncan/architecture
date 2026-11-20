@@ -34,7 +34,9 @@
   prose and existing link identities (EM-D15).
 - [x] Select ASCII key/local-ID tokens and exact managed paths without silent
   normalization (EM-D16).
-- [ ] Select repository identification for external citations and relationship extensions.
+- [x] Require explicit external repository context, with consumer-selected packaging
+  and no implied access permission (EM-D17).
+- [ ] Select the relationship-extension boundary.
   No Entities store or tooling is implemented yet.
 - [ ] Specify discovery, maintenance, and structural/semantic validation operations.
 - [ ] Write the standalone protocol and complete its independent development model.

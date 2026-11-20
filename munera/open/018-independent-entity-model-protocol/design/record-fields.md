@@ -47,5 +47,5 @@ No YAML frontmatter or alternate labelled-field forms for these fields. Examples
 inside code fences do not declare fields or relationships.
 
 EM-D14 selects vocabulary entries and EM-D15 selects relationship entries. EM-D16
-selects key/local-ID/path rules. Repository identifier encoding and operation details remain open. No parser or store is created.
+selects key/local-ID/path rules. EM-D17 selects external context; operation details remain open. No parser or store is created.
 See [field examples and cases](../model-boundary-examples/record-fields.md).
