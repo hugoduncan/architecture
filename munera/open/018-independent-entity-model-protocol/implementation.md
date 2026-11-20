@@ -7,3 +7,4 @@
 - [EM-D11 storage layout](implementation/storage.md).
 - [EM-D12 index format](implementation/indexes.md).
 - [EM-D13 model/entity fields](implementation/record-fields.md).
+- [EM-D14 vocabulary format](implementation/vocabulary.md).

@@ -76,7 +76,8 @@ prose supplies adequate identity, membership, or meaning. Optional labels and so
 locators do not determine identity or relationship permissions. Only the model header
 carries a revision, and lifecycle remains location-based.
 
-Vocabulary-entry format, relationship-entry syntax, remaining identifier/path rules,
+EM-D14 separately selects vocabulary-entry format. Relationship-entry syntax,
+remaining key/local-ID/path rules,
 repository identifier encoding, and operation details remain open. This selects
 record fields, not an Entities parser, store, or complete standalone protocol.
 Addresses relationships remain subject to separate review.

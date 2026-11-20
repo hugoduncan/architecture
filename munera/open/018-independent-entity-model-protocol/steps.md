@@ -28,8 +28,10 @@
   key fields, uniqueness, and consistency rules (EM-D12).
 - [x] Select fixed Markdown model/entity fields, optional metadata, and substantive
   partial-definition rules (EM-D13).
-- [ ] Select vocabulary entries, authored relationship entries, and remaining
-  identifier/path rules. No Entities store or tooling is implemented yet.
+- [x] Select typed model-local vocabulary sections, substantive entries, and
+  category-specific key resolution (EM-D14).
+- [ ] Select authored relationship entries and remaining key/local-ID/path rules.
+  No Entities store or tooling is implemented yet.
 - [ ] Specify discovery, maintenance, and structural/semantic validation operations.
 - [ ] Write the standalone protocol and complete its independent development model.
 - [ ] Review requirement satisfaction without claiming unsupported tooling.

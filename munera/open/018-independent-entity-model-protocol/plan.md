@@ -17,8 +17,8 @@ retirement. Exact record grammar remains open; no Entities store is implemented.
    Decisions-style retrieval (EM-D8), and explicit replica reconciliation (EM-D9).
    Include missing history and rename versus alternative.
 5. Apply reference syntax (EM-D10), storage layout (EM-D11), and index format
-   (EM-D12) and model/entity fields (EM-D13). Select vocabulary/relationship entries,
-   remaining identifier/path grammar, and maintenance.
+   (EM-D12), model/entity fields (EM-D13), and vocabulary sections (EM-D14). Select
+   relationship entries, remaining key/local-ID/path grammar, and maintenance.
    State the selected material-revision rules independently. Do not introduce
    Decisions pins, review ledgers, or runtime dependencies.
 6. Publish standalone protocol documentation and an independently complete

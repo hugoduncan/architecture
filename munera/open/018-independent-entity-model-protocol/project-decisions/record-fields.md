@@ -18,6 +18,5 @@
 - **Rationale:** The user adopted fixed fields for predictable structural checks and
   one language-independent entity record without mandatory data/behavior partition.
 - **Consequences:** Labels do not choose schemas; source locators do not establish
-  identity or access permission. Field presence is not semantic adequacy. Vocabulary
-  and relationship entries, remaining identifier/path rules, and operation details
-  remain open. No parser, store, or new software component is implemented.
+  identity or access permission. Field presence is not semantic adequacy. EM-D14 selects vocabulary entries.
+  Relationship entries, remaining key/local-ID/path rules, and operation details remain open. No parser, store, or new software component is implemented.

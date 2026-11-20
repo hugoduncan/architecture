@@ -1,6 +1,6 @@
 # Remaining decisions
 
-Vocabulary-entry format and authored relationship-entry syntax; remaining local-ID/path grammar
+Authored relationship-entry syntax; remaining key/local-ID/path grammar
 and repository identifier encoding; relationship extensions; discovery, maintenance,
 and validation operations; standalone publication; and future cross-protocol reference
 integration. The selected boundary and prefixed identity scheme remain unchanged.

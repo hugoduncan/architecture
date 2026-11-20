@@ -46,6 +46,6 @@ Unknown content must not make model identity or membership uninterpretable.
 No YAML frontmatter or alternate labelled-field forms for these fields. Examples
 inside code fences do not declare fields or relationships.
 
-Vocabulary entries, relationship entries, remaining identifier/path rules, repository
-identifier encoding, and operation details remain open. No parser or store is created.
+EM-D14 selects vocabulary entries. Relationship entries, remaining key/local-ID/path
+rules, repository identifier encoding, and operation details remain open. No parser or store is created.
 See [field examples and cases](../model-boundary-examples/record-fields.md).

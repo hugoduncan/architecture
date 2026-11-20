@@ -12,7 +12,8 @@
    exact-commit context; model links remain bare full IDs. EM-D11 selects Markdown
    definitions and derived indexes under `systura/entities/`, with whole-model
    archive placement. EM-D12 selects exact TSV columns; EM-D13 selects model/entity
-   fields. Next: vocabulary and relationship entries, and remaining identifier/path grammar. Task 017 closed as superseded,
+   fields; EM-D14 selects typed vocabulary sections. Next: relationship entries and
+   remaining key/local-ID/path grammar. Task 017 closed as superseded,
    not as implemented. Family naming is selected; tool implementation remains
    outside the completed design work.
 

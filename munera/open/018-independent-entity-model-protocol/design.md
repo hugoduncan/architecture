@@ -117,6 +117,11 @@ without headers, with a fourth decomposition-key field on relationship rows.
 [EM-D13 field rules](design/record-fields.md) select fixed model/entity headings,
 required prose sections, optional metadata, and explicit partial-definition rules.
 
+## Selected vocabulary
+
+[EM-D14 vocabulary rules](design/vocabulary.md) use separate model-local kind-label
+and decomposition-key sections, with substantive definitions and typed resolution.
+
 ## Entity content and links
 
 The [carry-forward review](carry-forward-review.md) explicitly retains task 017's
