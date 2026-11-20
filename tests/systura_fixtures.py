@@ -19,9 +19,6 @@ from scripts import systura_catalog as catalog
 
 
 SCRIPTS = Path(__file__).resolve().parents[1] / "scripts"
-REVIEW = SCRIPTS / "systura_review.py"
-RELATIONSHIPS = SCRIPTS / "systura_relationships.py"
-MAINTAIN = SCRIPTS / "systura_maintain.py"
 INDEX = catalog.RELATIONSHIP_INDEX
 GIT_IDENTITY = {"GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@t",
                 "GIT_COMMITTER_NAME": "t", "GIT_COMMITTER_EMAIL": "t@t"}

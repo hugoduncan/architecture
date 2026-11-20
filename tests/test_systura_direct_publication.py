@@ -223,7 +223,7 @@ class DirectPublicationTests(PinRepository):
     def test_direct_publication_keeps_operation_lock_through_recheck_and_result(self):
         # Trace pauses execution, but does not replace collaborators or acquire a lock.
         # The child runs the real dispatcher, publication, and result construction.
-        from tests.systura_fixtures import MAINTAIN, REVIEW
+        from tests.systura_fixtures import SCRIPTS
         import selectors
 
         driver = """
@@ -259,11 +259,11 @@ raise SystemExit(systura.main(["--root", sys.argv[1], "decisions", "review", "re
                         self.assertEqual(phase, child.stdout.readline().strip())
                         if phase == "result":
                             self.assertIn("Revision: 2", self.read(R1))
-                        for script, arguments in ((REVIEW, ("graph",)),
-                                                  (MAINTAIN, ("reindex", "--non-material"))):
+                        for group, arguments in (("review", ("graph",)),
+                                                  ("maintain", ("reindex", "--non-material"))):
                             result = subprocess.run(
-                                [sys.executable, str(REVIEW.parent / "systura.py"), "--root", str(self.root),
-                                 "decisions", script.stem.removeprefix("systura_"), *arguments],
+                                [sys.executable, str(SCRIPTS / "systura.py"), "--root", str(self.root),
+                                 "decisions", group, *arguments],
                                 capture_output=True, text=True, timeout=10)
                             self.assertEqual(2, result.returncode, result.stdout + result.stderr)
                             self.assertEqual("writer-busy", json.loads(result.stdout)["error"]["code"])
@@ -282,7 +282,7 @@ raise SystemExit(systura.main(["--root", sys.argv[1], "decisions", "review", "re
         self.assertFalse(publish.journal_path(self.root).exists())
         self.assertEqual("complete", self.run_cli("graph")["scope"])
         admitted = subprocess.run(
-            [sys.executable, str(MAINTAIN.parent / "systura.py"), "--root", str(self.root), "decisions", "maintain", "reindex", "--non-material"],
+            [sys.executable, str(SCRIPTS / "systura.py"), "--root", str(self.root), "decisions", "maintain", "reindex", "--non-material"],
             capture_output=True, text=True, timeout=10)
         self.assertEqual(0, admitted.returncode, admitted.stdout + admitted.stderr)
 

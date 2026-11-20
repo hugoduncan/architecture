@@ -9,7 +9,7 @@ import subprocess
 import sys
 
 from scripts import systura_publish as publish
-from tests.systura_fixtures import (RepoFixture, MAINTAIN, RELATIONSHIPS, REVIEW,
+from tests.systura_fixtures import (RepoFixture, SCRIPTS,
                                     tree_state)
 
 
@@ -18,30 +18,30 @@ class OperationLockTests(RepoFixture):
         super().setUp()
         self.repo.commit("model", {"R1": {"title": "Need"}})
 
-    def call(self, script, *args, code=0):
-        result = subprocess.run([sys.executable, str(REVIEW.parent / "systura.py"), "--root", str(self.repo.root),
-                                 "decisions", script.stem.removeprefix("systura_"), *args],
+    def call(self, group, *args, code=0):
+        result = subprocess.run([sys.executable, str(SCRIPTS / "systura.py"), "--root", str(self.repo.root),
+                                 "decisions", group, *args],
                                 capture_output=True, text=True, timeout=10)
         self.assertEqual(code, result.returncode, result.stdout + result.stderr)
         return json.loads(result.stdout)
 
     def test_all_operation_families_refuse_the_same_lock(self):
         before = tree_state(self.repo.root)
-        operations = ((REVIEW, ("graph",)), (REVIEW, ("history", "R1")),
-                      (REVIEW, ("revision", "R1", "--non-material")),
-                      (REVIEW, ("revision", "R1", "--non-material", "--apply")),
-                      (RELATIONSHIPS, ("check",)), (RELATIONSHIPS, ("build",)),
-                      (RELATIONSHIPS, ("build", "--apply")),
-                      (MAINTAIN, ("reindex", "--non-material")),
-                      (MAINTAIN, ("reindex", "--non-material", "--apply")),
-                      (MAINTAIN, ("recover", "--apply")))
+        operations = (("review", ("graph",)), ("review", ("history", "R1")),
+                      ("review", ("revision", "R1", "--non-material")),
+                      ("review", ("revision", "R1", "--non-material", "--apply")),
+                      ("relationships", ("check",)), ("relationships", ("build",)),
+                      ("relationships", ("build", "--apply")),
+                      ("maintain", ("reindex", "--non-material")),
+                      ("maintain", ("reindex", "--non-material", "--apply")),
+                      ("maintain", ("recover", "--apply")))
         with publish.operation_lock(self.repo.root):
-            for script, args in operations:
-                with self.subTest(script=script.name, args=args):
-                    result = self.call(script, *args, code=2)
+            for group, args in operations:
+                with self.subTest(group=group, args=args):
+                    result = self.call(group, *args, code=2)
                     self.assertEqual("writer-busy", result["error"]["code"])
         self.assertEqual(before, tree_state(self.repo.root))
-        self.assertEqual("complete", self.call(REVIEW, "graph")["scope"])
+        self.assertEqual("complete", self.call("review", "graph")["scope"])
 
     def test_read_holds_lock_and_process_exit_releases_without_removing_file(self):
         # Exercise the actual shared dispatcher with a read body held at a pipe
@@ -70,12 +70,12 @@ sys.exit(systura.main(["--root", sys.argv[1], "decisions", "review", "graph"]))
             self.assertEqual(b"ready", os.read(read_fd, 5))
             lock = publish.journal_path(self.repo.root).with_suffix(".lock")
             identity = (lock.stat().st_dev, lock.stat().st_ino)
-            self.assertEqual("writer-busy", self.call(REVIEW, "graph", code=2)["error"]["code"])
-            self.assertEqual("writer-busy", self.call(MAINTAIN, "reindex", "--non-material",
+            self.assertEqual("writer-busy", self.call("review", "graph", code=2)["error"]["code"])
+            self.assertEqual("writer-busy", self.call("maintain", "reindex", "--non-material",
                                                       code=2)["error"]["code"])
             process.kill()  # OS release even without normal Python cleanup.
             process.communicate(timeout=10)
-            self.call(REVIEW, "graph")
+            self.call("review", "graph")
             self.assertEqual(identity, (lock.stat().st_dev, lock.stat().st_ino))
         finally:
             os.close(read_fd)
@@ -87,43 +87,43 @@ sys.exit(systura.main(["--root", sys.argv[1], "decisions", "review", "graph"]))
         # Even an empty journal is unfinished; do not silently treat it as success.
         journal = publish.journal_path(self.repo.root)
         journal.write_text("{}")
-        for script, args in ((REVIEW, ("graph",)), (REVIEW, ("history", "R1")),
-                             (RELATIONSHIPS, ("check",)),
-                             (MAINTAIN, ("reindex", "--non-material")),
-                             (MAINTAIN, ("reindex", "--non-material", "--apply")),
-                             (REVIEW, ("revision", "R1", "--non-material", "--apply"))):
+        for group, args in (("review", ("graph",)), ("review", ("history", "R1")),
+                             ("relationships", ("check",)),
+                             ("maintain", ("reindex", "--non-material")),
+                             ("maintain", ("reindex", "--non-material", "--apply")),
+                             ("review", ("revision", "R1", "--non-material", "--apply"))):
             with self.subTest(args=args):
-                self.assertEqual("recovery-required", self.call(script, *args, code=2)["error"]["code"])
-        self.assertEqual([], self.call(MAINTAIN, "recover", "--apply")["recovered"])
+                self.assertEqual("recovery-required", self.call(group, *args, code=2)["error"]["code"])
+        self.assertEqual([], self.call("maintain", "recover", "--apply")["recovered"])
         self.assertFalse(journal.exists())
-        self.call(REVIEW, "graph")
+        self.call("review", "graph")
 
     def test_help_and_argument_errors_do_not_need_the_lock(self):
         before = tree_state(self.repo.root)
         with publish.operation_lock(self.repo.root):
-            help_result = subprocess.run([sys.executable, str(REVIEW.parent / "systura.py"), "--help"],
+            help_result = subprocess.run([sys.executable, str(SCRIPTS / "systura.py"), "--help"],
                                          capture_output=True, text=True, timeout=10)
             self.assertEqual(0, help_result.returncode)
-            invalid = ((REVIEW, ("unknown-command",)), (REVIEW, ("resolve", "R1@0")),
-                       (REVIEW, ("resolve", "R1@1", "--commit", "HEAD")), (REVIEW, ("preview-revision", "R1", "--non-material")),
-                       (REVIEW, ("apply-pin", "--preview", "unused", "--token", "unused")),
-                       (RELATIONSHIPS, ("build", "--token", "unused")),
-                       (MAINTAIN, ("reindex",)), (MAINTAIN, ("recover",)),
-                       (MAINTAIN, ("change", "R1", "--non-material")),
-                       (MAINTAIN, ("reindex", "--non-material", "--preview", "unused")))
-            for script, args in invalid:
-                with self.subTest(script=script.name, args=args):
-                    self.assertEqual("usage", self.call(script, *args, code=2)["error"]["code"])
+            invalid = (("review", ("unknown-command",)), ("review", ("resolve", "R1@0")),
+                       ("review", ("resolve", "R1@1", "--commit", "HEAD")), ("review", ("preview-revision", "R1", "--non-material")),
+                       ("review", ("apply-pin", "--preview", "unused", "--token", "unused")),
+                       ("relationships", ("build", "--token", "unused")),
+                       ("maintain", ("reindex",)), ("maintain", ("recover",)),
+                       ("maintain", ("change", "R1", "--non-material")),
+                       ("maintain", ("reindex", "--non-material", "--preview", "unused")))
+            for group, args in invalid:
+                with self.subTest(group=group, args=args):
+                    self.assertEqual("usage", self.call(group, *args, code=2)["error"]["code"])
 
         self.assertEqual(before, tree_state(self.repo.root))
 
     def test_error_releases_lock_and_different_worktree_has_independent_lock(self):
-        self.call(REVIEW, "node", "missing", code=2)
-        self.call(REVIEW, "graph")
+        self.call("review", "node", "missing", code=2)
+        self.call("review", "graph")
         other = self.repo.root.parent / "other"
         self.repo.git("worktree", "add", "--detach", str(other))
         with publish.operation_lock(other):
-            self.call(REVIEW, "graph")
+            self.call("review", "graph")
 
 
 class AtomicReplacementTests(RepoFixture):

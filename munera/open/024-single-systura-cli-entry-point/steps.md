@@ -34,11 +34,11 @@ complete these items.
 - [x] Recover the pre-consolidation journal fixture through the new entry; compare recovered bytes and verify conflicting later edits are refused.
 - [x] Migrate the shared Repo review helper and review/maintenance suite helpers; run their operation regressions through unified dispatch (53 tests).
 - [x] Migrate raw retained-history calls and run capture, status, history, graph, and revision suites (93 tests).
-- [ ] Migrate remaining operation regression helpers to the unified entry; verify optional preview/direct apply, semantic inputs, capture checks, payloads, error codes, and exits remain unchanged.
+- [x] Migrate remaining operation regression helpers to the unified entry; verify optional preview/direct apply, semantic inputs, capture checks, payloads, error codes, and exits remain unchanged.
   - [x] Migrate authoring, relationship-build, and conflict callers, including independent shell examples; run these suites plus pin/init (66 tests).
   - [x] Migrate catalog, decimal-limit, and line-ending process helpers; audit remaining imported dispatch callers (36 tests).
   - [x] Migrate protocol-scope tests that still call removed `module.arguments` and legacy process paths; require an explicit group in `scoped_args` (47 focused tests).
-  - [ ] Remove transitional legacy-path fixture constants after migrating their remaining safety-test and viewer-barrier consumers.
+  - [x] Remove transitional legacy-path fixture constants after migrating their remaining safety-test and viewer-barrier consumers.
 - [x] Migrate storage-layout and model-migration callers; verify 20 non-viewer preservation tests through unified dispatch. The storage-layout viewer case remains for slice 4.
 - [ ] Run preservation/history regressions; record evidence for unrelated bytes, Git index, HEAD, retained history, pins, and revisions within each operation's guarantees.
 - [x] Test Decisions reads and maintenance with absent and malformed unrelated Entities data; verify isolation and unsupported Entities/analysis routes.

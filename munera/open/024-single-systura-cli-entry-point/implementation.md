@@ -374,3 +374,20 @@
 - Next: remove remaining safety-test legacy-path selectors/constants and run full
   preservation verification. Maintained guidance, Decisions records, UCLI, and the
   final acceptance audit remain open; this run is not full task acceptance.
+
+
+## 2026-11-19 — Slice 3 legacy fixture cleanup
+
+- Safety tests now select capability groups directly instead of deriving them from
+  retired script names. Removed REVIEW, MAINTAIN, and RELATIONSHIPS fixture constants;
+  retained-journal calls use SCRIPTS directly. No consumers of those constants remain.
+- Verification: `python3 -m unittest tests.test_systura_operation_lock
+  tests.test_systura_direct_publication tests.test_systura_retained_journal
+  tests.test_systura_legacy_entries`: 30 tests, 20.537 seconds, exit 0, no failures.
+  Real dispatcher barriers and fixed journal bytes remain unchanged; no mocks added.
+  `git diff --check` passed.
+- No runtime, component, schema, dependency, or design change. No Clojure/Babashka
+  code changed. No separate actor-step worktree or PR metadata was supplied.
+- Next: run full preservation/history verification and audit maintained callers.
+  Guidance, Decisions records, UCLI, and final acceptance remain open. This focused
+  run does not establish full task acceptance.
