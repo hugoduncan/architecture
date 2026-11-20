@@ -171,4 +171,5 @@ See [completion criteria](design/acceptance.md).
 
 ## Remaining decisions
 
-See [remaining record and operation choices](design/remaining-decisions.md).
+See [adopted publication approach](design/publication.md) and
+[remaining work](design/remaining-decisions.md).

@@ -37,3 +37,19 @@
 - **Consequences:** No automatic extraction, CLI/viewer changes, or implemented
   cross-protocol reference system is implied. The public name is now Systura Entities; its stable development subject/path
   remains entity-model-protocol. No technical migration is selected.
+
+
+## 4. Consolidate and review before closure
+
+- **Subject:** Publication execution and evidence.
+- **Alternatives:** Declare completion from accumulated decisions; publish then review
+  independently usable rules and examples.
+- **Chosen alternative:** Consolidate selected rules under EM-D22; surface semantic
+  gaps/conflicts; add standalone language/boundary/lifecycle/negative examples; map
+  EM-R1–EM-R3 and every acceptance criterion to specification/example evidence. Keep
+  structural results, semantic review, and unresolved findings separate. Update
+  publication claims only after documents exist. Defer closure and affirmative
+  Addresses review until specification review.
+- **Rationale:** The user adopted the proposed publication pass.
+- **Consequences:** No automatic satisfaction or tooling claim. Cross-protocol citation
+  embedding is outside the pass. Adoption does not itself publish or commit documents.

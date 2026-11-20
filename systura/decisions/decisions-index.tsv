@@ -41,6 +41,7 @@ EM-D18	entity-model-protocol	Close the Initial Relationship Set	systura/decision
 EM-D19	entity-model-protocol	Use Scoped Read-only Discovery	systura/decisions/entity-model-protocol/decisions/EM-D19-use-scoped-read-only-discovery.md
 EM-D20	entity-model-protocol	Use Previewed Identity-preserving Maintenance	systura/decisions/entity-model-protocol/decisions/EM-D20-use-previewed-identity-preserving-maintenance.md
 EM-D21	entity-model-protocol	Separate Validation Categories and Evidence	systura/decisions/entity-model-protocol/decisions/EM-D21-separate-validation-categories-and-evidence.md
+EM-D22	entity-model-protocol	Publish an Independent Modular Specification	systura/decisions/entity-model-protocol/decisions/EM-D22-publish-an-independent-modular-specification.md
 EM-D3	entity-model-protocol	Use Semantic Model IDs and Prefixed Entity IDs	systura/decisions/entity-model-protocol/decisions/EM-D3-use-semantic-model-ids-and-prefixed-entity-ids.md
 EM-D4	entity-model-protocol	Use Whole-model Versions	systura/decisions/entity-model-protocol/decisions/EM-D4-use-whole-model-versions.md
 EM-D5	entity-model-protocol	Use Model-local Numbered Versions	systura/decisions/entity-model-protocol/decisions/EM-D5-use-model-local-numbered-versions.md

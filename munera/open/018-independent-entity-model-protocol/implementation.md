@@ -15,3 +15,4 @@
 - [EM-D19 discovery operations](implementation/discovery.md).
 - [EM-D20 maintenance operations](implementation/maintenance.md).
 - [EM-D21 validation categories](implementation/validation.md).
+- [Publication approach adoption](implementation/publication-approach.md).

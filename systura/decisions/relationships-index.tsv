@@ -242,6 +242,9 @@ EM-D20	addresses	EM-R3
 EM-D21	addresses	EM-R1
 EM-D21	addresses	EM-R2
 EM-D21	addresses	EM-R3
+EM-D22	addresses	EM-R1
+EM-D22	addresses	EM-R2
+EM-D22	addresses	EM-R3
 EM-D3	addresses	EM-R2
 EM-D3	addresses	EM-R3
 EM-D3	replaces	EM-D2

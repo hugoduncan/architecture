@@ -45,6 +45,13 @@
   and bounded navigation repair (EM-D20).
 - [x] Separate structural, change/history, and semantic validation with scoped
   evidence and explicit incomplete outcomes (EM-D21).
-- [ ] Write the standalone protocol and complete its independent development model.
-- [ ] Review requirement satisfaction without claiming unsupported tooling.
+- [x] Adopt modular standalone publication and authority boundaries (EM-D22), with
+  explicit gap review and evidence-scoped acceptance review.
+- [ ] Write the standalone entry and subject documents; preserve selected rules
+  and surface governing gaps/conflicts for separate decisions.
+- [ ] Add independently usable language, model-boundary, lifecycle, and negative examples.
+- [ ] Build EM-R1–EM-R3 and task-acceptance coverage matrix with scoped evidence.
+- [ ] Update entry points after documents exist and complete the development description.
+- [ ] Review the specification and requirement satisfaction without tooling claims;
+  keep unresolved findings visible and defer affirmative Addresses review until then.
 - [ ] Decide task closure.

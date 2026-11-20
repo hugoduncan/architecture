@@ -17,7 +17,8 @@
    external repository context without mandatory encoding. EM-D18 closes the initial
    six-relation set; EM-D19 selects scoped read-only discovery and EM-D20 selects
    preview/apply maintenance. EM-D21 separates validation categories and evidence.
-   Next: standalone publication and requirement review. Task 017 closed as superseded,
+   EM-D22 selects the publication approach. Next: consolidate standalone rules and
+   examples, then review requirement/acceptance coverage. Task 017 closed as superseded,
    not as implemented. Family naming is selected; tool implementation remains
    outside the completed design work.
 

@@ -96,6 +96,10 @@ Using Systura Decisions for these records does not couple model lifecycle to dec
   structural, change/history, and semantic checks with scoped evidence, explicit
   incomplete outcomes, and no implied approval.
 
+- [EM-D22 — Independent modular specification](decisions/EM-D22-publish-an-independent-modular-specification.md):
+  standalone entry and subject pages, explicit authority separation, and publication
+  review before closure. The specification is not yet published.
+
 Addresses links are unassessed; structural validity is not approval. Standalone
 publication and cross-protocol
 integration remain incomplete. No Entities store or tooling is implemented.

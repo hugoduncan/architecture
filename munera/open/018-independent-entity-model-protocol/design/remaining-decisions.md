@@ -1,7 +1,9 @@
 # Remaining decisions
 
-Standalone publication; and future cross-protocol reference
-integration. The selected boundary and prefixed identity scheme remain unchanged.
+The [publication approach](publication.md) is adopted (EM-D22), but the standalone
+specification and its requirement review remain to be done. Surface any governing
+gaps or conflicts found during consolidation for separate decisions. Concrete
+cross-protocol integration remains outside this pass.
 
 ## Storage boundary
 

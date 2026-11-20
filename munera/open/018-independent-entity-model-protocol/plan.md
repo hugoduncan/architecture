@@ -4,7 +4,8 @@ Public protocol name: Systura Entities; Systura Decisions is its independent
 sibling in the Systura family. Task 020 handles the Decisions path migration;
 commands remain unchanged. EM-D11 selects `systura/entities/` with Markdown
 definitions, model-local vocabulary, derived TSV indexes, and whole-directory
-retirement. Exact record grammar remains open; no Entities store is implemented.
+retirement. Core record and operation rules are selected through EM-D21; no
+Entities store is implemented. EM-D22 selects the standalone publication structure.
 
 
 1. Close the obsolete Systura-extension task and explicitly replace its requirement.
@@ -24,10 +25,14 @@ retirement. Exact record grammar remains open; no Entities store is implemented.
    separated validation categories (EM-D21).
    State the selected material-revision rules independently. Do not introduce
    Decisions pins, review ledgers, or runtime dependencies.
-6. Publish standalone protocol documentation and an independently complete
-   development description. Model any introduced design/software components.
-7. Review positive, negative, and lifecycle examples; document unsupported tooling
-   and cross-protocol integration. Then decide task closure.
+6. Execute the adopted [publication pass](design/publication.md): consolidate rules
+   into systura-entities-protocol.md and small linked subject pages (EM-D22). Preserve
+   authority boundaries; surface governing gaps/conflicts rather than inventing rules.
+7. Add standalone language, boundary, lifecycle, and negative examples. Build a
+   requirement/acceptance coverage matrix with scoped evidence and unresolved findings.
+8. Update entry points after documents exist. Review the specification before
+   affirmative Addresses review or task closure. Keep tooling claims and concrete
+   cross-protocol embedding outside this publication pass.
 
 ## Risks
 
