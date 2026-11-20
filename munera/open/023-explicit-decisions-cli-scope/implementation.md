@@ -30,3 +30,9 @@
 ## 2026-11-19 — Inconsistency design review
 
 - No inconsistency review feedback. No decision changes or new design steps.
+
+## 2026-11-19 — Review handoff
+
+- The ambiguity review checked help precedence by inspecting `main` in
+  `scripts/systura_cli.py`, not by executing commands. This source check is not
+  runtime evidence for the new scoped interface.
