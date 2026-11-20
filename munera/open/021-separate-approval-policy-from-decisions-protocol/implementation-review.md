@@ -143,3 +143,21 @@ The existing D21 status discrepancy and failed reindex preview remain non-blocki
 for this documentation scope. This pass did not repeat reindex or claim historical-pin
 availability, runtime conformance, or reconciliation. No new actionable issue was
 found; the closure recommendation above stands.
+
+## Test-shaper confirmation at 9597f0e
+
+Reviewed `942e947` again from clean HEAD `9597f0e1999567463f1583b27aa54c45f6401891`
+using `.psi/skills/test-shaper/SKILL.md`. Only task review artifacts differ between
+these commits. Criteria 1–7 and scenarios A–F above remain supported by the inspected
+protocol, guidance, D39, conflict review, and retained local gates. The six scenarios
+cover distinct policy and semantic boundaries without redundant runtime tests.
+
+Repeated the four catalog commands listed above: each exited 0 with 182 nodes,
+455 edges, 288 reviewable edges, 163 incomplete pins, and no pending IDs; both
+relationship checks reported `index_matches: true`. A bounded scan of the 11 changed
+protocol/guidance/D39 files checked 121 local inline links with no missing paths or
+heading fragments. It excludes code and external URLs and uses simple heading slugs,
+not a complete Markdown parser. The implementation diff whitespace check passed.
+Reindex and runtime tests were not repeated. The existing evidence limits and
+non-blocking dispositions above still apply. No new issue or follow-up step was found;
+the existing closure recommendation stands.
