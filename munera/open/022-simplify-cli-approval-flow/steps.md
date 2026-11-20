@@ -199,7 +199,7 @@ Implementation is complete; task closure is not performed by this pass.
 
 ## Code-shaper review follow-up
 
-- [ ] Enforce agreement between a Proposal's captured digests and its publication
+- [x] Enforce agreement between a Proposal's captured digests and its publication
   bytes in `scripts/systura_publish.py` (`Proposal` and `apply_proposal`). The frozen
   dataclass contains mutable dictionaries. The recheck compares only `request`,
   but `publish` writes `before`/`after` without checking their agreement with

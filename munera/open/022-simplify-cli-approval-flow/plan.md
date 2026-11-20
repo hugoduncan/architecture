@@ -68,3 +68,10 @@ not production proposals. A synchronized child executes the real dispatcher and
 pauses at recheck and post-write result construction to test lock contention.
 Semantic rejection helpers check preview and apply preservation separately.
 Internal capture tests remain separate. No production behavior changes are needed.
+
+## Code review follow-up verification
+
+Before journal creation, compare publication byte-map digests with the captured
+proposal digests. Retain the existing capture recheck and no-op path. Real-repository
+regressions cover altered before/after maps for write and no-op proposals; existing
+publication and recovery tests remain in force. No new component or policy is needed.

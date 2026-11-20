@@ -83,6 +83,23 @@ class DirectPublicationTests(PinRepository):
         self.assertEqual(index, tree_state(self.root)[1])
         self.assertFalse(publish.journal_path(self.root).exists())
 
+    def test_changed_proposal_bytes_refuse_publication(self):
+        state = tree_state(self.root)
+        head = self.git("rev-parse", "HEAD")
+        for material in (True, False):
+            for field in ("before", "after"):
+                with self.subTest(material=material, field=field):
+                    with publish.operation_lock(self.root):
+                        proposed = self.proposal(material)
+                        getattr(proposed, field)[R1] = b"Invalid definition bytes.\n"
+                        with self.assertRaises(catalog.CatalogError) as raised:
+                            publish.apply_proposal(
+                                self.root, proposed, lambda: self.proposal(material))
+                    self.assertEqual("capture-race", raised.exception.code)
+                    self.assertEqual(state, tree_state(self.root))
+                    self.assertEqual(head, self.git("rev-parse", "HEAD"))
+                    self.assertFalse(publish.journal_path(self.root).exists())
+
     def test_changes_after_invocation_capture_refuse_even_for_no_op(self):
         for material in (True, False):
             with self.subTest(material=material):

@@ -871,3 +871,11 @@ not claimed. Recovery and external-write evidence limits remain explicit in the 
 ## 2026-11-19 — Code-shaper review
 
 - Added 1 step to be addressed.
+
+## 2026-11-19 — Proposal invariant review follow-up
+
+- Addressed 1 review step: refuse byte-map/digest disagreement before journal creation.
+  Tests cover altered before/after maps for write and no-op proposals, with unchanged
+  working bytes, index, HEAD, and no journal. The regression failed before the fix.
+- All 121 focused publication, capture, lock, viewer-contract, maintenance, and authoring
+  tests pass; `git diff --check` passes. No new component or policy change.

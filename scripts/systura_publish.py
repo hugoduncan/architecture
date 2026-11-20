@@ -384,10 +384,14 @@ def apply_proposal(root, proposed, compute):
 
     `proposed` is the validated Proposal built in this invocation. `compute()`
     rebuilds it from the same explicit arguments and conflict paths. No earlier
-    preview is an input. Recompute after journal creation to retain the last
-    input check before atomic publication, including for a no-op proposal.
+    preview is an input. Check byte-map digests before journal creation because
+    the frozen Proposal still contains mutable maps. Recompute after journal
+    creation to retain the last input check before atomic publication, including
+    for a no-op proposal.
     """
     refuse_journal(root)
+    if proposal(proposed.before, proposed.after) != proposed.request["proposal"]:
+        raise error("capture-race", "proposal bytes differ from captured digests; re-run")
 
     def recheck():
         if compute().request != proposed.request:
