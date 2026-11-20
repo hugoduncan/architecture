@@ -22,8 +22,9 @@
    CLI-D4 under the protocol rules, preserve incoming references for explicit review,
    and retain CLI-D3/CLI-D2 meanings. Create a narrowly scoped current Entities model
    for unified invocation, with purpose, boundary, vocabulary, origin, and modeled
-   responsibility/relationships. Choose an unused model ID after catalog inspection;
-   record that allocation rather than treating a historical model as current.
+   responsibility/relationships. Use P3's selected UCLI identity and routing boundary;
+   recheck active, archived, and retained catalogs before creation and report any new
+   collision. Record source-baseline evidence and leave historical DCLI/SCLI unchanged.
 6. Update maintained instructions and orientation. Audit old script names and direct
    module entry routes; classify internal names and retained evidence explicitly.
 7. Run focused admission/routing, operation-family, lock/recovery, viewer, and isolation

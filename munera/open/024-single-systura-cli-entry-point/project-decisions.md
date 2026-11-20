@@ -35,8 +35,9 @@
 - Source: task design derived from the user's consolidation request and CLI-D2.
 - Model status: component creation is recordable. Record the enduring choice and model
   the entry/routing responsibility in a current, purpose-bounded Entities model before
-  acceptance. Record model identity after duplicate/scope checks. Historical DCLI/SCLI
-  trial revisions remain historical, not automatically refreshed implementation claims.
+  acceptance. P3 selects UCLI and its boundary, subject to a uniqueness recheck before
+  creation. Historical DCLI/SCLI trial revisions remain historical, not automatically
+  refreshed implementation claims.
 
 ## Reconciliation obligations
 

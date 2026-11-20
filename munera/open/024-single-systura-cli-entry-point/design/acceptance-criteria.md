@@ -23,6 +23,10 @@
    names as internal implementation or historical evidence, not supported public usage.
 7. Decisions operations preserve Entities isolation. No Entities or analysis runtime
    support is claimed.
-8. Record the interface/component decisions, replace CLI-D4 explicitly, and model the
-   routing responsibility. Record bounded verification and unresolved review pins
-   without claiming semantic approval, production readiness, or future feature delivery.
+8. Record the interface/component decisions and replace CLI-D4 explicitly. Author
+   UCLI with the selected identity, purpose, membership rule, exclusions, and local
+   vocabulary/relationships. Check collection-wide ID uniqueness, source-baseline
+   evidence for its routing responsibilities and interactions, and unchanged historical
+   DCLI/SCLI records. Record bounded verification and unresolved review pins without
+   claiming semantic approval, runtime conformance from model presence, production
+   readiness, or future feature delivery.

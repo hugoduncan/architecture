@@ -47,3 +47,14 @@
   `systura/entities/models-index.tsv` and `systura/entities/archived/models-index.tsv`,
   including retained Git occurrences, before allocating UCLI. Current catalog absence
   alone does not establish that an ID has never been used.
+
+## 2026-11-19 — Design follow-ups completed
+
+- Design sections now live under `design/`; read all four links from `design.md`
+  for the complete contract. This keeps each file below the project word limit.
+- `scripts/systura_cli.py::parser` currently registers only `--root` and repeated
+  `--known-conflict` as value-taking globals. Help-depth recognition must stay aligned
+  with that option grammar rather than recognize values as command words.
+- Rechecked active/archived catalog history reachable through `git log --all`: only
+  DCLI and SCLI were found. UCLI remains selected, not created. No runtime tests were
+  run in this documentation-only pass.
