@@ -26,10 +26,12 @@ class OperationLockTests(RepoFixture):
     def test_all_operation_families_refuse_the_same_lock(self):
         before = tree_state(self.repo.root)
         operations = ((REVIEW, ("graph",)), (REVIEW, ("history", "R1")),
-                      (REVIEW, ("preview-revision", "R1", "--non-material")),
-                      (REVIEW, ("apply-pin", "--preview", "unused", "--token", "unused")),
+                      (REVIEW, ("revision", "R1", "--non-material")),
+                      (REVIEW, ("revision", "R1", "--non-material", "--apply")),
                       (RELATIONSHIPS, ("check",)), (RELATIONSHIPS, ("build",)),
+                      (RELATIONSHIPS, ("build", "--apply")),
                       (MAINTAIN, ("reindex", "--non-material")),
+                      (MAINTAIN, ("reindex", "--non-material", "--apply")),
                       (MAINTAIN, ("recover", "--apply")))
         with publish.operation_lock(self.repo.root):
             for script, args in operations:
@@ -92,19 +94,23 @@ sys.exit(cli.main(review.arguments, held_read, review.__doc__,
         self.call(REVIEW, "graph")
 
     def test_help_and_argument_errors_do_not_need_the_lock(self):
+        before = tree_state(self.repo.root)
         with publish.operation_lock(self.repo.root):
             help_result = subprocess.run([sys.executable, str(REVIEW), "--help"],
                                          capture_output=True, text=True, timeout=10)
             self.assertEqual(0, help_result.returncode)
             invalid = ((REVIEW, ("unknown-command",)), (REVIEW, ("resolve", "R1@0")),
-                       (REVIEW, ("resolve", "R1@1", "--commit", "HEAD")), (RELATIONSHIPS, ("build", "--apply")),
+                       (REVIEW, ("resolve", "R1@1", "--commit", "HEAD")), (REVIEW, ("preview-revision", "R1", "--non-material")),
+                       (REVIEW, ("apply-pin", "--preview", "unused", "--token", "unused")),
                        (RELATIONSHIPS, ("build", "--token", "unused")),
                        (MAINTAIN, ("reindex",)), (MAINTAIN, ("recover",)),
                        (MAINTAIN, ("change", "R1", "--non-material")),
-                       (MAINTAIN, ("reindex", "--non-material", "--apply")))
+                       (MAINTAIN, ("reindex", "--non-material", "--preview", "unused")))
             for script, args in invalid:
                 with self.subTest(script=script.name, args=args):
                     self.assertEqual("usage", self.call(script, *args, code=2)["error"]["code"])
+
+        self.assertEqual(before, tree_state(self.repo.root))
 
     def test_error_releases_lock_and_different_worktree_has_independent_lock(self):
         self.call(REVIEW, "node", "missing", code=2)

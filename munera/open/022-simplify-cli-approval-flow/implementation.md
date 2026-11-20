@@ -503,3 +503,22 @@ or apply helpers; those helpers remain for other suites.
 Verification: `python3 -m unittest tests.test_systura_conflicts
  tests.test_systura_direct_publication tests.test_systura_viewer_contract` passed
 53 tests (35.217 s). `git diff --check` passed. No full regression success is claimed.
+
+## 2026-11-19 — Operation-lock suite migration
+
+Updated lock admission tests to use current revision, relationship-build, and reindex
+preview/apply commands. Valid direct writes return `writer-busy` under contention;
+obsolete authoring commands and saved-preview options return `usage` before lock
+acquisition. Both checks preserve repository bytes. Existing process-exit release,
+read lock lifetime, recovery admission, and independent-worktree checks remain.
+Tests use real Git, files, pipes, and subprocesses without mocks.
+
+Next slice must migrate remaining authoring, maintenance, relationship-build and other
+legacy callers and shared fixtures. No runtime, dependency, component, or policy
+changed; Clojure-specific checks do not apply. No additional actor-step or PR metadata
+was supplied. The worktree is /Users/duncan/projects/hugoduncan/architecture.
+
+Verification: `python3 -m unittest tests.test_systura_operation_lock
+ tests.test_systura_direct_publication tests.test_systura_viewer_contract` passed
+44 tests (23.862 s). `git diff --check` passed. Full regression and maintained-guide
+updates remain open; this slice does not establish complete task acceptance.

@@ -37,8 +37,10 @@
     - [x] Migrate pin tests to explicit inputs, current-state application,
       invocation-local conflicts, and non-mutating semantic rejection.
     - [x] Migrate conflict tests to current invocation inputs and explicit path omission.
-    - [ ] Migrate remaining authoring, maintenance, relationship-build,
-      and lock suites and shared legacy fixtures.
+    - [x] Migrate lock-suite command admission checks to direct preview/apply and
+      obsolete-syntax rejection before lock acquisition.
+    - [ ] Migrate remaining authoring, maintenance, relationship-build suites
+      and shared legacy fixtures.
 - [ ] Align authoring, maintenance, relationship build, help, and obsolete-syntax errors.
 - [ ] Update maintained guidance and current model descriptions.
 - [ ] Verify each write family, semantic rejection, preservation, races, and recovery.

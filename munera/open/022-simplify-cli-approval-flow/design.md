@@ -94,6 +94,8 @@ The pin suite now checks current source/catalog application, current explicit co
 inputs, target-pending refusal, and semantic rejection without saved transport.
 The conflict suite now checks changed conflict files after preview and confirms that
 omitted paths are not inherited; execution-time conflict capture checks remain.
+The lock suite now checks current preview/apply admission and rejects obsolete syntax
+before lock acquisition without repository changes.
 Migration is not complete: other legacy saved-request fixtures and suites still require
 conversion or replacement, and maintained guides still describe the old interface.
 The full regression attempt failed and timed out; focused new-interface checks pass.
