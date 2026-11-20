@@ -126,3 +126,24 @@ complete these items.
 
   Completed: 108 CLI processes instead of 452; focused verification passed.
   See the test-shaper follow-up entry in implementation.md.
+
+## Documentation review follow-up — 2026-11-19
+
+- [ ] Update the current invocation description in `ramora/systura-viewer.md`
+  under “CLI result migration.” It still attributes current behavior to task 023
+  and describes only a `decisions` selector before the operation. State that
+  task 024 uses `scripts/systura.py [GLOBAL_OPTIONS] decisions review OPERATION`
+  for all six reads. Keep the unchanged launcher/result contract and historical
+  evidence limits explicit. `scripts/systura_viewer_process.py::ReadAdapter.read`
+  and `viewer/README.md` already use this route. Review verification passed
+  `AdapterTests.test_conflict_paths_are_ordered_global_options_for_every_read`
+  and `UnifiedAdmissionTests.test_help_documents_public_commands_and_arguments`
+  (2 tests, exit 0).
+- [ ] Correct the storage status in `systure-README.md` under “Decisions storage
+  and retained reads.” It calls `systura/entities/` “proposed only, not a selected
+  or implemented store,” which contradicts the published Entities storage rules,
+  the model catalog, and this task's UCLI record. Describe the selected Markdown
+  model store separately from unimplemented Entities CLI operations. Preserve
+  protocol independence and do not imply runtime conformance from model presence.
+  Check agreement with `systura-entities-protocol/storage-and-indexes.md`,
+  `systura/INDEX.md`, and `systura/entities/unified-cli-routing/model.md`.
