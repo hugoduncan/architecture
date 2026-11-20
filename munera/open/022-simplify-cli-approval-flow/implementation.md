@@ -854,3 +854,7 @@ not claimed. Recovery and external-write evidence limits remain explicit in the 
 ## 2026-11-19 — Documentation follow-up
 
 - Addressed 1 review step: scoped the migration statements and linked current direct-apply guidance; no viewer behavior or verification claim changed. `git diff --check` passes.
+
+## 2026-11-19 — Documentation follow-up
+
+- Addressed 1 review step: cited CLI-D2 as current policy and linked scoped implementation evidence. D14 remains historical; acceptance limits remain explicit. `git diff --check` passes.

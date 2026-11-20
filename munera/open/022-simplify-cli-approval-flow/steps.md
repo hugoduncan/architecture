@@ -177,7 +177,7 @@ Implementation is complete; task closure is not performed by this pass.
   scope. Link to the current direct-apply contract and distinguish unchanged
   viewer reads from task 022's breaking write interface. Do not imply viewer
   writes or new browser verification.
-- [ ] Align maintained model indexes with the implemented CLI policy and evidence.
+- [x] Align maintained model indexes with the implemented CLI policy and evidence.
   `systura/decisions/INDEX.md:152–157` still presents retired D14 as providing
   current “preview-first maintenance”; cite CLI-D2 and optional preview instead,
   retaining D14 only as history. `systura/decisions/systura-cli/INDEX.md:96–97`

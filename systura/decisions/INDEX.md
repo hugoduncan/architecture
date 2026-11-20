@@ -149,9 +149,11 @@ earlier scope and historical references; they are not silently rewritten to spec
 D22. Schema-1 events remain dependency reviews without rewriting. Dependency check
 is not governance approval; retired-source governance blocking remains open.
 
-[D14](systura-decisions-protocol/decisions/archived/D14-automate-navigation-and-index-maintenance.md) provides
-[preview-first maintenance](systura-decisions-protocol/navigation-maintenance.md) for titles, paths,
-lifecycle, and derived indexes. Supported repairs preserve targets and historical
+[CLI-D2](systura-cli/decisions/CLI-D2-use-optional-preview-and-direct-guarded-apply.md)
+selects [maintenance with optional preview and direct apply](systura-decisions-protocol/navigation-maintenance.md)
+for titles, paths, lifecycle, and derived indexes. It replaces
+[retired D14](systura-decisions-protocol/decisions/archived/D14-automate-navigation-and-index-maintenance.md),
+which records the earlier preview-first policy. Supported repairs preserve targets and historical
 evidence; no automatic semantic redirects or reassessments occur. Current maintenance
 allocates distinct numbered lifecycle revisions for retire/restore (task 012).
 

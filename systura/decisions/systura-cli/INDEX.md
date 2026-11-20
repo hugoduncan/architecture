@@ -93,5 +93,7 @@ coordination, bounded navigation repair, semantic inputs, and guarded publicatio
 Task-012 R22/R23/D27/D28 remain historical allocations; their token policy does not
 govern this selected interaction. Task 022 implements default preview and direct
 `--apply` across all three entry points. Saved-preview/token arguments are rejected.
-Full regression and acceptance review remain open; the runtime change does not
-establish semantic approval or production readiness.
+The [implementation acceptance review](../../../munera/open/022-simplify-cli-approval-flow/acceptance-review.md)
+records completed review and bounded CLI/viewer-contract and viewer-process regression.
+This evidence does not establish human acceptance, full browser regression, semantic
+approval, or production readiness.
