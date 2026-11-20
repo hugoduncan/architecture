@@ -175,6 +175,36 @@ class DirectPublicationTests(PinRepository):
         self.assertEqual(head, self.git("rev-parse", "HEAD").strip())
         self.assertFalse(publish.journal_path(root).exists())
 
+    def test_direct_publication_keeps_operation_lock_through_recheck_and_result(self):
+        # Real competing CLI processes must not enter during either write phase.
+        from tests.systura_fixtures import MAINTAIN, REVIEW
+
+        def assert_busy():
+            for script, arguments in ((REVIEW, ("graph",)),
+                                      (MAINTAIN, ("reindex", "--non-material"))):
+                result = subprocess.run(
+                    [sys.executable, str(script), "--root", str(self.root), *arguments],
+                    capture_output=True, text=True, timeout=10)
+                self.assertEqual(2, result.returncode, result.stdout + result.stderr)
+                self.assertEqual("writer-busy", json.loads(result.stdout)["error"]["code"])
+
+        def compute():
+            assert_busy()
+            return self.proposal()
+
+        head = self.git("rev-parse", "HEAD")
+        index = tree_state(self.root)[1]
+        with publish.operation_lock(self.root):
+            proposed = self.proposal()
+            applied = publish.apply_proposal(self.root, proposed, compute)
+            self.assertEqual(proposed, applied)
+            assert_busy()
+        self.assertIn("Revision: 2", self.read(R1))
+        self.assertEqual(head, self.git("rev-parse", "HEAD"))
+        self.assertEqual(index, tree_state(self.root)[1])
+        self.assertFalse(publish.journal_path(self.root).exists())
+        self.assertEqual("complete", self.run_cli("graph")["scope"])
+
     def test_unfinished_journal_refuses_direct_publication(self):
         proposed = self.proposal()
         journal = publish.journal_path(self.root)

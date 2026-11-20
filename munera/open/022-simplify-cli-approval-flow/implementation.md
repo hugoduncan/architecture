@@ -316,3 +316,21 @@ Verification: `python3 -m unittest
 38 tests in 17.959 s. These tests exercise current preview parsers, not direct apply.
 The full `tests.test_systura_authoring` suite also passed 23 tests in 16.956 s.
 `git diff --check` passed.
+
+
+## 2026-11-19 — Direct publication lock lifetime
+
+Added a real-process check for competing reads and maintenance during the direct
+publisher's recheck and after publication while the caller still holds the lock.
+Both receive `writer-busy`; a public read succeeds after release. Publication
+preserves HEAD and the staged index and leaves no journal. Existing unfinished
+journal refusal tests also pass. No mocks, runtime changes, components, or
+dependencies were added. Clojure checks do not apply to this Python test slice.
+No additional actor-step or PR handoff was supplied.
+
+Verification: `python3 -m unittest tests.test_systura_direct_publication
+ tests.test_systura_operation_lock tests.test_systura_viewer_contract` passed
+43 tests in 21.383 s. `git diff --check` passed. This verifies the existing caller-held
+lock contract, not a public direct-apply interface. The coordinated three-entry-point
+migration, saved-request test migration, transport removal, and maintained guidance
+remain the next runtime slice; no blocker or new policy decision was found.

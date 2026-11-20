@@ -35,6 +35,8 @@
     without changing the target, HEAD, index, or remaining working files.
   - [x] Verify pin publication rechecks pending-target and source-classification
     rules after invocation capture, with exact state preservation and journal cleanup.
+  - [x] Verify competing public reads and maintenance calls remain locked out during
+    direct publication recheck and result handling; verify release after success.
   - [ ] Complete public-interface safety acceptance review after migration.
 - [ ] Run relevant regressions, viewer read-contract checks, and model/link validation.
 - [ ] Review acceptance evidence and record remaining limits.

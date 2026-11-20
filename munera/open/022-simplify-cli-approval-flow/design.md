@@ -91,7 +91,9 @@ need migration. An internal direct-publication check also verifies
 refusal when a destination becomes an external symlink after capture; it preserves
 the external target and repository state. Pin execution rechecks also retain pending-target
 and source-classification rejection; these semantic errors can precede a generic
-`capture-race` error when the changed input is no longer valid.
+`capture-race` error when the changed input is no longer valid. A real-process
+check also verifies lock exclusion during direct publication recheck and result
+handling, with successful reads after lock release.
 
 ## Scope and exclusions
 
