@@ -67,3 +67,35 @@ This evidence selects a source basis, not an Entities revision or conformance cl
 UCLI uniqueness, authoring, catalogs, relationship checks, and preservation of DCLI/SCLI
 remain open. Runtime evidence is in the preceding slice records; no new runtime test
 was needed for this allocation and source-inspection pass.
+
+## UCLI identity recheck — 2026-11-19
+
+Checked at `2b855edfe5652384dba523d6e674135accd84734` with a clean worktree.
+The repository is not shallow, `git replace -l` is empty, and
+`.git/info/grafts` is absent or empty.
+
+Enumerated `git rev-list --all --` for both catalog paths:
+
+- `systura/entities/models-index.tsv`
+- `systura/entities/archived/models-index.tsv`
+
+For every returned commit, enumerated catalog objects with `git ls-tree -r`
+and read each distinct blob with `git cat-file blob`. Checked three-field rows
+and compared their first fields exactly. Also read both current working catalogs.
+The scan found **1 catalog-changing commit, 2 distinct catalog blobs, and 2 retained
+rows**. The only allocated model IDs are **DCLI and SCLI**; the archived catalog
+is empty. **UCLI has no collision in these catalogs.**
+
+As a supplementary check, enumerated all commits affecting `systura/entities/`
+and inspected all retained `model.md` blobs, including headers not selected through
+a catalog. This found 1 branch-changing commit and 2 distinct model-header blobs.
+Their headings identify DCLI and SCLI; neither contains UCLI. The selected directory
+`unified-cli-routing` does not exist in the working collection.
+
+This establishes availability within current and reachable retained local data only.
+It does not cover unreachable Git objects, external repositories, or concurrent
+allocations after this check. Recheck if collection changes occur before creation.
+No model was authored, no catalog was changed, and historical DCLI/SCLI bytes remain
+unchanged. The next step is to read the Entities authoring rules and create UCLI
+against the committed source baseline above. This check is not semantic approval
+or runtime-conformance evidence.

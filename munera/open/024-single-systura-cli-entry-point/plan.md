@@ -131,7 +131,9 @@ Allocation and committed source inspection are recorded in
 are unused in reachable indexed history; CLI-D4 retirement next uses revision 2.
 The existing f83d8a0 commit supplies the UCLI source baseline. CLI-D5/CLI-D6 now
 record P1/P2/P3; CLI-D4 is retired at revision 2 with navigation repaired and
-logical targets preserved. UCLI uniqueness/creation and guidance migration remain open.
+logical targets preserved. UCLI uniqueness was rechecked at 2b855ed: current and reachable retained catalogs
+allocate only DCLI and SCLI. See the allocation record for scope and limits.
+UCLI creation and guidance migration remain open.
 The three new Addresses links remain explicitly unassessed.
 
 ### 6. Acceptance evidence and final audit

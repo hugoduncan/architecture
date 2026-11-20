@@ -464,3 +464,20 @@
   are synchronized. No runtime, dependency, schema, or Clojure/Babashka change.
   Next: recheck UCLI identity and author the bounded model, then migrate remaining
   guidance and run final acceptance verification. No blocker was found.
+
+
+## 2026-11-19 — Slice 5 UCLI identity recheck
+
+- UCLI is unused in current and reachable retained active/archived catalogs at
+  `2b855edfe5652384dba523d6e674135accd84734`. The scan covered 1 catalog-changing
+  commit and 2 distinct catalog blobs; supplementary retained-header inspection
+  found only DCLI/SCLI. See record-allocation-and-source.md for method and limits.
+- Verification: real Git object inspection and current catalog reads completed with
+  exit 0; `git diff --check` passed. No runtime tests were needed for this evidence-only
+  step. No model, code, schema, dependency, or historical model content changed.
+- Design and selected decisions remain unchanged. Clojure standards and mock-free
+  testing guidance were read; no Clojure/Babashka changes or mocks were needed.
+- Next: author UCLI with the Entities field, vocabulary, relationship, storage,
+  revision, and validation rules. Recheck identity if collection changes intervene.
+  Model creation, guidance migration, and final acceptance remain open. No blocker
+  or separate actor-step worktree/PR metadata was supplied.
