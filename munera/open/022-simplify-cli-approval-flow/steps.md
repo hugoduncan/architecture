@@ -127,3 +127,15 @@ Implementation is complete; task closure is not performed by this pass.
   Keep one helper call per case, with no mode flag in its arguments. Retain
   separate error and preservation assertions for both modes; rerun the
   maintenance suite.
+- [ ] Verify the remaining identity-conflict rejection cases through direct apply.
+  `ConflictTests.test_source_target_and_prior_pin_identities_block` and
+  `test_prepared_number_blocks` in `tests/test_systura_pin.py`, and
+  `JudgmentTests.test_any_reported_conflict_for_id_blocks_allocation` in
+  `tests/test_systura_revision.py`, still check rejection only in preview mode.
+  The current-input pin test covers a current target conflict on apply, but not
+  source, prior-pin, prepared-source, or revision-allocation conflicts. Run these
+  existing cases in both modes with explicit conflict-file inputs. Check the
+  expected conflict identity and unchanged working bytes, index, HEAD, and absent
+  journal separately after each invocation. Retain the unrelated-conflict success
+  cases. This completes the direct-write conflict coverage for design criterion 2;
+  it does not require new conflict rules or production test hooks.

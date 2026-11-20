@@ -801,3 +801,7 @@ not claimed. Recovery and external-write evidence limits remain explicit in the 
 ## 2026-11-19 — Duplicate rejection-call review follow-up
 
 - Addressed 1 review step: removed four duplicate apply-only helper calls. Separate error and preservation checks for preview and apply remain unchanged. All 52 maintenance tests pass; `git diff --check` passes. No runtime, component, or policy change.
+
+## 2026-11-19 — Identity-conflict test review
+
+- Added 1 step to be addressed.
