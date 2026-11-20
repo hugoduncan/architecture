@@ -23,6 +23,8 @@
 - [ ] Verify each write family, semantic rejection, preservation, races, and recovery.
   - [x] Verify rollback and later-edit refusal with a partial journal state from a real
     invocation-local maintenance proposal; preserve unrelated working/index bytes.
+  - [x] Verify direct publication refuses changed HEAD, staged index, retained refs,
+    and exact conflict-file bytes without writes or a leftover journal.
   - [ ] Complete public-interface recovery and safety acceptance review after migration.
 - [ ] Run relevant regressions, viewer read-contract checks, and model/link validation.
 - [ ] Review acceptance evidence and record remaining limits.

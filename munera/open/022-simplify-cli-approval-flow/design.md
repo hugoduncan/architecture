@@ -83,7 +83,9 @@ The [interface plan](interface-plan.md) fixes command/result mapping and the sha
 publication boundary. These describe the target; public command behavior is not yet changed. The internal
 invocation-local publisher is implemented and verified with authoring and maintenance
 and relationship-build proposals. Recovery tests cover partial publication rollback
-and refusal after a later edit; public command integration remains open.
+and refusal after a later edit. Direct-publication tests also cover changes to HEAD,
+the staged index, retained refs, and conflict-file bytes during execution. Public
+command integration remains open.
 
 ## Scope and exclusions
 

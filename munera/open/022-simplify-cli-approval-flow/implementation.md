@@ -188,3 +188,24 @@ Verification: `python3 -m unittest tests.test_systura_direct_publication
  tests.test_systura_capture tests.test_systura_operation_lock
  tests.test_systura_viewer_contract` passed 38 tests in 18.620 s.
 `git diff --check` passed.
+
+
+## 2026-11-19 — Invocation input-change verification
+
+Added direct-publisher refusal tests for changed HEAD, an unrelated staged file,
+a new retained ref, and changed conflict-file bytes. Each uses real Git and the
+revision proposal builder, with no mocks. Refusal preserves the external change,
+working files, HEAD, and index, and removes the newly created journal. The conflict
+case changes bytes without changing its assertions, so it checks exact-input binding.
+
+The public migration remains coordinated work across all three entry points and
+the saved-preview fixtures; this pass does not change public behavior or remove
+transport. No new component, dependency, schema, or policy choice was needed.
+No additional actor-step or PR handoff was supplied. Clojure checks do not apply
+to the Python-only test changes.
+
+Verification: `python3 -m unittest tests.test_systura_direct_publication
+ tests.test_systura_capture tests.test_systura_operation_lock
+ tests.test_systura_viewer_contract` passed 42 tests in 18.233 s.
+`git diff --check` passed. These are deterministic boundary tests, not concurrent
+process timing tests or evidence of the planned public direct-apply interface.

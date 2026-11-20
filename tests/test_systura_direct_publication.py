@@ -44,6 +44,49 @@ class DirectPublicationTests(PinRepository):
                 self.assertEqual(state, tree_state(self.root))
                 self.assertFalse(publish.journal_path(self.root).exists())
 
+    def assert_capture_change_refused(self, change):
+        # Exercise real input changes between proposal capture and publication.
+        root, head = catalog.repository(self.root)
+        conflict_file = self.outside / "conflicts.json"
+        conflict_file.write_text('{"format":"systura-conflicts/1","conflicts":[]}')
+        arguments = authoring.revision_arguments("R1", True, "continuing-requirement")
+
+        def compute():
+            return authoring.revision_proposal(root, head, arguments, [str(conflict_file)])
+
+        with publish.operation_lock(root):
+            proposed = compute()
+            change(conflict_file)
+            state = tree_state(root)
+            current_head = self.git("rev-parse", "HEAD")
+            conflict_bytes = conflict_file.read_bytes()
+            with self.assertRaises(catalog.CatalogError) as raised:
+                publish.apply_proposal(root, proposed, compute)
+        self.assertEqual("capture-race", raised.exception.code)
+        self.assertEqual(state, tree_state(root))
+        self.assertEqual(current_head, self.git("rev-parse", "HEAD"))
+        self.assertEqual(conflict_bytes, conflict_file.read_bytes())
+        self.assertFalse(publish.journal_path(root).exists())
+
+    def test_head_change_refuses_publication(self):
+        self.assert_capture_change_refused(
+            lambda _: self.git("commit", "--allow-empty", "-qm", "External commit"))
+
+    def test_staged_unrelated_change_refuses_publication(self):
+        def stage(_):
+            self.write("notes.txt", "External staged note.\n")
+            self.git("add", "notes.txt")
+
+        self.assert_capture_change_refused(stage)
+
+    def test_retained_ref_change_refuses_publication(self):
+        self.assert_capture_change_refused(lambda _: self.git("branch", "external"))
+
+    def test_conflict_file_byte_change_refuses_publication(self):
+        # The assertion is unchanged, but the exact invocation input has changed.
+        self.assert_capture_change_refused(
+            lambda path: path.write_bytes(path.read_bytes() + b"\n"))
+
     def test_unfinished_journal_refuses_direct_publication(self):
         proposed = self.proposal()
         journal = publish.journal_path(self.root)
