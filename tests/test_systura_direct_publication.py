@@ -203,34 +203,69 @@ class DirectPublicationTests(PinRepository):
         self.assertFalse(publish.journal_path(root).exists())
 
     def test_direct_publication_keeps_operation_lock_through_recheck_and_result(self):
-        # Real competing CLI processes must not enter during either write phase.
+        # Trace pauses execution, but does not replace collaborators or acquire a lock.
+        # The child runs the real dispatcher, publication, and result construction.
         from tests.systura_fixtures import MAINTAIN, REVIEW
+        import selectors
 
-        def assert_busy():
-            for script, arguments in ((REVIEW, ("graph",)),
-                                      (MAINTAIN, ("reindex", "--non-material"))):
-                result = subprocess.run(
-                    [sys.executable, str(script), "--root", str(self.root), *arguments],
-                    capture_output=True, text=True, timeout=10)
-                self.assertEqual(2, result.returncode, result.stdout + result.stderr)
-                self.assertEqual("writer-busy", json.loads(result.stdout)["error"]["code"])
+        driver = """
+import sys
+from scripts import systura_cli as cli, systura_review as review
 
-        def compute():
-            assert_busy()
-            return self.proposal()
+def pause(frame, event, arg):
+    if event == "call" and frame.f_code.co_name == "recheck" and frame.f_globals.get("__name__") == "scripts.systura_publish":
+        phase = "recheck"
+    elif event == "call" and frame.f_code is cli.envelope.__code__ and frame.f_locals.get("effect") == "write":
+        phase = "result"
+    else:
+        return pause
+    print(phase, flush=True)
+    if sys.stdin.readline().strip() != "continue":
+        raise RuntimeError("missing test synchronization")
+    return pause
 
+sys.settrace(pause)
+raise SystemExit(review.main(["--root", sys.argv[1], "revision", "R1",
+                             "--material", "--reason", "continuing-requirement", "--apply"]))
+"""
         head = self.git("rev-parse", "HEAD")
         index = tree_state(self.root)[1]
-        with publish.operation_lock(self.root):
-            proposed = self.proposal()
-            applied = publish.apply_proposal(self.root, proposed, compute)
-            self.assertEqual(proposed, applied)
-            assert_busy()
+        with subprocess.Popen([sys.executable, "-u", "-c", driver, str(self.root)],
+                              stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                              stderr=subprocess.PIPE, text=True) as child:
+            try:
+                with selectors.DefaultSelector() as ready:
+                    ready.register(child.stdout, selectors.EVENT_READ)
+                    for phase in ("recheck", "result"):
+                        self.assertTrue(ready.select(timeout=20), f"timeout waiting for {phase}")
+                        self.assertEqual(phase, child.stdout.readline().strip())
+                        if phase == "result":
+                            self.assertIn("Revision: 2", self.read(R1))
+                        for script, arguments in ((REVIEW, ("graph",)),
+                                                  (MAINTAIN, ("reindex", "--non-material"))):
+                            result = subprocess.run(
+                                [sys.executable, str(script), "--root", str(self.root), *arguments],
+                                capture_output=True, text=True, timeout=10)
+                            self.assertEqual(2, result.returncode, result.stdout + result.stderr)
+                            self.assertEqual("writer-busy", json.loads(result.stdout)["error"]["code"])
+                        child.stdin.write("continue\n")
+                        child.stdin.flush()
+                output, errors = child.communicate(timeout=20)
+                self.assertEqual(0, child.returncode, output + errors)
+                self.assertTrue(json.loads(output)["applied"])
+            finally:
+                if child.poll() is None:
+                    child.kill()
+                    child.communicate()
         self.assertIn("Revision: 2", self.read(R1))
         self.assertEqual(head, self.git("rev-parse", "HEAD"))
         self.assertEqual(index, tree_state(self.root)[1])
         self.assertFalse(publish.journal_path(self.root).exists())
         self.assertEqual("complete", self.run_cli("graph")["scope"])
+        admitted = subprocess.run(
+            [sys.executable, str(MAINTAIN), "--root", str(self.root), "reindex", "--non-material"],
+            capture_output=True, text=True, timeout=10)
+        self.assertEqual(0, admitted.returncode, admitted.stdout + admitted.stderr)
 
     def test_unfinished_journal_refuses_direct_publication(self):
         proposed = self.proposal()

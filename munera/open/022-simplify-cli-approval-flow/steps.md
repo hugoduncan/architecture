@@ -100,7 +100,7 @@ Implementation is complete; task closure is not performed by this pass.
   This can hide a shared result defect and couples public tests to the private
   request representation. Use explicit command cases and fixture-derived expected
   paths, arguments, and diff content. Keep internal capture tests separate.
-- [ ] Verify the direct-write lock lifetime through the shared CLI dispatcher.
+- [x] Verify the direct-write lock lifetime through the shared CLI dispatcher.
   `test_direct_publication_keeps_operation_lock_through_recheck_and_result` holds
   `operation_lock` in the test itself and never calls `cli.main` or
   `proposal_result`. Its competing processes must fail even if the CLI releases
