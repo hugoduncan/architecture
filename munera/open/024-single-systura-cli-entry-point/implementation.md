@@ -58,3 +58,9 @@
 - Rechecked active/archived catalog history reachable through `git log --all`: only
   DCLI and SCLI were found. UCLI remains selected, not created. No runtime tests were
   run in this documentation-only pass.
+
+## 2026-11-19 — Architecture review after design follow-ups
+
+- Rechecked the split design, including T4 help selection and P3's UCLI model
+  obligation, against the architecture principles and governing Systura records.
+  No new actionable architectural feedback; no new design steps or scope changes.
