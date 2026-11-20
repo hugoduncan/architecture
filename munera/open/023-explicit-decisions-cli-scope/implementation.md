@@ -371,3 +371,8 @@ Git history as `docs: record task 023 caller inventory and baseline`.
 
 - Both prior documentation findings are resolved; no new actionable issues found.
   Protocol-scope tests passed: 6 tests, exit 0.
+
+## 2026-11-19 — Code-shaper review
+
+- No new actionable issues. Focused protocol-scope, storage-layout, viewer-process,
+  and viewer-contract suites passed: 60 tests, exit 0.
