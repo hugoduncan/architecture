@@ -25,6 +25,14 @@ contract and the viewer's six public CLI reads are unchanged. This does not impl
 viewer writes or provide new browser verification. See the [current direct-apply and result contract](../systura/decisions/systura-cli/result-contract.md)
 for compatibility and input boundaries.
 
+Task 023 changes CLI invocation, not the read result contract. All six public
+reads (`graph`, `node`, `validate`, `status`, `history`, and `resolve`) now use the
+viewer adapter to insert the required positional `decisions` selector after all
+global options and before the operation. Viewer launch syntax and `systura/2`
+read results remain unchanged. See the [current invocation contract](../systura/decisions/systura-cli/result-contract.md#explicit-protocol-selection).
+This describes current behavior; the historical verification records below retain
+their original scope and do not imply a new browser test run.
+
 ## Usage and evidence
 
 Use the [viewer usage guide](../viewer/README.md) for:

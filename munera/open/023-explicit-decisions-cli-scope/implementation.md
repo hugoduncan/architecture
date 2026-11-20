@@ -359,3 +359,10 @@ Git history as `docs: record task 023 caller inventory and baseline`.
 - Addressed 1 review step: documented scoped invocation, help, and unsupported
   features in the main README. Checked the example and link against the current
   command contract; `git diff --check` passed. Documentation only; no tests run.
+
+## 2026-11-19 — Documentation-review follow-up: viewer summary
+
+- Addressed 1 review step (2 total): documented all six scoped adapter reads,
+  unchanged launch/results, and historical evidence limits. Checked against
+  `ReadAdapter.read` and the current command contract; `git diff --check` passed.
+  Documentation only; no tests run or blockers. README step commit: `aaa366e`.

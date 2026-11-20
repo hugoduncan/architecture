@@ -27,7 +27,9 @@ All six slices are complete. The bounded CLI regression passed 337 tests and the
 four viewer-boundary suites passed 43 tests. Acceptance evidence and execution
 limits are recorded in `implementation.md`. Both test-review follow-ups are complete: real Git tracing checks admission order,
 and negative cases use valid operation arguments. The focused suite passes 6 tests.
-No further implementation is identified; task closure remains a separate action.
+Both documentation-review follow-ups are complete: the main README and viewer
+summary describe the scoped invocation and its limits. No further implementation
+is identified; task closure remains a separate action.
 
 ### Callers and evidence
 
