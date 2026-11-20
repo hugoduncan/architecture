@@ -75,7 +75,6 @@ for retained numbered catalogs at their original paths.
 Proposition bodies [R10](systura/decisions/systura-decisions-protocol/requirements/R10-identify-decisions-needing-reconsideration.md),
 [D10](systura/decisions/systura-decisions-protocol/decisions/D10-maintain-document-authority.md),
 [D15](systura/decisions/systura-decisions-protocol/decisions/D15-treat-attachments-as-unversioned-supporting-evidence.md),
-[D21](systura/decisions/systura-decisions-protocol/decisions/D21-use-per-proposition-revision-numbers.md),
 [D22](systura/decisions/systura-decisions-protocol/decisions/D22-use-revision-pinned-links-for-local-review.md),
 [D23](systura/decisions/systura-decisions-protocol/decisions/D23-require-proposition-fields-and-revision-metadata.md)
 and [D24](systura/decisions/systura-decisions-protocol/decisions/D24-pin-reviewable-relationship-target-revisions.md)

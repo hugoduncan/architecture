@@ -94,11 +94,13 @@ cited history. Historical document authority remains unchanged. Current use is i
 to this repository; no backward-compatible reader or general migration path is required.
 Numbered references have only their decimal revision meaning, never SHA fallback.
 
-The protocol now specifies material revisions, allocation from retained numbers,
-serialized writes, and exact-state retrieval. Stored definitions have committed
-revision-1 baselines and reviewed pins; unresolved bases remain unpinned. Python tools still
-use D12/D16's format. Baseline representation does not claim runtime support or
-retroactively assign numbers to older Git states.
+The protocol specifies material revisions, allocation from retained numbers, and
+exact-state retrieval. D33 leaves concurrency policy to implementations; serialization
+is not a protocol requirement. The Python CLI implements numbered revisions and pinned
+relationships, with operation locking and guarded publication as implementation choices
+under CLI-D1. See the [command guide](../revision-tooling.md) for current behavior and
+limits. This implementation status does not establish conformance or retroactively
+assign numbers to older Git states.
 
 ## Baseline review status
 
