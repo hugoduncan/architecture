@@ -841,3 +841,8 @@ not claimed. Recovery and external-write evidence limits remain explicit in the 
 
 - No new actionable issues. Fresh runs passed 147 focused tests in 86.364 s and
   52 maintenance tests in 97.492 s.
+
+
+## 2026-11-19 — Independent documentation review
+
+- Added 4 steps to be addressed.

@@ -161,3 +161,38 @@ Implementation is complete; task closure is not performed by this pass.
   Require unchanged working bytes, Git index and HEAD, and no journal after each
   invocation. Keep the existing marker/pin/selector read checks; no production
   test hooks or new numeric rules are needed.
+
+
+## Documentation review follow-up
+
+- [ ] Update the bundled-tool guidance in `systure-README.md` (lines 60–63
+  and 85–93). It still says every write requires preview then token-bound apply
+  and that publication requests remain version 1. Describe optional preview,
+  current-input direct `--apply`, removal of saved-request/token transport, and
+  the breaking authoring command changes. Keep the unchanged read contract,
+  semantic judgments, execution safeguards, and separate human acceptance limits.
+- [ ] Correct `ramora/systura-viewer.md` under “CLI result migration” (lines 15–23).
+  “Publication requests remain version 1” describes removed transport, and
+  “Command names ... are unchanged” needs explicit task-019/storage-migration
+  scope. Link to the current direct-apply contract and distinguish unchanged
+  viewer reads from task 022's breaking write interface. Do not imply viewer
+  writes or new browser verification.
+- [ ] Align maintained model indexes with the implemented CLI policy and evidence.
+  `systura/decisions/INDEX.md:152–157` still presents retired D14 as providing
+  current “preview-first maintenance”; cite CLI-D2 and optional preview instead,
+  retaining D14 only as history. `systura/decisions/systura-cli/INDEX.md:96–97`
+  says acceptance review remains open although the task records completed
+  implementation acceptance review and bounded regression. Remove transient
+  status or link to scoped evidence; distinguish implementation review from
+  human acceptance, full browser regression, and semantic approval.
+- [ ] Resolve stale CLI assumptions in the linked viewer decisions without changing
+  viewer policy. `VIEW-D2-check-material-revisions-and-pins-before-confirmation.md`
+  still instructs callers to preserve CLI preview/apply tokens and cites CLI-D1
+  as current protection; `VIEW-D3-use-a-request-token-and-localhost-by-default.md`
+  still compares its secret token with an existing CLI preview/apply token.
+  Both are under `systura/decisions/systura-viewer/decisions/` and conflict with
+  the updated `INDEX/integration-boundary.md`. Record an explicit historical
+  applicability notice or use the protocol's revision/replacement rules as
+  appropriate. Preserve viewer confirmation, expected-value binding obligations,
+  and its separate secret request-token choice; do not claim direct apply
+  implements those deferred guarantees or silently rewrite a selected choice.
