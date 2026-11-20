@@ -116,9 +116,14 @@ for the invocation rules. This change does not alter the `systura/2` result form
 ## Decisions storage and retained reads
 
 Use `systura/decisions/` for current definitions, indexes, and supporting material.
-The [family index](systura/INDEX.md) separates this from Systura Entities:
-`systura/entities/` is proposed only, not a selected or implemented store.
-Decisions records about Entities remain in the Decisions branch.
+The [family index](systura/INDEX.md) separates this from Systura Entities. Its
+[selected store](systura-entities-protocol/storage-and-indexes.md) uses Markdown
+model records and derived TSV indexes under `systura/entities/`. The
+[model catalog](systura/entities/models-index.tsv) includes the authored
+[UCLI model](systura/entities/unified-cli-routing/model.md). Entities CLI operations
+remain unimplemented; model presence does not establish runtime conformance.
+The protocols have independent authority and lifecycles. Decisions records about
+Entities remain in the Decisions branch.
 
 Reads preserve original paths, model names, and bytes in legacy HEAD/index and
 retained commits. Old HEAD/index can coexist with migrated working files; location

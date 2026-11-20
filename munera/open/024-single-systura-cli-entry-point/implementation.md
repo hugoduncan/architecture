@@ -611,3 +611,11 @@
   historical evidence limits are unchanged. Verified against ReadAdapter.read
   and viewer/README.md. The two focused tests named in the review step passed
   with `python3 -m unittest` (2 tests, exit 0). No runtime or design changes.
+
+## 2026-11-19 — Documentation follow-up: Entities storage
+
+- Addressed 1 review step. Distinguished the selected Markdown/TSV store from
+  unimplemented Entities CLI operations. Checked the storage rules, family index,
+  model catalog, and UCLI header; all five storage-section link targets exist.
+  Protocol independence and runtime-conformance limits remain explicit.
+  `git diff --check` passed. No runtime, model, or design changes.

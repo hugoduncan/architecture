@@ -139,7 +139,7 @@ complete these items.
   `AdapterTests.test_conflict_paths_are_ordered_global_options_for_every_read`
   and `UnifiedAdmissionTests.test_help_documents_public_commands_and_arguments`
   (2 tests, exit 0).
-- [ ] Correct the storage status in `systure-README.md` under “Decisions storage
+- [x] Correct the storage status in `systure-README.md` under “Decisions storage
   and retained reads.” It calls `systura/entities/` “proposed only, not a selected
   or implemented store,” which contradicts the published Entities storage rules,
   the model catalog, and this task's UCLI record. Describe the selected Markdown
