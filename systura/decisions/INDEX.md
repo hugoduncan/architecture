@@ -52,6 +52,14 @@ concurrency policy to implementations. The standalone protocol now states this
 boundary; the [CLI choice](systura-cli/decisions/CLI-D1-use-one-operation-lock-and-atomic-file-replacement.md)
 uses one operation lock and atomic replacement with multi-file recovery.
 
+[D39](systura-decisions-protocol/decisions/D39-leave-authorization-policy-to-adopting-workflows-and-tools.md)
+leaves authorization, reviewer selection, confirmation, and commit permission to
+adopting workflows and tools. Explicit judgments, validation, and pending-state rules
+remain protocol obligations. Existing CLI preview/apply and no-commit gates, viewer
+human-confirmation choices, and repository permissions remain unchanged. The standalone
+`extract-task-decisions` workflow still prepares pending model edits without staging
+or committing; its restriction is workflow policy, not a universal protocol gate.
+
 The `task-010-relation-aware-reviews` model contains
 implementation requirements R11–R16 and decisions D17–D20 for
 [task 010](../../munera/closed/010-systura-relation-aware-review-tooling/design.md), separate

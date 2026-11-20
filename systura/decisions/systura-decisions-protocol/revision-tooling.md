@@ -8,20 +8,22 @@ These commands implement
 [D21 material revisions](decisions/D21-use-per-proposition-revision-numbers.md),
 [D22 local review](decisions/D22-use-revision-pinned-links-for-local-review.md) and
 [D24 target pins](decisions/D24-pin-reviewable-relationship-target-revisions.md).
-They replace the retired D12/D16 SHA-version and assessment-event commands without a
-compatibility layer. Former `assess`, event `check`, `report`, argument-less `history`
+They replace D12/D16 commands without compatibility aliases. Former `assess`, event `check`, `report`, argument-less `history`
 and SHA references are rejected as usage errors. Historical
 `systura/assessments/*.json` files are preserved byte-for-byte as evidence, now under
 `systura/decisions/assessments/`, but are never read or written by these commands.
-Retained numbered catalogs at legacy paths remain readable; this is separate from
-the removed SHA/event command interface.
+Retained numbered catalogs remain readable at legacy paths.
 
 Use Python 3.10+ and Git. Global options precede the command:
 `--root /absolute/worktree` (must be the worktree top level; default cwd) and repeatable
-`--known-conflict FILE`. Every invocation prints one JSON object on stdout; success,
+`--known-conflict FILE`. Invocations print one JSON object on stdout; success,
 including outstanding freshness, exits **0**; every tool-produced error exits **2**.
 `--help` prints usage. No command stages or commits. Only the explicit apply commands
 below write files.
+
+Preview/apply and no staging/commit remain CLI policy under the
+[authorization boundary](../../../systura-decisions-protocol.md#authorization-policy).
+Caller permissions and explicit semantic judgments still apply.
 
 The Python tools accept positive decimal revisions with no leading zeroes and
 at most 100 digits. This implementation limit applies to markers, relationship

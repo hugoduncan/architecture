@@ -48,9 +48,10 @@ Allocation coordination is an implementation concern, not a protocol rule.
    Apply the chosen revision/lifecycle action and preserve unresolved issues.
 4. Repair navigation and indexes without altering pins mechanically. Validate
    structure, meaning, lifecycle, and allocation before recording.
-5. Commit the coherent definitions, metadata, pins, and any review prose only with
-   authorization. Without it, leave changes pending. Retain separate lifecycle and
-   exact intermediate states needed for future review or citations.
+5. Commit the coherent definitions, metadata, pins, and any review prose under the
+   [adopting policy](../systura-decisions-protocol.md#authorization-policy).
+   Until committed, changes remain pending. Retain separate lifecycle and exact
+   intermediate states needed for future review or citations.
 6. Inspect direct incoming reviewable links for mismatches after a revision changes.
    Do not propagate needs automatically beyond unchanged intermediate revisions.
 

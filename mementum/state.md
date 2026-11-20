@@ -42,6 +42,11 @@ closed as superseded, not implemented.
 
 ## Systura Decisions
 
+[D39](../systura/decisions/systura-decisions-protocol/decisions/D39-leave-authorization-policy-to-adopting-workflows-and-tools.md)
+separates authorization policy from protocol semantics. The protocol assigns reviewer
+selection, confirmation, and Git permission to adopting policies; explicit judgments,
+validation, and pending-state rules remain. CLI/viewer/workflow gates are unchanged.
+
 [D38](../systura/decisions/systura-decisions-protocol/decisions/D38-separate-protocol-paths-within-the-systura-family.md)
 records the family-path migration in [task 020](../munera/closed/020-decisions-family-storage-layout/design.md).
 D36/D37 replace D1/D2 storage choices; D1/D2 are retired. Incoming D2 pins are

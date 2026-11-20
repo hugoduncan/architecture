@@ -14,6 +14,19 @@ Data paths are relative to this Git repository's root. Definitions are authorita
 indexes and navigation are derived. Do not infer satisfaction or approval from record
 presence, structural validity, or pin freshness.
 
+## Authorization policy
+
+The adopting workflow or tool determines who may edit or review, required
+confirmation steps, permission for automation, and permission to stage or commit.
+This protocol requires no separate approval exchange or preview/apply gate and does
+not prohibit automatic staging or commits. It grants no repository, operating-system,
+or agent permissions; applicable local policies and permissions still govern actions.
+
+Explicit semantic judgments and mechanical validity remain required. Reviewer
+selection does not change materiality, replacement, or relationship-review obligations.
+A commit records durable state, not approval or correctness. A matching pin records
+revision agreement, not proof of completed review.
+
 ## Read only what the operation needs
 
 | Operation | Required detail |

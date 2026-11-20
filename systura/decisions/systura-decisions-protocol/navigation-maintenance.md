@@ -12,6 +12,10 @@ Use Python 3.10+ and Git on Unix (including macOS/Linux) from the worktree root.
 JSON changed-file lists and unified diffs. Inspect before applying; no command stages,
 commits, chooses replacement targets, or approves assessments.
 
+Preview/apply and no staging/commit are CLI policy, unchanged by the protocol's
+[authorization boundary](../../../systura-decisions-protocol.md#authorization-policy).
+Semantic judgments and pin-preserving repair remain protocol obligations.
+
 ```sh
 python3 scripts/systura_maintain.py change R0 --title 'Corrected requirement title' --non-material > /tmp/change.json
 TOK=$(python3 -c 'import json; print(json.load(open("/tmp/change.json"))["token"])')

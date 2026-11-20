@@ -37,7 +37,8 @@ Apply [pin publication safeguards](revision-tooling.md) before writing review ed
    mismatch or claim that matching pins clear it. Explicit removal, retirement, or
    replacement may be chosen; none is inferred from a mismatch alone.
 6. Apply the judgment only to the selected source/relation/target and record its
-   reviewed target revision in the pin. Validate and commit with authorization.
+   reviewed target revision in the pin. Validate and commit under the
+   [adopting policy](../systura-decisions-protocol.md#authorization-policy).
    Uncommitted changes remain pending. Input-change detection and coordination of
    publication are implementation concerns; no separate source-state record or
    review-session mechanism is required.

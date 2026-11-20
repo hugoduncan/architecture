@@ -1,11 +1,12 @@
 # Navigation and index maintenance
 
-Operations take this Git worktree root and explicit change inputs. Change, retire, restore,
-and reindex preview by default: return a JSON changed-file list and unified diffs
-without modifying files. Require explicit apply authorization to write. No operation
-stages, commits, chooses
-replacement targets, judges materiality, or reconciles relationship pins. If exposed as commands, exit 0 for
-valid preview/apply and 2 for validation or operational errors.
+Operations take this Git worktree root and explicit change inputs. Return a JSON
+changed-file list and explicit errors. Apply the
+[authorization policy boundary](../systura-decisions-protocol.md#authorization-policy)
+to confirmation and Git publication. Maintenance does not choose replacement targets,
+judge materiality, or reconcile relationship pins. If exposed as commands, exit 0
+for a valid result and 2 for validation or operational errors. A preview, when
+provided, must not modify files.
 
 Derive repeated metadata and unchanged logical references from the authored change;
 do not require manual per-reference bookkeeping or exhaustive unrelated-definition
@@ -65,7 +66,7 @@ cause rejection; moved definitions with unsupported
 navigation also require manual repair. Destination checks apply to navigation
 syntax, not ordinary prose punctuation, Markdown escapes, or link labels. This is a bounded transformer, not a complete
 Markdown parser. Ignored non-definition documents and external repositories are outside
-the scan; inspect the preview and search for other consumers before applying a move.
+the scan; inspect proposed changes and search for other consumers before a move.
 
 ## Apply results and implementation boundary
 
@@ -80,6 +81,6 @@ specifies its coordination and interrupted-operation behavior. A partially appli
 catalog is not a valid completed result merely because the implementation stopped.
 
 After applying, inspect the resulting changes and validate structure and revisions.
-Commit only with authorization. Commit retirement and restoration separately when
+Commit under the adopting policy. Commit retirement and restoration separately when
 both lifecycle states must remain inspectable. Review judgments and pin reconciliation
 are explicit operations, not automatically generated consequences of maintenance.

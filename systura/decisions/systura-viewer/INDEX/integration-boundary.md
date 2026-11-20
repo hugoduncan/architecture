@@ -14,6 +14,12 @@ The CLI's internal preview/apply safety mechanism remains available. It does not
 require a viewer diff display or a second user confirmation. CLI and protocol
 requirements are not changed by this viewer-scope revision.
 
+Authorization and confirmation are adopting policy under
+[D39](../../systura-decisions-protocol/decisions/D39-leave-authorization-policy-to-adopting-workflows-and-tools.md).
+VIEW-R7, VIEW-R8, and VIEW-D2 still select human confirmation and no viewer staging
+or commits. The CLI still requires preview/apply. These local choices are unchanged;
+protocol policy separation neither removes them nor implements deferred viewer writes.
+
 Selected delivery: [VIEW-D1 — Use Browser-based Local Delivery](../decisions/VIEW-D1-use-browser-based-local-delivery.md)
 places presentation in a browser and public CLI invocation in a service on the same
 machine. Runtime assets stay local; hosted operation is outside scope.

@@ -14,7 +14,12 @@
   granting it permission. Existing tools may retain stricter gates. Commits and pin
   freshness remain insufficient evidence of approval or correctness.
 - Source: the user's request to implement the preceding recommendation.
-- Model status: selected task direction; canonical model recording and conflict
-  review are implementation work. No proposition ID or reviewed pin is allocated here.
+- Model status: selected task direction; [conflict review](proposition-conflict-review.md)
+  found no blocking conflict among the reviewed propositions. D33 already retains
+  D14 as a tooling choice. Record a distinct authorization-boundary decision without
+  replacing D14 or broadening D33. Recorded as
+  [D39](../../../systura/decisions/systura-decisions-protocol/decisions/D39-leave-authorization-policy-to-adopting-workflows-and-tools.md),
+  revision 1, included in the user-requested task 021 commit. Addresses links to
+  R17 and R28 remain unassessed; no reviewed pin is allocated.
 
 No new architectural or software component is selected.

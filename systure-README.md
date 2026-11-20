@@ -1,11 +1,10 @@
 # Systura Decisions
 
-Systura Decisions stores requirements, decisions, and qualities as individual
-Markdown records within the Systura protocol family. Indexes support selective reading; Git identifies
-exact historical states. Human-readable revision numbers identify material changes;
-pinned relationships expose stale bases for local review. Only material source
-changes propagate review needs further. It is intended for projects where people and AI agents need to
-retrieve development information without loading an entire design history.
+Systura Decisions stores requirements, decisions, and qualities as Markdown records
+within the Systura protocol family. Indexes support selective reading; Git retains
+exact states. Revision numbers identify material changes; pinned relationships expose
+stale bases for local review. People and AI agents can retrieve development information
+without loading the full design history.
 
 ## Operating context
 
@@ -14,6 +13,11 @@ Editors, Git, and local automation may access the repository. The protocol speci
 record meaning and valid operations, not concurrency behavior. Implementations choose
 operation coordination, input-capture checks, atomic file updates, and crash recovery.
 No locking, serialization, or shared-session mechanism is mandated here.
+
+Authorization and confirmation follow the
+[adopting policy boundary](systura-decisions-protocol.md#authorization-policy).
+Select editing, review, automation, and Git permissions locally. No protocol approval
+exchange is required; explicit semantic judgments and valid records remain required.
 
 ## Documentation boundary
 
@@ -25,12 +29,9 @@ No locking, serialization, or shared-session mechanism is mandated here.
 - **[Development description](systura/decisions/INDEX.md):** Systura's requirements, choices,
   rationale, alternatives, evidence, and history. These are not an adopter's records.
 
-Protocol prose excludes adoption instructions, project descriptions, implementation
-status, design rationale, and instructions for maintaining the protocol itself.
-Keep each rule in one primary location and link to details rather than repeating
-summaries. Compression must preserve obligations, formats, errors, and safety limits;
-shorter incomplete instructions are not a context saving. Adopter proposition
-rationale fields remain required.
+The protocol specifies mechanisms, not adoption guidance, design rationale, or project
+status. Keep each rule in one primary location. Concision must preserve obligations,
+formats, errors, safety limits, and required adopter rationale fields.
 
 ## Adopt
 
@@ -49,16 +50,17 @@ rationale fields remain required.
    Generated relationship indexes start empty when no relationships are declared.
 6. Supply tools implementing the protocol's operations. The bundled Python tools
    implement the numbered/pinned format (acceptance pending); see their boundary below.
-   The protocol specifies behavior, not a required executable distribution.
+   No executable distribution is prescribed.
 
 ## Bundled Python tools — acceptance pending
 
-The Python 3.10+ tools (stdlib and Git only) read and write the current format:
+The Python 3.10+ tools (stdlib and Git) use:
 `Revision: N` markers, final-`@` pins on Depends on/Addresses, the six relationship
 kinds including acyclic Refines, retained numbered history, and direct freshness
 (`pending`/`unassessed`/`stale`/`fresh`; never approval). Every write is an explicit
-preview then token-bound apply through one lock and recovery journal. Implementation
-review and human acceptance are pending. See the
+preview then token-bound apply through one lock and recovery journal. These gates and
+no automatic staging/commits are CLI policy, not universal protocol requirements.
+Implementation review and human acceptance are pending. See the
 [command documentation](systura/decisions/systura-decisions-protocol/revision-tooling.md) and the
 [adoption status](systura/decisions/baseline-adoption/INDEX.md).
 
@@ -110,24 +112,26 @@ Search proposition indexes, then read selected definitions and relationships.
 Before editing, load the version rules and review outgoing relationships. Review
 materiality before advancing a source revision. Reconcile stale target pins explicitly;
 confirming an unchanged source can update its pin without cascading. For title/path/
-lifecycle changes load maintenance rules. Commit coherent edits with authorization.
+lifecycle changes load maintenance rules. Commit coherent edits under your repository's
+authorization policy; this may use standing permission or per-change confirmation.
 A fresh pin is not approval or satisfaction; source changes and adverse evidence still
 need judgment. Record unresolved values as Unknown rather than inventing them.
 
 ## Maturity and AI use
 
-The protocol is evolving. The bundled tools implement numbered revisions, pin parsing
+The protocol evolves. The bundled tools implement numbered revisions, pin parsing
 and publication, retained history, freshness reports and graph export, with tests and
 an actual-repository smoke check; human acceptance is pending. Historical tests of the
 removed SHA-based tooling are not verification of the current protocol. Retired-source
 governance blocking and automatic normative-support/evidence monitoring remain
 unspecified or outside scope.
 
-AI assists development and documentation. Human review remains necessary for design
-choices, evidence, and approval. Neither generated text nor a mechanically current
-review establishes truth, completeness, or requirement satisfaction.
+AI assists development and documentation. This project's policy retains human review
+for design choices, evidence, and approval; it is not a universal protocol approval
+gate. Neither generated text nor a mechanically current review establishes truth,
+completeness, or requirement satisfaction.
 
 ## Evaluating changes
 
-See the [evaluation guide](systura/decisions/systura-decisions-protocol/evaluating-changes.md)
+See [evaluation guide](systura/decisions/systura-decisions-protocol/evaluating-changes.md)
 for independent protocol/model checks and evidence needed to claim improvements.
