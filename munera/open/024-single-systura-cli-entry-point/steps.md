@@ -35,6 +35,8 @@ complete these items.
 - [x] Migrate the shared Repo review helper and review/maintenance suite helpers; run their operation regressions through unified dispatch (53 tests).
 - [x] Migrate raw retained-history calls and run capture, status, history, graph, and revision suites (93 tests).
 - [ ] Migrate remaining operation regression helpers to the unified entry; verify optional preview/direct apply, semantic inputs, capture checks, payloads, error codes, and exits remain unchanged.
+  - [x] Migrate authoring, relationship-build, and conflict callers, including independent shell examples; run these suites plus pin/init (66 tests).
+  - [ ] Migrate catalog, decimal-limit, and line-ending process helpers; audit remaining imported dispatch callers.
 - [x] Migrate storage-layout and model-migration callers; verify 20 non-viewer preservation tests through unified dispatch. The storage-layout viewer case remains for slice 4.
 - [ ] Run preservation/history regressions; record evidence for unrelated bytes, Git index, HEAD, retained history, pins, and revisions within each operation's guarantees.
 - [x] Test Decisions reads and maintenance with absent and malformed unrelated Entities data; verify isolation and unsupported Entities/analysis routes.

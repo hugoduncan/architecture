@@ -12,7 +12,7 @@ from scripts import systura_catalog as catalog
 from scripts import systura_capture as capture
 from scripts import systura_conflicts as conflicts
 from scripts import systura_publish as publish
-from tests.systura_fixtures import (CLEAN, D1, INDEX, R1 as R1_PATH, MAINTAIN, RELATIONSHIPS, REVIEW, SCRIPTS,
+from tests.systura_fixtures import (CLEAN, D1, INDEX, R1 as R1_PATH, SCRIPTS,
                                     BuildRepository as Repository,
                                     PinRepository, tree_state)
 
@@ -35,7 +35,7 @@ class RoundTripTests(Repository):
         self.assertEqual(head, self.git("rev-parse", "HEAD"))
         self.assertEqual(before[1], tree_state(self.root)[1])
         self.assertFalse(publish.journal_path(self.root).exists())
-        self.run_cli(RELATIONSHIPS, "check")
+        self.run_cli("relationships", "check")
 
     def test_direct_apply_and_true_no_op_can_be_repeated(self):
         self.apply()
@@ -55,7 +55,7 @@ class TamperTests(Repository):
         for args in (("--preview", saved), ("--token", "0" * 64),
                      ("--preview", saved, "--token", "0" * 64)):
             with self.subTest(args=args):
-                error = self.run_cli(RELATIONSHIPS, "build", "--apply", *args, code=2)["error"]
+                error = self.run_cli("relationships", "build", "--apply", *args, code=2)["error"]
                 self.assertEqual("usage", error["code"])
                 self.assertEqual(before, tree_state(self.root))
                 self.assertEqual(original, saved.read_bytes())
@@ -77,7 +77,7 @@ class TamperTests(Repository):
         self.assertEqual(before[1], after[1])
         self.assertEqual(head, self.git("rev-parse", "HEAD"))
         self.assertEqual(head.strip(), self.git("rev-parse", "added-after-preview").strip())
-        self.run_cli(RELATIONSHIPS, "check")
+        self.run_cli("relationships", "check")
 
     def test_capture_rereads_detached_head(self):
         self.git("checkout", "-q", "--detach")
@@ -158,7 +158,7 @@ class WriterTests(Repository):
         (self.root / INDEX).write_text("partial\n")
         journal.write_text(json.dumps({INDEX: {"before": publish.encode(b"stale\n"),
                                                "after": publish.encode(b"partial\n")}}))
-        result = self.run_cli(MAINTAIN, "recover", "--apply")
+        result = self.run_cli("maintain", "recover", "--apply")
         self.assertEqual(b"stale\n", (self.root / INDEX).read_bytes())
         self.assertFalse(journal.exists())
         self.assertIn(INDEX, result["recovered"])
@@ -169,11 +169,11 @@ class WriterTests(Repository):
         journal = publish.journal_path(self.root)
         journal.write_text(json.dumps({INDEX: {"before": publish.encode(b"stale\n"),
                                                "after": publish.encode(b"partial\n")}}))
-        for script, args in ((RELATIONSHIPS, ("build",)),
-                             (REVIEW, ("revision", "R1", "--non-material")),
-                             (MAINTAIN, ("reindex", "--non-material"))):
+        for group, args in (("relationships", ("build",)),
+                             ("review", ("revision", "R1", "--non-material")),
+                             ("maintain", ("reindex", "--non-material"))):
             with self.subTest(args=args):
-                error = self.run_cli(script, *args, code=2)["error"]
+                error = self.run_cli(group, *args, code=2)["error"]
                 self.assertEqual(("recovery-required", ".git/systura-maintenance.json"),
                                  (error["code"], error["detail"].get("location")))
         self.assertEqual(b"stale\n", (self.root / INDEX).read_bytes())
@@ -183,7 +183,7 @@ class WriterTests(Repository):
         (self.root / INDEX).write_text("someone else\n")
         journal.write_text(json.dumps({INDEX: {"before": publish.encode(b"stale\n"),
                                                "after": publish.encode(b"partial\n")}}))
-        result = self.run_cli(MAINTAIN, "recover", "--apply", code=2)
+        result = self.run_cli("maintain", "recover", "--apply", code=2)
         self.assertEqual("unsafe-recovery", result["error"]["code"])
         self.assertTrue(journal.exists())
         self.assertEqual(b"someone else\n", (self.root / INDEX).read_bytes())
@@ -193,20 +193,20 @@ class WriterTests(Repository):
         decision = self.root / "systura/decisions/example/decisions/D1-record.md"
         decision.write_text(decision.read_text().replace("R1@1", "R1@01"))
         self.assertEqual("invalid-catalog", self.apply(code=2)["error"]["code"])
-        self.assertEqual("invalid-catalog", self.run_cli(RELATIONSHIPS, "build", code=2)["error"]["code"])
+        self.assertEqual("invalid-catalog", self.run_cli("relationships", "build", code=2)["error"]["code"])
         self.assertEqual(b"stale\n", (self.root / INDEX).read_bytes())
 
 
 EXAMPLES = r"""
 set -e
-python3 scripts/systura_review.py --root "$REPO" decisions resolve R1@1 --content > "$OUT/resolve.json"
-python3 scripts/systura_review.py --root "$REPO" decisions history R1 > "$OUT/history.json"
-python3 scripts/systura_review.py --root "$REPO" decisions status --all --state working > "$OUT/status.json"
-python3 scripts/systura_review.py --root "$REPO" decisions pin D1 depends-on D2 \
+python3 scripts/systura.py --root "$REPO" decisions review resolve R1@1 --content > "$OUT/resolve.json"
+python3 scripts/systura.py --root "$REPO" decisions review history R1 > "$OUT/history.json"
+python3 scripts/systura.py --root "$REPO" decisions review status --all --state working > "$OUT/status.json"
+python3 scripts/systura.py --root "$REPO" decisions review pin D1 depends-on D2 \
   --revision 1 --affirm-reconciled --source-classification non-material > "$OUT/pin.json"
-python3 scripts/systura_review.py --root "$REPO" decisions pin D1 depends-on D2 \
+python3 scripts/systura.py --root "$REPO" decisions review pin D1 depends-on D2 \
   --revision 1 --affirm-reconciled --source-classification non-material --apply > "$OUT/applied.json"
-python3 scripts/systura_relationships.py --root "$REPO" decisions check --state head > "$OUT/check.json"
+python3 scripts/systura.py --root "$REPO" decisions relationships check --state head > "$OUT/check.json"
 """
 
 
@@ -233,7 +233,7 @@ class CrossProcessExampleTests(PinRepository):
 
 class CliUsageTests(PinRepository):
     def assertUsage(self, *args):
-        result = subprocess.run([sys.executable, REVIEW, "--root", self.root, *scoped_args(args)],
+        result = subprocess.run([sys.executable, SCRIPTS / "systura.py", "--root", self.root, *scoped_args(args, group="review")],
                                 capture_output=True, text=True)
         self.assertEqual(2, result.returncode, result.stdout + result.stderr)
         self.assertEqual("usage", json.loads(result.stdout)["error"]["code"])
@@ -269,17 +269,17 @@ class AuthoringWriterTests(PinRepository):
     def test_allocating_writers_refuse_contention_and_remaining_journal(self):
         draft = "systura/decisions/example/requirements/R5-new.md"
         cases = (
-            (REVIEW, ("revision", "R1", "--material", "--reason",
+            ("review", ("revision", "R1", "--material", "--reason",
                       "continuing-requirement"), None),
-            (REVIEW, ("init-marker", "R5", "--path", draft), draft),
-            (MAINTAIN, ("retire", "R1"), None),
-            (MAINTAIN, ("change", "D2", "--title", "Other", "--non-material"), None))
+            ("review", ("init-marker", "R5", "--path", draft), draft),
+            ("maintain", ("retire", "R1"), None),
+            ("maintain", ("change", "D2", "--title", "Other", "--non-material"), None))
         journal = publish.journal_path(self.root)
-        for script, arguments, extra in cases:
+        for group, arguments, extra in cases:
             with self.subTest(writer=arguments[0]):
                 if extra:
                     self.write(extra, "# R5 New\n\n## Subject\n\nDraft.\n")
-                run = lambda: self.cli(script, *arguments, "--apply", code=2)["error"]["code"]
+                run = lambda: self.cli(group, *arguments, "--apply", code=2)["error"]["code"]
                 before = tree_state(self.root)
                 with publish.operation_lock(self.root):
                     self.assertEqual("writer-busy", run())
@@ -291,8 +291,8 @@ class AuthoringWriterTests(PinRepository):
                 if extra:
                     (self.root / extra).unlink()
 
-    def cli(self, script, *args, code=0):
-        result = subprocess.run([sys.executable, script, "--root", self.root, *scoped_args(args)],
+    def cli(self, group, *args, code=0):
+        result = subprocess.run([sys.executable, SCRIPTS / "systura.py", "--root", self.root, *scoped_args(args, group=group)],
                                 capture_output=True, text=True)
         self.assertEqual(code, result.returncode, result.stdout + result.stderr)
         return json.loads(result.stdout)

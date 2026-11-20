@@ -218,8 +218,8 @@ class BuildRepository(unittest.TestCase):
     def git(self, *args):
         return git_in(self.root, *args, extra_env={"GIT_OPTIONAL_LOCKS": "0"})
 
-    def run_cli(self, script, *args, code=0):
-        result = subprocess.run([sys.executable, script, "--root", self.root, *scoped_args(args)],
+    def run_cli(self, group, *args, code=0):
+        result = subprocess.run([sys.executable, SCRIPTS / "systura.py", "--root", self.root, *scoped_args(args, group=group)],
                                 capture_output=True, text=True)
         self.assertEqual(code, result.returncode, result.stdout + result.stderr)
         if result.stdout.strip().startswith("{"):
@@ -229,10 +229,10 @@ class BuildRepository(unittest.TestCase):
         return result
 
     def preview(self):
-        return self.run_cli(RELATIONSHIPS, "build")
+        return self.run_cli("relationships", "build")
 
     def apply(self, code=0):
-        return self.run_cli(RELATIONSHIPS, "build", "--apply", code=code)
+        return self.run_cli("relationships", "build", "--apply", code=code)
 
 
 # ---------------------------------------------------------------------------

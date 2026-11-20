@@ -300,3 +300,20 @@
 - Next slice: authoring/relationship/conflict helpers still use retired routes. The
   excluded storage-layout viewer case must run after adapter migration; do not treat
   this bounded run as full storage-layout or acceptance verification.
+
+
+## 2026-11-19 — Slice 3 authoring and conflict migration
+
+- BuildRepository now accepts a capability group rather than a legacy script path.
+  Updated all its callers, authoring writer helpers, conflict recovery calls, and
+  independent shell examples to the unified entry. Existing assertions are unchanged.
+- Verification: `python3 -m unittest tests.test_systura_authoring
+  tests.test_systura_conflicts tests.test_systura_pin tests.test_systura_init`:
+  66 tests, 39.327 seconds, exit 0, no failures. `git diff --check` passed.
+  Real Git/process checks retain preview/direct-apply, semantic rejection, capture,
+  recovery, conflict input, and unrelated-byte/index/HEAD preservation evidence.
+- No mocks, runtime changes, dependencies, components, or schema changes. Design
+  and selected decisions remain unchanged. No Clojure/Babashka code changed.
+- Next: catalog, decimal-limit, and line-ending process helpers still use retired
+  routes. Audit imported dispatch callers as well. Full preservation and acceptance
+  runs, viewer migration, and model work remain open. No blocker was found.

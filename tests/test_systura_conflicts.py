@@ -16,7 +16,7 @@ import unittest
 from scripts import systura_capture as capture
 from scripts import systura_catalog as catalog
 from scripts import systura_conflicts as conflicts
-from tests.systura_fixtures import MAINTAIN, RELATIONSHIPS, BuildRepository as Repository, Repo, chain
+from tests.systura_fixtures import SCRIPTS, BuildRepository as Repository, Repo, chain
 
 
 def document(*entries):
@@ -142,7 +142,7 @@ class UnresolvedCommandTests(Fixture):
     STRUCTURE = (("find", "A"), ("node", "A"), ("graph",), ("validate",))
 
     def maintain(self, *args):
-        result = subprocess.run([sys.executable, str(MAINTAIN), "--root", str(self.repo.root), *scoped_args(args)],
+        result = subprocess.run([sys.executable, str(SCRIPTS / "systura.py"), "--root", str(self.repo.root), *scoped_args(args, group="maintain")],
                                 capture_output=True, text=True)
         self.assertEqual(2, result.returncode, result.stdout + result.stderr)
         return json.loads(result.stdout)["error"]
@@ -195,35 +195,35 @@ class BuildBindingTests(Repository):
         path = self.conflict(document(("R1", 1)))
         flag = ("--known-conflict", str(path))
         before = self.state()
-        result = self.run_cli(RELATIONSHIPS, *flag, "build")
+        result = self.run_cli("relationships", *flag, "build")
         self.assertEqual(before, self.state())
         self.assertEqual([str(path)], result["operation"]["conflicts"])
         self.assertNotIn("request", result)
         self.assertNotIn("token", result)
         self.conflict(document(("R1", 2)))
-        applied = self.run_cli(RELATIONSHIPS, *flag, "build", "--apply")
+        applied = self.run_cli("relationships", *flag, "build", "--apply")
         self.assertTrue(applied["applied"])
         self.assertEqual([str(path)], applied["operation"]["conflicts"])
         self.assertEqual(before[:2], self.state()[:2])
-        self.run_cli(RELATIONSHIPS, "check")
+        self.run_cli("relationships", "check")
 
     def test_build_does_not_inherit_conflict_paths_from_preview(self):
         path = self.conflict(document(("R1", 1)))
-        self.run_cli(RELATIONSHIPS, "--known-conflict", path, "build")
+        self.run_cli("relationships", "--known-conflict", path, "build")
         path.unlink()
         before = self.state()
-        error = self.run_cli(RELATIONSHIPS, "--known-conflict", path,
+        error = self.run_cli("relationships", "--known-conflict", path,
                              "build", "--apply", code=2)["error"]
         self.assertEqual("invalid-conflict", error["code"])
         self.assertEqual(before, self.state())
-        applied = self.run_cli(RELATIONSHIPS, "build", "--apply")
+        applied = self.run_cli("relationships", "build", "--apply")
         self.assertEqual([], applied["operation"]["conflicts"])
         self.assertTrue(applied["applied"])
         self.assertEqual(before[:2], self.state()[:2])
 
     def test_check_validates_conflict_input(self):
         path = self.conflict({"format": "nope", "conflicts": []})
-        error = self.run_cli(RELATIONSHIPS, "--known-conflict", path, "check", code=2)["error"]
+        error = self.run_cli("relationships", "--known-conflict", path, "check", code=2)["error"]
         self.assertEqual("invalid-conflict", error["code"])
 
 

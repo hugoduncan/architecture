@@ -83,8 +83,10 @@ now use the unified entry. Capture, status, retained history, graph, and revisio
 regressions pass, including raw shallow-history and actual-repository calls. Storage-layout and model-migration helpers now select explicit capability groups through
 the unified entry. Their 20 non-viewer tests pass, including absent/malformed Entities
 isolation and exact retained-content checks. The storage-layout viewer test remains
-for slice 4. Authoring, relationship, and conflict helpers still need migration; full
-preservation evidence remains open.
+for slice 4. Authoring, relationship-build, and conflict helpers now use explicit unified groups,
+including independent shell examples. Their suites plus pin/init pass (66 tests).
+Catalog, decimal-limit, and line-ending helpers still need migration; imported dispatch
+callers and full preservation evidence remain open.
 
 ### 4. Maintained callers and viewer
 
