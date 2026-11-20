@@ -19,8 +19,8 @@ Governing context, purpose, and qualities:
 
 1. R28 defines single-developer, non-shared-computer use. CLI-R16 retains prototype
    maturity; this is not a production authorization system.
-2. CLI-R1/R4 require reliable, low-effort caller-directed maintenance. CLI-R11 currently
-   requires preview-bound application. Its obligation must change explicitly.
+2. CLI-R1/R4 require reliable, low-effort caller-directed maintenance. CLI-R4/R11 revision 2 now require optional preview and direct application.
+   Runtime implementation and conflicting decision replacements remain open.
 3. CLI-R13 and D21/D22/D24 retain materiality, revision identity, explicit edge review,
    committed non-pending targets, and pending-state meaning.
 4. CLI-R17/CLI-D1 retain operation serialization, atomic file replacement, and guarded

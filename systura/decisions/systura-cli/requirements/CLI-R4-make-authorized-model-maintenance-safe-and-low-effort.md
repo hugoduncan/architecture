@@ -1,6 +1,6 @@
 # CLI-R4 Make Authorized Model Maintenance Safe and Low Effort
 
-Revision: 1
+Revision: 2
 
 ## Subject
 
@@ -13,8 +13,11 @@ bookkeeping handled consistently, rather than requiring repeated manual edits to
 indexes and navigation. Preserve logical targets, review pins, historical evidence,
 and unrelated work unless the caller explicitly authorizes the relevant change.
 
-Expose intended effects before applying them. Refuse stale inputs, unsafe destinations,
-or ambiguous changes rather than overwrite or guess. Interrupted changes must leave
+Offer a non-mutating preview of intended effects. Require explicit `--apply` to
+compute, validate, and publish against current inputs in one invocation, without a
+saved preview or token. A prior preview does not bind a later application. Refuse
+inputs that change during execution, unsafe destinations, or ambiguous changes
+rather than overwrite or guess. Interrupted changes must leave
 an inspectable, recoverable state. Ordinary reads and mechanical maintenance must
 not perform semantic reviews, choose replacements, or stage/commit without authorization.
 Materiality remains an explicit caller judgment, not an inference from file differences.
@@ -33,8 +36,9 @@ inspection and current gaps. Task-012 implementation obligations are separately 
   apply only with authorization and verify consistent metadata/navigation afterward.
 - Confirm that mechanical repairs preserve pins and logical identities, and that
   unrelated edits survive. Lifecycle changes retain distinct recorded revisions.
-- Change inputs between inspection and application: refuse stale publication. Exercise
-  interruption/recovery without silently overwriting subsequent edits.
+- Change valid inputs after an optional preview: application uses the current inputs.
+  Change captured inputs during execution: refuse publication. Exercise interruption
+  and recovery without silently overwriting subsequent edits.
 - A non-material correction or reconciled basis update does not force an unwarranted
   material revision or downstream review cascade.
 

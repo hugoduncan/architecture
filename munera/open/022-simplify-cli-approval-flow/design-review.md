@@ -46,5 +46,6 @@ schema, and publication round trip. Source inspection confirms that the saved-re
 transport and invocation-local capture currently share data. Removing the whole
 request/capture mechanism would remove safety checks and is not the selected change.
 
-Model edits, allocation-history checks, outgoing-link review, and structural validation
-remain concrete follow-up work. This review does not mark model reconciliation done.
+CLI-R4/R11 now have material revision 2. Their allocation-history checks, outgoing
+relationship review, and structural validation are recorded in implementation.md.
+Decision replacements and their allocation/link checks remain concrete follow-up work. This review does not mark model reconciliation done.
