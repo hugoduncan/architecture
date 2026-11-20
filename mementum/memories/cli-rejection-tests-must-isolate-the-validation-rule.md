@@ -1,9 +1,9 @@
 🔁 In Systura CLI rejection tests, change one property of a valid input and assert the error from the intended validation rule.
 
-Task 019 tested an unsupported saved-preview request version with `{'version': 2}`. Missing required fields could reject that input even if version validation was removed. A general exception assertion could also pass because a later token check rejected the changed request.
+Task 019's saved-request version test could fail on missing fields or a later token check instead of version validation. That transport is now removed. Task 022 repeated the problem: oversized pin-number cases omitted required semantic arguments, so a generic `usage` assertion could pass without numeric validation.
 
-The corrected test copies a valid preview request, changes only its version, and requires the `usage` error. Removing the version check then produces `stale-preview`, which fails the assertion. This establishes that the test detects the missing version check, not merely some rejection.
+Start with valid arguments, including affirmation, classification, and paired revision inputs. Change only the tested property. Check the specific error code and diagnostic or reason. Where practical, temporarily remove the targeted guard to prove test sensitivity; restore it before committing.
 
-Use this method for future request, token, and schema boundary tests: start with valid data, isolate the invalid property, check the specific rejection, and temporarily remove the targeted guard to prove test sensitivity. Restore the guard before committing. Keep result-envelope admission separate from embedded request validation; their versions need not change together.
+For commands with preview and apply modes, test rejection in both. Capture working bytes, Git index, and HEAD before each invocation. Check them and journal absence immediately afterward. Do not take the first preservation baseline after preview or compare only the two error codes: preview mutation or a wrong apply reason can then pass.
 
-Evidence: task 019 `steps.md`, test-shaper follow-up; `implementation.md`, “Test-shaper follow-up”; commit `f6b0174`.
+Evidence: task 019 `implementation.md`, “Test-shaper follow-up”, commit `f6b0174`; task 022 `steps.md` and `implementation.md`, semantic, pin, and numeric rejection follow-ups; commits `ac87941`, `b8eba42`, `fd5768c`.
