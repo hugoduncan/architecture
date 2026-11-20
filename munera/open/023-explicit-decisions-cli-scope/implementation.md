@@ -70,3 +70,74 @@
   result construction. `tests/test_systura_operation_lock.py` alone does not cover
   both phases. The ownership rationale is in
   `mementum/memories/cli-lock-tests-must-exercise-dispatcher-ownership.md`.
+
+## 2026-11-19 — Slice 1: inventory and baseline
+
+Baseline: `0940aff`; clean worktree before this pass. No actor-step metadata or
+alternate worktree was supplied. This pass used the named task in the current
+worktree. No runtime code, dependencies, or design choices changed.
+
+### Classified migration inventory
+
+Searched tracked files with `git grep` for all three entry-point names, imports,
+`main`/`arguments` calls, subprocess calls, and argument builders. Also searched
+hidden `.psi` content with `rg --hidden`, and inspected the shared dispatcher,
+viewer argument construction, and embedded lock-test programs.
+
+- **Runtime boundary:** `scripts/systura_cli.py`; the `arguments` functions and
+  help in `systura_review.py`, `systura_maintain.py`, and
+  `systura_relationships.py`. Keep operation destinations unchanged.
+- **Viewer caller:** `scripts/systura_viewer_process.py`, `ReadAdapter.read`.
+  Insert the selector after repeated conflict options. Exact argument assertions
+  are in `tests/test_systura_viewer_process.py` (conflicts and literal IDs).
+  `tests/systura_viewer_barriers.py` forwards/reports arguments; the launcher test
+  installs that barrier at the public script path. Preserve these process tests.
+- **Shared test callers:** `tests/systura_fixtures.py` has three builders (`cli`
+  and two `run_cli` implementations). Their consumers need no blanket operation
+  string replacement.
+- **Local builders and raw calls:** `tests/test_systura_authoring.py` (including
+  embedded shell commands), `test_systura_catalog.py`,
+  `test_systura_direct_publication.py`, `test_systura_line_endings.py`,
+  `test_systura_maintain.py` (including a direct review call),
+  `test_systura_model_migration.py`, `test_systura_operation_lock.py`, and
+  `test_systura_storage_layout.py`. `test_systura_review.py` also names the public
+  entry point. Inspect raw invalid-invocation cases separately when migrating.
+- **Embedded dispatcher programs:** operation-lock tests call
+  `cli.main(review.arguments, ...)`; direct-publication tests call `review.main`.
+  Both need scoped arguments. Preserve the latter test's publication-recheck and
+  result-construction pauses. The imported `maintain.proposal` in recovery tests
+  is an internal proposal call, not an invocation to rewrite.
+- **Maintained guidance:** `systura/decisions/relationships.md`,
+  `systura/decisions/systura-cli/result-contract.md`, and the protocol model's
+  `revision-tooling.md`, `navigation-maintenance.md`, and
+  `working-with-versions.md`; also `viewer/README.md`. Script-name-only references
+  need context review, not automatic insertion of an argument. Update orientation
+  in the later guidance slice, once runtime support exists.
+- **Retained evidence:** closed Munera tasks; the DCLI/SCLI Entities trial models;
+  `systura/decisions/kaos-skill/verification.md`; and
+  `systura/decisions/systura-cli/tooling-observations.md` (explicit `e0cc082`
+  inspection baseline). Preserve their recorded commands. The catalog module's
+  comment naming review rechecks is not an executable caller.
+- **No direct entry-point references found:** `skills/`, `.psi/`, and `ramora/`.
+  Repeat the search after migration to catch other argument-building forms.
+
+### Verification and next slice
+
+Ran exactly:
+
+```sh
+python3 -m unittest tests.test_systura_review tests.test_systura_maintain tests.test_systura_operation_lock tests.test_systura_viewer_process tests.test_systura_viewer_contract
+```
+
+Exit 0: **96 tests passed in 122.863 seconds**. No pre-existing failure was found
+in this bounded baseline. This is evidence for the old interface only, not the new
+syntax or full conformance. Tests used existing real-process/repository coverage;
+no mocks or new tests were added. Clojure standards were read; this slice changes
+no Clojure or Babashka code.
+
+Next: slice 2 must migrate valid CLI test calls with the parser change so safety
+tests still reach their intended operations. Keep viewer migration as slice 3;
+viewer tests can fail between those two commits. No blocker or plan deviation.
+`git diff --check` passed before committing this slice; only task evidence and
+slice-1 checklist state changed. The slice commit is discoverable in this file's
+Git history as `docs: record task 023 caller inventory and baseline`.

@@ -6,8 +6,8 @@ these items. Record verification and commit references in
 
 ## Slice 1 — Inventory and baseline
 
-- [ ] Record a classified inventory of all three script names, imported entry points, argument builders, and embedded process calls in scripts, tests, skills, `.psi`, viewer, Ramora, and current Systura guidance; identify retained evidence that must not change.
-- [ ] Run `python3 -m unittest tests.test_systura_review tests.test_systura_maintain tests.test_systura_operation_lock tests.test_systura_viewer_process tests.test_systura_viewer_contract`; record baseline results and distinguish pre-existing failures from task changes.
+- [x] Record a classified inventory of all three script names, imported entry points, argument builders, and embedded process calls in scripts, tests, skills, `.psi`, viewer, Ramora, and current Systura guidance; identify retained evidence that must not change.
+- [x] Run `python3 -m unittest tests.test_systura_review tests.test_systura_maintain tests.test_systura_operation_lock tests.test_systura_viewer_process tests.test_systura_viewer_contract`; record baseline results and distinguish pre-existing failures from task changes.
 
 ## Slice 2 — Required protocol boundary
 
