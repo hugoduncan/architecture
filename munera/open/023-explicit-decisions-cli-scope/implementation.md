@@ -323,3 +323,7 @@ Git history as `docs: record task 023 caller inventory and baseline`.
 - No new actionable issues; no follow-up steps added. Focused protocol-scope,
   direct-publication, operation-lock, storage-layout, and four viewer-boundary
   suites passed: 90 tests, exit 0. Task-range `git diff --check` passed.
+
+## 2026-11-19 — Independent test review
+
+- Added 2 steps to be addressed.
