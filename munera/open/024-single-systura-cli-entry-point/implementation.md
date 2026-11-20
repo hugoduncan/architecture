@@ -16,3 +16,11 @@
 - The design selects a thin unified routing component, with an explicit Entities
   modeling obligation. No new model identity has been allocated and no runtime
   implementation, model mutation, or test execution has occurred.
+
+## 2026-11-19 — Architecture design review
+
+- No architectural review feedback; the frozen scope is unchanged.
+- `ramora/META.md` and `doc/architecture.md` are absent. Architecture context came
+  from `AGENTS.md`, `ramora/system-design/INDEX.md` and its relevant decision,
+  embodiment, and principle documents, plus the governing Systura records cited
+  in the design. These are the source paths for later review turns.
