@@ -93,3 +93,10 @@
 - No new actionable inconsistency feedback across the task files. Used the shared
   ambiguity-review context; no intervening task changes were found. No new design
   steps; `steps.md` remained unchanged. No runtime tests were run.
+
+## 2026-11-19 — Plan review handoff
+
+- For slice 1, `tests/test_systura_direct_publication.py::DirectRecoveryTests.interrupted_change`
+  constructs a journal from the current maintenance proposal and publisher helpers.
+  Reusing it after consolidation alone does not establish pre-consolidation recovery
+  evidence; retain its baseline journal bytes and expected restored bytes before changes.
