@@ -832,3 +832,7 @@ not claimed. Recovery and external-write evidence limits remain explicit in the 
   and journal absence; existing read checks remain.
 - Both decimal-limit tests pass; `git diff --check` passes. No runtime, component,
   or policy change.
+
+## 2026-11-19 — Final test re-review
+
+- No new actionable issues. The 199 focused CLI and viewer contract/process tests passed.
