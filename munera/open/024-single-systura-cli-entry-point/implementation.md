@@ -579,3 +579,7 @@
 
 - No new actionable findings. Focused routing, admission, recovery, and viewer tests:
   76 passed, exit 0.
+
+## 2026-11-19 — Test-shaper economy review
+
+- Added 1 step to be addressed.

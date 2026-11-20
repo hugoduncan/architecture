@@ -105,3 +105,21 @@ complete these items.
   stderr, and no-Git-access checks. This closes the acceptance-criterion-2 gap;
   the current 69-test routing/admission/safety/viewer run passes without checking
   these content requirements.
+
+## Test-shaper review follow-up — 2026-11-19
+
+- [ ] Reduce redundant process combinations in
+  `tests/test_systura_unified_cli.py::UnifiedBarrierAdmissionTests.test_help_and_rejection_precede_repository_barriers`.
+  The test launches 452 CLI processes: 40 malformed-help cases plus 5 other
+  invalid cases across 4 barrier states and 2 conflict inputs, 80 help calls,
+  and 12 valid-call controls. It passed in 18.634 seconds on this review run.
+  The full malformed-help matrix already runs outside Git in
+  `test_malformed_help_never_admits_repository`; repeating each spelling and
+  command depth against every repository condition adds cost without a distinct
+  admission contract. Keep the full grammar matrix outside Git. Use representative
+  malformed-help, semantic-error, and exact-help cases for the repository barriers,
+  retaining all three capability groups, missing/malformed conflict inputs,
+  lock/journal precedence, Git-trace positive controls, and preservation checks.
+  Give each selected case a subtest label with its arguments and conflict input
+  so a failure identifies the violated boundary. Record the reduced process count
+  and focused test results; do not remove the exact-help regression coverage.
