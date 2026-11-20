@@ -25,8 +25,10 @@ selects one public CLI with explicit `decisions` and `entities` command groups a
 separate protocol logic and data contracts. Future extensions may add operations,
 such as analysis, that span both protocols without merging their authority or
 lifecycle. The unified entry point, Entities tooling, and cross-protocol operations
-are not yet implemented. Existing commands remain unchanged pending an explicit
-implementation and migration.
+are not yet implemented. [CLI-D4](decisions/CLI-D4-require-explicit-decisions-selection-on-current-entry-points.md)
+records the implemented transition: all three existing entry points require
+`decisions` after global options and before the operation. Unscoped invocations
+are rejected; operation semantics and `systura/2` results remain unchanged.
 
 ## Product maturity
 

@@ -15,9 +15,10 @@
   part of CLI-D3 delivery, not a competing choice of separate protocol CLIs.
 - Source: user request for explicit Decisions scope; exact positional grammar and
   no-alias policy are selected task-design choices, not separately quoted user choices.
-- Model status: CLI-D3 governs the shared-CLI direction. This concrete transition
-  choice remains task-local and must be recorded in the enduring CLI model during
-  implementation, without rewriting CLI-D3's established choice.
+- Model status: CLI-D3 governs the shared-CLI direction. The concrete transition is recorded as
+  [CLI-D4](../../../systura/decisions/systura-cli/decisions/CLI-D4-require-explicit-decisions-selection-on-current-entry-points.md),
+  revision 1. CLI-D3 is unchanged. Related to links identify CLI-D2/D3 context;
+  no review pins or approval claims were added.
 
 ## Reconciliation and component obligations
 

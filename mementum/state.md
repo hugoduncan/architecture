@@ -49,8 +49,9 @@ selects one public CLI with explicit `decisions` and `entities` command groups,
 separate protocol logic, and room for later cross-protocol operations such as analysis.
 The unified CLI and Entities tooling are not implemented. Task 023 now requires
 positional `decisions` after global options on the three existing entry points.
-Viewer reads use the scoped public CLI. Maintained guidance still awaits migration;
-analysis is unsupported.
+Viewer reads and maintained guidance use the scoped public CLI.
+[CLI-D4](../systura/decisions/systura-cli/decisions/CLI-D4-require-explicit-decisions-selection-on-current-entry-points.md)
+records this breaking transition; Entities and analysis are unsupported.
 
 [D39](../systura/decisions/systura-decisions-protocol/decisions/D39-leave-authorization-policy-to-adopting-workflows-and-tools.md)
 separates authorization policy from protocol semantics. The protocol assigns reviewer

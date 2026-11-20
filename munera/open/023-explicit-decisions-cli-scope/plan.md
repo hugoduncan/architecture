@@ -24,8 +24,9 @@ Top-level, scoped, and operation help must show the new grammar and state that o
 Decisions operations are supported. Do not change result fields or `systura/2`.
 
 Slices 2–4 are implemented and verified. Viewer reads use the scoped CLI. Safety
-regressions and absent/malformed Entities isolation checks pass. The next slice
-migrates maintained guidance and records the enduring transition decision.
+regressions and absent/malformed Entities isolation checks pass. Maintained guidance
+and the transition decision are recorded. The next slice runs bounded acceptance
+verification and maps its evidence to the design criteria.
 
 ### Callers and evidence
 

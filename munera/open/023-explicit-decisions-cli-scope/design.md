@@ -11,7 +11,7 @@ operation semantics, repository safety, and viewer behavior remain intact.
 The user requested this task after selecting
 [CLI-D3 — Use One CLI with Explicit Protocol Command Groups](../../../systura/decisions/systura-cli/decisions/CLI-D3-use-one-cli-with-explicit-protocol-command-groups.md).
 The current tools expose Decisions operations through three Python entry points,
-without a protocol argument. Their shared invocation boundary is Decisions-specific.
+originally without a protocol argument. Their shared invocation boundary is Decisions-specific.
 The bundled viewer calls the review entry point through a fixed public read table.
 
 1. CLI-D3 selects one public CLI with explicit protocol groups and allows later
@@ -42,7 +42,7 @@ python3 scripts/systura_relationships.py [GLOBAL_OPTIONS] decisions OPERATION [A
 ```
 
 The parsers and viewer callers now implement this interface. Safety and Entities
-isolation checks pass. Maintained guidance still requires migration. Examples:
+isolation checks pass. Maintained guidance uses the new syntax. Examples:
 
 ```sh
 python3 scripts/systura_review.py --root /absolute/worktree decisions graph --state working

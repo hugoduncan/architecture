@@ -34,11 +34,11 @@ these items. Record verification and commit references in
 
 ## Slice 5 — Guidance and decision record
 
-- [ ] Update each maintained caller and command guide from the inventory, including revision-tooling, navigation-maintenance, working-with-versions, current result guidance, and viewer instructions where applicable; verify each new example has globals before `decisions` and operation arguments after the operation.
-- [ ] Record P1's bounded positional transition in the enduring CLI decision model after duplicate/conflict checks; use the protocol's definition, revision, and relationship rules, regenerate required indexes, and link its disposition from `project-decisions.md` without changing CLI-D3's meaning or claiming relationship approval.
-- [ ] Reconcile `task-decisions.md` with implemented choices and check that no new component was introduced; if one was necessary, record its creation decision and model it before acceptance.
-- [ ] Update current CLI orientation and `mementum/state.md` to state that explicit Decisions selection is implemented but executable consolidation, Entities, and analysis are not; preserve historical DCLI/SCLI trial descriptions and prototype maturity.
-- [ ] Repeat the invocation search and record the disposition of remaining old syntax; verify that retained historical evidence was not rewritten and active instructions do not rely on compatibility aliases.
+- [x] Update each maintained caller and command guide from the inventory, including revision-tooling, navigation-maintenance, working-with-versions, current result guidance, and viewer instructions where applicable; verify each new example has globals before `decisions` and operation arguments after the operation.
+- [x] Record P1's bounded positional transition in the enduring CLI decision model after duplicate/conflict checks; use the protocol's definition, revision, and relationship rules, regenerate required indexes, and link its disposition from `project-decisions.md` without changing CLI-D3's meaning or claiming relationship approval.
+- [x] Reconcile `task-decisions.md` with implemented choices and check that no new component was introduced; if one was necessary, record its creation decision and model it before acceptance.
+- [x] Update current CLI orientation and `mementum/state.md` to state that explicit Decisions selection is implemented but executable consolidation, Entities, and analysis are not; preserve historical DCLI/SCLI trial descriptions and prototype maturity.
+- [x] Repeat the invocation search and record the disposition of remaining old syntax; verify that retained historical evidence was not rewritten and active instructions do not rely on compatibility aliases.
 
 ## Slice 6 — Acceptance review
 

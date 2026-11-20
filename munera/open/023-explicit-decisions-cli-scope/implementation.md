@@ -228,3 +228,35 @@ Git history as `docs: record task 023 caller inventory and baseline`.
   These checks do not establish semantic approval, full conformance, or completion
   of CLI-D3. `git diff --check` passed; the slice diff contains only tests, task
   evidence, and task-plan orientation. Commit: `test: verify scoped Decisions safety and Entities isolation`.
+
+
+## 2026-11-19 — Slice 5: guidance and transition record
+
+- Migrated the maintained command guides, relationship guide, result contract, CLI
+  orientation, and viewer instructions. Globals precede `decisions`; operation
+  arguments follow the operation. Viewer launch syntax is unchanged. Design and
+  plan now distinguish the implemented interface from the original starting state.
+- Recorded P1 as CLI-D4 revision 1. Index search and retained-index history found no
+  prior CLI-D4 allocation. CLI-D2/D3 inspection found no competing choice: this is
+  a bounded transition, not replacement of either decision. Its two Related to
+  links state context only; no pins, existing definitions, or revisions changed.
+  No new component, dependency, or Clojure/Babashka code was introduced.
+- Repeated tracked invocation searches and hidden Markdown searches across scripts,
+  tests, skills, `.psi`, Ramora, viewer, and Systura. Remaining unscoped commands in
+  Systura are retained KAOS verification and CLI tooling observations. DCLI entity
+  references describe historical source symbols. Closed tasks and historical models
+  are unchanged. Test helpers inject the selector; raw negative tests intentionally
+  omit it. Help without a selector remains valid. No active compatibility alias is
+  documented. Full caller regression remains slice 6 work.
+- Verification (all exit 0): `python3 scripts/systura_maintain.py decisions reindex
+  --non-material --apply` changed only the two derived indexes; relationship
+  `check --state working` and review `validate --state working` reported 185 nodes,
+  468 edges, and 169 existing incomplete pins. Those pins remain unassessed.
+  `python3 -m unittest tests.test_systura_protocol_scope` passed 4 tests in 5.014s,
+  using real processes without mocks. No new tests were needed for documentation.
+  `git diff --check` passed. Diff inspection confirmed no historical-evidence edits,
+  automatic staging, schema changes, or unsupported feature claims.
+- Next: run slice 6's full expanded CLI regression and four viewer-boundary suites;
+  record acceptance mapping and limits. No blocker or design deviation. This slice
+  does not establish semantic approval, protocol conformance, or full CLI-D3 delivery.
+  Commit: `docs: migrate scoped Decisions guidance and record CLI-D4`.

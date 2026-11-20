@@ -35,3 +35,11 @@
   lock/publication ownership.
 - Consequences: record concrete evidence and remaining limits. No new browser feature
   matrix, semantic-equivalence proof, or production-readiness claim is required.
+
+## Implementation reconciliation
+
+T1–T3 remain unchanged. The existing shared parser module and viewer adapter carry
+the transition; no new component or dependency was introduced. Current instructions
+use the scoped syntax, while historical evidence retains its original commands.
+Real-process and repository checks provide the evidence; full bounded acceptance
+verification remains in slice 6.

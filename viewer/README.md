@@ -17,6 +17,11 @@ Prerequisites: Python 3.10 or later, Git on PATH, this complete checkout (includ
 `scripts/systura_review.py`), and current desktop Chromium. The current CLI uses
 Unix file locking. Windows support has not been established.
 
+The viewer inserts the required `decisions` selector into its six public CLI reads,
+after global options and before the operation. The viewer launch command below is
+unchanged. Use the CLI from this checkout: older unscoped CLI invocations are no
+longer supported. Entities and cross-protocol analysis are not implemented.
+
 From this checkout's root, run:
 
 ```sh
