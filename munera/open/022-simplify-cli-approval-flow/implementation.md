@@ -544,3 +544,23 @@ Verification: the RoundTripTests, TamperTests, and WriterTests classes plus
 `python3 -m unittest tests.test_systura_direct_publication
  tests.test_systura_viewer_contract` passed 38 tests (22.983 s).
 `git diff --check` passed. Full regression and maintained guidance remain open.
+
+
+## 2026-11-19 — Remaining authoring test migration
+
+Migrated the shell example and authoring lock/journal checks to direct operation
+inputs. Replaced removed request-schema tampering tests with obsolete-option refusal
+and exact caller-file preservation. Semantic usage cases now run in both preview
+and apply modes. Tests use real Git, files, and subprocesses without mocks. No runtime,
+component, dependency, or policy changed; Clojure-specific checks do not apply.
+No additional actor-step or PR metadata was supplied.
+
+Next slice must migrate maintenance tests and remaining legacy fixture helpers.
+The whole authoring module now passes; maintained guides and full regression remain
+open. Shell commands in this test use current syntax, but this does not establish
+that maintained documentation has been updated.
+
+Verification: `python3 -m unittest tests.test_systura_authoring` passed 20 tests
+(11.582 s). `python3 -m unittest tests.test_systura_direct_publication
+ tests.test_systura_operation_lock tests.test_systura_viewer_contract` passed
+44 tests (28.094 s). `git diff --check` passed. No full regression success is claimed.

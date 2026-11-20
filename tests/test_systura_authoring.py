@@ -1,13 +1,5 @@
-"""Shared publication family (task 012 S4): real Git repositories, subprocess CLI, no mocks.
+"""Public publication and recovery checks with real Git and no mocks."""
 
-Covers `shared_publication_and_recovery` and `preview_tamper_and_replay` for the
-relationship-build writer, the plan/cli.md cross-process example spellings run
-verbatim through `sh`, CLI usage failures (exit 2, JSON envelope) and authoring
-(pin) publication contention.
-"""
-
-import copy
-import hashlib
 import json
 import os
 import subprocess
@@ -208,16 +200,16 @@ set -e
 python3 scripts/systura_review.py --root "$REPO" resolve R1@1 --content > "$OUT/resolve.json"
 python3 scripts/systura_review.py --root "$REPO" history R1 > "$OUT/history.json"
 python3 scripts/systura_review.py --root "$REPO" status --all --state working > "$OUT/status.json"
-python3 scripts/systura_review.py --root "$REPO" preview-pin D1 depends-on D2 \
+python3 scripts/systura_review.py --root "$REPO" pin D1 depends-on D2 \
   --revision 1 --affirm-reconciled --source-classification non-material > "$OUT/pin.json"
-TOK=$(python3 -c 'import json, sys; print(json.load(open(sys.argv[1]))["token"])' "$OUT/pin.json")
-python3 scripts/systura_review.py --root "$REPO" apply-pin --preview "$OUT/pin.json" --token "$TOK" > "$OUT/applied.json"
+python3 scripts/systura_review.py --root "$REPO" pin D1 depends-on D2 \
+  --revision 1 --affirm-reconciled --source-classification non-material --apply > "$OUT/applied.json"
 python3 scripts/systura_relationships.py --root "$REPO" check --state head > "$OUT/check.json"
 """
 
 
 class CrossProcessExampleTests(PinRepository):
-    """plan/cli.md examples, exact spellings, executed by an independent shell."""
+    """Current command spellings executed by an independent shell."""
 
     def test_documented_examples_run_end_to_end(self):
         out = self.outside / "out"
@@ -260,45 +252,32 @@ class CliUsageTests(PinRepository):
 
 
 class AuthoringWriterTests(PinRepository):
-    def preview(self):
-        result = self.run_cli("preview-pin", *CLEAN)
-        saved = self.outside / "pin.json"
-        saved.write_text(json.dumps(result))
-        return result, saved
-
-    def apply(self, saved, token, code=0):
-        return self.run_cli("apply-pin", "--preview", saved, "--token", token, code=code)
+    def apply(self, code=0):
+        return self.run_cli("pin", *CLEAN, "--apply", code=code)
 
     def test_contention_and_remaining_journal_refuse_pin_without_writing(self):
         original = self.read(D1)
-        result, saved = self.preview()
         with publish.operation_lock(self.root):
-            self.assertEqual("writer-busy", self.apply(saved, result["token"], code=2)["error"]["code"])
+            self.assertEqual("writer-busy", self.apply(code=2)["error"]["code"])
         publish.journal_path(self.root).write_text(json.dumps(
             {D1: {"before": publish.encode(original.encode()), "after": publish.encode(b"partial\n")}}))
-        self.assertEqual("recovery-required", self.apply(saved, result["token"], code=2)["error"]["code"])
+        self.assertEqual("recovery-required", self.apply(code=2)["error"]["code"])
         self.assertEqual(original, self.read(D1))
 
     def test_allocating_writers_refuse_contention_and_remaining_journal(self):
         draft = "systura/decisions/example/requirements/R5-new.md"
         cases = (
-            ("apply-revision", REVIEW, ("preview-revision", "R1", "--material", "--reason",
-                                        "continuing-requirement"), ("apply-revision",), None),
-            ("init-marker", REVIEW, ("preview-init-marker", "R5", "--path", draft),
-             ("init-marker",), draft),
-            ("retire", MAINTAIN, ("retire", "R1"), ("retire", "R1", "--apply"), None),
-            ("change", MAINTAIN, ("change", "D2", "--title", "Other", "--non-material"),
-             ("change", "D2", "--title", "Other", "--non-material", "--apply"), None))
+            (REVIEW, ("revision", "R1", "--material", "--reason",
+                      "continuing-requirement"), None),
+            (REVIEW, ("init-marker", "R5", "--path", draft), draft),
+            (MAINTAIN, ("retire", "R1"), None),
+            (MAINTAIN, ("change", "D2", "--title", "Other", "--non-material"), None))
         journal = publish.journal_path(self.root)
-        for name, script, preview, apply, extra in cases:
-            with self.subTest(writer=name):
+        for script, arguments, extra in cases:
+            with self.subTest(writer=arguments[0]):
                 if extra:
                     self.write(extra, "# R5 New\n\n## Subject\n\nDraft.\n")
-                result = self.cli(script, *preview)
-                saved = self.outside / f"{name}.json"
-                saved.write_text(json.dumps(result))
-                run = lambda: self.cli(script, *apply, "--preview", saved, "--token", result["token"],
-                                       code=2)["error"]["code"]
+                run = lambda: self.cli(script, *arguments, "--apply", code=2)["error"]["code"]
                 before = tree_state(self.root)
                 with publish.operation_lock(self.root):
                     self.assertEqual("writer-busy", run())
@@ -350,70 +329,35 @@ class SemanticInputUsageTests(PinRepository):
     def assert_rejected(self, *arguments):
         before = tree_state(self.root)
         head = self.git("rev-parse", "HEAD")
-        result = self.run_cli(*arguments, code=2)
-        self.assertEqual("usage", result["error"]["code"])
-        self.assertEqual(before, tree_state(self.root))
-        self.assertEqual(head, self.git("rev-parse", "HEAD"))
-        self.assertFalse(publish.journal_path(self.root).exists())
+        for mode in ((), ("--apply",)):
+            with self.subTest(mode=mode):
+                result = self.run_cli(*arguments, *mode, code=2)
+                self.assertEqual("usage", result["error"]["code"])
+                self.assertEqual(before, tree_state(self.root))
+                self.assertEqual(head, self.git("rev-parse", "HEAD"))
+                self.assertFalse(publish.journal_path(self.root).exists())
 
 
-class SavedAuthoringRequestTests(PinRepository):
-    def test_malformed_requests_with_valid_tokens_are_usage_without_writes(self):
+class ObsoleteAuthoringTransportTests(PinRepository):
+    def test_saved_transport_is_rejected_and_caller_file_is_preserved(self):
+        saved = self.outside / "old-preview.json"
+        saved.write_text('{"request": {}, "token": "old-token"}')
+        original = saved.read_bytes()
         cases = (
-            ('preview-pin', CLEAN, 'apply-pin'),
-            ('preview-revision', ('R1', '--material', '--reason', 'continuing-requirement'), 'apply-revision'),
-            ('preview-init-marker', ('R5', '--path', 'systura/decisions/example/requirements/R5-new.md'), 'init-marker'),
+            ("pin", *CLEAN),
+            ("revision", "R1", "--material", "--reason", "continuing-requirement"),
+            ("init-marker", "R5", "--path", "systura/decisions/example/requirements/R5-new.md"),
         )
-        for preview, args, apply in cases:
-            if preview == 'preview-init-marker':
-                self.write('systura/decisions/example/requirements/R5-new.md', '# R5 Draft\n\nDraft.\n')
-            response = self.run_cli(preview, *args)
-            original = response['request']
-            mutations = {
-                'missing-arguments': lambda r: r['operation'].update(arguments={}),
-                'unknown-argument': lambda r: r['operation']['arguments'].update(extra=True),
-                'wrong-argument-type': lambda r: r['operation']['arguments'].update(
-                    {next(iter(r['operation']['arguments'])): []}),
-                'boolean-version': lambda r: r.update(version=True),
-                'unknown-request-field': lambda r: r.update(extra=True),
-                'bad-operation-name': lambda r: r['operation'].update(name=[]),
-                'bad-conflict-paths': lambda r: r['operation'].update(conflicts=[{}]),
-                'bad-proposal': lambda r: r.update(proposal=[{'path': '../outside'}]),
-                'bad-head': lambda r: r['capture']['head'].update(oid=[]),
-                'bad-index': lambda r: r['capture']['index'].update(entries={}),
-                'unknown-file-field': lambda r: r['capture']['files'][0].update(extra=True),
-                'bad-path-set': lambda r: r['capture']['path_sets'].update(model=[{}]),
-                'bad-allocations': lambda r: r['capture'].update(allocations=[{}]),
-                'bad-conflicts': lambda r: r['capture'].update(conflicts=[{}]),
-            }
-            if preview == 'preview-pin':
-                mutations.update({
-                    'false-affirmation': lambda r: r['operation']['arguments'].update({'affirm-reconciled': False}),
-                    'bad-kind': lambda r: r['operation']['arguments'].update(kind='affects'),
-                    'boolean-revision': lambda r: r['operation']['arguments'].update(revision=True),
-                    'missing-prepared': lambda r: r['operation']['arguments'].update({'source-classification': 'prepared-material'}),
-                    'unexpected-prepared': lambda r: r['operation']['arguments'].update({'prepared-revision': 2}),
-                })
-            if preview == 'preview-revision':
-                mutations.update({
-                    'both-classifications': lambda r: r['operation']['arguments'].update({'non-material': True}),
-                    'false-material': lambda r: r['operation']['arguments'].update(material=False),
-                    'missing-reason': lambda r: r['operation']['arguments'].pop('reason'),
-                    'bad-reason': lambda r: r['operation']['arguments'].update(reason=[]),
-                })
-            for name, mutate in mutations.items():
-                with self.subTest(operation=preview, case=name):
-                    request = copy.deepcopy(original)
-                    mutate(request)
-                    frozen = json.dumps(request, sort_keys=True, separators=(',', ':'),
-                                        ensure_ascii=False, allow_nan=False).encode('utf-8')
-                    token = hashlib.sha256(frozen).hexdigest()
-                    saved = self.outside / 'malformed.json'
-                    saved.write_text(json.dumps({**response, 'request': request, 'token': token}))
+        for arguments in cases:
+            for obsolete in (("--preview", str(saved)), ("--token", "old-token")):
+                with self.subTest(operation=arguments[0], obsolete=obsolete[0]):
                     before = tree_state(self.root)
-                    result = self.run_cli(apply, '--preview', str(saved), '--token', token, code=2)
-                    self.assertEqual('usage', result['error']['code'])
+                    head = self.git("rev-parse", "HEAD")
+                    result = self.run_cli(*arguments, "--apply", *obsolete, code=2)
+                    self.assertEqual("usage", result["error"]["code"])
                     self.assertEqual(before, tree_state(self.root))
+                    self.assertEqual(head, self.git("rev-parse", "HEAD"))
+                    self.assertEqual(original, saved.read_bytes())
                     self.assertFalse(publish.journal_path(self.root).exists())
 
 

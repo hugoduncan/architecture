@@ -98,7 +98,9 @@ The lock suite now checks current preview/apply admission and rejects obsolete s
 before lock acquisition without repository changes.
 Relationship-build publication tests now use direct apply and verify current source,
 staged state, and retained refs after preview. Capture-race and recovery checks remain.
-Migration is not complete: other legacy saved-request fixtures and suites still require
+The authoring module now checks direct shell commands, writer lock/journal refusal,
+semantic admission in both modes, and preservation of obsolete caller files.
+Migration is not complete: maintenance and shared legacy fixtures still require
 conversion or replacement, and maintained guides still describe the old interface.
 The full regression attempt failed and timed out; focused new-interface checks pass.
 Do not infer completion from the runtime switch alone.

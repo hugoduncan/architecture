@@ -41,7 +41,9 @@
       obsolete-syntax rejection before lock acquisition.
     - [x] Migrate relationship-build round-trip, input-change, and writer safety
       tests and the shared BuildRepository fixture to direct apply.
-    - [ ] Migrate remaining authoring and maintenance suites and shared legacy fixtures.
+    - [x] Migrate remaining authoring shell examples, writer admission, and saved-request
+      checks to direct inputs and obsolete-transport refusal.
+    - [ ] Migrate maintenance suites and remaining shared legacy fixtures.
 - [ ] Align authoring, maintenance, relationship build, help, and obsolete-syntax errors.
 - [ ] Update maintained guidance and current model descriptions.
 - [ ] Verify each write family, semantic rejection, preservation, races, and recovery.
