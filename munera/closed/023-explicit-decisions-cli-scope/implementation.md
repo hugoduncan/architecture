@@ -376,3 +376,14 @@ Git history as `docs: record task 023 caller inventory and baseline`.
 
 - No new actionable issues. Focused protocol-scope, storage-layout, viewer-process,
   and viewer-contract suites passed: 60 tests, exit 0.
+
+## 2026-11-19 — Closure
+
+- Closed as completed on explicit user instruction after implementation, independent
+  reviews, review follow-ups, and knowledge extraction. All checklist items are complete;
+  no unresolved blocker is recorded.
+- Moved the task to `munera/closed/023-explicit-decisions-cli-scope/` and removed it
+  from the active plan. Existing verification evidence and limits remain unchanged.
+- Closure does not claim full CLI-D3 delivery, Entities support, cross-protocol
+  analysis, protocol conformance, or semantic approval. No runtime changes were made
+  and no tests were rerun for this administrative closure.
