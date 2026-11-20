@@ -54,3 +54,38 @@ protocol state the applicable boundary. Neither issue blocks this documentation-
 change; neither justifies unrelated repair. Structural checks do not reconcile the
 163 incomplete pins. No runtime regression, complete historical-pin check, quality
 measurement, semantic approval, or requirement-satisfaction claim is made.
+
+## Code-shaper review at bf15037
+
+Reviewed implementation `942e947` from clean HEAD
+`bf15037c1bc8e1f002118039939ea2cc817996ca` using code-shaper. The intervening diff
+contains only task review artifacts. The acceptance table above and scenarios A–F
+in the implementation review remain supported; no new actionable issue was found.
+
+- **Simplicity:** one primary authorization rule has four operation-document links.
+  No approval service, record schema, or runtime branch is added. The standalone
+  procedure remains readable without the development model.
+- **Consistency:** direct developer edits, standing-permission automation, and
+  per-change confirmation retain the same explicit judgments and valid-result rules.
+  Guidance labels stricter gates as local policy rather than contradictory protocol
+  rules. D39 and D33 preserve D14's tooling scope without changing its proposition.
+- **Robustness:** recording and local review reject pin copying without affirmative
+  edge-specific judgment. Versioning and reporting reject pending edits or validation
+  success as durable reconciliation. Materiality, replacement, source-edit review,
+  adverse issues, history, and unrelated-edit preservation remain explicit.
+  CLI argument handling retains affirmation, classification, and token-bound apply;
+  VIEW-D2 retains confirmation checks; extraction remains pending-only and lifecycle
+  still routes through implementation review before knowledge extraction.
+
+Repeated all four catalog commands listed above, capturing each exit code: all 0.
+Results remain 182 nodes, 455 edges, 288 reviewable edges, 163 incomplete pins,
+no pending IDs, and matching relationship indexes. A fresh bounded scan of the same
+11 files checked 120 local inline links with no missing paths or heading fragments;
+code and external URLs were excluded and heading slugs were checked with a simple
+regular expression, not a full Markdown parser. The implementation whitespace check
+also passed. No write scenario or runtime regression was executed.
+
+The previously recorded D21 discrepancy and reindex symlink limitation remain
+non-blocking for this scope. Reindex was not repeated; no full reindex or historical-pin
+verification is claimed. No pins or propositions were edited. Recommend closure after
+user acceptance; leave the task open. Existing steps need no new follow-up item.

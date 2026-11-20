@@ -132,3 +132,7 @@ Added the test-quality assessment and repeat-check evidence to
 ## 2026-11-19 — Documentation review
 
 Recorded the [documentation assessment](documentation-review.md); no new follow-up items.
+
+## 2026-11-19 — Code-shaper review
+
+Recorded the [code-shaper assessment](documentation-review.md#code-shaper-review-at-bf15037).
