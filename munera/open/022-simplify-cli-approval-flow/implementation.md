@@ -846,3 +846,7 @@ not claimed. Recovery and external-write evidence limits remain explicit in the 
 ## 2026-11-19 — Independent documentation review
 
 - Added 4 steps to be addressed.
+
+## 2026-11-19 — Documentation follow-up
+
+- Addressed 1 review step: updated bundled-tool policy and breaking-interface guidance; retained acceptance limits. Checked wording against the current contract and `git diff --check`.

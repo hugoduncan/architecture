@@ -165,7 +165,7 @@ Implementation is complete; task closure is not performed by this pass.
 
 ## Documentation review follow-up
 
-- [ ] Update the bundled-tool guidance in `systure-README.md` (lines 60–63
+- [x] Update the bundled-tool guidance in `systure-README.md` (lines 60–63
   and 85–93). It still says every write requires preview then token-bound apply
   and that publication requests remain version 1. Describe optional preview,
   current-input direct `--apply`, removal of saved-request/token transport, and

@@ -57,10 +57,14 @@ formats, errors, safety limits, and required adopter rationale fields.
 The Python 3.10+ tools (stdlib and Git) use:
 `Revision: N` markers, final-`@` pins on Depends on/Addresses, the six relationship
 kinds including acyclic Refines, retained numbered history, and direct freshness
-(`pending`/`unassessed`/`stale`/`fresh`; never approval). Every write is an explicit
-preview then token-bound apply through one lock and recovery journal. These gates and
-no automatic staging/commits are CLI policy, not universal protocol requirements.
-Implementation review and human acceptance are pending. See the
+(`pending`/`unassessed`/`stale`/`fresh`; never approval). Preview is optional;
+explicit `--apply` builds and publishes from current inputs without a prior preview.
+Saved-request/token transport is removed. Required semantic judgments, invocation-local
+input rechecks, validation, locking, atomic replacement, and recovery remain.
+These safeguards and no automatic staging/commits are CLI policy, not universal
+protocol requirements. Task 022's [implementation acceptance review](munera/open/022-simplify-cli-approval-flow/acceptance-review.md)
+and bounded regression are complete; they do not establish human acceptance,
+semantic approval, or full browser verification. Human acceptance remains pending. See the
 [command documentation](systura/decisions/systura-decisions-protocol/revision-tooling.md) and the
 [adoption status](systura/decisions/baseline-adoption/INDEX.md).
 
@@ -87,9 +91,13 @@ status prose only, not their requirements or choices.
 All non-help CLI results now use `systura/2`; grouping metadata uses only
 `model`. Bundled consumers reject old results. Task 019 changed the result format,
 not stored paths or index values. Optional legacy Entity source declarations remain
-supported, and publication requests remain version 1. The separate storage migration
-uses `systura/decisions/` and names the protocol model `systura-decisions-protocol`.
-Command names and the `systura/2` marker are unchanged. See the [current result contract](systura/decisions/systura-cli/result-contract.md)
+supported. The separate storage migration uses `systura/decisions/` and names the
+protocol model `systura-decisions-protocol`. Command names were unchanged by task
+019 and that storage migration; this does not describe task 022's write changes.
+Task 022 removes version-1 publication requests and token-bound apply. Authoring
+commands now take explicit current inputs with optional preview or direct `--apply`;
+old preview/apply command forms and saved-request arguments are rejected, not adapted.
+The `systura/2` read contract and viewer reads are unchanged. See the [current result contract](systura/decisions/systura-cli/result-contract.md)
 for compatibility and input boundaries.
 
 ## Decisions storage and retained reads
