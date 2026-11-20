@@ -27,6 +27,8 @@
    maintenance proposal; direct-publication checks also cover HEAD, index, retained-ref, and conflict-file
    changes between capture and publication. A destination replaced by an external symlink
    after capture is also refused without target changes or a remaining journal.
+   Pin rechecks also refuse a newly pending target or a source marker that now needs
+   prepared-material classification, preserving the external changes.
    Public-interface acceptance review remains open. Run relevant CLI
    regressions and a bounded viewer read-contract check. Validate model/index/link
    changes. Record exact commands, results, and evidence limits in implementation.md.

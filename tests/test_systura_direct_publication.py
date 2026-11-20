@@ -135,6 +135,46 @@ class DirectPublicationTests(PinRepository):
         self.assertEqual(head, self.git("rev-parse", "HEAD"))
         self.assertFalse(publish.journal_path(self.root).exists())
 
+    def test_target_becoming_pending_during_pin_publication_refuses_write(self):
+        from tests.systura_fixtures import D2
+
+        root, head = catalog.repository(self.root)
+        arguments = authoring.pin_arguments("D1", "depends-on", "D2", 1, "non-material")
+
+        def compute():
+            return authoring.pin_proposal(root, head, arguments, [])
+
+        with publish.operation_lock(root):
+            proposed = compute()
+            self.write(D2, self.read(D2) + "\nUncommitted target change.\n")
+            state = tree_state(root)
+            with self.assertRaises(catalog.CatalogError) as raised:
+                publish.apply_proposal(root, proposed, compute)
+        self.assertEqual("invalid-pin", raised.exception.code)
+        self.assertEqual(state, tree_state(root))
+        self.assertEqual(head, self.git("rev-parse", "HEAD").strip())
+        self.assertFalse(publish.journal_path(root).exists())
+
+    def test_source_revision_change_requires_new_semantic_classification(self):
+        from tests.systura_fixtures import D1
+
+        root, head = catalog.repository(self.root)
+        arguments = authoring.pin_arguments("D1", "depends-on", "D2", 1, "non-material")
+
+        def compute():
+            return authoring.pin_proposal(root, head, arguments, [])
+
+        with publish.operation_lock(root):
+            proposed = compute()
+            self.bump(D1, 1, 2)
+            state = tree_state(root)
+            with self.assertRaises(catalog.CatalogError) as raised:
+                publish.apply_proposal(root, proposed, compute)
+        self.assertEqual("prepared-revision-required", raised.exception.code)
+        self.assertEqual(state, tree_state(root))
+        self.assertEqual(head, self.git("rev-parse", "HEAD").strip())
+        self.assertFalse(publish.journal_path(root).exists())
+
     def test_unfinished_journal_refuses_direct_publication(self):
         proposed = self.proposal()
         journal = publish.journal_path(self.root)

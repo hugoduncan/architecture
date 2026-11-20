@@ -274,3 +274,21 @@ Verification: `python3 -m unittest tests.test_systura_direct_publication
 without mocks. Clojure checks do not apply to this Python-only slice. No additional
 actor-step, worktree, or PR metadata was supplied. Public interface acceptance and
 legacy transport removal remain incomplete.
+
+
+## 2026-11-19 — Pin semantic rechecks during direct publication
+
+Added two real-repository tests that change a target body or source revision after
+pin proposal capture. Recomputing refuses the now-pending target (`invalid-pin`)
+or the now-inapplicable source classification (`prepared-revision-required`).
+These semantic errors precede generic capture comparison. Both preserve the exact
+external edit, index, and HEAD, and remove the new journal. No runtime, dependency,
+component, or public-interface change was made. Clojure checks do not apply.
+No additional actor-step or PR handoff was supplied.
+
+Verification: `python3 -m unittest tests.test_systura_direct_publication
+ tests.test_systura_pin tests.test_systura_viewer_contract` passed 54 tests in
+24.388 s. Initial HEAD assertions needed newline normalization; the corrected run
+passed. `git diff --check` passed. Next slice still needs the coordinated public
+migration and saved-preview fixture removal. These internal checks do not establish
+public direct-apply acceptance or test argument-parser affirmation requirements.

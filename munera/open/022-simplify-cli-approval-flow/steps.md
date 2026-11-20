@@ -31,6 +31,8 @@
     `recover --apply` command, preserving working/index bytes and the journal on refusal.
   - [x] Verify a destination replaced by an external symlink after capture is refused
     without changing the target, HEAD, index, or remaining working files.
+  - [x] Verify pin publication rechecks pending-target and source-classification
+    rules after invocation capture, with exact state preservation and journal cleanup.
   - [ ] Complete public-interface safety acceptance review after migration.
 - [ ] Run relevant regressions, viewer read-contract checks, and model/link validation.
 - [ ] Review acceptance evidence and record remaining limits.

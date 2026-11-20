@@ -87,7 +87,9 @@ rollback and refusal after a later edit. Direct-publication tests also cover cha
 the staged index, retained refs, and conflict-file bytes during execution. The legacy transport adapter now uses that same publisher; changes after its initial
 preview comparison report `capture-race`. Public command migration remains open. An internal direct-publication check also verifies
 refusal when a destination becomes an external symlink after capture; it preserves
-the external target and repository state.
+the external target and repository state. Pin execution rechecks also retain pending-target
+and source-classification rejection; these semantic errors can precede a generic
+`capture-race` error when the changed input is no longer valid.
 
 ## Scope and exclusions
 
