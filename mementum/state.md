@@ -121,7 +121,8 @@ CLI-D2 selects optional preview and direct apply, replacing CLI-D1 and D14.
 Task 022 now implements direct `--apply` across all three entry points; saved-token
 transport is removed. Test migration and maintained guides are complete. All 331 bounded CLI/viewer-contract
 tests and 18 viewer-process tests pass. Implementation acceptance review is complete;
-task 022 remains open pending closure.
+[task 022](../munera/closed/022-simplify-cli-approval-flow/design.md) is closed as completed
+on user instruction. Implementation review and knowledge extraction are complete.
 The CLI retains the coordination mechanism of
 [CLI-D1](../systura/decisions/systura-cli/decisions/archived/CLI-D1-use-one-operation-lock-and-atomic-file-replacement.md):
 all repository CLI operations share one stable worktree lock, including reads and

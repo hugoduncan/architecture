@@ -77,7 +77,7 @@
 - [x] Review acceptance evidence and record remaining limits.
 
 Final evidence and limits: [acceptance-review.md](acceptance-review.md).
-Implementation is complete; task closure is not performed by this pass.
+Implementation and review are complete. The task is closed as completed on user instruction.
 
 ## Implementation review follow-up
 
@@ -211,3 +211,7 @@ Implementation is complete; task closure is not performed by this pass.
   and no-op behavior. Add a real-repository regression that changes a proposal's
   byte map and requires refusal, unchanged working bytes/index/HEAD, and no journal;
   keep normal direct-publication and recovery tests passing.
+
+## Closure
+
+- [x] Close as completed on user instruction after implementation review and knowledge extraction.

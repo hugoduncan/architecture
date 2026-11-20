@@ -62,7 +62,7 @@ explicit `--apply` builds and publishes from current inputs without a prior prev
 Saved-request/token transport is removed. Required semantic judgments, invocation-local
 input rechecks, validation, locking, atomic replacement, and recovery remain.
 These safeguards and no automatic staging/commits are CLI policy, not universal
-protocol requirements. Task 022's [implementation acceptance review](munera/open/022-simplify-cli-approval-flow/acceptance-review.md)
+protocol requirements. Task 022's [implementation acceptance review](munera/closed/022-simplify-cli-approval-flow/acceptance-review.md)
 and bounded regression are complete; they do not establish human acceptance,
 semantic approval, or full browser verification. Human acceptance remains pending. See the
 [command documentation](systura/decisions/systura-decisions-protocol/revision-tooling.md) and the
