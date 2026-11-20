@@ -281,120 +281,103 @@ raise SystemExit(review.main(["--root", sys.argv[1], "revision", "R1",
 
 
 class DirectFamilyTests(PinRepository):
-    def apply_current(self, compute):
-        # Use real proposal builders and preserve unrelated working and staged bytes.
+    def apply_current(self, entry, command, arguments, changes):
+        """Explicit public inputs and fixture-authored output bytes, not proposals."""
+        import difflib
+
         self.write("notes.txt", "Staged note.\n")
         self.git("add", "notes.txt")
         self.write("notes.txt", "Unstaged note.\n")
         head = self.git("rev-parse", "HEAD")
-        index = tree_state(self.root)[1]
-        proposed = compute()
-        operation = proposed.request["operation"]
-        scope = operation["name"].removeprefix("preview-")
-        arguments = operation["arguments"]
-        if scope == "pin":
-            command = ["pin", arguments["source"], arguments["kind"], arguments["target"],
-                       "--revision", str(arguments["revision"]), "--affirm-reconciled",
-                       "--source-classification", arguments["source-classification"]]
-        elif scope == "init-marker":
-            command = [scope, arguments["id"], "--path", arguments["path"]]
-        else:
-            command = [scope]
-            if "id" in arguments:
-                command.append(arguments["id"])
-            for key in ("title", "path"):
-                if key in arguments:
-                    command.extend(["--" + key, arguments[key]])
-            if arguments.get("non-material"):
-                command.append("--non-material")
-        entry = "review" if scope in ("pin", "init-marker") else (
-            "relationships" if scope == "build" else "maintain")
-        script = Path(__file__).resolve().parents[1] / "scripts" / f"systura_{entry}.py"
-
-        def invoke(*extra):
-            process = subprocess.run([sys.executable, script, "--root", self.root,
-                                      *command, *extra], capture_output=True, text=True)
-            self.assertEqual(0, process.returncode, process.stdout + process.stderr)
-            return json.loads(process.stdout)
-
         state = tree_state(self.root)
-        preview = invoke()
-        self.assertEqual(state, tree_state(self.root))
-        written = invoke("--apply")
-        for result, effect in ((preview, "preview"), (written, "write")):
+        expected_files = dict(state[0])
+        expected_diffs = {}
+        for path, after in changes.items():
+            before = expected_files.get(path)
+            self.assertNotEqual(before, after, path)
+            expected_diffs[path] = "".join(difflib.unified_diff(
+                [] if before is None else before.decode().splitlines(keepends=True),
+                [] if after is None else after.decode().splitlines(keepends=True),
+                fromfile="/dev/null" if before is None else path,
+                tofile="/dev/null" if after is None else path))
+            if after is None:
+                expected_files.pop(path)
+            else:
+                expected_files[path] = after
+        script = Path(__file__).resolve().parents[1] / "scripts" / f"systura_{entry}.py"
+        for mode, effect in (((), "preview"), (("--apply",), "write")):
+            process = subprocess.run([sys.executable, script, "--root", self.root,
+                                      *command, *mode], capture_output=True, text=True)
+            self.assertEqual(0, process.returncode, process.stdout + process.stderr)
+            result = json.loads(process.stdout)
             self.assertEqual(effect, result["effect"])
             self.assertEqual(effect == "write", result["applied"])
-            self.assertEqual(scope, result["scope"])
-            self.assertEqual({**proposed.request["operation"], "name": scope},
+            self.assertEqual(command[0], result["scope"])
+            self.assertEqual({"name": command[0], "arguments": arguments, "conflicts": []},
                              result["operation"])
-            self.assertEqual([item["path"] for item in proposed.request["proposal"]],
-                             result["changed"])
-            self.assertEqual(publish.diffs(proposed.before, proposed.after), result["diffs"])
+            self.assertEqual(sorted(changes), result["changed"])
+            self.assertEqual(expected_diffs, result["diffs"])
             self.assertNotIn("request", result)
             self.assertNotIn("token", result)
-        self.assertEqual(head, self.git("rev-parse", "HEAD"))
-        self.assertEqual(index, tree_state(self.root)[1])
-        self.assertEqual("Unstaged note.\n", self.read("notes.txt"))
-        self.assertFalse(publish.journal_path(self.root).exists())
-        return proposed
+            self.assertEqual((state[0] if effect == "preview" else expected_files, state[1]),
+                             tree_state(self.root))
+            self.assertEqual(head, self.git("rev-parse", "HEAD"))
+            self.assertFalse(publish.journal_path(self.root).exists())
 
     def test_pin_proposal_publishes_without_saved_request(self):
         from tests.systura_fixtures import D1
 
-        root, head = catalog.repository(self.root)
-        arguments = authoring.pin_arguments("D1", "depends-on", "D2", 1, "non-material")
-        self.apply_current(lambda: authoring.pin_proposal(root, head, arguments, []))
-        self.assertIn("[D2@1", self.read(D1))
-        self.assertIn("Revision: 1", self.read(D1))
+        self.apply_current("review",
+                           ("pin", "D1", "depends-on", "D2", "--revision", "1",
+                            "--affirm-reconciled", "--source-classification", "non-material"),
+                           {"source": "D1", "kind": "depends-on", "target": "D2", "revision": 1,
+                            "affirm-reconciled": True, "source-classification": "non-material"},
+                           {D1: self.read(D1).replace("[D2 —", "[D2@1 —").encode()})
 
     def test_init_proposal_publishes_definition_and_indexes(self):
         path = "systura/decisions/example/requirements/R5-new.md"
+        index = "systura/decisions/requirements-index.tsv"
         self.write(path, "# R5 New\n\nDraft.\n")
-        root, head = catalog.repository(self.root)
-        arguments = authoring.init_arguments("R5", path)
-        self.apply_current(lambda: authoring.init_proposal(root, head, arguments, []))
-        self.assertIn("Revision: 1", self.read(path))
-        self.assertIn(path, self.read("systura/decisions/requirements-index.tsv"))
+        self.apply_current("review", ("init-marker", "R5", "--path", path),
+                           {"id": "R5", "path": path},
+                           {path: b"# R5 New\n\nRevision: 1\n\nDraft.\n",
+                            index: (self.read(index) + f"R5\texample\tNew\t{path}\n").encode()})
 
     def test_maintenance_proposals_publish_navigation_and_lifecycle(self):
-        from scripts import systura_maintain as maintain
+        from tests.systura_fixtures import D1
 
-        root, head = catalog.repository(self.root)
-        operations = (
-            ("change", {"id": "R1", "title": "Find all records", "non-material": True}),
-            ("retire", {"id": "R1"}),
-            ("restore", {"id": "R1"}),
-            ("reindex", {"non-material": True}),
-        )
-        for name, arguments in operations:
-            with self.subTest(operation=name):
-                operation = {"name": name, "arguments": arguments, "conflicts": []}
-                self.apply_current(lambda: maintain.proposal(root, head, operation))
-                selected = catalog.parse_catalog(catalog.working_snapshot(root))
-                self.assertEqual("retired" if name == "retire" else "active",
-                                 selected.records["R1"].lifecycle)
-                self.assertEqual("Find all records", selected.records["R1"].title)
-                self.assertEqual(selected.tsv(), (root / catalog.RELATIONSHIP_INDEX).read_bytes())
-                # A subsequent lifecycle change requires a committed transition.
-                if name != "reindex":
-                    self.commit()
-                root, head = catalog.repository(self.root)
+        index = "systura/decisions/requirements-index.tsv"
+        archived_index = "systura/decisions/archived/requirements-index.tsv"
+        archived = R1.replace("/R1-record.md", "/archived/R1-record.md")
+        title = "Find all records"
+        self.apply_current("maintain", ("change", "R1", "--title", title, "--non-material"),
+                           {"id": "R1", "title": title, "non-material": True},
+                           {path: self.read(path).replace("Find records", title).encode()
+                            for path in (R1, D1, index)} | {
+                               "systura/decisions/decisions-index.tsv":
+                               b"D1\texample\tUse index\tsystura/decisions/example/decisions/D1-record.md\n"
+                               b"D2\texample\tStore\tsystura/decisions/example/decisions/D2-record.md\n"})
+        self.commit()
+        row = self.read(index)
+        self.apply_current("maintain", ("retire", "R1"), {"id": "R1"},
+                           {R1: None, archived: self.read(R1).replace("Revision: 1", "Revision: 2").encode(),
+                            index: b"", archived_index: row.replace(R1, archived).encode(),
+                            D1: self.read(D1).replace("../requirements/R1-record.md",
+                                                     "../requirements/archived/R1-record.md").encode()})
+        self.commit()
+        self.apply_current("maintain", ("restore", "R1"), {"id": "R1"},
+                           {archived: None, R1: self.read(archived).replace("Revision: 2", "Revision: 3").encode(),
+                            index: row.encode(), archived_index: b"",
+                            D1: self.read(D1).replace("../requirements/archived/R1-record.md",
+                                                     "../requirements/R1-record.md").encode()})
+        self.commit()
+        self.apply_current("maintain", ("reindex", "--non-material"), {"non-material": True}, {})
 
     def test_relationship_build_repairs_drift_without_saved_request(self):
-        from scripts import systura_relationships as relationships
-
-        self.write(catalog.RELATIONSHIP_INDEX, "")
-        root, head = catalog.repository(self.root)
-        operation = {"name": "build", "arguments": {}, "conflicts": []}
-        before = tree_state(self.root)
-        preview = relationships.proposal(root, head, operation)
-        self.assertEqual(before, tree_state(self.root))
-        self.assertNotEqual(preview.before, preview.after)
-        applied = self.apply_current(lambda: relationships.proposal(root, head, operation))
-        selected = catalog.parse_catalog(catalog.working_snapshot(root))
-        self.assertEqual(selected.tsv(), (root / catalog.RELATIONSHIP_INDEX).read_bytes())
-        self.assertEqual([catalog.RELATIONSHIP_INDEX],
-                         [item["path"] for item in applied.request["proposal"]])
+        path = "systura/decisions/relationships-index.tsv"
+        self.write(path, "")
+        self.apply_current("relationships", ("build",), {},
+                           {path: b"D1\taddresses\tR1\nD1\tdepends-on\tD2\n"})
 
 
 class DirectRecoveryTests(PinRepository):

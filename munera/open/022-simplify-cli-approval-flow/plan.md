@@ -60,3 +60,11 @@
   replacement identity and historical task allocation separate.
 - Safety refactor expansion: reuse shared responsibilities and limit changes to
   this interaction. Do not introduce a service, framework, or new storage format.
+
+## Test review follow-up verification
+
+Public write-family tests use explicit commands and fixture-derived output bytes,
+not production proposals. A synchronized child executes the real dispatcher and
+pauses at recheck and post-write result construction to test lock contention.
+Semantic rejection helpers check preview and apply preservation separately.
+Internal capture tests remain separate. No production behavior changes are needed.

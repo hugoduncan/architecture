@@ -788,3 +788,8 @@ not claimed. Recovery and external-write evidence limits remain explicit in the 
 ## 2026-11-19 — Dispatcher lock review follow-up
 
 - Addressed 1 review step: a traced child pauses the real dispatcher at publication recheck and post-write envelope construction. Real competing reads and maintenance calls are refused at both pauses and admitted after release. The targeted test passes. No collaborator replacement, test-owned lock, or runtime change.
+
+## 2026-11-19 — Public write-family review follow-up
+
+- Addressed 1 review step: explicit command cases now check fixture-derived arguments, changed paths, diffs, and exact output bytes. No production proposal or diff helper supplies expectations.
+- The 44 direct-publication, operation-lock, and viewer-contract tests pass; `git diff --check` passes. All 3 test-review steps are complete. No runtime, component, or policy change.

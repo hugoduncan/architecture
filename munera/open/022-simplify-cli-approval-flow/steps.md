@@ -93,7 +93,7 @@ Implementation is complete; task closure is not performed by this pass.
 
 ## Test review follow-up
 
-- [ ] Give the public write-family tests independent inputs and expected results.
+- [x] Give the public write-family tests independent inputs and expected results.
   In `tests/test_systura_direct_publication.py`, `DirectFamilyTests.apply_current`
   builds CLI arguments from a production proposal and computes expected `changed`,
   `operation`, and `diffs` through the same production code used by the CLI.
