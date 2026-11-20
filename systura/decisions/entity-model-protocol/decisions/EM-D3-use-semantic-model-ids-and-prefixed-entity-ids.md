@@ -39,8 +39,8 @@ Rename/move and replicas of the same logical model preserve identity. An indepen
 maintained alternative gets a new model ID. Changes that invalidate continuing
 purpose/subject/boundary require a new model; ordinary refinements may preserve it.
 A method change alone does not determine identity. Report duplicate/conflicting
-same-ID copies instead of silent selection or merging. Full replica reconciliation
-and version rules remain separate design work; a semantic model ID is not an exact-state reference.
+same-ID copies instead of silent selection or merging. EM-D4–EM-D8 separately select revision, lifecycle, and retrieval rules; EM-D9
+selects replica reconciliation. A semantic model ID is not an exact-state reference.
 
 ## Rationale
 
@@ -54,8 +54,7 @@ Models can disagree without forced entity equivalence. Human allocation requires
 collision checking and stable-ID discipline. A semantic ID is not a label that
 must track every descriptive change. No cross-model link permission, correspondence,
 shared mutable glossary authority, or automatic migration follows. Explicit model
-prefixes do not expand the selected local-link boundary. Version and retirement
-reference rules remain separate design work. This is not implemented tooling.
+prefixes do not expand the selected local-link boundary. Reference syntax remains separate design work. This is not implemented tooling.
 
 ## Relationships
 

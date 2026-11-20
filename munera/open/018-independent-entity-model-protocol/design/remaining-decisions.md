@@ -1,7 +1,7 @@
 # Remaining decisions
 
-Lifecycle record syntax; replica reconciliation; revision-reference syntax; storage/index/glossary
-layout; record grammar; independent replica/conflict behavior; relationship extensions;
+Lifecycle record syntax; revision-reference syntax; storage/index/glossary
+layout; record grammar; relationship extensions;
 validation operations; and future cross-protocol reference integration. The selected boundary and prefixed identity scheme remain unchanged.
 
 ## Proposed storage location

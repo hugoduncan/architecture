@@ -92,6 +92,11 @@ with revision advances and no independent entity retirement.
 [EM-D8 retrieval rules](design/retrieval.md) match Decisions mechanics at whole-model
 scope, including explicit failures for incomplete history.
 
+## Selected reconciliation
+
+[EM-D9 replica rules](design/reconciliation.md) require explicit review and stop on
+identity or material allocation conflicts.
+
 ## Entity content and links
 
 The [carry-forward review](carry-forward-review.md) explicitly retains task 017's

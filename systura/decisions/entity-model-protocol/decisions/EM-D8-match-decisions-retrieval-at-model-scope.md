@@ -86,8 +86,8 @@ Incomplete relevant history is a failure, not evidence that a revision never exi
 Exact citations require retained content as well as stable IDs and numbers. Reads
 cannot establish semantic equivalence or repair conflicting allocations.
 
-Reference syntax, storage/index layout, lifecycle record syntax, replica reconciliation,
-and cross-protocol integration remain open. This records a design choice, not a
+EM-D9 separately selects replica reconciliation. Reference syntax, storage/index
+layout, lifecycle record syntax, and cross-protocol integration remain open. This records a design choice, not a
 standalone protocol publication or tooling implementation. Requirement satisfaction
 and relationship review remain separate.
 

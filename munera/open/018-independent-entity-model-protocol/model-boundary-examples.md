@@ -97,8 +97,8 @@ model ID instead, not merely revision 4.
 Two replicas claiming SYSFCA revision 3 with materially different meanings have
 an allocation conflict. Report it without silently selecting, merging, or renumbering.
 Non-material text differences under revision 3 alone are not an allocation conflict;
-review is needed to establish that they are non-material. Detailed reconciliation
-procedures remain open.
+review is needed to establish that they are non-material. EM-D9 selects explicit
+reconciliation with no automatic repair operation.
 
 ## Adopted materiality cases
 
@@ -117,3 +117,5 @@ procedures remain open.
 See [retirement, restoration, and entity removal](model-boundary-examples/lifecycle.md).
 
 [Retrieval cases](model-boundary-examples/retrieval.md).
+
+[Replica reconciliation cases](model-boundary-examples/reconciliation.md).

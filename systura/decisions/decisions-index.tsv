@@ -35,6 +35,7 @@ EM-D5	entity-model-protocol	Use Model-local Numbered Versions	systura/decisions/
 EM-D6	entity-model-protocol	Classify Model Changes by Meaning and Identity	systura/decisions/entity-model-protocol/decisions/EM-D6-classify-model-changes-by-meaning-and-identity.md
 EM-D7	entity-model-protocol	Retire and Restore Whole Models	systura/decisions/entity-model-protocol/decisions/EM-D7-retire-and-restore-whole-models.md
 EM-D8	entity-model-protocol	Match Decisions Retrieval at Model Scope	systura/decisions/entity-model-protocol/decisions/EM-D8-match-decisions-retrieval-at-model-scope.md
+EM-D9	entity-model-protocol	Reconcile Replicas Through Explicit Review	systura/decisions/entity-model-protocol/decisions/EM-D9-reconcile-replicas-through-explicit-review.md
 KAOS-D1	kaos-skill	Use Explicit Goal Groups and Single-agent Leaves	systura/decisions/kaos-skill/decisions/KAOS-D1-use-explicit-goal-groups-and-single-agent-leaves.md
 KAOS-D2	kaos-skill	Keep Unresolved Models Explicitly Draft	systura/decisions/kaos-skill/decisions/KAOS-D2-keep-unresolved-models-explicitly-draft.md
 KAOS-D3	kaos-skill	Preserve KAOS Semantics Beside Systura Records	systura/decisions/kaos-skill/decisions/KAOS-D3-preserve-kaos-semantics-beside-systura-records.md

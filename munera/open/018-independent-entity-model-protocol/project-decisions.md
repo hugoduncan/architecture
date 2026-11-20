@@ -1,9 +1,10 @@
 # Project decisions
 
-These choices govern the independent protocol. EM-D1, EM-D3–EM-D8, and D34 record them in its
+These choices govern the independent protocol. EM-D1, EM-D3–EM-D9, and D34 record them in its
 Systura development description; recording them does not implement the protocol.
 Further retained entity/link choices are reviewed in carry-forward-review.md.
 
 - [Protocol boundary, identity, and naming (EM-D1, EM-D3, D34)](project-decisions/boundary-and-naming.md).
 - [Revisions, materiality, and lifecycle (EM-D4–EM-D7)](project-decisions/revisions-and-lifecycle.md).
 - [Historical retrieval (EM-D8)](project-decisions/retrieval.md).
+- [Replica reconciliation (EM-D9)](project-decisions/reconciliation.md).

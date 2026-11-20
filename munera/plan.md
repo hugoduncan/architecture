@@ -7,8 +7,9 @@
    Whole-model material revisions follow the Decisions pattern: revision numbers,
    pending edits, and retained Git occurrences for exact content. Meaning-based
    materiality, whole-model retirement/restoration, and Decisions-style retrieval
-   rules are selected. Next: replica reconciliation; then storage
-   and record syntax. Task 017 closed as superseded,
+   rules are selected. Replica integration requires explicit review and stops on
+   identity/material allocation conflicts. Next: reference syntax, storage, and
+   record syntax. Task 017 closed as superseded,
    not as implemented. Family naming is selected; tool implementation remains
    outside the completed design work.
 

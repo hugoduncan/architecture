@@ -18,7 +18,8 @@
   entity retirement lifecycle (EM-D7).
 - [x] Adopt Decisions retrieval mechanics at whole-model scope, including exact
   resolve and explicit incomplete-history failure (EM-D8).
-- [ ] Complete replica reconciliation.
+- [x] Adopt explicit replica reconciliation, whole-result review, and errors for
+  identity/material allocation conflicts; no automatic repair operation (EM-D9).
 - [ ] Select reference syntax, storage, indexes, glossaries, and record grammar.
   Consider `systura/entities/` as the proposed family-scoped location; task 020
   does not select its internal layout or implement an Entities store.

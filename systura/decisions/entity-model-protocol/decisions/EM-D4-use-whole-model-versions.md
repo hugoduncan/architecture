@@ -42,8 +42,8 @@ The protocol must define its rules independently; matching Decisions mechanics d
 not create a Decisions runtime dependency or shared lifecycle. No independent entity
 revisions, mandatory duplicate snapshots, or separate publication operation are
 introduced. EM-D6 supplies materiality cases; EM-D7 supplies retirement/restoration
-rules. Replica reconciliation, reference syntax, and storage remain design work. No implementation or complete requirement
-satisfaction is claimed.
+rules. EM-D9 supplies replica reconciliation. Reference syntax and storage remain
+design work. No implementation or complete requirement satisfaction is claimed.
 
 ## Relationships
 

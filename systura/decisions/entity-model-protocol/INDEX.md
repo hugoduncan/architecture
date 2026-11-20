@@ -44,8 +44,12 @@ Using Systura Decisions for these records does not couple model lifecycle to dec
   current, history, and resolve with exact commit selection, occurrence-local context,
   explicit incomplete-history failure, and reachable Git retention.
 
+- [EM-D9 — Explicit replica reconciliation](decisions/EM-D9-reconcile-replicas-through-explicit-review.md):
+  review the whole result, preserve required history and citations, and stop on
+  identity/material allocation conflicts without an automatic repair operation.
+
 Addresses links are unassessed; structural validity is not approval. Storage,
-lifecycle record syntax, replica reconciliation, and cross-protocol
+lifecycle record syntax, and cross-protocol
 integration remain incomplete.
 [Task 018](../../../munera/open/018-independent-entity-model-protocol/design.md) tracks
 that work and reviews the prior task's entity/link choices for the new scope.

@@ -34,8 +34,8 @@
   Changes that invalidate continuing purpose/subject/boundary require a new model;
   ordinary refinements do not automatically do so. Conflicting duplicate model IDs
   are reported, not silently merged. A semantic ID names a model, not an exact version.
-  Local suffix grammar, version references, retention, and replica reconciliation remain
-  open. Distinct model names or matching code locators imply neither identity nor
+  Local suffix grammar and version references remain open; EM-D5/EM-D8 select
+  retention and EM-D9 selects replica reconciliation. Distinct model names or matching code locators imply neither identity nor
   correspondence. Entity kind labels do not define membership.
 
 
