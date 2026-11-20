@@ -24,6 +24,13 @@ class Usage(Exception):
 
 
 class Parser(argparse.ArgumentParser):
+    def __init__(self, *args, **kwargs):
+        # Only main's exact-token gate may select informational help. Registering
+        # argparse's help action also accepts abbreviated and clustered flags.
+        kwargs['add_help'] = False
+        kwargs.setdefault('epilog', '-h, --help: show help before repository access.')
+        super().__init__(*args, **kwargs)
+
     def error(self, message):
         raise Usage(message)
 

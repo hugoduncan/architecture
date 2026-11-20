@@ -15,6 +15,17 @@ from tests.test_systura_protocol_scope import call
 
 ENTRY = Path(__file__).resolve().parents[1] / 'scripts/systura.py'
 
+# Raw argument arrays: no helper inserts selectors or normalizes help flags.
+MALFORMED_HELP = [
+    [*path, flag]
+    for path in ([], ['decisions'], ['decisions', 'review'],
+                 ['decisions', 'maintain'], ['decisions', 'relationships'],
+                 ['decisions', 'review', 'graph'],
+                 ['decisions', 'maintain', 'recover', '--apply'],
+                 ['decisions', 'relationships', 'check'])
+    for flag in ('--hel', '--he', '-hh', '-hfoo', '--help=true')
+]
+
 
 class UnifiedAdmissionTests(unittest.TestCase):
     def call(self, words):
@@ -51,14 +62,14 @@ class UnifiedAdmissionTests(unittest.TestCase):
                     self.assertEqual(0, result.returncode, result.stderr)
                     self.assertEqual('', result.git_trace)
                     self.assertEqual('', result.stderr)
-                    self.assertTrue(result.stdout.startswith('usage: systura.py' + depth + ' '),
+                    self.assertTrue(' '.join(result.stdout.split()).startswith('usage: systura.py' + depth + ' '),
                                     result.stdout)
             for words, depth in [(['decisions', flag, 'review'], ' decisions review'),
                                  (['--root', flag, 'decisions', 'review'], '')]:
                 result = self.call(words)
                 self.assertEqual(0, result.returncode)
                 self.assertEqual('', result.git_trace)
-                self.assertTrue(result.stdout.startswith('usage: systura.py' + depth + ' '))
+                self.assertTrue(' '.join(result.stdout.split()).startswith('usage: systura.py' + depth + ' '))
 
     def test_invalid_execution_never_admits_repository(self):
         for words in ([], ['decisions'], ['decisions', 'review'], ['entities'], ['analysis'],
@@ -72,6 +83,17 @@ class UnifiedAdmissionTests(unittest.TestCase):
                 self.assertEqual(2, result.returncode)
                 self.assertEqual('', result.git_trace)
                 self.assertEqual('', result.stderr)
+                body = json.loads(result.stdout)
+                self.assertEqual(('systura/2', 'usage', None),
+                                 (body['format'], body['error']['code'], body['repository']))
+
+    def test_malformed_help_never_admits_repository(self):
+        for words in MALFORMED_HELP:
+            with self.subTest(words=words):
+                result = self.call(words)
+                self.assertEqual(2, result.returncode, result.stdout)
+                self.assertEqual('', result.stderr)
+                self.assertEqual('', result.git_trace)
                 body = json.loads(result.stdout)
                 self.assertEqual(('systura/2', 'usage', None),
                                  (body['format'], body['error']['code'], body['repository']))
@@ -112,7 +134,7 @@ class UnifiedAdmissionTests(unittest.TestCase):
                     self.assertEqual(0, result.returncode, result.stdout + result.stderr)
                     self.assertEqual('', result.stderr)
                     self.assertEqual('', result.git_trace)
-                    self.assertTrue(result.stdout.startswith('usage: systura.py' + depth + ' '),
+                    self.assertTrue(' '.join(result.stdout.split()).startswith('usage: systura.py' + depth + ' '),
                                     result.stdout)
 
     def test_raw_rejection_matrix(self):
@@ -165,9 +187,9 @@ class UnifiedBarrierAdmissionTests(RepoFixture):
                 with guard:
                     for conflict in ('absent', 'malformed.json'):
                         flags = ['--known-conflict', str(root / conflict)]
-                        for words in ([], ['entities'], ['decisions', 'review', 'status'],
+                        for words in [*MALFORMED_HELP, [], ['entities'], ['decisions', 'review', 'status'],
                                       ['decisions', 'maintain', 'recover'],
-                                      ['decisions', 'relationships', 'check', '--apply']):
+                                      ['decisions', 'relationships', 'check', '--apply']]:
                             result = call(ENTRY, root, [*flags, *words])
                             self.assertEqual(2, result.returncode, result.stdout)
                             self.assertEqual('', result.stderr)

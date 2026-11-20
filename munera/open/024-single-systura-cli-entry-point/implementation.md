@@ -535,3 +535,20 @@
 ## 2026-11-19 — Implementation review
 
 - Added 1 step to be addressed.
+
+## 2026-11-19 — Review follow-up
+
+- Addressed 1 review step. Disabled automatic argparse help in the shared Parser;
+  all composed parsers retain help guidance but only the exact-token gate prints it.
+  T4 is unchanged; no new component or design decision.
+- Added raw malformed-help cases at all four depths and across all groups, outside
+  Git and with lock/journal barriers. Exact help, literal operands, Git positive
+  controls, and repository preservation remain covered. The new outside-Git test
+  reproduced 32 failures before the fix. Help assertions now ignore line wrapping.
+- `python3 -m unittest tests.test_systura_unified_cli
+  tests.test_systura_unified_operations tests.test_systura_parser_composition
+  tests.test_systura_legacy_entries tests.test_systura_operation_lock
+  tests.test_systura_retained_journal tests.test_systura_viewer_process
+  tests.test_systura_viewer_contract tests.test_systura_viewer_preservation
+  tests.test_systura_viewer_launcher`: 69 tests, exit 0, no failures or skips.
+  This focused run does not replace the earlier full acceptance run.

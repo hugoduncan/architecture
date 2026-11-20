@@ -71,7 +71,7 @@ complete these items.
 
 ## Implementation review follow-up — 2026-11-19
 
-- [ ] Make the exact-help gate the only route to informational help. In
+- [x] Make the exact-help gate the only route to informational help. In
   `scripts/systura_cli.py::Parser` and the composed parsers in
   `scripts/systura.py::command_tree`, argparse's automatic help action still accepts
   abbreviated or clustered flags outside the shared exact-token gate. Reproduced
