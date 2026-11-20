@@ -53,8 +53,8 @@ The viewer now uses the unified entry for all six reads; focused viewer and stor
 regressions pass. Caller migration and bounded preservation verification are complete. CLI-D5/CLI-D6
 record unified routing; CLI-D4 is retired at revision 2. UCLI revision 1 now models the unified route with 9 entities and 19 local links;
 bounded structure/source checks pass and historical DCLI/SCLI content is unchanged.
-Maintained guidance uses the unified grammar; final acceptance verification remains
-incomplete. Entities tooling is not implemented.
+Maintained guidance uses the unified grammar; final acceptance verification passes (358 CLI/contract tests and 24 viewer
+process/preservation/launcher tests). Implementation review remains separate. Entities tooling is not implemented.
 Task 023 introduced
 positional `decisions` on the now-retired entry routes. That transitional interface is no longer supported.
 [CLI-D4](../systura/decisions/systura-cli/decisions/archived/CLI-D4-require-explicit-decisions-selection-on-current-entry-points.md)

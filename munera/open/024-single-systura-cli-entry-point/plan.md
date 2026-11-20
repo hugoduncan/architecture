@@ -186,3 +186,12 @@ an existing implementation commit; it does not require an empty commit. Checked 
 design sections against P1–P3, T1–T4, governing propositions, and protocol rules.
 No unresolved design ambiguity or inconsistency was found. Runtime checks remain
 implementation work.
+
+## Final implementation status
+
+All six slices are complete. The final 358-test regression and 24-test viewer run
+pass without exclusions beyond the planned viewer boundary. See
+[acceptance-verification.md](acceptance-verification.md) for exact modules, reference
+classification, acceptance mapping, and limits. Earlier slice descriptions retain
+their local evidence scope; final verification supersedes their pending-run notes.
+Design and selected decisions are unchanged. Independent review and closure are separate.

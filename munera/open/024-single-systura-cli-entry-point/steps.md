@@ -63,8 +63,8 @@ complete these items.
 
 ## Slice 6 — Acceptance and audit
 
-- [ ] Run filesystem-discovered non-viewer `test_systura_*.py` modules plus the viewer contract suite; record exact modules, counts, exits, failures, and exclusions.
-- [ ] Rerun viewer process, preservation, and launcher suites in the foreground against the final tree; record exact results.
-- [ ] Search for old script names and public `main` routes; classify each remaining reference as internal implementation or historical evidence and eliminate supported legacy usage.
-- [ ] Map acceptance criteria 1–8 to recorded evidence; identify unverified claims and unresolved review pins without claiming semantic approval or runtime conformance.
-- [ ] Review staged and unstaged changes for unintended scope and historical-model changes; commit the final evidence and leave any remaining limits explicit.
+- [x] Run filesystem-discovered non-viewer `test_systura_*.py` modules plus the viewer contract suite; record exact modules, counts, exits, failures, and exclusions.
+- [x] Rerun viewer process, preservation, and launcher suites in the foreground against the final tree; record exact results.
+- [x] Search for old script names and public `main` routes; classify each remaining reference as internal implementation or historical evidence and eliminate supported legacy usage.
+- [x] Map acceptance criteria 1–8 to recorded evidence; identify unverified claims and unresolved review pins without claiming semantic approval or runtime conformance.
+- [x] Review staged and unstaged changes for unintended scope and historical-model changes; commit the final evidence and leave any remaining limits explicit.

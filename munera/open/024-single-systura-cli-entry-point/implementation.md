@@ -517,3 +517,17 @@
   or Clojure/Babashka change. No separate actor-step worktree or PR data was supplied.
   Next: run the filesystem-discovered acceptance suites and final reference audit;
   this focused run does not establish complete task acceptance. No blocker found.
+
+
+## 2026-11-19 — Slice 6 acceptance complete
+
+- Final discovered regression run: 358 tests, 389.762 seconds, exit 0. Separate
+  viewer process/preservation/launcher run: 24 tests, 19.999 seconds, exit 0.
+  No failures, errors, or skips. Exact modules, exclusions, reference classifications,
+  acceptance mapping, and limits are in acceptance-verification.md.
+- No code or test changes were needed. Existing real-process checks were reused;
+  no mocks, dependencies, schema, component, or design changes. No Clojure/Babashka
+  code changed. No separate actor-step worktree or PR data was supplied.
+- Historical DCLI/SCLI bytes are unchanged. The three new Addresses links remain
+  unassessed; tests do not establish approval or model/runtime conformance.
+  Implementation work is complete; independent review and closure remain separate.
