@@ -55,23 +55,29 @@ support is not a live legacy write mode or support for old result envelopes.
 
 ## Inputs and publication
 
-The result change does not version inputs. Publication requests remain `version: 1`,
-known-conflict files remain `systura-conflicts/1`, and the recovery journal is unchanged.
-Saved-preview loading extracts `request` and `token`; it does not validate the outer
-`format`. An old wrapper alone therefore does not invalidate a saved request. This
-is not permission to accept old read results. Request schema, operation, repository,
-capture, proposal, and token checks still apply. Apply reconstructs the proposal
-from fresh inputs, not caller-supplied diffs. Tokens bind inputs, not authorization
-or reconciliation judgments. See the [command guide](../../systura-decisions-protocol/revision-tooling.md)
+Ordinary write operations preview by default and publish with explicit `--apply`.
+This is a breaking write-interface change within the prototype `systura/2` contract;
+read results are unchanged. Removed authoring command names and `--preview FILE`
+or `--token` options return structured `usage` errors without writes. Old saved
+preview files are inert caller files: the CLI does not load, migrate, or delete them.
+Known-conflict files remain `systura-conflicts/1`; the recovery journal is unchanged.
+Omitted conflict paths mean no caller-supplied conflict files for this invocation.
+
+Apply computes from current explicit inputs, not saved requests or caller-supplied
+diffs. An optional preview does not bind a later write. Changes since preview alone
+are not errors; changes during capture or publication still cause refusal. Capture
+manifests remain internal. Explicit reconciliation, classification, and revision
+inputs remain required where applicable. The caller must review the actual source
+and target basis; a successful command does not prove that review or grant permission.
+See the [command guide](../../systura-decisions-protocol/revision-tooling.md)
 and [maintenance guide](../../systura-decisions-protocol/navigation-maintenance.md).
 
 The [task-012 publication plan](../../../../munera/closed/012-systura-material-revision-tooling/plan/publication.md)
-records the unchanged request/capture shapes and canonical token encoding. Its old
-lock sequence is historical, not current operation policy.
+is historical evidence, not the current public input or token contract.
 
 ## Current coordination
 
-[CLI-D1](../decisions/archived/CLI-D1-use-one-operation-lock-and-atomic-file-replacement.md)
+[CLI-D2](../decisions/CLI-D2-use-optional-preview-and-direct-guarded-apply.md)
 selects one exclusive, nonblocking advisory worktree lock for reads, previews,
 applies, and recovery. Help and argument parsing need no lock. Busy operations fail
 with `writer-busy`; there is no automatic retry. Reads can create the stable lock

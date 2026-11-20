@@ -27,14 +27,21 @@
   `pending|unassessed|stale|fresh`. Comparison = `missing|match|mismatch|no-committed-target`;
   compares pin to committed target. Errors precede pending, then unassessed, mismatch,
   match. Retired is lifecycle metadata, never a freshness status.
-- All previews: `operation`, `request`, `token`, `changed`, `diffs`, `applied: false`.
-  `changed` is sorted root-relative paths; `diffs` maps each to unified UTF-8 diff
-  (absent side uses `/dev/null`). Request schema is in [input boundaries](compatibility.md).
-- Apply: `operation`, `token`, `changed`, `diffs`, `applied: true`; state working.
-  Operation/token/changed/diffs must match preview; pending describes post-write state,
-  not preview's pre-write state (see [maintenance guide](../../systura-decisions-protocol/navigation-maintenance.md) for repair-only differences).
-  No-op proposals return empty changes, still
-  recheck inputs; never allocate again implicitly.
+- All ordinary write operations (`pin`, `revision`, `init-marker`, `build`,
+  `change`, `retire`, `restore`, `reindex`) return `operation`, `changed`, `diffs`,
+  and `applied`. State is `working`; scope and `operation.name` use the canonical
+  operation name. The operation descriptor contains the explicit arguments and
+  normalized conflict paths. No public `request` or `token` is returned.
+- Without `--apply`: `effect: preview`, `applied: false`. `changed` is sorted
+  root-relative paths; `diffs` maps each to a unified UTF-8 diff (an absent side
+  uses `/dev/null`). The preview does not change model or index files.
+- With `--apply`: `effect: write`, `applied: true`. The CLI computes and validates
+  from this invocation's inputs, then publishes. No prior preview is required.
+  Operation, changed paths, and diffs need not match an earlier preview; pending
+  describes post-write state, not preview's pre-write state (see the
+  [maintenance guide](../../systura-decisions-protocol/navigation-maintenance.md)).
+  No-op proposals return empty changes and still recheck inputs. Explicit write
+  mode does not imply that any bytes changed or that review is complete.
 - Recovery: `recovered` (sorted restored paths), `journal` (Git-path location);
   state recovery. Missing journal is an explicit error, not invented success.
 

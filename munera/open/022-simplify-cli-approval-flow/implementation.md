@@ -646,3 +646,20 @@ Verification: inspected maintenance top-level and change help.
 passed 71 tests (104.552 s), using existing real-repository tests without mocks.
 `git diff --check` passed. No new tests are needed for this documentation-only slice;
 Clojure-specific checks do not apply. Full regression remains unverified.
+
+
+## 2026-11-19 — Result-contract documentation
+
+Updated operation payloads and publication compatibility to token-free default preview
+and direct apply. Removed the obsolete stale-preview error and changed coordination
+authority to CLI-D2. Read envelopes, conflict-file format, and recovery remain unchanged.
+Checked the descriptions against the shared result boundary and interface plan. No
+runtime, dependency, component, or policy changed. No extra actor-step or PR metadata
+was supplied. Clojure checks do not apply to this Markdown-only slice.
+
+Verification: `python3 -m unittest tests.test_systura_authoring
+ tests.test_systura_direct_publication tests.test_systura_viewer_contract` passed
+58 tests (32.196 s), using existing real-repository tests without mocks.
+`git diff --check` passed. No new tests were needed for this documentation change.
+Next slice must audit remaining current-policy descriptions, then complete bounded
+regression and public safety acceptance review. Full regression is not established.
