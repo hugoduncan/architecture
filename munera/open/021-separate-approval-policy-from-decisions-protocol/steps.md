@@ -19,3 +19,5 @@
 - [x] Record verification evidence and prepare the task for implementation review.
   Review of `942e947` found no blocker or new actionable issue. Closure is recommended
   after user acceptance; the task remains open.
+  [Final confirmation](final-review.md) independently rechecked criteria 1–7 from
+  `85e0f76`; no further implementation work was identified.
