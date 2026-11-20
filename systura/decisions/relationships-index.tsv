@@ -9,6 +9,8 @@ CLI-D2	affects	Q2
 CLI-D2	depends-on	D10
 CLI-D2	replaces	CLI-D1
 CLI-D2	replaces	D14
+CLI-D3	related-to	CLI-R1
+CLI-D3	related-to	EM-D1
 CLI-R10	refines	CLI-R3
 CLI-R11	refines	CLI-R4
 CLI-R12	refines	CLI-R4

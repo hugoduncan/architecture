@@ -18,6 +18,16 @@ Task-012 Python tools implement material revisions and pinned links; human accep
 is pending. Implementation does not establish requirement satisfaction, approval,
 or measured performance.
 
+## Selected public CLI boundary
+
+[CLI-D3](decisions/CLI-D3-use-one-cli-with-explicit-protocol-command-groups.md)
+selects one public CLI with explicit `decisions` and `entities` command groups and
+separate protocol logic and data contracts. Future extensions may add operations,
+such as analysis, that span both protocols without merging their authority or
+lifecycle. The unified entry point, Entities tooling, and cross-protocol operations
+are not yet implemented. Existing commands remain unchanged pending an explicit
+implementation and migration.
+
 ## Product maturity
 
 [CLI-R16 — Maintain Prototype Maturity](requirements/CLI-R16-maintain-prototype-maturity.md)

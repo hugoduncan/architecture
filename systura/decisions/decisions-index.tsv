@@ -1,4 +1,5 @@
 CLI-D2	systura-cli	Use Optional Preview and Direct Guarded Apply	systura/decisions/systura-cli/decisions/CLI-D2-use-optional-preview-and-direct-guarded-apply.md
+CLI-D3	systura-cli	Use One CLI with Explicit Protocol Command Groups	systura/decisions/systura-cli/decisions/CLI-D3-use-one-cli-with-explicit-protocol-command-groups.md
 D10	systura-decisions-protocol	Maintain Document Authority	systura/decisions/systura-decisions-protocol/decisions/D10-maintain-document-authority.md
 D15	systura-decisions-protocol	Treat Attachments as Unversioned Supporting Evidence	systura/decisions/systura-decisions-protocol/decisions/D15-treat-attachments-as-unversioned-supporting-evidence.md
 D17	task-010-relation-aware-reviews	Normalize Typed Streams Without Migrating Events	systura/decisions/task-010-relation-aware-reviews/decisions/D17-normalize-typed-streams-without-migrating-events.md
