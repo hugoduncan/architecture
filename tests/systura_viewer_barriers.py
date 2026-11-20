@@ -3,7 +3,7 @@
 from pathlib import Path
 import os
 
-from tests.systura_fixtures import REVIEW
+from tests.systura_fixtures import SCRIPTS
 
 
 def cli_barrier(path, listener, *, report_arguments=False):
@@ -15,8 +15,8 @@ def cli_barrier(path, listener, *, report_arguments=False):
         + ('    connection.sendall((json.dumps(sys.argv[1:]) + "\\n").encode())\n'
            if report_arguments else '')
         + '    assert connection.recv(1) == b"x"\n'
-        f'sys.path.insert(0, {str(REVIEW.parent)!r})\n'
-        f'runpy.run_path({str(REVIEW)!r}, run_name="__main__")\n')
+        f'sys.path.insert(0, {str(SCRIPTS)!r})\n'
+        f'runpy.run_path({str(SCRIPTS / "systura.py")!r}, run_name="__main__")\n')
 
 
 def git_trace(test, path):

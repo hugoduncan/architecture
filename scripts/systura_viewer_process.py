@@ -99,7 +99,7 @@ class ReadAdapter:
         # Make paths absolute without inspecting conflict files or resolving links.
         self.known_conflicts = tuple(os.path.abspath(path) for path in known_conflicts)
         self.runner = ProcessRunner()
-        self.cli = Path(__file__).resolve().with_name('systura_review.py')
+        self.cli = Path(__file__).resolve().with_name('systura.py')
 
     def close(self):
         self.runner.close()
@@ -137,7 +137,7 @@ class ReadAdapter:
         arguments = [sys.executable, str(self.cli), '--root', str(self.root)]
         for path in self.known_conflicts:
             arguments += ['--known-conflict', path]
-        arguments += ['decisions', operation]
+        arguments += ['decisions', 'review', operation]
         if model_read:
             if all_entries:
                 arguments += ['--all']

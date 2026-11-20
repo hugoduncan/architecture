@@ -49,10 +49,11 @@ selects one public CLI with explicit `decisions` and `entities` command groups,
 separate protocol logic, and room for later cross-protocol operations such as analysis.
 Task 024 adds `scripts/systura.py` with `decisions review|maintain|relationships`
 routing and hierarchical help. Legacy capability modules reject direct execution.
-Caller migration, full safety verification, and the UCLI model remain incomplete. Entities tooling is not implemented.
+The viewer now uses the unified entry for all six reads; focused viewer and storage
+regressions pass. Remaining caller cleanup, full safety verification, guidance, and
+the UCLI model remain incomplete. Entities tooling is not implemented.
 Task 023 introduced
-positional `decisions` on the now-retired entry routes. Viewer reads and maintained
-guidance still need migration from that transitional interface.
+positional `decisions` on the now-retired entry routes. Maintained guidance still needs migration from that transitional interface.
 [CLI-D4](../systura/decisions/systura-cli/decisions/CLI-D4-require-explicit-decisions-selection-on-current-entry-points.md)
 records this breaking transition; Entities and analysis are unsupported.
 

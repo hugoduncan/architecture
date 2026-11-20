@@ -101,6 +101,12 @@ entry with `decisions review` for all six reads. Verify real processes, unchange
 viewer launch syntax, result decoding, and repository preservation. Do not add viewer
 features or use private capability imports in the adapter.
 
+The viewer adapter and socket-barrier child now use the unified entry with explicit
+`decisions review`. All six reads, ordered globals, unchanged launcher syntax,
+process lifetime, decoded errors, and preservation pass the focused viewer suites.
+The previously excluded storage-layout viewer case also passes. Remaining safety-test
+legacy constants and the wider caller/guidance audit remain open.
+
 ### 5. Decisions, component model, and guidance
 
 Check unused Decisions IDs and retained allocations. Record the enduring interface

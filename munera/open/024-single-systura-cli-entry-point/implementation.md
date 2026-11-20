@@ -356,3 +356,21 @@
 - No runtime, component, schema, dependency, or design change. No Clojure/Babashka
   code changed. No separate actor-step worktree or PR metadata was supplied.
   Full preservation verification, viewer migration, and model work remain open.
+
+
+## 2026-11-19 — Slice 4 viewer migration
+
+- The viewer adapter now invokes `systura.py decisions review`; root and conflict
+  globals remain before protocol selection. Migrated the real socket-barrier child
+  and disposable launcher checkout. All six read contracts and errors are unchanged.
+- Verification: `python3 -m unittest tests.test_systura_viewer_process
+  tests.test_systura_viewer_contract tests.test_systura_viewer_preservation
+  tests.test_systura_viewer_launcher tests.test_systura_storage_layout`: 60 tests,
+  63.527 seconds, exit 0. This includes the previously excluded storage-layout
+  viewer case. The first run had two import errors from an assumed fixture constant;
+  corrected the barrier to use existing SCRIPTS before the complete passing rerun.
+- No mocks, components, dependencies, schema changes, or design changes. No
+  Clojure/Babashka code changed. No separate actor-step worktree or PR data was supplied.
+- Next: remove remaining safety-test legacy-path selectors/constants and run full
+  preservation verification. Maintained guidance, Decisions records, UCLI, and the
+  final acceptance audit remain open; this run is not full task acceptance.

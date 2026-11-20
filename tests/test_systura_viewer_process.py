@@ -92,7 +92,7 @@ class AdapterTests(RepoFixture):
                             arguments = json.loads(stream.readline())
                             self.assertEqual(
                                 ['--root', str(adapter.root), '--known-conflict', str(first),
-                                 '--known-conflict', str(second), 'decisions', operation], arguments[:8])
+                                 '--known-conflict', str(second), 'decisions', 'review', operation], arguments[:9])
                             active.sendall(b'x')
                         result = future.result(timeout=10)
                         self.assertEqual('invalid-conflict', result['error']['code'])
@@ -263,7 +263,7 @@ class AdapterTests(RepoFixture):
                         with connection, connection.makefile('rb') as stream:
                             pid = int(stream.readline())
                             arguments = json.loads(stream.readline())
-                            expected = ['--root', str(self.repo.root.resolve()), 'decisions', operation,
+                            expected = ['--root', str(self.repo.root.resolve()), 'decisions', 'review', operation,
                                         '--state', 'working']
                             if ident:
                                 expected += ['--content', '--', ident]

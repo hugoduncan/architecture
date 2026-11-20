@@ -140,7 +140,7 @@ class LauncherTests(RepoFixture):
             barrier.bind(('127.0.0.1', 0))
             barrier.listen()
             barrier.settimeout(10)
-            cli_barrier(scripts / 'systura_review.py', barrier)
+            cli_barrier(scripts / 'systura.py', barrier)
             service = subprocess.Popen(
                 [sys.executable, str(scripts / LAUNCHER.name), '--root', str(self.repo.root)],
                 stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
