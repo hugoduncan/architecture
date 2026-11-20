@@ -1,0 +1,34 @@
+# Plan
+
+1. Review the selected design against the protocol and current model. Record the
+   CLI policy decision and explicit dispositions for CLI-R4/R11, CLI-D1, D14, and
+   task-012 R22/R23/D27/D28. Use requirement revisions or decision replacement as
+   applicable; preserve historical evidence and unresolved relationship reviews.
+2. Inventory writer entry points, callers, help, saved-request handling, and tests.
+   Specify the exact command/result mapping before code changes. Keep `systura/2`
+   read envelopes unchanged; document changed write payloads and obsolete syntax.
+3. Implement direct publication through the existing shared publication boundary.
+   Keep validated proposal construction and execution-time rechecks separate from
+   removed cross-invocation preview binding. Remove obsolete token transport used
+   only by the old interface; do not remove capture or recovery data it shared.
+4. Align all write families with default preview and explicit `--apply`. Keep
+   recovery explicit, semantic inputs required, and obsolete forms non-mutating.
+   Update maintained guidance and examples; preserve historical task documents.
+5. Verify each command family and the shared safety boundaries. Run relevant CLI
+   regressions and a bounded viewer read-contract check. Validate model/index/link
+   changes. Record exact commands, results, and evidence limits in implementation.md.
+6. Review the diff against all acceptance criteria. Update current-state guidance
+   only when behavior has changed. Leave closure and commits to applicable policy.
+
+## Risks and controls
+
+- Removing input binding by accident: explicitly remove only cross-invocation
+  binding; test capture/publication races separately from edits after preview.
+- Treating invocation as semantic approval: retain affirmation and classification
+  inputs, pending-state rules, and explicit documentation of caller responsibility.
+- Two publication modes surviving: reject old syntax and remove unused saved-preview
+  paths rather than adding a bypass around existing gates.
+- Model conflict: reconcile current obligations before claiming conformity; keep
+  replacement identity and historical task allocation separate.
+- Safety refactor expansion: reuse shared responsibilities and limit changes to
+  this interaction. Do not introduce a service, framework, or new storage format.
