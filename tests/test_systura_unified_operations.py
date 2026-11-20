@@ -95,3 +95,25 @@ class UnifiedOperationTests(PinRepository):
         self.assertEqual(sorted(state['expected_restored']), body['recovered'])
         self.assertEqual(before, tree_state(self.root))
         self.assertFalse(journal.exists())
+
+    def test_literal_operands_and_global_values(self):
+        before = tree_state(self.root)
+        for operand in ('D1', '--help', '-h', '--option-like-id', 'review', 'maintain',
+                        'relationships'):
+            with self.subTest(operand=operand):
+                result = subprocess.run(
+                    [sys.executable, str(SCRIPTS / 'systura.py'),
+                     '--root=ignored', '--root', str(self.root),
+                     'decisions', 'review', 'current', '--', operand],
+                    cwd=self.outside, capture_output=True, text=True, timeout=15)
+                self.assertEqual('', result.stderr)
+                body = json.loads(result.stdout)
+                self.assertEqual('systura/2', body['format'])
+                if operand == 'D1':
+                    self.assertEqual(0, result.returncode, body)
+                    self.assertEqual('D1', body['node']['id'])
+                else:
+                    self.assertEqual(2, result.returncode, body)
+                    self.assertEqual('unknown-id', body['error']['code'])
+                    self.assertIn(operand + ': unknown ID', body['error']['message'])
+        self.assertEqual(before, tree_state(self.root))

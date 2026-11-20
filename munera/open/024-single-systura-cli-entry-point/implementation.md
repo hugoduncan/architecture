@@ -180,3 +180,23 @@
 - Design and selected decisions remain unchanged. Next: finish raw admission/barrier
   coverage and legacy-entry removal. Dedicated retained-journal conflict tests still
   need caller migration in slice 3. No blocker found.
+
+## 2026-11-19 — Slice 2 raw admission matrix
+
+- Added exact design help examples with both flags, all group help paths, repeated
+  globals, missing values, parent fallback, and delimiter boundaries outside Git.
+  Expanded raw rejection cases for selectors, aliases, misplaced globals, and
+  semantic inputs. Empty Git traces verify no Git access for these cases.
+- Real repository calls verify repeated root selection and literal help flags,
+  option-like IDs, and group names after `--`; unknown IDs reach the handler unchanged.
+  Repository bytes and index remain unchanged. No mocks or runtime changes.
+- Corrected test assumptions: argparse accepts `--` before a group selector; the
+  design does not require rejection there. Unknown-ID details are in the public
+  error message, not an `error.id` field. No contract change was needed.
+- Verification: `python3 -m unittest tests.test_systura_unified_cli
+  tests.test_systura_unified_operations tests.test_systura_parser_composition`: 13
+  tests, 10.164 seconds, exit 0, no failures after those test corrections.
+- Design and decisions remain unchanged. No Clojure/Babashka changes or dependencies.
+  Next: execution-time repeated conflict globals, lock/journal admission observations,
+  then legacy-entry removal. The global/operand checklist item stays open until its
+  remaining global cases are verified. No blocker found.

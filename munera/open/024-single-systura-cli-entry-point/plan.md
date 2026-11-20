@@ -59,8 +59,9 @@ Parser composition and unified routing are implemented. `scripts/systura.py` cal
 capability handlers through the shared invocation owner. T4 help uses the composed
 parser paths and shared global-option names. Focused outside-Git process tests pass.
 All 18 operation paths now have real-process fixture coverage with result-scope
-checks. Continue slice 2 with the remaining raw admission matrix and barrier tests,
-and legacy-entry removal. Existing callers still use old
+checks. The outside-Git help and raw rejection matrices now pass. Literal operands and
+repeated root options also pass through real repository calls. Continue slice 2 with
+execution-time conflict globals, admission barrier tests, and legacy-entry removal. Existing callers still use old
 entries until migration; they are not acceptance evidence for the new route.
 
 ### 3. Execution safety and operation contracts

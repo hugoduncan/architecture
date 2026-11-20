@@ -79,3 +79,63 @@ class UnifiedAdmissionTests(unittest.TestCase):
                 self.assertEqual(2, result.returncode)
                 self.assertIn('rev-parse', result.git_trace)
                 self.assertEqual('systura/2', json.loads(result.stdout)['format'])
+
+    def test_exact_help_examples_and_global_boundaries(self):
+        cases = [
+            ('--help decisions review graph', ' decisions review graph'),
+            ('decisions --help review', ' decisions review'),
+            ('--root review decisions maintain --help', ' decisions maintain'),
+            ('--root=review --known-conflict=maintain --known-conflict relationships decisions -h', ' decisions'),
+            ('decisions unknown review --help', ' decisions'),
+            ('decisions review unknown graph --help', ' decisions review'),
+            ('--bad decisions review --help', ''),
+            ('decisions --root /tmp review --help', ' decisions'),
+            ('--root --help decisions review', ''),
+            ('decisions review graph --bad --help', ' decisions review graph'),
+            ('decisions --help -- review graph', ' decisions'),
+            ('--known-conflict --help decisions', ''),
+            ('--root=review --root maintain decisions relationships --help', ' decisions relationships'),
+            ('decisions maintain recover --help', ' decisions maintain recover'),
+            ('decisions relationships build --help', ' decisions relationships build'),
+        ]
+        for command, depth in cases:
+            for flag in ('-h', '--help'):
+                words = [flag if word in ('-h', '--help') else word
+                         for word in command.split()]
+                with self.subTest(words=words):
+                    result = self.call(words)
+                    self.assertEqual(0, result.returncode, result.stdout + result.stderr)
+                    self.assertEqual('', result.stderr)
+                    self.assertEqual('', result.git_trace)
+                    self.assertTrue(result.stdout.startswith('usage: systura.py' + depth + ' '),
+                                    result.stdout)
+
+    def test_raw_rejection_matrix(self):
+        commands = [
+            'review graph', 'graph', 'unknown decisions review graph',
+            'decisions unknown', 'decisions review unknown',
+            'decisions maintain unknown', 'decisions relationships unknown',
+            'decisions entities', 'decisions analysis',
+            'decisions systura_review current D1',
+            'decisions review graph --root .',
+            'decisions maintain reindex --known-conflict missing',
+            '--root', '--known-conflict',
+            'decisions review current', 'decisions review graph --state invalid',
+            'decisions review status D1 --all',
+            'decisions review revision D1 --material',
+            'decisions review revision D1 --non-material --reason edit',
+            'decisions review resolve invalid',
+            'decisions review resolve D1@1 --commit abc',
+            'decisions review pin D1 Addresses R1 --revision 0',
+            'decisions maintain recover',
+            'decisions relationships build --unknown',
+        ]
+        for command in commands:
+            with self.subTest(command=command):
+                result = self.call(command.split())
+                self.assertEqual(2, result.returncode, result.stdout)
+                self.assertEqual('', result.stderr)
+                self.assertEqual('', result.git_trace)
+                body = json.loads(result.stdout)
+                self.assertEqual(('systura/2', 'usage', None),
+                                 (body['format'], body['error']['code'], body['repository']))

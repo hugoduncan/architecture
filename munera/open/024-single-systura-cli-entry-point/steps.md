@@ -20,8 +20,8 @@ complete these items.
 - [x] Add `scripts/systura.py` with explicit protocol/group routing to capability handlers under the shared invocation boundary; verify no subprocess forwarding or nested dispatch.
 - [x] Implement T4 help selection at all four levels from shared command/global definitions; verify it completes before repository admission.
 - [x] Add raw process cases for all 18 operation paths using valid fixtures; assert each reaches the intended handler and retains its result scope.
-- [ ] Add outside-Git help tests for every design example, both help flags, separated/equals global values, repeated globals, missing values, parent fallback, and the first `--`; assert help depth, stdout text, and exit 0.
-- [ ] Add raw rejection tests for missing/unknown command levels, flat operations, aliases, unsupported Entities/analysis, misplaced globals, and invalid operation inputs; assert one `systura/2` usage error and exit 2.
+- [x] Add outside-Git help tests for every design example, both help flags, separated/equals global values, repeated globals, missing values, parent fallback, and the first `--`; assert help depth, stdout text, and exit 0.
+- [x] Add raw rejection tests for missing/unknown command levels, flat operations, aliases, unsupported Entities/analysis, misplaced globals, and invalid operation inputs; assert one `systura/2` usage error and exit 2.
 - [ ] Verify global values and literal operands after `--`, including option-like IDs, help flags, and group names, through real public calls.
 - [ ] Extend Git-trace admission tests outside Git and beside lock/journal barriers; require empty traces for help/rejection and observed Git access for valid-call positive controls.
 - [ ] Remove old public entry functions and executable routes; verify retained modules fail nonzero without Git access on direct execution and removed paths fail as missing files.
