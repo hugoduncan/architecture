@@ -61,3 +61,12 @@
 
 - No new actionable inconsistency feedback across the plan, read-only steps, design,
   decision records, and prior review notes. No design steps added.
+
+## 2026-11-19 — Review handoff paths
+
+- For caller migration, preserve
+  `tests/test_systura_direct_publication.py::test_direct_publication_keeps_operation_lock_through_recheck_and_result`:
+  its embedded child program pauses the dispatcher at publication recheck and write
+  result construction. `tests/test_systura_operation_lock.py` alone does not cover
+  both phases. The ownership rationale is in
+  `mementum/memories/cli-lock-tests-must-exercise-dispatcher-ownership.md`.
