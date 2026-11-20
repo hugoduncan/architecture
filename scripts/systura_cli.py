@@ -64,7 +64,6 @@ def proposal_result(root, head, scope, compute, apply=False):
 
     The callback captures the explicit operation inputs for this invocation.
     Capture data stays internal; neither mode exposes a saved request or token.
-    Public dispatchers will use this boundary when their parsers migrate together.
     """
     publish.refuse_journal(root)
     proposed = compute()

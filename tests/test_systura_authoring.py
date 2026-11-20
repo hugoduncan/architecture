@@ -361,7 +361,7 @@ class SemanticInputUsageTests(PinRepository):
         )
         for name, arguments in cases:
             with self.subTest(case=name):
-                self.assert_rejected("preview-pin", *arguments)
+                self.assert_rejected("pin", *arguments)
 
     def test_revision_requires_one_classification_and_applicable_reason(self):
         cases = (
@@ -374,7 +374,7 @@ class SemanticInputUsageTests(PinRepository):
         )
         for name, arguments in cases:
             with self.subTest(case=name):
-                self.assert_rejected("preview-revision", "R1", *arguments)
+                self.assert_rejected("revision", "R1", *arguments)
 
     def assert_rejected(self, *arguments):
         before = tree_state(self.root)

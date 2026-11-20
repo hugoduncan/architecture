@@ -10,7 +10,8 @@ Selected state: always the working tree (no --state); inputs are read from the
 working tree plus HEAD/index for allocation and pending, and apply writes
 working-tree files only (never stages or commits).
 Each operation previews by default (no writes); apply with the same arguments plus
-`--apply --preview FILE --token TOK` (FILE = saved preview JSON response).
+`--apply`. Each invocation computes current inputs; previews do not bind later writes.
+Saved-preview and token arguments are rejected.
 Global options precede COMMAND: --root ROOT, --known-conflict FILE (repeatable).
 Output is one JSON object on stdout; success exits 0, every error exits 2.
 All repository operations share one nonblocking worktree lock. Contention returns
@@ -163,23 +164,21 @@ def arguments(argv):
     parser = cli.parser('systura_maintain.py', __doc__)
     commands = parser.add_subparsers(dest='operation', required=True, parser_class=cli.Parser)
 
-    def token_options(command):
+    def apply_option(command):
         command.add_argument('--apply', action='store_true')
-        command.add_argument('--preview', type=Path)
-        command.add_argument('--token')
 
     change = commands.add_parser('change')
     change.add_argument('id')
     change.add_argument('--title')
     change.add_argument('--path')
     change.add_argument('--non-material', action='store_true', dest='non_material')
-    token_options(change)
+    apply_option(change)
     for operation in ('retire', 'restore'):
-        token_options(commands.add_parser(operation))
+        apply_option(commands.add_parser(operation))
         commands.choices[operation].add_argument('id')
     reindex = commands.add_parser('reindex')
     reindex.add_argument('--non-material', action='store_true', dest='non_material')
-    token_options(reindex)
+    apply_option(reindex)
     commands.add_parser('recover').add_argument('--apply', action='store_true')
     args = parser.parse_args(argv)
     if args.operation == 'recover':
@@ -190,8 +189,6 @@ def arguments(argv):
         raise cli.Usage(f'{args.operation} requires --non-material')
     if args.operation == 'change' and args.title is None and args.path is None:
         raise cli.Usage('change requires --title and/or --path')
-    if not (args.apply and args.preview and args.token) and (args.apply or args.preview or args.token):
-        raise cli.Usage(f'{args.operation} --apply requires --preview FILE and --token TOK')
     return args
 
 
@@ -301,26 +298,10 @@ def run(args, context):
             result = cli.envelope(root, head, 'recovery', 'recovery', 'recovery')
             result.update(recovered=recover(root), journal=publish.journal_location(root))
             return result
-        paths = cli.known_conflicts(args)
-        operation = {'name': args.operation, 'arguments': operation_arguments(args), 'conflicts': paths}
-        scope = OPERATION_SCOPE[args.operation]
-        if args.apply:
-            def fresh(paths):
-                return proposal(root, head, {**operation, 'conflicts': paths})
-
-            applied = publish.apply(root, args.preview, args.token, operation, fresh)
-            _, selected, pending = capture_state.current_state(root, head)
-            result = cli.envelope(root, head, 'working', scope, 'write', pending,
-                                  selected['working'].diagnostics)
-            result.update(publish.presentation(*applied.publication_inputs(), True))
-        else:
-            publish.refuse_journal(root)
-            operation['conflicts'] = paths or []
-            proposed = proposal(root, head, operation)
-            result = cli.envelope(root, head, 'working', scope, 'preview',
-                                  proposed.pending, proposed.diagnostics)
-            result.update(publish.presentation(*proposed.publication_inputs(), False))
-        return result
+        operation = {'name': args.operation, 'arguments': operation_arguments(args),
+                     'conflicts': cli.known_conflicts(args) or []}
+        return cli.proposal_result(root, head, OPERATION_SCOPE[args.operation],
+                                   lambda: proposal(root, head, operation), apply=args.apply)
     except catalog.CatalogError:
         raise
     except ValueError as problem:

@@ -80,27 +80,16 @@ changed files, and diffs without presenting a token as approval evidence.
 
 The pre-implementation [design review](design-review.md) records model dispositions.
 The [interface plan](interface-plan.md) fixes command/result mapping and the shared
-publication boundary. These describe the target; public command behavior is not yet changed. The internal
-invocation-local publisher is implemented and verified with authoring and maintenance
-and relationship-build proposals. Recovery tests exercise the public `recover --apply` command for partial publication
-rollback and refusal after a later edit. Direct-publication tests also cover changes to HEAD,
-the staged index, retained refs, and conflict-file bytes during execution. The legacy transport adapter now uses that same publisher and preserves Proposal
-values through all three callers; changes after its initial
-preview comparison report `capture-race`. Public command migration remains open. Public usage tests now isolate missing or
-invalid semantic inputs without saved-request tampering; their command names still
-need migration. An internal direct-publication check also verifies
-refusal when a destination becomes an external symlink after capture; it preserves
-the external target and repository state. Pin execution rechecks also retain pending-target
-and source-classification rejection; these semantic errors can precede a generic
-`capture-race` error when the changed input is no longer valid. A real-process
-check also verifies lock exclusion during direct publication recheck and result
-handling, with successful reads after lock release.
+publication boundary. The three public entry points now use default preview and direct `--apply`.
+The saved-request publisher, loader, token presentation, and request-schema module
+are removed. Family integration tests exercise public processes for every ordinary
+write family; revision tests distinguish edits after preview from execution races.
+Obsolete syntax returns structured usage errors without changing repository state.
 
-The shared CLI now has an internal `proposal_result` boundary for token-free
-preview/write results and post-write pending state. Public dispatchers do not yet
-use it; public command behavior remains unchanged. The result boundary now uses canonical
-operation names and has preview/write coverage for every ordinary write family,
-including no-op reindex. Internal capture descriptors remain unchanged.
+Migration is not complete: legacy saved-request fixtures and suites still require
+conversion or replacement, and maintained guides still describe the old interface.
+The full regression attempt failed and timed out; focused new-interface checks pass.
+Do not infer completion from the runtime switch alone.
 
 ## Scope and exclusions
 

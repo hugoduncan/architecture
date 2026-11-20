@@ -22,13 +22,12 @@ class DirectPublicationTests(PinRepository):
     def test_direct_result_preview_and_write_keep_capture_internal(self):
         root, head = catalog.repository(self.root)
         original = tree_state(root)
-        with publish.operation_lock(root):
-            preview = cli.proposal_result(root, head, "revision", self.proposal)
+        command = ("revision", "R1", "--material", "--reason", "continuing-requirement")
+        preview = self.run_cli(*command)
         self.assertEqual(original, tree_state(root))
         self.write(R1, self.read(R1).replace("Text.", "Current text."))
         index = tree_state(root)[1]
-        with publish.operation_lock(root):
-            written = cli.proposal_result(root, head, "revision", self.proposal, apply=True)
+        written = self.run_cli(*command, "--apply")
         for result, effect, applied in ((preview, "preview", False), (written, "write", True)):
             self.assertEqual("systura/2", result["format"])
             self.assertEqual("working", result["state"])
@@ -46,6 +45,29 @@ class DirectPublicationTests(PinRepository):
         self.assertEqual(head, self.git("rev-parse", "HEAD").strip())
         self.assertFalse(publish.journal_path(root).exists())
 
+    def test_obsolete_syntax_is_usage_and_preserves_state(self):
+        scripts = Path(__file__).resolve().parents[1] / "scripts"
+        cases = (
+            ("review", ["preview-pin"]), ("review", ["apply-pin"]),
+            ("review", ["preview-revision"]), ("review", ["apply-revision"]),
+            ("review", ["preview-init-marker"]),
+            ("review", ["init-marker", "--preview", "old.json", "--token", "old"]),
+            ("maintain", ["reindex", "--non-material", "--apply", "--preview", "old.json"]),
+            ("relationships", ["build", "--apply", "--token", "old"]),
+        )
+        self.write("old.json", "Inert caller file.\n")
+        before, head = tree_state(self.root), self.git("rev-parse", "HEAD")
+        for entry, arguments in cases:
+            with self.subTest(entry=entry, arguments=arguments):
+                result = subprocess.run([sys.executable, scripts / f"systura_{entry}.py",
+                                         "--root", self.root, *arguments],
+                                        capture_output=True, text=True)
+                self.assertEqual(2, result.returncode, result.stdout + result.stderr)
+                self.assertEqual("usage", json.loads(result.stdout)["error"]["code"])
+                self.assertEqual(before, tree_state(self.root))
+                self.assertEqual(head, self.git("rev-parse", "HEAD"))
+                self.assertFalse(publish.journal_path(self.root).exists())
+
     def test_apply_uses_current_inputs_not_an_earlier_preview(self):
         earlier = self.proposal()
         self.write(R1, self.read(R1).replace("Text.", "Edited."))
@@ -59,29 +81,6 @@ class DirectPublicationTests(PinRepository):
         self.assertIn("Revision: 2", self.read(R1))
         self.assertEqual(head, self.git("rev-parse", "HEAD"))
         self.assertEqual(index, tree_state(self.root)[1])
-        self.assertFalse(publish.journal_path(self.root).exists())
-
-    def test_legacy_transport_uses_invocation_capture_for_publication(self):
-        # The temporary adapter must retain execution checks after preview validation.
-        proposed = self.proposal()
-        saved = self.outside / "preview.json"
-        response = publish.presentation(*proposed.publication_inputs(), False)
-        saved.write_text(json.dumps(response))
-        captured_state = []
-
-        def compute(paths):
-            current = self.proposal()
-            if not captured_state:
-                self.write(R1, self.read(R1) + "\nExternal edit.\n")
-                captured_state.append(tree_state(self.root))
-            return current
-
-        with publish.operation_lock(self.root):
-            with self.assertRaises(catalog.CatalogError) as raised:
-                publish.apply(self.root, saved, response["token"],
-                              proposed.request["operation"], compute)
-        self.assertEqual("capture-race", raised.exception.code)
-        self.assertEqual(captured_state[0], tree_state(self.root))
         self.assertFalse(publish.journal_path(self.root).exists())
 
     def test_changes_after_invocation_capture_refuse_even_for_no_op(self):
@@ -254,13 +253,39 @@ class DirectFamilyTests(PinRepository):
         self.write("notes.txt", "Unstaged note.\n")
         head = self.git("rev-parse", "HEAD")
         index = tree_state(self.root)[1]
-        with publish.operation_lock(self.root):
-            proposed = compute()
-            scope = proposed.request["operation"]["name"].removeprefix("preview-")
-            state = tree_state(self.root)
-            preview = cli.proposal_result(self.root, head.strip(), scope, compute)
-            self.assertEqual(state, tree_state(self.root))
-            written = cli.proposal_result(self.root, head.strip(), scope, compute, apply=True)
+        proposed = compute()
+        operation = proposed.request["operation"]
+        scope = operation["name"].removeprefix("preview-")
+        arguments = operation["arguments"]
+        if scope == "pin":
+            command = ["pin", arguments["source"], arguments["kind"], arguments["target"],
+                       "--revision", str(arguments["revision"]), "--affirm-reconciled",
+                       "--source-classification", arguments["source-classification"]]
+        elif scope == "init-marker":
+            command = [scope, arguments["id"], "--path", arguments["path"]]
+        else:
+            command = [scope]
+            if "id" in arguments:
+                command.append(arguments["id"])
+            for key in ("title", "path"):
+                if key in arguments:
+                    command.extend(["--" + key, arguments[key]])
+            if arguments.get("non-material"):
+                command.append("--non-material")
+        entry = "review" if scope in ("pin", "init-marker") else (
+            "relationships" if scope == "build" else "maintain")
+        script = Path(__file__).resolve().parents[1] / "scripts" / f"systura_{entry}.py"
+
+        def invoke(*extra):
+            process = subprocess.run([sys.executable, script, "--root", self.root,
+                                      *command, *extra], capture_output=True, text=True)
+            self.assertEqual(0, process.returncode, process.stdout + process.stderr)
+            return json.loads(process.stdout)
+
+        state = tree_state(self.root)
+        preview = invoke()
+        self.assertEqual(state, tree_state(self.root))
+        written = invoke("--apply")
         for result, effect in ((preview, "preview"), (written, "write")):
             self.assertEqual(effect, result["effect"])
             self.assertEqual(effect == "write", result["applied"])

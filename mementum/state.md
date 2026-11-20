@@ -116,8 +116,10 @@ VIEW-D3 selects a secret write-request token and localhost by default; token del
 and lifetime remain open. Git tools retain diff, staging, and commit work.
 
 CLI-D2 selects optional preview and direct apply, replacing CLI-D1 and D14.
-Task 022 runtime implementation remains open; token exchange is still required.
-The CLI currently implements the coordination mechanism of
+Task 022 now implements direct `--apply` across all three entry points; saved-token
+transport is removed. Public family checks pass; legacy test migration, maintained
+guides, and full regression remain open.
+The CLI retains the coordination mechanism of
 [CLI-D1](../systura/decisions/systura-cli/decisions/archived/CLI-D1-use-one-operation-lock-and-atomic-file-replacement.md):
 all repository CLI operations share one stable worktree lock, including reads and
 previews. Busy operations return `writer-busy`; unfinished journals block all

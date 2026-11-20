@@ -26,8 +26,10 @@
     preview/write results across all ordinary write families, including no-op reindex.
   - [x] Preserve Proposal values through all three legacy adapter callers without
     tuple conversion and reconstruction.
-  - [ ] Switch all three entry points and their tests together; then remove the old
-    publisher signature, saved-request loader, and token transport.
+  - [x] Switch all three entry points and public family checks; remove the old
+    publisher signature, saved-request loader, schema module, and token transport.
+  - [ ] Migrate remaining legacy fixtures and suites; replace saved-request tampering
+    checks with direct semantic/capture checks. Full regression is currently failing.
 - [ ] Align authoring, maintenance, relationship build, help, and obsolete-syntax errors.
 - [ ] Update maintained guidance and current model descriptions.
 - [ ] Verify each write family, semantic rejection, preservation, races, and recovery.

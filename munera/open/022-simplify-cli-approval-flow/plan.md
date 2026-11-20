@@ -13,16 +13,13 @@
    The internal `apply_proposal` boundary is implemented and tested with revision,
    pin, init, change, retire, restore, reindex, and relationship-build proposals.
    Relationship build now exposes its existing proposal construction for reuse.
-   The temporary saved-preview adapter now delegates execution to `apply_proposal`;
-   cross-invocation checks remain in that adapter until its removal. All three
-   adapter callbacks and the adapter now return Proposal values directly. Next, switch
-   all three callers and their fixtures together before removing legacy transport.
-   Use `systura_cli.proposal_result` for the shared token-free result construction;
-   it is tested internally across all ordinary write families, including canonical
-   operation names, but is not yet connected to public dispatchers.
-   Keep validated proposal construction and execution-time rechecks separate from
-   removed cross-invocation preview binding. Remove obsolete token transport used
-   only by the old interface; do not remove capture or recovery data it shared.
+   All three public dispatchers now use `systura_cli.proposal_result`; the saved
+   request loader, adapter, token presentation, and schema module are removed.
+   Public family and semantic-input checks pass. Next, migrate the remaining legacy
+   fixtures and tests, replacing transport-tampering assertions with direct-input
+   or execution-capture checks. Do not restore compatibility transport for tests.
+   This separates runtime migration from the larger fixture conversion; the full
+   suite is not yet passing. Preserve capture and recovery validation.
 4. Align all write families with default preview and explicit `--apply`. Keep
    recovery explicit, semantic inputs required, and obsolete forms non-mutating.
    Update maintained guidance and examples; preserve historical task documents.

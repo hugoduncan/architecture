@@ -4,8 +4,7 @@
   check [--state head|working]  require exact relationship-TSV equality (default working)
   build                         preview working relationship-index regeneration
 
-  build --apply --preview FILE --token TOK
-                                publish a saved build preview through the shared
+  build --apply                  recompute current inputs and publish through the shared
                                 lock/journal publisher (systura_publish.py)
 
 Global options precede COMMAND: --root ROOT, --known-conflict FILE (repeatable;
@@ -17,7 +16,6 @@ recovery. Locks do not span invocations or coordinate external editors/Git.
 
 """
 
-from pathlib import Path
 import sys
 
 try:
@@ -46,13 +44,7 @@ def arguments(argv):
     check.add_argument("--state", choices=("head", "working"), default="working")
     build = commands.add_parser("build")
     build.add_argument("--apply", action="store_true")
-    build.add_argument("--preview", type=Path)
-    build.add_argument("--token")
-    args = parser.parse_args(argv)
-    if args.command == "build":
-        if not (args.apply and args.preview and args.token) and (args.apply or args.preview or args.token):
-            raise cli.Usage("build --apply requires --preview FILE and --token TOK")
-    return args
+    return parser.parse_args(argv)
 
 
 def proposal(root, head, operation):
@@ -77,9 +69,7 @@ def run(args, context):
     """Execute parsed arguments under the shared CLI operation lock."""
     root, head = context["root"], context["head"]
     context.update(root=root, head=head)
-    paths = cli.known_conflicts(args)
-    if args.command == "check" or not args.apply:
-        paths = paths or []
+    paths = cli.known_conflicts(args) or []
     if args.command == "check":
         # Same capture boundary as review reads (plan/snapshots.md step 5).
         known = conflicts.load(paths)
@@ -99,25 +89,8 @@ def run(args, context):
         return result
     operation = {"name": "build", "arguments": {}, "conflicts": paths}
 
-    def compute(paths):
-        return proposal(root, head, {**operation, "conflicts": paths})
-
-    if args.apply:
-        def fresh(paths):
-            return compute(paths)
-
-        applied = publish.apply(root, args.preview, args.token, operation, fresh)
-        _, catalogs, pending = capture.current_state(root, head)
-        selected = catalogs["working"]
-        result = cli.envelope(root, head, "working", "build", "write", pending, selected.diagnostics)
-        result.update(publish.presentation(*applied.publication_inputs(), True))
-    else:
-        publish.refuse_journal(root)
-        proposed = compute(operation["conflicts"])
-        result = cli.envelope(root, head, "working", "build", "preview",
-                              proposed.pending, proposed.diagnostics)
-        result.update(publish.presentation(*proposed.publication_inputs(), False))
-    return result
+    return cli.proposal_result(root, head, "build",
+                               lambda: proposal(root, head, operation), apply=args.apply)
 
 
 def main(argv=None):

@@ -393,3 +393,30 @@ passed 159 tests in 179.789 s using real Git/files without mocks. The adapter ra
 test retains execution-time refusal coverage. `git diff --check` passed. This is
 not evidence of public direct apply. A task-note update script had a syntax error;
 the corrected update is committed separately from the verified runtime change.
+
+
+## 2026-11-19 — Public direct-apply migration
+
+All three public dispatchers now use the shared direct-result boundary. Authoring
+uses pin/revision/init-marker; all ordinary writers preview by default and accept
+--apply. Omitted conflicts mean an empty list. Removed the saved-request adapter,
+loader, presentation/token helpers, Proposal tuple helper, and request-schema module.
+No dependencies or components added. Entry-point help now describes direct apply.
+No additional actor-step/PR metadata was supplied; Clojure checks do not apply.
+
+Public real-process tests now cover every ordinary write family, preview preservation,
+current-input revision apply, pending results, unchanged HEAD/index/unrelated bytes,
+and obsolete-syntax refusal. Existing capture/recovery tests remain; the temporary
+adapter test was removed. Tests use real Git/files, not mocks.
+
+Deviation: runtime and public-family migration is committed before the remaining
+legacy suite conversion. Those suites still call removed commands and inspect
+request/token fields. Next slice must migrate tests/systura_fixtures.py and affected
+suites listed in interface-plan.md, not reintroduce compatibility transport. Maintained
+guides and broad acceptance review remain open.
+
+Verification: python3 -m unittest tests.test_systura_direct_publication
+ tests.test_systura_authoring.SemanticInputUsageTests tests.test_systura_review
+ tests.test_systura_viewer_contract passed 41 tests in 25.902 s. Relationship check
+and git diff --check passed. Full unittest discovery failed in legacy suites and
+was stopped by the 120-second tool timeout; no full-suite success is claimed.

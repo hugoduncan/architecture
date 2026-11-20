@@ -4,8 +4,8 @@
 Read-only (no writes): current, resolve, history, status, find, node, graph,
 validate. --state selects HEAD or the working tree; default `head` except
 `status` (default `working`); resolve/history read retained history only.
-Preview commands (preview-*) write nothing; apply-pin, apply-revision and
-init-marker write working-tree files under the shared lock/journal (never stage).
+Authoring previews by default; --apply writes current inputs under the shared
+lock/journal, without staging. Saved-preview and token arguments are rejected.
 
   current ID [--state head|working]        selected metadata, committed reference, pending
   resolve ID@N [--commit FULL_SHA] [--content]
@@ -18,18 +18,12 @@ init-marker write working-tree files under the shared lock/journal (never stage)
                                            selected metadata, incoming/outgoing typed edges
   graph [--state head|working]             complete node/edge export (no freshness/approval)
   validate [--state head|working]          structural validation counts, incomplete pins
-  preview-pin SRC KIND TARGET --revision N --affirm-reconciled
+  pin SRC KIND TARGET --revision N --affirm-reconciled
       --source-classification non-material|prepared-material|new [--prepared-revision N]
-                                           preview pinning one depends-on/addresses edge
-  apply-pin --preview FILE --token TOK     publish a saved pin preview (shared lock/journal)
-  preview-revision ID (--material --reason continuing-requirement|complete-unknown
-      | --non-material) [--prepared-revision N]
-                                           preview the working revision marker
-  apply-revision --preview FILE --token TOK
-                                           publish a saved revision preview
-  preview-init-marker ID --path PATH       preview bounded new-definition initialization
-                                           at revision 1 (index row + relationship TSV)
-  init-marker --preview FILE --token TOK   publish a saved init preview
+      [--apply]                           reconcile one depends-on/addresses edge
+  revision ID (--material --reason continuing-requirement|complete-unknown
+      | --non-material) [--prepared-revision N] [--apply]
+  init-marker ID --path PATH [--apply]    initialize a new definition at revision 1
 
 Global options precede COMMAND: --root ROOT (worktree top level, default cwd),
 --known-conflict FILE (repeatable systura-conflicts/1 caller assertions; matching
@@ -93,7 +87,7 @@ def arguments(argv):
         commands.add_parser(name)
     for sub in (find, neighbour, commands.choices["graph"], commands.choices["validate"]):
         sub.add_argument("--state", choices=("head", "working"), default="head")
-    pin = commands.add_parser("preview-pin")
+    pin = commands.add_parser("pin")
     pin.add_argument("source")
     pin.add_argument("kind", choices=authoring.PIN_KINDS)
     pin.add_argument("target")
@@ -101,31 +95,24 @@ def arguments(argv):
     pin.add_argument("--affirm-reconciled", action="store_true")
     pin.add_argument("--source-classification", choices=authoring.CLASSIFICATIONS, required=True)
     pin.add_argument("--prepared-revision", type=positive)
-    apply_pin = commands.add_parser("apply-pin")
-    apply_pin.add_argument("--preview", required=True)
-    apply_pin.add_argument("--token", required=True)
-    revision = commands.add_parser("preview-revision")
+    revision = commands.add_parser("revision")
     revision.add_argument("id")
     judgment = revision.add_mutually_exclusive_group(required=True)
     judgment.add_argument("--material", action="store_true")
     judgment.add_argument("--non-material", action="store_true")
     revision.add_argument("--reason", choices=authoring.REASONS)
     revision.add_argument("--prepared-revision", type=positive)
-    apply_revision = commands.add_parser("apply-revision")
-    apply_revision.add_argument("--preview", required=True)
-    apply_revision.add_argument("--token", required=True)
-    init = commands.add_parser("preview-init-marker")
+    init = commands.add_parser("init-marker")
     init.add_argument("id")
     init.add_argument("--path", required=True)
-    apply_init = commands.add_parser("init-marker")
-    apply_init.add_argument("--preview", required=True)
-    apply_init.add_argument("--token", required=True)
+    for command in (pin, revision, init):
+        command.add_argument("--apply", action="store_true")
     args = parser.parse_args(argv)
-    if args.command == "preview-revision" and (args.reason is None) == args.material:
+    if args.command == "revision" and (args.reason is None) == args.material:
         raise cli.Usage("--reason is required exactly with --material")
-    if args.command == "preview-pin":
+    if args.command == "pin":
         if not args.affirm_reconciled:
-            raise cli.Usage("preview-pin requires --affirm-reconciled")
+            raise cli.Usage("pin requires --affirm-reconciled")
         if (args.prepared_revision is None) != (args.source_classification != "prepared-material"):
             raise cli.Usage("--prepared-revision is required exactly for --source-classification prepared-material")
     if args.command == "status" and (args.id is None) == (not args.all):
@@ -316,41 +303,15 @@ def init_request(args, root, head, paths):
     return authoring.init_proposal(root, head, authoring.init_arguments(args.id, args.path), paths)
 
 
-# scope -> (preview command, preview builder from args, proposal from saved arguments)
-FAMILIES = {"pin": ("preview-pin", pin_request, authoring.pin_proposal),
-            "revision": ("preview-revision", revision_request, authoring.revision_proposal),
-            "init-marker": ("preview-init-marker", init_request, authoring.init_proposal)}
-# init has no `apply-` prefix: `init-marker` is its explicit write (plan/cli.md).
-AUTHORING = {"preview-pin": "pin", "apply-pin": "pin",
-             "preview-revision": "revision", "apply-revision": "revision",
-             "preview-init-marker": "init-marker", "init-marker": "init-marker"}
+AUTHORING = {"pin": pin_request, "revision": revision_request, "init-marker": init_request}
 
 
 def author(args, root, head):
-    """Explicit preview/apply authoring through the shared publisher (plan/authoring.md)."""
-    scope = AUTHORING[args.command]
-    name, preview, proposal_of = FAMILIES[scope]
-    paths = cli.known_conflicts(args)
-    if args.command == name:
-        publish.refuse_journal(root)
-        proposal = preview(args, root, head, paths or [])
-        result = cli.envelope(root, head, "working", scope, "preview",
-                              proposal.pending, proposal.diagnostics)
-        result.update(publish.presentation(*proposal.publication_inputs(), False))
-        return result
-    saved = publish.load_preview(args.preview, args.token)["operation"]
-    if saved["name"] != name:
-        raise catalog.CatalogError("stale-preview", f"saved preview is not a {scope} preview", reason="operation")
-    operation = {**saved, "conflicts": paths}
-
-    def fresh(paths):
-        return proposal_of(root, head, saved["arguments"], paths)
-
-    applied = publish.apply(root, args.preview, args.token, operation, fresh)
-    _, catalogs, pending_ids = capture.current_state(root, head)
-    result = cli.envelope(root, head, "working", scope, "write", pending_ids, catalogs["working"].diagnostics)
-    result.update(publish.presentation(*applied.publication_inputs(), True))
-    return result
+    """Preview or publish current explicit inputs under the shared operation lock."""
+    paths = cli.known_conflicts(args) or []
+    return cli.proposal_result(root, head, args.command,
+                               lambda: AUTHORING[args.command](args, root, head, paths),
+                               apply=args.apply)
 
 
 def main(argv=None):

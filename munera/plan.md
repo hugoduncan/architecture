@@ -4,6 +4,7 @@
    — Follow task 021 with optional previews and direct explicit apply. Preserve
    semantic judgments and execution safety. Design and initial plan are written;
    design review and command mapping are recorded; model reconciliation is complete;
-   runtime implementation remains open.
+   direct-apply runtime and public family checks are implemented; legacy test migration,
+   maintained guides, and full regression remain open.
 
 Closed tasks are in [closed/](closed/).

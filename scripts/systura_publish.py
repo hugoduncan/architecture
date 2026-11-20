@@ -1,10 +1,7 @@
 """Shared Systura preview/apply publisher (Python 3.10+, task 012 S4, D28).
 
-One caller-carried, stateless round trip (plan/publication.md):
-
-  preview -> {request, token, changed, diffs}; stores nothing, writes nothing
-  apply   -> under the caller's operation lock: validate token, refuse journal, recapture,
-             recompute request, compare, journal, write, verify, drop journal
+Each invocation captures and validates current inputs. Direct publication rechecks
+that capture before journaled atomic writes. Optional previews are not write inputs.
 
 Every CLI operation holds the same nonblocking `systura-maintenance.lock`.
 Writers retain the `systura-maintenance.json` recovery journal. The stable lock
@@ -25,10 +22,8 @@ import tempfile
 
 try:
     from . import systura_catalog as catalog
-    from . import systura_request as request_schema
 except ImportError:
     import systura_catalog as catalog
-    import systura_request as request_schema
 
 CatalogError = catalog.CatalogError
 
@@ -42,10 +37,6 @@ class Proposal:
     after: dict[str, bytes | None]
     pending: list[str]
     diagnostics: tuple
-
-    def publication_inputs(self):
-        """The publisher's unchanged request/before/after callback contract."""
-        return self.request, self.before, self.after
 
 
 def error(code, message, **detail):
@@ -71,15 +62,6 @@ def strict_load(data):
     """Parse JSON allowing only objects/arrays/strings/integers/booleans/null."""
     return json.loads(data, object_pairs_hook=_unique, parse_float=_reject_float,
                       parse_constant=_reject_float)
-
-
-def canonical(value):
-    return json.dumps(value, sort_keys=True, separators=(",", ":"),
-                      ensure_ascii=False, allow_nan=False).encode("utf-8")
-
-
-def token(request):
-    return hashlib.sha256(canonical(request)).hexdigest()
 
 
 def sha256(data):
@@ -245,28 +227,6 @@ def diffs(before, after):
     return result
 
 
-def presentation(req, before, after, applied):
-    return {"operation": req["operation"], "request": req, "token": token(req),
-            "changed": [item["path"] for item in req["proposal"]],
-            "diffs": diffs(before, after), "applied": applied}
-
-
-def load_preview(path, supplied):
-    """Validate a saved preview response; return its request."""
-    try:
-        saved = strict_load(Path(path).read_bytes())
-    except (OSError, ValueError, UnicodeDecodeError) as problem:
-        raise error("usage", f"{path}: unreadable preview response: {problem}") from None
-    req = saved.get("request") if isinstance(saved, dict) else None
-    try:
-        request_schema.validate(req)
-    except ValueError:
-        raise error("usage", f"{path}: malformed preview request") from None
-    if saved.get("token") != supplied or token(req) != supplied:
-        raise error("stale-preview", "token does not match the saved preview request", reason="token")
-    return req
-
-
 # ---------------------------------------------------------------- lock/journal/publication
 
 def journal_path(root):
@@ -417,35 +377,6 @@ def recover(root):
             atomic_write(paths[name], old)
     journal.unlink()
     return sorted(states)
-
-
-# ---------------------------------------------------------------- round trip
-
-def apply(root, preview_path, supplied, operation, compute):
-    """Apply under the caller's operation lock.
-
-    `compute(paths)` -> Proposal from fresh inputs.
-
-    `operation` is the {name, arguments, conflicts} object recomputed from this
-    invocation's arguments; it must equal the saved one. `conflicts` None means
-    the caller omitted --known-conflict at apply: the saved paths stay mandatory.
-    `compute(conflict_paths)` recaptures those paths.
-    """
-    saved = load_preview(preview_path, supplied)
-    if operation["conflicts"] is None:
-        operation = {**operation, "conflicts": saved["operation"]["conflicts"]}
-    paths = operation["conflicts"]
-    if saved["repository"] != str(root):
-        raise error("stale-preview", "preview belongs to a different repository", reason="repository")
-    if saved["operation"] != operation:
-        raise error("stale-preview", "operation arguments differ from the saved preview", reason="operation")
-    refuse_journal(root)
-    proposed = compute(paths)
-    if proposed.request != saved:
-        raise error("stale-preview", "captured inputs or proposal changed since preview", reason="inputs")
-
-    # Temporary transport adapter; preserve the proposal through the execution boundary.
-    return apply_proposal(root, proposed, lambda: compute(paths))
 
 
 def apply_proposal(root, proposed, compute):
