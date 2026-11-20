@@ -112,9 +112,10 @@ without changing viewer confirmation policy. The audit found obsolete authoring
 diagnostic text and stale DCLI Entities trial descriptions. The diagnostic now names
 `init-marker`. The family index now explicitly limits DCLI revision 2 to its
 historical source baseline; its model files and revision remain unchanged. Internal capture operation
-descriptors retain their private names; public results use canonical command names. Full regression and acceptance review remain open.
-The full regression attempt failed and timed out; focused new-interface checks pass.
-Do not infer completion from the runtime switch alone.
+descriptors retain their private names; public results use canonical command names. Bounded regression now passes: all 331 CLI/viewer-contract tests and 18 viewer-process
+tests. Relationship validation reports exact indexes and no error diagnostics; 169
+links remain unassessed. Full browser discovery is not claimed. Final acceptance
+review remains open; do not infer completion from the runtime switch alone.
 
 ## Scope and exclusions
 

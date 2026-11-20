@@ -119,8 +119,8 @@ and lifetime remain open. Git tools retain diff, staging, and commit work.
 
 CLI-D2 selects optional preview and direct apply, replacing CLI-D1 and D14.
 Task 022 now implements direct `--apply` across all three entry points; saved-token
-transport is removed. Public family checks pass; legacy test migration, maintained
-guides, and full regression remain open.
+transport is removed. Test migration and maintained guides are complete. All 331 bounded CLI/viewer-contract
+tests and 18 viewer-process tests pass; final acceptance review remains open.
 The CLI retains the coordination mechanism of
 [CLI-D1](../systura/decisions/systura-cli/decisions/archived/CLI-D1-use-one-operation-lock-and-atomic-file-replacement.md):
 all repository CLI operations share one stable worktree lock, including reads and

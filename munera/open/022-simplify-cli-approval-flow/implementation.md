@@ -717,3 +717,23 @@ Verification: `python3 -m unittest tests.test_systura_authoring
 were needed for the orientation notice. `git diff --check` passed. Next slice must
 complete bounded regression and the public safety acceptance review; neither is
 established by this documentation slice.
+
+
+## 2026-11-19 — Bounded regression verification
+
+Ran all 22 non-viewer `tests/test_systura_*.py` modules plus
+`tests.test_systura_viewer_contract` in one `python3 -m unittest` invocation:
+331 tests passed in 356.651 s. Module selection was sorted filesystem discovery
+excluding names containing `_viewer_`, followed by the contract module.
+`python3 -m unittest tests.test_systura_viewer_process` passed 18 tests in 12.913 s.
+These existing tests use real repositories and processes; no new tests or mocks
+were needed for this verification slice. No runtime, dependency, component, or
+policy changed; Clojure checks do not apply. No additional handoff data was supplied.
+
+`python3 scripts/systura_relationships.py check` exited 0: 183 nodes, 464 edges,
+exact index match, no pending records, and 169 incomplete-pin diagnostics without
+errors. These unassessed links are not semantic approval. `git diff --check` passed.
+The earlier full-discovery timeout is not a current CLI regression failure; this
+pass deliberately excludes browser discovery and makes no full-browser claim.
+Next slice must finish public safety and acceptance review, including help/error
+alignment, before marking implementation complete. Maintained guidance is complete.

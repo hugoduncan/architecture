@@ -29,7 +29,7 @@
   - [x] Switch all three entry points and public family checks; remove the old
     publisher signature, saved-request loader, schema module, and token transport.
   - [x] Migrate remaining legacy fixtures and suites; replace saved-request tampering
-    checks with direct semantic/capture checks. Full regression remains unverified.
+    checks with direct semantic/capture checks. Bounded CLI regression now passes.
     - [x] Migrate revision tests to explicit inputs, current-state allocation, and
       obsolete-syntax refusal; retain unavailable-history and judgment coverage.
     - [x] Migrate init-marker tests to direct inputs, current-draft application,
@@ -47,7 +47,7 @@
     - [x] Remove or migrate remaining shared legacy fixture helpers and callers.
       Line-ending, unsafe-mode, numeric, model/storage, and catalog checks pass.
 - [ ] Align authoring, maintenance, relationship build, help, and obsolete-syntax errors.
-- [ ] Update maintained guidance and current model descriptions.
+- [x] Update maintained guidance and current model descriptions.
   - [x] Update the maintained revision-tooling authoring guide and check CLI help.
   - [x] Update navigation-maintenance for optional preview and direct apply.
   - [x] Update result-contract operation, input, coordination, and diagnostic pages.
@@ -71,5 +71,7 @@
   - [x] Verify competing public reads and maintenance calls remain locked out during
     direct publication recheck and result handling; verify release after success.
   - [ ] Complete public-interface safety acceptance review after migration.
-- [ ] Run relevant regressions, viewer read-contract checks, and model/link validation.
+- [x] Run relevant regressions, viewer read-contract checks, and model/link validation.
+  All 331 CLI/viewer-contract tests and 18 viewer-process tests pass; relationship
+  indexes match. Full browser discovery is outside this bounded verification.
 - [ ] Review acceptance evidence and record remaining limits.

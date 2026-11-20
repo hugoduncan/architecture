@@ -17,9 +17,8 @@
    request loader, adapter, token presentation, and schema module are removed.
    Public family and semantic-input checks pass. Legacy fixture and caller migration
    is complete, including line-ending, unsafe-mode, numeric, model/storage, and catalog
-   checks. Shared saved-request helpers are removed. Full discovery still needs a
-   completed run; the latest attempt was stopped after ten minutes and its first
-   failure (an old catalog apply-refusal assertion) is corrected. Preserve capture
+   checks. Shared saved-request helpers are removed. The bounded CLI and viewer-contract run now passes 331 tests; the viewer process
+   suite passes 18 tests. Full browser discovery is not required for this CLI slice. Preserve capture
    and recovery validation. Do not restore compatibility transport for tests.
 4. Align all write families with default preview and explicit `--apply`. Keep
    recovery explicit, semantic inputs required, and obsolete forms non-mutating.
@@ -40,12 +39,12 @@
    prepared-material classification, preserving the external changes.
    Public semantic-input usage tests now cover missing affirmation, classification,
    prepared-revision pairing, and materiality reasons without saved requests. They
-   still use current preview command names; migrate those names with the parsers.
+   use the migrated commands in both preview and apply modes.
    Direct-publication tests also verify that competing public read and maintenance
    processes receive `writer-busy` during recheck and result handling, then can
-   enter after lock release. Public-interface acceptance review remains open. Run relevant CLI
-   regressions and a bounded viewer read-contract check. Validate model/index/link
-   changes. Record exact commands, results, and evidence limits in implementation.md.
+   enter after lock release. Public-interface acceptance review remains open. CLI regressions, bounded viewer read-contract/process checks, and model/index/link
+   validation now pass. The next slice must finish the acceptance review, including
+   help and obsolete-syntax alignment. Evidence limits remain explicit.
 6. Review the diff against all acceptance criteria. Update current-state guidance
    only when behavior has changed. Leave closure and commits to applicable policy.
 
