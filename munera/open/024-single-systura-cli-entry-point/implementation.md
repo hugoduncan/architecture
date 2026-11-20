@@ -1,0 +1,18 @@
+# Implementation notes
+
+## 2026-11-19 — Task creation
+
+- The user requested consolidation after task 023 closed at `ccaff6d`. Worktree
+  inspection was clean; task 024 was the next unused task number.
+- Existing tools each compose a Decisions parser and invoke `systura_cli.main`.
+  That shared boundary owns early help, repository lookup, locking, journal admission,
+  and JSON reporting. Maintenance recovery is selected through `args.operation`.
+- The viewer adapter targets `systura_review.py` and inserts `decisions` before its
+  six supported read operations. Both executable path and command group must migrate.
+- Read the admission-observation and dispatcher-lock memories before planning.
+  Their direct-observation requirements are included in verification scope.
+- CLI-D4 explicitly describes a transitional interface. The plan requires a successor
+  decision and retirement rather than editing its established choice in place.
+- The design selects a thin unified routing component, with an explicit Entities
+  modeling obligation. No new model identity has been allocated and no runtime
+  implementation, model mutation, or test execution has occurred.
