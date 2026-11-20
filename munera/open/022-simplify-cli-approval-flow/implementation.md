@@ -793,3 +793,7 @@ not claimed. Recovery and external-write evidence limits remain explicit in the 
 
 - Addressed 1 review step: explicit command cases now check fixture-derived arguments, changed paths, diffs, and exact output bytes. No production proposal or diff helper supplies expectations.
 - The 44 direct-publication, operation-lock, and viewer-contract tests pass; `git diff --check` passes. All 3 test-review steps are complete. No runtime, component, or policy change.
+
+## 2026-11-19 — Independent test re-review
+
+- Added 1 step to be addressed.
