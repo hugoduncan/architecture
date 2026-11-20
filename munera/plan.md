@@ -13,7 +13,8 @@
    definitions and derived indexes under `systura/entities/`, with whole-model
    archive placement. EM-D12 selects exact TSV columns; EM-D13 selects model/entity
    fields; EM-D14 selects typed vocabulary sections and EM-D15 selects headed
-   relationship entries. Next: remaining key/local-ID/path grammar. Task 017 closed as superseded,
+   relationship entries. EM-D16 selects exact token/path grammar. Next: external
+   repository identification, extensions, and operations. Task 017 closed as superseded,
    not as implemented. Family naming is selected; tool implementation remains
    outside the completed design work.
 

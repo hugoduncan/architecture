@@ -10,7 +10,7 @@ EM-D10 uses the Decisions `<ID>@<revision>` form at model scope.
 | Entity at model revision | `SYSFCA-publication@3` | Entity within SYSFCA revision 3; no independent entity revision |
 
 Parse the revision at the final `@`. Require a positive decimal integer without
-leading zeroes and reserve `@` from identifiers. Remaining local-ID grammar is open.
+leading zeroes and reserve `@` from identifiers. EM-D16 specifies local-ID grammar.
 The model prefix identifies the owner, so an entity reference selects its owning
 model's revision and then the full entity ID.
 

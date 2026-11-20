@@ -65,8 +65,8 @@ from model-local links. Invalid target membership or undeclared decomposition ke
 cannot be repaired by name matching or historical fallback.
 
 This selects relationship syntax, not new relation meanings or an extension mechanism.
-Exact identifier/key tokens, path rules, repository identifier encoding, and operation
-details remain open. No Entities parser, store, or new software component is created.
+EM-D16 separately selects identifier/key tokens and path rules. Repository identifier
+encoding and operation details remain open. No Entities parser, store, or new software component is created.
 Complete requirement satisfaction and Addresses review remain separate.
 
 ## Relationships

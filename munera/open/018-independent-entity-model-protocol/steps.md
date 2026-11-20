@@ -32,7 +32,9 @@
   category-specific key resolution (EM-D14).
 - [x] Select headed source-owned relationship entries with optional scope/condition
   prose and existing link identities (EM-D15).
-- [ ] Select remaining key/local-ID/path rules.
+- [x] Select ASCII key/local-ID tokens and exact managed paths without silent
+  normalization (EM-D16).
+- [ ] Select repository identification for external citations and relationship extensions.
   No Entities store or tooling is implemented yet.
 - [ ] Specify discovery, maintenance, and structural/semantic validation operations.
 - [ ] Write the standalone protocol and complete its independent development model.

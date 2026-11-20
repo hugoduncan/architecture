@@ -14,7 +14,8 @@ shared storage rules, identity, authority, or lifecycle.
   definitions, local vocabulary, derived TSV indexes, and whole-directory retirement.
   EM-D12 selects fixed-column TSV encoding; EM-D13 selects model/entity fields.
   EM-D14 selects typed vocabulary sections and EM-D15 selects headed relationship
-  entries. Remaining key/local-ID/path grammar is open;
+  entries. EM-D16 selects token/path grammar. Repository identification and operations
+  remain open;
   no store or tooling is created.
 
 Equal model names across protocols do not establish identity or links. Decisions

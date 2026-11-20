@@ -1,7 +1,6 @@
 # Remaining decisions
 
-Remaining key/local-ID/path grammar
-and repository identifier encoding; relationship extensions; discovery, maintenance,
+Repository identifier encoding; relationship extensions; discovery, maintenance,
 and validation operations; standalone publication; and future cross-protocol reference
 integration. The selected boundary and prefixed identity scheme remain unchanged.
 

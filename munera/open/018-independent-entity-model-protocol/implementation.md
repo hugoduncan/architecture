@@ -9,3 +9,4 @@
 - [EM-D13 model/entity fields](implementation/record-fields.md).
 - [EM-D14 vocabulary format](implementation/vocabulary.md).
 - [EM-D15 relationship entries](implementation/relationships.md).
+- [EM-D16 identifiers and paths](implementation/identifiers-and-paths.md).

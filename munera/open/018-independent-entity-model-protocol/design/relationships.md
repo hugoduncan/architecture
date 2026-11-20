@@ -36,6 +36,5 @@ headings; conditions remain authoritative in the source definition. Existing rel
 meanings remain unchanged. Structural checks do not establish semantic adequacy.
 
 This differs deliberately from Decisions linked bullets: full target IDs already
-support local resolution and prose supports multi-line conditions. Exact token/path
-rules, repository identifier encoding, extension mechanism, and operation details
-remain open. No parser/store is created. See [relationship cases](../model-boundary-examples/relationships.md).
+support local resolution and prose supports multi-line conditions. EM-D16 selects exact token/path rules. Repository identifier encoding, extension
+mechanism, and operation details remain open. No parser/store is created. See [relationship cases](../model-boundary-examples/relationships.md).

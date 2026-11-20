@@ -52,7 +52,7 @@ changing the generation method alone does not decide identity.
 - Canonical entity ID: `<model-id>-<local-id>`, for example `SYSFCA-publication`.
   Local suffixes are unique within their model and never reassigned. Store and
   reference the full prefixed ID, including link targets; do not rely on implicit
-  model context. Detailed local-token grammar remains open.
+  model context. EM-D16 specifies local-token grammar.
 - Model IDs identify models independently of names, paths, and current methods.
   A semantic mnemonic does not require changing ID when descriptive wording or
   method changes. Renaming a display name is not changing an identifier.
@@ -127,17 +127,14 @@ and decomposition-key sections, with substantive definitions and typed resolutio
 [EM-D15 relationship rules](design/relationships.md) use typed level-three headings
 with bare targets and optional substantive scope/condition prose.
 
+## Selected identifiers and paths
+
+[EM-D16 token/path rules](design/identifiers-and-paths.md) select ASCII IDs/keys and
+exact managed paths without silent normalization.
+
 ## Entity content and links
 
-The [carry-forward review](carry-forward-review.md) explicitly retains task 017's
-cohesive entity definition, one common record, optional overlapping labels, useful
-partial definitions, six relationship meanings, and source-owned links. These apply
-inside each model. Data and operations need not be split; extraction stops at
-functions and abstractions defining data, operations, or both. Link identity is
-model-scoped source/type/target, plus decomposition key for Part of.
-
-Detailed fields for model storage, versions, and provenance remain separate from
-the settled logical content. Do not invent automatic equivalence across models.
+See [retained entity and link semantics](design/entity-content.md).
 
 ## Out of scope
 

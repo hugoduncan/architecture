@@ -16,7 +16,7 @@ declare entries. Vocabulary remains in the whole-model revision unit.
 - Kind labels and decomposition keys have separate model-local namespaces.
 - A key is unique within its category and model. The same spelling may occur in
   both categories; usage determines the category. Keys are case-sensitive; exact
-  token grammar remains open.
+  token grammar is selected by EM-D16.
 - Entity Kind labels resolve only against Kind labels. Part-of keys resolve only
   against Decomposition keys, within the same model occurrence.
 - Every used key must be declared. Unused definitions are allowed; they do not
@@ -36,6 +36,6 @@ revision after review. Do not silently rename keys or update their uses while
 assuming meaning/identity are unchanged. Review the whole result and keep definitions
 and references consistent.
 
-EM-D15 selects relationship-entry syntax. Exact key/local-ID grammar, path rules, repository
-identifier encoding, and operation details remain open. No parser/store is created.
+EM-D15 selects relationship-entry syntax. EM-D16 selects key/local-ID grammar and path rules. Repository identifier encoding
+and operation details remain open. No parser/store is created.
 See [vocabulary cases](../model-boundary-examples/vocabulary.md).

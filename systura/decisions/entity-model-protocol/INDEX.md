@@ -72,8 +72,12 @@ Using Systura Decisions for these records does not couple model lifecycle to dec
   source-owned assertions with typed headings, bare full targets, Part of keys,
   and optional scope/condition prose under existing link identities.
 
-Addresses links are unassessed; structural validity is not approval. Remaining
-key/local-ID/path grammar, operations, publication, and cross-protocol
+- [EM-D16 — Restricted identifiers and managed paths](decisions/EM-D16-restrict-identifiers-and-managed-paths.md):
+  ASCII token grammar, exact path matching, reserved archive placement, and no
+  silent normalization or symlink components.
+
+Addresses links are unassessed; structural validity is not approval. Repository
+identification, extensions, operations, publication, and cross-protocol
 integration remain incomplete. No Entities store or tooling is implemented.
 [Task 018](../../../munera/open/018-independent-entity-model-protocol/design.md) tracks
 that work and reviews the prior task's entity/link choices for the new scope.
