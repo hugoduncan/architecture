@@ -81,3 +81,9 @@
 - These three re-reviews establish design-level findings only. `plan.md` and
   `steps.md` were deliberately not reviewed; agreement with the revised design
   remains for plan review. No runtime verification was performed in these passes.
+
+## 2026-11-19 — Plan ambiguity review
+
+- No new actionable ambiguity feedback. Reviewed `plan.md` and read-only `steps.md`
+  against the full design and referenced source, tests, and contracts. No new design
+  steps; no runtime tests were run.
