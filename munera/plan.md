@@ -11,7 +11,8 @@
    identity/material allocation conflicts. ID-at-model-revision citations use separate
    exact-commit context; model links remain bare full IDs. EM-D11 selects Markdown
    definitions and derived indexes under `systura/entities/`, with whole-model
-   archive placement. Next: exact record/index grammar. Task 017 closed as superseded,
+   archive placement. EM-D12 selects exact TSV columns and encoding. Next: Markdown
+   fields, authored link syntax, and remaining identifier/path grammar. Task 017 closed as superseded,
    not as implemented. Family naming is selected; tool implementation remains
    outside the completed design work.
 

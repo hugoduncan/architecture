@@ -94,7 +94,8 @@ The selected components are the model header, entity definition files, local
 vocabulary, and three derived catalog roles. Their authority and lifecycle boundaries
 are specified here; no software component or Entities store is implemented.
 
-Exact TSV columns, Markdown fields, link grammar, remaining identifier/path rules,
+EM-D12 separately selects exact TSV columns and encoding. Markdown fields, authored
+link grammar, remaining identifier/path rules,
 and repository identifier encoding remain separate record-syntax work. Discovery,
 maintenance, validation operations, standalone publication, and cross-protocol
 integration remain incomplete. This choice does not imply complete requirement

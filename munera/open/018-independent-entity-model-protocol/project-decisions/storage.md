@@ -19,6 +19,5 @@
 - **Consequences:** Retired models remain editable; Git retains exact occurrences.
   Historical reads use historical catalogs/paths. Decisions does not discover or
   own Entities records. The header, entity files, vocabulary, and derived catalogs
-  are modeled design components in EM-D11, not implemented software. Exact columns,
-  fields, link/identifier/path grammar, and repository identifier encoding remain
-  open. No Entities store or tooling is created.
+  are modeled design components in EM-D11, not implemented software. EM-D12 selects exact index columns and encoding. Markdown
+  fields, link/identifier/path grammar, and repository identifier encoding remain open. No Entities store or tooling is created.

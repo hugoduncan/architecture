@@ -24,8 +24,10 @@
   bare full IDs for model-local links (EM-D10).
 - [x] Select Markdown/derived-TSV layout under `systura/entities/`, model-local
   vocabulary, and whole-directory retirement (EM-D11).
-- [ ] Select exact TSV columns, Markdown fields, link grammar, and remaining
-  identifier/path rules. No Entities store or tooling is implemented yet.
+- [x] Select fixed-column UTF-8 TSV catalogs, relation tokens, empty non-part-of
+  key fields, uniqueness, and consistency rules (EM-D12).
+- [ ] Select Markdown fields, authored link grammar, and remaining identifier/path
+  rules. No Entities store or tooling is implemented yet.
 - [ ] Specify discovery, maintenance, and structural/semantic validation operations.
 - [ ] Write the standalone protocol and complete its independent development model.
 - [ ] Review requirement satisfaction without claiming unsupported tooling.

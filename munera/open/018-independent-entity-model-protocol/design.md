@@ -107,6 +107,11 @@ with separate exact-commit context. Model-local links remain bare full entity ID
 [EM-D11 storage rules](design/storage.md) select Markdown definitions and derived
 TSV indexes under `systura/entities/`, with whole-directory retirement.
 
+## Selected indexes
+
+[EM-D12 index rules](design/indexes.md) select fixed-column UTF-8 TSV catalogs
+without headers, with a fourth decomposition-key field on relationship rows.
+
 ## Entity content and links
 
 The [carry-forward review](carry-forward-review.md) explicitly retains task 017's
