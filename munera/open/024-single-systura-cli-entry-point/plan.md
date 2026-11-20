@@ -55,10 +55,12 @@ help examples, invalid execution arguments, globals, and literal operands. Migra
 only the test support needed for this slice. Remove old executable routes and test
 removed paths separately from retained internal modules.
 
-Parser preparation is complete: each capability exposes `register_commands(parser)`;
-review and maintenance also expose `validate_arguments(args)`. The existing entries
-use these functions until unified routing replaces them. Continue slice 2 with the
-public router, help selection, raw admission tests, and legacy-entry removal.
+Parser composition and unified routing are implemented. `scripts/systura.py` calls
+capability handlers through the shared invocation owner. T4 help uses the composed
+parser paths and shared global-option names. Focused outside-Git process tests pass.
+Continue slice 2 with all-operation fixture coverage, the remaining raw admission
+matrix and barrier tests, and legacy-entry removal. Existing callers still use old
+entries until migration; they are not acceptance evidence for the new route.
 
 ### 3. Execution safety and operation contracts
 

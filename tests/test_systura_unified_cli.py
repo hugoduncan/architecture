@@ -1,0 +1,81 @@
+"""Unified argument admission through real processes, without mocks."""
+
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+
+ENTRY = Path(__file__).resolve().parents[1] / 'scripts/systura.py'
+
+
+class UnifiedAdmissionTests(unittest.TestCase):
+    def call(self, words):
+        with tempfile.TemporaryDirectory() as directory:
+            trace = Path(directory) / 'trace'
+            result = subprocess.run([sys.executable, str(ENTRY), *words], cwd=directory,
+                                    env={**os.environ, 'GIT_TRACE': str(trace)},
+                                    capture_output=True, text=True, timeout=10)
+            result.git_trace = trace.read_text() if trace.exists() else ''
+            return result
+
+    def test_help_selects_leading_path_without_git(self):
+        cases = [
+            ([], ''),
+            (['decisions'], ' decisions'),
+            (['decisions', 'review'], ' decisions review'),
+            (['decisions', 'review', 'graph'], ' decisions review graph'),
+            (['--root', 'review', 'decisions', 'maintain'], ' decisions maintain'),
+            (['--root=review', '--known-conflict=maintain', '--known-conflict',
+              'relationships', 'decisions'], ' decisions'),
+            (['decisions', 'unknown', 'review'], ' decisions'),
+            (['decisions', 'review', 'unknown', 'graph'], ' decisions review'),
+            (['--bad', 'decisions', 'review'], ''),
+            (['decisions', '--root', '/tmp', 'review'], ' decisions'),
+            (['--root'], ''),
+            (['decisions', 'review', 'graph', '--bad'], ' decisions review graph'),
+            (['decisions', '--', 'review', 'graph'], ' decisions'),
+        ]
+        for flag in ('-h', '--help'):
+            for words, depth in cases:
+                # A leading help flag still permits recognition of later selectors.
+                with self.subTest(words=words, flag=flag):
+                    result = self.call([flag, *words])
+                    self.assertEqual(0, result.returncode, result.stderr)
+                    self.assertEqual('', result.git_trace)
+                    self.assertEqual('', result.stderr)
+                    self.assertTrue(result.stdout.startswith('usage: systura.py' + depth + ' '),
+                                    result.stdout)
+            for words, depth in [(['decisions', flag, 'review'], ' decisions review'),
+                                 (['--root', flag, 'decisions', 'review'], '')]:
+                result = self.call(words)
+                self.assertEqual(0, result.returncode)
+                self.assertEqual('', result.git_trace)
+                self.assertTrue(result.stdout.startswith('usage: systura.py' + depth + ' '))
+
+    def test_invalid_execution_never_admits_repository(self):
+        for words in ([], ['decisions'], ['decisions', 'review'], ['entities'], ['analysis'],
+                      ['decisions', 'graph'], ['decisions', 'maintenance', 'reindex'],
+                      ['decisions', '--root', '.', 'review', 'graph'],
+                      ['decisions', 'review', 'status'],
+                      ['decisions', 'maintain', 'recover'],
+                      ['decisions', 'relationships', 'check', '--apply']):
+            with self.subTest(words=words):
+                result = self.call(words)
+                self.assertEqual(2, result.returncode)
+                self.assertEqual('', result.git_trace)
+                self.assertEqual('', result.stderr)
+                body = json.loads(result.stdout)
+                self.assertEqual(('systura/2', 'usage', None),
+                                 (body['format'], body['error']['code'], body['repository']))
+
+    def test_valid_paths_and_literal_help_operand_reach_git(self):
+        for words in (['review', 'graph'], ['maintain', 'recover', '--apply'],
+                      ['relationships', 'check'], ['review', 'current', '--', '--help']):
+            with self.subTest(words=words):
+                result = self.call(['decisions', *words])
+                self.assertEqual(2, result.returncode)
+                self.assertIn('rev-parse', result.git_trace)
+                self.assertEqual('systura/2', json.loads(result.stdout)['format'])

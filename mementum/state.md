@@ -47,7 +47,10 @@ closed as superseded, not implemented.
 [CLI-D3](../systura/decisions/systura-cli/decisions/CLI-D3-use-one-cli-with-explicit-protocol-command-groups.md)
 selects one public CLI with explicit `decisions` and `entities` command groups,
 separate protocol logic, and room for later cross-protocol operations such as analysis.
-The unified CLI and Entities tooling are not implemented. Task 023 now requires
+Task 024 adds `scripts/systura.py` with `decisions review|maintain|relationships`
+routing and hierarchical help. Caller migration, legacy-entry removal, full safety
+verification, and the UCLI model remain incomplete. Entities tooling is not implemented.
+Task 023 requires
 positional `decisions` after global options on the three existing entry points.
 Viewer reads and maintained guidance use the scoped public CLI.
 [CLI-D4](../systura/decisions/systura-cli/decisions/CLI-D4-require-explicit-decisions-selection-on-current-entry-points.md)

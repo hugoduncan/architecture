@@ -139,3 +139,25 @@
   The public router, T4 help, raw admission coverage, and removal of legacy entries
   remain in slice 2. Old entries remain temporarily for regression continuity;
   this pass does not establish the unified public interface.
+
+## 2026-11-19 — Slice 2 unified router and help
+
+- Added `scripts/systura.py`: parser paths select capability handlers directly under
+  `systura_cli.main`. No subprocess forwarding or nested dispatch was introduced.
+  Protocol/group selectors remain separate from command/operation handler fields.
+- Shared invocation accepts a help-text callback. The router selects help from the
+  composed parser paths and shared global names before repository admission. No
+  dependency, result schema, lock path, or journal format changed.
+- Real-process tests cover four help levels, T4 fallback/value/delimiter cases,
+  semantic rejection, and Git-trace positive controls for all groups and a literal
+  help operand. Tests use no mocks. No Clojure or Babashka code was changed.
+- Verification: `python3 -m unittest tests.test_systura_unified_cli
+  tests.test_systura_parser_composition tests.test_systura_protocol_scope`: 11 tests,
+  7.938 seconds, exit 0. `python3 -m unittest tests.test_systura_review
+  tests.test_systura_maintain`: 53 tests, 104.628 seconds, exit 0. No failures.
+  A real working-tree `decisions review graph --state working` call returned
+  `systura/2`, scope `complete`, no error, exit 0.
+- P2's selected routing component now exists; its enduring Decisions record and UCLI
+  model remain required in slice 5. Design is unchanged. Legacy executable routes
+  remain temporarily; remove them and migrate callers in the remaining slices.
+  All-operation fixture coverage and lock/journal admission evidence are still open.

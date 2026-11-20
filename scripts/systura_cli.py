@@ -28,10 +28,13 @@ class Parser(argparse.ArgumentParser):
         raise Usage(message)
 
 
+GLOBAL_OPTIONS = ("--root", "--known-conflict")
+
+
 def parser(prog, doc):
     result = Parser(prog=prog, description=doc, formatter_class=argparse.RawDescriptionHelpFormatter)
-    result.add_argument("--root", type=Path, default=Path.cwd())
-    result.add_argument("--known-conflict", action="append", dest="known_conflict", metavar="FILE")
+    result.add_argument(GLOBAL_OPTIONS[0], type=Path, default=Path.cwd())
+    result.add_argument(GLOBAL_OPTIONS[1], action="append", dest="known_conflict", metavar="FILE")
     return result
 
 
@@ -108,7 +111,7 @@ def main(arguments, run, doc, argv=None):
     argv = sys.argv[1:] if argv is None else argv
     options = argv[:argv.index("--")] if "--" in argv else argv
     if "-h" in options or "--help" in options:
-        print(doc)
+        print(doc(argv) if callable(doc) else doc)
         return 0
     context = {}
     try:
