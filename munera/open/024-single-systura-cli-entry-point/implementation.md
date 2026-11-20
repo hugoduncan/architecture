@@ -498,3 +498,22 @@
 - Design and selected choices remain unchanged. Next: migrate maintained guidance
   and orientation, then run final acceptance suites and reference audit. Existing
   Addresses links remain unassessed. No blocker or separate actor-step metadata.
+
+
+## 2026-11-19 — Slice 5 guidance migration
+
+- Migrated maintained CLI examples, result/help contract, viewer prerequisites, and
+  orientation to explicit unified groups. Corrected the shared boundary docstring;
+  runtime behavior is unchanged. Skills/workflows contain no old script references.
+- Kept KAOS verification and CLI tooling-observation commands as dated historical
+  evidence. Closed tasks, retained fixtures, and DCLI/SCLI model bytes are unchanged.
+  UCLI source evidence remains tied to its recorded commit; the later shared-module
+  change is a docstring only. Final repository-wide classification remains in slice 6.
+- Verification: `python3 -m unittest tests.test_systura_unified_cli
+  tests.test_systura_legacy_entries tests.test_systura_viewer_contract`: 27 tests,
+  20.237 seconds, exit 0, no failures or skips. `git diff --check` passed. Existing
+  real-process checks were sufficient; no new tests or mocks were needed.
+- Design and selected decisions remain unchanged. No component, dependency, schema,
+  or Clojure/Babashka change. No separate actor-step worktree or PR data was supplied.
+  Next: run the filesystem-discovered acceptance suites and final reference audit;
+  this focused run does not establish complete task acceptance. No blocker found.

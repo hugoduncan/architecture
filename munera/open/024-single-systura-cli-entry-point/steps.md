@@ -59,7 +59,7 @@ complete these items.
 - [x] Recheck UCLI uniqueness across active, archived, and retained model catalogs; report any collision and stop model creation rather than choose another ID.
 - [x] Author UCLI model/entity definitions and local vocabulary under the Entities rules with P3's purpose, membership rule, exclusions, and source evidence.
 - [x] Derive UCLI catalogs and check local relationships, IDs, paths, revision, and source coverage; verify DCLI/SCLI content is unchanged and record verification limits.
-- [ ] Update maintained CLI/viewer guidance, skills/workflows, and orientation to the new grammar; retain historical evidence and unsupported-feature/maturity notices.
+- [x] Update maintained CLI/viewer guidance, skills/workflows, and orientation to the new grammar; retain historical evidence and unsupported-feature/maturity notices.
 
 ## Slice 6 — Acceptance and audit
 

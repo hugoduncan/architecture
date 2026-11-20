@@ -14,7 +14,8 @@ and SHA references are rejected as usage errors. Historical
 `systura/decisions/assessments/`, but are never read or written by these commands.
 Retained numbered catalogs remain readable at legacy paths.
 
-Use Python 3.10+ and Git. Global options precede the required `decisions` selector:
+Use Python 3.10+ and Git. Use `scripts/systura.py decisions GROUP OPERATION`, where
+GROUP is `review`, `maintain`, or `relationships`. Global options precede `decisions`:
 `--root /absolute/worktree` (must be the worktree top level; default cwd) and repeatable
 `--known-conflict FILE`. Invocations print one JSON object on stdout; success,
 including outstanding freshness, exits **0**; every tool-produced error exits **2**.
@@ -56,9 +57,9 @@ These are CLI choices, not protocol concurrency requirements.
 ## Read revisions and history
 
 ```sh
-python3 scripts/systura_review.py decisions current R6 [--state head|working]
-python3 scripts/systura_review.py decisions resolve R6@2 [--commit FULL_SHA] [--content]
-python3 scripts/systura_review.py decisions history R6 [--content]
+python3 scripts/systura.py decisions review current R6 [--state head|working]
+python3 scripts/systura.py decisions review resolve R6@2 [--commit FULL_SHA] [--content]
+python3 scripts/systura.py decisions review history R6 [--content]
 ```
 
 Each definition carries exactly one canonical revision marker. `current` reports the
@@ -74,8 +75,8 @@ history before numbering adoption is prehistory, not corruption.
 ## Direct freshness
 
 ```sh
-python3 scripts/systura_review.py decisions status R10 [--state head|working]
-python3 scripts/systura_review.py decisions status --all
+python3 scripts/systura.py decisions review status R10 [--state head|working]
+python3 scripts/systura.py decisions review status --all
 ```
 
 Status reads authored Depends on and Addresses edges, not the relationship index. It
@@ -87,10 +88,10 @@ matching numbers. Adverse prose remains visible and is never cleared.
 ## Discovery and graph data
 
 ```sh
-python3 scripts/systura_review.py decisions find 'title text' [--id] [--state head|working]
-python3 scripts/systura_review.py decisions node R6 [--content] [--state head|working]
-python3 scripts/systura_review.py decisions graph [--state head|working]
-python3 scripts/systura_review.py decisions validate [--state head|working]
+python3 scripts/systura.py decisions review find 'title text' [--id] [--state head|working]
+python3 scripts/systura.py decisions review node R6 [--content] [--state head|working]
+python3 scripts/systura.py decisions review graph [--state head|working]
+python3 scripts/systura.py decisions review validate [--state head|working]
 ```
 
 These read a coherent HEAD (default) or captured working snapshot and fail with
@@ -106,10 +107,10 @@ publish against current inputs in one invocation. A prior preview is optional:
 
 ```sh
 # Optional inspection; does not bind the later write.
-python3 scripts/systura_review.py decisions pin D5 depends-on D1 --revision 1 \
+python3 scripts/systura.py decisions review pin D5 depends-on D1 --revision 1 \
   --affirm-reconciled --source-classification non-material
 # Explicit publication; no saved response or token is needed.
-python3 scripts/systura_review.py decisions pin D5 depends-on D1 --revision 1 \
+python3 scripts/systura.py decisions review pin D5 depends-on D1 --revision 1 \
   --affirm-reconciled --source-classification non-material --apply
 ```
 
@@ -152,14 +153,14 @@ Matching `ID@N` identities block affected reads and writes with `known-conflict`
 `find`/`node`/`graph`/`validate`, build and recovery do not resolve identities.
 Tools never discover semantic conflicts.
 
-## Related entry points
+## Related capability groups
 
-`systura_relationships.py decisions check [--state head|working]` requires the logical
+`systura.py decisions relationships check [--state head|working]` requires the logical
 three-column relationship TSV to match exactly; it reports `validate`'s counts plus
 `index_matches: true` and rechecks its capture like other reads. `build` previews regeneration, and
 `build --apply` publishes regeneration from current inputs. For pin-preserving title/path
 changes, retire/restore lifecycle allocation, reindex and `recover --apply`, see
-[navigation maintenance](navigation-maintenance.md) and `systura_maintain.py --help`.
+[navigation maintenance](navigation-maintenance.md) and `systura.py decisions maintain --help`.
 
 ## Limits
 

@@ -104,7 +104,7 @@ def error_result(context, code, message, detail=None, diagnostics=()):
 def main(arguments, run, doc, argv=None):
     """Parse, lock, capture, and run one repository operation; errors exit 2.
 
-    All three entry points share this boundary. Help/argument parsing need no lock.
+    All capability groups share this boundary. Help/argument parsing need no lock.
     The lock covers reads, previews, writes, recovery and post-write validation,
     never human review between invocations. Model reads refuse unfinished journals.
     """

@@ -122,8 +122,8 @@ maintenance cost. Archives are not frozen snapshots; Git retains earlier text.
 
 ## Commands
 
-`scripts/systura_relationships.py decisions check|build` validates the numbered/pinned grammar,
-including Refines, and checks or previews the derived TSV; `scripts/systura_review.py`
+`scripts/systura.py decisions relationships check|build` validates the numbered/pinned grammar,
+including Refines, and checks or previews the derived TSV; `scripts/systura.py decisions review`
 provides current/resolve/history/status/find/node/graph/validate and explicit
 authoring. See [usage](systura-decisions-protocol/revision-tooling.md). Structural validation never
 establishes semantic refinement, approval, or review completion.

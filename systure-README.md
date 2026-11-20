@@ -100,16 +100,17 @@ old preview/apply command forms and saved-request arguments are rejected, not ad
 The `systura/2` read contract and viewer reads are unchanged. See the [current result contract](systura/decisions/systura-cli/result-contract.md)
 for compatibility and input boundaries.
 
-Task 023 requires the positional `decisions` selector on all three entry points,
-after global options and before the operation. For example:
+Task 024 provides one entry, `scripts/systura.py`, with `decisions` followed by
+`review`, `maintain`, or `relationships`, then the operation. Global options precede
+`decisions`. For example:
 
 ```sh
-python3 scripts/systura_review.py --root /absolute/worktree decisions graph --state working
+python3 scripts/systura.py --root /absolute/worktree decisions review graph --state working
 ```
 
 Unscoped operations are rejected. Top-level `--help` remains available without a
-selector or repository. Executable consolidation, Entities operations, and analysis
-remain unimplemented. See the [current command contract](systura/decisions/systura-cli/result-contract.md#explicit-protocol-selection)
+selector or repository. Old executable routes are removed without aliases. Entities
+operations and analysis remain unimplemented. See the [current command contract](systura/decisions/systura-cli/result-contract.md#explicit-protocol-selection)
 for the invocation rules. This change does not alter the `systura/2` result format.
 
 ## Decisions storage and retained reads

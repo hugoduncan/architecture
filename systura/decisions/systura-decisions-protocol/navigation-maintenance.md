@@ -19,13 +19,13 @@ Semantic judgments and pin-preserving repair remain protocol obligations.
 
 ```sh
 # Optional preview; it does not bind a later write.
-python3 scripts/systura_maintain.py decisions change R0 --title 'Corrected requirement title' --non-material
+python3 scripts/systura.py decisions maintain change R0 --title 'Corrected requirement title' --non-material
 # Direct apply; no saved response or token is required.
-python3 scripts/systura_maintain.py decisions change R0 --title 'Corrected requirement title' --non-material --apply
-python3 scripts/systura_maintain.py decisions change R0 --path systura/decisions/systura-decisions-protocol/requirements/R0-new-slug.md --non-material
-python3 scripts/systura_maintain.py decisions retire R0
-python3 scripts/systura_maintain.py decisions restore R0
-python3 scripts/systura_maintain.py decisions reindex --non-material
+python3 scripts/systura.py decisions maintain change R0 --title 'Corrected requirement title' --non-material --apply
+python3 scripts/systura.py decisions maintain change R0 --path systura/decisions/systura-decisions-protocol/requirements/R0-new-slug.md --non-material
+python3 scripts/systura.py decisions maintain retire R0
+python3 scripts/systura.py decisions maintain restore R0
+python3 scripts/systura.py decisions maintain reindex --non-material
 ```
 
 These are command examples, not instructions to retire R0. Add `--apply` to an
@@ -70,7 +70,7 @@ and rebase outgoing links in moved definitions. Canonical `ID — Title` labels 
 updated; other labels are preserved. Version references and assessment JSON are not
 touched. Non-material repairs keep each source's `Revision:` number and every pin;
 only retire/restore allocate a new revision. Afterwards run
-`python3 scripts/systura_review.py decisions status --all` to see which pins are now stale, and
+`python3 scripts/systura.py decisions review status --all` to see which pins are now stale, and
 re-pin only after an explicit review (`pin ... --apply`).
 
 ## Markdown boundary
@@ -114,7 +114,7 @@ A crash can leave a partial change and the journal. Every repository operation e
 recovery, including reads, fails `recovery-required` until you inspect it and recover:
 
 ```sh
-python3 scripts/systura_maintain.py decisions recover --apply
+python3 scripts/systura.py decisions maintain recover --apply
 ```
 
 Recovery restores the original bytes only when every touched path still matches a
@@ -133,8 +133,8 @@ Updates use a temporary file in the destination directory, flush its data, then
 publication uses the journal; no multi-file atomicity or power-loss durability guarantee
 is claimed. The detailed journal is CLI implementation policy, not a protocol format.
 
-After applying, inspect `git diff`, run `systura_relationships.py decisions check` and
-`systura_review.py decisions validate`/`decisions status --all`, and
+After applying, inspect `git diff`, run `systura.py decisions relationships check` and
+`systura.py decisions review validate`/`decisions review status --all`, and
 commit only with authorization. Commit retirement and restoration separately when
 both lifecycle states must remain inspectable. Pin advancement is separate authored
 review (`pin ... --apply`), never an automatic consequence of maintenance.

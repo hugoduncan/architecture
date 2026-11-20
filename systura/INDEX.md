@@ -21,6 +21,9 @@ shared storage rules, identity, authority, or lifecycle.
   commands. The independent
   [SCLI trial](entities/cli-boundary/model.md) retains its narrower shared-boundary
   purpose. Initial recorded revisions are DCLI 2 and SCLI 1; neither imports the other's entities.
+  The independent [UCLI model](entities/unified-cli-routing/model.md) describes
+  unified routing at its recorded source baseline. Its presence does not establish
+  runtime conformance.
   The [development description](decisions/entity-model-protocol/INDEX.md) uses
   Decisions; it is not Entities model data. [Task 018](../munera/closed/018-independent-entity-model-protocol/design.md)
   has completed specification coverage and review; see its

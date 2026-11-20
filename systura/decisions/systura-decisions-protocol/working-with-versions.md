@@ -12,8 +12,8 @@ and guarded authoring; acceptance review is pending. Old SHA/event commands are 
 At adoption every indexed definition received a committed revision-1 baseline and
 reviewed links were pinned, with unresolved/adverse links left unassessed; pin
 publication is recorded separately from the baseline. See [adoption](../baseline-adoption/INDEX.md).
-Current totals are not recorded here: run `python3 scripts/systura_review.py decisions validate`
-(node/edge counts) or `decisions status --all` (per-edge freshness). No SHA/event command
+Current totals are not recorded here: run `python3 scripts/systura.py decisions review validate`
+(node/edge counts) or `decisions review status --all` (per-edge freshness). No SHA/event command
 compatibility or general migration command is supplied. Legacy numbered catalogs
 remain readable at their original indexed paths.
 

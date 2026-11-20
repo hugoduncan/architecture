@@ -135,7 +135,9 @@ logical targets preserved. UCLI uniqueness was rechecked at 2b855ed: current and
 allocate only DCLI and SCLI. See the allocation record for scope and limits.
 UCLI revision 1 now contains 9 entities and 19 local relationships; structural,
 source, and historical-model preservation checks pass within the limits in
-[ucli-verification.md](ucli-verification.md). Guidance migration remains open.
+[ucli-verification.md](ucli-verification.md). Maintained guidance now uses the unified grammar; skills/workflows contain no legacy
+script references. Historical observation records remain unchanged. Final reference
+classification and full acceptance runs remain in slice 6.
 The three new Addresses links remain explicitly unassessed.
 
 ### 6. Acceptance evidence and final audit
