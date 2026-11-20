@@ -30,9 +30,11 @@ review. It is closed as completed on user instruction; see
 Addresses links remain unassessed. No Entities tooling or runtime conformance is
 claimed. Concrete cross-protocol citation embedding remains outside that task.
 
-The [DCLI model](../systura/entities/decisions-cli/model.md) describes all three
+The [DCLI model](../systura/entities/decisions-cli/model.md) historically describes all three
 Decisions CLI entry points and shared services: 29 entities, 90 relationships.
 Revision 2 corrects reindex lifecycle and symlink-capture claims from source review.
+It predates task 022; saved-preview/token responsibilities are not current runtime
+evidence. See the [historical-scope notice](../systura/INDEX.md).
 The independent [SCLI model](../systura/entities/cli-boundary/model.md) retains its
 shared-boundary purpose: 14 entities, 21 relationships. Initial recorded revisions
 are DCLI 2 and SCLI 1 at ea906f1; neither imports the other's definitions. See

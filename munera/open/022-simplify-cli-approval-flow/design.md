@@ -110,7 +110,8 @@ payloads, current-input application, obsolete-syntax refusal, and retained execu
 safety. CLI model navigation and viewer integration guidance now agree with CLI-D2,
 without changing viewer confirmation policy. The audit found obsolete authoring
 diagnostic text and stale DCLI Entities trial descriptions. The diagnostic now names
-`init-marker`; the DCLI description disposition remains open. Internal capture operation
+`init-marker`. The family index now explicitly limits DCLI revision 2 to its
+historical source baseline; its model files and revision remain unchanged. Internal capture operation
 descriptors retain their private names; public results use canonical command names. Full regression and acceptance review remain open.
 The full regression attempt failed and timed out; focused new-interface checks pass.
 Do not infer completion from the runtime switch alone.

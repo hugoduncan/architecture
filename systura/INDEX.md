@@ -11,7 +11,14 @@ shared storage rules, identity, authority, or lifecycle.
   [standalone specification](../systura-entities-protocol.md) for its rules and the
   [model catalog](entities/models-index.tsv) for authored models. The
   [DCLI trial](entities/decisions-cli/model.md) describes all three Decisions CLI
-  entry points and their shared services. The independent
+  entry points and their shared services at its recorded source baseline, not the
+  current runtime. **Historical scope:** DCLI revision 2 predates task 022. Its
+  saved-preview, token, and `systura_request` descriptions do not describe the
+  current CLI. Task 022 removed that transport and uses optional preview with
+  direct `--apply`. The recorded model and its revision remain unchanged; this
+  notice is orientation, not a new Entities model revision. Use the maintained
+  [CLI guide](decisions/systura-decisions-protocol/revision-tooling.md) for current
+  commands. The independent
   [SCLI trial](entities/cli-boundary/model.md) retains its narrower shared-boundary
   purpose. Initial recorded revisions are DCLI 2 and SCLI 1; neither imports the other's entities.
   The [development description](decisions/entity-model-protocol/INDEX.md) uses

@@ -53,7 +53,7 @@
   - [x] Update result-contract operation, input, coordination, and diagnostic pages.
   - [x] Audit current-policy descriptions; update CLI model navigation and viewer
     integration guidance without changing viewer policy.
-  - [ ] Resolve the stale DCLI Entities trial description as a separate model update
+  - [x] Resolve the stale DCLI Entities trial description as a separate model update
     or explicit historical-scope notice; do not silently rewrite its revision.
   - [x] Replace obsolete command names in authoring diagnostics; inspect internal
     operation descriptors separately from the public result contract.

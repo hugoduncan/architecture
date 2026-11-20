@@ -28,9 +28,9 @@
    with direct apply and preserves recovery guidance. Result-contract pages now describe
    token-free results, current inputs, and CLI-D2 coordination. The current-policy audit corrected CLI model navigation and viewer integration
    guidance. Authoring diagnostics now name current commands. Internal capture descriptors
-   remain private; the result boundary supplies canonical public operation names. Stale
-   DCLI Entities trial descriptions remain. Resolve those next, respecting the independent
-   Entities model revision rules; preserve historical task documents.
+   remain private; the result boundary supplies canonical public operation names. The family index now marks
+   DCLI revision 2 as historical and directs current callers to the CLI guide. No
+   Entities model revision or historical task document was changed.
 5. Verify each command family and the shared safety boundaries. Internal recovery
    tests now cover public `recover --apply` rollback and later-edit refusal using a real
    maintenance proposal; direct-publication checks also cover HEAD, index, retained-ref, and conflict-file

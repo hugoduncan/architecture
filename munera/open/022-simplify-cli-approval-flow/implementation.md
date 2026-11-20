@@ -701,3 +701,19 @@ without mocks. `python3 -m unittest tests.test_systura_revision
 55 tests (36.503 s). `git diff --check` passed. Full regression remains unverified.
 Next slice must resolve the DCLI historical-scope notice or model revision, then finish
 bounded regression and public safety acceptance review.
+
+## 2026-11-19 — DCLI historical-scope notice
+
+The family index now explicitly limits DCLI revision 2 to its recorded pre-task-022
+source baseline and directs current callers to the maintained CLI guide. The working
+state links that notice. No Entities model bytes, revision, runtime, component,
+dependency, or policy changed. This selects the planned historical-notice option,
+not a claim that the independent model has been synchronized. No additional actor-step,
+worktree, or PR metadata was supplied. Clojure checks do not apply to Markdown.
+
+Verification: `python3 -m unittest tests.test_systura_authoring
+ tests.test_systura_direct_publication tests.test_systura_viewer_contract` passed
+58 tests (35.122 s), using existing real-repository tests without mocks. No new tests
+were needed for the orientation notice. `git diff --check` passed. Next slice must
+complete bounded regression and the public safety acceptance review; neither is
+established by this documentation slice.
