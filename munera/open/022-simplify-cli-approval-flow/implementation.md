@@ -609,3 +609,23 @@ checks write mode and exact published bytes; the catalog module passes. Full
 regression is not established. Next slice must update maintained guidance and run
 bounded CLI regression separately from browser discovery, then finish acceptance
 review. Remaining old command spellings in tests are deliberate refusal cases.
+
+
+## 2026-11-19 — Maintained authoring guide
+
+Updated the revision-tooling guide to direct pin/revision/init-marker inputs and
+relationship build apply. It distinguishes edits after optional preview from
+execution-time races and states semantic caller responsibilities, pending results,
+obsolete-syntax refusal, and inert saved files. No runtime, component, dependency,
+or policy changed. No additional actor-step or PR metadata was supplied.
+
+Next slice must update navigation-maintenance and result-contract pages, audit
+remaining current-policy descriptions, then complete bounded regression and safety
+acceptance review. Historical evidence is unchanged. Existing real-repository tests
+cover this documentation slice; no mock or source-text assertion was added. Clojure
+checks do not apply to Markdown-only changes.
+
+Verification: inspected public authoring help for all three operations.
+`python3 -m unittest tests.test_systura_authoring
+ tests.test_systura_direct_publication tests.test_systura_viewer_contract` passed
+58 tests (31.069 s). `git diff --check` passed. Full regression remains unverified.

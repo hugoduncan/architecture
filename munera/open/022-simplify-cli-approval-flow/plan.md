@@ -23,7 +23,10 @@
    and recovery validation. Do not restore compatibility transport for tests.
 4. Align all write families with default preview and explicit `--apply`. Keep
    recovery explicit, semantic inputs required, and obsolete forms non-mutating.
-   Update maintained guidance and examples; preserve historical task documents.
+   The revision-tooling authoring guide now describes direct inputs, optional preview,
+   obsolete-syntax refusal, and execution-time safety. Update navigation-maintenance,
+   result-contract pages, and remaining current-policy descriptions next; preserve
+   historical task documents.
 5. Verify each command family and the shared safety boundaries. Internal recovery
    tests now cover public `recover --apply` rollback and later-edit refusal using a real
    maintenance proposal; direct-publication checks also cover HEAD, index, retained-ref, and conflict-file

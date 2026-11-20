@@ -11,8 +11,8 @@ publication, and unrelated work remain protected.
 [Task 021](../../closed/021-separate-approval-policy-from-decisions-protocol/design.md)
 and [D39](../../../systura/decisions/systura-decisions-protocol/decisions/D39-leave-authorization-policy-to-adopting-workflows-and-tools.md)
 separate authorization policy from protocol semantics. They did not change CLI gates.
-Today, authoring and maintenance require a saved preview response, copied token, and
-second invocation. Tokens bind captured inputs; they do not establish permission or
+Before this task, authoring and maintenance required a saved preview response,
+copied token, and second invocation. Tokens bind captured inputs; they do not establish permission or
 semantic approval. This task changes that CLI policy, not the protocol.
 
 Governing context, purpose, and qualities:
@@ -103,8 +103,10 @@ semantic admission in both modes, and preservation of obsolete caller files.
 The maintenance suite now uses direct inputs and current-state application, retaining
 navigation, lifecycle, semantic rejection, and recovery checks.
 Shared legacy transport helpers are removed. Line-ending, unsafe-mode, numeric,
-model/storage, and catalog tests now use direct inputs. Maintained guides still
-describe the old interface; full regression and acceptance review remain open.
+model/storage, and catalog tests now use direct inputs. The maintained revision-tooling
+guide now describes direct authoring. Navigation-maintenance, result-contract pages,
+and remaining current-policy descriptions still need review and updates; full
+regression and acceptance review remain open.
 The full regression attempt failed and timed out; focused new-interface checks pass.
 Do not infer completion from the runtime switch alone.
 

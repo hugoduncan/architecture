@@ -21,13 +21,13 @@ including outstanding freshness, exits **0**; every tool-produced error exits **
 `--help` prints usage. No command stages or commits. Only the explicit apply commands
 below write files.
 
-Preview/apply and no staging/commit remain CLI policy under the
+Optional preview, explicit apply, and no staging/commit remain CLI policy under the
 [authorization boundary](../../../systura-decisions-protocol.md#authorization-policy).
 Caller permissions and explicit semantic judgments still apply.
 
 The Python tools accept positive decimal revisions with no leading zeroes and
 at most 100 digits. This implementation limit applies to markers, relationship
-pins, selectors, CLI revision options, saved requests and conflict entries.
+pins, selectors, CLI revision options and conflict entries.
 It keeps decimal conversion and JSON output independent of Python's configurable
 conversion limit. Larger values return structured errors without changing the
 value or repository. Allocation beyond the limit fails before publication.
@@ -101,29 +101,45 @@ import modules.
 
 ## Explicit authoring
 
-Every write is preview-bound. The preview prints `request` and `token` and stores
-nothing. Save the response outside the scanned Systura paths, then apply it:
+Ordinary write commands preview by default. Add `--apply` to compute, validate, and
+publish against current inputs in one invocation. A prior preview is optional:
 
 ```sh
-python3 scripts/systura_review.py preview-pin D5 depends-on D1 --revision 1 \
-  --affirm-reconciled --source-classification non-material > /tmp/pin.json
-python3 scripts/systura_review.py apply-pin --preview /tmp/pin.json \
-  --token "$(python3 -c 'import json;print(json.load(open("/tmp/pin.json"))["token"])')"
+# Optional inspection; does not bind the later write.
+python3 scripts/systura_review.py pin D5 depends-on D1 --revision 1 \
+  --affirm-reconciled --source-classification non-material
+# Explicit publication; no saved response or token is needed.
+python3 scripts/systura_review.py pin D5 depends-on D1 --revision 1 \
+  --affirm-reconciled --source-classification non-material --apply
 ```
 
-- `preview-pin SRC KIND TARGET --revision N --affirm-reconciled
-  --source-classification non-material|prepared-material|new [--prepared-revision N]`:
-  KIND is `depends-on` or `addresses`. The caller states the source classification and
-  the reconciliation. The tool checks syntax, provenance and the allowed operation only.
-- `preview-revision ID (--material --reason continuing-requirement|complete-unknown |
-  --non-material) [--prepared-revision N]`, then `apply-revision`.
-- `preview-init-marker ID --path PATH`, then `init-marker`: bounded revision-1
-  initialization of a new definition, its index row and relationship rows.
+- `pin SRC KIND TARGET --revision N --affirm-reconciled
+  --source-classification non-material|prepared-material|new [--prepared-revision N]
+  [--apply]`: KIND is `depends-on` or `addresses`. The caller states the source
+  classification and reconciliation. The tool checks syntax, provenance and the
+  allowed operation, not whether the semantic review occurred.
+- `revision ID (--material --reason continuing-requirement|complete-unknown |
+  --non-material) [--prepared-revision N] [--apply]`.
+- `init-marker ID --path PATH [--apply]`: bounded revision-1 initialization of a
+  new definition, its index row and relationship rows.
 
-Apply rechecks every captured input and the token under the shared maintenance lock and
-journal. Changed inputs, reused requests or any matching known conflict refuse the write.
-A pin update stays pending until committed. New or revised Addresses pins remain
-unassessed unless they are reviewed separately.
+A later apply uses current inputs, including changes made after an optional preview.
+The caller must review the actual source and target basis. For a pending source,
+`--affirm-reconciled` concerns the exact proposed source state used by the invocation.
+The CLI does not authenticate review or grant permission to write.
+
+Within each invocation, publication rechecks captured inputs under the shared lock
+and journal. Execution-time changes or matching known conflicts refuse the write.
+Complete catalog validation, allocation rules, atomic replacement, and guarded
+recovery remain in force. Writes remain pending; no command stages or commits.
+Mechanical operations preserve pins and do not establish relationship review.
+
+The former `preview-pin`, `apply-pin`, `preview-revision`, and `apply-revision`
+commands, `preview-init-marker`, and all `--preview`/`--token` options are rejected
+with structured usage errors and no model writes. Old saved files are inert caller
+files; the CLI does not read, migrate, or delete them. Results identify preview or
+write mode and include changed paths and diffs, but no public request or token.
+This is a breaking write-interface change; read contracts are unchanged.
 
 Known conflicts are caller assertions:
 
@@ -141,7 +157,7 @@ Tools never discover semantic conflicts.
 `systura_relationships.py check [--state head|working]` requires the logical
 three-column relationship TSV to match exactly; it reports `validate`'s counts plus
 `index_matches: true` and rechecks its capture like other reads. `build` previews regeneration, and
-`build --apply --preview FILE --token TOK` publishes it. For pin-preserving title/path
+`build --apply` publishes regeneration from current inputs. For pin-preserving title/path
 changes, retire/restore lifecycle allocation, reindex and `recover --apply`, see
 [navigation maintenance](navigation-maintenance.md) and `systura_maintain.py --help`.
 
