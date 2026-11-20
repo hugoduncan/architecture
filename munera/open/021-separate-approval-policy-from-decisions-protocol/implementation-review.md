@@ -111,3 +111,35 @@ blocks this authorization-boundary change or justifies unrelated repair here.
 No runtime regression, full historical-pin availability check, requirement-satisfaction
 assessment, or quality measurement was performed. Structural success does not resolve
 the 163 incomplete pins. No model proposition or pin was changed by this review.
+
+## Test-quality review at b546499
+
+Applied `task-test-review` to the documentation change at `942e947`. The review
+started with a clean worktree at `b546499ad273ad27bca1679d8f397acb349d8f8a`.
+The difference from `942e947` contains only this task's review and progress artifacts;
+protocol, guidance, model, runtime, and workflow inputs are unchanged.
+
+The criteria and scenarios above provide appropriate coverage for this change.
+A–C test the three permitted policies against the same judgments and validity rules;
+D–F test the prohibited shortcuts. These are semantic document reviews, not runtime
+tests. No new executable tests, infrastructure dependencies, mocks, stubs, test-only
+production paths, or test-only options were introduced. Injection and nullability
+requirements therefore have no new test dependency to assess. Runtime regression
+would not establish these semantic claims and is not required for this scope.
+
+Repeated both documented catalog commands for `head` and `working`: all four exited
+0, with 182 nodes, 455 edges, 288 reviewable edges, 163 incomplete pins, and no pending
+IDs. Both index checks returned `index_matches: true`. A fresh bounded inline-link
+scan of the 11 changed protocol/guidance/D39 files found 121 local links and no missing
+paths or heading fragments. This scan strips fenced and inline code, ignores external
+URLs, and uses a simple heading-slug rule; its count is not a reproduction of the
+previous scanner's 120-link count. Neither scan proves general Markdown validity.
+`git diff-tree --check 942e947^ 942e947` also passed.
+
+Diff inspection confirms no changes to scripts, viewer runtime, workflow definitions,
+or agent instructions in the implementation commit. Rechecked the retained CLI gates,
+VIEW-D2 confirmation conditions, and extraction workflow's pending-only permission.
+The existing D21 status discrepancy and failed reindex preview remain non-blocking
+for this documentation scope. This pass did not repeat reindex or claim historical-pin
+availability, runtime conformance, or reconciliation. No new actionable issue was
+found; the closure recommendation above stands.
