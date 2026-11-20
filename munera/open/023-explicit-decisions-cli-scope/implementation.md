@@ -22,3 +22,7 @@
   overviews, and the governing CLI and viewer records. CLI-D3 permits an explicit
   migration; retaining three entry points in this bounded transition does not
   select a competing architecture. No task plan or execution steps were reviewed.
+
+## 2026-11-19 — Ambiguity design review
+
+- No ambiguity review feedback. No decision changes or new design steps.
