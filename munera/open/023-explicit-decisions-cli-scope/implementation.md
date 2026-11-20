@@ -366,3 +366,8 @@ Git history as `docs: record task 023 caller inventory and baseline`.
   unchanged launch/results, and historical evidence limits. Checked against
   `ReadAdapter.read` and the current command contract; `git diff --check` passed.
   Documentation only; no tests run or blockers. README step commit: `aaa366e`.
+
+## 2026-11-19 — Documentation-review follow-up verification
+
+- Both prior documentation findings are resolved; no new actionable issues found.
+  Protocol-scope tests passed: 6 tests, exit 0.
