@@ -38,8 +38,8 @@ differences alone are not allocation conflicts. Equal numbers prove neither byte
 equality nor completed semantic review.
 
 These rules use the Decisions pattern without requiring Decisions tools, pins,
-review ledgers, or lifecycle transitions. Retirement, replica reconciliation,
-reference syntax, and storage remain open.
+review ledgers, or shared lifecycle transitions. EM-D7 separately selects whole-model
+retirement/restoration. Replica reconciliation, reference syntax, and storage remain open.
 
 ## Adopted materiality classification
 
@@ -63,5 +63,6 @@ design rules; the standalone protocol must state them independently.
   review resulting model assertions and identity continuity.
 - One material edit makes a combined change material; do not allocate a revision per
   edited entity. Uncertain classification remains unresolved, not presumed non-material.
-- Retirement and restoration remain separate lifecycle choices, not settled by these
-  rules about descriptive meaning.
+- EM-D7 requires a revision advance for retirement and restoration, even without
+  changed descriptive meaning. Retired-model maintenance follows the same materiality
+  rules; entity removal is a material membership change, not separate entity retirement.

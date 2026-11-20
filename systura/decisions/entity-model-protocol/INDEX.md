@@ -36,8 +36,12 @@ Using Systura Decisions for these records does not couple model lifecycle to dec
   changed assertions, membership, or interpretation are material; review model/entity
   identity separately; expression-only edits may retain the revision after review.
 
+- [EM-D7 — Whole-model retirement and restoration](decisions/EM-D7-retire-and-restore-whole-models.md):
+  preserve continuing IDs, advance revisions for each separately committed transition,
+  keep retired models maintainable, and introduce no separate entity retirement.
+
 Addresses links are unassessed; structural validity is not approval. Historical
-retrieval operations, storage, lifecycle, replica reconciliation, and cross-protocol
+retrieval operations, storage, lifecycle record syntax, replica reconciliation, and cross-protocol
 integration remain incomplete.
 [Task 018](../../../munera/open/018-independent-entity-model-protocol/design.md) tracks
 that work and reviews the prior task's entity/link choices for the new scope.

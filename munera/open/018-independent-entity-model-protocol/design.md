@@ -82,6 +82,11 @@ retrieval, identity continuity, and the adopted EM-D6 classification: changed
 assertions require a new revision; changed identity requires a new ID; changed
 expression alone may retain the revision after review.
 
+## Selected lifecycle
+
+[EM-D7 lifecycle rules](design/lifecycle.md) select whole-model retirement/restoration
+with revision advances and no independent entity retirement.
+
 ## Entity content and links
 
 The [carry-forward review](carry-forward-review.md) explicitly retains task 017's
@@ -122,12 +127,4 @@ until model versioning is specified. No existing tools claim support.
 
 ## Remaining decisions
 
-Retirement and restoration semantics; replica reconciliation and
-historical retrieval operations; revision-reference syntax; storage/index/glossary
-layout; record grammar; independent replica/conflict behavior; relationship extensions;
-validation operations; and future cross-protocol reference integration. The selected boundary and prefixed identity scheme remain unchanged.
-
-## Proposed storage location
-
-`systura/entities/` remains a candidate, not a selected format. Task 020 implements
-only Decisions storage. Development records stay in the Decisions branch.
+See [open choices and proposed storage](design/remaining-decisions.md).

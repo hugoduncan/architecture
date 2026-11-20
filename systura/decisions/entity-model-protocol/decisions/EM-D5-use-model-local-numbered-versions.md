@@ -58,8 +58,8 @@ to material revision numbers. Entities must state these rules independently of
 Decisions tools, pins, and review ledgers; sharing the pattern creates no shared
 revision sequence or lifecycle.
 
-EM-D6 separately supplies materiality examples. Model retirement/restoration, replica
-reconciliation, reference syntax, and storage/index layout remain open. No content-digest version
+EM-D6 supplies materiality examples; EM-D7 supplies retirement/restoration rules.
+Replica reconciliation, reference syntax, and storage/index layout remain open. No content-digest version
 identifier, additional integrity mechanism, or tooling implementation is selected.
 
 ## Relationships

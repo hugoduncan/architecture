@@ -129,3 +129,8 @@ User adopted EM-D6. Updated design/examples; EM-D4/EM-D5 navigation edits retain
 revision 1. Extracted revision detail for selective reading. Relationship check
 passes: 130 incomplete pins. Links/whitespace pass. Lifecycle remains open;
 changes uncommitted.
+
+
+## EM-D7
+
+Adopted; [verification](design/lifecycle.md#verification).
