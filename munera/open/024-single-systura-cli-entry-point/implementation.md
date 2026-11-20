@@ -531,3 +531,7 @@
 - Historical DCLI/SCLI bytes are unchanged. The three new Addresses links remain
   unassessed; tests do not establish approval or model/runtime conformance.
   Implementation work is complete; independent review and closure remain separate.
+
+## 2026-11-19 — Implementation review
+
+- Added 1 step to be addressed.

@@ -68,3 +68,22 @@ complete these items.
 - [x] Search for old script names and public `main` routes; classify each remaining reference as internal implementation or historical evidence and eliminate supported legacy usage.
 - [x] Map acceptance criteria 1–8 to recorded evidence; identify unverified claims and unresolved review pins without claiming semantic approval or runtime conformance.
 - [x] Review staged and unstaged changes for unintended scope and historical-model changes; commit the final evidence and leave any remaining limits explicit.
+
+## Implementation review follow-up — 2026-11-19
+
+- [ ] Make the exact-help gate the only route to informational help. In
+  `scripts/systura_cli.py::Parser` and the composed parsers in
+  `scripts/systura.py::command_tree`, argparse's automatic help action still accepts
+  abbreviated or clustered flags outside the shared exact-token gate. Reproduced
+  outside Git: `--hel`, `decisions review graph --hel`,
+  `decisions maintain recover --hel`, and `decisions review graph -hh` all print
+  usage text and exit 0, with empty stderr and Git traces. None contains an exact
+  `-h` or `--help` token. This violates T4 and acceptance criterion 2: invalid
+  non-help input must return one `systura/2` JSON `usage` error and exit 2 before
+  repository admission. Prevent parser help actions from bypassing that gate;
+  disabling long-option abbreviation alone does not cover `-hh`. Add raw process
+  regressions at each command depth, including lock/journal barriers, and retain
+  exact-help and literal-operand behavior. Review verification passed 68 tests in
+  the unified CLI/operations, parser composition, legacy entry, operation lock,
+  retained journal, and viewer process/contract/preservation/launcher suites;
+  those tests do not cover these malformed help tokens.
