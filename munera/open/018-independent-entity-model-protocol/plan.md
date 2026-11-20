@@ -19,7 +19,8 @@ retirement. Exact record grammar remains open; no Entities store is implemented.
 5. Apply reference syntax (EM-D10), storage layout (EM-D11), and index format
    (EM-D12), model/entity fields (EM-D13), vocabulary sections (EM-D14), and
    relationship entries (EM-D15), token/path grammar (EM-D16), and external citation
-   context (EM-D17). Select relationship extensions and maintenance.
+   context (EM-D17), and the closed initial relationship set (EM-D18). Specify
+   discovery, maintenance, and validation operations.
    State the selected material-revision rules independently. Do not introduce
    Decisions pins, review ledgers, or runtime dependencies.
 6. Publish standalone protocol documentation and an independently complete

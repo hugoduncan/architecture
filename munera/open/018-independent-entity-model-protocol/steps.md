@@ -36,7 +36,8 @@
   normalization (EM-D16).
 - [x] Require explicit external repository context, with consumer-selected packaging
   and no implied access permission (EM-D17).
-- [ ] Select the relationship-extension boundary.
+- [x] Close the initial relationship set to six types; reject unknown tokens and
+  keep unsupported modeling needs explicit in prose (EM-D18).
   No Entities store or tooling is implemented yet.
 - [ ] Specify discovery, maintenance, and structural/semantic validation operations.
 - [ ] Write the standalone protocol and complete its independent development model.

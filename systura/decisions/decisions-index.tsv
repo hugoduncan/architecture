@@ -37,6 +37,7 @@ EM-D14	entity-model-protocol	Use Model-local Vocabulary Sections	systura/decisio
 EM-D15	entity-model-protocol	Use Headed Relationship Entries	systura/decisions/entity-model-protocol/decisions/EM-D15-use-headed-relationship-entries.md
 EM-D16	entity-model-protocol	Restrict Identifiers and Managed Paths	systura/decisions/entity-model-protocol/decisions/EM-D16-restrict-identifiers-and-managed-paths.md
 EM-D17	entity-model-protocol	Require Explicit Repository Context for External Citations	systura/decisions/entity-model-protocol/decisions/EM-D17-require-explicit-repository-context-for-external-citations.md
+EM-D18	entity-model-protocol	Close the Initial Relationship Set	systura/decisions/entity-model-protocol/decisions/EM-D18-close-the-initial-relationship-set.md
 EM-D3	entity-model-protocol	Use Semantic Model IDs and Prefixed Entity IDs	systura/decisions/entity-model-protocol/decisions/EM-D3-use-semantic-model-ids-and-prefixed-entity-ids.md
 EM-D4	entity-model-protocol	Use Whole-model Versions	systura/decisions/entity-model-protocol/decisions/EM-D4-use-whole-model-versions.md
 EM-D5	entity-model-protocol	Use Model-local Numbered Versions	systura/decisions/entity-model-protocol/decisions/EM-D5-use-model-local-numbered-versions.md

@@ -62,8 +62,8 @@ trust or model continuity; the protocol does not automatically discover or acces
 repositories. Citation packaging is left to consumers rather than an unfinished
 mandatory repository-identifier encoding.
 
-Relationship extensions, operation details, standalone publication, and concrete
-cross-protocol embedding remain open. No repository registry, discovery service,
+EM-D18 separately closes the initial relationship set. Operation details, standalone
+publication, and concrete cross-protocol embedding remain open. No repository registry, discovery service,
 parser, store, or software component is created. Requirement satisfaction and
 Addresses review remain separate.
 

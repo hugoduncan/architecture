@@ -12,7 +12,7 @@ are design inputs, not a future runtime requirement.
 | 8: project-defined label meanings | Adapt to model-local meaning; reuse deliberately, not through mutable shared authority |
 | 9: useful partial definitions | Retain; model identity and membership must also remain interpretable |
 | 10–11: semantic endpoint roles, structural versus semantic checks | Retain within each model; disagreement between models is not structural invalidity |
-| 12–14: six relation meanings and exclusions | Retain Part of, Uses, Provides, Calls, Accepts, Returns; extension mechanism remains open |
+| 12–14: six relation meanings and exclusions | Retain Part of, Uses, Provides, Calls, Accepts, Returns; EM-D18 closes the initial set without model-local extensions |
 | 15: source-owned outgoing links | Retain; local endpoints only initially |
 | 16: link identity and uniqueness | Use full model-prefixed entity IDs; no independent link IDs |
 | 17: explicit decomposition keys | Retain but scope glossary and cycle checks to model/key |

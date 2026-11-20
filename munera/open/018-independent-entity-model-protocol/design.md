@@ -137,6 +137,11 @@ exact managed paths without silent normalization.
 [EM-D17 context rules](design/external-citations.md) require explicit repository
 context outside the repository, without prescribing serialization or access policy.
 
+## Relationship boundary
+
+[EM-D18](design/relationship-boundary.md) closes the initial six-type set. Unknown
+relations fail validation; unsupported needs remain explicit prose, not extra edges.
+
 ## Entity content and links
 
 See [retained entity and link semantics](design/entity-content.md).

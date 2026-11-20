@@ -80,8 +80,12 @@ Using Systura Decisions for these records does not couple model lifecycle to dec
   consumer-interpretable context, retained reference matching, no substitution,
   consumer-selected packaging, and no implied access permission.
 
-Addresses links are unassessed; structural validity is not approval. Extensions,
-operations, publication, and cross-protocol
+- [EM-D18 — Closed initial relationship set](decisions/EM-D18-close-the-initial-relationship-set.md):
+  six protocol-defined types, errors for unknown tokens, and explicit prose for
+  unsupported needs rather than implicit extensions.
+
+Addresses links are unassessed; structural validity is not approval. Operations,
+publication, and cross-protocol
 integration remain incomplete. No Entities store or tooling is implemented.
 [Task 018](../../../munera/open/018-independent-entity-model-protocol/design.md) tracks
 that work and reviews the prior task's entity/link choices for the new scope.

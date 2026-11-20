@@ -1,6 +1,6 @@
 # Remaining decisions
 
-Relationship extensions; discovery, maintenance,
+Discovery, maintenance,
 and validation operations; standalone publication; and future cross-protocol reference
 integration. The selected boundary and prefixed identity scheme remain unchanged.
 
