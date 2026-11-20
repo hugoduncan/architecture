@@ -88,8 +88,12 @@ Using Systura Decisions for these records does not couple model lifecycle to dec
   explicit repository/state, model-local reads, deterministic literal search,
   source-owned relationship discovery, and no silent catalog repair.
 
-Addresses links are unassessed; structural validity is not approval. Maintenance,
-validation operations, publication, and cross-protocol
+- [EM-D20 — Previewed identity-preserving maintenance](decisions/EM-D20-use-previewed-identity-preserving-maintenance.md):
+  explicit apply, semantic-review boundaries, safe reindexing, bounded navigation
+  repair, and valid-result rules without prescribed locks or transactions.
+
+Addresses links are unassessed; structural validity is not approval. Validation
+operations, publication, and cross-protocol
 integration remain incomplete. No Entities store or tooling is implemented.
 [Task 018](../../../munera/open/018-independent-entity-model-protocol/design.md) tracks
 that work and reviews the prior task's entity/link choices for the new scope.

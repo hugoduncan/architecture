@@ -78,8 +78,8 @@ plausible discovery; consumers must not confuse invalid input with an empty resu
 Relationship content remains authoritative in source definitions. No discovery
 service, parser, store, or software component is implemented by this contract.
 
-Maintenance, structural/semantic validation operations, standalone publication, and
-cross-protocol integration remain incomplete. Addresses review and requirement
+EM-D20 separately selects maintenance. Structural/semantic validation operations,
+standalone publication, and cross-protocol integration remain incomplete. Addresses review and requirement
 satisfaction remain separate.
 
 ## Relationships

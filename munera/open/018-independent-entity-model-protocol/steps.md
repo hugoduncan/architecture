@@ -41,7 +41,9 @@
   No Entities store or tooling is implemented yet.
 - [x] Select scoped read-only discovery, explicit repository/state, deterministic
   literal search, and catalog-error behavior (EM-D19).
-- [ ] Specify maintenance and structural/semantic validation operations.
+- [x] Select preview/apply maintenance, semantic-review boundaries, reindex safety,
+  and bounded navigation repair (EM-D20).
+- [ ] Specify structural/semantic validation operations.
 - [ ] Write the standalone protocol and complete its independent development model.
 - [ ] Review requirement satisfaction without claiming unsupported tooling.
 - [ ] Decide task closure.

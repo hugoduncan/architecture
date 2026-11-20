@@ -20,7 +20,8 @@ retirement. Exact record grammar remains open; no Entities store is implemented.
    (EM-D12), model/entity fields (EM-D13), vocabulary sections (EM-D14), and
    relationship entries (EM-D15), token/path grammar (EM-D16), and external citation
    context (EM-D17), and the closed initial relationship set (EM-D18). Specify
-   maintenance and validation operations; apply scoped read-only discovery (EM-D19).
+   validation operations; apply scoped read-only discovery (EM-D19) and preview/apply
+   maintenance (EM-D20).
    State the selected material-revision rules independently. Do not introduce
    Decisions pins, review ledgers, or runtime dependencies.
 6. Publish standalone protocol documentation and an independently complete

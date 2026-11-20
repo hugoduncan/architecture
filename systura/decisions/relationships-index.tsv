@@ -237,6 +237,8 @@ EM-D19	addresses	EM-R2
 EM-D19	addresses	EM-R3
 EM-D2	addresses	EM-R2
 EM-D2	addresses	EM-R3
+EM-D20	addresses	EM-R2
+EM-D20	addresses	EM-R3
 EM-D3	addresses	EM-R2
 EM-D3	addresses	EM-R3
 EM-D3	replaces	EM-D2

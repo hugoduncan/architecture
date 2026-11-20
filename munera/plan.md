@@ -15,8 +15,8 @@
    fields; EM-D14 selects typed vocabulary sections and EM-D15 selects headed
    relationship entries. EM-D16 selects exact token/path grammar; EM-D17 selects
    external repository context without mandatory encoding. EM-D18 closes the initial
-   six-relation set; EM-D19 selects scoped read-only discovery. Next: maintenance and
-   validation operations. Task 017 closed as superseded,
+   six-relation set; EM-D19 selects scoped read-only discovery and EM-D20 selects
+   preview/apply maintenance. Next: structural/semantic validation operations. Task 017 closed as superseded,
    not as implemented. Family naming is selected; tool implementation remains
    outside the completed design work.
 

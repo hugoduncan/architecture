@@ -13,3 +13,4 @@
 - [EM-D17 external citations](implementation/external-citations.md).
 - [EM-D18 relationship boundary](implementation/relationship-boundary.md).
 - [EM-D19 discovery operations](implementation/discovery.md).
+- [EM-D20 maintenance operations](implementation/maintenance.md).

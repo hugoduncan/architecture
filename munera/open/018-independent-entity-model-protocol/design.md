@@ -147,19 +147,18 @@ relations fail validation; unsupported needs remain explicit prose, not extra ed
 [EM-D19 discovery rules](design/discovery.md) select scoped read-only operations
 with explicit state, literal search, and no silent catalog repair.
 
+## Selected maintenance
+
+[EM-D20 maintenance rules](design/maintenance.md) select preview/apply operations,
+explicit semantic review, safe reindexing, and bounded navigation repair.
+
 ## Entity content and links
 
 See [retained entity and link semantics](design/entity-content.md).
 
 ## Out of scope
 
-- Entity-to-decision links, cross-model correspondence and automatic reconciliation.
-- FCA/KAOS generators, method completeness, syntax/runtime metamodels, or extraction tools.
-- Viewer/CLI implementation, broad migration, realisation tracking, and assertion-status systems.
-- Directory, identifier, command, or tool renames from the public naming change.
-
-Cross-protocol citation safety is required, but its concrete mechanism is deferred
-until model versioning is specified. No existing tools claim support.
+See [scope limits](design/scope-limits.md).
 
 ## Acceptance
 
