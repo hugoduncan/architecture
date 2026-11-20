@@ -21,7 +21,7 @@
    recovery explicit, semantic inputs required, and obsolete forms non-mutating.
    Update maintained guidance and examples; preserve historical task documents.
 5. Verify each command family and the shared safety boundaries. Internal recovery
-   tests now cover partial publication rollback and later-edit refusal using a real
+   tests now cover public `recover --apply` rollback and later-edit refusal using a real
    maintenance proposal; direct-publication checks also cover HEAD, index, retained-ref, and conflict-file
    changes between capture and publication. Public-interface acceptance review remains open. Run relevant CLI
    regressions and a bounded viewer read-contract check. Validate model/index/link

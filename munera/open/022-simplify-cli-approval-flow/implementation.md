@@ -209,3 +209,23 @@ Verification: `python3 -m unittest tests.test_systura_direct_publication
  tests.test_systura_viewer_contract` passed 42 tests in 18.233 s.
 `git diff --check` passed. These are deterministic boundary tests, not concurrent
 process timing tests or evidence of the planned public direct-apply interface.
+
+
+## 2026-11-19 — Public recovery boundary
+
+Moved the two direct-proposal recovery checks to the real maintenance CLI process.
+They now verify the public recovery result and error envelopes as well as exact
+rollback, unchanged HEAD/index/unrelated bytes, and journal preservation after a
+later edit. The journal still represents a constructed interruption state, not a
+killed publisher. Existing internal recovery behavior is exercised through the CLI;
+no mocks, dependencies, runtime behavior, or components were added.
+
+No additional actor-step or PR metadata was supplied. Clojure-specific checks do
+not apply to these Python tests. The next runtime slice remains the coordinated
+three-entry-point/fixture migration and token removal; public recovery is already
+explicit and does not need a new command interface. Do not mark the remaining
+public safety acceptance review complete from these checks.
+
+Verification: `python3 -m unittest tests.test_systura_direct_publication
+ tests.test_systura_operation_lock tests.test_systura_viewer_contract` passed
+38 tests in 15.431 s. `git diff --check` passed.

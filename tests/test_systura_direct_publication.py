@@ -1,6 +1,9 @@
 """Invocation-local publication with real catalogs and Git; no mocks."""
 
 import json
+from pathlib import Path
+import subprocess
+import sys
 
 from scripts import systura_authoring as authoring
 from scripts import systura_catalog as catalog
@@ -177,6 +180,14 @@ class DirectFamilyTests(PinRepository):
 
 
 class DirectRecoveryTests(PinRepository):
+    def recover_cli(self, *, code=0):
+        script = Path(__file__).resolve().parents[1] / "scripts/systura_maintain.py"
+        result = subprocess.run(
+            [sys.executable, str(script), "--root", str(self.root), "recover", "--apply"],
+            capture_output=True, text=True, timeout=10)
+        self.assertEqual(code, result.returncode, result.stdout + result.stderr)
+        return json.loads(result.stdout)
+
     def interrupted_change(self):
         # Represent interruption after one atomic replacement in a multi-file write.
         root, head = catalog.repository(self.root)
@@ -204,8 +215,9 @@ class DirectRecoveryTests(PinRepository):
         initial = tree_state(self.root)
         head = self.git("rev-parse", "HEAD")
         proposed, _ = self.interrupted_change()
-        with publish.operation_lock(self.root):
-            recovered = publish.recover(self.root)
+        result = self.recover_cli()
+        self.assertEqual("recovery", result["effect"])
+        recovered = result["recovered"]
         self.assertEqual(sorted(name for name in proposed.before
                                 if proposed.before[name] != proposed.after[name]), recovered)
         self.assertEqual(initial, tree_state(self.root))
@@ -218,9 +230,7 @@ class DirectRecoveryTests(PinRepository):
         initial = tree_state(self.root)
         journal = publish.journal_path(self.root)
         journal_bytes = journal.read_bytes()
-        with publish.operation_lock(self.root):
-            with self.assertRaises(catalog.CatalogError) as raised:
-                publish.recover(self.root)
-        self.assertEqual("unsafe-recovery", raised.exception.code)
+        result = self.recover_cli(code=2)
+        self.assertEqual("unsafe-recovery", result["error"]["code"])
         self.assertEqual(initial, tree_state(self.root))
         self.assertEqual(journal_bytes, journal.read_bytes())
