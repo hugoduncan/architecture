@@ -55,6 +55,24 @@ def arguments(argv):
     return args
 
 
+def proposal(root, head, operation):
+    """Build a validated relationship-index proposal from current inputs."""
+    paths = operation["conflicts"]
+    # Build exposes authored structure only: conflicts are validated and
+    # bound into the capture, never resolved against identities.
+    entries = conflicts.load(paths).entries
+    writes = (catalog.RELATIONSHIP_INDEX,)
+    initial, working, catalogs = capture.first_capture(root, head, entries, writes=writes)
+    pending = capture.pending(catalogs)
+    selected = catalogs["working"]
+    before = {catalog.RELATIONSHIP_INDEX: working.files.get(catalog.RELATIONSHIP_INDEX)}
+    after = {catalog.RELATIONSHIP_INDEX: selected.tsv()}
+    request = publish.bound_request(root, head, {**operation, "conflicts": paths}, initial,
+                                    before, after, writes=writes, conflicts=entries)
+    return publish.Proposal(request=request, before=before, after=after,
+                            pending=pending, diagnostics=selected.diagnostics)
+
+
 def run(args, context):
     """Execute parsed arguments under the shared CLI operation lock."""
     root, head = context["root"], context["head"]
@@ -82,19 +100,7 @@ def run(args, context):
     operation = {"name": "build", "arguments": {}, "conflicts": paths}
 
     def compute(paths):
-        # Build exposes authored structure only: conflicts are validated and
-        # bound into the capture, never resolved against identities.
-        entries = conflicts.load(paths).entries
-        writes = (catalog.RELATIONSHIP_INDEX,)
-        initial, working, catalogs = capture.first_capture(root, head, entries, writes=writes)
-        pending = capture.pending(catalogs)
-        selected = catalogs["working"]
-        before = {catalog.RELATIONSHIP_INDEX: working.files.get(catalog.RELATIONSHIP_INDEX)}
-        after = {catalog.RELATIONSHIP_INDEX: selected.tsv()}
-        request = publish.bound_request(root, head, {**operation, "conflicts": paths}, initial,
-                                        before, after, writes=writes, conflicts=entries)
-        return publish.Proposal(request=request, before=before, after=after,
-                                pending=pending, diagnostics=selected.diagnostics)
+        return proposal(root, head, {**operation, "conflicts": paths})
 
     if args.apply:
         def fresh(paths):

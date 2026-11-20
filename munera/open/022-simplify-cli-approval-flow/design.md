@@ -82,7 +82,7 @@ The pre-implementation [design review](design-review.md) records model dispositi
 The [interface plan](interface-plan.md) fixes command/result mapping and the shared
 publication boundary. These describe the target; public command behavior is not yet changed. The internal
 invocation-local publisher is implemented and verified with authoring and maintenance
-proposals; public command integration and relationship-build integration remain open.
+and relationship-build proposals; public command integration remains open.
 
 ## Scope and exclusions
 

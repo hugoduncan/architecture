@@ -113,3 +113,19 @@ class DirectFamilyTests(PinRepository):
                 if name != "reindex":
                     self.commit()
                 root, head = catalog.repository(self.root)
+
+    def test_relationship_build_repairs_drift_without_saved_request(self):
+        from scripts import systura_relationships as relationships
+
+        self.write(catalog.RELATIONSHIP_INDEX, "")
+        root, head = catalog.repository(self.root)
+        operation = {"name": "build", "arguments": {}, "conflicts": []}
+        before = tree_state(self.root)
+        preview = relationships.proposal(root, head, operation)
+        self.assertEqual(before, tree_state(self.root))
+        self.assertNotEqual(preview.before, preview.after)
+        applied = self.apply_current(lambda: relationships.proposal(root, head, operation))
+        selected = catalog.parse_catalog(catalog.working_snapshot(root))
+        self.assertEqual(selected.tsv(), (root / catalog.RELATIONSHIP_INDEX).read_bytes())
+        self.assertEqual([catalog.RELATIONSHIP_INDEX],
+                         [item["path"] for item in applied.request["proposal"]])

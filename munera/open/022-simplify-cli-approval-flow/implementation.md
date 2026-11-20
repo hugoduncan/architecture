@@ -141,3 +141,24 @@ tests.test_systura_viewer_contract` passed 35 tests in 16.668 s.
 Next slice still needs the coordinated three-entry-point and fixture migration,
 legacy transport removal, public family/rejection tests, and maintained guidance.
 Relationship-build direct integration and recovery acceptance evidence remain open.
+
+## 2026-11-19 — Relationship-build publication slice
+
+Extracted the existing relationship-build computation as
+`systura_relationships.proposal(root, head, operation)`. The public dispatcher uses
+this same builder; public syntax and saved-preview behavior are unchanged. This
+reuses the existing component, without a new dependency or policy choice. No extra
+actor-step, worktree, or PR handoff was supplied.
+
+The direct-publication test now covers relationship-index drift repair, non-mutating
+proposal construction, and preservation of HEAD, staged bytes, and unrelated working
+bytes. It uses real Git and catalogs without mocks. Next slice can switch all three
+entry points using their proposal builders; legacy transport removal still needs
+coordinated fixture and public-test changes. No Clojure files changed, so the requested
+Clojure standards require no language-specific verification.
+
+Verification: `python3 -m unittest tests.test_systura_direct_publication
+ tests.test_systura_review tests.test_systura_operation_lock
+ tests.test_systura_viewer_contract` passed 33 tests in 15.641 s.
+`git diff --check` passed. Public direct-apply behavior, recovery acceptance review,
+and maintained-interface guidance remain open; these tests do not establish them.
