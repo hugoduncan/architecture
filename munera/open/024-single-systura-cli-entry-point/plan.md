@@ -91,7 +91,9 @@ removed `module.arguments` calls in protocol-scope tests, which also retain lega
 process paths. Those protocol-scope callers now use the unified entry and parser. The shared
 `scoped_args` helper now requires a capability group. Safety tests now select explicit capability groups, and all transitional legacy-path
 fixture constants are removed. The affected safety, recovery, and legacy rejection
-suites pass (30 tests). Full preservation evidence remains open.
+suites pass (30 tests). The bounded preservation/history run now passes (196 tests); see
+[preservation-verification.md](preservation-verification.md) for guarantees and limits.
+The final full regression run remains open.
 
 ### 4. Maintained callers and viewer
 

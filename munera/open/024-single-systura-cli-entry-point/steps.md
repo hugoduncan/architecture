@@ -40,7 +40,7 @@ complete these items.
   - [x] Migrate protocol-scope tests that still call removed `module.arguments` and legacy process paths; require an explicit group in `scoped_args` (47 focused tests).
   - [x] Remove transitional legacy-path fixture constants after migrating their remaining safety-test and viewer-barrier consumers.
 - [x] Migrate storage-layout and model-migration callers; verify 20 non-viewer preservation tests through unified dispatch. The storage-layout viewer case remains for slice 4.
-- [ ] Run preservation/history regressions; record evidence for unrelated bytes, Git index, HEAD, retained history, pins, and revisions within each operation's guarantees.
+- [x] Run preservation/history regressions; record evidence for unrelated bytes, Git index, HEAD, retained history, pins, and revisions within each operation's guarantees (196 tests; see preservation-verification.md).
 - [x] Test Decisions reads and maintenance with absent and malformed unrelated Entities data; verify isolation and unsupported Entities/analysis routes.
 
 ## Slice 4 — Callers and viewer

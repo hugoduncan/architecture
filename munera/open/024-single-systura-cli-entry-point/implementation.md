@@ -391,3 +391,18 @@
 - Next: run full preservation/history verification and audit maintained callers.
   Guidance, Decisions records, UCLI, and final acceptance remain open. This focused
   run does not establish full task acceptance.
+
+
+## 2026-11-19 — Slice 3 preservation/history verification
+
+- Source: `64cf12a2bb437622e86bb78ab8e047249f9737ea`. All 196 tests in the
+  bounded preservation/history run pass, exit 0, 310.115 seconds, no skips or
+  failures. [Verification record](preservation-verification.md) gives the exact
+  command, covered guarantees, and limits. `git diff --check` passed.
+- Existing real Git/process and state-based tests cover this slice; no new tests,
+  mocks, runtime changes, components, dependencies, or schema changes were needed.
+  Design and decisions remain unchanged. Clojure standards were read; no
+  Clojure/Babashka code changed. No separate actor-step worktree or PR data was supplied.
+- Next: audit remaining maintained callers against the baseline inventory, then
+  complete the Decisions records, UCLI, and guidance. This run does not replace
+  the final filesystem-discovered regression run or establish semantic approval.
