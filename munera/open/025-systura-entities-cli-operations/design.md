@@ -50,7 +50,13 @@ No new service, plugin framework, or package installation is required.
 
 ## Invariants and ownership
 
-- One explicit repository and selected state per read; report actual state and basis.
+- Use one explicit repository per operation. Each observation uses only its selected
+  state's catalogs and content; report the actual state and basis. `current` observes
+  HEAD, index, and working states separately and reports their comparison. Change/history
+  validation identifies its before/after states and retained-history basis separately.
+  History and resolve preserve each occurrence's state and provenance. Ordinary discovery
+  still selects HEAD or working content; historical entity reads and relationship
+  discovery use an exact occurrence. This rule adds no state selector or operation.
 - One model revision covers header, members, source-owned links, and local vocabulary.
 - IDs are not names or paths. Never reassign IDs or substitute another occurrence.
 - Relationship endpoints and vocabulary resolve within the selected model occurrence.

@@ -49,3 +49,9 @@ later refinements that still require explicit selection and recording.
   `systura-entities-protocol/revisions-and-lifecycle.md` (“Allocation and recording”)
   supplies the pending-state comparison rule; `systura-entities-protocol/validation.md`
   (“Change and history validation”) supplies the separate before/after basis rule.
+
+## Design follow-up completion — 2026-11-19
+
+- For the contract review, do not infer a general index-state selector from
+  `current`'s required index observation. `validation.md` limits structural
+  validation to HEAD, working content, or an exact retained commit.

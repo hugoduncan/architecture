@@ -1,6 +1,6 @@
 # Design follow-ups
 
-- [ ] Align the single-state read invariant with task decision T4. Require one
+- [x] Align the single-state read invariant with task decision T4. Require one
   explicit repository and state-isolated observations, while permitting the separate
   HEAD/index/working observations required by `current` and the identified comparison
   bases required by change/history validation. Preserve occurrence provenance for
