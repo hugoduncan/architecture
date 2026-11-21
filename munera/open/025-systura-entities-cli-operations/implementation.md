@@ -17,3 +17,14 @@ Created this task with a contract-design gate rather than making unreviewed inte
 choices in code. No runtime implementation, product-model mutation, revision allocation,
 or runtime tests occurred. Project decisions distinguish existing governing choices from
 later refinements that still require explicit selection and recording.
+
+## Architecture review — 2026-11-19
+
+- No new actionable architectural review feedback. Scope unchanged; task plan and
+  steps were not reviewed.
+- `ramora/META.md` and `doc/architecture.md` are absent. Used AGENTS.md,
+  `ramora/system-design/INDEX.md` and relevant architecture/principle pages, the
+  standalone protocols, and the CLI product model with CLI-D3/CLI-D6 instead.
+  The contract gate already covers coordination, recovery ownership, independent
+  results, and component-model continuity; these remain design obligations, not
+  additional architectural findings.
