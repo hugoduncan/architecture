@@ -28,3 +28,9 @@ later refinements that still require explicit selection and recording.
   The contract gate already covers coordination, recovery ownership, independent
   results, and component-model continuity; these remain design obligations, not
   additional architectural findings.
+
+## Ambiguity review — 2026-11-19
+
+- No new actionable ambiguity review feedback. Existing contract choices remain
+  subject to the recorded pre-implementation gate; no new decisions or design steps.
+  Scope unchanged; task plan and steps were not reviewed.
