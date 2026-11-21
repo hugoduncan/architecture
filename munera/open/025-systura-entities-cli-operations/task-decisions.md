@@ -1,0 +1,39 @@
+# Task decisions
+
+## T1 — Require complete logical coverage, not invented CRUD
+
+- Subject: implementation scope.
+- Alternatives: read-only first release as completion; mirror Decisions commands;
+  implement the logical operations specified by Entities.
+- Choice: cover the operation assessment, including maintenance and change/history
+  validation. Leave authoring in Markdown; do not assume generic CRUD is required.
+- Rationale: the request is for required Entities operations, not a second Decisions API.
+- Consequences: incremental implementation is allowed, but a read-only subset does not
+  complete this task. Extra convenience commands need an explicit scope decision.
+- Source: user request and published Entities operation contracts.
+
+## T2 — Put a contract-design gate before coding
+
+- Subject: task readiness and unresolved interface choices.
+- Alternatives: infer behavior during implementation; require a separate specification
+  task now; resolve bounded interface choices within this implementation task first.
+- Choice: keep one implementation task with a contract-design gate. Settle each listed
+  choice and review command examples and negative cases before runtime changes.
+- Rationale: the protocol is detailed enough to guide design, but is not CLI syntax.
+- Consequences: the initial plan is not permission to start coding. New protocol semantics
+  or a material scope change require user direction and task-design revision.
+- Source: operation assessment.
+
+## T3 — Use bounded evidence through the public interface
+
+- Subject: verification scope for a prototype CLI.
+- Alternatives: parser-only tests; exhaustive cross-product tests; focused protocol
+  fixtures and real public-process tests with safety observations.
+- Choice: combine focused deterministic tests with representative public CLI tests for
+  each logical operation, historical-state behavior, admission, and write recovery.
+- Rationale: exit codes alone cannot establish no Git access, write preservation, or
+  correct lock ownership. Full Cartesian test matrices add cost without equal evidence.
+- Consequences: include Git-access positive controls, exact help-depth assertions,
+  independent result expectations, and before/after repository observations. Bound
+  claims to executed evidence; retain Decisions/viewer regression coverage.
+- Sources: task 024 evidence; mementum memories on CLI admission and help assertions.

@@ -1,0 +1,19 @@
+# Implementation notes
+
+## Task creation — orientation and design
+
+Inspected mementum/state.md, munera/plan.md, Ramora orientation, the standalone Entities
+specification and all its non-example subject pages, the CLI product model and decisions,
+task 024 design/decision records, current result guidance, scripts/systura.py, and the
+CLI admission/help testing memories. The worktree was clean before task creation.
+
+The protocol specifies logical operation behavior and explicitly leaves command syntax
+to implementations. Current public routing supports Decisions only. Created an operation
+assessment separating specified semantics from command, result, judgment-input, reindex,
+history, coordination, navigation, and modeling choices. No blocking protocol contradiction
+was established by this inspection; it was not a full independent specification review.
+
+Created this task with a contract-design gate rather than making unreviewed interface
+choices in code. No runtime implementation, product-model mutation, revision allocation,
+or runtime tests occurred. Project decisions distinguish existing governing choices from
+later refinements that still require explicit selection and recording.
