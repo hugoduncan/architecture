@@ -13,7 +13,9 @@ This is an implementation task with a contract-design gate. The protocol defines
 operation behavior, but not a complete executable interface. Resolve the bounded
 choices in [operation assessment](operation-assessment.md) and review the resulting
 contract before implementation. Do not silently resolve protocol ambiguities in code.
-No implementation or conformance is claimed by this task's creation.
+The [operation contract](operation-contract.md) now contains draft command and result
+selections. Evidence and write-policy contracts remain open; the implementation gate
+is still in effect. No implementation or conformance is claimed.
 
 ## Context and governing propositions
 

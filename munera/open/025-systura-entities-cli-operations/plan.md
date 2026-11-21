@@ -2,7 +2,9 @@
 
 ## Approach
 
-This initial plan includes a contract-design gate. It is not an implementation-ready
+This plan includes a contract-design gate. Draft commands and results are in
+[operation-contract.md](operation-contract.md). The next slice must specify review
+inputs and the remaining policies listed there before contract review. It is not an implementation-ready
 command specification. Refine this plan when the contract selects component boundaries.
 
 1. Settle every choice in operation-assessment.md. Write the command/result contract,

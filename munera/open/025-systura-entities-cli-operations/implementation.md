@@ -87,3 +87,19 @@ later refinements that still require explicit selection and recording.
   Entities to be unsupported in top-level help and rejects `entities` as a usage
   error. Distinguish these transitional expectations from Decisions behavior that
   must remain unchanged when selecting the regression checks.
+
+
+## Contract slice — 2026-11-19
+
+- Drafted the public command/result boundary and representative negative cases;
+  retained the contract gate. No runtime code or component was created.
+- Existing `systura_cli.main` uses Decisions envelope/error and repository helpers;
+  `proposal_result` explicitly recaptures Decisions catalogs after apply. It cannot
+  be reused unchanged for Entities. Shared lock/recovery names are in
+  `systura_publish.py`; their safe reuse still needs inspection.
+- Next slice: specify review basis binding, prepared revisions, reindex baseline,
+  history/conflicts, coordination/recovery, navigation, and model disposition.
+  Reserved file flags do not yet have an executable schema.
+- Verification: manually compared grammar coverage with all assessment rows and
+  retrieval/validation/maintenance rules; checked local Markdown links and
+  `git diff --check`. No runtime tests were run for this documentation-only slice.

@@ -39,6 +39,10 @@ validation is not success. Reads fail on stale indexes rather than silently rebu
 
 ## Contract choices still required
 
+Draft command/result selections and examples are now in
+[operation-contract.md](operation-contract.md). They await the complete contract
+review; all other dispositions below remain open.
+
 | Choice | What is already fixed | Required disposition before coding |
 | --- | --- | --- |
 | Command tree | One entry and explicit `entities` group | Select groups/verbs, operands, flags, legal combinations, state and direction defaults, and help behavior |

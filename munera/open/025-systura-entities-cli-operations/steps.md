@@ -2,6 +2,10 @@
 
 - [x] Orient to state, task plan, protocol, current CLI boundary, and relevant lessons.
 - [x] Create task design, logical operation assessment, and decision records.
+- [x] Draft command grammar, state selectors, result envelope, and contract cases.
+      See operation-contract.md; these are not yet reviewed runtime contracts.
+- [ ] Specify review-input schema, prepared revisions, reindex baseline, retained-history
+      and conflicts, coordination/recovery, navigation repair, and component disposition.
 - [ ] Resolve every contract choice in operation-assessment.md; write command/result and
       review-input contracts with examples and negative cases.
 - [ ] Review design and contract; remove the implementation gate only after all choices

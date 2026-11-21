@@ -56,3 +56,19 @@
   state selector or operation. It does not settle the deferred command/result syntax.
 - Sources: design invariants and acceptance criteria 3–6; Entities
   retrieval-and-discovery.md, revisions-and-lifecycle.md, and validation.md.
+
+## T5 — Draft command and result contracts before evidence and write contracts
+
+- Subject: contract-gate sequencing.
+- Alternatives: one large unreviewed contract; runtime-first discovery; bounded
+  contract slices with the implementation gate retained.
+- Choice: select a draft command tree and independent `systura-entities/1` envelope
+  in operation-contract/commands-and-results.md. Use explicit Entities repository
+  selection, no general index selector, and exact historical member reads.
+- Rationale: the public boundary can be checked before selecting review transport
+  and safe write mechanics. Existing Decisions defaults and payloads stay intact.
+- Consequences: these are draft interface selections, not runtime behavior or new
+  protocol rules. Review schemas, error precedence, write policy, and component
+  disposition remain prerequisites. Do not implement the reserved inputs yet.
+- Sources: operation assessment; protocol retrieval and validation; inspected
+  scripts/systura.py and scripts/systura_cli.py.
