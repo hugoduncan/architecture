@@ -55,3 +55,9 @@ later refinements that still require explicit selection and recording.
 - For the contract review, do not infer a general index-state selector from
   `current`'s required index observation. `validation.md` limits structural
   validation to HEAD, working content, or an exact retained commit.
+
+## Inconsistency review — after state clarification
+
+- No new actionable inconsistency review feedback. The revised invariant agrees
+  with T4 and the referenced protocol rules; the earlier follow-up is complete.
+  Scope unchanged; task plan and steps were not reviewed.
