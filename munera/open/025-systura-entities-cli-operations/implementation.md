@@ -80,3 +80,10 @@ later refinements that still require explicit selection and recording.
 - No new actionable inconsistency review feedback across plan.md, steps.md, and the
   other task artifacts. The contract-design gate remains in effect. steps.md was
   read-only. No runtime tests were run.
+
+## Plan-review handoff
+
+- For later contract work, `tests/test_systura_unified_cli.py` explicitly expects
+  Entities to be unsupported in top-level help and rejects `entities` as a usage
+  error. Distinguish these transitional expectations from Decisions behavior that
+  must remain unchanged when selecting the regression checks.
