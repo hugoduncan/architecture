@@ -68,3 +68,9 @@ later refinements that still require explicit selection and recording.
   existing notes already covered their outcomes. `98a7279` records the final
   inconsistency review. These passes do not approve the still-unselected operation
   contract or authorize implementation past the contract-design gate.
+
+## Plan ambiguity review — 2026-11-19
+
+- No new actionable ambiguity review feedback on plan.md and steps.md. The existing
+  contract-design gate covers the unresolved choices; this pass does not approve
+  implementation readiness. steps.md was read-only. No runtime tests were run.
