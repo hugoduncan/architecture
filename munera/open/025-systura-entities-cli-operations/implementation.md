@@ -40,3 +40,12 @@ later refinements that still require explicit selection and recording.
 - Inconsistency review added 1 new design step. Task decision T4 resolves state
   isolation versus required multi-state comparison; design wording remains to be
   aligned. Scope unchanged; task plan and steps were not reviewed.
+
+## Design follow-up handoff — 2026-11-19
+
+- For T4, read `systura-entities-protocol/retrieval-and-discovery.md`: “Scope and
+  state” is under Discovery, while “Read operations” defines the multi-state
+  `current` contract. Do not apply the discovery rule to every read operation.
+  `systura-entities-protocol/revisions-and-lifecycle.md` (“Allocation and recording”)
+  supplies the pending-state comparison rule; `systura-entities-protocol/validation.md`
+  (“Change and history validation”) supplies the separate before/after basis rule.
