@@ -61,3 +61,10 @@ later refinements that still require explicit selection and recording.
 - No new actionable inconsistency review feedback. The revised invariant agrees
   with T4 and the referenced protocol rules; the earlier follow-up is complete.
   Scope unchanged; task plan and steps were not reviewed.
+
+## Shared design-review handoff
+
+- `27c39fb` (architecture) and `55d8f46` (ambiguity) are empty review commits:
+  existing notes already covered their outcomes. `98a7279` records the final
+  inconsistency review. These passes do not approve the still-unselected operation
+  contract or authorize implementation past the contract-design gate.
