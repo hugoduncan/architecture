@@ -34,3 +34,9 @@ later refinements that still require explicit selection and recording.
 - No new actionable ambiguity review feedback. Existing contract choices remain
   subject to the recorded pre-implementation gate; no new decisions or design steps.
   Scope unchanged; task plan and steps were not reviewed.
+
+## Inconsistency review — 2026-11-19
+
+- Inconsistency review added 1 new design step. Task decision T4 resolves state
+  isolation versus required multi-state comparison; design wording remains to be
+  aligned. Scope unchanged; task plan and steps were not reviewed.
