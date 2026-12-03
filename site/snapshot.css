@@ -1,0 +1,27 @@
+body {
+  font: 1rem/1.5 system-ui, sans-serif;
+  margin: 1rem;
+  overflow-wrap: anywhere;
+}
+
+#snapshot-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 1rem;
+}
+
+#snapshot-content > section {
+  border: 1px solid #777;
+  padding: 0.75rem;
+}
+
+#snapshot-graph { grid-column: 1 / -1; }
+li { margin-block: 0.25rem; }
+button { font: inherit; text-align: start; overflow-wrap: anywhere; }
+button[aria-current] { font-weight: bold; border: 2px solid currentColor; }
+:focus-visible, h2:focus { outline: 3px solid #0754ac; outline-offset: 2px; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+@media (max-width: 48rem) {
+  #snapshot-content { grid-template-columns: minmax(0, 1fr); }
+}

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+  <title>Systura Decisions snapshot</title>
+  <link rel="stylesheet" href="../snapshot.css">
+  <script type="module" src="../snapshot-app.mjs"></script>
+</head>
+<body>
+  <main>
+    <h1>Systura Decisions snapshot</h1>
+    <p id="snapshot-source"></p>
+    <p id="snapshot-status" role="status">Loading snapshot…</p>
+    <div id="snapshot-reports" hidden>
+      <p>Structural report: Not exported</p>
+      <p>Freshness report: Not exported</p>
+    </div>
+    <div id="snapshot-content"></div>
+    <noscript>Enable JavaScript to browse this snapshot.</noscript>
+  </main>
+</body>
+</html>
